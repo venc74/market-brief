@@ -1735,6 +1735,23 @@
    "close_pct": 19.69,
    "high_pct": 27.01,
    "resolved_on": "2026-11-25"
+  },
+  {
+   "ticker": "RVTY",
+   "session": "2026-11-27",
+   "brief_date": "2026-11-30",
+   "gap_session": "2026-11-30",
+   "prev_close": 151.27,
+   "ah_price": 181.2635,
+   "ah_gap_pct": 19.83,
+   "ah_bars": 3,
+   "ah_volume": 137239.0,
+   "neglect": true,
+   "ret63_pct": 17.4,
+   "open_gap_pct": null,
+   "close_pct": null,
+   "high_pct": null,
+   "resolved_on": null
   }
  ]
 }

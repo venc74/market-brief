@@ -1,6 +1,6 @@
 {
  "version": 1,
- "saved": "2026-11-27",
+ "saved": "2026-11-30",
  "tickers": {
   "AAPL": {
    "fetched": "2026-11-12",
@@ -800,6 +800,37 @@
     "isEarningsDateEstimate": false
    }
   },
+  "CNO": {
+   "fetched": "2026-11-30",
+   "next_report": "2027-02-04",
+   "info": {
+    "marketCap": 5172200448,
+    "sharesOutstanding": 91349359,
+    "currentPrice": 56.62,
+    "regularMarketPrice": 56.62,
+    "earningsQuarterlyGrowth": 5.974,
+    "revenueGrowth": -0.086,
+    "returnOnEquity": 0.16925,
+    "longName": "CNO Financial Group, Inc.",
+    "sector": "Financial Services",
+    "industry": "Insurance - Life",
+    "longBusinessSummary": "CNO Financial Group, Inc., through its subsidiaries, develops, markets, and administers health insurance, annuity, individual life insurance and other insurance products, and financial services for middle-income pre-retiree and retired Americans in the United States. It offers Medicare supplement, supplemental health, and long-term care insurance policies; life insurance; and annuities, as well as Medicare advantage plans to individual consumers through phone, virtually, online, and face-to-face with agents. The company also focuses on sale of voluntary benefit life and health insurance products for businesses, associations, and other membership groups by interacting with customers at their place of employment. In addition, it provides fixed indexed annuities; fixed interest annuities, including fixed rate single-premium deferred annuities; flexible premium deferred annuities; single premium immediate annuities; supplemental health products, such as specified disease, accident, and hospital indemnity products; and long-term care plans primarily to retirees, lesser degree, and older self-employed individuals in the middle-income market. Further, the company offers universal life and other interest-sensitive life products; and traditional life policies that include whole life, graded benefit life, term life, and single premium whole life products, as well as graded benefit life insurance products. It markets its products under the Bankers Life, Washington National, and Colonial Penn brand names. The company was founded in 1979 and is headquartered in Carmel, Indiana.",
+    "trailingPE": 13.016092,
+    "forwardPE": 10.784761,
+    "trailingEps": 4.35,
+    "forwardEps": 5.25,
+    "debtToEquity": 207.144,
+    "heldPercentInstitutions": 0.98934996,
+    "targetMeanPrice": 58.2,
+    "shortPercentOfFloat": 0.0001,
+    "sharesShort": 3424,
+    "shortRatio": 0.0,
+    "earningsTimestamp": 1793304000,
+    "earningsTimestampStart": 1801774800,
+    "earningsTimestampEnd": 1801774800,
+    "isEarningsDateEstimate": true
+   }
+  },
   "COLM": {
    "fetched": "2026-11-25",
    "next_report": "2027-02-02",
@@ -859,6 +890,37 @@
     "earningsTimestamp": 1793826000,
     "earningsTimestampStart": 1801688400,
     "earningsTimestampEnd": 1801688400,
+    "isEarningsDateEstimate": true
+   }
+  },
+  "CRBG": {
+   "fetched": "2026-11-30",
+   "next_report": "2027-02-08",
+   "info": {
+    "marketCap": 15530815488,
+    "sharesOutstanding": 438475911,
+    "currentPrice": 35.42,
+    "regularMarketPrice": 35.42,
+    "earningsQuarterlyGrowth": 9.0,
+    "revenueGrowth": 0.186,
+    "returnOnEquity": 0.20075001,
+    "longName": "Corebridge Financial, Inc.",
+    "sector": "Financial Services",
+    "industry": "Asset Management",
+    "longBusinessSummary": "Corebridge Financial, Inc. provides retirement solutions and insurance products in the United States. The company operates through Individual Retirement, Group Retirement, Life Insurance, and Institutional Markets segments. The Individual Retirement segment provides fixed annuities, fixed index and registered index-linked, and variable annuities. The Group Retirement segment offers in-plan products and services comprising an open architecture recordkeeping platform that allows plan participants to allocate money to a variety of mutual fund options or a fixed interest account; flexible group variable and fixed annuity; and in-plan investment advisory services. It also provides out-of-plan products and services, including proprietary and non-proprietary annuities; investment advisory solutions, such as fiduciary, fee-based investments; and brokerage services for non-proprietary variable annuity, securities, life insurance, mutual funds, and 529 plans. The Life Insurance segment offers term, whole, index universal, and guaranteed universal life insurance products. The Institutional Markets segment provides defined contribution and bank-owned life insurance stable value wraps, structured settlement and pension risk transfer annuities, corporate and bank-owned life insurance, private placement variable universal life and annuities products, and guaranteed investment contracts. The company was formerly known as SAFG Retirement Services, Inc. Corebridge Financial, Inc. was incorporated in 1998 and is headquartered in Houston, Texas.",
+    "trailingPE": 7.767544,
+    "forwardPE": 6.2369475,
+    "trailingEps": 4.56,
+    "forwardEps": 5.67906,
+    "debtToEquity": 201.71,
+    "heldPercentInstitutions": 1.15273,
+    "targetMeanPrice": 41.16667,
+    "shortPercentOfFloat": 0.089099996,
+    "sharesShort": 22680079,
+    "shortRatio": 4.49,
+    "earningsTimestamp": 1793653200,
+    "earningsTimestampStart": 1802120400,
+    "earningsTimestampEnd": 1802120400,
     "isEarningsDateEstimate": true
    }
   },
@@ -1387,6 +1449,67 @@
     "isEarningsDateEstimate": false
    }
   },
+  "GILD": {
+   "fetched": "2026-11-30",
+   "next_report": "2027-02-09",
+   "info": {
+    "marketCap": 219539931136,
+    "sharesOutstanding": 1240338614,
+    "currentPrice": 177.0,
+    "regularMarketPrice": 177.0,
+    "earningsQuarterlyGrowth": -0.204,
+    "revenueGrowth": 0.068,
+    "returnOnEquity": -0.22445999,
+    "longName": "Gilead Sciences, Inc.",
+    "sector": "Healthcare",
+    "industry": "Drug Manufacturers - General",
+    "longBusinessSummary": "Gilead Sciences, Inc., a biopharmaceutical company, discovers, develops, and commercializes medicines in the areas of unmet medical need in the United States, Europe, and internationally. The company provides Biktarvy, Descovy, Genvoya, Odefsey, Sunlenca, Symtuza, and YeztugoFor the treatment of HIV-1 infection in patients. It also provides Epclusa, Livdelzi, and Vemlidy to treat chronic hepatitis C virus, primary biliary cholangitis, and chronic hepatitis B virus; Tecartus, a T-cell therapy for the treatment of adult patients; Trodelvy, an injection for intravenous use; and Yescarta, a suspension for intravenous infusion, is a CAR T-cell therapy for the treatment of adult patients. Further, it provides AmBisome, for the treatment of serious invasive fungal infections; and Veklury for the treatment of COVID-19. Additionally, the company engages in the development of various immunotherapies for patients with cancer and other incurable diseases. The company has collaboration agreements with Shenzhen Pregene Biopharma Co., Ltd.; Abingworth; Arcus Biosciences, Inc.; Merck Sharp & Dohme Corp.; Janssen Sciences Ireland Unlimited Company; Japan Tobacco, Inc.; Everest Medicines; Merck & Co, Inc.; Tentarix Biotherapeutics Inc.; and Assembly Biosciences, Inc. It also has research collaboration, option, and license agreement with Merus N.V. for the discovery of novel dual tumor-associated antigens (TAA) targeting trispecific antibodies. The company has a collaboration with Terray Therapeutics, Inc. to discover and develop small molecule therapies; and LEO Pharma to develop, manufacture, and commercialize the small molecule oral STAT6 program. The company has a partnership with Pan American Health Organization (PAHO) to accelerate access to lenacapavir for HIV prevention as pre-exposure prophylaxis (PrEP) across all PAHO member states in Latin America and the Caribbean. The company was incorporated in 1987 and is headquartered in Foster City, California.",
+    "forwardPE": 17.485435,
+    "trailingEps": -3.13,
+    "forwardEps": 10.12271,
+    "debtToEquity": 202.462,
+    "heldPercentInstitutions": 0.91754997,
+    "targetMeanPrice": 175.92308,
+    "shortPercentOfFloat": 0.016900001,
+    "sharesShort": 20885074,
+    "shortRatio": 3.16,
+    "earningsTimestamp": 1793304000,
+    "earningsTimestampStart": 1802206800,
+    "earningsTimestampEnd": 1802206800,
+    "isEarningsDateEstimate": true
+   }
+  },
+  "GRMN": {
+   "fetched": "2026-11-30",
+   "next_report": "2027-02-17",
+   "info": {
+    "marketCap": 55392186368,
+    "sharesOutstanding": 192695298,
+    "currentPrice": 287.46,
+    "regularMarketPrice": 287.46,
+    "earningsQuarterlyGrowth": 0.349,
+    "revenueGrowth": 0.122,
+    "returnOnEquity": 0.22379999,
+    "longName": "Garmin Ltd.",
+    "sector": "Technology",
+    "industry": "Scientific & Technical Instruments",
+    "longBusinessSummary": "Garmin Ltd. designs, develops, manufactures, markets, and distributes a diverse range of GPS-enabled products and navigation, communications, sensor-based, and information products and services worldwide. It offers running; cycling products; smartwatch devices; scales and monitors; and sports timing and performance analysis; Garmin Connect and Garmin Connect Mobile, which are web and mobile platforms where users can track and analyze their fitness, activities and workouts, and wellness data; and Connect IQ, which enables third parties to create applications that run on Garmin devices. It also provides adventure watches; outdoor handhelds and satellite communicators; golf devices; consumer automotive; dog devices; InReach and Garmin Response; and dive devices. In addition, it designs, manufactures, and markets various aircraft avionics solutions, including integrated flight decks, electronic flight displays and instrumentation, navigation and communication products, automatic flight control systems and safety-enhancing technologies, audio control systems, engine indication systems, traffic awareness and avoidance solutions, ADS-B and transponders, weather information and avoidance solutions, datalink and connectivity solutions, and portable GPS navigators and wearables, as well as service products to the aviation market. Further, it offers chartplotters and multi-function displays, cartography, fishfinders, sonar, autopilot systems, radars, compliant instrument displays and sensors, VHF communication radios, handhelds and wearable devices, sailing, audio, digital switching, trolling motors, and lighting; and domain controllers and infotainment units, as well as software, map database, camera, wearable, and automotive solutions. The company sells its products through independent retailers, dealers, distributors, installation and repair shops, OEM, and online webshop. Garmin Ltd. was founded in 1989 and is based in Schaffhausen, Switzerland.",
+    "trailingPE": 26.86542,
+    "forwardPE": 25.074207,
+    "trailingEps": 10.7,
+    "forwardEps": 11.46437,
+    "debtToEquity": 2.351,
+    "heldPercentInstitutions": 0.58734,
+    "targetMeanPrice": 299.0,
+    "shortPercentOfFloat": 0.0217,
+    "sharesShort": 3567347,
+    "shortRatio": 3.85,
+    "earningsTimestamp": 1793190600,
+    "earningsTimestampStart": 1802871000,
+    "earningsTimestampEnd": 1802871000,
+    "isEarningsDateEstimate": true
+   }
+  },
   "GWW": {
    "fetched": "2026-11-11",
    "next_report": "2027-02-02",
@@ -1475,6 +1598,37 @@
     "earningsTimestampStart": 1802266200,
     "earningsTimestampEnd": 1802266200,
     "isEarningsDateEstimate": true
+   }
+  },
+  "HST": {
+   "fetched": "2026-11-30",
+   "next_report": "2027-02-17",
+   "info": {
+    "marketCap": 17412462592,
+    "sharesOutstanding": 685156063,
+    "currentPrice": 25.07,
+    "regularMarketPrice": 25.07,
+    "earningsQuarterlyGrowth": -0.565,
+    "revenueGrowth": 0.014,
+    "returnOnEquity": 0.14212,
+    "longName": "Host Hotels & Resorts, Inc.",
+    "sector": "Real Estate",
+    "industry": "REIT - Hotel & Motel",
+    "longBusinessSummary": "Host Hotels & Resorts, Inc. is an S&P 500 company and is the largest lodging real estate investment trust and one of the largest owners of luxury and upper-upscale hotels. The Company currently owns 70 properties in the United States and five properties internationally totaling approximately 41,300 rooms. The Company also holds non-controlling interests in seven domestic joint ventures. Guided by a disciplined approach to capital allocation and aggressive asset management, the Company partners with premium brands such as Marriott, Ritz-Carlton, Westin, W, The Luxury Collection, Hyatt, Fairmont, 1 Hotels, Hilton, Swissôtel, ibis and Novotel, as well as independent brands. Host Hotels & Resorts, Inc. was established in 1927 and was incorporated in Maryland.",
+    "trailingPE": 18.57037,
+    "forwardPE": 22.02078,
+    "trailingEps": 1.35,
+    "forwardEps": 1.13847,
+    "debtToEquity": 86.104,
+    "heldPercentInstitutions": 1.06838,
+    "targetMeanPrice": 26.35283,
+    "shortPercentOfFloat": 0.088599995,
+    "sharesShort": 43295354,
+    "shortRatio": 4.66,
+    "earningsTimestamp": 1793826000,
+    "earningsTimestampStart": 1802898000,
+    "earningsTimestampEnd": 1802898000,
+    "isEarningsDateEstimate": false
    }
   },
   "JNJ": {
@@ -1932,6 +2086,37 @@
     "isEarningsDateEstimate": false
    }
   },
+  "OMC": {
+   "fetched": "2026-11-30",
+   "next_report": "2027-02-17",
+   "info": {
+    "marketCap": 25164722176,
+    "sharesOutstanding": 272847468,
+    "currentPrice": 92.23,
+    "regularMarketPrice": 92.23,
+    "earningsQuarterlyGrowth": 0.922,
+    "revenueGrowth": 0.591,
+    "returnOnEquity": 0.09942,
+    "longName": "Omnicom Group Inc.",
+    "sector": "Communication Services",
+    "industry": "Advertising Agencies",
+    "longBusinessSummary": "Omnicom Group Inc., together with its subsidiaries, offers advertising, marketing, and corporate communications services. It provides a range of services in the areas of media and advertising, precision marketing, public relations, healthcare, branding and retail commerce, experiential, execution, and support. The company's services include advertising, branding, content marketing, crisis communications, customer data analytics and data-driven decision making, customer relationship management, decision sciences, digital experience design, digital transformation, e-commerce optimization, entertainment marketing, experiential marketing, field marketing, healthcare marketing and communications, in-store design, investor relations, and marketing research.Its services also comprise media planning and buying, merchandising and point of sale, mobile marketing, multi-cultural marketing, organizational communications, package design, performance marketing, product placement, promotional marketing, public affairs, public relations, retail media and e-commerce, shopper marketing, structured innovation, studio production, social media and influencer marketing, and sports and event marketing. It operates in the North and Latin America, Europe, the Middle East and Africa (EMEA), and the Asia Pacific. The company was incorporated in 1944 and is based in New York, New York.",
+    "trailingPE": 91.31683,
+    "forwardPE": 8.345187,
+    "trailingEps": 1.01,
+    "forwardEps": 11.05188,
+    "debtToEquity": 107.252,
+    "heldPercentInstitutions": 1.07988,
+    "targetMeanPrice": 102.25,
+    "shortPercentOfFloat": 0.088599995,
+    "sharesShort": 23967766,
+    "shortRatio": 8.36,
+    "earningsTimestamp": 1792699200,
+    "earningsTimestampStart": 1802898000,
+    "earningsTimestampEnd": 1802898000,
+    "isEarningsDateEstimate": true
+   }
+  },
   "PAG": {
    "fetched": "2026-11-25",
    "next_report": "2027-02-10",
@@ -2206,6 +2391,37 @@
     "earningsTimestamp": 1792699200,
     "earningsTimestampStart": 1801170000,
     "earningsTimestampEnd": 1801170000,
+    "isEarningsDateEstimate": true
+   }
+  },
+  "SIRI": {
+   "fetched": "2026-11-30",
+   "next_report": "2027-02-04",
+   "info": {
+    "marketCap": 11107426304,
+    "sharesOutstanding": 336486715,
+    "currentPrice": 33.01,
+    "regularMarketPrice": 33.01,
+    "earningsQuarterlyGrowth": 0.067,
+    "revenueGrowth": -0.003,
+    "returnOnEquity": 0.07594,
+    "longName": "Sirius XM Holdings Inc.",
+    "sector": "Communication Services",
+    "industry": "Entertainment",
+    "longBusinessSummary": "Sirius XM Holdings Inc. operates as an audio entertainment company in North America. It operates through two segments, Sirius XM, and Pandora and Off-platform. The Sirius XM segment provides music, sports, entertainment, comedy, and talk and news channels, as well as podcast and infotainment services on subscription fee basis; and live, curated, and exclusive and on demand programming services through satellite radio systems and streamed through applications for mobile and home devices, and other consumer electronic equipment. This segment also distributes satellite radios through automakers and retailers, as well as its website; offers advertising other ancillary services; sells radios and accessories; and offers location-based services through two-way wireless connectivity, including safety, security, convenience, maintenance and data, remote vehicles diagnostic, and stolen or parked vehicle locator services, as well as data services related to graphical weather and fuel prices. In addition, this segment provides music channels on the DISH Network satellite television service as a programming package; Travel Link, a suite of data services that include graphical weather, fuel prices, sports schedule and scores, and movie listings; graphic information related to road closings, traffic flow, and incident data for consumers with in-vehicle navigation systems; real-time weather services in vehicles, boats, and planes; music programming and commercial-free music services for office, restaurants, and other business; and wireless communications service. The Pandora and Off-platform segment operates music, comedy, and podcast streaming platform, which offers personalized experience for listener through mobile devices, vehicle speakers, and connected devices; and provides advertising services. The company was incorporated in 2013 and is headquartered in New York, New York.",
+    "trailingPE": 12.894531,
+    "forwardPE": 10.322076,
+    "trailingEps": 2.56,
+    "forwardEps": 3.198,
+    "debtToEquity": 78.266,
+    "heldPercentInstitutions": 0.52779996,
+    "targetMeanPrice": 34.30769,
+    "shortPercentOfFloat": 0.15890001,
+    "sharesShort": 31935612,
+    "shortRatio": 6.9,
+    "earningsTimestamp": 1793277000,
+    "earningsTimestampStart": 1801747800,
+    "earningsTimestampEnd": 1801747800,
     "isEarningsDateEstimate": true
    }
   },
@@ -2669,6 +2885,37 @@
     "earningsTimestampStart": 1802379600,
     "earningsTimestampEnd": 1802379600,
     "isEarningsDateEstimate": false
+   }
+  },
+  "WAB": {
+   "fetched": "2026-11-30",
+   "next_report": "2027-02-10",
+   "info": {
+    "marketCap": 49694674944,
+    "sharesOutstanding": 167802384,
+    "currentPrice": 296.15,
+    "regularMarketPrice": 296.15,
+    "earningsQuarterlyGrowth": 0.319,
+    "revenueGrowth": 0.081,
+    "returnOnEquity": 0.12236,
+    "longName": "Westinghouse Air Brake Technologies Corporation",
+    "sector": "Industrials",
+    "industry": "Railroads",
+    "longBusinessSummary": "Westinghouse Air Brake Technologies Corporation provides locomotives, equipment, systems, and services for the freight rail and passenger transit industries worldwide. It operates in two segments, Freight and Transit. It offers diesel-electric and liquid natural gas-powered locomotives; engines, electric motors, and propulsion systems; and marine and mining products. The company also offers positive train control equipment; electronically controlled pneumatic braking products; railway electronics; signal design and engineering services; distributed locomotive power, and train cruise and remote controls; industrial/mobile Internet of Things hardware and software, edge-to-cloud, on and off-board analytics and rules, and asset performance management solutions; rail and shipper transportation management, and port visibility and optimization solutions; and network optimization solutions. In addition, it provides freight car trucks, braking equipment, and related components; air compressors and dryers, as well as heating, ventilation, and air conditioning (HVAC) systems; heat transfer components and systems; custom engineered burners and combustion systems; rail gear, signaling, and switch products; and turbochargers. Further, it offers freight locomotive overhauls, modernizations, and refurbishment; locomotive and car maintenance; transit locomotive and car overhaul; unit exchange of locomotive components; long-term parts arrangements; and way equipment maintenance services. Additionally, it provides railway and freight braking equipment and related components; brake shoes, discs, and pads; HVAC equipment; access and platform screen doors; pantographs; power converters and battery chargers; passenger information systems and closed-circuit television; signaling and railway electric relays; and doors, window assemblies, accessibility lifts, ramps, and electric charging solutions for buses. The company was founded in 1869 and is headquartered in Pittsburgh, Pennsylvania.",
+    "trailingPE": 35.723763,
+    "forwardPE": 23.507381,
+    "trailingEps": 8.29,
+    "forwardEps": 12.59817,
+    "debtToEquity": 59.609,
+    "heldPercentInstitutions": 0.97010005,
+    "targetMeanPrice": 334.41666,
+    "shortPercentOfFloat": 0.0271,
+    "sharesShort": 3510354,
+    "shortRatio": 3.24,
+    "earningsTimestamp": 1792585800,
+    "earningsTimestampStart": 1802266200,
+    "earningsTimestampEnd": 1802266200,
+    "isEarningsDateEstimate": true
    }
   },
   "WAT": {

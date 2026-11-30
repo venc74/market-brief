@@ -1,239 +1,18 @@
 {
- "date": "2026-11-27",
- "rows": [],
+ "date": "2026-11-30",
+ "rows": [
+  {
+   "ticker": "CBSH",
+   "company": "Commerce Bancshares, Inc.",
+   "date": "2026-12-01",
+   "ratio": "5%",
+   "split_type": null,
+   "date_human": "Dec 01, 2026",
+   "price": 54.16,
+   "market_cap": 7666708954.800167
+  }
+ ],
  "horizon": [
-  {
-   "ticker": "RIME",
-   "company": "Algorhythm Holdings, Inc.",
-   "date": "2026-11-23",
-   "ratio": "1:10",
-   "split_type": "reverse",
-   "date_human": "Nov 23, 2026"
-  },
-  {
-   "ticker": "AEI",
-   "company": "Alset Inc.",
-   "date": "2026-11-23",
-   "ratio": "1:5",
-   "split_type": "reverse",
-   "date_human": "Nov 23, 2026"
-  },
-  {
-   "ticker": "AUUD",
-   "company": "Auddia Inc.",
-   "date": "2026-11-23",
-   "ratio": "1:14",
-   "split_type": "reverse",
-   "date_human": "Nov 23, 2026"
-  },
-  {
-   "ticker": "AVZO",
-   "company": "Avenzo Therapeutics, Inc.",
-   "date": "2026-11-23",
-   "ratio": "1:2",
-   "split_type": "reverse",
-   "date_human": "Nov 23, 2026"
-  },
-  {
-   "ticker": "BRNX",
-   "company": "BrenX Ltd.",
-   "date": "2026-11-23",
-   "ratio": "1:4",
-   "split_type": "reverse",
-   "date_human": "Nov 23, 2026"
-  },
-  {
-   "ticker": "CYAB",
-   "company": "Cyabra, Inc.",
-   "date": "2026-11-23",
-   "ratio": "1:30",
-   "split_type": "reverse",
-   "date_human": "Nov 23, 2026"
-  },
-  {
-   "ticker": "IMCC",
-   "company": "IM Cannabis Corp.",
-   "date": "2026-11-23",
-   "ratio": "1:3",
-   "split_type": "reverse",
-   "date_human": "Nov 23, 2026"
-  },
-  {
-   "ticker": "ITP",
-   "company": "IT Tech Packaging, Inc.",
-   "date": "2026-11-23",
-   "ratio": "1:40",
-   "split_type": "reverse",
-   "date_human": "Nov 23, 2026"
-  },
-  {
-   "ticker": "LSTA",
-   "company": "Lisata Therapeutics, Inc.",
-   "date": "2026-11-23",
-   "ratio": "1:15",
-   "split_type": "reverse",
-   "date_human": "Nov 23, 2026"
-  },
-  {
-   "ticker": "PARA",
-   "company": "Parabolic Technologies, Inc.",
-   "date": "2026-11-23",
-   "ratio": "1:100",
-   "split_type": "reverse",
-   "date_human": "Nov 23, 2026"
-  },
-  {
-   "ticker": "SMTK",
-   "company": "SmartKem, Inc.",
-   "date": "2026-11-23",
-   "ratio": "1:5",
-   "split_type": "reverse",
-   "date_human": "Nov 23, 2026"
-  },
-  {
-   "ticker": "SRTM",
-   "company": "Stratum Holdings Corp.",
-   "date": "2026-11-23",
-   "ratio": "1:9",
-   "split_type": "reverse",
-   "date_human": "Nov 23, 2026"
-  },
-  {
-   "ticker": "TOPP",
-   "company": "Toppoint Holdings Inc.",
-   "date": "2026-11-23",
-   "ratio": "1:5",
-   "split_type": "reverse",
-   "date_human": "Nov 23, 2026"
-  },
-  {
-   "ticker": "CCTG",
-   "company": "CCSC Technology International Holdings Limited",
-   "date": "2026-11-24",
-   "ratio": "1:20",
-   "split_type": "reverse",
-   "date_human": "Nov 24, 2026"
-  },
-  {
-   "ticker": "CODX",
-   "company": "Co-Diagnostics, Inc.",
-   "date": "2026-11-24",
-   "ratio": "1:25",
-   "split_type": "reverse",
-   "date_human": "Nov 24, 2026"
-  },
-  {
-   "ticker": "GFAI",
-   "company": "Guardforce AI Co., Limited",
-   "date": "2026-11-24",
-   "ratio": "1:40",
-   "split_type": "reverse",
-   "date_human": "Nov 24, 2026"
-  },
-  {
-   "ticker": "ISPC",
-   "company": "iSpecimen Inc.",
-   "date": "2026-11-24",
-   "ratio": "1:6",
-   "split_type": "reverse",
-   "date_human": "Nov 24, 2026"
-  },
-  {
-   "ticker": "JAGX",
-   "company": "Jaguar Health, Inc.",
-   "date": "2026-11-24",
-   "ratio": "1:25",
-   "split_type": "reverse",
-   "date_human": "Nov 24, 2026"
-  },
-  {
-   "ticker": "RBNE",
-   "company": "Robin Energy Ltd.",
-   "date": "2026-11-24",
-   "ratio": "1:75",
-   "split_type": "reverse",
-   "date_human": "Nov 24, 2026"
-  },
-  {
-   "ticker": "FNUC",
-   "company": "Frontier Nuclear and Minerals Inc.",
-   "date": "2026-11-25",
-   "ratio": "1:15",
-   "split_type": "reverse",
-   "date_human": "Nov 25, 2026"
-  },
-  {
-   "ticker": "RMTX",
-   "company": "Remix Therapeutics, Inc.",
-   "date": "2026-11-25",
-   "ratio": "1:6",
-   "split_type": "reverse",
-   "date_human": "Nov 25, 2026"
-  },
-  {
-   "ticker": "GMEX",
-   "company": "GMEX ROBOTICS CORPORATION",
-   "date": "2026-11-27",
-   "ratio": "1:19",
-   "split_type": "reverse",
-   "date_human": "Nov 27, 2026"
-  },
-  {
-   "ticker": "HUDI",
-   "company": "Huadi International Group Co., Ltd.",
-   "date": "2026-11-27",
-   "ratio": "1:8",
-   "split_type": "reverse",
-   "date_human": "Nov 27, 2026"
-  },
-  {
-   "ticker": "INLF",
-   "company": "INLIF LIMITED",
-   "date": "2026-11-27",
-   "ratio": "1:16",
-   "split_type": "reverse",
-   "date_human": "Nov 27, 2026"
-  },
-  {
-   "ticker": "INEO",
-   "company": "INNEOVA Holdings Limited",
-   "date": "2026-11-27",
-   "ratio": "1:5",
-   "split_type": "reverse",
-   "date_human": "Nov 27, 2026"
-  },
-  {
-   "ticker": "PFSA",
-   "company": "Profusa, Inc.",
-   "date": "2026-11-27",
-   "ratio": "1:8",
-   "split_type": "reverse",
-   "date_human": "Nov 27, 2026"
-  },
-  {
-   "ticker": "SPRC",
-   "company": "SciSparc Ltd.",
-   "date": "2026-11-27",
-   "ratio": "1:5",
-   "split_type": "reverse",
-   "date_human": "Nov 27, 2026"
-  },
-  {
-   "ticker": "SGLY",
-   "company": "Singularity Future Technology Ltd.",
-   "date": "2026-11-27",
-   "ratio": "1:10",
-   "split_type": "reverse",
-   "date_human": "Nov 27, 2026"
-  },
-  {
-   "ticker": "YAAS",
-   "company": "Youxin Technology Ltd",
-   "date": "2026-11-27",
-   "ratio": "1:6",
-   "split_type": "reverse",
-   "date_human": "Nov 27, 2026"
-  },
   {
    "ticker": "BFRG",
    "company": "Bullfrog AI Holdings, Inc.",
@@ -446,46 +225,28 @@
  "diag": {
   "source": "nasdaq",
   "errors": [],
-  "source_rows": 55,
-  "horizon_from": "2026-11-23",
+  "source_rows": 26,
+  "horizon_from": "2026-11-30",
   "horizon_to": "2026-12-09",
-  "in_week": 29,
+  "in_week": 13,
   "dropped_price": [
-   "RIME",
-   "AEI",
-   "AUUD",
-   "AVZO",
-   "BRNX",
-   "CYAB",
-   "IMCC",
-   "ITP",
-   "PARA",
-   "SMTK",
-   "SRTM",
-   "TOPP",
-   "CCTG",
-   "CODX",
-   "GFAI",
-   "ISPC",
-   "RBNE",
-   "FNUC",
-   "GMEX",
-   "HUDI",
-   "INLF",
-   "INEO",
-   "PFSA",
-   "SPRC",
-   "SGLY",
-   "YAAS"
+   "BFRG",
+   "CHAI",
+   "DDC",
+   "GDHG",
+   "MTEN",
+   "NIVF",
+   "PBK",
+   "LAB",
+   "VBIO",
+   "WHLR",
+   "TOVX"
   ],
   "dropped_cap": [
-   "LSTA",
-   "JAGX"
+   "LARK"
   ],
-  "dropped_no_data": [
-   "RMTX"
-  ],
-  "passed": 0,
-  "state": "empty"
+  "dropped_no_data": [],
+  "passed": 1,
+  "state": "ok"
  }
 }
