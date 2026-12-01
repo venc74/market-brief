@@ -1,7 +1,38 @@
 {
  "version": 1,
- "saved": "2026-11-30",
+ "saved": "2026-12-01",
  "tickers": {
+  "A": {
+   "fetched": "2026-12-01",
+   "next_report": "2027-02-24",
+   "info": {
+    "marketCap": 51085205504,
+    "sharesOutstanding": 281849415,
+    "currentPrice": 181.25,
+    "regularMarketPrice": 181.25,
+    "earningsQuarterlyGrowth": 0.039,
+    "revenueGrowth": 0.096,
+    "returnOnEquity": 0.20031999,
+    "longName": "Agilent Technologies, Inc.",
+    "sector": "Healthcare",
+    "industry": "Diagnostics & Research",
+    "longBusinessSummary": "Agilent Technologies, Inc. provides application focused solutions to the life sciences, diagnostics, and applied chemical markets worldwide. The company operates through three segments: Life Sciences and Diagnostics Markets, Agilent CrossLab, and Applied Markets. The Life Sciences and Diagnostics Markets segment offers liquid chromatography systems and components; and liquid chromatography mass spectrometry systems. This segment is also involved in the genomics, contract development and manufacturing organization, pathology, companion diagnostics, and biomolecular analysis businesses. The Agilent CrossLab segment provides various services, including repairs, parts, maintenance, installations, training, compliance support, software as a service, asset management, consulting, and other custom services. This segment also offers consumables, including gas chromatography and liquid chromatography columns, sample preparation products, custom chemistries, and various laboratory supplies; software and informatics solutions comprising software for instrument control, data acquisition, data analysis, secure storage of results, and laboratory information and workflow management; and OpenLab laboratory software, an open software platform that enables customers to capture, analyze, and share scientific data throughout the lab and across the enterprise. In addition, it provides automated sample preparation solutions, such as liquid handling, plate management, consumables, and scheduling software. The Applied Markets segment offers products in the areas of gas chromatography, mass spectrometry, spectroscopy, vacuum technology, and remarketed instruments. It markets its products through direct sales, distributors, resellers, manufacturer's representatives, and electronic commerce. Agilent Technologies, Inc. was incorporated in 1999 and is headquartered in Santa Clara, California.",
+    "trailingPE": 35.194176,
+    "forwardPE": 24.007608,
+    "trailingEps": 5.15,
+    "forwardEps": 7.54969,
+    "debtToEquity": 46.759,
+    "heldPercentInstitutions": 0.95786005,
+    "targetMeanPrice": 199.337,
+    "shortPercentOfFloat": 0.020399999,
+    "sharesShort": 5050890,
+    "shortRatio": 2.45,
+    "earningsTimestamp": 1795467600,
+    "earningsTimestampStart": 1803502800,
+    "earningsTimestampEnd": 1803502800,
+    "isEarningsDateEstimate": true
+   }
+  },
   "AAPL": {
    "fetched": "2026-11-12",
    "next_report": "2027-01-28",
@@ -1325,6 +1356,36 @@
     "isEarningsDateEstimate": true
    }
   },
+  "EQH": {
+   "fetched": "2026-12-01",
+   "next_report": "2027-02-03",
+   "info": {
+    "marketCap": 14677919744,
+    "sharesOutstanding": 266677313,
+    "currentPrice": 55.04,
+    "regularMarketPrice": 55.04,
+    "revenueGrowth": 1.725,
+    "returnOnEquity": 1.71077,
+    "longName": "Equitable Holdings, Inc.",
+    "sector": "Financial Services",
+    "industry": "Asset Management",
+    "longBusinessSummary": "Equitable Holdings, Inc., together with its consolidated subsidiaries, operates as a diversified financial services company worldwide. The company operates through six segments: Individual Retirement, Group Retirement, Asset Management, Protection Solutions, Wealth Management, and Legacy. The Individual Retirement variable annuity products, including structured capital strategies, retirement cornerstone, and investment edge primarily to affluent and high net worth individuals. The Group Retirement provides tax-deferred investment and retirement services or products to plans sponsored by educational entities, municipalities, and not-for-profit entities, as well as small and medium-sized businesses. It offers guaranteed and structured investment option, and personal income benefit variable annuity products and open architecture mutual fund platform. The Asset Management segment offers investment management and related services to various clients through institutions, retail, and private wealth management. The Protection Solutions segment provides life insurance products, such as VUL and COLI insurance, IUL insurance, and term life; and employee benefits business which includes group life, supplemental life, dental, vision, short-term disability, long-term disability, critical illness, accident and hospital indemnity insurance products to small and medium-sized businesses. The Wealth Management segment offers discretionary and non-discretionary investment advisory accounts, financial planning and advice, life insurance, and annuity products. The Legacy segment consists of the capital intensive fixed-rate GMxB business that includes ROP death benefits. The company was formerly known as AXA Equitable Holdings, Inc. and changed its name to Equitable Holdings, Inc. in January 2020. Equitable Holdings, Inc. was founded in 1859 and is based in New York, New York.",
+    "trailingPE": 10.60501,
+    "forwardPE": 6.2055078,
+    "trailingEps": 5.19,
+    "forwardEps": 8.86954,
+    "debtToEquity": 3131.967,
+    "heldPercentInstitutions": 1.00389,
+    "targetMeanPrice": 65.09091,
+    "shortPercentOfFloat": 0.0002,
+    "sharesShort": 42896,
+    "shortRatio": 0.02,
+    "earningsTimestamp": 1793653200,
+    "earningsTimestampStart": 1801688400,
+    "earningsTimestampEnd": 1801688400,
+    "isEarningsDateEstimate": true
+   }
+  },
   "EW": {
    "fetched": "2026-11-25",
    "next_report": "2027-02-09",
@@ -1721,6 +1782,37 @@
     "earningsTimestamp": 1793190600,
     "earningsTimestampStart": 1803389400,
     "earningsTimestampEnd": 1803389400,
+    "isEarningsDateEstimate": true
+   }
+  },
+  "LIVN": {
+   "fetched": "2026-12-01",
+   "next_report": "2027-02-24",
+   "info": {
+    "marketCap": 5211762688,
+    "sharesOutstanding": 55086809,
+    "currentPrice": 94.61,
+    "regularMarketPrice": 94.61,
+    "earningsQuarterlyGrowth": 0.28,
+    "revenueGrowth": 0.099,
+    "returnOnEquity": 0.15503,
+    "longName": "LivaNova PLC",
+    "sector": "Healthcare",
+    "industry": "Medical Devices",
+    "longBusinessSummary": "LivaNova PLC, a medical technology company, designs, develops, manufactures, markets, and sells products, therapies, and services. The company operates in two segments, Cardiopulmonary and Neuromodulation. The Cardiopulmonary segment provides cardiopulmonary products, including heart-lung machines, oxygenators, autotransfusion systems, perfusion tubing systems, cannula, and other related accessories, as well as services related products. The Neuromodulation segment offers VNS Therapy System, an implantable pulse generator and connective lead that stimulates the vagus nerve, surgical equipment to assist with the implant procedure, and equipment and instruction manuals; and devices that deliver neuromodulation therapy for treating drug-resistant epilepsy and depression. This segment also includes the development and clinical testing of aura6000 system for treating obstructive sleep apnea. It serves perfusionists, neurologists, neurosurgeons, hospitals, other healthcare professionals and medical institutions, and healthcare providers. The company sells its medical devices through direct sales representatives, agents, and independent distributors in the United States, the United Kingdom, Germany, France, Italy, the Netherlands, Spain, Belgium, Poland, Sweden, Switzerland, Austria, Norway, Portugal, Finland, Denmark, and internationally. LivaNova PLC was incorporated in 2015 and is headquartered in Gloucester, the United Kingdom.",
+    "trailingPE": 26.954416,
+    "forwardPE": 20.002537,
+    "trailingEps": 3.51,
+    "forwardEps": 4.7299,
+    "debtToEquity": 26.024,
+    "heldPercentInstitutions": 1.15767,
+    "targetMeanPrice": 106.36364,
+    "shortPercentOfFloat": 0.1328,
+    "sharesShort": 6371062,
+    "shortRatio": 8.6,
+    "earningsTimestamp": 1793799000,
+    "earningsTimestampStart": 1803475800,
+    "earningsTimestampEnd": 1803475800,
     "isEarningsDateEstimate": true
    }
   },
@@ -2456,6 +2548,37 @@
     "isEarningsDateEstimate": true
    }
   },
+  "SPG": {
+   "fetched": "2026-12-01",
+   "next_report": "2027-02-01",
+   "info": {
+    "marketCap": 88289312768,
+    "sharesOutstanding": 322462211,
+    "currentPrice": 233.24,
+    "regularMarketPrice": 233.24,
+    "earningsQuarterlyGrowth": -0.177,
+    "revenueGrowth": 0.133,
+    "returnOnEquity": 1.2519699,
+    "longName": "Simon Property Group, Inc.",
+    "sector": "Real Estate",
+    "industry": "REIT - Retail",
+    "longBusinessSummary": "Simon Property Group, Inc. is a self-administered and self-managed real estate investment trust (REIT). Simon Property Group, L.P., or the Operating Partnership, is our majority-owned partnership subsidiary that owns all of our real estate properties and other assets. In this package, the terms Simon, we, our, or the Company refer to Simon Property Group, Inc., the Operating Partnership, and its subsidiaries. We own, develop and manage premier shopping, dining, entertainment and mixed-use destinations, which consist primarily of malls, Premium Outlets, The Mills, and International Properties. At December 31, 2024, we owned or had an interest in 229 properties comprising 183 million square feet in North America, Asia and Europe. We also owned an 88% interest in The Taubman Realty Group, or TRG, which owns 22 regional, super-regional, and outlet malls in the U.S. and Asia. Additionally, at December 31, 2024, we had a 22.4% ownership interest in Klepierre, a publicly traded, Paris-based real estate company, which owns shopping centers in 14 European countries. Simon Property Group, Inc. was incorporated in 1960 and is based in Indianapolis, Indiana.",
+    "trailingPE": 16.74372,
+    "forwardPE": 34.40118,
+    "trailingEps": 13.93,
+    "forwardEps": 6.78,
+    "debtToEquity": 540.113,
+    "heldPercentInstitutions": 0.95396006,
+    "targetMeanPrice": 236.13158,
+    "shortPercentOfFloat": 0.0,
+    "sharesShort": 374,
+    "shortRatio": 0.0,
+    "earningsTimestamp": 1793912400,
+    "earningsTimestampStart": 1801515600,
+    "earningsTimestampEnd": 1801515600,
+    "isEarningsDateEstimate": false
+   }
+  },
   "SWK": {
    "fetched": "2026-11-11",
    "next_report": "2027-02-03",
@@ -2545,6 +2668,37 @@
     "shortRatio": 2.78,
     "earningsTimestampStart": 1802206800,
     "earningsTimestampEnd": 1802206800,
+    "isEarningsDateEstimate": true
+   }
+  },
+  "TGT": {
+   "fetched": "2026-12-01",
+   "next_report": "2027-03-03",
+   "info": {
+    "marketCap": 77414383616,
+    "sharesOutstanding": 452742139,
+    "currentPrice": 170.99,
+    "regularMarketPrice": 170.99,
+    "earningsQuarterlyGrowth": 0.758,
+    "revenueGrowth": 0.071,
+    "returnOnEquity": 0.29018998,
+    "longName": "Target Corporation",
+    "sector": "Consumer Defensive",
+    "industry": "Discount Stores",
+    "longBusinessSummary": "Target Corporation operates as a general merchandise retailer in the United States. It offers apparel for women, men, young adults, kids, toddlers, and babies, as well as jewelry, accessories, and shoes; and beauty products, such as skin and bath care, cosmetics, hair care, oral care, deodorant, and shaving products. The company also provides food and beverage products comprising dry and perishable grocery, including snacks, candy, beverages, deli, bakery, meat, produce, and food service; electronics which includes video games and consoles, toys, sporting goods, entertainment, and luggage; bed and bath, home décor, school/office supplies, storage, small appliances, kitchenware, greeting cards, party supplies, furniture, lighting, home improvement, and seasonal merchandise; and household essentials, such as household cleaning, paper products, over-the-counter healthcare, vitamins and supplements, baby gear, and pet supplies. In addition, it sells merchandise through periodic design and creative partnerships, and shop-in-shop experience; and in-store amenities. The company sells its products through its stores; and digital channels, including Target.com. Target Corporation was incorporated in 1902 and is headquartered in Minneapolis, Minnesota.",
+    "trailingPE": 15.891264,
+    "forwardPE": 17.489792,
+    "trailingEps": 10.76,
+    "forwardEps": 9.77656,
+    "debtToEquity": 104.361,
+    "heldPercentInstitutions": 0.89965,
+    "targetMeanPrice": 172.54286,
+    "shortPercentOfFloat": 0.0367,
+    "sharesShort": 16571256,
+    "shortRatio": 4.35,
+    "earningsTimestamp": 1795008600,
+    "earningsTimestampStart": 1804080600,
+    "earningsTimestampEnd": 1804080600,
     "isEarningsDateEstimate": true
    }
   },
@@ -2884,6 +3038,35 @@
     "earningsTimestamp": 1793653200,
     "earningsTimestampStart": 1802379600,
     "earningsTimestampEnd": 1802379600,
+    "isEarningsDateEstimate": false
+   }
+  },
+  "VTRS": {
+   "fetched": "2026-12-01",
+   "next_report": "2027-02-25",
+   "info": {
+    "marketCap": 23204245504,
+    "sharesOutstanding": 1146454729,
+    "currentPrice": 20.24,
+    "regularMarketPrice": 20.24,
+    "revenueGrowth": -0.003,
+    "returnOnEquity": -0.04206,
+    "longName": "Viatris Inc.",
+    "sector": "Healthcare",
+    "industry": "Drug Manufacturers - Specialty & Generic",
+    "longBusinessSummary": "Viatris Inc., together with its subsidiaries, operates as a healthcare company in North America, Europe, China, Taiwan, Hong Kong, Japan, Australia, New Zealand, rest of Asia, Africa, Latin America, and the Middle East. It operates in four segments: Developed Markets, Greater China, JANZ, and Emerging Markets. The company offers prescription brand drugs, generic drugs, complex generic drugs, and biosimilars. It also provides drugs in various therapeutic areas covering various noncommunicable and infectious diseases, including cardiovascular, CNS and anesthesia, dermatology, diabetes and metabolism, eye care, gastroenterology, immunology, oncology, and respiratory and allergy, as well as support services, such as diagnostic clinics, educational seminars, and digital tools to help patients better manage their health. In addition, the company offers medicines in the form of oral solid doses, injectables, and complex dosage forms to retail and pharmacy establishments, wholesalers and distributors, payers, insurers and governments, and institutions. It distributes its products through pharmaceutical wholesalers/distributors, pharmaceutical retailers, institutional pharmacies, mail-order and e-commerce pharmacies, and specialty pharmacies under the Lyrica, Lipitor, Celebrex, Viagra, Creon, Influvac, Wixela Inhub, EpiPen Auto-Injector, Fraxiparine, Yupelri, Norvasc, Amitiza, Effexor, Lipacreon, Zoloft, Xalabrands, Dymista, Xanax, and Breyna brands. The company has collaboration agreements with Mapi Pharma Ltd. to develop and commercialize long-acting glatiramer acetate depot products and additional products; Revance Therapeutics, Inc. to develop, manufacture, and commercialize a biosimilar to the branded biologic product, BOTOX; and Theravance Biopharma, Inc. to develop and commercialize revefenacin. Viatris Inc. was founded in 1961 and is headquartered in Canonsburg, Pennsylvania.",
+    "forwardPE": 7.0833626,
+    "trailingEps": -0.53,
+    "forwardEps": 2.8574,
+    "debtToEquity": 99.224,
+    "heldPercentInstitutions": 0.92686,
+    "targetMeanPrice": 21.90909,
+    "shortPercentOfFloat": 0.0251,
+    "sharesShort": 28673557,
+    "shortRatio": 3.06,
+    "earningsTimestamp": 1793885400,
+    "earningsTimestampStart": 1803562200,
+    "earningsTimestampEnd": 1803562200,
     "isEarningsDateEstimate": false
    }
   },

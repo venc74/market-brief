@@ -1748,10 +1748,10 @@
    "ah_volume": 137239.0,
    "neglect": true,
    "ret63_pct": 17.4,
-   "open_gap_pct": null,
-   "close_pct": null,
-   "high_pct": null,
-   "resolved_on": null
+   "open_gap_pct": 0.79,
+   "close_pct": 1.71,
+   "high_pct": 2.43,
+   "resolved_on": "2026-12-01"
   }
  ]
 }

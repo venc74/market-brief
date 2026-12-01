@@ -1,5 +1,5 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "rows": [
   {
    "ticker": "CBSH",
@@ -8,8 +8,8 @@
    "ratio": "5%",
    "split_type": null,
    "date_human": "Dec 01, 2026",
-   "price": 54.16,
-   "market_cap": 7666708954.800167
+   "price": 51.17,
+   "market_cap": 7243656787.285595
   }
  ],
  "horizon": [
@@ -62,14 +62,6 @@
    "date_human": "Nov 30, 2026"
   },
   {
-   "ticker": "PBK",
-   "company": "PowerBank Corporation",
-   "date": "2026-11-30",
-   "ratio": "1:20",
-   "split_type": "reverse",
-   "date_human": "Nov 30, 2026"
-  },
-  {
    "ticker": "LAB",
    "company": "Standard BioTools Inc.",
    "date": "2026-11-30",
@@ -102,6 +94,78 @@
    "date_human": "Dec 01, 2026"
   },
   {
+   "ticker": "CRIS",
+   "company": "Curis, Inc.",
+   "date": "2026-12-01",
+   "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Dec 01, 2026"
+  },
+  {
+   "ticker": "HXHX",
+   "company": "Haoxin Holdings Limited",
+   "date": "2026-12-01",
+   "ratio": "1:18",
+   "split_type": "reverse",
+   "date_human": "Dec 01, 2026"
+  },
+  {
+   "ticker": "TRUG",
+   "company": "TruGolf Holdings, Inc.",
+   "date": "2026-12-01",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Dec 01, 2026"
+  },
+  {
+   "ticker": "VIVK",
+   "company": "Vivakor, Inc.",
+   "date": "2026-12-01",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Dec 01, 2026"
+  },
+  {
+   "ticker": "CLSX",
+   "company": "Investment Managers Series Trust II Tradr 2X Long CLSK Daily E",
+   "date": "2026-12-02",
+   "ratio": "1:14",
+   "split_type": "reverse",
+   "date_human": "Dec 02, 2026"
+  },
+  {
+   "ticker": "FLYT",
+   "company": "Investment Managers Series Trust II Tradr 2X Long FLY Daily ET",
+   "date": "2026-12-02",
+   "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Dec 02, 2026"
+  },
+  {
+   "ticker": "IREX",
+   "company": "Investment Managers Series Trust II Tradr 2X Long IREN Daily E",
+   "date": "2026-12-02",
+   "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Dec 02, 2026"
+  },
+  {
+   "ticker": "OPEX",
+   "company": "Investment Managers Series Trust II Tradr 2X Long OPEN Daily E",
+   "date": "2026-12-02",
+   "ratio": "1:14",
+   "split_type": "reverse",
+   "date_human": "Dec 02, 2026"
+  },
+  {
+   "ticker": "QNTU",
+   "company": "Investment Managers Series Trust II Tradr 2X Long QNT Daily ET",
+   "date": "2026-12-02",
+   "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Dec 02, 2026"
+  },
+  {
    "ticker": "LARK",
    "company": "Landmark Bancorp Inc.",
    "date": "2026-12-02",
@@ -114,6 +178,22 @@
    "company": "Theriva Biologics, Inc.",
    "date": "2026-12-02",
    "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Dec 02, 2026"
+  },
+  {
+   "ticker": "APLX",
+   "company": "Tradr 2X Long APLD Daily ETF",
+   "date": "2026-12-02",
+   "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Dec 02, 2026"
+  },
+  {
+   "ticker": "ASTX",
+   "company": "Tradr 2X Long ASTS Daily ETF",
+   "date": "2026-12-02",
+   "ratio": "1:12",
    "split_type": "reverse",
    "date_human": "Dec 02, 2026"
   },
@@ -225,10 +305,10 @@
  "diag": {
   "source": "nasdaq",
   "errors": [],
-  "source_rows": 26,
+  "source_rows": 36,
   "horizon_from": "2026-11-30",
   "horizon_to": "2026-12-09",
-  "in_week": 13,
+  "in_week": 23,
   "dropped_price": [
    "BFRG",
    "CHAI",
@@ -236,16 +316,27 @@
    "GDHG",
    "MTEN",
    "NIVF",
-   "PBK",
-   "LAB",
    "VBIO",
    "WHLR",
+   "CRIS",
+   "HXHX",
+   "TRUG",
+   "VIVK",
    "TOVX"
   ],
   "dropped_cap": [
+   "LAB",
    "LARK"
   ],
-  "dropped_no_data": [],
+  "dropped_no_data": [
+   "CLSX",
+   "FLYT",
+   "IREX",
+   "OPEX",
+   "QNTU",
+   "APLX",
+   "ASTX"
+  ],
   "passed": 1,
   "state": "ok"
  }

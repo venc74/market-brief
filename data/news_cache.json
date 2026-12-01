@@ -1,204 +1,160 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "news": [
   {
-   "headline": "Saudi Arabia intercepts missiles as Houthis claim attacks on Riyadh airport, energy sites - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Saudi Arabia intercepts missiles as Houthis claim attacks on Riyadh airport, energy sites - Reuters Saudi Arabia intercepts missiles as Houthis claim attacks on Riyadh airport, energy sites Reuters Pakistan will send troops to Saudi Arabia to strengthen defenses after Houthi attacks - AP News Pakistan will send troops to Saudi Arabia to strengthen defenses after Houthi attacks AP News Pakistan and Turkey pledge to support Saudi Arabia against Houthi attacks under defense pact - AP News Pakistan and Turkey pledge to support Saudi Arabia against Houthi attacks under defense pact AP News Yemen's Houthis say they attacked Saudi Arabia's Jeddah port - Reuters Yemen's Houthis say they attacked Saudi Arabia's Jeddah port Reuters Pakistan deploys troops in Saudi Arabia, army says - Reuters Pakistan deploys troops in Saudi Arabia, army says Reuters",
-   "published": "2026-11-28T22:43Z",
-   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdFJJZFV6OVpvVUVSUTJKRkYySFFhV3VQU3FsNGtBQVF3NG5LMUlfS0VPMXl1d2U1eU9uN1lMclhvVlozWjl1bkNiY3UxQ1ZOT2l0ZzJMS1pEOWFUay1jbEdOUFdVaWZFSFZCTkFYd20yMVRSdDZMZVpXcXRDYkpLaFhqZGoyMHhyUHB3Q0FQOS1qeTYxSzU0M1ZqNlBNREhJSzNUQVA2UUZPWU1OWmRyeG5VNFdCLVJkN0dhbG9JTEZXR0lYV29Zd253?oc=5",
-   "also": [
-    {
-     "source": "Reuters Business",
-     "headline": "Yemen's Houthis say they attacked Saudi Arabia's Jeddah port - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOTlZHa0o4YTdXZkgwYlJwQ2lmQ3ZvQ3FGOHZxcVZ5T281WGl5YUI1RE83NExhSmxEOVM2UEpjakoxWDhhMkdFY205VjNycnZuSGVKTlhJcjFsTXpvblVWRnJVVmF0ankyQXFQY0NiNU13aVU1cks5WFZNS2x4clpxZ1VzRmVuWVhUSElHT1JqZV94MjMwcGpwaF9QamRXRWtKRE41T19yQnVRZzVsR292NUZTbFl0NjNsMzItS0N0QWlVQUoxc3dJeFJRSQ?oc=5"
-    },
-    {
-     "source": "Reuters Business",
-     "headline": "Pakistan deploys troops in Saudi Arabia, army says - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNd3Z0bW5iUVByZVRfSHNfMU9MOEVWX09fU2w3akw1LV9fYWlib1ZGa21ka0pEbXlPcHdpSlFabS0tc1NYVUtoYUdObWRiYUJ3NjRueWpEVEV5SnBzZFNBT0lENzRTWWhrUHVkTVp0S3gyNmpjY3p2bTdMMGh6V0NrZGFNckZzSnpTNkVEQmR3OURaOFBQUTNWSVQ1TEx2QzlvMExJ?oc=5"
-    },
-    {
-     "source": "AP Business",
-     "headline": "Pakistan will send troops to Saudi Arabia to strengthen defenses after Houthi attacks - AP News",
-     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOMFBIS1BJX2RQNUdTMTF3c3pzcGhzMHl1VWZ1Z0NXNVdKa2ZnMHlWVXd0bUpoU1VWSFE2UUZoRl84MHRLXzY2ckh5WURmVXhFM1FfV2VlcENXS3ZqZlFhd3FkbFNtOHpSZGNOT05PNW80UzRwUlIzbzdKSWdVa1FUc1BHTmhLb2hiRFJFWDhya05wMVhFLVQxM2tFR0xBUQ?oc=5"
-    },
-    {
-     "source": "AP Business",
-     "headline": "Pakistan and Turkey pledge to support Saudi Arabia against Houthi attacks under defense pact - AP News",
-     "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWWNfVjBoUnQyN3lnTjdDVXdrSFZRaDFTYU9xQzk4ZkZtbE9nLUNxUUhJczE0aTVHRVliZ3Zlal9VanlaTWEyYmt0b2ZfcFlKV1c4SXVxLVE5SXRQaHl4bGJpcnpKWDJRWGVtZXRJOGVkMlIzR3I1TEVieldaZUNXSGdnT2ZxTXpfMkZoWWpycGZSZzRiQjhnN0dxd29Hc1lOZWpjMXppMXlDU3BhWkE?oc=5"
-    }
-   ],
-   "ours": [],
-   "translation_note": "преводът е пропуснат — несъответствие (липсва: HOUTHIS, RIYADH)",
-   "translation_rejected": "Саудитска Арабия прихваща ракети, докато хутите претендират за атаки срещу летището в Риад и енергийни обекти"
-  },
-  {
-   "headline": "Third tanker hits naval mine in Strait of Hormuz, IRGC claims",
+   "headline": "China restricts exports of humanoid robots — and underlying tech",
    "source": "CNBC",
    "why": "",
-   "source_text": "Third tanker hits naval mine in Strait of Hormuz, IRGC claims Iran's Revolutionary Guard said a third tanker struck a naval mine in the Strait of Hormuz, as shipping traffic remained below prewar levels. US strikes a merchant ship trying to breach its blockade of Iranian ports, military says - AP News US strikes a merchant ship trying to breach its blockade of Iranian ports, military says AP News US disables ship trying to leave Iran, as Tehran vows to confront blockade - Reuters US disables ship trying to leave Iran, as Tehran vows to confront blockade Reuters US military says it has disabled another ship trying to breach its blockade, and other Mideast news - AP News US military says it has disabled another ship trying to breach its blockade, and other Mideast news AP News",
-   "published": "2026-11-30T02:34Z",
-   "link": "https://www.cnbc.com/2026/11/30/us-iran-war-trump-hormuz-tanker-mine-irgc.html",
-   "also": [
-    {
-     "source": "Reuters Business",
-     "headline": "US disables ship trying to leave Iran, as Tehran vows to confront blockade - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPbzhtZElCdnJJN0hCYkdsQ1lTWHc5UDRtNGE4cF9sWE14dlpacmk2blU5cXJMTHp0MGNaMElaQzdSem91dXNpNVRtd1k4ekZza09jVEpubTh3cjlpbE9CNWdMSU1seV9vNDFEeGQ1aDZBY1J1R0JoNVdlcjJaQnlWcU5Ib3ZISHVmNHA4eklQclI2WDIzR0VtNVp0NEJjaDZfcTlKNHRNbW54bGF2TExrR1NaSFJvLUxRcnc?oc=5"
-    },
-    {
-     "source": "AP Business",
-     "headline": "US strikes a merchant ship trying to breach its blockade of Iranian ports, military says - AP News",
-     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVTZNR0tfZHB4Qm11eFRLSFJNQjZNejlab0p2TVUzdjBwR1Bsby0xbkZXNVdGbGlBSmJVWGRrVFRhaDVmcW9OTllRcHdYa2VOUjczdkdlQmFGZFZsMm9iUlVKcDZsZkZUYVVFLWFucUlzTnhPYUFpNXlESWd0cDJHbjlMVjlpdVhEX21fSGZLZzlmYks4a21YRUpJSnhDYVFNNlR1MVVld3o?oc=5"
-    },
-    {
-     "source": "AP Business",
-     "headline": "US military says it has disabled another ship trying to breach its blockade, and other Mideast news - AP News",
-     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOVlJjWkszRWtsblptbVZSdklWc0pQeTZOOTYxLWhJS3o2eC02YTJjc0MxQkZDbk5iU1FSSklIT3k4YzVzenBQTzhpZ1pXWTJ2aTNtOTY1S1FyeWhhdjdwTnE2RENkSDN1Q3AyZHlzUlAzckJvNkxUYU5lLTdkZ1pDN0tiM3ZhYjEzZ1dzY09Od1U3ZkZXck5ndHE1SkdCbVJWRGc?oc=5"
-    }
-   ],
+   "source_text": "China restricts exports of humanoid robots — and underlying tech The export controls focus on the most powerful robots, and are China's latest measures aimed at restricting the country's tech from going overseas.",
+   "published": "2026-12-01T02:56Z",
+   "link": "https://www.cnbc.com/2026/12/01/china-humanoid-robot-export-controls.html",
    "ours": [],
-   "headline_bg": "Трети танкер удря морска мина в Ормузкия проток, твърди IRGC"
+   "headline_bg": "Китай ограничава износа на хуманоидни роботи — и свързаните технологии"
   },
   {
-   "headline": "OPEC+ fails to make progress on key 2027 decisions as rifts emerge",
+   "headline": "U.S. warns new Chinese rules pose 'heightened risks' for businesses",
    "source": "CNBC",
    "why": "",
-   "source_text": "OPEC+ fails to make progress on key 2027 decisions as rifts emerge The Iran war and disagreements over production capacity threaten another difficult year for OPEC+, as the rival U.S. continues to gain market share. Major OPEC+ members end meeting without disclosing 2027 production targets - AP News Major OPEC+ members end meeting without disclosing 2027 production targets AP News OPEC+ fails to make progress on key 2027 decisions as rifts emerge - Reuters OPEC+ fails to make progress on key 2027 decisions as rifts emerge Reuters",
-   "published": "2026-11-29T20:09Z",
-   "link": "https://www.cnbc.com/2026/11/29/opec-oil-output-iran-war.html",
+   "source_text": "U.S. warns new Chinese rules pose 'heightened risks' for businesses The warning came a day before scheduled testimony from Nvidia CEO Jensen Huang, whose recent turmoil has raised concerns about U.S. AI chip diversion to China. US warns American companies of ‘heightened’ business risks in China Washington says Beijing’s rules around supply chains and compliance with foreign laws ‘fundamentally altered the landscape’ Trump administration issues new warning to US companies about risks in China - AP News Trump administration issues new warning to US companies about risks in China AP News US issues advisory saying China is riskier for business - Reuters US issues advisory saying China is riskier for business Reuters",
+   "published": "2026-11-30T22:02Z",
+   "link": "https://www.cnbc.com/2026/11/30/trump-china-business-risks-nvidia.html",
    "also": [
     {
      "source": "Reuters Business",
-     "headline": "OPEC+ fails to make progress on key 2027 decisions as rifts emerge - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNLVd0djVRVUhUenVMUUhzbUtiV1JDbEozenJyMTNwUHRuMFdQdi16bGVrT0Y4SFN2UmFIcG1YSC0tYWRTVWdKLThRUUY3dGFHano0XzlLeUNmelIxS0pGR0xHdVpKVXIwTVNPdTByQ3M5MjFGMDV2VngySXJzM3ZoTG1tOWFaeDdyRTJJcUtHMUxHNFNvcVhqa2hxZHZtaUNsZWRRcFRlbTlMVVgtUEQ5Sm9xRHpCYl92Ync?oc=5"
+     "headline": "US issues advisory saying China is riskier for business - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQU3BRc1Y5RG9TNHZ3bG1IMURGRnJVQVB2UWllX3JWeE9XUzNBTkFlakEwZUhzbmw2M294d280azF1TW41XzFlQnVKMUtMenlvOU9NZUIxTG1QTmFGSWxXbEZVdGhRY0JLenFtbVJzRDY5Zkh2UzJMMThtRGxUeXF2YnRWMVljaGJXRVVzVmxaTFZtTFZ6U002Rg?oc=5"
     },
     {
      "source": "AP Business",
-     "headline": "Major OPEC+ members end meeting without disclosing 2027 production targets - AP News",
-     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOc3djRjhuU192NkxUZnpVb1A5d0JocEdOU19rd3F1ZVpLYmpQWGQ3bTgxeTRVbmNqdlZsdWNYdkNVMDE1bUNseGVpYmt4cVhfRjBma2NfRVg1RjJhZUNmVUJjQzhsaWs0N1hJX1NONWhleW5TVzM2MlkydWxucnYtUzY1bDcydXpOVXh1UF9NTjRpaUZHYVVtN3ZyRkc?oc=5"
+     "headline": "Trump administration issues new warning to US companies about risks in China - AP News",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNcHdKRmdlVEVKMWxZN1dZLUxobW03VVFlb1dsaUI2a2M3eDlOWm9KTlBEdmF4c3ZzM0hFeGVoYU5HMW05N0RYV3ZsNUdCUTlORnNOOGh5bHFTQUtTaXM2OHNsZmtpdGZVeXpvUjIyc1dvR0RNM2FNUFY2WWt5QlpiSzVUTGRVOUV1?oc=5"
+    },
+    {
+     "source": "Financial Times",
+     "headline": "US warns American companies of ‘heightened’ business risks in China",
+     "link": "https://www.ft.com/content/152cfafc-4f9e-4641-936b-a39d26db8a64?syn-25a6b1a6=1"
     }
    ],
    "ours": [],
-   "headline_bg": "OPEC+ не постига напредък по ключови решения за 2027 г., докато се появяват разногласия"
+   "headline_bg": "САЩ предупреждава, че новите китайски правила крият „повишени рискове\" за бизнеса"
   },
   {
-   "headline": "United Fidelity Bank shut in biggest US bank failure in 2 years, First Citizens buys assets - Reuters",
-   "source": "Reuters Business",
+   "headline": "Nvidia names new compliance chief role reporting to Jensen Huang",
+   "source": "CNBC",
    "why": "",
-   "source_text": "United Fidelity Bank shut in biggest US bank failure in 2 years, First Citizens buys assets - Reuters United Fidelity Bank shut in biggest US bank failure in 2 years, First Citizens buys assets Reuters United Fidelity Bank seized in biggest US bank failure since 2024 - AP News United Fidelity Bank seized in biggest US bank failure since 2024 AP News United Fidelity Bank seized in biggest U.S. bank failure since 2024 The Federal Deposit Insurance Corp. said First Citizens Bank would take over all deposits and assets of Evansville, Indiana-based United Fidelity.",
-   "published": "2026-11-28T04:01Z",
-   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNaTNrOUM2bGxPN1JCeFAyRWhrUlJoQWN3TThQTERfMGp5ZGRXNTRWR3paSlp0NHludEZZN3ZrV0hSeFYtcUNCQlFTSlFPbWVZYTNSdUpDbzYtUXQ4OXFEdFhxeG80THotOF80X0lPNmlyRGhzVnhBMWMwZkU1WXNKa2VJOV9SZUlHUTh0WEJTdUdWNVl3czFab2h0UWV6dGVyMjNYLVdjOWZDNzZuYlJ6YjE3VF9sODRyQk5ndlJNem5xeW5SM3loRV9pcmFDYm9OUFg4R29MS0pIcTZRcURZajE5UVVQdmpP?oc=5",
+   "source_text": "Nvidia names new compliance chief role reporting to Jensen Huang Nvidia said its new chief compliance officer will report directly to CEO Jensen Huang as the chipmaker strengthens oversight of export control. Wanted: Nvidia compliance officer willing to stand up to the boss - Reuters Wanted: Nvidia compliance officer willing to stand up to the boss Reuters Nvidia launches new measures to better comply with US export controls The tech giant has created three senior roles to improve its image in Washington and fend off scrutiny of its export practices Nvidia CEO Jensen Huang's congressional interview to be under oath - Reuters Nvidia CEO Jensen Huang's congressional interview to be under oath Reuters",
+   "published": "2026-12-01T02:39Z",
+   "link": "https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-new-compliance-chief.html",
    "also": [
     {
-     "source": "AP Business",
-     "headline": "United Fidelity Bank seized in biggest US bank failure since 2024 - AP News",
-     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPX2pZYW5SNHFKVlA5a2d4Zk43aUlWZjQ3OXN3YTV3bUxLRy1iT3NfYlRVN3dKZkM2aC0yR1lqRVZCTGdsbXpSQ1lvRk92LWRRWTFqM1JkSy0zSmJtZ0dPNGFuQzBYNFdZc3hKeWdISlhCcXdoNDRfbDZaOGxQLXdRUUdSQ2pLdEE?oc=5"
+     "source": "Reuters Business",
+     "headline": "Nvidia CEO Jensen Huang's congressional interview to be under oath - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeVlPQXdZeFdrQkRZcWl4dXEtd01henFXamZRbXRmSUxiZU5MQVd2NWt3b0ZWR0l3WnU4c1E2cGpUOXhFMV9XamNlUU9OQmNYM3B0Ti1KWEJaZHJ2ZTVFdVZubFZWclBwUFp3R3JJNnMxUVJLSXJHdmFidnY1cDVWbmVIYk83TmF6dGpGak9ZXzhUTmN1MmZPUGlzLWFMMVIyTTJVR081Y2VkZUk?oc=5"
+    },
+    {
+     "source": "Financial Times",
+     "headline": "Nvidia launches new measures to better comply with US export controls",
+     "link": "https://www.ft.com/content/694649bf-6a63-4159-8aa4-51f06c3c5054?syn-25a6b1a6=1"
+    },
+    {
+     "source": "Reuters World",
+     "headline": "Wanted: Nvidia compliance officer willing to stand up to the boss - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZXZMVThOUTBuendHSFM0TFluR29YdU5Zb18tZThvakVhZjlrX1AwMTF1Qmtoc09EbXFqSHNsOENNLU1SV0w1TzVGY0cyRzVJRzJha0gxOFhzVmM0NFRnaVV0bHIyRC1ERW5DR1NNSjFfRExwcWtYT1VQVzVqMEw2U0V0WExJdEtkS3V5bEZSVmxxRWdlMkhVOFlndWhlSFlPUi1Bcg?oc=5"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Nvidia назначава нов директор по съответствието, отчитащ се пред Jensen Huang"
+  },
+  {
+   "headline": "Iran-backed Houthis fire cruise missiles toward Riyadh, Saudi-led coalition says, as fighting escalates",
+   "source": "CNBC",
+   "why": "",
+   "source_text": "Iran-backed Houthis fire cruise missiles toward Riyadh, Saudi-led coalition says, as fighting escalates The war, initiated by the U.S. and Israel against Iran in late February, has drawn Gulf states into the broadening conflict, disrupting global energy supplies.",
+   "published": "2026-12-01T04:06Z",
+   "link": "https://www.cnbc.com/2026/12/01/iran-trump-war-hormuz-oil-.html",
+   "ours": [],
+   "headline_bg": "Подкрепяните от Иран Houthis изстрелват крилати ракети към Рияд, съобщава коалицията, водена от Саудитска Арабия, докато боевете ескалират"
+  },
+  {
+   "headline": "Oil edges higher as Mideast disruptions counter supply glut concern - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "Oil edges higher as Mideast disruptions counter supply glut concern - Reuters Oil edges higher as Mideast disruptions counter supply glut concern Reuters",
+   "published": "2026-12-01T01:45Z",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZ1pjbVE1Uk82SDN1by1Iamp2U0JmR0lXb0lDRkpuQnVjSzljeVlhNF9mYVZFSFFaOEI4Q0NlWDRyM0xBVVc5eGtVblA0bkhndUk5YThtZHdTSTcyMW1oTVQ0WXhyTWU1RG9nd0REd3diQmxTcFhDOGs0Y1hMVVRRUDNSQjIxSlhXWEZ0QkFoUEQzN3dRS2N1eHY4cVN0Z1VEaU1yeDNZNlhfZjFQcmhnbG1Pd0UyT28?oc=5",
+   "ours": [],
+   "headline_bg": "Петролът се покачва леко, тъй като сътресенията на Близкия изток противодействат на опасенията от свръхпредлагане"
+  },
+  {
+   "headline": "Saudi Energy Minister says OPEC is not breaking up after report Iraq is considering leaving",
+   "source": "CNBC",
+   "why": "",
+   "source_text": "Saudi Energy Minister says OPEC is not breaking up after report Iraq is considering leaving There have been growing questions about OPEC's stability and cohesion after the United Arab Emirates, previously a core member, exited the group in May.",
+   "published": "2026-11-30T19:55Z",
+   "link": "https://www.cnbc.com/2026/11/30/opec-iraq-membership-saudi-energy-minister.html",
+   "ours": [],
+   "headline_bg": "Енергийният министър на Саудитска Арабия заявява, че OPEC не се разпада, след доклади, че Ирак обмисля излизане"
+  },
+  {
+   "headline": "Dollar hovers near 20-month high ahead of US labour data - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "Dollar hovers near 20-month high ahead of US labour data - Reuters Dollar hovers near 20-month high ahead of US labour data Reuters",
+   "published": "2026-12-01T01:19Z",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSUNCeUZnVGFuazVuRWhuVy02aC1rWXV4Q1FidmdQS1pWdTNTU3RqQ21xcEZVdFZST3pVWXctWFI5aTB0YkREbDl2aGtXdXpBb3FkQmxXRHNXSWhIRk9wOUJvTTBSa3NOUURjemlITmFhWnRhbktBa2tkWUVQR2NPcms5RmhxVEVDazdoTHBaUVpjTjhtRm9xSnBVZ2VGXy04MDR5TA?oc=5",
+   "ours": [],
+   "headline_bg": "Доларът се задържа близо до 20-месечен връх преди данните за пазара на труда в САЩ"
+  },
+  {
+   "headline": "Trump family’s WLFI token sinks to record low amid scrutiny of financing",
+   "source": "Financial Times",
+   "why": "",
+   "source_text": "Trump family’s WLFI token sinks to record low amid scrutiny of financing Cryptocurrency issued by World Liberty Financial has plunged 69% over past week as venture sold other tokens to pay down debt As Trump-linked crypto token plummets, investor losses hit $1.8 billion - Reuters As Trump-linked crypto token plummets, investor losses hit $1.8 billion Reuters Trump-backed World Liberty had a $105 million crypto pool that now leaves lenders with almost nothing Lenders had less than $10 available to withdraw from a $105 million USD1 pool after World Liberty Financial’s WLFI token tumbled more than 50%.",
+   "published": "2026-11-30T14:53Z",
+   "link": "https://www.ft.com/content/e88ef6dd-2cfe-425e-9e27-e8927443e031?syn-25a6b1a6=1",
+   "also": [
+    {
+     "source": "Reuters Business",
+     "headline": "As Trump-linked crypto token plummets, investor losses hit $1.8 billion - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQa0ljMThua3Q2SWM1WmNXTjlfSVB3WHFaMmJVSl9sYzd4ajVCSzRGYTFwMjF5VnJSM1RoYWw0S19CSzlRZnNRMnBLUWtRLVlldmRNVTUxNThzcW5lZXo5Vmo3U0xLa0JpaWwtcVpYUzN0RzBSMWdmSE1DckNBOFhKaFNmRUFCcERxdTh5UmNjSm9tOWw3NVg4VGhuRFZqRUNlenc0cDV3TVVMYzdvMWlPUE1NZ3I1THlaNXc?oc=5"
     },
     {
      "source": "CNBC",
-     "headline": "United Fidelity Bank seized in biggest U.S. bank failure since 2024",
-     "link": "https://www.cnbc.com/2026/11/28/united-fidelity-bank-seized-in-biggest-us-bank-failure-since-2024.html"
+     "headline": "Trump-backed World Liberty had a $105 million crypto pool that now leaves lenders with almost nothing",
+     "link": "https://www.cnbc.com/2026/11/30/world-liberty-crypto-pool-lender-withdrawal-crunch.html"
     }
    ],
    "ours": [],
-   "headline_bg": "United Fidelity Bank е затворена при най-голямото банково фалиране в САЩ от 2 години, First Citizens купува активите"
-  },
-  {
-   "headline": "Gold poised for third monthly decline as focus shifts to US jobs data - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Gold poised for third monthly decline as focus shifts to US jobs data - Reuters Gold poised for third monthly decline as focus shifts to US jobs data Reuters",
-   "published": "2026-11-30T03:50Z",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWVpmdHYtYURmSG1wWUlZNGJCbzh3a3ZwSXlrSzlVRlpRRng4R2lxcURUNmVRdG9Gb3U2Tng3RFVmakFIODkyelFoQ2U3aHhGTHo2YnVQV3QyV3A2OVZ6OHNzRmQ1RExUVTJWelJGbkhHaVdwVzI2NFRhUkNrUEVJeTJPMEdzMjQwQkxsVElOazBZTGFydEJKbi1iQW1QTm1FVjJEdFB1YmVETEE?oc=5",
-   "ours": [],
-   "headline_bg": "Златото е на път към трети пореден месечен спад, тъй като вниманието се насочва към данните за работни места в САЩ"
-  },
-  {
-   "headline": "China's factory activity contracts for a second month in November as economy falters",
-   "source": "CNBC",
-   "why": "",
-   "source_text": "China's factory activity contracts for a second month in November as economy falters China's factory activity contracted for a second straight month in November, as weak domestic demand and elevated production costs weighed on manufacturers. China's factory sector stays in reverse, contracts for fourth time in five months - Reuters China's factory sector stays in reverse, contracts for fourth time in five months Reuters",
-   "published": "2026-11-30T02:47Z",
-   "link": "https://www.cnbc.com/2026/11/30/china-economy-pmi-october-.html",
-   "also": [
-    {
-     "source": "Reuters Business",
-     "headline": "China's factory sector stays in reverse, contracts for fourth time in five months - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVXFpSy1QczVpei1MQXNXYVpSNzF4anpXVTh5SkhwcFo2QVh1VDdDVThaS0RHdHVHcDBoRG9RZDBad1B4eHVXR1ltbHNwZm1adEdPNElFUVpFd3BzYXJORkxIQ1R5LXFzT2hhclNRa3Vtd2FfRWRVeUQtVlRQelljODl0N284OWFObUxTaFlWa2E2VS1hZnR2QUNYZUhtenFJQnRZ?oc=5"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Фабричната активност в Китай се свива втори пореден месец през ноември, тъй като икономиката отслабва"
-  },
-  {
-   "headline": "BOJ chief signals strong chance of December rate hike - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "BOJ chief signals strong chance of December rate hike - Reuters BOJ chief signals strong chance of December rate hike Reuters BOJ likely to raise rates in December, may reach 2.25% next year, Maeda says - Reuters BOJ likely to raise rates in December, may reach 2.25% next year, Maeda says Reuters Bank of Japan flags monthly core inflation could exceed 3% in 2027 Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation.",
-   "published": "2026-11-30T01:26Z",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSjhTY21VMDNRY3c3N2NlZGZRMkZ5UW0weldRM2g3Ukt0YjVEV2RDdFFiV3hFa0FSRC0tWTJMX1pLYVlIcEtxMjVYdG53MTBOaUM5bUhmV3NNbENUZGxCOEtFNl9nS2pRekpNdnJnT2I3R0RSdmhlT05wVDN3TUdJMGNncTVha3B2eHl1bk9Kd0NjZkNNc2gyUnRXLW16NGdrbEJxU3dfNEpNVzh4VGRoOTNnb2N5WDFYbGN3?oc=5",
-   "also": [
-    {
-     "source": "Reuters Business",
-     "headline": "BOJ likely to raise rates in December, may reach 2.25% next year, Maeda says - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMU5fM1QtNjJheGFlakk3SkhaRTVmSldNcGJsNWRvSWtkcWgwUEVpbWtFQ0FlNGRvRXRZSDN0cVh6SHl4RkVZQTVqTXJCVUlmUkN0NkJCcE5RMDJYb0lPZ1VIN2lQTmU4Ujc0d1lMTzBwME9FdC1hSTc1Z1B4RmRTSUVrVllub3dNUUVRQmJGa2xTeVRpRld4TnBoNVhFTmNSSlg1Sy0yTnRJTkppeHBRRw?oc=5"
-    },
-    {
-     "source": "CNBC",
-     "headline": "Bank of Japan flags monthly core inflation could exceed 3% in 2027",
-     "link": "https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Шефът на BOJ сигнализира за голяма вероятност от повишаване на лихвения процент през декември"
-  },
-  {
-   "headline": "S&P cuts France outlook to negative on budget, politics - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "S&P cuts France outlook to negative on budget, politics - Reuters S&P cuts France outlook to negative on budget, politics Reuters France in technical recession after quarterly revisions - Reuters France in technical recession after quarterly revisions Reuters",
-   "published": "2026-11-27T22:46Z",
-   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSHlHVU5tTTJaQ21PUzY4S1VubHVSYk5rMy1rRFJYbWpKTUNLR0ljaGNMTklRLTVGSC1YN3FLeV9BNFRVbmMzM25jckV0MHJ0ME5GMGxheEwtS2lNWWVTc1lGdkloLURKc2FxWEkwZ3plS0ZFV2hqR09DNEpmeGp0QV85alE0c0xINHV1bTZSUko1UklHZk5DYUtsWmptekpxN3JjakVWeFItNjhMYllSMF96QWVzOU1LeW5JcnNNNkhiYXhpSUE?oc=5",
-   "also": [
-    {
-     "source": "Reuters Business",
-     "headline": "France in technical recession after quarterly revisions - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQTER0b3otWTRCSmNQXzlVUXVMamtxeGxHV3BMQkVoRnBLTkhsYnFIdXdySXRYNUR4RWxBVU82Mk5oVDl1U2lNaTJ3U3FaVnpLUFM2UDZvSU92VERNcVBaOUtpVVpkek9vTFhZWG52TUQxUDNFVWs1UVZJQVpuM05SOGFQN29nblhlb19NeW9KYVM5OWlDV3NycXJkTG9Zc3d1Zm92VGNLaWlCN2It?oc=5"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "S&P понижава перспективата за Франция до негативна заради бюджета и политиката"
+   "headline_bg": "Токенът WLFI на семейство Trump пада до рекордно дъно сред проверката на финансирането"
   }
  ],
  "window": {
-  "since": "2026-11-27T06:30:00+00:00",
-  "hours": 72.06,
-  "day_queries": 6,
+  "since": "2026-11-30T06:30:00+00:00",
+  "hours": 24.07,
+  "day_queries": 0,
   "sources": {
    "Reuters Business": {
-    "count": 152,
-    "oldest": "2026-11-27T08:01Z"
+    "count": 52,
+    "oldest": "2026-11-30T13:01Z"
    },
    "CNBC": {
-    "count": 27,
-    "oldest": "2026-11-27T22:00Z"
+    "count": 29,
+    "oldest": "2026-11-30T11:00Z"
    },
    "Financial Times": {
-    "count": 10,
-    "oldest": "2026-11-29T21:00Z"
+    "count": 12,
+    "oldest": "2026-11-30T14:53Z"
    },
    "AP Business": {
-    "count": 151,
-    "oldest": "2026-11-27T08:00Z"
+    "count": 53,
+    "oldest": "2026-11-30T06:39Z"
    }
   },
   "fetched": {
-   "Reuters Business": 50,
-   "CNBC": 27,
-   "Financial Times": 10,
-   "AP Business": 50
+   "Reuters Business": 52,
+   "CNBC": 29,
+   "Financial Times": 12,
+   "AP Business": 53
   },
   "dead": [],
   "front": {
@@ -206,37 +162,40 @@
    "Reuters World": 50
   },
   "front_dead": [],
-  "pool_total": 340,
-  "pool_used": 300,
+  "pool_total": 146,
+  "pool_used": 100,
   "to_model": {
-   "Reuters Business": 130,
-   "AP Business": 129,
-   "FT World": 2,
-   "CNBC": 27,
    "Reuters World": 3,
-   "Financial Times": 9
+   "FT World": 3,
+   "CNBC": 25,
+   "AP Business": 30,
+   "Financial Times": 11,
+   "Reuters Business": 28
   },
   "themes_in_pool": 12,
   "priority": {
-   "names": 46,
-   "hits": 2,
-   "in_pool": 2,
-   "beyond_limit": 2,
+   "names": 55,
+   "hits": 14,
+   "in_pool": 14,
+   "beyond_limit": 5,
    "tickers": [
-    "AAPL"
+    "AAPL",
+    "ACN",
+    "ANT",
+    "COST",
+    "WTW"
    ]
   }
  },
  "themes": [
   {
-   "key": "Arabia–Saudi",
+   "key": "Trump",
    "names": [
-    "ARABIA",
-    "SAUDI"
+    "TRUMP"
    ],
-   "headline": "Saudi Arabia intercepts missiles as Houthis claim attacks on Riyadh airport, energy sites - Reuters",
-   "source": "Reuters Business",
-   "published": "2026-11-30T05:00Z",
+   "headline": "Trump, Board of Peace officials meet on Gaza plan, says source - Reuters",
+   "source": "Reuters World",
+   "published": "2026-12-01T05:00Z",
    "publishers": [
     "AP",
     "CNBC",
@@ -244,140 +203,172 @@
     "Reuters"
    ],
    "n_publishers": 4,
-   "n_headlines": 8,
+   "n_headlines": 10,
    "front": true,
    "items": [
     {
-     "title": "Pakistan will send troops to Saudi Arabia to strengthen defenses after Houthi attacks - AP News",
-     "source": "AP Business",
-     "published": "2026-11-29T18:58Z"
-    },
-    {
-     "title": "How Saudi Arabia’s dreams came under attack",
+     "title": "Trump is making his tariff wall impossible to dismantle",
      "source": "Financial Times",
-     "published": "2026-11-30T05:00Z"
+     "published": "2026-12-01T05:00Z"
     },
     {
-     "title": "Pakistan and Turkey pledge to support Saudi Arabia against Houthi attacks under defense pact - AP News",
-     "source": "AP Business",
-     "published": "2026-11-27T17:09Z"
+     "title": "Trump media group dumps bitcoin to fund $1bn debt pay-off",
+     "source": "Financial Times",
+     "published": "2026-11-30T23:19Z"
     },
     {
-     "title": "Saudi Arabia intercepts missiles as Houthis claim attacks on Riyadh airport, energy sites - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-11-28T22:43Z"
+     "title": "Trump family’s WLFI token sinks to record low amid scrutiny of financing",
+     "source": "Financial Times",
+     "published": "2026-11-30T14:53Z"
     },
     {
-     "title": "Saudi Arabia shifts Vision 2030 spending amid economic and security pressure",
+     "title": "Trump allies are battling over an ‘extinction-level event’ for U.S. hemp industry",
      "source": "CNBC",
-     "published": "2026-11-28T06:00Z"
+     "published": "2026-11-30T11:00Z"
     },
     {
-     "title": "Yemen's Houthis say they attacked Saudi Arabia's Jeddah port - Reuters",
+     "title": "Melania Trump covers the White House in blooms for Christmas — and there's a hologram tree - AP News",
+     "source": "AP Business",
+     "published": "2026-11-30T23:54Z"
+    },
+    {
+     "title": "Trump to end restrictions on cooperation with Azerbaijan, US official says - Reuters",
      "source": "Reuters Business",
-     "published": "2026-11-29T09:53Z"
+     "published": "2026-11-30T22:36Z"
     },
     {
-     "title": "Pakistan deploys troops in Saudi Arabia, army says - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-11-29T08:59Z"
+     "title": "Trump administration issues new warning to US companies about risks in China - AP News",
+     "source": "AP Business",
+     "published": "2026-11-30T20:42Z"
     },
     {
-     "title": "Panama aligns with Saudi Arabia and US to hold out on global shipping carbon tax",
-     "source": "FT World",
-     "published": "2026-11-30T05:00Z"
+     "title": "Law firm that beat Trump's 'liberation day' tariffs weighs suit against new proposed duties",
+     "source": "CNBC",
+     "published": "2026-11-30T22:00Z"
+    },
+    {
+     "title": "Melania Trump debuts a hologram tree in White House holiday decor - AP News",
+     "source": "AP Business",
+     "published": "2026-11-30T16:59Z"
+    },
+    {
+     "title": "Trump, Board of Peace officials meet on Gaza plan, says source - Reuters",
+     "source": "Reuters World",
+     "published": "2026-11-30T16:34Z"
     }
    ]
   },
   {
-   "key": "Duterte",
+   "key": "Nvidia",
    "names": [
-    "DUTERTE"
+    "NVIDIA"
    ],
-   "headline": "Philippines’ Duterte faces trial on crimes against humanity charges",
+   "headline": "Wanted: Nvidia compliance officer willing to stand up to the boss - Reuters",
+   "source": "Reuters World",
+   "published": "2026-12-01T02:39Z",
+   "publishers": [
+    "AP",
+    "CNBC",
+    "FT",
+    "Reuters"
+   ],
+   "n_publishers": 4,
+   "n_headlines": 10,
+   "front": true,
+   "items": [
+    {
+     "title": "Nvidia names new compliance chief role reporting to Jensen Huang",
+     "source": "CNBC",
+     "published": "2026-12-01T02:39Z"
+    },
+    {
+     "title": "Nvidia launches new measures to better comply with US export controls",
+     "source": "Financial Times",
+     "published": "2026-11-30T17:14Z"
+    },
+    {
+     "title": "CNBC's The China Connection newsletter: World after Nvidia",
+     "source": "CNBC",
+     "published": "2026-11-30T23:00Z"
+    },
+    {
+     "title": "Nvidia CEO Jensen Huang's congressional interview to be under oath - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-11-30T22:17Z"
+    },
+    {
+     "title": "Nvidia and others unveil plans for AI factory build-out in Israel - AP News",
+     "source": "AP Business",
+     "published": "2026-11-30T17:56Z"
+    },
+    {
+     "title": "Nvidia says more than 200,000 GPUs to be deployed at AI sites in Israel by 2030 - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-11-30T17:01Z"
+    },
+    {
+     "title": "Nvidia's rough-and-tumble reputation in Washington won't help it with lawmakers - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-11-30T22:31Z"
+    },
+    {
+     "title": "The Nvidia scandal brings scrutiny of Chinese access to American chip technology - AP News",
+     "source": "AP Business",
+     "published": "2026-11-30T20:55Z"
+    },
+    {
+     "title": "Nvidia puts new compliance chief under CEO Huang, raising governance concerns - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-11-30T23:04Z"
+    },
+    {
+     "title": "Wanted: Nvidia compliance officer willing to stand up to the boss - Reuters",
+     "source": "Reuters World",
+     "published": "2026-11-30T21:17Z"
+    }
+   ]
+  },
+  {
+   "key": "Christmas",
+   "names": [
+    "CHRISTMAS"
+   ],
+   "headline": "A very London Christmas with Alison Loehnis",
    "source": "FT World",
-   "published": "2026-11-30T04:42Z",
+   "published": "2026-12-01T05:00Z",
    "publishers": [
     "AP",
     "FT",
     "Reuters"
    ],
    "n_publishers": 3,
-   "n_headlines": 4,
+   "n_headlines": 5,
    "front": true,
    "items": [
     {
-     "title": "Ex-Philippine leader Duterte faces ICC murder trial - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-11-30T00:02Z"
-    },
-    {
-     "title": "Ex-Philippine President Duterte faces ICC trial over drug war killings as families seek justice - AP News",
+     "title": "Melania Trump covers the White House in blooms for Christmas — and there's a hologram tree - AP News",
      "source": "AP Business",
-     "published": "2026-11-29T06:32Z"
+     "published": "2026-11-30T23:54Z"
     },
     {
-     "title": "Philippines’ Duterte faces trial on crimes against humanity charges",
+     "title": "The elegant Milanese woman’s guide to Christmas",
      "source": "FT World",
-     "published": "2026-11-30T04:42Z"
+     "published": "2026-12-01T05:00Z"
     },
     {
-     "title": "Philippines' VP Duterte to testify in her impeachment trial, lawyer says - Reuters",
+     "title": "A very London Christmas with Alison Loehnis",
+     "source": "FT World",
+     "published": "2026-12-01T05:00Z"
+    },
+    {
+     "title": "Drake’s Junyin Gibson on making ‘a place feel like home’ at Christmas",
+     "source": "FT World",
+     "published": "2026-12-01T05:00Z"
+    },
+    {
+     "title": "German police detain Jordanian student over threat to Trier Christmas market - Reuters",
      "source": "Reuters World",
-     "published": "2026-11-29T12:01Z"
-    }
-   ]
-  },
-  {
-   "key": "Court",
-   "names": [
-    "COURT"
-   ],
-   "headline": "Jordan's Court of Cassation upholds death sentences for perpetrators of deadly church attack - Reuters",
-   "source": "Reuters World",
-   "published": "2026-11-30T01:03Z",
-   "publishers": [
-    "AP",
-    "Reuters"
-   ],
-   "n_publishers": 2,
-   "n_headlines": 7,
-   "front": true,
-   "items": [
-    {
-     "title": "Years after Sandy Hook massacre, US Supreme Court case targets assault weapons ban - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-11-28T14:34Z"
-    },
-    {
-     "title": "Alaska seized his seaplane over some beers. He is asking the US Supreme Court for help - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-11-27T11:14Z"
-    },
-    {
-     "title": "The Supreme Court will decide whether assault weapons bans violate the Second Amendment - AP News",
-     "source": "AP Business",
-     "published": "2026-11-28T16:42Z"
-    },
-    {
-     "title": "PODCAST: AI-savvy shoppers, migrant deaths cloud Spain's vote and Alaska beer row hits Supreme Court - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-11-28T14:47Z"
-    },
-    {
-     "title": "Canada’s Supreme Court largely upholds a Quebec ban on religious symbols for public servants - AP News",
-     "source": "AP Business",
-     "published": "2026-11-27T20:31Z"
-    },
-    {
-     "title": "International Criminal Court meets under cloud of US sanctions - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-11-30T01:03Z"
-    },
-    {
-     "title": "Jordan's Court of Cassation upholds death sentences for perpetrators of deadly church attack - Reuters",
-     "source": "Reuters World",
-     "published": "2026-11-29T17:39Z"
+     "published": "2026-11-30T18:09Z"
     }
    ]
   }
@@ -385,7 +376,7 @@
  "path": "ai",
  "attempts": [
   {
-   "pool": 300,
+   "pool": 100,
    "max_tokens": 3000,
    "result": "ok",
    "kept": 8
