@@ -1752,6 +1752,27 @@
    "close_pct": 1.71,
    "high_pct": 2.43,
    "resolved_on": "2026-12-01"
+  },
+  {
+   "ticker": "VICR",
+   "session": "2026-11-30",
+   "brief_date": "2026-12-02",
+   "source": "preopen",
+   "gap_session": "2026-12-01",
+   "prev_close": 138.35,
+   "pm_price": 162.14,
+   "pm_gap_pct": 17.2,
+   "pm_last_ny": "09:00",
+   "ah_price": null,
+   "ah_gap_pct": null,
+   "ah_bars": null,
+   "ah_volume": null,
+   "neglect": true,
+   "ret63_pct": -26.3,
+   "open_gap_pct": 11.48,
+   "close_pct": 5.93,
+   "high_pct": 16.49,
+   "resolved_on": "2026-12-02"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "rows": [
   {
    "ticker": "CBSH",
@@ -8,8 +8,8 @@
    "ratio": "5%",
    "split_type": null,
    "date_human": "Dec 01, 2026",
-   "price": 51.17,
-   "market_cap": 7243656787.285595
+   "price": 49.92,
+   "market_cap": 7419833868.002106
   }
  ],
  "horizon": [
@@ -58,6 +58,14 @@
    "company": "NewGenIvf Group Limited",
    "date": "2026-11-30",
    "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Nov 30, 2026"
+  },
+  {
+   "ticker": "POWB",
+   "company": "PowerBank Corporation",
+   "date": "2026-11-30",
+   "ratio": "1:20",
    "split_type": "reverse",
    "date_human": "Nov 30, 2026"
   },
@@ -126,6 +134,14 @@
    "date_human": "Dec 01, 2026"
   },
   {
+   "ticker": "SXTP",
+   "company": "60 Degrees Pharmaceuticals, Inc.",
+   "date": "2026-12-02",
+   "ratio": "1:7",
+   "split_type": "reverse",
+   "date_human": "Dec 02, 2026"
+  },
+  {
    "ticker": "CLSX",
    "company": "Investment Managers Series Trust II Tradr 2X Long CLSK Daily E",
    "date": "2026-12-02",
@@ -166,11 +182,27 @@
    "date_human": "Dec 02, 2026"
   },
   {
+   "ticker": "XNDX",
+   "company": "Investment Managers Series Trust II Tradr 2X Long XNDU Daily E",
+   "date": "2026-12-02",
+   "ratio": "1:40",
+   "split_type": "reverse",
+   "date_human": "Dec 02, 2026"
+  },
+  {
    "ticker": "LARK",
    "company": "Landmark Bancorp Inc.",
    "date": "2026-12-02",
    "ratio": "5%",
    "split_type": null,
+   "date_human": "Dec 02, 2026"
+  },
+  {
+   "ticker": "TGHL",
+   "company": "The GrowHub Limited",
+   "date": "2026-12-02",
+   "ratio": "1:10",
+   "split_type": "reverse",
    "date_human": "Dec 02, 2026"
   },
   {
@@ -220,6 +252,14 @@
    "ratio": "3:1",
    "split_type": "normal",
    "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "LEUX",
+   "company": "Investment Managers Series Trust II Tradr 2X Long LEU Daily ET",
+   "date": "2026-12-08",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 08, 2026"
   },
   {
    "ticker": "AAOG",
@@ -300,15 +340,111 @@
    "ratio": "1:10",
    "split_type": "reverse",
    "date_human": "Dec 09, 2026"
+  },
+  {
+   "ticker": "COHX",
+   "company": "Investment Managers Series Trust II Tradr 2X Long COHR Daily E",
+   "date": "2026-12-15",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 15, 2026"
+  },
+  {
+   "ticker": "ONDU",
+   "company": "Investment Managers Series Trust II Tradr 2X Long ONDS Daily E",
+   "date": "2026-12-15",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 15, 2026"
+  },
+  {
+   "ticker": "PATX",
+   "company": "Investment Managers Series Trust II Tradr 2X Long PATH Daily E",
+   "date": "2026-12-15",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 15, 2026"
+  },
+  {
+   "ticker": "WDCX",
+   "company": "Investment Managers Series Trust II Tradr 2X Long WDC Daily ET",
+   "date": "2026-12-15",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 15, 2026"
+  },
+  {
+   "ticker": "WULX",
+   "company": "Investment Managers Series Trust II Tradr 2X Long WULF Daily E",
+   "date": "2026-12-15",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 15, 2026"
+  },
+  {
+   "ticker": "ARCX",
+   "company": "Tradr 2X Long ACHR Daily ETF",
+   "date": "2026-12-15",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 15, 2026"
+  },
+  {
+   "ticker": "LWLX",
+   "company": "Tradr 2X Long CIEN Daily ETF Tradr 2X Long LWLG Daily ETF",
+   "date": "2026-12-15",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 15, 2026"
+  },
+  {
+   "ticker": "RMBX",
+   "company": "Tradr 2X Long CIEN Daily ETF Tradr 2X Long RMBS Daily ETF",
+   "date": "2026-12-15",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 15, 2026"
+  },
+  {
+   "ticker": "NEBX",
+   "company": "Tradr 2X Long NBIS Daily ETF",
+   "date": "2026-12-15",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 15, 2026"
+  },
+  {
+   "ticker": "NVTX",
+   "company": "Tradr 2X Long NVTS Daily ETF",
+   "date": "2026-12-15",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 15, 2026"
+  },
+  {
+   "ticker": "QBTX",
+   "company": "Tradr 2X Long QBTS Daily ETF",
+   "date": "2026-12-15",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 15, 2026"
+  },
+  {
+   "ticker": "UPSX",
+   "company": "Tradr 2X Long UPST Daily ETF",
+   "date": "2026-12-15",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 15, 2026"
   }
  ],
  "diag": {
   "source": "nasdaq",
   "errors": [],
-  "source_rows": 36,
+  "source_rows": 53,
   "horizon_from": "2026-11-30",
-  "horizon_to": "2026-12-09",
-  "in_week": 23,
+  "horizon_to": "2026-12-15",
+  "in_week": 27,
   "dropped_price": [
    "BFRG",
    "CHAI",
@@ -316,12 +452,15 @@
    "GDHG",
    "MTEN",
    "NIVF",
+   "POWB",
    "VBIO",
    "WHLR",
    "CRIS",
    "HXHX",
    "TRUG",
    "VIVK",
+   "SXTP",
+   "TGHL",
    "TOVX"
   ],
   "dropped_cap": [
@@ -334,6 +473,7 @@
    "IREX",
    "OPEX",
    "QNTU",
+   "XNDX",
    "APLX",
    "ASTX"
   ],

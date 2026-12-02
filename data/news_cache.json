@@ -1,160 +1,165 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "news": [
   {
-   "headline": "China restricts exports of humanoid robots — and underlying tech",
-   "source": "CNBC",
+   "headline": "Nvidia’s Jensen Huang wraps marathon 12-hour interview, but leaves lawmakers frustrated - AP News",
+   "source": "AP Business",
    "why": "",
-   "source_text": "China restricts exports of humanoid robots — and underlying tech The export controls focus on the most powerful robots, and are China's latest measures aimed at restricting the country's tech from going overseas.",
-   "published": "2026-12-01T02:56Z",
-   "link": "https://www.cnbc.com/2026/12/01/china-humanoid-robot-export-controls.html",
-   "ours": [],
-   "headline_bg": "Китай ограничава износа на хуманоидни роботи — и свързаните технологии"
-  },
-  {
-   "headline": "U.S. warns new Chinese rules pose 'heightened risks' for businesses",
-   "source": "CNBC",
-   "why": "",
-   "source_text": "U.S. warns new Chinese rules pose 'heightened risks' for businesses The warning came a day before scheduled testimony from Nvidia CEO Jensen Huang, whose recent turmoil has raised concerns about U.S. AI chip diversion to China. US warns American companies of ‘heightened’ business risks in China Washington says Beijing’s rules around supply chains and compliance with foreign laws ‘fundamentally altered the landscape’ Trump administration issues new warning to US companies about risks in China - AP News Trump administration issues new warning to US companies about risks in China AP News US issues advisory saying China is riskier for business - Reuters US issues advisory saying China is riskier for business Reuters",
-   "published": "2026-11-30T22:02Z",
-   "link": "https://www.cnbc.com/2026/11/30/trump-china-business-risks-nvidia.html",
+   "source_text": "Nvidia’s Jensen Huang wraps marathon 12-hour interview, but leaves lawmakers frustrated - AP News Nvidia’s Jensen Huang wraps marathon 12-hour interview, but leaves lawmakers frustrated AP News Nvidia CEO Jensen Huang had ‘willful blindness’ on chips and national security, Mast says \"We need to know if Nvidia broke export control laws ... and if the administration turned a blind eye,\" said Rep. Ro Khanna after Huang's testimony. Jensen Huang admits Nvidia chips were smuggled into China Foreign affairs committee chair said reinstated boss had demonstrated ‘wilful blindness’ in Congressional hearing Nvidia’s Jensen Huang says he didn’t believe Alice Huang was a Chinese spy Huang's opening statement came before his closed-door testimony before the heads of the House Foreign Affairs and China Select Committees. Senate banking chair ‘prepared to compel’ Lutnick to testify on Nvidia after he backs out Lutnick has come under scrutiny over his handling of Nvidia, which is embroiled in controversy over CEO Jensen Huang's relations with a Megaspeed executive. White House says Lutnick to testify about Nvidia exports before Senate committee - Reuters White House says Lutnick to testify about Nvidia exports before Senate committee Reuters",
+   "published": "2026-12-02T04:21Z",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOTWNOTHFjNnBIWnBnVTJKU09fdXY0N1NfeWZMREU0SFZoRkUwQnNCRmFzbDdGazdqOV90dWl1UnZyMmxGakl1b3RjUUZsX0VLS0Y0bjZReUR4U2JMOVFGSDFVTHV3dzUydUd1TmJqTTlvX2FHbWRFdExyZHhUemJMWWxUQ1dyd3FUYmhmLVl2djQ5alNpRUtKNjc0ZU81Nm9GaDB5cmRheExBdw?oc=5",
    "also": [
     {
      "source": "Reuters Business",
-     "headline": "US issues advisory saying China is riskier for business - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQU3BRc1Y5RG9TNHZ3bG1IMURGRnJVQVB2UWllX3JWeE9XUzNBTkFlakEwZUhzbmw2M294d280azF1TW41XzFlQnVKMUtMenlvOU9NZUIxTG1QTmFGSWxXbEZVdGhRY0JLenFtbVJzRDY5Zkh2UzJMMThtRGxUeXF2YnRWMVljaGJXRVVzVmxaTFZtTFZ6U002Rg?oc=5"
-    },
-    {
-     "source": "AP Business",
-     "headline": "Trump administration issues new warning to US companies about risks in China - AP News",
-     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNcHdKRmdlVEVKMWxZN1dZLUxobW03VVFlb1dsaUI2a2M3eDlOWm9KTlBEdmF4c3ZzM0hFeGVoYU5HMW05N0RYV3ZsNUdCUTlORnNOOGh5bHFTQUtTaXM2OHNsZmtpdGZVeXpvUjIyc1dvR0RNM2FNUFY2WWt5QlpiSzVUTGRVOUV1?oc=5"
+     "headline": "White House says Lutnick to testify about Nvidia exports before Senate committee - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPMWM5aS16ZmdHSi1nY29adHFxclgxNTNwcDdUTGtKSEhlWTZ2bnFfSjVuUkExTFR4ZFRIS1puai1Kb3Z2NXdlNDVLSHl4Mi1CdnpFeUJaMkUyUkVnWUlFdFhWaURCMHFlaDd2b2tEX1cxNklkS3BDQ2hFVGZ5YmFBRmdkNEZZX3dKQ01BTTlJX2FMeFYzTDVMVFUtLVVnR3l3NnpGMG05RFRGZjA0b2RWVWd5VnNnNjVmNmc?oc=5"
     },
     {
      "source": "Financial Times",
-     "headline": "US warns American companies of ‘heightened’ business risks in China",
-     "link": "https://www.ft.com/content/152cfafc-4f9e-4641-936b-a39d26db8a64?syn-25a6b1a6=1"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "САЩ предупреждава, че новите китайски правила крият „повишени рискове\" за бизнеса"
-  },
-  {
-   "headline": "Nvidia names new compliance chief role reporting to Jensen Huang",
-   "source": "CNBC",
-   "why": "",
-   "source_text": "Nvidia names new compliance chief role reporting to Jensen Huang Nvidia said its new chief compliance officer will report directly to CEO Jensen Huang as the chipmaker strengthens oversight of export control. Wanted: Nvidia compliance officer willing to stand up to the boss - Reuters Wanted: Nvidia compliance officer willing to stand up to the boss Reuters Nvidia launches new measures to better comply with US export controls The tech giant has created three senior roles to improve its image in Washington and fend off scrutiny of its export practices Nvidia CEO Jensen Huang's congressional interview to be under oath - Reuters Nvidia CEO Jensen Huang's congressional interview to be under oath Reuters",
-   "published": "2026-12-01T02:39Z",
-   "link": "https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-new-compliance-chief.html",
-   "also": [
-    {
-     "source": "Reuters Business",
-     "headline": "Nvidia CEO Jensen Huang's congressional interview to be under oath - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeVlPQXdZeFdrQkRZcWl4dXEtd01henFXamZRbXRmSUxiZU5MQVd2NWt3b0ZWR0l3WnU4c1E2cGpUOXhFMV9XamNlUU9OQmNYM3B0Ti1KWEJaZHJ2ZTVFdVZubFZWclBwUFp3R3JJNnMxUVJLSXJHdmFidnY1cDVWbmVIYk83TmF6dGpGak9ZXzhUTmN1MmZPUGlzLWFMMVIyTTJVR081Y2VkZUk?oc=5"
-    },
-    {
-     "source": "Financial Times",
-     "headline": "Nvidia launches new measures to better comply with US export controls",
-     "link": "https://www.ft.com/content/694649bf-6a63-4159-8aa4-51f06c3c5054?syn-25a6b1a6=1"
-    },
-    {
-     "source": "Reuters World",
-     "headline": "Wanted: Nvidia compliance officer willing to stand up to the boss - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZXZMVThOUTBuendHSFM0TFluR29YdU5Zb18tZThvakVhZjlrX1AwMTF1Qmtoc09EbXFqSHNsOENNLU1SV0w1TzVGY0cyRzVJRzJha0gxOFhzVmM0NFRnaVV0bHIyRC1ERW5DR1NNSjFfRExwcWtYT1VQVzVqMEw2U0V0WExJdEtkS3V5bEZSVmxxRWdlMkhVOFlndWhlSFlPUi1Bcg?oc=5"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Nvidia назначава нов директор по съответствието, отчитащ се пред Jensen Huang"
-  },
-  {
-   "headline": "Iran-backed Houthis fire cruise missiles toward Riyadh, Saudi-led coalition says, as fighting escalates",
-   "source": "CNBC",
-   "why": "",
-   "source_text": "Iran-backed Houthis fire cruise missiles toward Riyadh, Saudi-led coalition says, as fighting escalates The war, initiated by the U.S. and Israel against Iran in late February, has drawn Gulf states into the broadening conflict, disrupting global energy supplies.",
-   "published": "2026-12-01T04:06Z",
-   "link": "https://www.cnbc.com/2026/12/01/iran-trump-war-hormuz-oil-.html",
-   "ours": [],
-   "headline_bg": "Подкрепяните от Иран Houthis изстрелват крилати ракети към Рияд, съобщава коалицията, водена от Саудитска Арабия, докато боевете ескалират"
-  },
-  {
-   "headline": "Oil edges higher as Mideast disruptions counter supply glut concern - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Oil edges higher as Mideast disruptions counter supply glut concern - Reuters Oil edges higher as Mideast disruptions counter supply glut concern Reuters",
-   "published": "2026-12-01T01:45Z",
-   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZ1pjbVE1Uk82SDN1by1Iamp2U0JmR0lXb0lDRkpuQnVjSzljeVlhNF9mYVZFSFFaOEI4Q0NlWDRyM0xBVVc5eGtVblA0bkhndUk5YThtZHdTSTcyMW1oTVQ0WXhyTWU1RG9nd0REd3diQmxTcFhDOGs0Y1hMVVRRUDNSQjIxSlhXWEZ0QkFoUEQzN3dRS2N1eHY4cVN0Z1VEaU1yeDNZNlhfZjFQcmhnbG1Pd0UyT28?oc=5",
-   "ours": [],
-   "headline_bg": "Петролът се покачва леко, тъй като сътресенията на Близкия изток противодействат на опасенията от свръхпредлагане"
-  },
-  {
-   "headline": "Saudi Energy Minister says OPEC is not breaking up after report Iraq is considering leaving",
-   "source": "CNBC",
-   "why": "",
-   "source_text": "Saudi Energy Minister says OPEC is not breaking up after report Iraq is considering leaving There have been growing questions about OPEC's stability and cohesion after the United Arab Emirates, previously a core member, exited the group in May.",
-   "published": "2026-11-30T19:55Z",
-   "link": "https://www.cnbc.com/2026/11/30/opec-iraq-membership-saudi-energy-minister.html",
-   "ours": [],
-   "headline_bg": "Енергийният министър на Саудитска Арабия заявява, че OPEC не се разпада, след доклади, че Ирак обмисля излизане"
-  },
-  {
-   "headline": "Dollar hovers near 20-month high ahead of US labour data - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Dollar hovers near 20-month high ahead of US labour data - Reuters Dollar hovers near 20-month high ahead of US labour data Reuters",
-   "published": "2026-12-01T01:19Z",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSUNCeUZnVGFuazVuRWhuVy02aC1rWXV4Q1FidmdQS1pWdTNTU3RqQ21xcEZVdFZST3pVWXctWFI5aTB0YkREbDl2aGtXdXpBb3FkQmxXRHNXSWhIRk9wOUJvTTBSa3NOUURjemlITmFhWnRhbktBa2tkWUVQR2NPcms5RmhxVEVDazdoTHBaUVpjTjhtRm9xSnBVZ2VGXy04MDR5TA?oc=5",
-   "ours": [],
-   "headline_bg": "Доларът се задържа близо до 20-месечен връх преди данните за пазара на труда в САЩ"
-  },
-  {
-   "headline": "Trump family’s WLFI token sinks to record low amid scrutiny of financing",
-   "source": "Financial Times",
-   "why": "",
-   "source_text": "Trump family’s WLFI token sinks to record low amid scrutiny of financing Cryptocurrency issued by World Liberty Financial has plunged 69% over past week as venture sold other tokens to pay down debt As Trump-linked crypto token plummets, investor losses hit $1.8 billion - Reuters As Trump-linked crypto token plummets, investor losses hit $1.8 billion Reuters Trump-backed World Liberty had a $105 million crypto pool that now leaves lenders with almost nothing Lenders had less than $10 available to withdraw from a $105 million USD1 pool after World Liberty Financial’s WLFI token tumbled more than 50%.",
-   "published": "2026-11-30T14:53Z",
-   "link": "https://www.ft.com/content/e88ef6dd-2cfe-425e-9e27-e8927443e031?syn-25a6b1a6=1",
-   "also": [
-    {
-     "source": "Reuters Business",
-     "headline": "As Trump-linked crypto token plummets, investor losses hit $1.8 billion - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQa0ljMThua3Q2SWM1WmNXTjlfSVB3WHFaMmJVSl9sYzd4ajVCSzRGYTFwMjF5VnJSM1RoYWw0S19CSzlRZnNRMnBLUWtRLVlldmRNVTUxNThzcW5lZXo5Vmo3U0xLa0JpaWwtcVpYUzN0RzBSMWdmSE1DckNBOFhKaFNmRUFCcERxdTh5UmNjSm9tOWw3NVg4VGhuRFZqRUNlenc0cDV3TVVMYzdvMWlPUE1NZ3I1THlaNXc?oc=5"
+     "headline": "Jensen Huang admits Nvidia chips were smuggled into China",
+     "link": "https://www.ft.com/content/efe15b29-ac21-474b-aa6a-9f64c636a450?syn-25a6b1a6=1"
     },
     {
      "source": "CNBC",
-     "headline": "Trump-backed World Liberty had a $105 million crypto pool that now leaves lenders with almost nothing",
-     "link": "https://www.cnbc.com/2026/11/30/world-liberty-crypto-pool-lender-withdrawal-crunch.html"
+     "headline": "Nvidia CEO Jensen Huang had ‘willful blindness’ on chips and national security, Mast says",
+     "link": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html"
+    },
+    {
+     "source": "CNBC",
+     "headline": "Nvidia’s Jensen Huang says he didn’t believe Alice Huang was a Chinese spy",
+     "link": "https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-congress-china-testimony.html"
+    },
+    {
+     "source": "CNBC",
+     "headline": "Senate banking chair ‘prepared to compel’ Lutnick to testify on Nvidia after he backs out",
+     "link": "https://www.cnbc.com/2026/12/01/lutnick-senate-testimony-nvidia-huang.html"
     }
    ],
    "ours": [],
-   "headline_bg": "Токенът WLFI на семейство Trump пада до рекордно дъно сред проверката на финансирането"
+   "headline_bg": "Jensen Huang от Nvidia приключва маратонско 12-часово интервю, но оставя законодателите разочаровани"
+  },
+  {
+   "headline": "EXCLUSIVE: Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "EXCLUSIVE: Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say - Reuters EXCLUSIVE: Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say Reuters",
+   "published": "2026-12-02T04:19Z",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOeG10Z2lrM0hYR25tU2dLMW1FaEhxSHljR2llellXMDJYc25MTDRLVWhSMmttdERqX3hHTlFGaTZ2VXA1b0Q5Z2FkSFVDTnVvSlp4VlZ2Vnc5dFFza1dSb1hZYzZFWjJsUUtPZFVvU3ZUQ1d3anh4RDhLMFl1akVZOHVpZ1ZMLVdsdzhvakxPeHdEZjNVSzNaWWpkel8wQ0lHTFc1NV9uRVlibUg1RVhoZnZ5SEFuRHJnUmtyaHc5N0EwSWVlWlU4TFdla3NZTHotOFNB?oc=5",
+   "ours": [],
+   "headline_bg": "ЕКСКЛУЗИВНО: Tencent, Alibaba и ByteDance пренасочват бюджети за Nvidia към местни чипове след ограниченията на САЩ, твърдят източници"
+  },
+  {
+   "headline": "House passes BAAJA permitting bill sought by energy, tech sectors",
+   "source": "CNBC",
+   "why": "",
+   "source_text": "House passes BAAJA permitting bill sought by energy, tech sectors The bill is highly sought by the energy and technology industries, whose fortunes are linked by the emergence of artificial intelligence. US House passes landmark energy permitting bill - Reuters US House passes landmark energy permitting bill Reuters House passes bill to speed up permitting reviews for energy and infrastructure projects - AP News House passes bill to speed up permitting reviews for energy and infrastructure projects AP News US House advances sweeping energy permitting bill - Reuters US House advances sweeping energy permitting bill Reuters",
+   "published": "2026-12-01T23:04Z",
+   "link": "https://www.cnbc.com/2026/12/01/baaja-permitting-bill-house-vote-trump.html",
+   "also": [
+    {
+     "source": "Reuters Business",
+     "headline": "US House passes landmark energy permitting bill - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUzduSTVWQTRsWG5wM25zQmo2TU9IX0NLMTBtSVVjOERBbmZNb3RCX1hydkdfaXpRbzNHd3BtYno1VklmUjNJM2hOc3lkUjR4MTRFT1Bnck94UXZ5REZoR21JQUMwWVUtWVN2TGVSX1RCdk5yYjc5cURUZGJIOEwwOURrUU16aDZrN2gybkhVcklCejRWdXlManN2WmhLTHowNEE?oc=5"
+    },
+    {
+     "source": "Reuters Business",
+     "headline": "US House advances sweeping energy permitting bill - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQX19zUHE5elJRZl9Za0NoTFVZZ21lTWdBcmVjRlNDY1pDX2luM0daLUlwZTVRSVc1WGJuVXFLZWpfZk5zOHNHaTU4anBmQWI3Q3hXbDNoZXp1Q0h3dEw4TS0tNThOSjRVSWliRlNCcUZBdXFDNzBOWkttcGlGRTk0RVpXRHN3VDJ6bXd0Mk5VU1RibHFKemYzbjVKeVFjcHlnenY2aA?oc=5"
+    },
+    {
+     "source": "AP Business",
+     "headline": "House passes bill to speed up permitting reviews for energy and infrastructure projects - AP News",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbUgwV19rSkRSYzIzQllqbTg2UWtTNjNIX2dJY3hmR0ZubmlDbGlST3Fmb19UUnVYSndjWW9QM0JqZEN0VUlQNF9OZVpLeEJxQXh4TnlXc0VaVHcxNUJCUjhzeEtlZ182Qk5sLW4wbnRGOVFOUEVSRTJCaU1FRHFOUkxHd1RweXBfZFUzaHRSVktXNlYxUVd6WDVXTE9XcTB3Sjh4WUNPazQ?oc=5"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Камарата на представителите приема закона BAAJA за издаване на разрешителни, търсен от енергийния и технологичния сектор"
+  },
+  {
+   "headline": "US job openings rose to 7.7 million in October, most since 2024, but hiring remains subdued - AP News",
+   "source": "AP Business",
+   "why": "",
+   "source_text": "US job openings rose to 7.7 million in October, most since 2024, but hiring remains subdued - AP News US job openings rose to 7.7 million in October, most since 2024, but hiring remains subdued AP News Gold subdued as investors await US jobs data - Reuters Gold subdued as investors await US jobs data Reuters",
+   "published": "2026-12-01T16:08Z",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNOGthc3ZrMjhxemtIMFMwQW5OSnJRZDRILV92YVhsS3Vha2N2QmdueDdTOXMtbE5rMmU5cDdXai1QV2tZU3NiNW9pRGVyeEJjdWpzMjcxVXNaS2dLc0NiMEhIQk9XRTFlcjFLYk5oX0xVNGdyc195NFpmUk5uLWJ1c1cwVWlqYzYzal9fcmRxRk91LUVwVXdOMzN0M0pGclB1?oc=5",
+   "also": [
+    {
+     "source": "Reuters Business",
+     "headline": "Gold subdued as investors await US jobs data - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPR1NLQnZqSmVvbDNiZWlqVG9SaEdka0U4U2JneW14dGNMNU5DNXczZFhWam9QR0o2cVkybXVCYUpzU1pIbTJwb05aYTllXzRmN296Z0VyWTQ4dlVaNVk5Y2xIQUhqZF9xV3Nra0JKT0NvUk1tQUxxM0tiUWZqOGVfZzFLLUI4TExnOGVXYTVhSk1fa2lh?oc=5"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Свободните работни места в САЩ нараснаха до 7,7 млн през октомври — най-много от 2024 г. насам, но наемането остава слабо"
+  },
+  {
+   "headline": "Oil prices extend gains on shipping attacks in Strait of Hormuz - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "Oil prices extend gains on shipping attacks in Strait of Hormuz - Reuters Oil prices extend gains on shipping attacks in Strait of Hormuz Reuters",
+   "published": "2026-12-02T02:21Z",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOcEVoM21IS29VaHgzLVJ1Z1VtWUdrOE5RcnVCN21JMkw3bUxESmwtdVZzYzNuYnladW1icDZjQlhCVWVSQjdSYndoNkQ3RUxYX0tCOGZnZnAwSWRHN1NabF9tQXNfTnluNWFPXzVfdnk5STlKcW5VcEQzRHE1WmNHT1F5NUVMZ2pPa3djcEhtcEZ1Z0k3QV9CaGZCeDg2NHd4dURQRlpHQXBsZw?oc=5",
+   "ours": [],
+   "headline_bg": "Цените на петрола продължават да растат след атаки срещу корабоплаването в Ормузкия проток"
+  },
+  {
+   "headline": "Ford to end a century of auto production in Germany citing high costs and Chinese competition - AP News",
+   "source": "AP Business",
+   "why": "",
+   "source_text": "Ford to end a century of auto production in Germany citing high costs and Chinese competition - AP News Ford to end a century of auto production in Germany citing high costs and Chinese competition AP News",
+   "published": "2026-12-01T17:56Z",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQSGZmUTc2SGYzeXN6cHJXOWJsaTcxUS1wOXpwM1l5NDNwYlVXWFYzSDRRalBzYUtLelFZS25rRmF2QTRQVWhqTkpNUWdrWGs3dDdkX08yOUZkMXZGVmhmZVFNeXZVUjd1RXd4aXllODV0S0VOdDFiY0FsRUZvWkVFNVlYNjJXWDlkZmVFLVAwcVJyTTZyX05vNy12QjBBQ0ZvNnpvNlJR?oc=5",
+   "ours": [],
+   "headline_bg": "Ford слага край на век автомобилно производство в Германия поради високите разходи и конкуренцията от Китай"
+  },
+  {
+   "headline": "Xi gives North Korea’s Kim a lavish welcome in Beijing, pledges closer economic ties - AP News",
+   "source": "AP Business",
+   "why": "",
+   "source_text": "Xi gives North Korea’s Kim a lavish welcome in Beijing, pledges closer economic ties - AP News Xi gives North Korea’s Kim a lavish welcome in Beijing, pledges closer economic ties AP News",
+   "published": "2026-12-02T02:19Z",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPeFk4aXR3bVFaNkVMdF9MZVlWUk9UZkRZcVJBSnI4MGEwVVo1T2xkMzNLVlUtaUVud2FqVkg1U2txNnVUbG5ESUJUWFlsNnFNYkZQY3VkQ3NFM2xiQnNLQmhMTmRHbjJpaUpjNUhzazZIejR0RktlSFI1Y2RpbGY5MmVENFVFTkRWdi1XdkxwRDVRd3o3a1JF?oc=5",
+   "ours": [],
+   "headline_bg": "Xi посреща тържествено Kim от Северна Корея в Пекин и обещава по-тесни икономически връзки"
+  },
+  {
+   "headline": "Trump’s immigration crackdown is slowing the economy and shrinking the population, report says",
+   "source": "CNBC",
+   "why": "",
+   "source_text": "Trump’s immigration crackdown is slowing the economy and shrinking the population, report says U.S. GDP growth will be reduced by about 0.2 percentage points this year as fewer immigrants come to the country and more people leave, according to the team.",
+   "published": "2026-12-01T19:57Z",
+   "link": "https://www.cnbc.com/2026/12/01/trump-immigration-gdp-population-growth.html",
+   "ours": [],
+   "headline_bg": "Имиграционните ограничения на Trump забавят икономиката и свиват населението, сочи доклад"
   }
  ],
  "window": {
-  "since": "2026-11-30T06:30:00+00:00",
-  "hours": 24.07,
+  "since": "2026-12-01T06:30:00+00:00",
+  "hours": 24.08,
   "day_queries": 0,
   "sources": {
    "Reuters Business": {
     "count": 52,
-    "oldest": "2026-11-30T13:01Z"
+    "oldest": "2026-12-01T15:51Z"
    },
    "CNBC": {
-    "count": 29,
-    "oldest": "2026-11-30T11:00Z"
+    "count": 30,
+    "oldest": "2026-12-01T08:33Z"
    },
    "Financial Times": {
-    "count": 12,
-    "oldest": "2026-11-30T14:53Z"
+    "count": 11,
+    "oldest": "2026-12-01T22:06Z"
    },
    "AP Business": {
-    "count": 53,
-    "oldest": "2026-11-30T06:39Z"
+    "count": 50,
+    "oldest": "2026-12-01T09:27Z"
    }
   },
   "fetched": {
    "Reuters Business": 52,
-   "CNBC": 29,
-   "Financial Times": 12,
-   "AP Business": 53
+   "CNBC": 30,
+   "Financial Times": 11,
+   "AP Business": 50
   },
   "dead": [],
   "front": {
@@ -162,40 +167,137 @@
    "Reuters World": 50
   },
   "front_dead": [],
-  "pool_total": 146,
+  "pool_total": 143,
   "pool_used": 100,
   "to_model": {
-   "Reuters World": 3,
-   "FT World": 3,
-   "CNBC": 25,
-   "AP Business": 30,
-   "Financial Times": 11,
-   "Reuters Business": 28
+   "AP Business": 29,
+   "Reuters Business": 30,
+   "CNBC": 28,
+   "Financial Times": 10,
+   "Reuters World": 1,
+   "FT World": 2
   },
   "themes_in_pool": 12,
   "priority": {
-   "names": 55,
-   "hits": 14,
-   "in_pool": 14,
-   "beyond_limit": 5,
+   "names": 54,
+   "hits": 6,
+   "in_pool": 5,
+   "beyond_limit": 2,
    "tickers": [
-    "AAPL",
-    "ACN",
     "ANT",
-    "COST",
-    "WTW"
+    "BRK-B",
+    "CRM",
+    "MRVL"
    ]
   }
  },
  "themes": [
   {
+   "key": "Nvidia–Huang–Jensen–Lutnick",
+   "names": [
+    "NVIDIA",
+    "HUANG",
+    "JENSEN",
+    "LUTNICK"
+   ],
+   "headline": "Nvidia’s Jensen Huang wraps marathon 12-hour interview, but leaves lawmakers frustrated - AP News",
+   "source": "AP Business",
+   "published": "2026-12-02T05:14Z",
+   "publishers": [
+    "AP",
+    "CNBC",
+    "FT",
+    "Reuters"
+   ],
+   "n_publishers": 4,
+   "n_headlines": 15,
+   "front": true,
+   "items": [
+    {
+     "title": "EXCLUSIVE: Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-02T04:19Z"
+    },
+    {
+     "title": "Nvidia and other AI stocks recover more of their losses as Wall Street's winning streak hits 3 days - AP News",
+     "source": "AP Business",
+     "published": "2026-12-01T22:02Z"
+    },
+    {
+     "title": "Nvidia CEO Jensen Huang had ‘willful blindness’ on chips and national security, Mast says",
+     "source": "CNBC",
+     "published": "2026-12-02T03:32Z"
+    },
+    {
+     "title": "Nvidia’s Jensen Huang wraps marathon 12-hour interview, but leaves lawmakers frustrated - AP News",
+     "source": "AP Business",
+     "published": "2026-12-02T04:21Z"
+    },
+    {
+     "title": "Senate banking chair ‘prepared to compel’ Lutnick to testify on Nvidia after he backs out",
+     "source": "CNBC",
+     "published": "2026-12-02T04:20Z"
+    },
+    {
+     "title": "Jensen Huang admits Nvidia chips were smuggled into China",
+     "source": "Financial Times",
+     "published": "2026-12-02T05:14Z"
+    },
+    {
+     "title": "Nvidia’s Jensen Huang says he didn’t believe Alice Huang was a Chinese spy",
+     "source": "CNBC",
+     "published": "2026-12-02T04:12Z"
+    },
+    {
+     "title": "White House says Lutnick to testify about Nvidia exports before Senate committee - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-01T22:45Z"
+    },
+    {
+     "title": "It's a new era for Nvidia as Jensen Huang testifies during the chipmaker's splashy conference",
+     "source": "CNBC",
+     "published": "2026-12-01T21:55Z"
+    },
+    {
+     "title": "Nvidia seeks to reassure investors as lawmakers challenge Huang over alleged spy ties - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-01T18:18Z"
+    },
+    {
+     "title": "White House says Lutnick will testify before Congress on Nvidia after GOP chair threatens subpoena - AP News",
+     "source": "AP Business",
+     "published": "2026-12-02T02:50Z"
+    },
+    {
+     "title": "Nvidia CEO statement ahead of congressional testimony - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-01T16:14Z"
+    },
+    {
+     "title": "US lawmakers say Nvidia's Huang was evasive after denying sharing secrets - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-01T11:01Z"
+    },
+    {
+     "title": "EXCLUSIVE: Megaspeed records reveal $13 billion in Nvidia deals with Alibaba unit, Inspur-linked supplier - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-01T13:48Z"
+    },
+    {
+     "title": "Nvidia's Huang says he did not believe Alice Huang was a Chinese spy during interactions - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-01T14:07Z"
+    }
+   ]
+  },
+  {
    "key": "Trump",
    "names": [
     "TRUMP"
    ],
-   "headline": "Trump, Board of Peace officials meet on Gaza plan, says source - Reuters",
+   "headline": "Trump envoy says progress made in Ukraine talks, Democrats skeptical - Reuters",
    "source": "Reuters World",
-   "published": "2026-12-01T05:00Z",
+   "published": "2026-12-02T05:01Z",
    "publishers": [
     "AP",
     "CNBC",
@@ -203,172 +305,169 @@
     "Reuters"
    ],
    "n_publishers": 4,
-   "n_headlines": 10,
+   "n_headlines": 15,
    "front": true,
    "items": [
     {
-     "title": "Trump is making his tariff wall impossible to dismantle",
+     "title": "Trump’s diesel deal with Putin ‘dead in the water’ as last tanker changes course",
      "source": "Financial Times",
-     "published": "2026-12-01T05:00Z"
+     "published": "2026-12-02T05:01Z"
     },
     {
-     "title": "Trump media group dumps bitcoin to fund $1bn debt pay-off",
-     "source": "Financial Times",
-     "published": "2026-11-30T23:19Z"
-    },
-    {
-     "title": "Trump family’s WLFI token sinks to record low amid scrutiny of financing",
-     "source": "Financial Times",
-     "published": "2026-11-30T14:53Z"
-    },
-    {
-     "title": "Trump allies are battling over an ‘extinction-level event’ for U.S. hemp industry",
+     "title": "Trump’s immigration crackdown is slowing the economy and shrinking the population, report says",
      "source": "CNBC",
-     "published": "2026-11-30T11:00Z"
+     "published": "2026-12-01T19:57Z"
     },
     {
-     "title": "Melania Trump covers the White House in blooms for Christmas — and there's a hologram tree - AP News",
-     "source": "AP Business",
-     "published": "2026-11-30T23:54Z"
+     "title": "Trump Accounts get billions from major donors, but most children still haven't claimed funds",
+     "source": "CNBC",
+     "published": "2026-12-01T18:35Z"
     },
     {
-     "title": "Trump to end restrictions on cooperation with Azerbaijan, US official says - Reuters",
+     "title": "Trump Account 'Invest America Fund' will allow donors to pool funds",
+     "source": "CNBC",
+     "published": "2026-12-01T23:49Z"
+    },
+    {
+     "title": "Vance lays out early 2028 pitch, signaling path beyond Trump - Reuters",
      "source": "Reuters Business",
-     "published": "2026-11-30T22:36Z"
+     "published": "2026-12-02T00:04Z"
     },
     {
-     "title": "Trump administration issues new warning to US companies about risks in China - AP News",
-     "source": "AP Business",
-     "published": "2026-11-30T20:42Z"
-    },
-    {
-     "title": "Law firm that beat Trump's 'liberation day' tariffs weighs suit against new proposed duties",
+     "title": "Crypto may have grown up, but the Trump token crash shows a Wild West flavor remains",
      "source": "CNBC",
-     "published": "2026-11-30T22:00Z"
+     "published": "2026-12-01T22:08Z"
     },
     {
-     "title": "Melania Trump debuts a hologram tree in White House holiday decor - AP News",
+     "title": "Trump says US is not looking for an agreement with Iran - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-01T18:52Z"
+    },
+    {
+     "title": "Trump administration names RFK Jr. ally to lead FDA on temporary basis - AP News",
      "source": "AP Business",
-     "published": "2026-11-30T16:59Z"
+     "published": "2026-12-01T15:59Z"
     },
     {
-     "title": "Trump, Board of Peace officials meet on Gaza plan, says source - Reuters",
+     "title": "Trump says he and Israeli opposition leader Eisenkot are on the ‘same wavelength’ on Iran - AP News",
+     "source": "AP Business",
+     "published": "2026-12-01T17:03Z"
+    },
+    {
+     "title": "Trump moves to end decades-old restrictions on Azerbaijan over its long conflict with Armenia - AP News",
+     "source": "AP Business",
+     "published": "2026-12-01T18:03Z"
+    },
+    {
+     "title": "Trump says Turkey agreed to get rid of Russian S-400 defenses - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-01T21:52Z"
+    },
+    {
+     "title": "Trump and Azerbaijan leader meet at White House to deepen ties - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-01T19:03Z"
+    },
+    {
+     "title": "Wall Street Journal seeks $1 million in legal fees from Trump after defeating lawsuit - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-01T16:45Z"
+    },
+    {
+     "title": "Trump says Turkey has agreed to remove Russian defense systems so it can buy F-35 jets - AP News",
+     "source": "AP Business",
+     "published": "2026-12-02T00:09Z"
+    },
+    {
+     "title": "Trump envoy says progress made in Ukraine talks, Democrats skeptical - Reuters",
      "source": "Reuters World",
-     "published": "2026-11-30T16:34Z"
+     "published": "2026-12-01T23:07Z"
     }
    ]
   },
   {
-   "key": "Nvidia",
+   "key": "Warren–Buffett",
    "names": [
-    "NVIDIA"
+    "WARREN",
+    "BUFFETT"
    ],
-   "headline": "Wanted: Nvidia compliance officer willing to stand up to the boss - Reuters",
-   "source": "Reuters World",
-   "published": "2026-12-01T02:39Z",
-   "publishers": [
-    "AP",
-    "CNBC",
-    "FT",
-    "Reuters"
-   ],
-   "n_publishers": 4,
-   "n_headlines": 10,
-   "front": true,
-   "items": [
-    {
-     "title": "Nvidia names new compliance chief role reporting to Jensen Huang",
-     "source": "CNBC",
-     "published": "2026-12-01T02:39Z"
-    },
-    {
-     "title": "Nvidia launches new measures to better comply with US export controls",
-     "source": "Financial Times",
-     "published": "2026-11-30T17:14Z"
-    },
-    {
-     "title": "CNBC's The China Connection newsletter: World after Nvidia",
-     "source": "CNBC",
-     "published": "2026-11-30T23:00Z"
-    },
-    {
-     "title": "Nvidia CEO Jensen Huang's congressional interview to be under oath - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-11-30T22:17Z"
-    },
-    {
-     "title": "Nvidia and others unveil plans for AI factory build-out in Israel - AP News",
-     "source": "AP Business",
-     "published": "2026-11-30T17:56Z"
-    },
-    {
-     "title": "Nvidia says more than 200,000 GPUs to be deployed at AI sites in Israel by 2030 - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-11-30T17:01Z"
-    },
-    {
-     "title": "Nvidia's rough-and-tumble reputation in Washington won't help it with lawmakers - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-11-30T22:31Z"
-    },
-    {
-     "title": "The Nvidia scandal brings scrutiny of Chinese access to American chip technology - AP News",
-     "source": "AP Business",
-     "published": "2026-11-30T20:55Z"
-    },
-    {
-     "title": "Nvidia puts new compliance chief under CEO Huang, raising governance concerns - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-11-30T23:04Z"
-    },
-    {
-     "title": "Wanted: Nvidia compliance officer willing to stand up to the boss - Reuters",
-     "source": "Reuters World",
-     "published": "2026-11-30T21:17Z"
-    }
-   ]
-  },
-  {
-   "key": "Christmas",
-   "names": [
-    "CHRISTMAS"
-   ],
-   "headline": "A very London Christmas with Alison Loehnis",
+   "headline": "FirstFT: Warren Buffett dies at 96",
    "source": "FT World",
-   "published": "2026-12-01T05:00Z",
+   "published": "2026-12-02T05:31Z",
    "publishers": [
     "AP",
+    "CNBC",
     "FT",
     "Reuters"
    ],
-   "n_publishers": 3,
-   "n_headlines": 5,
+   "n_publishers": 4,
+   "n_headlines": 13,
    "front": true,
    "items": [
     {
-     "title": "Melania Trump covers the White House in blooms for Christmas — and there's a hologram tree - AP News",
+     "title": "Warren Buffett, the billionaire sage of investing, dies at age 96",
+     "source": "CNBC",
+     "published": "2026-12-02T01:10Z"
+    },
+    {
+     "title": "Warren Buffett, America’s legendary investor, dies at 96",
+     "source": "Financial Times",
+     "published": "2026-12-02T00:05Z"
+    },
+    {
+     "title": "Warren Buffett bet on Japan when few others would. It became a $20 billion triumph",
+     "source": "CNBC",
+     "published": "2026-12-02T04:21Z"
+    },
+    {
+     "title": "Warren Buffett, investor and philanthropist, 1930-2026",
+     "source": "Financial Times",
+     "published": "2026-12-02T00:13Z"
+    },
+    {
+     "title": "'Rule No. 1: Never lose money': 15 Warren Buffett aphorisms on business, investing and life - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-02T00:23Z"
+    },
+    {
+     "title": "Warren Buffett, Berkshire Hathaway’s 'Oracle of Omaha' and billionaire philanthropist, dies at 96 - AP News",
      "source": "AP Business",
-     "published": "2026-11-30T23:54Z"
+     "published": "2026-12-02T03:08Z"
     },
     {
-     "title": "The elegant Milanese woman’s guide to Christmas",
+     "title": "Warren Buffett, investing titan who appealed to the masses, dies at 96 - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-02T00:06Z"
+    },
+    {
+     "title": "Tributes pour in for Warren Buffett after legendary investor dies - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-01T23:05Z"
+    },
+    {
+     "title": "Warren Buffett was the best investor in history. He taught us all the wonders of the stock market",
+     "source": "CNBC",
+     "published": "2026-12-02T01:08Z"
+    },
+    {
+     "title": "Then and now: Warren Buffett's America in 1956 - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-02T00:24Z"
+    },
+    {
+     "title": "Warren Buffett's children already have decades of experience running their family's foundations - AP News",
+     "source": "AP Business",
+     "published": "2026-12-02T00:17Z"
+    },
+    {
+     "title": "FirstFT: Warren Buffett dies at 96",
      "source": "FT World",
-     "published": "2026-12-01T05:00Z"
+     "published": "2026-12-02T05:31Z"
     },
     {
-     "title": "A very London Christmas with Alison Loehnis",
+     "title": "Warren Buffet dies at 96",
      "source": "FT World",
-     "published": "2026-12-01T05:00Z"
-    },
-    {
-     "title": "Drake’s Junyin Gibson on making ‘a place feel like home’ at Christmas",
-     "source": "FT World",
-     "published": "2026-12-01T05:00Z"
-    },
-    {
-     "title": "German police detain Jordanian student over threat to Trier Christmas market - Reuters",
-     "source": "Reuters World",
-     "published": "2026-11-30T18:09Z"
+     "published": "2026-12-02T05:00Z"
     }
    ]
   }

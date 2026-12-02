@@ -1,16 +1,16 @@
 {
  "move_spike": {
-  "streak_below": 9,
-  "last_date": "2026-11-30"
+  "streak_below": 10,
+  "last_date": "2026-12-01"
  },
  "credit_spike": {
-  "streak_below": 0,
-  "last_date": "2026-11-30"
+  "streak_below": 1,
+  "last_date": "2026-12-01"
  },
  "distribution_block": {
   "blocked": true,
   "streak_nonred": 0,
-  "last_date": "2026-11-30",
+  "last_date": "2026-12-01",
   "seed": {
    "version": 1,
    "sessions": 15,
