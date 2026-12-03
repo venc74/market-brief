@@ -1,5 +1,5 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "rows": [
   {
    "ticker": "CBSH",
@@ -8,8 +8,8 @@
    "ratio": "5%",
    "split_type": null,
    "date_human": "Dec 01, 2026",
-   "price": 49.92,
-   "market_cap": 7419833868.002106
+   "price": 49.35,
+   "market_cap": 7335112249.501755
   }
  ],
  "horizon": [
@@ -142,6 +142,22 @@
    "date_human": "Dec 02, 2026"
   },
   {
+   "ticker": "AAOX",
+   "company": "Investment Managers Series Trust II Tradr 2X Long AAOI Daily E",
+   "date": "2026-12-02",
+   "ratio": "1:16",
+   "split_type": "reverse",
+   "date_human": "Dec 02, 2026"
+  },
+  {
+   "ticker": "CBRX",
+   "company": "Investment Managers Series Trust II Tradr 2X Long CBRS Daily E",
+   "date": "2026-12-02",
+   "ratio": "1:16",
+   "split_type": "reverse",
+   "date_human": "Dec 02, 2026"
+  },
+  {
    "ticker": "CLSX",
    "company": "Investment Managers Series Trust II Tradr 2X Long CLSK Daily E",
    "date": "2026-12-02",
@@ -178,6 +194,14 @@
    "company": "Investment Managers Series Trust II Tradr 2X Long QNT Daily ET",
    "date": "2026-12-02",
    "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Dec 02, 2026"
+  },
+  {
+   "ticker": "USAX",
+   "company": "Investment Managers Series Trust II Tradr 2X Long USAR Daily E",
+   "date": "2026-12-02",
+   "ratio": "1:16",
    "split_type": "reverse",
    "date_human": "Dec 02, 2026"
   },
@@ -230,6 +254,30 @@
    "date_human": "Dec 02, 2026"
   },
   {
+   "ticker": "TTMX",
+   "company": "Tradr 2X Long CIEN Daily ETF Tradr 2X Long TTMI Daily ETF",
+   "date": "2026-12-02",
+   "ratio": "1:16",
+   "split_type": "reverse",
+   "date_human": "Dec 02, 2026"
+  },
+  {
+   "ticker": "CHSN",
+   "company": "Chanson International Holding",
+   "date": "2026-12-03",
+   "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Dec 03, 2026"
+  },
+  {
+   "ticker": "FCHL",
+   "company": "Fitness Champs Holdings Limited",
+   "date": "2026-12-03",
+   "ratio": "1:200",
+   "split_type": "reverse",
+   "date_human": "Dec 03, 2026"
+  },
+  {
    "ticker": "ACP",
    "company": "abrdn Income Credit Strategies Fund",
    "date": "2026-12-07",
@@ -254,10 +302,98 @@
    "date_human": "Dec 07, 2026"
   },
   {
+   "ticker": "CSEX",
+   "company": "Investment Managers Series Trust II Tradr 2X Long CLS Daily ET",
+   "date": "2026-12-08",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Dec 08, 2026"
+  },
+  {
+   "ticker": "COZX",
+   "company": "Investment Managers Series Trust II Tradr 2X Long CORZ Daily E",
+   "date": "2026-12-08",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Dec 08, 2026"
+  },
+  {
+   "ticker": "CRDU",
+   "company": "Investment Managers Series Trust II Tradr 2X Long CRDO Daily E",
+   "date": "2026-12-08",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Dec 08, 2026"
+  },
+  {
    "ticker": "LEUX",
    "company": "Investment Managers Series Trust II Tradr 2X Long LEU Daily ET",
    "date": "2026-12-08",
    "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 08, 2026"
+  },
+  {
+   "ticker": "ONX",
+   "company": "Investment Managers Series Trust II Tradr 2X Long ON Daily ETF",
+   "date": "2026-12-08",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Dec 08, 2026"
+  },
+  {
+   "ticker": "SNXX",
+   "company": "Investment Managers Series Trust II Tradr 2X Long SNDK Daily E",
+   "date": "2026-12-08",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Dec 08, 2026"
+  },
+  {
+   "ticker": "LABX",
+   "company": "Tradr 2X Long ALAB Daily ETF",
+   "date": "2026-12-08",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Dec 08, 2026"
+  },
+  {
+   "ticker": "CIEX",
+   "company": "Tradr 2X Long CIEN Daily ETF Tradr 2X Long CIEN Daily ETF",
+   "date": "2026-12-08",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Dec 08, 2026"
+  },
+  {
+   "ticker": "CWVX",
+   "company": "Tradr 2X Long CRWV Daily ETF",
+   "date": "2026-12-08",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Dec 08, 2026"
+  },
+  {
+   "ticker": "JOBX",
+   "company": "Tradr 2X Long JOBY Daily ETF",
+   "date": "2026-12-08",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Dec 08, 2026"
+  },
+  {
+   "ticker": "RGTU",
+   "company": "Tradr 2X Long RGTI Daily ETF",
+   "date": "2026-12-08",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Dec 08, 2026"
+  },
+  {
+   "ticker": "SMU",
+   "company": "Tradr 2X Long SMR Daily ETF",
+   "date": "2026-12-08",
+   "ratio": "1:6",
    "split_type": "reverse",
    "date_human": "Dec 08, 2026"
   },
@@ -441,10 +577,10 @@
  "diag": {
   "source": "nasdaq",
   "errors": [],
-  "source_rows": 53,
+  "source_rows": 70,
   "horizon_from": "2026-11-30",
   "horizon_to": "2026-12-15",
-  "in_week": 27,
+  "in_week": 33,
   "dropped_price": [
    "BFRG",
    "CHAI",
@@ -461,21 +597,27 @@
    "VIVK",
    "SXTP",
    "TGHL",
-   "TOVX"
+   "TOVX",
+   "CHSN",
+   "FCHL"
   ],
   "dropped_cap": [
    "LAB",
    "LARK"
   ],
   "dropped_no_data": [
+   "AAOX",
+   "CBRX",
    "CLSX",
    "FLYT",
    "IREX",
    "OPEX",
    "QNTU",
+   "USAX",
    "XNDX",
    "APLX",
-   "ASTX"
+   "ASTX",
+   "TTMX"
   ],
   "passed": 1,
   "state": "ok"
