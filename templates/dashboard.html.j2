@@ -593,7 +593,7 @@
 {% endif %}
 
 {# 07.10.2026: настройки за оразмеряване — само в localStorage на устройството на читателя; в брифа няма размер на сметка и брой акции #}
-<div id="mb-settings" class="mb-settings" data-regime-factor="{{ thermometer.sizing_factor if thermometer.sizing_factor is defined else 1 }}" hidden>
+<div id="mb-settings" class="mb-settings" data-regime-factor="{{ thermometer.sizing_factor if thermometer.sizing_factor is defined else 1 }}" data-under-plan-pct="{{ sizing_under_plan_pct }}" hidden>
   <div class="mb-settings-inner">
     <label>Баланс на сметката ($)<input id="mb-balance" type="number" inputmode="decimal" min="0" step="any" placeholder="напр. 80000" autocomplete="off"></label>
     <label>Риск на сделка (% от сметката)<input id="mb-risk" type="number" inputmode="decimal" min="0" step="any" placeholder="0.5" autocomplete="off"></label>

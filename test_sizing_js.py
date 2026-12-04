@@ -6,6 +6,8 @@
 РЕАЛНО: нивата на EXPD (Watchlist, buy-stop 194.59 / стоп 181.53, ADR 2.01% — реалният ADR20 към 02.10), на EXEL (Action, 29.06: вход 54.77 / стоп 50.39 — таван 8%) и на QM картите DOCN, CORT, CRL (скан
 към 02.10); базата на страницата е реалният бриф от 05.10. Тестовите настройки са тези от задачата: баланс 80000, риск 0.5%, таван 25%. СИНТЕТИЧНО (маркирано): таванът 5% (за да се получи
 свиване), коригираните вход/стоп, невалидните входове. Пускане: python test_sizing_js.py
+04.12.2026 (пакет 30.11–04.12, А8): цял брой акции — реалният риск в $ и като % от плана („1 акция“; „цял брой акции — реален риск при стопа $X = Y% от плана $Z“) и % от плана при
+тавана. РЕАЛНО: нивата на LLY от брифа на 03.12 (вход $1,475.25 / стоп $1,357.23, ×0.5). СИНТЕТИЧНО: балансите 60000 (LLY) и 6000 (страницата, EXPD).
 """
 import sys as _nsys, pathlib as _npl; _nsys.path.insert(0, str(_npl.Path(__file__).resolve().parent / "tests" / "_nonet")); import nonet_guard  # noqa: E402,F401 — 23.11.2026: без мрежа и без тайни и при „python test_x.py“
 import sys, os, re, json, copy, math, shutil, pathlib, tempfile, subprocess, datetime as dt
@@ -14,6 +16,7 @@ ROOT = pathlib.Path(__file__).parent
 sys.path.insert(0, str(ROOT))
 
 CORE = ROOT / "templates" / "sizing_core.js"
+UNDER_PLAN = 90.0                                    # 04.12.2026 (А8): config.SIZING_UNDER_PLAN_PCT
 UI = ROOT / "templates" / "sizing_ui.js"
 
 
@@ -51,8 +54,11 @@ def ref(balance, risk, cap, apply_regime, factor, entry, stop, adr=None, strateg
         capped = True
     loss = shares * per
     stop_pct = per / entry * 100
+    budget = balance * eff / 100                     # 04.12.2026 (А8): планът и реалният риск като % от него
+    plan_pct = loss / budget * 100
     return {"ok": True, "shares": shares, "value": value, "pctOfAccount": value / balance * 100, "lossAtStop": loss, "effRiskPct": eff, "factor": f, "realRiskPct": loss / balance * 100,
             "capped": capped, "gap10": value * 0.10, "gap15": value * 0.15, "stopPct": stop_pct, "tooSmall": shares < 1,
+            "riskBudget": budget, "planPct": plan_pct, "underPlan": (not capped) and shares >= 1 and plan_pct < UNDER_PLAN - 1e-9, "perShare": per,
             "chase": strategy == "kullamagi" and adr is not None and adr > 0 and stop_pct > adr + 0.005 + 0.005 / entry * 100 + 1e-9}
 
 
@@ -132,8 +138,9 @@ CASES = [  # (име, apply_regime, factor, entry, stop, adr, strategy, cap) —
     ("СИНТЕТИЧНО: липсва стоп", True, 1.0, 100.0, None, 3.0, "canslim", CAP),
     ("СИНТЕТИЧНО: 0 акции (риск на акция $1000 при бюджет $200)", True, 0.5, 5000.0, 4000.0, None, "canslim", CAP),
     ("СИНТЕТИЧНО: риск 0 → настройки", True, 1.0, 100.0, 95.0, 3.0, "canslim", CAP),
+    ("LLY (Watchlist 03.12, ×0.5) при СИНТЕТИЧЕН баланс 60000 — 1 акция", True, 0.5, 1475.25, 1357.23, 2.95, "canslim", CAP),     # 04.12.2026 (А8)
 ]
-payloads = [{"balance": BAL, "riskPct": (0 if "риск 0" in c[0] else RISK), "capPct": c[7], "applyRegime": c[1], "regimeFactor": c[2], "entry": c[3], "stop": c[4], "adrPct": c[5], "strategy": c[6]} for c in CASES]
+payloads = [{"balance": (60000 if "60000" in c[0] else BAL), "riskPct": (0 if "риск 0" in c[0] else RISK), "capPct": c[7], "applyRegime": c[1], "regimeFactor": c[2], "entry": c[3], "stop": c[4], "adrPct": c[5], "strategy": c[6]} for c in CASES]
 payloads.append({"balance": "", "riskPct": RISK, "capPct": CAP, "applyRegime": True, "regimeFactor": 1, "entry": 100, "stop": 95, "adrPct": 3, "strategy": "canslim"})            # без баланс
 payloads.append({"balance": "80 000", "riskPct": RISK, "capPct": CAP, "applyRegime": True, "regimeFactor": 1, "entry": 100, "stop": 95, "adrPct": 3, "strategy": "canslim"})     # невалиден текст → balance
 payloads.append({"balance": "80000", "riskPct": "0,5", "capPct": "25", "applyRegime": True, "regimeFactor": "1", "entry": "100,00", "stop": "95", "adrPct": "3", "strategy": "canslim"})   # запетая като десетичен знак (мобилна клавиатура)
@@ -164,14 +171,15 @@ if NODE or CHROME:
     print("── 1. математиката (sizing_core.js) срещу независимия Python-еталон ──")
     got, how = js_results(payloads)
     for c, p, g in zip(CASES, payloads, got):
-        want = (ref(BAL, p["riskPct"], p["capPct"], p["applyRegime"], p["regimeFactor"], p["entry"], p["stop"], p["adrPct"], p["strategy"])
+        want = (ref(p["balance"], p["riskPct"], p["capPct"], p["applyRegime"], p["regimeFactor"], p["entry"], p["stop"], p["adrPct"], p["strategy"])
                 if p["stop"] is not None else {"ok": False, "reason": "data"})
         assert g["ok"] == want["ok"] and (g["ok"] or g["reason"] == want["reason"]), (c[0], g, want)
         if want["ok"]:
             assert g["shares"] == want["shares"] and g["capped"] == want["capped"] and g["tooSmall"] == want["tooSmall"] and g["chase"] == want["chase"], (c[0], g, want)
-            for k in ("value", "pctOfAccount", "lossAtStop", "effRiskPct", "factor", "realRiskPct", "gap10", "gap15", "stopPct"):
+            assert g["underPlan"] == want["underPlan"], (c[0], g, want)
+            for k in ("value", "pctOfAccount", "lossAtStop", "effRiskPct", "factor", "realRiskPct", "gap10", "gap15", "stopPct", "riskBudget", "planPct"):
                 assert close(g[k], want[k]), (c[0], k, g[k], want[k])
-        r = (f"{g['shares']} акции, {money(g['value'])}, {pct(g['pctOfAccount'])}, загуба {money(g['lossAtStop'])}, гап {money(g['gap10'])}/{money(g['gap15'])}"
+        r = (f"{g['shares']} {'акция' if g['shares'] == 1 else 'акции'}, {money(g['value'])}, {pct(g['pctOfAccount'])}, загуба {money(g['lossAtStop'])}, гап {money(g['gap10'])}/{money(g['gap15'])}"
              + (" (ограничено от тавана)" if g.get("capped") else "") + (" ⚠ преследване" if g.get("chase") else "")) if g["ok"] else f"няма резултат ({g['reason']})"
         print(f"  ✓ {c[0]}: {r}")
     # без баланс / невалиден текст / запетая
@@ -184,6 +192,10 @@ if NODE or CHROME:
     assert (g["shares"], r0(g["value"]), r0(g["lossAtStop"]), r0(g["gap10"]), r0(g["gap15"])) == (15, 2919, 196, 292, 438)      # EXPD при ×0.5: 80000×0.25% = $200 / 13.06 = 15.3 → 15
     g = got[3]
     assert (g["shares"], r0(g["value"]), r0(g["lossAtStop"]), r0(g["gap10"]), r0(g["gap15"])) == (36, 5466, 393, 547, 820)       # DOCN: $400 / 10.92 = 36.6 → 36
+    g = got[len(CASES) - 1]                                                                                                       # 04.12.2026 (А8)
+    assert (g["shares"], round(g["lossAtStop"], 2), r0(g["riskBudget"]), round(g["planPct"], 1), g["underPlan"]) == (1, 118.02, 150, 78.7, True), g
+    assert not any(x.get("underPlan") for x in got[:6]), [x.get("planPct") for x in got[:6]]                                        # реалните EXPD / EXEL / QM — 97–100% от плана
+    print("  ✓ LLY (реални нива 03.12; баланс 60000 — СИНТЕТИЧЕН): 1 акция, реален риск $118.02 = 78.7% от плана $150; EXPD, EXEL, DOCN, CORT, CRL — без реда")
     print(f"  ✓ ръчно: EXPD (×0.5) = 15 акции, $2,919 (3.6%), загуба при стоп $196, гап $292/$438; DOCN = 36 акции, $5,466 (6.8%), загуба $393, гап $547/$820  [мотор: {how}]")
     # серия загуби (09.10): 10 × ефективния риск, линейно — независим Python-еталон
     STREAKS = [(0.5, True, 0.5), (0.5, False, 0.5), (0.5, True, 1.0), (1.0, True, 0.5), (0.25, True, 0.5), (2, True, 1.0), (0, True, 0.5), ("", True, 0.5), ("0,5", True, 0.5), (-1, True, 0.5), (0.5, True, 0)]
@@ -259,9 +271,13 @@ def expect_text(res, risk_txt, label=None):
     if not res["ok"]:
         return {"data": "няма достатъчно данни", "balance": "въведи баланса в настройките, за да видиш размера на позицията"}[res["reason"]]
     parts = [risk_txt + " от сметката"]
-    parts.append("0 акции — рисковият бюджет не стига за 1 акция при този стоп" if res["tooSmall"] else f"{res['shares']} акции · {money(res['value'])} ({pct(res['pctOfAccount'])} от сметката)")
+    word = "1 акция" if res["shares"] == 1 else f"{res['shares']} акции"                     # 04.12.2026 (А8)
+    parts.append("0 акции — рисковият бюджет не стига за 1 акция при този стоп" if res["tooSmall"] else f"{word} · {money(res['value'])} ({pct(res['pctOfAccount'])} от сметката)")
     if res["capped"]:
-        parts.append(f"ограничено от тавана ({pct(res['capPct'])} от сметката) — реален риск при стопа {money(res['lossAtStop'])} ({pct(res['realRiskPct'], 2)} от сметката)")
+        parts.append(f"ограничено от тавана ({pct(res['capPct'])} от сметката) — реален риск при стопа {money(res['lossAtStop'])} ({pct(res['realRiskPct'], 2)} от сметката, "
+                     f"{pct(res['planPct'], 0)} от плана {money(res['riskBudget'])})")
+    if res.get("underPlan"):
+        parts.append(f"цял брой акции — реален риск при стопа {money(res['lossAtStop'])} = {pct(res['planPct'], 0)} от плана {money(res['riskBudget'])} ({money(res['perShare'])} на акция)")
     parts.append(f"загуба при стоп: {money(res['lossAtStop'])}")
     parts.append(f"при гап −10%: {money(res['gap10'])} · при гап −15%: {money(res['gap15'])}")
     if res["chase"]:
@@ -375,6 +391,15 @@ if CHROME:
         got = dict(check(out, s3, cap=3))
         assert "ограничено от тавана (3% от сметката) — реален риск при стопа" in got["DOCN"], got["DOCN"]
         print("  ✓ СИНТЕТИЧНО (таван 3%): DOCN — '" + got["DOCN"][got["DOCN"].index("ограничено"):][:90] + "…'")
+        assert re.search(r"от сметката, \d+% от плана \$\d", got["DOCN"]), got["DOCN"]                               # 04.12.2026 (А8): и % от плана
+
+    with tempfile.TemporaryDirectory() as tmp:
+        # (г2) 04.12.2026 (А8): цял брой акции — малък баланс (СИНТЕТИЧЕН 6000): EXPD ×0.5 → $15 план, $13.06 на акция → 1 акция, 87% от плана
+        s4 = {**SET, "balance": "6000"}
+        out = parse(chrome_dump(with_settings(s4), tmp))
+        got = dict(check(out, s4))
+        assert "1 акция · $195" in got["EXPD"] and "цял брой акции — реален риск при стопа $13 = 87% от плана $15 ($13 на акция)" in got["EXPD"], got["EXPD"]
+        print("  ✓ СИНТЕТИЧНО (баланс 6000): EXPD — '1 акция', „цял брой акции — реален риск при стопа $13 = 87% от плана $15 ($13 на акция)“; всички карти = еталона")
 
     with tempfile.TemporaryDirectory() as tmp:
         # (д) localStorage е забранен: без изключение; настройките от полетата важат в страницата

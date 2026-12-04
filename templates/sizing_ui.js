@@ -62,8 +62,17 @@
       balance: state.balance, riskPct: state.risk, capPct: state.cap,
       applyRegime: state.regime, regimeFactor: factor,
       entry: inp.entry, stop: inp.stop, adrPct: card.getAttribute("data-adr"),
-      strategy: card.getAttribute("data-strategy")
+      strategy: card.getAttribute("data-strategy"), underPlanPct: underPlanPct()
     });
+  }
+
+  function underPlanPct() {                          // 04.12.2026 (А8): прагът е в config.py (SIZING_UNDER_PLAN_PCT) — идва през панела с настройките
+    var panel = document.getElementById("mb-settings");
+    return panel ? S.num(panel.getAttribute("data-under-plan-pct")) : NaN;
+  }
+
+  function sharesWord(n) {                           // 04.12.2026 (А8): „1 акция“, „2 акции“
+    return n === 1 ? "1 акция" : n + " акции";
   }
 
   function renderCard(card) {
@@ -93,10 +102,15 @@
     if (res.tooSmall) {
       box.appendChild(line(["0 акции — рисковият бюджет не стига за 1 акция при този стоп"], "lv-warn"));
     } else {
-      box.appendChild(line([[res.shares + " акции"], " · " + S.money(res.value) + " (" + S.pct(res.pctOfAccount) + " от сметката)"], "lv-main"));
+      box.appendChild(line([[sharesWord(res.shares)], " · " + S.money(res.value) + " (" + S.pct(res.pctOfAccount) + " от сметката)"], "lv-main"));
     }
     if (res.capped) {
-      box.appendChild(line(["ограничено от тавана (" + S.pct(res.capPct) + " от сметката) — реален риск при стопа " + S.money(res.lossAtStop) + " (" + S.pct(res.realRiskPct, 2) + " от сметката)"], "lv-warn"));
+      box.appendChild(line(["ограничено от тавана (" + S.pct(res.capPct) + " от сметката) — реален риск при стопа " + S.money(res.lossAtStop) + " (" + S.pct(res.realRiskPct, 2) + " от сметката, "
+                            + S.pct(res.planPct, 0) + " от плана " + S.money(res.riskBudget) + ")"], "lv-warn"));
+    }
+    if (res.underPlan) {                              // 04.12.2026 (А8): цял брой акции — реалният риск в $ и като % от плана
+      box.appendChild(line(["цял брой акции — реален риск при стопа ", [S.money(res.lossAtStop)], " = " + S.pct(res.planPct, 0) + " от плана " + S.money(res.riskBudget)
+                            + " (" + S.money(res.perShare) + " на акция)"], "lv-warn"));
     }
     box.appendChild(line(["загуба при стоп: ", [S.money(res.lossAtStop)]], "lv-loss"));
     box.appendChild(line(["при гап −10%: ", [S.money(res.gap10)], " · при гап −15%: ", [S.money(res.gap15)]], "lv-loss"));

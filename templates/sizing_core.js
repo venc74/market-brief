@@ -12,7 +12,7 @@
     return isFinite(n) ? n : NaN;
   }
 
-  // o: { balance, riskPct, capPct, applyRegime, regimeFactor, entry, stop, adrPct, strategy }
+  // o: { balance, riskPct, capPct, applyRegime, regimeFactor, entry, stop, adrPct, strategy, underPlanPct? }
   // → { ok:false, reason:"data"|"balance"|"settings" } или { ok:true, shares, value, pctOfAccount, lossAtStop, effRiskPct, ... }
   function sizePosition(o) {
     var entry = num(o.entry), stop = num(o.stop);
@@ -41,6 +41,11 @@
     var lossAtStop = shares * perShare;                          // реалният риск при стопа (след свиване може да е под бюджета)
     var stopPct = perShare / entry * 100;
     var adr = num(o.adrPct);
+    // 04.12.2026 (пакет 30.11–04.12, А8): цял брой акции — при скъпа акция реалният риск е далеч под плана (LLY $1,475.25, стоп $1,357.23 → $118.02 на акция: 1 акция).
+    // planPct — реалният риск при стопа като % от рисковия бюджет (плана); underPlan — под underPlanPct% (по подразбиране 90) без таван и с поне 1 акция.
+    var planPct = riskBudget > 0 ? lossAtStop / riskBudget * 100 : NaN;
+    var under = num(o.underPlanPct);
+    if (!(under > 0)) under = 90;
     return {
       ok: true,
       shares: shares,
@@ -57,6 +62,9 @@
       perShare: perShare,
       stopPct: stopPct,
       tooSmall: shares < 1,
+      riskBudget: riskBudget,                                    // 04.12.2026 (А8): планът — баланс × ефективния риск
+      planPct: planPct,                                          // реалният риск при стопа, % от плана
+      underPlan: !capped && shares >= 1 && planPct < under - 1e-9,
       // стратегия Kullamagi (qm_breakout/qm_ep): стопът е по-далеч от 1 ADR под входа → акцията е избягала, входът е преследване. Допуск: ADR е закръглен до 0.01 п.п., а стопът — до цент
       // (иначе публикуваният стоп = вход × (1 − ADR) би дал фалшиво предупреждение: 7.193% > 7.19%)
       chase: o.strategy === "kullamagi" && adr > 0 && stopPct > adr + 0.005 + 0.005 / entry * 100 + 1e-9
