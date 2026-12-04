@@ -1231,6 +1231,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         glb_candidates=brief.get("glb_candidates", []),
         glb_status=brief.get("glb_status"),                           # С3 (10.10): провал срещу "няма кандидати"
         corp_excluded=brief.get("corp_excluded") or {},                # 13.10: изключени заради отделяне — ред под секциите
+        eg_known_days=config.GLB_EARNINGS_GAP_KNOWN_DAYS,                       # 04.12.2026 (А10): „не се знае“ — Yahoo без отчет до толкова дни преди пробива
         glb_min_months=config.GLB_MIN_MONTHS_UNPENETRATED, glb_band_hold=f"{config.GLB_MIN_BAND_HOLD_PCT:.0f}", glb_days=config.GLB_MIN_CONSOLIDATION_DAYS,
         glb_approach=f"{config.GLB_APPROACH_PCT:.0f}", glb_vol_bars=config.GLB_VOLUME_AVG_BARS, glb_wish_replay=config.GLB_WISH_REPLAY_STATS, glb_book_name=config.GLB_CLOSE_BOOK_NAME,
         glb_wish_high_replay=config.GLB_WISH_HIGH_REPLAY_STATS, glb_wish_book_name=config.GLB_WISH_BOOK_NAME,

@@ -231,3 +231,93 @@ def label_pre_reaction(tracker: dict, today: str, categories, fetch=None, budget
         st.update(ok=False, reason="Yahoo не върна датите на отчетите")
     return st
 
+
+
+# ──────────────────────────────────────────────────────────────────────────
+# 04.12.2026 (пакет 30.11–04.12, А10): етикет „пробив с гап от отчета“ — запис в книгите на GLB по Уиш, чиято сесия на пробива (сигналният ден) Е реакцията на отчета: отчетът е след
+# затварянето на предишната сесия (AMC) или преди отварянето в самия ден (BMO). Реално: SAIC 03.12 — отчет в 06:00 ET, отваряне $157.51 при $150.01 затваряне на 02.12, затвори +8.2% над
+# линията при 4.2× обем. Различно от „преди реакцията на отчета“ (pre_reaction — отчетът е СЛЕД сигнала, нивата са отпреди реакцията). Само етикет — записите остават; статистиката на
+# книгата се показва с тях и без тях (backtest.earnings_gap_block). Затварянето на предишната сесия — по sessions.close_minute (13:00 в съкратена сесия).
+# ──────────────────────────────────────────────────────────────────────────
+def earnings_gap(rec: dict, times: list) -> dict | None:
+    """Отчет между затварянето на сесията преди пробива и отварянето в деня на пробива → {"date", "when": "amc" | "bmo", "signal_date"}; иначе None. Без часова зона — не се преценява. Чиста функция."""
+    import pandas as pd
+    from src import sessions
+    try:
+        if rec.get("signal_date"):
+            signal = dt.date.fromisoformat(str(rec["signal_date"])[:10])
+        else:
+            signal = sessions.prev_session(sessions.roll_forward(dt.date.fromisoformat(str(rec["entry_date"])[:10])))
+    except (KeyError, TypeError, ValueError):
+        return None
+    prev = sessions.prev_session(signal)
+    cm = sessions.close_minute(prev)
+    start = pd.Timestamp(dt.datetime.combine(prev, dt.time(cm // 60, cm % 60)), tz="America/New_York")
+    end = pd.Timestamp(dt.datetime.combine(signal, dt.time(9, 30)), tz="America/New_York")
+    for t in sorted(times or []):
+        ts = pd.Timestamp(t)
+        if ts.tzinfo is None:
+            continue
+        ny = ts.tz_convert("America/New_York")
+        if start <= ny < end:
+            return {"date": ny.date().isoformat(), "when": "bmo" if ny.date() == signal else "amc", "signal_date": signal.isoformat()}
+    return None
+
+
+def report_known(rec: dict, times: list, days: int | None = None) -> bool:
+    """
+    Има ли в списъка на Yahoo отчет до `days` дни преди деня на пробива (вкл.)? Без такъв „няма етикет“ не значи „нямаше отчет“ — Yahoo е загубил миналите редове
+    (04.12: за NWE и BKH само бъдещият отчет, за COKE — бъдещият и 2022). Чиста функция.
+    """
+    import pandas as pd
+    from src import sessions
+    days = config.GLB_EARNINGS_GAP_KNOWN_DAYS if days is None else days
+    try:
+        signal = (dt.date.fromisoformat(str(rec["signal_date"])[:10]) if rec.get("signal_date")
+                  else sessions.prev_session(sessions.roll_forward(dt.date.fromisoformat(str(rec["entry_date"])[:10]))))
+    except (KeyError, TypeError, ValueError):
+        return False
+    for t in times or []:
+        ts = pd.Timestamp(t)
+        if ts.tzinfo is not None and 0 <= (signal - ts.tz_convert("America/New_York").date()).days <= days:
+            return True
+    return False
+
+
+def label_earnings_gap(tracker: dict, today: str, categories, fetch=None, budget_sec: float | None = None) -> dict:
+    """
+    Непроверените записи (categories — record → bool) се проверяват веднъж: rec["earnings_gap"] при попадение, rec["earnings_gap_checked"] = днес, когато Yahoo е отговорил за тикъра.
+    Без попадение и без отчет в списъка на Yahoo до GLB_EARNINGS_GAP_KNOWN_DAYS преди пробива (report_known) → rec["earnings_gap_unknown"] = True — „не се знае“, не „без етикет“.
+    Провал за тикър → остава непроверен до следващия run; бюджетът спира тегленето, остатъкът — утре. Връща {"ok", "checked", "labelled", "unknown", "failed", "left"}.
+    """
+    import time
+    st = {"ok": True, "checked": 0, "labelled": [], "unknown": [], "failed": 0, "left": 0}
+    todo = [r for r in tracker.values() if isinstance(r, dict) and r.get("ticker") and categories(r) and not r.get("earnings_gap_checked")
+            and str(r.get("signal_date") or r.get("entry_date"))[:10] <= str(today)[:10]]
+    budget = config.PRE_REACTION_BUDGET_SEC if budget_sec is None else budget_sec
+    t0, cache = time.monotonic(), {}
+    for r in todo:
+        sym = r["ticker"]
+        if sym not in cache:
+            if time.monotonic() - t0 > budget:
+                st["left"] += 1
+                continue
+            cache[sym] = report_times(sym, fetch)
+        times = cache[sym]
+        if times is None:
+            st["failed"] += 1
+            continue
+        hit = earnings_gap(r, times)
+        r.pop("earnings_gap", None)
+        r.pop("earnings_gap_unknown", None)
+        if hit:
+            r["earnings_gap"] = hit
+            st["labelled"].append(f'{sym} {hit["signal_date"]}')
+        elif not report_known(r, times):
+            r["earnings_gap_unknown"] = True
+            st["unknown"].append(f'{sym} {str(r.get("signal_date") or r.get("entry_date"))[:10]}')
+        r["earnings_gap_checked"] = str(today)[:10]
+        st["checked"] += 1
+    if todo and st["failed"] == len(todo):
+        st.update(ok=False, reason="Yahoo не върна датите на отчетите")
+    return st

@@ -1090,6 +1090,29 @@ def market_gap_block(records: list[dict], value_key: str) -> dict | None:
             "value": value_key, "n_all": len(allv), "avg_all": avg(allv), "n_rest": len(rest), "avg_rest": avg(rest)}
 
 
+def earnings_gap_block(records: list[dict], value_key: str, results: list[dict] | None = None) -> dict | None:
+    """
+    04.12.2026 (пакет 30.11–04.12, А10): записите с етикет „пробив с гап от отчета“ (сесията на пробива е реакцията на отчета — SAIC 03.12) и средното на value_key с тях, без тях и
+    само тях. Списъкът — от records (и чакащите първата цена); средните — от results (записите с резултат; None → records). „unknown“ — записите с резултат, за които Yahoo няма отчет до GLB_EARNINGS_GAP_KNOWN_DAYS преди пробива.
+    Без етикетирани и без неизвестни → None. Чиста функция.
+    """
+    lab = [r for r in records if r.get("earnings_gap")]
+    res = records if results is None else results
+    unk = [r for r in res if r.get("earnings_gap_unknown") and not r.get("earnings_gap")]     # само записите с резултат — те са в „без тях“
+    if not lab and not unk:
+        return None
+    avg = lambda xs: round(sum(xs) / len(xs), 2) if xs else None
+    allv = [r[value_key] for r in res if r.get(value_key) is not None]
+    rest = [r[value_key] for r in res if r.get(value_key) is not None and not r.get("earnings_gap")]
+    only = [r[value_key] for r in res if r.get(value_key) is not None and r.get("earnings_gap")]
+    return {"n": len(lab), "tickers": [{"ticker": r.get("ticker"), "entry_date": r.get("entry_date"), "status": r.get("status"), "breakout_volume_ratio": r.get("breakout_volume_ratio"), **r["earnings_gap"]}
+                                       for r in sorted(lab, key=lambda x: (x["earnings_gap"].get("signal_date") or "", x.get("ticker") or ""))],
+            "value": value_key, "n_all": len(allv), "avg_all": avg(allv), "n_rest": len(rest), "avg_rest": avg(rest), "n_only": len(only), "avg_only": avg(only),
+            # Yahoo без отчет до config.GLB_EARNINGS_GAP_KNOWN_DAYS преди пробива — „не се знае“ (в „без тях“ са, защото етикет няма); казва се на реда
+            "unknown": [{"ticker": r.get("ticker"), "signal_date": str(r.get("signal_date") or r.get("entry_date"))[:10]}
+                        for r in sorted(unk, key=lambda x: (str(x.get("signal_date") or x.get("entry_date")), x.get("ticker") or ""))]}
+
+
 def market_gap_dates(r: dict) -> list[str]:
     """Датите, по които записът е засегнат от пазарния гап: входът (fill_date, fill_exec_date) и сигналът / предложението (entry_date, signal_date). Чиста функция."""
     return sorted({str(r[k])[:10] for k in ("fill_date", "fill_exec_date", "entry_date", "signal_date") if r.get(k)})
@@ -1149,6 +1172,25 @@ def apply_pre_reaction_labels(today: str, fetch=None, budget_sec: float | None =
         return st
     except Exception as e:
         print(f"[backtest] етикетът „преди реакцията на отчета“ пропуснат: {type(e).__name__}: {e}")
+        return {"ok": False, "reason": f"{type(e).__name__}: {e}"}
+
+
+def apply_earnings_gap_labels(today: str, fetch=None, budget_sec: float | None = None) -> dict:
+    """04.12.2026 (А10): етикетът „пробив с гап от отчета“ (event_label.label_earnings_gap) върху непроверените записи на книгите на GLB по Уиш (и архива). Graceful: провал → {"ok": False, "reason"}."""
+    try:
+        from src import event_label
+        if not config.GLB_EARNINGS_GAP_LABEL:
+            return {"ok": True, "checked": 0, "skipped": True}
+        tracker = _load_tracker()
+        books = (CATEGORY_GLB_WISH, CATEGORY_GLB_WISH_HIGH)
+        st = event_label.label_earnings_gap(tracker, today, lambda r: r.get("category") in books, fetch=fetch, budget_sec=budget_sec)
+        if st.get("checked"):
+            _save_tracker(tracker)
+        if st.get("labelled"):
+            print(f"[backtest] „пробив с гап от отчета“: {st['labelled']}")
+        return st
+    except Exception as e:
+        print(f"[backtest] етикетът „пробив с гап от отчета“ пропуснат: {type(e).__name__}: {e}")
         return {"ok": False, "reason": f"{type(e).__name__}: {e}"}
 
 
@@ -2419,6 +2461,7 @@ def get_glb_wish_summary(category: str = CATEGORY_GLB_WISH) -> dict:
                 "dist_to_line_pct": r.get("dist_to_line_pct"), "hold_sessions": r.get("hold_sessions"),
                 "also_action": overlaps(r, act), "also_buystop": overlaps(r, bst), "also_qm": overlaps(r, qmb), "spinoff_note": r.get("spinoff_note"),
                 "pre_reaction": r.get("pre_reaction"), "market_gap": r.get("market_gap"),                                                       # 06.11.2026 (т. 4)
+                "earnings_gap": r.get("earnings_gap"),                                                       # 04.12.2026 (А10): пробив с гап от отчета
                 "deal": r.get("deal"),                                                                       # 26.10.2026: цел на придобиване
                 # 03.11.2026 (разходката, т. 15): компактната таблица — обемът на пробива, вход по отварянето и доходността exec (реалистичната); literal остава в данните
                 "breakout_volume_ratio": r.get("breakout_volume_ratio"), "months_unpenetrated": r.get("months_unpenetrated"),
@@ -2445,6 +2488,8 @@ def get_glb_wish_summary(category: str = CATEGORY_GLB_WISH) -> dict:
         "horizons": hz, "compare_horizon": int(H), "horizons_visible": visible_h,                  # 26.10.2026 (етап 4б, т. 3)
         "horizon_min_n": config.GLB_WISH_HORIZON_MIN_N, "horizon_deals_excluded": deals_out,        # 23.11.2026 (т. 9): „малко данни (N)“; без записите от сделки
         "pre_reaction": pre_reaction_block(with_result, "return_pct_exec"), "market_gap": market_gap_block(with_result, "return_pct_exec"),                          # 06.11.2026 (т. 4)
+        # 04.12.2026 (А10): пробивите с гап от отчета — всички записи (и чакащите първата цена, SAIC 04.12), средното — по записите с резултат
+        "earnings_gap": earnings_gap_block(records, "return_pct_exec", with_result),
         "events": events_block(with_result, "return_pct_exec"),                                      # 26.10.2026 (етап 4б, т. 2): с и без "deal" / "event"; 03.11.2026 (т. 15, 6): exec
         "horizons_rest": horizons([r for r in valid if not label_of(r)]) if any(label_of(r) for r in valid) else None,
         "by_type": by_key(lambda r: r.get("glb_type")), "by_regime": by_key(lambda r: r.get("regime")),

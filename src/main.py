@@ -887,6 +887,11 @@ def run() -> dict:
                label="Етикетът „преди реакцията на отчета“ върху записите в книгите",
                consequence="новите записи не са проверени за отчет след затварянето — статистиката „без тях“ може да ги съдържа",
                failed_if=lambda v: (v.get("reason") or "не се изпълни") if v.get("ok") is False else None)
+    # 04.12.2026 (пакет 30.11–04.12, А10): етикет „пробив с гап от отчета“ в книгите на GLB по Уиш — сесията на пробива е реакцията на отчета (SAIC 03.12); статистиката — с и без
+    steps.step("earnings_gap_labels", lambda: backtest.apply_earnings_gap_labels(today), fallback={}, enabled=bool(config.ENABLE_BACKTEST and config.GLB_EARNINGS_GAP_LABEL),
+               label="Етикетът „пробив с гап от отчета“ върху записите на GLB по Уиш",
+               consequence="новите записи не са проверени за пробив в деня на отчета — статистиката „без тях“ може да ги съдържа",
+               failed_if=lambda v: (v.get("reason") or "не се изпълни") if v.get("ok") is False else None)
     # 23.11.2026 (пакет 23.11, т. 4): етикет „ден на пазарен гап“ — вход или сигнал в ден с NQ ≥ ±3% / ES ≥ ±2% в 08:55 Ню Йорк (по записаното каре); статистиката — с и без
     steps.step("market_gap_labels", lambda: backtest.apply_market_gap_labels(today), fallback={}, enabled=bool(config.ENABLE_BACKTEST),
                label="Етикетът „ден на пазарен гап“ върху записите в книгите",

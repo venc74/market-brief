@@ -657,6 +657,10 @@ TERM_RECORD_NEAR_PCT = 1.0               # „рекорд“ за индекс 
 MARKET_DAY_INDEXES = {"SPY": "SPY", "RSP": "RSP (равни тегла)", "IWM": "Russell 2000 (IWM)", "QQQ": "Nasdaq-100 (QQQ)"}
 PRE_REACTION_EARNINGS_ROWS = 12          # 06.11.2026 (т. 4): колко реда от get_earnings_dates (бъдещи + минали) — за етикета „преди реакцията на отчета“
 PRE_REACTION_BUDGET_SEC = float(os.getenv("PRE_REACTION_BUDGET_SEC", 120))    # таван за тегленето в един run; остатъкът — на следващия
+# 04.12.2026 (пакет 30.11–04.12, А10): етикет „пробив с гап от отчета“ в книгите на GLB по Уиш — сесията на пробива е реакцията на отчета (SAIC 03.12: отчет в 06:00 ET, +8.2% над линията
+# при 4.2× обем); статистиката — с и без. Времената на отчетите — от Yahoo (същите PRE_REACTION_EARNINGS_ROWS реда и бюджет PRE_REACTION_BUDGET_SEC).
+GLB_EARNINGS_GAP_LABEL = os.getenv("GLB_EARNINGS_GAP_LABEL", "1") == "1"
+GLB_EARNINGS_GAP_KNOWN_DAYS = int(os.getenv("GLB_EARNINGS_GAP_KNOWN_DAYS", 100))   # без отчет в списъка на Yahoo до толкова дни преди пробива → „не се знае“ (04.12: NWE, BKH, COKE)
 FUNDAMENTALS_NOT_CHECKED_SHOW = int(os.getenv("FUNDAMENTALS_NOT_CHECKED_SHOW", 5))    # 06.11.2026 (т. 2): колко от непроверените (над тавана 60) се назовават в брифа — с най-висок RS
 # 10.11.2026 (т. 7): кеш на фундаментите (Yahoo .info) по тикър до следващия отчет — датата е от същия отговор (earningsTimestampStart / earningsTimestamp
 # в бъдещето); валиден строго преди деня на отчета и най-много FUNDAMENTALS_CACHE_MAX_DAYS. Таванът от 60 (fundamental_screen) важи само за НОВИТЕ заявки.
