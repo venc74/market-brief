@@ -15,3 +15,17 @@ def previous_brief(today: str) -> dict | None:
     except Exception as e:
         print(f"[data_rhythm] предишният бриф не се прочете: {type(e).__name__}: {e}")
         return None
+
+
+def previous_briefs(today: str, n: int) -> list[dict]:
+    """04.12.2026 (пакет 30.11–04.12, А9): последните n брифа ПРЕДИ днешния ден, най-новият първи; нечетимите — прескочени. Грешка → []."""
+    out = []
+    try:
+        for p in sorted((p for p in config.DATA_DIR.glob("20??-??-??.json") if p.stem < str(today)[:10]), reverse=True)[:max(0, n)]:
+            try:
+                out.append(json.loads(p.read_text(encoding="utf-8")))
+            except Exception as e:
+                print(f"[data_rhythm] {p.name} не се прочете: {type(e).__name__}")
+    except Exception as e:
+        print(f"[data_rhythm] предишните брифове не се прочетоха: {type(e).__name__}: {e}")
+    return out

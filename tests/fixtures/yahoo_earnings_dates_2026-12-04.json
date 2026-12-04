@@ -1,0 +1,259 @@
+{
+ "note": "РЕАЛНО: yfinance Ticker(sym).get_earnings_dates(limit=6) — Yahoo, изтеглено 04.12.2026 (~20:00 UTC); пакет 30.11–04.12, А9. CRWD: отчетът за Q3 — 23.11.2026 08:30 Ню Йорк (заедно със сделката за Zscaler), а Nasdaq на 24.11 го показваше за 01.12 с „EPS $0“; MRVL — 01.12 (контролен).",
+ "tickers": {
+  "CRWD": [
+   {
+    "date": "2027-03-02T08:00:00-05:00",
+    "eps_estimate": 0.36,
+    "reported_eps": null
+   },
+   {
+    "date": "2026-11-23T05:00:00-05:00",
+    "eps_estimate": 0.31,
+    "reported_eps": 0.34
+   },
+   {
+    "date": "2026-08-26T16:00:00-04:00",
+    "eps_estimate": 0.29,
+    "reported_eps": 0.31
+   },
+   {
+    "date": "2026-06-03T16:00:00-04:00",
+    "eps_estimate": 0.27,
+    "reported_eps": 0.28
+   },
+   {
+    "date": "2026-03-03T16:00:00-05:00",
+    "eps_estimate": 0.28,
+    "reported_eps": 0.28
+   },
+   {
+    "date": "2025-12-02T16:00:00-05:00",
+    "eps_estimate": 0.24,
+    "reported_eps": 0.24
+   },
+   {
+    "date": "2025-08-27T16:00:00-04:00",
+    "eps_estimate": 0.21,
+    "reported_eps": 0.23
+   },
+   {
+    "date": "2025-06-03T16:00:00-04:00",
+    "eps_estimate": 0.16,
+    "reported_eps": 0.18
+   },
+   {
+    "date": "2025-03-04T16:00:00-05:00",
+    "eps_estimate": 0.21,
+    "reported_eps": 0.26
+   },
+   {
+    "date": "2024-11-26T16:00:00-05:00",
+    "eps_estimate": 0.2,
+    "reported_eps": 0.23
+   },
+   {
+    "date": "2024-08-28T16:00:00-04:00",
+    "eps_estimate": 0.24,
+    "reported_eps": 0.26
+   },
+   {
+    "date": "2024-06-04T16:00:00-04:00",
+    "eps_estimate": 0.22,
+    "reported_eps": 0.23
+   },
+   {
+    "date": "2024-03-05T16:00:00-05:00",
+    "eps_estimate": 0.21,
+    "reported_eps": 0.24
+   },
+   {
+    "date": "2023-11-28T16:00:00-05:00",
+    "eps_estimate": 0.18,
+    "reported_eps": 0.21
+   },
+   {
+    "date": "2023-08-30T16:00:00-04:00",
+    "eps_estimate": 0.14,
+    "reported_eps": 0.19
+   },
+   {
+    "date": "2023-05-31T16:00:00-04:00",
+    "eps_estimate": 0.13,
+    "reported_eps": 0.14
+   },
+   {
+    "date": "2023-03-07T16:00:00-05:00",
+    "eps_estimate": 0.11,
+    "reported_eps": 0.12
+   },
+   {
+    "date": "2022-11-29T16:00:00-05:00",
+    "eps_estimate": 0.08,
+    "reported_eps": 0.1
+   },
+   {
+    "date": "2022-08-30T16:00:00-04:00",
+    "eps_estimate": 0.07,
+    "reported_eps": 0.09
+   },
+   {
+    "date": "2022-06-02T16:00:00-04:00",
+    "eps_estimate": 0.06,
+    "reported_eps": 0.08
+   },
+   {
+    "date": "2022-03-09T16:00:00-05:00",
+    "eps_estimate": 0.05,
+    "reported_eps": 0.08
+   },
+   {
+    "date": "2021-12-01T16:00:00-05:00",
+    "eps_estimate": 0.02,
+    "reported_eps": 0.04
+   },
+   {
+    "date": "2021-08-31T16:00:00-04:00",
+    "eps_estimate": 0.02,
+    "reported_eps": 0.03
+   },
+   {
+    "date": "2021-06-03T16:00:00-04:00",
+    "eps_estimate": 0.01,
+    "reported_eps": 0.03
+   },
+   {
+    "date": "2021-03-16T16:00:00-04:00",
+    "eps_estimate": 0.02,
+    "reported_eps": 0.03
+   }
+  ],
+  "MRVL": [
+   {
+    "date": "2027-03-04T16:00:00-05:00",
+    "eps_estimate": 1.47,
+    "reported_eps": null
+   },
+   {
+    "date": "2026-12-01T16:00:00-05:00",
+    "eps_estimate": 1.1,
+    "reported_eps": 1.11
+   },
+   {
+    "date": "2026-08-27T16:00:00-04:00",
+    "eps_estimate": 0.93,
+    "reported_eps": 0.94
+   },
+   {
+    "date": "2026-05-27T16:00:00-04:00",
+    "eps_estimate": 0.79,
+    "reported_eps": 0.8
+   },
+   {
+    "date": "2026-03-05T16:00:00-05:00",
+    "eps_estimate": 0.79,
+    "reported_eps": 0.8
+   },
+   {
+    "date": "2025-12-02T16:00:00-05:00",
+    "eps_estimate": 0.74,
+    "reported_eps": 0.76
+   },
+   {
+    "date": "2025-08-28T16:00:00-04:00",
+    "eps_estimate": 0.67,
+    "reported_eps": 0.67
+   },
+   {
+    "date": "2025-05-29T16:00:00-04:00",
+    "eps_estimate": 0.61,
+    "reported_eps": 0.62
+   },
+   {
+    "date": "2025-03-05T16:00:00-05:00",
+    "eps_estimate": 0.59,
+    "reported_eps": 0.6
+   },
+   {
+    "date": "2024-12-03T16:00:00-05:00",
+    "eps_estimate": 0.41,
+    "reported_eps": 0.43
+   },
+   {
+    "date": "2024-08-29T16:00:00-04:00",
+    "eps_estimate": 0.29,
+    "reported_eps": 0.3
+   },
+   {
+    "date": "2024-05-30T16:00:00-04:00",
+    "eps_estimate": 0.24,
+    "reported_eps": 0.24
+   },
+   {
+    "date": "2024-03-07T16:00:00-05:00",
+    "eps_estimate": 0.46,
+    "reported_eps": 0.46
+   },
+   {
+    "date": "2023-11-30T16:00:00-05:00",
+    "eps_estimate": 0.4,
+    "reported_eps": 0.41
+   },
+   {
+    "date": "2023-08-24T16:00:00-04:00",
+    "eps_estimate": 0.32,
+    "reported_eps": 0.33
+   },
+   {
+    "date": "2023-05-25T16:00:00-04:00",
+    "eps_estimate": 0.29,
+    "reported_eps": 0.31
+   },
+   {
+    "date": "2023-03-02T16:00:00-05:00",
+    "eps_estimate": 0.47,
+    "reported_eps": 0.46
+   },
+   {
+    "date": "2022-12-01T16:00:00-05:00",
+    "eps_estimate": 0.59,
+    "reported_eps": 0.57
+   },
+   {
+    "date": "2022-08-25T16:00:00-04:00",
+    "eps_estimate": 0.56,
+    "reported_eps": 0.57
+   },
+   {
+    "date": "2022-05-26T16:00:00-04:00",
+    "eps_estimate": 0.51,
+    "reported_eps": 0.52
+   },
+   {
+    "date": "2022-03-03T16:00:00-05:00",
+    "eps_estimate": 0.48,
+    "reported_eps": 0.5
+   },
+   {
+    "date": "2021-12-02T16:00:00-05:00",
+    "eps_estimate": 0.38,
+    "reported_eps": 0.43
+   },
+   {
+    "date": "2021-08-26T16:00:00-04:00",
+    "eps_estimate": 0.31,
+    "reported_eps": 0.34
+   },
+   {
+    "date": "2021-06-07T16:00:00-04:00",
+    "eps_estimate": 0.27,
+    "reported_eps": 0.29
+   },
+   {
+    "date": "2021-03-03T16:00:00-05:00",
+    "eps_estimate": 0.29,
+    "reported_eps": 0.29
+   }
+  ]
+ }
+}

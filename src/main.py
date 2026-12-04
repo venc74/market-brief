@@ -1003,7 +1003,11 @@ def run() -> dict:
             ours.setdefault(t, "наблюдаван")
         out = econ_calendar.build_week(dt.date.fromisoformat(today), big, ours)
         # 27.11.2026 (уикенд пакет, т. 7): изчезналите от днес данни и отчети — последните известни от предишния бриф, с червен ред
-        econ_calendar.carry_forward(out, (prev_for_regime or {}).get("week_calendar"), (prev_for_regime or {}).get("date"), dt.date.fromisoformat(today))
+        # 04.12.2026 (пакет 30.11–04.12, А9): отчетите — и от по-старите брифове, сверени с Yahoo (CRWD — отчетът беше на 23.11, Nasdaq го държеше за 01.12)
+        _hist = [(b.get("date"), b.get("week_calendar")) for b in data_rhythm.previous_briefs(today, config.WEEK_CAL_CARRY_BRIEFS)[1:]]
+        _ver = (lambda t: econ_calendar.yahoo_earnings(t, dt.date.fromisoformat(today))) if config.WEEK_CAL_VERIFY_YAHOO else None
+        econ_calendar.carry_forward(out, (prev_for_regime or {}).get("week_calendar"), (prev_for_regime or {}).get("date"), dt.date.fromisoformat(today),
+                                    history=_hist, verify_fn=_ver)
         out["weights_note"] = (f"теглата — {w.get('source')}, към {w['as_of'][8:10]}.{w['as_of'][5:7]}" if w.get("as_of") else None) if w.get("companies") else f"теглата не се изтеглиха ({w.get('error')})"
         _cal_sets.update(big=big, ours=ours)
         from src import overnight                                              # 18.11.2026 (спешно, т. 2): очакванията сутринта ПРЕДИ отчета — утре „Нощта“ ги сравнява с факта

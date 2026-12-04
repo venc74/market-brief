@@ -105,11 +105,11 @@ def dates_ok(econ_by_day: dict) -> str | None:
     return None
 
 
-def _get_json(url: str, get=None) -> dict:
+def _get_json(url: str, get=None, headers: dict | None = None) -> dict:
     if get is not None:
         return get(url)
     import requests
-    r = requests.get(url, headers=_HDR, timeout=20)
+    r = requests.get(url, headers=headers or _HDR, timeout=20)
     r.raise_for_status()
     return r.json()
 
@@ -123,6 +123,83 @@ def fetch_econ(day: dt.date, get=None) -> list[dict]:
 def fetch_earnings(day: dt.date, get=None) -> list[dict]:
     """Отчетите на `day` (мрежа). Вдига при провал."""
     return parse_earnings(_get_json(config.EARNINGS_CAL_URL.format(date=day.isoformat()), get), day)
+
+
+# 04.12.2026 (пакет 30.11–04.12, А9): резервата за основните данни — седмичният календар на ForexFactory (публичен JSON, config.ECON_FF_URL; изрична дата и час с часова зона,
+# прогноза и предишно, БЕЗ факта). На 01.12 и 03.12 Nasdaq върна редове за деня, но без основните (ISM Manufacturing / JOLTS, Initial Jobless Claims / ISM Non-Manufacturing,
+# Nonfarm Payrolls), които предишният бриф имаше; страницата казваше „Nasdaq днес не върна данните за деня“ и показваше старите. Имената на ForexFactory → имената на Nasdaq.
+_FF_PREFIX = re.compile(r"^(?:Prelim|Final|Advance|Revised|Flash)\s+")
+_FF_SUFFIX = re.compile(r"\s+(?:m/m|y/y|q/q)$")
+FF_ALIAS = {"Non-Farm Employment Change": "Nonfarm Payrolls", "Unemployment Claims": "Initial Jobless Claims", "ISM Services PMI": "ISM Non-Manufacturing PMI",
+            "UoM Consumer Sentiment": "Michigan Consumer Sentiment", "UoM Inflation Expectations": "Michigan 1-Year Inflation Expectations",
+            "Philly Fed Manufacturing Index": "Philadelphia Fed Manufacturing Index", "Empire State Manufacturing Index": "NY Empire State Manufacturing Index"}
+
+
+def ff_event_name(title: str) -> str:
+    """„Prelim UoM Consumer Sentiment“ → „Michigan Consumer Sentiment“; „Core CPI m/m“ → „Core CPI“. Чиста функция."""
+    t = _FF_SUFFIX.sub("", _FF_PREFIX.sub("", str(title or "").strip()))
+    return FF_ALIAS.get(t, t)
+
+
+def canon_event(name: str) -> str:
+    """Името за сравнение между източниците: „GDP (QoQ)“ → „GDP“. Чиста функция."""
+    return re.sub(r"\s*\((?:QoQ|MoM|YoY)\)$", "", str(name or "")).strip()
+
+
+def parse_ff(payload) -> dict:
+    """ForexFactory (списък събития) → {дата ISO: [{date, time_ny, event, actual "", consensus (= прогнозата), previous, source}]} — само САЩ и само основните (KEY_EVENTS)."""
+    from zoneinfo import ZoneInfo
+    ny = ZoneInfo("America/New_York")
+    out: dict = {}
+    for r in payload if isinstance(payload, list) else []:
+        if not isinstance(r, dict) or r.get("country") != "USD":
+            continue
+        try:
+            ts = dt.datetime.fromisoformat(str(r.get("date"))).astimezone(ny)
+        except (TypeError, ValueError):
+            continue
+        name = ff_event_name(r.get("title"))
+        if not key_kind(name):
+            continue
+        out.setdefault(ts.date().isoformat(), []).append({"date": ts.date().isoformat(), "time_ny": ts.strftime("%H:%M"), "event": name, "actual": "",
+                                                           "consensus": _clean(r.get("forecast")), "previous": _clean(r.get("previous")), "source": "ForexFactory"})
+    return out
+
+
+def fetch_ff_week(get=None) -> dict:
+    """Седмицата на ForexFactory (мрежа) → parse_ff. Вдига при провал."""
+    return parse_ff(_get_json(config.ECON_FF_URL, get, headers={"User-Agent": _HDR["User-Agent"], "Accept": "application/json"}))
+
+
+def earnings_from_rows(rows: list[dict] | None, today: dt.date) -> dict:
+    """
+    04.12.2026 (А9): датите на отчетите от Yahoo ([{date ISO с часова зона, reported_eps}]) → {"last": последният минал (ДД ≤ днес, с отчетена EPS), "next": първият от днес нататък}.
+    Чиста функция.
+    """
+    past, fut = [], []
+    for r in rows or []:
+        try:
+            d = dt.date.fromisoformat(str(r.get("date"))[:10])
+        except (TypeError, ValueError):
+            continue
+        if d <= today and r.get("reported_eps") is not None:
+            past.append(d)
+        elif d >= today:
+            fut.append(d)
+    return {"last": max(past).isoformat() if past else None, "next": min(fut).isoformat() if fut else None}
+
+
+def yahoo_earnings(sym: str, today: dt.date) -> dict:
+    """Датите на отчетите на `sym` от Yahoo (мрежа; yfinance get_earnings_dates) → earnings_from_rows. Вдига при провал."""
+    import math
+    import yfinance as yf
+    from src import net_utils
+    df = net_utils.fetch_with_timeout(lambda: yf.Ticker(sym).get_earnings_dates(limit=6))
+    if df is None or not len(df):
+        raise ValueError("празен отговор")
+    rows = [{"date": ts.isoformat(), "reported_eps": (None if v is None or (isinstance(v, float) and math.isnan(v)) else float(v))}
+            for ts, v in zip(df.index, df.get("Reported EPS", [None] * len(df)))]
+    return earnings_from_rows(rows, today)
 
 
 def week_days(today: dt.date, n: int | None = None) -> list[dt.date]:
@@ -234,7 +311,7 @@ def market_day_notes(today: dt.date) -> list[str]:
     return out
 
 
-def build_week(today: dt.date, big: dict | None, ours: dict | None, econ_fn=None, earnings_fn=None) -> dict:
+def build_week(today: dt.date, big: dict | None, ours: dict | None, econ_fn=None, earnings_fn=None, ff_fn=None) -> dict:
     """
     → {"ok", "source", "days": [{date, weekday, earnings, fed, econ}], "errors": [...], "big_n", "ours_n"}. big — {тикър: етикет} (компаниите > 2% в S&P 500), ours — {тикър: къде}
     (18.11.2026, т. 6: + капитализация ≥ config.WEEK_CAL_MIN_MARKET_CAP по Nasdaq "marketCap")
@@ -245,18 +322,49 @@ def build_week(today: dt.date, big: dict | None, ours: dict | None, econ_fn=None
     out = {"ok": True, "source": "Nasdaq (api.nasdaq.com — календар на икономическите данни и на отчетите)", "days": [], "errors": [], "big_n": len(big), "ours_n": len(ours),
            "cap_min_bn": round(config.WEEK_CAL_MIN_MARKET_CAP / 1e9)}                     # 18.11.2026 (т. 6)
     econ_by_day = {}
+    ff: dict | None = None
+    if config.ECON_FF_CHECK:                                                   # 04.12.2026 (А9): седмицата на ForexFactory — сверка и резерва (едно теглене)
+        try:
+            ff = (ff_fn or fetch_ff_week)()
+            out["ff"] = {"ok": True, "days": len(ff)}
+        except Exception as e:
+            ff = None
+            out["ff"] = {"ok": False, "error": type(e).__name__}
+            print(f"[calendar] ForexFactory: {type(e).__name__}: {e}")
     for d in week_days(today):
         day = {"date": d.isoformat(), "weekday": _WD[d.weekday()], "earnings": [], "fed": [], "econ": []}
+        failed = None
         try:
             rows = econ_fn(d)
             econ_by_day[d.isoformat()] = rows
             day["fed"] = [r for r in rows if is_fed(r["event"])]
             day["econ"] = [{**r, "kind": key_kind(r["event"])} for r in rows if key_kind(r["event"])]
+            day["econ_n"] = len(rows)                                          # 04.12.2026 (А9): колко реда за САЩ върна Nasdaq (за диагнозата)
             if not rows:                                                       # 17.11.2026 (т. 8): празен ден от източника — видимо, не „нищо от следените“
                 day["econ_empty"] = True
         except Exception as e:
+            failed = type(e).__name__
             out["errors"].append(f"данни {d:%d.%m}: {type(e).__name__}")
             print(f"[calendar] икономически данни {d}: {type(e).__name__}: {e}")
+        ffr = (ff or {}).get(d.isoformat()) or []
+        if ffr:                                                                # 04.12.2026 (А9): Nasdaq без основните / с други — ForexFactory (изричната дата)
+            nas = {canon_event(e["event"]) for e in day["econ"]}
+            fnames = {canon_event(e["event"]) for e in ffr}
+            why = None
+            if not day["econ"]:
+                why = (f"Nasdaq не се изтегли ({failed})" if failed else "Nasdaq не върна редове за деня" if not day.get("econ_n")
+                       else f"Nasdaq върна {day['econ_n']} реда за деня, но без основните")
+            elif not (nas & fnames):
+                why = f"Nasdaq даде за деня {', '.join(sorted(nas))}, а ForexFactory — {', '.join(sorted(fnames))}"
+            if why:
+                day["econ_nasdaq"] = [e["event"] for e in day["econ"]]
+                day["econ"] = [{**r, "kind": key_kind(r["event"])} for r in ffr]
+                day["econ_source"] = "ForexFactory"
+                day["econ_note"] = f"{why} — основните данни са по ForexFactory (прогноза и предишно, без факта)"
+                day.pop("econ_empty", None)
+                if failed:
+                    out["errors"].remove(f"данни {d:%d.%m}: {failed}")
+                print(f"[calendar] {d}: {day['econ_note']}")
         try:
             for r in earnings_fn(d):
                 cap = cap_label(r.get("market_cap"), today)                   # 18.11.2026 (т. 6): и големите компании (≥ $100 млрд); 27.11.2026 (т. 7): с датата
@@ -284,39 +392,86 @@ def build_week(today: dt.date, big: dict | None, ours: dict | None, econ_fn=None
     return out
 
 
-def carry_forward(week: dict, prev_week: dict | None, prev_date: str | None, today: dt.date) -> dict:
+def carry_forward(week: dict, prev_week: dict | None, prev_date: str | None, today: dt.date, history: list | None = None, verify_fn=None) -> dict:
     """
     27.11.2026 (уикенд пакет, т. 7): ден, който в предишния бриф имаше данни, а днес е празен — червен ред и последните известни събития „от ДД.ММ“; отчетите на следените компании
     не изчезват мълчаливо (ако днес ги няма никъде в седмицата — остават с „от ДД.ММ — днес Nasdaq не го показва“). Реално: в брифа от 23.11 25.11 имаше 11 данни (GDP, Core PCE,
     Durable Goods, Claims, New Home Sales …), в брифовете от 24 и 25.11 — празно, без банер; CRWD (отчет 01.12) — в брифа от 24.11, изчезна на 25 и 27.11. Мутира и връща week.
+    04.12.2026 (пакет 30.11–04.12, А9):
+      • редът казва какво върна Nasdaq — „не върна редове за деня“ или „върна N реда, но без основните (ISM Manufacturing PMI, JOLTS Job Openings)“ (до 04.12 — винаги „не върна“);
+      • отчетите — от предишния бриф И от по-старите (history: [(дата, week_calendar)], най-новите първи; config.WEEK_CAL_CARRY_BRIEFS) — до 04.12 само от предишния, затова CRWD
+        (изчезнал на 25.11) не се върна и на 30.11, първото пускане с правилото;
+      • изчезналият отчет се сверява с Yahoo (verify_fn(тикър) → {"last", "next"}): отчетът вече е минал (последният отчет на Yahoo — след датата на предишния и до днес, преди
+        датата на Nasdaq) → не е предстоящ, а ред в week["carried_dropped"]; CRWD: Nasdaq го показваше за 01.12 с „EPS $0“, а отчетът беше на 23.11 (сделката за Zscaler).
     """
-    if not isinstance(week, dict) or not isinstance(prev_week, dict) or not prev_date:
+    if not isinstance(week, dict):
         return week
-    prev = {d["date"]: d for d in prev_week.get("days") or [] if isinstance(d, dict) and d.get("date")}
-    pd_ = f"{prev_date[8:10]}.{prev_date[5:7]}"
+    sources = ([(prev_date, prev_week)] if isinstance(prev_week, dict) and prev_date else []) + [(d, w) for d, w in history or [] if isinstance(w, dict) and d and d != prev_date]
+    if not sources:
+        return week
+    prev = {d["date"]: d for d in (prev_week or {}).get("days") or [] if isinstance(d, dict) and d.get("date")}
+    dm = lambda iso: f"{iso[8:10]}.{iso[5:7]}"
     today_tickers = {e.get("ticker") for d in week.get("days") or [] for e in d.get("earnings") or []}
-    carried = []
+    by_date = {d["date"]: d for d in week.get("days") or [] if isinstance(d, dict) and d.get("date")}
+    carried, dropped = [], []
     for day in week.get("days") or []:
         if day.get("closed") or day["date"] < today.isoformat():
             continue
         p = prev.get(day["date"])
-        if not p:
-            continue
-        if not day.get("econ") and p.get("econ"):
+        if p and not day.get("econ") and p.get("econ"):
             day["econ"] = [{**e, "stale_from": e.get("stale_from") or prev_date} for e in p["econ"]]      # през няколко брифа — датата остава първоначалната
             src = day["econ"][0]["stale_from"]
-            day["stale_note"] = f"Nasdaq днес не върна данните за деня — последните известни от {src[8:10]}.{src[5:7]}"
+            names = ", ".join(dict.fromkeys(e["event"] for e in day["econ"]))
+            what = (f"Nasdaq днес върна {day['econ_n']} реда за деня, но без основните ({names})" if day.get("econ_n")
+                    else "Nasdaq днес не върна редове за деня" if day.get("econ_empty") or day.get("econ_n") == 0
+                    else "Nasdaq днес не върна основните данни за деня")                # стар бриф без броя на редовете
+            day["stale_note"] = f"{what} — последните известни от {dm(src)}"
             day.pop("econ_empty", None)
-            carried.append(f"данни {day['date'][8:10]}.{day['date'][5:7]}")
-        for e in p.get("earnings") or []:
-            if e.get("ticker") and e["ticker"] not in today_tickers:
-                day.setdefault("earnings", []).append({**e, "date_note": e.get("date_note") or f"от {pd_} — днес Nasdaq не го показва"})
-                today_tickers.add(e["ticker"])
-                carried.append(e["ticker"])
+            carried.append(f"данни {dm(day['date'])}")
+    seen = set()
+    for src_date, w in sources:                                                # най-новият бриф първи
+        for pday in w.get("days") or []:
+            if not isinstance(pday, dict) or pday.get("closed") or str(pday.get("date") or "") < today.isoformat() or pday["date"] not in by_date:
+                continue
+            for e in pday.get("earnings") or []:
+                t = e.get("ticker")
+                if not t or t in today_tickers or t in seen:
+                    continue
+                seen.add(t)
+                origin = e.get("carried_from") or src_date
+                base = f"от {dm(origin)} — днес Nasdaq не го показва"
+                note, chk = base, None
+                if verify_fn is not None:
+                    try:
+                        chk = verify_fn(t) or {}
+                    except Exception as ex:
+                        note = f"{base}; Yahoo не се провери ({type(ex).__name__})"
+                if chk is not None:
+                    last, nxt = chk.get("last"), chk.get("next")
+                    # отчетът вече е минал: последният на Yahoo е до днес и до WEEK_CAL_REPORTED_DAYS преди датата на Nasdaq (отчетите са на ~90 дни)
+                    if last and last <= today.isoformat() and last < pday["date"] and \
+                            dt.date.fromisoformat(pday["date"]) - dt.date.fromisoformat(last) <= dt.timedelta(days=config.WEEK_CAL_REPORTED_DAYS):
+                        dropped.append({"ticker": t, "name": e.get("name"), "nasdaq_date": pday["date"], "from": origin, "reported": last})
+                        continue
+                    note = (f"{base}; Yahoo — също {dm(nxt)}" if nxt == pday["date"] else f"{base}; ⚠ Yahoo: {dm(nxt)}" if nxt else f"{base}; Yahoo — без бъдеща дата")
+                e2 = {k: v for k, v in e.items() if k != "date_note"}
+                by_date[pday["date"]].setdefault("earnings", []).append({**e2, "carried_from": origin, "date_note": note})
+                today_tickers.add(t)
+                carried.append(t)
     if carried:
         week["carried"] = {"from": prev_date, "items": carried}
-        print(f"[calendar] от предишния бриф ({pd_}): {', '.join(carried)}")
+        print(f"[calendar] от предишните брифове: {', '.join(carried)}")
+    if dropped:
+        week["carried_dropped"] = dropped
+        print(f"[calendar] отчетите вече са минали (Yahoo): {', '.join(x['ticker'] for x in dropped)}")
     return week
+
+
+def dropped_lines(week: dict | None) -> list[str]:
+    """04.12.2026 (А9): „CRWD · CrowdStrike Holdings, Inc. — Nasdaq го показваше за 01.12 (до 24.11); по Yahoo отчетът вече е бил на 23.11“. Чиста функция."""
+    dm = lambda iso: f"{iso[8:10]}.{iso[5:7]}"
+    return [f"{x['ticker']}" + (f" · {x['name']}" if x.get("name") else "") + f" — Nasdaq го показваше за {dm(x['nasdaq_date'])} (до {dm(x['from'])}); "
+            f"по Yahoo отчетът вече е бил на {dm(x['reported'])}" for x in (week or {}).get("carried_dropped") or []]
 
 
 def econ_value_text(rows: list[dict]) -> str:
@@ -360,8 +515,12 @@ def day_lines(day: dict) -> list[str]:
         lines.append(f"Fed: {f['event']} — {f['time_ny']} Ню Йорк" + (f" ({f['rows'][0]['source']})" if (f.get("rows") or [{}])[0].get("source") else ""))
     if day.get("econ_empty"):
         lines.append("данните на Nasdaq за деня още не са публикувани — Fed е по графика; останалото — в следващия бриф")
+    if day.get("econ_note"):                                                   # 04.12.2026 (А9): основните данни — по ForexFactory
+        lines.append(f"източник: {day['econ_note']}")
     for g in group_events(day.get("econ") or []):
-        lines.append(f"{g['event']} — {g['time_ny']} Ню Йорк: {econ_value_text(g['rows'])}" + (f" (от {g['rows'][0]['stale_from'][8:10]}.{g['rows'][0]['stale_from'][5:7]})" if (g.get("rows") or [{}])[0].get("stale_from") else ""))
+        r0 = (g.get("rows") or [{}])[0]
+        lines.append(f"{g['event']} — {g['time_ny']} Ню Йорк: {econ_value_text(g['rows'])}" + (f" (от {r0['stale_from'][8:10]}.{r0['stale_from'][5:7]})" if r0.get("stale_from") else "")
+                     + (" (ForexFactory)" if r0.get("source") == "ForexFactory" else ""))
     return lines
 
 

@@ -450,6 +450,15 @@ ENABLE_WEEK_CALENDAR = os.getenv("ENABLE_WEEK_CALENDAR", "1") == "1"
 ECON_CAL_URL = "https://api.nasdaq.com/api/calendar/economicevents?date={date}"
 EARNINGS_CAL_URL = "https://api.nasdaq.com/api/calendar/earnings?date={date}"
 ECON_CAL_DAY_SHIFT = int(os.getenv("ECON_CAL_DAY_SHIFT", 1))
+# 04.12.2026 (пакет 30.11–04.12, А9): резервата и сверката за основните данни — седмичният календар на ForexFactory (публичен JSON, изрична дата и час, прогноза и предишно,
+# без факта). На 01.12 и 03.12 Nasdaq върна редове за деня без основните (ISM, JOLTS, Claims, NFP), а предишният бриф ги имаше.
+ECON_FF_URL = os.getenv("ECON_FF_URL", "https://nfs.faireconomy.media/ff_calendar_thisweek.json")
+ECON_FF_CHECK = int(os.getenv("ECON_FF_CHECK", 1))
+# 04.12.2026 (А9): изчезналите отчети — от толкова предишни брифа (до 04.12 — само от предишния; CRWD изчезна на 25.11, а правилото тръгна на 30.11) и сверени с Yahoo:
+# последният отчет на Yahoo до днес и до WEEK_CAL_REPORTED_DAYS дни преди датата на Nasdaq → отчетът вече е минал (CRWD: 23.11, Nasdaq — 01.12 с „EPS $0“)
+WEEK_CAL_CARRY_BRIEFS = int(os.getenv("WEEK_CAL_CARRY_BRIEFS", 5))
+WEEK_CAL_VERIFY_YAHOO = int(os.getenv("WEEK_CAL_VERIFY_YAHOO", 1))
+WEEK_CAL_REPORTED_DAYS = int(os.getenv("WEEK_CAL_REPORTED_DAYS", 45))
 WEEK_CAL_SESSIONS = int(os.getenv("WEEK_CAL_SESSIONS", 5))         # днес + следващите сесии — общо толкова
 # 18.11.2026 (спешно, т. 6): отчетите и на големите компании — капитализация ≥ толкова (Nasdaq "marketCap"), не само теглото > 2% в S&P 500; на 18.11 липсваха PANW ($264 млрд)
 # и TGT. В седмицата 16–20.11 (реалните отговори на Nasdaq) — 10 такива: NVDA, HD, BHP, DIS, PANW, TJX, LOW, WMT, BABA, PDD (по 3–4 на ден).

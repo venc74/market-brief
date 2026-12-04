@@ -314,10 +314,12 @@ def _week_calendar_ctx(wc: dict | None) -> dict | None:
     try:
         from src import econ_calendar
         days = [{"date": d["date"], "weekday": d["weekday"], "lines": econ_calendar.day_lines(d)} for d in wc.get("days") or []]
+        dropped = econ_calendar.dropped_lines(wc)                              # 04.12.2026 (А9): изчезналите отчети, които по Yahoo вече са минали
     except Exception as e:
         print(f"[render] календарът на седмицата: {type(e).__name__}: {e}")
-        days = []
-    return {"ok": wc.get("ok"), "source": wc.get("source"), "errors": wc.get("errors") or [], "weights_note": wc.get("weights_note"), "days": days, "cap_min_bn": wc.get("cap_min_bn")}
+        days, dropped = [], []
+    return {"ok": wc.get("ok"), "source": wc.get("source"), "errors": wc.get("errors") or [], "weights_note": wc.get("weights_note"), "days": days, "cap_min_bn": wc.get("cap_min_bn"),
+            "dropped": dropped}
 
 
 def _week_calendar_email(wc: dict | None) -> str:
@@ -328,6 +330,8 @@ def _week_calendar_email(wc: dict | None) -> str:
     out = '<div style="margin-top:12px;font-size:13px"><b>Календар на седмицата</b> <span style="color:#6b7280;font-size:12px">(' + _e(c["source"] or "") + ')</span>'
     if c["errors"]:
         out += f'<div style="color:#991b1b;font-size:12.5px">⚠ Календарът е непълен: {_e("; ".join(c["errors"]))} — празното НЕ значи, че няма събития.</div>'
+    for x in c.get("dropped") or []:                                         # 04.12.2026 (А9)
+        out += f'<div style="color:#6b7280;font-size:12px">Махнат от Nasdaq: {_e(x)}</div>'
     for d in c["days"]:
         out += f'<div style="margin-top:4px"><b>{_e(d["weekday"])} {d["date"][8:10]}.{d["date"][5:7]}</b>: ' + (_e(" · ".join(d["lines"])) if d["lines"] else '<span style="color:#6b7280">нищо от следените</span>') + "</div>"
     return out + "</div>"

@@ -4,6 +4,7 @@
 
 РЕАЛНО: tests/fixtures/week_calendar_2026-11-23_25.json — календарите от брифовете на 23, 24 и 25.11 (25.11: 11 данни в брифа от 23.11, празно на 24 и 25.11; CRWD 01.12 — в 24.11,
 липсва в 25.11); tests/fixtures/bea_schedule_2026-11-27.txt — графикът на BEA. СИНТЕТИЧНО (означено): карето в т. 3.
+04.12.2026 (А9): редът казва какво върна Nasdaq — на 24 и 25.11 нито един ред за 25.11 („не върна редове за деня“; до 04.12 — „не върна данните за деня“ винаги).
 Пускане: python run_tests.py test_calendar_carry
 """
 import sys as _nsys, pathlib as _npl; _nsys.path.insert(0, str(_npl.Path(__file__).resolve().parent / "tests" / "_nonet")); import nonet_guard  # noqa: E402,F401 — 23.11.2026: без мрежа и без тайни и при „python test_x.py“
@@ -23,12 +24,12 @@ print("── 1. РЕАЛНО: 25.11 — данните от брифа на 23.
 assert len(day(W["2026-11-23"], "2026-11-25")["econ"]) == 11 and not day(W["2026-11-24"], "2026-11-25")["econ"] and not day(W["2026-11-25"], "2026-11-25")["econ"]
 w24 = ec.carry_forward(copy.deepcopy(W["2026-11-24"]), W["2026-11-23"], "2026-11-23", dt.date(2026, 11, 24))
 d25 = day(w24, "2026-11-25")
-assert len(d25["econ"]) == 11 and d25["stale_note"] == "Nasdaq днес не върна данните за деня — последните известни от 23.11"
+assert len(d25["econ"]) == 11 and d25["stale_note"] == "Nasdaq днес не върна редове за деня — последните известни от 23.11"
 w25 = ec.carry_forward(copy.deepcopy(W["2026-11-25"]), w24, "2026-11-24", dt.date(2026, 11, 25))
 d25b = day(w25, "2026-11-25")
 assert len(d25b["econ"]) == 11 and all(e["stale_from"] == "2026-11-23" for e in d25b["econ"]) and "от 23.11" in d25b["stale_note"]
 lines = ec.day_lines(d25b)
-assert lines[0] == "⚠ Nasdaq днес не върна данните за деня — последните известни от 23.11" and any("(от 23.11)" in l for l in lines[1:]), lines[:3]
+assert lines[0] == "⚠ Nasdaq днес не върна редове за деня — последните известни от 23.11" and any("(от 23.11)" in l for l in lines[1:]), lines[:3]
 assert any(re.search(r"GDP|PCE|Durable|Claims|Home Sales", l) for l in lines)
 print(f"  ✓ 24.11 и 25.11: 11 данни за 25.11 „от 23.11“ с червен ред; напр. «{next(l for l in lines if 'GDP' in l or 'PCE' in l)[:90]}»")
 
@@ -48,7 +49,7 @@ b["preopen"] = {"date": "2026-11-25", "time_ny": "09:05", "time_berlin": "15:05"
                 "econ_expected": ["GDP (QoQ) (08:30)", "Core PCE Price Index (MoM) (08:30)"], "market": {"futures": [{"x": 1}], "text": []}}
 with contextlib.redirect_stdout(io.StringIO()):
     html = render.render_dashboard(b, publish=False)
-assert '<li style="color:var(--red)">⚠ Nasdaq днес не върна данните за деня — последните известни от 23.11</li>' in html
+assert '<li style="color:var(--red)">⚠ Nasdaq днес не върна редове за деня — последните известни от 23.11</li>' in html
 t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
 assert "заглавия в източниците няма, а календарът очаква днес GDP (QoQ) (08:30), Core PCE Price Index (MoM) (08:30)" in t
 print("  ✓ червеният ред; „… календарът очаква днес GDP …, Core PCE …“")
