@@ -17,7 +17,8 @@ SYSTEM = ("Ти си преводач на финансови заглавия �
           "Връщаш САМО валиден JSON.")
 RULES = ("Преведи всяко заглавие на български. Правила: (1) всички числа — със същата стойност (може с българско форматиране: 900 000, 1,8); мащабът — млн / млрд / трлн; "
          "(2) имената на хора, компании, продукти, организации и тикърите — на латиница, точно както са в оригинала (Trump, Xi, Nvidia, Anthropic, ANT, Fed, OPEC); "
-         "(3) държави и градове — на български (China → Китай, US → САЩ); (4) без коментар, без оценка, без добавени факти; само преводът. "
+         "(3) държави и градове — на български (China → Китай, US → САЩ); (4) без коментар, без оценка, без добавени факти; само преводът; "
+         "(5) кавичките в превода — само българските „ и “, никога \" (ASCII кавичката чупи JSON-а). "      # 04.12.2026 (Б3)
          'Върни JSON: {"bg": ["превод на заглавие 0", "превод на заглавие 1", ...]} — в същия ред и същия брой.')
 
 _SUFFIX = re.compile(r"\s+-\s+(?:Reuters|AP News|AP|CNBC|Financial Times|FT|Bloomberg)\s*$")
@@ -122,6 +123,44 @@ def when_problems(orig: str, bg: str) -> list[str]:
 
 
 _KNOWN_CACHE: dict = {}
+
+
+# ──────────────────────────────────────────────────────────────────────────
+# 04.12.2026 (пакет 30.11–04.12, Б3): транслитерацията на име е верен превод. 30.11 „Saudi Arabia intercepts missiles as Houthis claim attacks on Riyadh airport …“ →
+# „… хутите … летището в Риад …“ беше отхвърлен („липсва: HOUTHIS, RIYADH“) — _PLACES знаеше само „хусит“ и „Рияд“. Вместо да се трупат варианти: името и всяка кирилска
+# дума от превода се свеждат до една латинска форма (кирилицата — по Закона за транслитерацията; после еднакво и за двете: kh → h, th → t, dh → d, ph → f, ou → u, w → v, q → k,
+# c → k, y → i, двойните букви — една) и името е в превода, ако дума от превода ЗАПОЧВА с формата на името (българските окончания: хут-ите, Риад-ския); английското „-s“ /
+# „-es“ на името пада; след формата — само българско окончание (_BG_END: „рядко“ не е Riyadh). Само за имена от 4+ букви. Измерено (04.12) върху всичките 186 различни двойки
+# „оригинал → превод“ от историята (новини 64, крипто 45, наблюдавани 77; 20.11–04.12): приема HOUTHIS и RIYADH на 30.11, нищо друго не се променя. Върху 34 410 разменени
+# двойки (оригинал i с превод j): 12 нови приемания — всичките същото име в другия превод (Bitcoin → „биткойн“ ×10, Houthis / Riyadh → „хутите“ / „Риад“ ×2), друга дума — 0.
+# ──────────────────────────────────────────────────────────────────────────
+_CYR = {"а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ж": "zh", "з": "z", "и": "i", "й": "y", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p",
+        "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f", "х": "h", "ц": "ts", "ч": "ch", "ш": "sh", "щ": "sht", "ъ": "a", "ь": "y", "ю": "yu", "я": "ya"}
+_LAT_NORM = (("kh", "h"), ("th", "t"), ("dh", "d"), ("ph", "f"), ("ou", "u"), ("oo", "u"), ("ee", "i"), ("w", "v"), ("q", "k"), ("ck", "k"), ("c", "k"), ("y", "i"))
+
+
+# българските окончания след името (в латинската форма): хут-ите, Риад-ския, саудит-ски, украин-ците; друго след формата — друга дума („рядко“ ≠ Riyadh)
+_BG_END = re.compile(r"(?:|a|ia|i|e|o|u|t|ta|to|te|ite|ata|iata|ot|ut|ski|ska|sko|skia|skiat|skite|ian|iani|ianite|ets|tsi|tsite)")
+
+
+def _lat_form(word: str) -> str:
+    """Една латинска форма за сравнение (кирилица → латиница, после еднаквите замени и без двойните букви). Чиста функция."""
+    w = "".join(_CYR.get(ch, ch) for ch in (word or "").lower())
+    w = re.sub(r"[^a-z]", "", w)
+    for a, b in _LAT_NORM:
+        w = w.replace(a, b)
+    return re.sub(r"(.)\1+", r"\1", w)
+
+
+def translit_found(name: str, bg: str) -> bool:
+    """Името (латиница) е в превода като транслитерация: дума от превода започва с формата на името (без английското -s / -es). Под 4 букви — не. Чиста функция."""
+    f = _lat_form(name)
+    stems = {f} | ({f[:-1]} if f.endswith("s") else set()) | ({f[:-2]} if f.endswith("es") else set())
+    stems = {x for x in stems if len(x) >= 4}
+    if not stems:
+        return False
+    words = {_lat_form(w) for w in re.findall(r"[А-Яа-яЁё]+", bg or "")}
+    return any(w.startswith(x) and _BG_END.fullmatch(w[len(x):]) for w in words for x in stems)
 
 
 def known_names(extra=None, extra_tickers=None) -> tuple[set, set]:
@@ -243,7 +282,7 @@ def problems(orig: str, bg: str | None, caps: set | None = None, must: list | No
             is_ticker = raw.isupper() and 2 <= len(raw) <= 5 and n in tick
             if not (is_ticker or (n in kn and raw[0].isupper())) or n in miss:              # „bitcoin“ с малка — съществително, не име
                 continue
-            if n.lower() in low.replace("'", "").replace("’", "") or (n in _PLACES and re.search(_PLACES[n], bg, re.I)):
+            if n.lower() in low.replace("'", "").replace("’", "") or (n in _PLACES and re.search(_PLACES[n], bg, re.I)) or translit_found(n, bg):   # 04.12.2026 (Б3)
                 continue
             miss.append(n)
         for w in must or []:
@@ -255,7 +294,7 @@ def problems(orig: str, bg: str | None, caps: set | None = None, must: list | No
         if plain and plain in low.replace("'", "").replace("’", ""):
             continue
         rx = _PLACES.get(n)
-        if rx and re.search(rx, bg, re.I):
+        if (rx and re.search(rx, bg, re.I)) or translit_found(n, bg):        # 04.12.2026 (Б3): и транслитерацията
             continue
         parts = [x.strip(".") for x in n.split("-") if x.strip(".")]
         if len(parts) > 1 and all(x in _HYPHEN_SUFFIX or x.replace("'", "").lower() in low or (_PLACES.get(x) and re.search(_PLACES[x], bg, re.I)) for x in parts):
@@ -273,26 +312,115 @@ def translation_call(system: str, user: str) -> str:
     return ai_brief._call_claude(system, user, max_tokens=2000)
 
 
+# ──────────────────────────────────────────────────────────────────────────
+# 04.12.2026 (пакет 30.11–04.12, Б3): кавичките в заглавията чупеха JSON-а на модела — и падаше ЦЯЛАТА партида. 30.11 (наблюдаваните, 10 заглавия): „SpaceX Has $1.25 Billion
+# a Month Riding on the “Claude Sabotage” Claims …“ → моделът затвори българската „ с ASCII ": bg[8] свършва на «… твърденията за „саботаж от Claude» (ai_truncations);
+# json_repair изряза остатъка, повторният опит — същото, броят преводи не съвпадна → и 10-те „преводът не се получи“. 01.12 (11 заглавия, „‘the Key to this Market’“) — същото.
+# Измерено (20.11–04.12): партидите на наблюдаваните с кавички в заглавие — 3 дни, паднали 2 (30.11, 01.12); без кавички — 0 паднали. Сега: (1) правило (5) в промпта;
+# (2) inner_quotes — ASCII " в низ, след който НЕ следва JSON (] } или „,“ / „:“ и нова стойност), е кавичка в текста → „ / “; без json_repair (той реже мълчаливо);
+# (3) партида, която и така не дава същия брой преводи → всяко заглавие отделно (едно счупено заглавие не взима другите). LAST_STATS — за лога и отчета.
+# ──────────────────────────────────────────────────────────────────────────
+_JSON_CLOSE = re.compile(r'\s*(?:[\]}]|[,:]\s*(?:["{\[\-\d]|true\b|false\b|null\b)|$)')    # „…": акциите“ — двоеточие с текст след него е в текста
+LAST_STATS: dict = {}
+
+
+def inner_quotes(raw: str) -> str:
+    """ASCII кавичка вътре в JSON низ (след нея не следва JSON синтаксис) → „ (след интервал / начало) или “. Останалото — непроменено. Чиста функция."""
+    out, ins, i, n = [], False, 0, len(raw or "")
+    while i < n:
+        c = raw[i]
+        if not ins:
+            out.append(c)
+            ins = c == '"'
+        elif c == "\\":
+            out.append(raw[i:i + 2])
+            i += 1
+        elif c == '"':
+            if _JSON_CLOSE.match(raw, i + 1):
+                out.append(c)
+                ins = False
+            else:
+                prev = raw[i - 1] if i else " "
+                out.append("„" if prev.isspace() or prev in "([—–-" else "“")
+        else:
+            out.append(c)
+        i += 1
+    return "".join(out)
+
+
+def parse_bg(raw: str | None, n: int) -> tuple[list | None, bool]:
+    """Отговорът на модела → (списъкът „bg“ с точно n елемента | None, поправени ли са кавички). Без json_repair. Чиста функция."""
+    clean = (raw or "").strip()
+    if clean.startswith("```"):
+        clean = clean.split("```")[1]
+        clean = clean[4:] if clean.startswith("json") else clean
+    a, b = clean.find("{"), clean.rfind("}")
+    if a < 0 or b < a:
+        return None, False
+    clean = clean[a:b + 1]
+    for txt, fixed in ((clean, False), (inner_quotes(clean), True)):
+        try:
+            data = json.loads(txt)
+        except (json.JSONDecodeError, ValueError):
+            continue
+        bg = data.get("bg") if isinstance(data, dict) else None
+        if isinstance(bg, list) and len(bg) == n:
+            return bg, fixed
+        return None, fixed
+    return None, True
+
+
+def _ask(call, titles: list[str]) -> tuple[list | None, bool]:
+    user = RULES + "\n\nЗАГЛАВИЯ:\n" + json.dumps([{"i": k, "t": _SUFFIX.sub("", t)} for k, t in enumerate(titles)], ensure_ascii=False)
+    bg, fixed = parse_bg(call(SYSTEM, user), len(titles))
+    if bg is not None:
+        try:
+            from src import ai_brief
+            bg = ai_brief._fix_text({"bg": bg}, "Превод на заглавията")["bg"]          # както досега (_parse_json → _fix_text): транслитерации, чужди символи, имена на полета
+        except Exception:
+            pass
+    return bg, fixed
+
+
 def translate(titles: list[str], call=None, batch: int = 15) -> list[str | None]:
-    """AI превод на заглавията (на партиди) → [превод | None] в същия ред. Провал на партида → None за нея (оригиналът остава, с бележка)."""
+    """
+    AI превод на заглавията (на партиди) → [превод | None] в същия ред. 04.12.2026 (Б3): партида без същия брой преводи (и след поправката на кавичките) → по едно заглавие;
+    None — само за заглавието, което и само не се преведе. LAST_STATS: партиди, поправени кавички, паднали партиди, заглавия по едно (и колко минаха).
+    """
     out: list[str | None] = [None] * len(titles)
+    LAST_STATS.clear()
+    LAST_STATS.update(batches=0, quotes_fixed=0, batch_failed=0, single=0, single_ok=0)
     if not titles:
         return out
     call = call or translation_call
     for b0 in range(0, len(titles), batch):
         part = titles[b0:b0 + batch]
-        user = RULES + "\n\nЗАГЛАВИЯ:\n" + json.dumps([{"i": k, "t": _SUFFIX.sub("", t)} for k, t in enumerate(part)], ensure_ascii=False)
+        LAST_STATS["batches"] += 1
         try:
-            from src import ai_brief
-            data = ai_brief._parse_json(call(SYSTEM, user))
-            bg = (data or {}).get("bg") if isinstance(data, dict) else None
-            if isinstance(bg, list) and len(bg) == len(part):
-                for k, x in enumerate(bg):
-                    out[b0 + k] = x.strip() if isinstance(x, str) and x.strip() else None
-            else:
-                print(f"[translate] партида {b0 // batch + 1}: отговорът е с {len(bg) if isinstance(bg, list) else '?'} превода за {len(part)} заглавия — без превод")
+            bg, fixed = _ask(call, part)
         except Exception as e:
-            print(f"[translate] партида {b0 // batch + 1}: {type(e).__name__}: {e} — без превод")
+            print(f"[translate] партида {b0 // batch + 1}: {type(e).__name__}: {e}")
+            bg, fixed = None, False
+        if bg is not None:
+            LAST_STATS["quotes_fixed"] += int(fixed)
+            if fixed:
+                print(f"[translate] партида {b0 // batch + 1}: кавичка в текста на превода (ASCII \") — поправена, без повторно извикване")
+            for k, x in enumerate(bg):
+                out[b0 + k] = x.strip() if isinstance(x, str) and x.strip() else None
+            continue
+        LAST_STATS["batch_failed"] += 1
+        print(f"[translate] партида {b0 // batch + 1}: отговорът не е JSON с {len(part)} превода — всяко заглавие отделно")
+        for k, t in enumerate(part):
+            LAST_STATS["single"] += 1
+            try:
+                one, _ = _ask(call, [t])
+            except Exception as e:
+                print(f"[translate] заглавие {b0 + k + 1}: {type(e).__name__}: {e} — без превод")
+                continue
+            x = one[0] if one else None
+            if isinstance(x, str) and x.strip():
+                out[b0 + k] = x.strip()
+                LAST_STATS["single_ok"] += 1
     return out
 
 
@@ -303,7 +431,7 @@ def apply(rows: list[dict], caps: set | None = None, call=None, key: str = "head
     """
     titles = [r.get(key) or "" for r in rows]
     bgs = translate(titles, call=call) if titles else []
-    rep = {"n": len(rows), "ok": 0, "skipped": []}
+    rep = {"n": len(rows), "ok": 0, "skipped": [], **({"calls": dict(LAST_STATS)} if titles else {})}      # 04.12.2026 (Б3): партиди, кавички, по едно заглавие
     for r, bg in zip(rows, bgs):
         r.pop("headline_bg", None)
         r.pop("translation_note", None)

@@ -1,0 +1,1794 @@
+{
+ "_note": "РЕАЛНИ данни от брифовете в data/ (origin/main 564995b, свалени 04.12.2026): заглавията на наблюдаваните от 30.11, 01.12 и 03.12 (ред: ticker, name, title; на 03.12 — и приетият превод), записите в ai_truncations за „Превод на заглавията“ от 30.11 и 01.12, новината за хутите от 30.11 (оригинал и отхвърленият превод) и всичките 186 различни двойки „оригинал → превод“ (новини, крипто, наблюдавани; 20.11–04.12; accepted — приет ли е бил превод в брифа). Отговорите на модела НЕ са записани в брифовете.",
+ "watch_2026-11-30": [
+  {
+   "ticker": "AI",
+   "name": "C3.ai, Inc.",
+   "title": "C3.ai vs. UiPath: Which Technology Stock Is a Better Buy for 2027?",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "DOCU",
+   "name": "DocuSign, Inc.",
+   "title": "Dear DocuSign Stock Fans, Mark Your Calendars for December 3",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture plc",
+   "title": "Accenture vs. Intuit: Which Technology Stock Is a Better Buy for 2027?",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture plc",
+   "title": "ETFs Are Net Sellers of Accenture (ACN) on Wednesday",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture plc",
+   "title": "Content Filtering Market Report 2026: Global Forecast to 2030 | Capitalize on AI and Zero Trust as Cisco, Palo Alto Networks, Fortinet, and Zscaler Drive 12.2% CAGR",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "HONA",
+   "name": "Honeywell Aerospace Inc.",
+   "title": "Why Is Honeywell Aerospace (HONA) Down 1.4% Since Last Earnings Report?",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "HONA",
+   "name": "Honeywell Aerospace Inc.",
+   "title": "Honeywell Aerospace And 2 Other Top Space Stocks",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "ANT",
+   "name": "Anthropic, PBC",
+   "title": "NVDA, ANT Stocks: Retail Rotates $4.4B Capital Into These 2 Tech Giants From Other Names In November",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "ANT",
+   "name": "Anthropic, PBC",
+   "title": "SpaceX Has $1.25 Billion a Month Riding on the “Claude Sabotage” Claims Musk Is Spreading",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "ANT",
+   "name": "Anthropic, PBC",
+   "title": "3 AI Stocks With Revenue Growth Over 14%",
+   "translation_note": "преводът не се получи"
+  }
+ ],
+ "truncations_2026-11-30": [
+  {
+   "section": "Превод на заглавията",
+   "kind": "json_repair",
+   "model": "claude-sonnet-4-6",
+   "fields": [
+    "bg[8]"
+   ],
+   "tail": " по 1,25 млрд. на месец на твърденията за „саботаж от Claude",
+   "retried": true
+  }
+ ],
+ "watch_2026-12-01": [
+  {
+   "ticker": "ACN",
+   "name": "Accenture plc",
+   "title": "Volkswagen Group and Accenture to Form AI-Driven Engineering Joint Venture",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture plc",
+   "title": "Beat the Market Like Zacks: McKesson, Accenture, Walmart in Focus",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture plc",
+   "title": "How Is Accenture's Stock Performance Compared to Other Information Technology Service Stocks?",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture plc",
+   "title": "Auchan Retail, Accenture and Vusion Reinvent Everyday Store Operations with AI",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture plc",
+   "title": "Accenture Federal Services Partners with Databricks to Launch Lakehouse Lab to Deliver Mission-ready SI Across Government",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture plc",
+   "title": "Accenture (ACN) Stock Declines While Market Improves: Some Information for Investors",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "SIRI",
+   "name": "Sirius XM Holdings Inc.",
+   "title": "A 3.3% Yield and a Low P/E Make Sirius XM Worth a Look",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "ANT",
+   "name": "Anthropic, PBC",
+   "title": "Dow Jones Futures: Anthropic, Elon Musk-Led SpaceX, Tesla Rally; Nvidia's Jensen Huang Set To Testify",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "ANT",
+   "name": "Anthropic, PBC",
+   "title": "Anthropic’s Quantum Research Raises Long-Term Questions, but Today’s Bitcoin Encryption Remains Secure",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "ANT",
+   "name": "Anthropic, PBC",
+   "title": "Anthropic (ANT) Is Making a Triumphant Return to the $100 Level",
+   "translation_note": "преводът не се получи"
+  },
+  {
+   "ticker": "ANT",
+   "name": "Anthropic, PBC",
+   "title": "Jim Cramer Says Anthropic, Not Nvidia, Is ‘the Key to this Market’: ANT Stock Jumps Nearly 16% After Rocky IPO Start",
+   "translation_note": "преводът не се получи"
+  }
+ ],
+ "truncations_2026-12-01": [
+  {
+   "section": "Превод на заглавията",
+   "kind": "json_repair",
+   "model": "claude-sonnet-4-6",
+   "fields": [],
+   "tail": "",
+   "retried": true
+  }
+ ],
+ "watch_2026-12-03": [
+  {
+   "ticker": "AI",
+   "name": "C3.ai, Inc.",
+   "title": "C3.ai (AI) Q2 2027 Earnings Call Transcript",
+   "translation_note": null,
+   "headline_bg": "C3.ai (AI) Протокол от разговор за приходите за Q2 2027"
+  },
+  {
+   "ticker": "AI",
+   "name": "C3.ai, Inc.",
+   "title": "Why Is AI Stock Plunging 18% Overnight Today?",
+   "translation_note": null,
+   "headline_bg": "Защо акцията на AI се срива с 18% тази нощ?"
+  },
+  {
+   "ticker": "AI",
+   "name": "C3.ai, Inc.",
+   "title": "C3.ai Inc (AI) (Q2 2027) Earnings Call Highlights: C3 Code Launch Sparks Business Model Shift ...",
+   "translation_note": null,
+   "headline_bg": "C3.ai Inc (AI) (Q2 2027) Основни моменти от разговора за приходите: Пускането на C3 Code предизвиква промяна в бизнес модела ..."
+  },
+  {
+   "ticker": "AI",
+   "name": "C3.ai, Inc.",
+   "title": "What C3.ai (AI) Said on Its Q2 Earnings Call",
+   "translation_note": null,
+   "headline_bg": "Какво каза C3.ai (AI) на разговора си за приходите за Q2"
+  },
+  {
+   "ticker": "AI",
+   "name": "C3.ai, Inc.",
+   "title": "C3.ai Stock Plunges After Pulling Guidance—and That’s Not the Only Red Flag",
+   "translation_note": null,
+   "headline_bg": "Акцията на C3.ai се срива след оттегляне на прогнозата — и това не е единственият тревожен сигнал"
+  },
+  {
+   "ticker": "AI",
+   "name": "C3.ai, Inc.",
+   "title": "C3.ai Pulls Guidance as Revenue Drops 29%, Stock Down 20%: Rapid Earnings Reaction",
+   "translation_note": null,
+   "headline_bg": "C3.ai оттегля прогнозата при спад на приходите с 29%, акцията пада с 20%: Бърза реакция на приходите"
+  },
+  {
+   "ticker": "CRBG",
+   "name": "Corebridge Financial, Inc.",
+   "title": "Aegon appoints Doug Caldwell as Chief Risk Officer",
+   "translation_note": null,
+   "headline_bg": "Aegon назначава Doug Caldwell за главен директор по риска"
+  },
+  {
+   "ticker": "DOCU",
+   "name": "DocuSign, Inc.",
+   "title": "Every Homebuyer Signs With DocuSign—Now Profit Is Set to Jump 222%",
+   "translation_note": null,
+   "headline_bg": "Всеки купувач на жилище подписва с DocuSign — сега печалбата е на път да скочи с 222%"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture plc",
+   "title": "What Could Volkswagen (XTRA:VOW3) AI Overhaul And India Tax Dispute Mean?",
+   "translation_note": null,
+   "headline_bg": "Какво може да означават реорганизацията с ИИ на Volkswagen (XTRA:VOW3) и данъчният спор в Индия?"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture plc",
+   "title": "Accenture’s (ACN) AI Boom Meets Insider Buying: Is Its Dividend Overlooked?",
+   "translation_note": null,
+   "headline_bg": "Бумът на ИИ при Accenture (ACN) среща вътрешни покупки: Пренебрегван ли е дивидентът ѝ?"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture plc",
+   "title": "Corporate America Hires Accenture for AI—Now It Yields 2.9% at 17x",
+   "translation_note": null,
+   "headline_bg": "Корпоративна Америка наема Accenture за ИИ — сега доходността е 2,9% при 17x"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture plc",
+   "title": "ACN or JKHY: Which Is the Better Value Stock Right Now?",
+   "translation_note": null,
+   "headline_bg": "ACN или JKHY: Коя е по-добрата стойностна акция в момента?"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture plc",
+   "title": "Accenture (ACN) Shares Surge Nearly 50% in Q3 as Growing AI Services Counter “AI Victim” Narrative",
+   "translation_note": null,
+   "headline_bg": "Акциите на Accenture (ACN) скачат с почти 50% в Q3, тъй като нарастващите услуги с ИИ противодействат на нарратива за „жертва на ИИ\""
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture plc",
+   "title": "Is Cheap Accenture Stock A Real Bargain?",
+   "translation_note": null,
+   "headline_bg": "Евтината акция на Accenture истинска сделка ли е?"
+  },
+  {
+   "ticker": "HONA",
+   "name": "Honeywell Aerospace Inc.",
+   "title": "Honeywell Aerospace (HONA) Could Be 33% Below Fair Value On Rebuilding Momentum",
+   "translation_note": null,
+   "headline_bg": "Honeywell Aerospace (HONA) може да е с 33% под справедливата стойност при възстановяващ се импулс"
+  },
+  {
+   "ticker": "HONA",
+   "name": "Honeywell Aerospace Inc.",
+   "title": "Honeywell Aerospace (HONA) Stock Looks Below Fair Value On Cash Flow",
+   "translation_note": null,
+   "headline_bg": "Акцията на Honeywell Aerospace (HONA) изглежда под справедливата стойност според паричния поток"
+  },
+  {
+   "ticker": "HONA",
+   "name": "Honeywell Aerospace Inc.",
+   "title": "Why the Fund Remains Bullish on Honeywell Aerospace (HONA) in Q3?",
+   "translation_note": null,
+   "headline_bg": "Защо фондът остава оптимистичен за Honeywell Aerospace (HONA) през третото тримесечие?"
+  },
+  {
+   "ticker": "ANT",
+   "name": "Anthropic, PBC",
+   "title": "Anthropic PBC (ANT) After Its IPO Reset Is The Stock Fully Valued",
+   "translation_note": null,
+   "headline_bg": "Anthropic PBC (ANT) след преустановяването на IPO-то — акцията напълно оценена ли е?"
+  },
+  {
+   "ticker": "ANT",
+   "name": "Anthropic, PBC",
+   "title": "Anthropic IPO: 3 ETFs That Could Soon Include ANT Stock",
+   "translation_note": null,
+   "headline_bg": "IPO на Anthropic: 3 ETF-а, които скоро биха могли да включат акция ANT"
+  },
+  {
+   "ticker": "ANT",
+   "name": "Anthropic, PBC",
+   "title": "Anthropic Stock (ANT) Forecast: Baird Assigns a Buy Rating Despite Certain Risks",
+   "translation_note": null,
+   "headline_bg": "Прогноза за акцията на Anthropic (ANT): Baird присвоява рейтинг „Купувай\" въпреки определени рискове"
+  }
+ ],
+ "truncations_2026-12-03": [],
+ "houthis_2026-11-30": {
+  "headline": "Saudi Arabia intercepts missiles as Houthis claim attacks on Riyadh airport, energy sites - Reuters",
+  "translation_note": "преводът е пропуснат — несъответствие (липсва: HOUTHIS, RIYADH)",
+  "translation_rejected": "Саудитска Арабия прихваща ракети, докато хутите претендират за атаки срещу летището в Риад и енергийни обекти",
+  "source": "Reuters Business"
+ },
+ "pairs": [
+  {
+   "date": "2026-11-23",
+   "kind": "crypto",
+   "orig": "ECB seeks industry partners for tokenized deposits, securities experiments",
+   "bg": "ECB търси индустриални партньори за експерименти с токенизирани депозити и ценни книжа",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "crypto",
+   "orig": "Fairmint plans tokenized stock venue on Canton, Ethereum under SEC experiment",
+   "bg": "Fairmint планира платформа за токенизирани акции върху Canton и Ethereum в рамките на експеримент на SEC",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "crypto",
+   "orig": "Chainflip confirms $12M hack, offers attacker 10% bounty",
+   "bg": "Chainflip потвърди хак за 12 млн долара, предлага на нападателя 10% награда",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "crypto",
+   "orig": "BlackRock’s IBIT loses record $541M amid Anthropic market debut",
+   "bg": "IBIT на BlackRock отчете рекордно изтегляне от 541 млн долара на фона на дебюта на Anthropic на пазара",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "crypto",
+   "orig": "Hong Kong pushes to bring crypto custodians, advisers under licensing rules",
+   "bg": "Хонконг се стреми да постави крипто попечителите и съветниците под лицензионни правила",
+   "name": null,
+   "accepted": false
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "news",
+   "orig": "Nvidia board reinstates Jensen Huang as CEO just days after rejecting his offer to return - AP News",
+   "bg": "Съветът на директорите на Nvidia възстановява Jensen Huang като главен изпълнителен директор само дни след като отхвърли предложението му да се върне",
+   "name": null,
+   "accepted": false
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "news",
+   "orig": "U.S. adds Megaspeed to trade blacklist over export control concerns amid Nvidia controversy",
+   "bg": "САЩ добавят Megaspeed в търговската черна листа заради опасения относно контрола върху износа на фона на скандала с Nvidia",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "news",
+   "orig": "Iran says three tankers hit mines in Hormuz despite U.S. escort, as Treasury widens sanctions",
+   "bg": "Иран съобщава, че три танкера са ударили мини в Хормуз въпреки ескорта на САЩ, докато Treasury разширява санкциите",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "news",
+   "orig": "CrowdStrike to acquire Zscaler in a $44 billion deal that would create a cybersecurity giant - AP News",
+   "bg": "CrowdStrike ще придобие Zscaler в сделка за 44 млрд. долара, която би създала гигант в киберсигурността",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "news",
+   "orig": "Fed's John Williams indicates higher interest rates likely 'over time' to address inflation",
+   "bg": "John Williams от Fed посочва, че по-високите лихвени проценти вероятно ще продължат „с времето\" с цел овладяване на инфлацията",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "news",
+   "orig": "Gold edges higher on bargain buying; US inflation data awaited - Reuters",
+   "bg": "Златото леко поскъпва на фона на покупки при спад; очакват се данни за инфлацията в САЩ",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "news",
+   "orig": "EU proposes sweeping new Russia sanctions targeting banks, crypto and sports events - AP News",
+   "bg": "ЕС предлага мащабни нови санкции срещу Русия, насочени към банки, крипто и спортни събития",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "news",
+   "orig": "Trump administration proposes rule that could curb ESG investing in 401(k)s",
+   "bg": "Администрацията на Trump предлага правило, което би могло да ограничи ESG инвестирането в 401(k)",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "crypto",
+   "orig": "CFTC staff say exchanges can count Bitcoin toward operating reserves",
+   "bg": "Служители на CFTC заявяват, че борсите могат да включват Bitcoin в оперативните си резерви",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "crypto",
+   "orig": "OKX, ICE launch 113 tokenized assets despite issuer objections",
+   "bg": "OKX и ICE пускат 113 токенизирани актива въпреки възраженията на емитентите",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "crypto",
+   "orig": "ECB to let banks pledge more tokenized securities as collateral",
+   "bg": "ECB ще позволи на банките да залагат повече токенизирани ценни книжа като обезпечение",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "crypto",
+   "orig": "US seeks to recover $1.1B in crypto stolen in North Korea-linked Binance hack",
+   "bg": "САЩ се стремят да възстановят 1,1 млрд долара в крипто, откраднати при свързания със Северна Корея хак на Binance",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "crypto",
+   "orig": "Bitcoin ETFs shed $1.8B in third-largest weekly outflow",
+   "bg": "Bitcoin ETF-ите загубиха 1,8 млрд долара при третия по големина седмичен отлив",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "watch",
+   "orig": "Leading CHROs and Business Executives to Convene at i4cp's 2027 Next Practices Now Conference",
+   "bg": "Водещи CHRO и бизнес ръководители ще се съберат на конференцията на i4cp „Next Practices Now\" през 2027 г.",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "watch",
+   "orig": "Global Regulatory Data Market Report 2026 | Capitalize on 18.3% CAGR as AI, cloud and real-time reporting fuel $5.96B by 2030; IBM, Oracle, SAP and Accenture accelerate innovation",
+   "bg": "Доклад за глобалния пазар на регулаторни данни 2026 | Възползвайте се от CAGR от 18,3%, тъй като AI, облакът и отчитането в реално време движат пазара към 5,96 млрд. долара до 2030 г.; IBM, Oracle, SAP и Accenture ускоряват иновациите",
+   "name": "Accenture plc",
+   "accepted": false
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "watch",
+   "orig": "Global Smart Ports Market Report 2026-2035: Trends, Forecast and Competitive Analysis Featuring ABB, IBM, Kaleris, Siemens, General Electric, Cisco, Trelleborg, ZPMC, Liebherr, Accenture",
+   "bg": "Доклад за глобалния пазар на умни пристанища 2026–2035: Тенденции, прогноза и конкурентен анализ с участието на ABB, IBM, Kaleris, Siemens, General Electric, Cisco, Trelleborg, ZPMC, Liebherr, Accenture",
+   "name": "Accenture plc",
+   "accepted": false
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "watch",
+   "orig": "Accenture (ACN) Pushes Deeper Into Regulatory Data With AI And Real Time Risk Monitoring",
+   "bg": "Accenture (ACN) навлиза по-дълбоко в регулаторните данни с AI и наблюдение на риска в реално време",
+   "name": "Accenture plc",
+   "accepted": false
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "watch",
+   "orig": "Defiance Leverages Anthropic With Two New ETFs: ANTC and ANTQ",
+   "bg": "Defiance залага на Anthropic с два нови ETF-а: ANTC и ANTQ",
+   "name": "Anthropic, PBC",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "news",
+   "orig": "US ready to slap tariffs on China, EU and others over subsidized production, AP sources say - AP News",
+   "bg": "САЩ готови да наложат мита на Китай, ЕС и други заради субсидирано производство, съобщават източници на AP",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "news",
+   "orig": "Consumer confidence shoots up after Democrats' midterm victories — though inflation worries persist",
+   "bg": "Потребителското доверие скача след победите на демократите на междинните избори — въпреки че притесненията от инфлацията продължават",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "news",
+   "orig": "Houthi attack on Saudi Arabian sovereign wealth fund PIF's tower injures 11",
+   "bg": "Атака на Houthi срещу кулата на суверенния фонд PIF на Саудитска Арабия рани 11 души",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "news",
+   "orig": "U.S. jury convicts Huawei in a criminal trial over fraud and trade secrets",
+   "bg": "Американски съд с присъда срещу Huawei в наказателен процес за измама и търговски тайни",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "news",
+   "orig": "UK warns of Russian sabotage threat to companies that supply Ukraine - Reuters",
+   "bg": "Великобритания предупреждава за заплаха от руски саботаж срещу компании, доставящи оборудване на Украйна",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "news",
+   "orig": "Oil slips over 1% as supply glut prospect offsets Middle East disruption fears - Reuters",
+   "bg": "Петролът пада с над 1% тъй като перспективата за излишък на предлагане компенсира опасенията от сътресения на Близкия изток",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "news",
+   "orig": "Dutch lawmakers urge government to resist US MATCH bill targeting ASML - Reuters",
+   "bg": "Нидерландски законодатели призовават правителството да устои на американския законопроект MATCH, насочен срещу ASML",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "news",
+   "orig": "Australian inflation heats up in October, core hits two-year high - Reuters",
+   "bg": "Инфлацията в Австралия се ускорява през октомври, базовата достига двегодишен връх",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "crypto",
+   "orig": "BlackRock launches tokenized money market fund accepting stablecoins in Hong Kong",
+   "bg": "BlackRock пуска токенизиран фонд на паричния пазар, приемащ стейбълкойни в Хонконг",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "crypto",
+   "orig": "JPMorgan, HSBC and StoneX complete first digital gold trades in London",
+   "bg": "JPMorgan, HSBC и StoneX завършват първите сделки с дигитално злато в Лондон",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "crypto",
+   "orig": "South Korea proposes bank-led stablecoins, 20% cap on crypto exchange stakes",
+   "bg": "Южна Корея предлага стейбълкойни, водени от банки, и 20% таван върху дялове в крипто борси",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "crypto",
+   "orig": "CFTC sets new prediction market rules as more firms seek US entry",
+   "bg": "CFTC въвежда нови правила за пазари за прогнози, тъй като повече компании търсят вход в САЩ",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "crypto",
+   "orig": "Bitcoin drops as November spot ETF outflows increase to record $4.71 billion",
+   "bg": "Bitcoin спада, тъй като ноемврийските изходящи потоци от спот ETF нарастват до рекордни 4,71 млрд долара",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "watch",
+   "orig": "C3.ai, Inc. (AI) Suffers a Larger Drop Than the General Market: Key Insights",
+   "bg": "C3.ai, Inc. (AI) претърпява по-голям спад от общия пазар: ключови наблюдения",
+   "name": "C3.ai, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "watch",
+   "orig": "C3 AI to Announce Financial Results for Fiscal Second Quarter 2027 on December 2, 2026",
+   "bg": "C3 AI ще обяви финансовите резултати за второто фискално тримесечие на 2027 г. на 2 декември 2026 г.",
+   "name": "C3.ai, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "watch",
+   "orig": "Accenture (ACN) Pushes Deeper Into AI Compliance Tools As Undervalued Narrative Builds",
+   "bg": "Accenture (ACN) навлиза по-дълбоко в инструменти за AI съответствие, докато се изгражда нарратив за подценена компания",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "watch",
+   "orig": "Asia-Pacific Digital Transformation Market: Size, Trends, and Forecast (2026-2034) Featuring Intelligence on Accenture, Google (Alphabet), IBM, Microsoft, Oracle, HPE, SAP, EMC (Dell EMC), Cognex, Adobe and Siemens",
+   "bg": "Пазар за дигитална трансформация в Азиатско-тихоокеанския регион: размер, тенденции и прогноза (2026–2034 г.) с данни за Accenture, Google (Alphabet), IBM, Microsoft, Oracle, HPE, SAP, EMC (Dell EMC), Cognex, Adobe и Siemens",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "watch",
+   "orig": "The Single Most Important Metric For Accenture Stock",
+   "bg": "Най-важният единичен показател за акциите на Accenture",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "watch",
+   "orig": "Accenture vs. Palo Alto Networks: Which Tech Stock Is a Better Buy for 2027?",
+   "bg": "Accenture срещу Palo Alto Networks: коя технологична акция е по-добра покупка за 2027 г.?",
+   "name": "Accenture plc",
+   "accepted": false
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "watch",
+   "orig": "SiriusXM to Present at the 2026 Wells Fargo 10th Annual TMT Summit",
+   "bg": "SiriusXM ще участва в 10-ата годишна TMT среща на Wells Fargo за 2026 г.",
+   "name": "Sirius XM Holdings Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "watch",
+   "orig": "Ongoing Supply Chain Headwinds Weighed on Honeywell Aerospace’s (HONA) Performance",
+   "bg": "Продължаващите затруднения във веригата на доставки натежаха върху представянето на Honeywell Aerospace (HONA)",
+   "name": "Honeywell Aerospace Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "watch",
+   "orig": "ANT Slips Further After Closing Below IPO Price: Retail Traders Wait For A Better Entry, But Cathie Wood Buys The Dip",
+   "bg": "ANT продължава да пада след затваряне под цената на IPO: дребните търговци чакат по-добра входна точка, но Cathie Wood купува при спада",
+   "name": "Anthropic, PBC",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "watch",
+   "orig": "Dow, S&P 500, Nasdaq Futures Edge Lower Amid Tech Selloff Ahead Of Key Inflation Data: DELL, AMBA, SOXL, MSTR In Focus",
+   "bg": "Фючърсите на Dow, S&P 500 и Nasdaq леко падат сред разпродажба в технологичния сектор преди ключови инфлационни данни: DELL, AMBA, SOXL, MSTR са в центъра на вниманието",
+   "name": "Anthropic, PBC",
+   "accepted": false
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "watch",
+   "orig": "Dear SpaceX Stock Fans, ANT’s IPO Just Gave You a Reason to Buy — But Don’t Go All In Yet",
+   "bg": "Скъпи фенове на акциите на SpaceX, IPO-то на ANT ви даде причина да купувате — но не залагайте всичко засега",
+   "name": "Anthropic, PBC",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "watch",
+   "orig": "Nasdaq Drops As NVDA, ANT, SPCX Slide: Mohamed El-Erian Says Market Warning Signals Go Well Beyond Nvidia",
+   "bg": "Nasdaq пада, докато NVDA, ANT и SPCX се понижават: Mohamed El-Erian казва, че предупредителните сигнали на пазара надхвърлят далеч Nvidia",
+   "name": "Anthropic, PBC",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "news",
+   "orig": "Trump unveils new tariffs over excess industrial capacity, undeterred by midterms defeat - Reuters",
+   "bg": "Trump обявява нови мита заради свръхкапацитет в индустрията, незасегнат от поражението на междинните избори",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "news",
+   "orig": "US third-quarter GDP growth revised sharply higher - Reuters",
+   "bg": "Ръстът на БВП на САЩ за третото тримесечие е преразгледан значително нагоре",
+   "name": null,
+   "accepted": false
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "news",
+   "orig": "Tokyo core inflation at 16-month high, bolsters case for BOJ hike - Reuters",
+   "bg": "Базовата инфлация в Токио е на 16-месечен връх, укрепва аргументите за повишение от BOJ",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "news",
+   "orig": "Leaders choose Spain’s former central bank head as next European Central Bank president - AP News",
+   "bg": "Лидерите избират бившия шеф на централната банка на Испания за следващ президент на European Central Bank",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "news",
+   "orig": "Nvidia halts server shipments to four Southeast Asian countries, FT reports - Reuters",
+   "bg": "Nvidia спира доставките на сървъри към четири страни в Югоизточна Азия, съобщава FT",
+   "name": null,
+   "accepted": false
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "news",
+   "orig": "Judge blocks FCC from early license review for ABC, which network says has had a chilling effect - AP News",
+   "bg": "Съдия блокира FCC от ранен преглед на лиценза на ABC, което мрежата казва, че е имало възпиращ ефект",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "news",
+   "orig": "Brent settles higher as mine strikes, refinery attack stoke Middle East supply concerns - Reuters",
+   "bg": "Brent затваря по-високо, тъй като стачки в мини и атака срещу рафинерия разпалват опасения за доставките в Близкия изток",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "news",
+   "orig": "EU leaders split over budget spending and a $49 billion loan to Ukraine - AP News",
+   "bg": "Лидерите на ЕС са разделени относно бюджетните разходи и заем от 49 млрд. долара за Украйна",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "crypto",
+   "orig": "Binance says customer withdrawals are fully restored, four weeks after the $6.3 billion hack",
+   "bg": "Binance съобщава, че тегленията на клиенти са напълно възстановени, четири седмици след хака за 6,3 млрд долара",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "crypto",
+   "orig": "Standard Chartered's Zodia Custody suffers data breach, exposing client information",
+   "bg": "Zodia Custody на Standard Chartered претърпява пробив на данни, излагайки информация за клиенти",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "crypto",
+   "orig": "Bill to lock up U.S. government bitcoin for 20 years advances to full House",
+   "bg": "Законопроект за задържане на биткойн на правителството на САЩ за 20 години напредва към пълната камара",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "crypto",
+   "orig": "Senate Democrats urge SEC to scrap crypto, tokenized stock exemptions",
+   "bg": "Демократите в Сената призовават SEC да отхвърли освобождаванията за крипто и токенизирани акции",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "crypto",
+   "orig": "Bitcoin ETF November outflows top $5B, Morgan Stanley bucks trend",
+   "bg": "Ноемврийският отлив от Bitcoin ETF надхвърля 5 млрд долара, Morgan Stanley върви срещу тенденцията",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "watch",
+   "orig": "Unveiling C3.ai (AI) Q2 Outlook: Wall Street Estimates for Key Metrics",
+   "bg": "Преглед на прогнозата за Q2 на C3.ai (AI): оценки на Wall Street за ключови показатели",
+   "name": "C3.ai, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "watch",
+   "orig": "Here is What to Know Beyond Why Docusign Inc. (DOCU) is a Trending Stock",
+   "bg": "Ето какво трябва да знаете отвъд причината Docusign Inc. (DOCU) да е акция на деня",
+   "name": "DocuSign, Inc.",
+   "accepted": false
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "watch",
+   "orig": "Accenture PLC (ACN) is Attracting Investor Attention: Here is What You Should Know",
+   "bg": "Accenture PLC (ACN) привлича вниманието на инвеститорите: ето какво трябва да знаете",
+   "name": "Accenture plc",
+   "accepted": false
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "watch",
+   "orig": "50 ETFs Add to Accenture (ACN) Holdings on Tuesday",
+   "bg": "50 ETF-а добавиха към позициите си в Accenture (ACN) в събота",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "watch",
+   "orig": "Global Risk Advisory Services Market Report 2026 | Capitalize on 11.2% CAGR to $151.31 Billion by 2030 as Accenture, Deloitte, KPMG and Aon Accelerate Cyber Risk Innovation",
+   "bg": "Доклад за глобалния пазар на консултантски услуги в управлението на риска 2026 г. | Използвайте 11,2% CAGR за достигане на 151,31 млрд. долара до 2030 г., докато Accenture, Deloitte, KPMG и Aon ускоряват иновациите в киберриска",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "watch",
+   "orig": "Indian startup Intrinsic Foundries crowned winner of L'Oréal's 2026 Big Bang Beauty Tech Innovation Program; Hector earns Special Mention",
+   "bg": "Индийският стартъп Intrinsic Foundries е обявен за победител в програмата на L'Oréal Big Bang Beauty Tech Innovation Program 2026 г.; Hector получи специална награда",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "watch",
+   "orig": "Thinking About Investing in Anthropic? Make This 1 Portfolio Move First",
+   "bg": "Мислите да инвестирате в Anthropic? Първо направете това 1 ход в портфолиото си",
+   "name": "Anthropic, PBC",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "watch",
+   "orig": "Anthropic Stock (ANT) Forecast – Analysts See 60%+ Upside Despite Ongoing AI Trade Concerns",
+   "bg": "Прогноза за акциите на Anthropic (ANT) — анализаторите виждат потенциал за ръст над 60% въпреки продължаващите опасения около търговията с AI",
+   "name": "Anthropic, PBC",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "watch",
+   "orig": "Anthropic Stock Is Now Trading as ANT. Should You Buy Today or Wait?",
+   "bg": "Акциите на Anthropic вече се търгуват като ANT. Трябва ли да купите днес или да изчакате?",
+   "name": "Anthropic, PBC",
+   "accepted": true
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "watch",
+   "orig": "Apple Enters the AI Agent Race as It Takes on OpenAI, Anthropic, and Meta. What That Means for AAPL Stock.",
+   "bg": "Apple влиза в надпреварата за AI агенти, изправяйки се срещу OpenAI, Anthropic и Meta. Какво означава това за акциите на AAPL.",
+   "name": "Anthropic, PBC",
+   "accepted": false
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "news",
+   "orig": "Saudi Arabia intercepts missiles as Houthis claim attacks on Riyadh airport, energy sites - Reuters",
+   "bg": "Саудитска Арабия прихваща ракети, докато хутите претендират за атаки срещу летището в Риад и енергийни обекти",
+   "name": null,
+   "accepted": false
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "news",
+   "orig": "Third tanker hits naval mine in Strait of Hormuz, IRGC claims",
+   "bg": "Трети танкер удря морска мина в Ормузкия проток, твърди IRGC",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "news",
+   "orig": "OPEC+ fails to make progress on key 2027 decisions as rifts emerge",
+   "bg": "OPEC+ не постига напредък по ключови решения за 2027 г., докато се появяват разногласия",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "news",
+   "orig": "United Fidelity Bank shut in biggest US bank failure in 2 years, First Citizens buys assets - Reuters",
+   "bg": "United Fidelity Bank е затворена при най-голямото банково фалиране в САЩ от 2 години, First Citizens купува активите",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "news",
+   "orig": "Gold poised for third monthly decline as focus shifts to US jobs data - Reuters",
+   "bg": "Златото е на път към трети пореден месечен спад, тъй като вниманието се насочва към данните за работни места в САЩ",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "news",
+   "orig": "China's factory activity contracts for a second month in November as economy falters",
+   "bg": "Фабричната активност в Китай се свива втори пореден месец през ноември, тъй като икономиката отслабва",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "news",
+   "orig": "BOJ chief signals strong chance of December rate hike - Reuters",
+   "bg": "Шефът на BOJ сигнализира за голяма вероятност от повишаване на лихвения процент през декември",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "news",
+   "orig": "S&P cuts France outlook to negative on budget, politics - Reuters",
+   "bg": "S&P понижава перспективата за Франция до негативна заради бюджета и политиката",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "crypto",
+   "orig": "Franklin Templeton makes room for HYPE in crypto index ETF",
+   "bg": "Franklin Templeton освобождава място за HYPE в крипто индексния ETF",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "crypto",
+   "orig": "Next ECB chief favors tokenized bank deposits over stablecoins and bitcoin",
+   "bg": "Следващият шеф на ECB предпочита токенизирани банкови депозити пред стейбълкойни и bitcoin",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "crypto",
+   "orig": "Brazil’s stock exchange pushes stablecoin launch back to 2027",
+   "bg": "Фондовата борса на Бразилия отлага пускането на стейбълкойн за 2027 г.",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "crypto",
+   "orig": "ESMA to overhaul EU’s MiCA crypto register in 2027",
+   "bg": "ESMA ще преработи крипто регистъра на ЕС по MiCA през 2027 г.",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "crypto",
+   "orig": "Binance to launch tokenized IPO program after regulatory approval: Yi He",
+   "bg": "Binance ще пусне програма за токенизирани IPO след регулаторно одобрение: Yi He",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "news",
+   "orig": "China restricts exports of humanoid robots — and underlying tech",
+   "bg": "Китай ограничава износа на хуманоидни роботи — и свързаните технологии",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "news",
+   "orig": "U.S. warns new Chinese rules pose 'heightened risks' for businesses",
+   "bg": "САЩ предупреждава, че новите китайски правила крият „повишени рискове\" за бизнеса",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "news",
+   "orig": "Nvidia names new compliance chief role reporting to Jensen Huang",
+   "bg": "Nvidia назначава нов директор по съответствието, отчитащ се пред Jensen Huang",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "news",
+   "orig": "Iran-backed Houthis fire cruise missiles toward Riyadh, Saudi-led coalition says, as fighting escalates",
+   "bg": "Подкрепяните от Иран Houthis изстрелват крилати ракети към Рияд, съобщава коалицията, водена от Саудитска Арабия, докато боевете ескалират",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "news",
+   "orig": "Oil edges higher as Mideast disruptions counter supply glut concern - Reuters",
+   "bg": "Петролът се покачва леко, тъй като сътресенията на Близкия изток противодействат на опасенията от свръхпредлагане",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "news",
+   "orig": "Saudi Energy Minister says OPEC is not breaking up after report Iraq is considering leaving",
+   "bg": "Енергийният министър на Саудитска Арабия заявява, че OPEC не се разпада, след доклади, че Ирак обмисля излизане",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "news",
+   "orig": "Dollar hovers near 20-month high ahead of US labour data - Reuters",
+   "bg": "Доларът се задържа близо до 20-месечен връх преди данните за пазара на труда в САЩ",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "news",
+   "orig": "Trump family’s WLFI token sinks to record low amid scrutiny of financing",
+   "bg": "Токенът WLFI на семейство Trump пада до рекордно дъно сред проверката на финансирането",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "crypto",
+   "orig": "U.S. Senate committee advances CFTC nominees to final vote",
+   "bg": "Комисия на Сената на САЩ придвижи кандидатурите за CFTC до финално гласуване",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "crypto",
+   "orig": "Bitcoin ETFs near $6B in outflows before November’s final session",
+   "bg": "Bitcoin ETF-овете са близо до 6 млрд изтегляния преди последната сесия на ноември",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "crypto",
+   "orig": "Binance add trading in over 1,000 Hong Kong-listed stocks and ETFs",
+   "bg": "Binance добавя търговия с над 1 000 акции и ETF-ове, листнати в Хонконг",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "crypto",
+   "orig": "Strategy buys 1,195 Bitcoin ahead of MSCI index removal",
+   "bg": "Strategy купува 1 195 Bitcoin преди премахването от индекса на MSCI",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "crypto",
+   "orig": "XRP Ledger’s tokenized fund market posts 10x annual growth, led by credit funds",
+   "bg": "Пазарът на токенизирани фондове на XRP Ledger отчита 10-кратен годишен ръст, воден от кредитни фондове",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "news",
+   "orig": "Nvidia’s Jensen Huang wraps marathon 12-hour interview, but leaves lawmakers frustrated - AP News",
+   "bg": "Jensen Huang от Nvidia приключва маратонско 12-часово интервю, но оставя законодателите разочаровани",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "news",
+   "orig": "EXCLUSIVE: Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say - Reuters",
+   "bg": "ЕКСКЛУЗИВНО: Tencent, Alibaba и ByteDance пренасочват бюджети за Nvidia към местни чипове след ограниченията на САЩ, твърдят източници",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "news",
+   "orig": "House passes BAAJA permitting bill sought by energy, tech sectors",
+   "bg": "Камарата на представителите приема закона BAAJA за издаване на разрешителни, търсен от енергийния и технологичния сектор",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "news",
+   "orig": "US job openings rose to 7.7 million in October, most since 2024, but hiring remains subdued - AP News",
+   "bg": "Свободните работни места в САЩ нараснаха до 7,7 млн през октомври — най-много от 2024 г. насам, но наемането остава слабо",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "news",
+   "orig": "Oil prices extend gains on shipping attacks in Strait of Hormuz - Reuters",
+   "bg": "Цените на петрола продължават да растат след атаки срещу корабоплаването в Ормузкия проток",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "news",
+   "orig": "Ford to end a century of auto production in Germany citing high costs and Chinese competition - AP News",
+   "bg": "Ford слага край на век автомобилно производство в Германия поради високите разходи и конкуренцията от Китай",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "news",
+   "orig": "Xi gives North Korea’s Kim a lavish welcome in Beijing, pledges closer economic ties - AP News",
+   "bg": "Xi посреща тържествено Kim от Северна Корея в Пекин и обещава по-тесни икономически връзки",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "news",
+   "orig": "Trump’s immigration crackdown is slowing the economy and shrinking the population, report says",
+   "bg": "Имиграционните ограничения на Trump забавят икономиката и свиват населението, сочи доклад",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "crypto",
+   "orig": "U.S. Senate committee signs off on Trump's SEC picks on way to final confirmation",
+   "bg": "Сенатската комисия на САЩ одобри номинациите на Trump за SEC на път към окончателното потвърждение",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "crypto",
+   "orig": "Fed’s Bowman warns stablecoin rules may miss GENIUS Act start date",
+   "bg": "Bowman от Fed предупреждава, че правилата за стейбълкойни може да не спазят началната дата на GENIUS Act",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "crypto",
+   "orig": "Binance admits delay in firing executive over suspicious transfers",
+   "bg": "Binance признава забавяне при уволнението на изпълнителен директор заради подозрителни трансфери",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "crypto",
+   "orig": "Bitcoin ETFs post worst month on record with $6.2B in outflows",
+   "bg": "Bitcoin ETF-овете отчитат най-лошия месец в историята си с изтегляния от 6,2 млрд долара",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "crypto",
+   "orig": "Trump Media borrows $450M against Bitcoin to repay convertible debt",
+   "bg": "Trump Media взема назаем 450 млн долара срещу Bitcoin за изплащане на конвертируем дълг",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "watch",
+   "orig": "Docusign Stock Rallies 40% in 6 Months: Key Takeaways for Investors",
+   "bg": "Акциите на Docusign поскъпват с 40% за 6 месеца: ключови изводи за инвеститорите",
+   "name": "DocuSign, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "watch",
+   "orig": "Volkswagen sells stake in German engineering and software unit to Accenture",
+   "bg": "Volkswagen продава дял в германско инженерно и софтуерно звено на Accenture",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "watch",
+   "orig": "Why Accenture (ACN) is Poised to Beat Earnings Estimates Again",
+   "bg": "Защо Accenture (ACN) е готова отново да надмине прогнозите за печалба",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "watch",
+   "orig": "How Far Could Accenture Stock Fall If Its Prices Keep Slipping?",
+   "bg": "До колко може да падне акцията на Accenture, ако цените ѝ продължат да се понижават?",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "watch",
+   "orig": "ACN Stock Rises 25.6% in Three Months: Here's What You Should Know",
+   "bg": "Акцията ACN поскъпва с 25,6% за три месеца: ето какво трябва да знаете",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "watch",
+   "orig": "Murata and Accenture Collaborate to Reinvent Manufacturing with AI and Data",
+   "bg": "Murata и Accenture си сътрудничат за трансформиране на производството с AI и данни",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "watch",
+   "orig": "Accenture to Announce First-Quarter Fiscal 2027 Results",
+   "bg": "Accenture ще обяви резултатите за първото тримесечие на финансовата 2027 година",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "watch",
+   "orig": "Sirius XM Holdings (SIRI) Stock Could Be 34% Undervalued On Cash Flow",
+   "bg": "Акцията на Sirius XM Holdings (SIRI) може да е подценена с 34% спрямо паричния поток",
+   "name": "Sirius XM Holdings Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "watch",
+   "orig": "Sirius XM Holdings (SIRI) Draws Political Trading Attention, Is The Stock Still 5% Undervalued?",
+   "bg": "Sirius XM Holdings (SIRI) привлича вниманието на политически търговци — акцията все още ли е подценена с 5%?",
+   "name": "Sirius XM Holdings Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "watch",
+   "orig": "George Soros, Seth Klarman and 2 Other Famous Investors Own Honeywell Aerospace. Here’s Who Bought and Sold Recently",
+   "bg": "George Soros, Seth Klarman и още 2 известни инвеститори притежават Honeywell Aerospace. Ето кой е купувал и продавал наскоро",
+   "name": "Honeywell Aerospace Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "news",
+   "orig": "Gold holds steady as focus shifts to US payrolls report - Reuters",
+   "bg": "Златото се задържа стабилно, докато вниманието се насочва към доклада за заетостта в САЩ",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "news",
+   "orig": "Oil rises for a third day as Gulf shipping attacks increase supply worries - Reuters",
+   "bg": "Петролът поскъпва трети пореден ден, тъй като атаките срещу корабоплаването в Персийския залив засилват притесненията за доставките",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "news",
+   "orig": "China and North Korea draw closer as Xi and Kim agree to deepen cooperation - AP News",
+   "bg": "Китай и Северна Корея се сближават, след като Xi и Kim се договарят да задълбочат сътрудничеството",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "news",
+   "orig": "FTC and states sue to block Cintas' $5.5 billion acquisition of rival UniFirst - Reuters",
+   "bg": "FTC и щати завеждат дело за блокиране на придобиването на конкурента UniFirst от Cintas за 5,5 млрд долара",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "news",
+   "orig": "Canada taking Trump's threat of new tariffs seriously, negotiator says - Reuters",
+   "bg": "Канада приема сериозно заплахата на Trump за нови мита, казва преговарящ",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "news",
+   "orig": "U.S. lawmakers set to vote on shutting Chinese automakers out of American market",
+   "bg": "Американски законодатели предстои да гласуват за изключване на китайски автопроизводители от американския пазар",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "news",
+   "orig": "Nvidia CEO Jensen Huang to publicly testify about spy scandal",
+   "bg": "Изпълнителният директор на Nvidia Jensen Huang ще свидетелства публично по шпионски скандал",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "news",
+   "orig": "Salesforce stock sinks 10% on weak earnings and revenue forecast",
+   "bg": "Акциите на Salesforce поевтиняват с 10% заради слаби приходи и прогноза за приходите",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "crypto",
+   "orig": "Binance CEO Teng apologizes for $6.3 billion North Korea hack, leaves safety fund timeline open",
+   "bg": "Главният изпълнителен директор на Binance Teng се извини за хака на Северна Корея за 6,3 млрд долара, оставя отворен срока на фонда за сигурност",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "crypto",
+   "orig": "Trump-backed World Liberty faces OCC review over USD1 depeg",
+   "bg": "Trump-подкрепеният World Liberty е изправен пред преглед от OCC заради депег на USD1",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "crypto",
+   "orig": "Dollar stablecoins lead in EU as 2/3 of MiCA-licensed stablecoins are inactive: EBA",
+   "bg": "Доларовите стейбълкойни водят в ЕС, тъй като 2/3 от лицензираните по MiCA стейбълкойни са неактивни: EBA",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "crypto",
+   "orig": "Bitcoin ETF outflow streak nears record as holders face 25% losses",
+   "bg": "Серията от изтичания от Bitcoin ETF се доближава до рекорд, докато притежателите търпят загуби от 25%",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "crypto",
+   "orig": "Alpaca's FINRA approval could bring tokenized stocks to hundreds of brokers and fintechs",
+   "bg": "Одобрението на Alpaca от FINRA може да донесе токенизирани акции до стотици брокери и финтех компании",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "C3.ai (AI) Q2 2027 Earnings Call Transcript",
+   "bg": "C3.ai (AI) Протокол от разговор за приходите за Q2 2027",
+   "name": "C3.ai, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "Why Is AI Stock Plunging 18% Overnight Today?",
+   "bg": "Защо акцията на AI се срива с 18% тази нощ?",
+   "name": "C3.ai, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "C3.ai Inc (AI) (Q2 2027) Earnings Call Highlights: C3 Code Launch Sparks Business Model Shift ...",
+   "bg": "C3.ai Inc (AI) (Q2 2027) Основни моменти от разговора за приходите: Пускането на C3 Code предизвиква промяна в бизнес модела ...",
+   "name": "C3.ai, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "What C3.ai (AI) Said on Its Q2 Earnings Call",
+   "bg": "Какво каза C3.ai (AI) на разговора си за приходите за Q2",
+   "name": "C3.ai, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "C3.ai Stock Plunges After Pulling Guidance—and That’s Not the Only Red Flag",
+   "bg": "Акцията на C3.ai се срива след оттегляне на прогнозата — и това не е единственият тревожен сигнал",
+   "name": "C3.ai, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "C3.ai Pulls Guidance as Revenue Drops 29%, Stock Down 20%: Rapid Earnings Reaction",
+   "bg": "C3.ai оттегля прогнозата при спад на приходите с 29%, акцията пада с 20%: Бърза реакция на приходите",
+   "name": "C3.ai, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "Aegon appoints Doug Caldwell as Chief Risk Officer",
+   "bg": "Aegon назначава Doug Caldwell за главен директор по риска",
+   "name": "Corebridge Financial, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "Every Homebuyer Signs With DocuSign—Now Profit Is Set to Jump 222%",
+   "bg": "Всеки купувач на жилище подписва с DocuSign — сега печалбата е на път да скочи с 222%",
+   "name": "DocuSign, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "What Could Volkswagen (XTRA:VOW3) AI Overhaul And India Tax Dispute Mean?",
+   "bg": "Какво може да означават реорганизацията с ИИ на Volkswagen (XTRA:VOW3) и данъчният спор в Индия?",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "Accenture’s (ACN) AI Boom Meets Insider Buying: Is Its Dividend Overlooked?",
+   "bg": "Бумът на ИИ при Accenture (ACN) среща вътрешни покупки: Пренебрегван ли е дивидентът ѝ?",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "Corporate America Hires Accenture for AI—Now It Yields 2.9% at 17x",
+   "bg": "Корпоративна Америка наема Accenture за ИИ — сега доходността е 2,9% при 17x",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "ACN or JKHY: Which Is the Better Value Stock Right Now?",
+   "bg": "ACN или JKHY: Коя е по-добрата стойностна акция в момента?",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "Accenture (ACN) Shares Surge Nearly 50% in Q3 as Growing AI Services Counter “AI Victim” Narrative",
+   "bg": "Акциите на Accenture (ACN) скачат с почти 50% в Q3, тъй като нарастващите услуги с ИИ противодействат на нарратива за „жертва на ИИ\"",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "Is Cheap Accenture Stock A Real Bargain?",
+   "bg": "Евтината акция на Accenture истинска сделка ли е?",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "Honeywell Aerospace (HONA) Could Be 33% Below Fair Value On Rebuilding Momentum",
+   "bg": "Honeywell Aerospace (HONA) може да е с 33% под справедливата стойност при възстановяващ се импулс",
+   "name": "Honeywell Aerospace Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "Honeywell Aerospace (HONA) Stock Looks Below Fair Value On Cash Flow",
+   "bg": "Акцията на Honeywell Aerospace (HONA) изглежда под справедливата стойност според паричния поток",
+   "name": "Honeywell Aerospace Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "Why the Fund Remains Bullish on Honeywell Aerospace (HONA) in Q3?",
+   "bg": "Защо фондът остава оптимистичен за Honeywell Aerospace (HONA) през третото тримесечие?",
+   "name": "Honeywell Aerospace Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "Anthropic PBC (ANT) After Its IPO Reset Is The Stock Fully Valued",
+   "bg": "Anthropic PBC (ANT) след преустановяването на IPO-то — акцията напълно оценена ли е?",
+   "name": "Anthropic, PBC",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "Anthropic IPO: 3 ETFs That Could Soon Include ANT Stock",
+   "bg": "IPO на Anthropic: 3 ETF-а, които скоро биха могли да включат акция ANT",
+   "name": "Anthropic, PBC",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "watch",
+   "orig": "Anthropic Stock (ANT) Forecast: Baird Assigns a Buy Rating Despite Certain Risks",
+   "bg": "Прогноза за акцията на Anthropic (ANT): Baird присвоява рейтинг „Купувай\" въпреки определени рискове",
+   "name": "Anthropic, PBC",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "news",
+   "orig": "Takeaways from a combative Senate hearing for Nvidia CEO Jensen Huang - AP News",
+   "bg": "Изводи от агресивното изслушване в Сената на изпълнителния директор на Nvidia Jensen Huang",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "news",
+   "orig": "Trump signs energy and infrastructure permitting bill into law - Reuters",
+   "bg": "Trump подписа закон за енергетиката и разрешителните за инфраструктура",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "news",
+   "orig": "Trump says he received phone call from Warsh ahead of Fed meeting",
+   "bg": "Trump заяви, че е получил телефонно обаждане от Warsh преди заседанието на Fed",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "news",
+   "orig": "India central bank surprises with outsized 50-basis-point hike as inflation risks grow - Reuters",
+   "bg": "Централната банка на Индия изненадва с голямо повишение от 50 базисни пункта, тъй като рисковете от инфлация нарастват",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "news",
+   "orig": "US unemployment claims tumble to 181,000, lowest since 1969 as layoffs remain scarce - AP News",
+   "bg": "Исковете за безработица в САЩ падат до 181 000 — най-ниско ниво от 1969 г., тъй като съкращенията остават редки",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "news",
+   "orig": "Mercedes-Benz, UAW back revised legislation to ban Chinese vehicles in US - Reuters",
+   "bg": "Mercedes-Benz и UAW подкрепят преработено законодателство за забрана на китайски превозни средства в САЩ",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "news",
+   "orig": "The big November jobs report will be released Friday. Here's what to expect",
+   "bg": "Големият доклад за заетостта за ноември ще бъде публикуван в петък. Ето какво да очаквате",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "news",
+   "orig": "Oil extends decline as rising US supply offsets Middle East disruptions - Reuters",
+   "bg": "Петролът продължава да поевтинява, тъй като нарастващото предлагане в САЩ компенсира смущенията на Близкия изток",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "crypto",
+   "orig": "CFTC proposes new protections for retail investors as it embraces prediction markets",
+   "bg": "CFTC предлага нови защити за дребните инвеститори, докато прегръща пазарите за прогнози",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "crypto",
+   "orig": "U.S. government urges faster move to quantum-resistant encryption, bitcoin crashes to $52,000",
+   "bg": "Правителството на САЩ призовава за по-бързо преминаване към квантово-устойчиво криптиране, bitcoin се срива до 52 000 долара",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "crypto",
+   "orig": "Trump Media reveals Bitcoin loan terms as sell-off pressures collateral",
+   "bg": "Trump Media разкрива условията на заема в Bitcoin, докато разпродажбата оказва натиск върху обезпечението",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "crypto",
+   "orig": "Trump Media gave its bitcoin lender the right to sell coins backing a $200 million loan",
+   "bg": "Trump Media даде на своя кредитор в bitcoin правото да продава монети, обезпечаващи заем от 200 млн долара",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "crypto",
+   "orig": "South Korea delays crypto income tax for fourth time",
+   "bg": "Южна Корея отлага данъка върху доходите от крипто за четвърти път",
+   "name": null,
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "C3.ai stock plummets after AI software maker pulls revenue guidance",
+   "bg": "Акцията на C3.ai срива след като производителят на AI софтуер оттегли прогнозата за приходи",
+   "name": "C3.ai, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "What’s Making Investors Abandon C3.ai (AI)?",
+   "bg": "Какво кара инвеститорите да изоставят C3.ai (AI)?",
+   "name": "C3.ai, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "AI Stock Sees Worst Day On Record On Withdrawing FY27 Outlook, But Dan Ives Sees ‘The Logic In The Move’",
+   "bg": "AI акция отбелязва най-лошия ден в историята си след оттегляне на прогнозата за FY27, но Dan Ives вижда 'логика в хода'",
+   "name": "C3.ai, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "C3.ai Shift To Consumption Pricing Cuts Revenue Visibility, Oppenheimer Says",
+   "bg": "Преминаването на C3.ai към ценообразуване на база потребление намалява видимостта на приходите, казва Oppenheimer",
+   "name": "C3.ai, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "C3.ai Stock Plunges 19% After Hours as It Pulls Its Full-Year Forecast",
+   "bg": "Акцията на C3.ai се срива с 19% след борсовото затваряне след оттегляне на прогнозата за цялата година",
+   "name": "C3.ai, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "DOCU Stock Rises Overnight: CEO Touts DocuSign As The Agreement Infrastructure For ‘Enterprise AI Agents’",
+   "bg": "Акцията на DOCU нараства след работно време: главният изпълнителен директор рекламира DocuSign като инфраструктура за споразумения за 'корпоративни AI агенти'",
+   "name": "DocuSign, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "Docusign Inc (DOCU) (Q3 2027) Earnings Call Highlights: Record Margins, IAM Momentum and ...",
+   "bg": "Docusign Inc (DOCU) (Q3 2027) Основни акценти от разговора за резултатите: рекордни маржове, динамика на IAM и ...",
+   "name": "DocuSign, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "Docusign Q3 Earnings Call Highlights",
+   "bg": "Основни акценти от разговора на Docusign за резултатите за Q3",
+   "name": "DocuSign, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "DocuSign shares rise on Q3 beat, raised guidance",
+   "bg": "Акциите на DocuSign растат след резултати над очакванията за Q3 и повишена прогноза",
+   "name": "DocuSign, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "DocuSign (DOCU) Beats Q3 Earnings and Revenue Estimates",
+   "bg": "DocuSign (DOCU) надхвърля прогнозите за печалба и приходи за Q3",
+   "name": "DocuSign, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "DocuSign: Fiscal Q3 Earnings Snapshot",
+   "bg": "DocuSign: Снимка на резултатите за фискалния Q3",
+   "name": "DocuSign, Inc.",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "Is Accenture A Bargain Or Cheap For A Reason?",
+   "bg": "Accenture — изгодна покупка или евтина по причина?",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "Volkswagen, Accenture form AI-focused engineering joint venture",
+   "bg": "Volkswagen и Accenture създават съвместно инженерно предприятие с фокус върху AI",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "AI in Genomics Global Strategic Business Report 2026 Forecasts Growth from $1.5 Billion (2025) to $18.5 Billion by 2032, Profiling Accenture, Atomwise, BioAge Labs, 3billion, 1910 Genetics & Other Key Players",
+   "bg": "Глобален стратегически бизнес доклад 2026 за AI в геномиката прогнозира растеж от 1,5 млрд. долара (2025) до 18,5 млрд. долара до 2032 г., с профили на Accenture, Atomwise, BioAge Labs, 3billion, 1910 Genetics и други ключови участници",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "Murata Manufacturing (TSE:6981) Expands AI Factory Plans, Is It Still Undervalued?",
+   "bg": "Murata Manufacturing (TSE:6981) разширява плановете за AI фабрика — все още ли е подценена?",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "Accenture Federal Services Partners With Reflection to Deploy Open-Weight AI Across US Government Agencies",
+   "bg": "Accenture Federal Services си партнира с Reflection за внедряване на AI с отворени тегла в правителствени агенции на САЩ",
+   "name": "Accenture plc",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "Anthropic Wins Nasdaq-100 Spot: So Why Is ANT Stock Falling on Overnight Markets?",
+   "bg": "Anthropic влиза в Nasdaq-100: защо тогава акцията ANT пада на нощните пазари?",
+   "name": "Anthropic, PBC",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "OpenAI CFO Dismisses Concerns Post Anthropic IPO, Backs Investors Amid $45 Billion Cash Burn",
+   "bg": "Финансовият директор на OpenAI отхвърля опасенията след IPO-то на Anthropic и подкрепя инвеститорите при изгаряне на 45 млрд долара в брой",
+   "name": "Anthropic, PBC",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "Anthropic To Join Nasdaq-100 — Here’s How It Stacks Up Against Market Giants",
+   "bg": "Anthropic ще се присъедини към Nasdaq-100 — ето как се нарежда спрямо пазарните гиганти",
+   "name": "Anthropic, PBC",
+   "accepted": true
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "watch",
+   "orig": "Dow Jones Futures Fall, Techs Tumble On OpenAI News; Anthropic, Palo Alto Lead New Buys",
+   "bg": "Фючърсите на Dow Jones падат, технологичните акции се сриват заради новини за OpenAI; Anthropic и Palo Alto водят новите покупки",
+   "name": "Anthropic, PBC",
+   "accepted": false
+  }
+ ]
+}
