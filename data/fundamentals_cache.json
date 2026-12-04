@@ -1,6 +1,6 @@
 {
  "version": 1,
- "saved": "2026-12-03",
+ "saved": "2026-12-04",
  "tickers": {
   "A": {
    "fetched": "2026-12-01",
@@ -279,6 +279,37 @@
     "isEarningsDateEstimate": true
    }
   },
+  "AMG": {
+   "fetched": "2026-12-04",
+   "next_report": "2027-02-11",
+   "info": {
+    "marketCap": 9907894272,
+    "sharesOutstanding": 24688879,
+    "currentPrice": 401.31,
+    "regularMarketPrice": 401.31,
+    "earningsQuarterlyGrowth": -0.184,
+    "revenueGrowth": 0.127,
+    "returnOnEquity": 0.23599,
+    "longName": "Affiliated Managers Group, Inc.",
+    "sector": "Financial Services",
+    "industry": "Asset Management",
+    "longBusinessSummary": "Affiliated Managers Group, Inc., through its affiliates, operates as an investment management company providing investment management services to mutual funds, institutional clients,retails and high net worth individuals in the United States. It provides advisory or sub-advisory services to mutual funds. These funds are distributed to retail, high net worth and institutional clients directly and through intermediaries, including independent investment advisors, retirement plan sponsors, broker-dealers, major fund marketplaces, and bank trust departments. The company also offers investment products in various investment styles in the institutional distribution channel, including small, small/mid, mid, and large capitalization value and growth equity, and emerging markets. In addition, it offers quantitative, alternative, and fixed income products, and manages assets for foundations and endowments, defined benefit, and defined contribution plans for corporations and municipalities. Affiliated Managers Group provides investment management or customized investment counseling and fiduciary services. Affiliated Managers Group, Inc. was formed in 1993 and is based in West Palm Beach, Florida with additional offices in Prides Crossing, Massachusetts; Stamford, Connecticut; London, United Kingdom; Dubai, United Arab Emirates; Sydney, Australia; Hong Kong; Tokyo, Japan, Zurich, Switzerland and Delaware.",
+    "trailingPE": 13.771791,
+    "forwardPE": 8.752737,
+    "trailingEps": 29.14,
+    "forwardEps": 45.84966,
+    "debtToEquity": 84.58,
+    "heldPercentInstitutions": 1.01493,
+    "targetMeanPrice": 470.2857,
+    "shortPercentOfFloat": 0.0428,
+    "sharesShort": 771236,
+    "shortRatio": 2.28,
+    "earningsTimestamp": 1794231000,
+    "earningsTimestampStart": 1802352600,
+    "earningsTimestampEnd": 1802352600,
+    "isEarningsDateEstimate": false
+   }
+  },
   "AMGN": {
    "fetched": "2026-11-11",
    "next_report": "2027-02-02",
@@ -399,6 +430,37 @@
     "earningsTimestamp": 1793739600,
     "earningsTimestampStart": 1801515600,
     "earningsTimestampEnd": 1801515600,
+    "isEarningsDateEstimate": true
+   }
+  },
+  "AXTA": {
+   "fetched": "2026-12-04",
+   "next_report": "2027-02-09",
+   "info": {
+    "marketCap": 8225753600,
+    "sharesOutstanding": 214045097,
+    "currentPrice": 38.43,
+    "regularMarketPrice": 38.43,
+    "earningsQuarterlyGrowth": -0.136,
+    "revenueGrowth": 0.018,
+    "returnOnEquity": 0.13424,
+    "longName": "Axalta Coating Systems Ltd.",
+    "sector": "Basic Materials",
+    "industry": "Specialty Chemicals",
+    "longBusinessSummary": "Axalta Coating Systems Ltd., through its subsidiaries, manufactures, markets, and distributes high-performance coatings systems in North America, Europe, the Middle East, Africa, the Asia Pacific, and Latin America. The company operates through two segments, Performance Coatings and Mobility Coatings. It also offers water and solvent-borne products and systems to repair damaged vehicles for independent body shops, multi-shop operators, and original equipment manufacturers (OEM) dealership body shops. In addition, the company provides functional and decorative liquid, and powder coatings for building materials, cabinet, wood and luxury vinyl flooring, and furniture applications under the Imron Industrial, Tufcote Industrial, Corlar Industrial, Strenex Industrial, PercoTop, Voltatex, AquaEC, Durapon, Hydropon, UNRIVALED, Ceranamel, Alesta, Teodur, Nap-Gard, Abcite, and Plascoat brands. Further, it develops and supplies electrocoat, primer, the basecoat, and clearcoat products for OEMs of light and commercial vehicles; and coatings systems for various commercial applications, including HDT, MDT, bus, rail, motorcycles, marine and aviation, trailers, recreational vehicles, and personal sport vehicles under the Imron, Imron Elite, Centari, Rival, Corlar epoxy undercoats, and AquaEC brands. The company also offers products under the Audurra, Abcite, Alesta, AquaEC, Axalta Irus Mix, Axalta Irus Scan, Axalta NextJet, Axalta Nimbus, Centari, Ceranamel, Challenger, Chemophan, ColorNet, Cromax, Cromax Mosaic, Durapon 70, Duxone, Harmonized Coating Technologies, Hydropon, Imron ExcelPro, Imron Elite, Imron, Lutophen, Nap-Gard, Nason, Spies Hecker, Standox, Stollaquid, Syntopal, Syrox, Raptor, Rival, U-POL, and Vermeera brands. The company was formerly known as Axalta Coating Systems Bermuda Co., Ltd. and changed its name to Axalta Coating Systems Ltd. in August 2014. Axalta Coating Systems Ltd. was founded in 1866 and is headquartered in Philadelphia, Pennsylvania.",
+    "trailingPE": 24.634617,
+    "forwardPE": 14.363564,
+    "trailingEps": 1.56,
+    "forwardEps": 2.67552,
+    "debtToEquity": 112.341,
+    "heldPercentInstitutions": 1.04628,
+    "targetMeanPrice": 39.88235,
+    "shortPercentOfFloat": 0.0508,
+    "sharesShort": 9357580,
+    "shortRatio": 5.49,
+    "earningsTimestamp": 1793277000,
+    "earningsTimestampStart": 1802179800,
+    "earningsTimestampEnd": 1802179800,
     "isEarningsDateEstimate": true
    }
   },
@@ -831,6 +893,36 @@
     "isEarningsDateEstimate": false
    }
   },
+  "CHYM": {
+   "fetched": "2026-12-04",
+   "next_report": "2027-02-24",
+   "info": {
+    "marketCap": 13628089344,
+    "sharesOutstanding": 353422420,
+    "currentPrice": 35.51,
+    "regularMarketPrice": 35.51,
+    "revenueGrowth": 0.321,
+    "returnOnEquity": 0.05376,
+    "longName": "Chime Financial, Inc.",
+    "sector": "Technology",
+    "industry": "Software - Application",
+    "longBusinessSummary": "Chime Financial, Inc., a financial technology company, provides digital consumer banking and payment solutions in the United States and internationally. The company offers various products, such as spending, including checking accounts, debit cards, ATM and cash deposit networks, paycheck, outbound instant transfer; Chime Plus, a fee-free mobile banking experience; liquidity products, such as SpotMe, MyPay, and Instant Loans; building credit solutions comprising chime card and credit builder credit card, and FICO score tracking; savings and perks products; community focused products, including Pay Anyone and SpotMe Boosts; Enterprise offers Chime Workplace, a suite of financial services and employee benefits tools to their employees; and other support and operations. The company was formerly known as 1Debit Inc. and changed its name to Chime Financial, Inc. in June 2019. Chime Financial, Inc. was incorporated in 2012 and is headquartered in San Francisco, California.",
+    "trailingPE": 30.612068,
+    "forwardPE": 17.934343,
+    "trailingEps": 1.16,
+    "forwardEps": 1.98,
+    "debtToEquity": 14.856,
+    "heldPercentInstitutions": 0.99179,
+    "targetMeanPrice": 42.68182,
+    "shortPercentOfFloat": 0.069699995,
+    "sharesShort": 20670900,
+    "shortRatio": 5.16,
+    "earningsTimestamp": 1793826000,
+    "earningsTimestampStart": 1803502800,
+    "earningsTimestampEnd": 1803502800,
+    "isEarningsDateEstimate": true
+   }
+  },
   "CNO": {
    "fetched": "2026-11-30",
    "next_report": "2027-02-04",
@@ -921,6 +1013,37 @@
     "earningsTimestamp": 1793826000,
     "earningsTimestampStart": 1801688400,
     "earningsTimestampEnd": 1801688400,
+    "isEarningsDateEstimate": true
+   }
+  },
+  "CR": {
+   "fetched": "2026-12-04",
+   "next_report": "2027-01-25",
+   "info": {
+    "marketCap": 13274444800,
+    "sharesOutstanding": 57833158,
+    "currentPrice": 229.53,
+    "regularMarketPrice": 229.53,
+    "earningsQuarterlyGrowth": 0.065,
+    "revenueGrowth": 0.281,
+    "returnOnEquity": 0.16143,
+    "longName": "Crane Company",
+    "sector": "Industrials",
+    "industry": "Specialty Industrial Machinery",
+    "longBusinessSummary": "Crane Company, together with its subsidiaries, engages in the manufacture and sale of engineered industrial products in the United States, Canada, the United Kingdom, Continental Europe, and internationally. The company operates in two segments, Aerospace & Advanced Technologies and Process Flow Technologies. The Aerospace & Electronics segment supplies critical components and systems, including original equipment and aftermarket parts for commercial aerospace, as well as the military aerospace, defense, and space markets. This segment also offers pressure sensors for aircraft engine control, aircraft braking systems for commercial aircraft and fighter jets, power conversion solutions for defense, and space applications and lubrication systems. The Process Flow Technologies segment provides process valves and related products, pumps and systems, and commercial valves; valve positioning and control systems, vacuum insulated pipe systems, and valve diagnostic and calibration systems; pumps and systems; and commercial valves. The company was formerly known as Crane Holdings, Co. Crane Company was founded in 1855 and is based in Stamford, Connecticut.",
+    "trailingPE": 39.438145,
+    "forwardPE": 27.9873,
+    "trailingEps": 5.82,
+    "forwardEps": 8.20122,
+    "debtToEquity": 41.688,
+    "heldPercentInstitutions": 0.83189005,
+    "targetMeanPrice": 241.4,
+    "shortPercentOfFloat": 0.024,
+    "sharesShort": 1186719,
+    "shortRatio": 2.67,
+    "earningsTimestamp": 1793131200,
+    "earningsTimestampStart": 1800910800,
+    "earningsTimestampEnd": 1800910800,
     "isEarningsDateEstimate": true
    }
   },
@@ -1356,6 +1479,37 @@
     "isEarningsDateEstimate": true
    }
   },
+  "EMR": {
+   "fetched": "2026-12-04",
+   "next_report": "2027-02-02",
+   "info": {
+    "marketCap": 92987703296,
+    "sharesOutstanding": 548600000,
+    "currentPrice": 169.5,
+    "regularMarketPrice": 169.5,
+    "earningsQuarterlyGrowth": 0.223,
+    "revenueGrowth": 0.071,
+    "returnOnEquity": 0.13119,
+    "longName": "Emerson Electric Co.",
+    "sector": "Industrials",
+    "industry": "Specialty Industrial Machinery",
+    "longBusinessSummary": "Emerson Electric Co., an automation company, provides various solutions in the Americas, Asia, the Middle East, Africa, and Europe. It operates through five segments: Control Systems & Software; Test & Measurement; Sensors; Final Control; and Safety & Productivity. The Control Systems & Software segment provides automation systems, intelligent software, and industrial AI solutions for industrial organizations under the DeltaV and Ovation brands, as well as Aspentech's asset optimization software; and programmable automation controllers. The Test & Measurement segment offers intelligent test platforms, modular hardware, and software which enables customers to connect data and automation, optimize testing processes, and assist in reliable performance. The Sensors segment delivers sensing and measurement solutions that provide real-time data to monitor critical parameters, optimize operations, and support performance. This segment's portfolio includes secure, wireless, and non-intrusive instrumentation to detect, analyze and respond to changing conditions in even the harshest environments. The Final Control segment offers control, isolation and pressure relief valves, solenoid and pneumatic valves, valve position indicators, cylinders, air preparation equipment, and electric linear motion, as well as engages in the fluid and motion control business. The Safety & Productivity segment offers mechanical, electrical and diagnostic solutions to professionals that support infrastructure, promote safety, and enhance productivity across construction, maintenance, and industrial environments; and electrical equipment and materials. The company was incorporated in 1890 and is headquartered in Saint Louis, Missouri.",
+    "trailingPE": 35.386223,
+    "forwardPE": 21.080727,
+    "trailingEps": 4.79,
+    "forwardEps": 8.04052,
+    "debtToEquity": 62.001,
+    "heldPercentInstitutions": 0.85172,
+    "targetMeanPrice": 183.1068,
+    "shortPercentOfFloat": 0.0184,
+    "sharesShort": 10058653,
+    "shortRatio": 3.37,
+    "earningsTimestamp": 1793799000,
+    "earningsTimestampStart": 1801575000,
+    "earningsTimestampEnd": 1801575000,
+    "isEarningsDateEstimate": false
+   }
+  },
   "EQH": {
    "fetched": "2026-12-01",
    "next_report": "2027-02-03",
@@ -1476,6 +1630,37 @@
     "earningsTimestamp": 1802784600,
     "earningsTimestampStart": 1802784600,
     "earningsTimestampEnd": 1802784600,
+    "isEarningsDateEstimate": false
+   }
+  },
+  "EXPO": {
+   "fetched": "2026-12-04",
+   "next_report": "2027-02-04",
+   "info": {
+    "marketCap": 4404783616,
+    "sharesOutstanding": 47552453,
+    "currentPrice": 92.63,
+    "regularMarketPrice": 92.63,
+    "earningsQuarterlyGrowth": 0.103,
+    "revenueGrowth": 0.117,
+    "returnOnEquity": 0.32266998,
+    "longName": "Exponent, Inc.",
+    "sector": "Industrials",
+    "industry": "Engineering & Construction",
+    "longBusinessSummary": "Exponent, Inc., together with its subsidiaries, operates as a science and engineering consulting company in the United States and internationally. The company operates in two segments, Engineering and Other Scientific, and Environmental and Health. It provides services in the areas of biomechanics, biomedical engineering and sciences, civil and structural engineering, construction consulting, data sciences, electrical engineering and computer science, human factors, materials and corrosion engineering, mechanical engineering, metallurgical and corrosion engineering polymer and chemistry, thermal sciences, and vehicle engineering. The company also offers services in the areas of chemical regulation and food safety, ecological and biological sciences, environmental and earth sciences, and health sciences. In addition, it provides proactive and reactive product safety, litigation support, and technical, regulatory services. It serves clients in chemical, construction, consumer products, energy, food, beverage and nutrition, government, life sciences, insurance, manufacturing, technology, industrial equipment, transportation, and other sectors. The company was formerly known as The Failure Group, Inc. and changed its name to Exponent, Inc. in 1998. The company was founded in 1967 and is headquartered in Menlo Park, California.",
+    "trailingPE": 39.926723,
+    "forwardPE": 31.732382,
+    "trailingEps": 2.32,
+    "forwardEps": 2.9191,
+    "debtToEquity": 26.354,
+    "heldPercentInstitutions": 1.01281,
+    "targetMeanPrice": 97.33333,
+    "shortPercentOfFloat": 0.052800003,
+    "sharesShort": 1880571,
+    "shortRatio": 3.69,
+    "earningsTimestamp": 1793304000,
+    "earningsTimestampStart": 1801774800,
+    "earningsTimestampEnd": 1801774800,
     "isEarningsDateEstimate": false
    }
   },
@@ -1690,6 +1875,68 @@
     "earningsTimestampStart": 1802898000,
     "earningsTimestampEnd": 1802898000,
     "isEarningsDateEstimate": false
+   }
+  },
+  "IEX": {
+   "fetched": "2026-12-04",
+   "next_report": "2027-02-03",
+   "info": {
+    "marketCap": 17534652416,
+    "sharesOutstanding": 73452801,
+    "currentPrice": 238.72,
+    "regularMarketPrice": 238.72,
+    "earningsQuarterlyGrowth": 0.128,
+    "revenueGrowth": 0.083,
+    "returnOnEquity": 0.13348,
+    "longName": "IDEX Corporation",
+    "sector": "Industrials",
+    "industry": "Specialty Industrial Machinery",
+    "longBusinessSummary": "IDEX Corporation, together with its subsidiaries, provides applied solutions in the United States, North America, Europe, Asia, and internationally. It operates through three segments: Health & Science Technologies (HST), Fluid & Metering Technologies (FMT) and Fire & Safety/Diversified Products (FSDP). The HST segment designs, produces, and distributes a range of precision fluidics, positive displacement pumps, powder and liquid processing technologies, drying systems, micro-precision components, pneumatic components and sealing solutions, high performance molded and extruded sealing components, and custom mechanical and shaft seals. This segment also offers engineered hygienic mixers and valves, biocompatible medical devices and implantable products, air compressors and blowers, optical components and coatings, ultra-precision diamond tools, and laboratory and commercial equipment, as well as precision photonic solutions, technical ceramics, hermetic sealing products, porous material structures, and flow control solutions. The FMT segment designs, produces, and distributes positive displacement pumps, valves, small volume provers, flow meters, injectors, other fluid-handling pump modules, and systems; and provides flow monitoring and other services. The FSDP segment designs, produces, and distributes firefighting pumps, valves and controls, and rescue tools; lifting bags and other components and systems; engineered stainless steel banding and clamping devices; and precision equipment for dispensing, metering, and mixing colorants and paints. The company was incorporated in 1987 and is headquartered in Northbrook, Illinois.",
+    "trailingPE": 33.155556,
+    "forwardPE": 24.281359,
+    "trailingEps": 7.2,
+    "forwardEps": 9.83141,
+    "debtToEquity": 44.301,
+    "heldPercentInstitutions": 1.03353,
+    "targetMeanPrice": 262.92856,
+    "shortPercentOfFloat": 0.0306,
+    "sharesShort": 1962735,
+    "shortRatio": 2.43,
+    "earningsTimestamp": 1793190600,
+    "earningsTimestampStart": 1801661400,
+    "earningsTimestampEnd": 1801661400,
+    "isEarningsDateEstimate": false
+   }
+  },
+  "ITT": {
+   "fetched": "2026-12-04",
+   "next_report": "2027-02-04",
+   "info": {
+    "marketCap": 20777355264,
+    "sharesOutstanding": 89200000,
+    "currentPrice": 232.93,
+    "regularMarketPrice": 232.93,
+    "earningsQuarterlyGrowth": -0.026,
+    "revenueGrowth": 0.442,
+    "returnOnEquity": 0.113620006,
+    "longName": "ITT Inc.",
+    "sector": "Industrials",
+    "industry": "Specialty Industrial Machinery",
+    "longBusinessSummary": "ITT Inc., together with its subsidiaries, manufactures and sells engineered critical components and customized technology solutions for the transportation, industrial, and energy markets. The company operates three segments: Motion Technologies, Industrial Process, and Connect & Control Technologies. The Motion Technologies segment manufactures brake pads, shock absorbers, energy absorption components, and damping technologies primarily for the transportation industry, including passenger cars, trucks, light and heavy-duty commercial and military vehicles, buses, and trains. This segment sells its products under the ITT Friction Technologies, KONI, Axtone, and Novitek brand names. The Industrial Process segment provides industrial pumps, valves, plant optimization, and remote monitoring systems and services; and aftermarket solutions, such as replacement parts and services. It serves various customers in the energy, chemical and petrochemical, pharmaceutical, general industrial, marine, mining, pulp and paper, food and beverage, power generation, and biopharmaceutical industries. This segment sells its products under the Goulds Pumps, Bornemann, Engineered Valves, Hamworthy Pumps, PRO Services, C'treat, Svanehøj, Rheinhütte Pumpen, and Habonim brand names. The Connect & Control Technologies segment offers engineered connectors, cable assemblies, and specialized products for critical applications supporting various markets, including aerospace and defence, industrial, transportation, medical, and energy under the Cannon, VEAM, BIW Connector Systems, CIA&D, Compulink, Aerospace Controls, Enidine, Compact Automation, Charles E. Gillman, Turn-Act, Neo-Dyn, TopFlite Components, Conoflow, VIDAR, kSARIA, and Micro-Mode brand names. It operates in North America, Europe, Asia, the Middle East, Africa, and South America. The company was incorporated in 1920 and is headquartered in Stamford, Connecticut.",
+    "trailingPE": 47.247463,
+    "forwardPE": 23.371552,
+    "trailingEps": 4.93,
+    "forwardEps": 9.96639,
+    "debtToEquity": 76.326,
+    "heldPercentInstitutions": 1.01797,
+    "targetMeanPrice": 255.53847,
+    "shortPercentOfFloat": 0.067,
+    "sharesShort": 5370613,
+    "shortRatio": 6.02,
+    "earningsTimestamp": 1793826000,
+    "earningsTimestampStart": 1801747800,
+    "earningsTimestampEnd": 1801747800,
+    "isEarningsDateEstimate": true
    }
   },
   "JNJ": {
@@ -2178,6 +2425,37 @@
     "isEarningsDateEstimate": false
    }
   },
+  "OKTA": {
+   "fetched": "2026-12-04",
+   "next_report": "2027-03-03",
+   "info": {
+    "marketCap": 40621563904,
+    "sharesOutstanding": 167333173,
+    "currentPrice": 232.17,
+    "regularMarketPrice": 232.17,
+    "earningsQuarterlyGrowth": 1.814,
+    "revenueGrowth": 0.124,
+    "returnOnEquity": 0.05355,
+    "longName": "Okta, Inc.",
+    "sector": "Technology",
+    "industry": "Software - Infrastructure",
+    "longBusinessSummary": "Okta, Inc. operates as an identity partner in the United States and internationally. It offers Single Sign-on to secure access to cloud and on-premises applications from any device; Adaptive MFA for a risk-based layer of security for an organization's cloud, mobile, and web applications; API Access Management, which enables organizations to secure APIs as systems; Access Gateway, which extends the Okta platform to hybrid IT environments; Okta Device Access, which extends Okta platform's secure access management to the device login experience; Universal Directory for a cloud-based system of record. The company also provides Identity Threat Protection; Identity Security Posture Management for security measures and safeguards digital assets; Okta for AI Agents to discover, register, authenticate, govern, and manage AI Agents; Identity Governance and Administration products, including Lifecycle Management, Okta Workflows, Okta Identity Governance, and Cross App Access; Advanced Server Access for continuous and contextual access management to secure cloud infrastructure; and Okta Privileged Access to reduce risk with unified access and governance management. In addition, it provides Universal Login, a standards-based login infrastructure; Attack Protection Suite to minimize risks associated with identity-targeted attacks; Adaptive MFA; Passwordless, which enables users to login without a password; Machine-to-Machine Tokens for authentication and authorization with NHIs; Private Cloud, a deployment option; Organizations, which support a large number of partners or customers; Extensibility, which enables customers to build customized identity flows; Fine Grained Authorization, which manages complex authorization scenarios; and Auth0 for AI Agents to secure and scale agentic applications. The company was formerly known as Saasure, Inc. Okta, Inc. was incorporated in 2009 and is headquartered in San Francisco, California.",
+    "trailingPE": 139.86145,
+    "forwardPE": 53.028034,
+    "trailingEps": 1.66,
+    "forwardEps": 4.37825,
+    "debtToEquity": 0.721,
+    "heldPercentInstitutions": 0.96775,
+    "targetMeanPrice": 224.82881,
+    "shortPercentOfFloat": 0.045100003,
+    "sharesShort": 6752829,
+    "shortRatio": 1.4,
+    "earningsTimestamp": 1796158800,
+    "earningsTimestampStart": 1804107600,
+    "earningsTimestampEnd": 1804107600,
+    "isEarningsDateEstimate": true
+   }
+  },
   "OMC": {
    "fetched": "2026-11-30",
    "next_report": "2027-02-17",
@@ -2240,6 +2518,37 @@
     "isEarningsDateEstimate": true
    }
   },
+  "PANW": {
+   "fetched": "2026-12-04",
+   "next_report": "2027-02-16",
+   "info": {
+    "marketCap": 379228127232,
+    "sharesOutstanding": 821000000,
+    "currentPrice": 461.91,
+    "regularMarketPrice": 461.91,
+    "earningsQuarterlyGrowth": 0.443,
+    "revenueGrowth": 0.392,
+    "returnOnEquity": 0.02438,
+    "longName": "Palo Alto Networks, Inc.",
+    "sector": "Technology",
+    "industry": "Software - Infrastructure",
+    "longBusinessSummary": "Palo Alto Networks, Inc. provides cybersecurity solutions in the Americas, Europe, the Middle East, Africa, the Asia Pacific, and Japan. It offers Prisma Access, a secure access service edge solution; Strata Cloud Manager, a network security management solution; and Prisma AIRS to protect customers' entire AI ecosystem. It provides a comprehensive cloud native application protection platform; and Code to Cloud platform, as well as offers VM-Series and CN-Series virtual firewalls for inline network security on multi- and hybrid-cloud environments. It provides security operation solutions through the Cortex platform that includes Cortex XSIAM, an AI-driven security operations platform; Cortex XDR to prevent, detect, and respond to cybersecurity attacks; and Cortex XSOAR for security orchestration, automation, and response; and Cortex Xpanse for attack surface management, as well as offers threat intelligence and advisory services under the Unit 42 name. It provides subscription services covering the areas of threat prevention, malware and persistent threat, URL filtering, laptop and mobile device protection, DNS security, Internet of Things security, SaaS security API, and SaaS security inline; and threat intelligence, data loss prevention, services to resolve network disruptions, and sensitive data protection. It offers professional services, including architecture design and planning, implementation, configuration, and firewall migration; education services, such as certifications, as well as online and in-classroom training; and support services. It sells its products and services through its channel partners, as well as directly to enterprises, service providers, and government entities operating in various industries, including education, energy, financial services, government entities, healthcare, Internet and media, manufacturing, public sector, and telecommunications. The company was incorporated in 2005 and is headquartered in Santa Clara, California.",
+    "trailingPE": 710.6308,
+    "forwardPE": 93.844475,
+    "trailingEps": 0.65,
+    "forwardEps": 4.92208,
+    "debtToEquity": 9.461,
+    "heldPercentInstitutions": 0.84415,
+    "targetMeanPrice": 413.69174,
+    "shortPercentOfFloat": 0.024600001,
+    "sharesShort": 20025723,
+    "shortRatio": 3.27,
+    "earningsTimestamp": 1795035600,
+    "earningsTimestampStart": 1802811600,
+    "earningsTimestampEnd": 1802811600,
+    "isEarningsDateEstimate": false
+   }
+  },
   "PCTY": {
    "fetched": "2026-11-11",
    "next_report": "2027-02-04",
@@ -2271,6 +2580,35 @@
     "isEarningsDateEstimate": true
    }
   },
+  "PK": {
+   "fetched": "2026-12-04",
+   "next_report": "2027-02-25",
+   "info": {
+    "marketCap": 3409125632,
+    "sharesOutstanding": 202082128,
+    "currentPrice": 16.87,
+    "regularMarketPrice": 16.87,
+    "revenueGrowth": -0.01,
+    "returnOnEquity": -0.0499,
+    "longName": "Park Hotels & Resorts Inc.",
+    "sector": "Real Estate",
+    "industry": "REIT - Hotel & Motel",
+    "longBusinessSummary": "Park Hotels & Resorts inc. is one of the largest publicly traded lodging real estate investment trusts. With a diverse portfolio of iconic and market-leading hotels and resorts with significant underlying real estate value, Park's portfolio currently consists of 29 premium branded hotels and resorts with approximately 21,000 rooms primarily located in prime city center and resort locations. Park Hotels & Resorts Inc. was incorporated in 1946 in Delaware and is based in Tyson, Virginia.",
+    "forwardPE": 28.273588,
+    "trailingEps": -0.84,
+    "forwardEps": 0.59667,
+    "debtToEquity": 138.469,
+    "heldPercentInstitutions": 1.1774,
+    "targetMeanPrice": 17.02765,
+    "shortPercentOfFloat": 0.1723,
+    "sharesShort": 25035352,
+    "shortRatio": 5.84,
+    "earningsTimestamp": 1793826000,
+    "earningsTimestampStart": 1803589200,
+    "earningsTimestampEnd": 1803589200,
+    "isEarningsDateEstimate": false
+   }
+  },
   "R": {
    "fetched": "2026-11-25",
    "next_report": "2027-02-10",
@@ -2300,6 +2638,37 @@
     "earningsTimestampStart": 1802266200,
     "earningsTimestampEnd": 1802266200,
     "isEarningsDateEstimate": false
+   }
+  },
+  "REGN": {
+   "fetched": "2026-12-04",
+   "next_report": "2027-01-28",
+   "info": {
+    "marketCap": 103589576704,
+    "sharesOutstanding": 101630713,
+    "currentPrice": 1001.37,
+    "regularMarketPrice": 1001.37,
+    "earningsQuarterlyGrowth": 0.335,
+    "revenueGrowth": 0.363,
+    "returnOnEquity": 0.14948,
+    "longName": "Regeneron Pharmaceuticals, Inc.",
+    "sector": "Healthcare",
+    "industry": "Biotechnology",
+    "longBusinessSummary": "Regeneron Pharmaceuticals, Inc. discovers, invents, develops, manufactures, and commercializes medicines to treat various diseases worldwide. The company develops product candidates to treat eye, allergic and inflammatory, cardiovascular, metabolic, neurological, infectious, and rare diseases; and cancer, hematologic conditions. It also offers EYLEA injections for wet age-related macular degeneration and diabetic macular edema; myopic choroidal neovascularization; diabetic retinopathy; neovascular glaucoma; retinopathy of prematurity; Dupixent injection to treat atopic dermatitis and asthma; Libtayo injection for metastatic or locally advanced cutaneous squamous cell carcinoma; Praluent injection to treat heterozygous familial hypercholesterolemia (HoFH); and Kevzara solution for rheumatoid arthritis. It has license and collaboration agreement with Bayer for the development and commercialization of EYLEA 8 mg and EYLEA; Alnylam Pharmaceuticals, Inc. to discover, develop, and commercialize RNAi therapeutics for diseases by addressing therapeutic disease targets expressed in eye and central nervous system; Intellia Therapeutics, Inc. to advance CRISPR/Cas9 gene-editing technology for in vivo therapeutic development for therapies focused on neurological and muscular diseases; Hansoh Pharmaceuticals Group Company Limited to acquire development and commercial rights for HS-20094, a dual GLP-1/GIP receptor; and Tessera Therapeutics, Inc. develops and commercializes TSRA-196, an investigational gene editing therapy for Alpha-1 antitrypsin deficiency. The company has a strategic collaboration with Telix Pharmaceuticals Limited to develop and commercialize radiopharmaceutical therapies. It also has a strategic collaboration with CytomX Therapeutics, Inc. to create conditionally-activated bispecific cancer therapies. It has a strategic alliance with Sanofi to develop long-acting immunology antibodies. The company was incorporated in 1988 and is based in Tarrytown, New York.",
+    "trailingPE": 22.134615,
+    "forwardPE": 13.870699,
+    "trailingEps": 45.24,
+    "forwardEps": 72.19319,
+    "debtToEquity": 8.081,
+    "heldPercentInstitutions": 0.92262,
+    "targetMeanPrice": 996.96295,
+    "shortPercentOfFloat": 0.025,
+    "sharesShort": 2443317,
+    "shortRatio": 2.53,
+    "earningsTimestamp": 1793363400,
+    "earningsTimestampStart": 1801143000,
+    "earningsTimestampEnd": 1801143000,
+    "isEarningsDateEstimate": true
    }
   },
   "RGA": {
@@ -2764,6 +3133,37 @@
     "isEarningsDateEstimate": true
    }
   },
+  "TRGP": {
+   "fetched": "2026-12-04",
+   "next_report": "2027-02-18",
+   "info": {
+    "marketCap": 65004167168,
+    "sharesOutstanding": 214464414,
+    "currentPrice": 303.1,
+    "regularMarketPrice": 303.1,
+    "earningsQuarterlyGrowth": 0.376,
+    "revenueGrowth": 0.349,
+    "returnOnEquity": 0.73421997,
+    "longName": "Targa Resources Corp.",
+    "sector": "Energy",
+    "industry": "Oil & Gas Midstream",
+    "longBusinessSummary": "Targa Resources Corp., together with its subsidiaries, owns, operates, acquires, and develops a portfolio of complementary domestic infrastructure assets in North America. It operates in two segments, Gathering and Processing, and Logistics and Transportation. The company is involved in gathering, compressing, treating, processing, transporting, and selling natural gas; storing, fractionating, treating, transporting, and selling natural gas liquids (NGL) and NGL products, including services to liquefied petroleum gas exporters; and gathering, storing, terminaling, purchasing, and selling crude oil. It is involved in the purchase and resale of NGL products; and sale of propane, as well as provision of related logistics services to multi-state retailers, independent retailers, and other end-users. In addition, the company offers NGL balancing services; and transportation services to refineries and petrochemical companies in the Gulf Coast area, as well as purchases, markets, and resells natural gas. The company also leased and owned railcars, tractors, vacuum trucks and pressurized NGL barges. Targa Resources Corp. was incorporated in 2005 and is headquartered in Houston, Texas.",
+    "trailingPE": 26.82301,
+    "forwardPE": 24.556868,
+    "trailingEps": 11.3,
+    "forwardEps": 12.34278,
+    "debtToEquity": 501.048,
+    "heldPercentInstitutions": 0.97696,
+    "targetMeanPrice": 335.72223,
+    "shortPercentOfFloat": 0.0325,
+    "sharesShort": 5962390,
+    "shortRatio": 4.54,
+    "earningsTimestamp": 1793885400,
+    "earningsTimestampStart": 1802957400,
+    "earningsTimestampEnd": 1802957400,
+    "isEarningsDateEstimate": true
+   }
+  },
   "TRV": {
    "fetched": "2026-11-11",
    "next_report": "2027-01-20",
@@ -2855,6 +3255,37 @@
     "earningsTimestampStart": 1800970200,
     "earningsTimestampEnd": 1800970200,
     "isEarningsDateEstimate": true
+   }
+  },
+  "URI": {
+   "fetched": "2026-12-04",
+   "next_report": "2027-01-27",
+   "info": {
+    "marketCap": 72380489728,
+    "sharesOutstanding": 61916588,
+    "currentPrice": 1169.0,
+    "regularMarketPrice": 1169.0,
+    "earningsQuarterlyGrowth": 0.312,
+    "revenueGrowth": 0.157,
+    "returnOnEquity": 0.30563998,
+    "longName": "United Rentals, Inc.",
+    "sector": "Industrials",
+    "industry": "Rental & Leasing Services",
+    "longBusinessSummary": "United Rentals, Inc., through its subsidiaries, operates as an equipment rental company in the United States, Canada, Europe, Australia, and New Zealand. It operates through two segments, General Rentals and Specialty. The General Rentals segment rents general construction and industrial equipment, such as backhoes, skid-steer loaders, forklifts, earthmoving equipment, and material handling equipment; aerial work platforms, including boom and scissor lifts; and general tools and light equipment comprising pressure washers, water pumps, and power tools for construction and industrial companies, manufacturers, utilities, municipalities, homeowners, and government entities. The specialty segment rents trench safety equipment consists of trench shields, aluminum hydraulic shoring systems, slide rails, crossing plates, construction lasers, and line testing equipment for underground work; power and heating, ventilating, and air conditioning equipment, such as portable diesel generators, electrical distribution equipment, and temperature control equipment; fluid solutions equipment for fluid containment, transfer, and treatment; surface protection mats; and mobile storage equipment and modular office space. This segment serves construction companies involved in infrastructure projects, and municipalities and industrial companies. The company also sells aerial lifts, reach forklifts, telehandlers, compressors, and generators; construction consumables, tools, small equipment, and safety supplies; and parts for equipment that is owned by its customers, as well as provides repair and maintenance services. It sells used equipment through its sales force, brokers, website, at auctions, and directly to manufacturers. United Rentals, Inc. was incorporated in 1997 and is headquartered in Stamford, Connecticut.",
+    "trailingPE": 25.731895,
+    "forwardPE": 18.835293,
+    "trailingEps": 45.43,
+    "forwardEps": 62.06434,
+    "debtToEquity": 163.662,
+    "heldPercentInstitutions": 0.95108,
+    "targetMeanPrice": 1298.0476,
+    "shortPercentOfFloat": 0.024300002,
+    "sharesShort": 1314386,
+    "shortRatio": 2.33,
+    "earningsTimestamp": 1792612800,
+    "earningsTimestampStart": 1801083600,
+    "earningsTimestampEnd": 1801083600,
+    "isEarningsDateEstimate": false
    }
   },
   "USFD": {

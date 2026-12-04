@@ -1773,6 +1773,48 @@
    "close_pct": 5.93,
    "high_pct": 16.49,
    "resolved_on": "2026-12-02"
+  },
+  {
+   "ticker": "LSCC",
+   "session": "2026-12-02",
+   "brief_date": "2026-12-04",
+   "source": "preopen",
+   "gap_session": "2026-12-03",
+   "prev_close": 121.92,
+   "pm_price": 137.13,
+   "pm_gap_pct": 12.48,
+   "pm_last_ny": "09:05",
+   "ah_price": null,
+   "ah_gap_pct": null,
+   "ah_bars": null,
+   "ah_volume": null,
+   "neglect": true,
+   "ret63_pct": 7.1,
+   "open_gap_pct": 13.87,
+   "close_pct": 18.09,
+   "high_pct": 27.74,
+   "resolved_on": "2026-12-04"
+  },
+  {
+   "ticker": "RMBS",
+   "session": "2026-12-02",
+   "brief_date": "2026-12-04",
+   "source": "preopen",
+   "gap_session": "2026-12-03",
+   "prev_close": 78.31,
+   "pm_price": 86.6,
+   "pm_gap_pct": 10.59,
+   "pm_last_ny": "09:05",
+   "ah_price": null,
+   "ah_gap_pct": null,
+   "ah_bars": null,
+   "ah_volume": null,
+   "neglect": true,
+   "ret63_pct": -7.6,
+   "open_gap_pct": 9.73,
+   "close_pct": 7.36,
+   "high_pct": 15.57,
+   "resolved_on": "2026-12-04"
   }
  ]
 }

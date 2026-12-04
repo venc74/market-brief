@@ -1,5 +1,5 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "rows": [
   {
    "ticker": "CBSH",
@@ -8,8 +8,8 @@
    "ratio": "5%",
    "split_type": null,
    "date_human": "Dec 01, 2026",
-   "price": 49.35,
-   "market_cap": 7335112249.501755
+   "price": 48.48,
+   "market_cap": 7205800395.000526
   }
  ],
  "horizon": [
@@ -278,6 +278,86 @@
    "date_human": "Dec 03, 2026"
   },
   {
+   "ticker": "CAN",
+   "company": "Canaan Inc.",
+   "date": "2026-12-04",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Dec 04, 2026"
+  },
+  {
+   "ticker": "CCHH",
+   "company": "CCH Holdings Ltd",
+   "date": "2026-12-04",
+   "ratio": "1:3",
+   "split_type": "reverse",
+   "date_human": "Dec 04, 2026"
+  },
+  {
+   "ticker": "INVZ",
+   "company": "Innoviz Technologies Ltd.",
+   "date": "2026-12-04",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 04, 2026"
+  },
+  {
+   "ticker": "CIFG",
+   "company": "Leverage Shares 2X Long CIFR Daily ETF",
+   "date": "2026-12-04",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Dec 04, 2026"
+  },
+  {
+   "ticker": "IREG",
+   "company": "Leverage Shares 2X Long IREN Daily ETF",
+   "date": "2026-12-04",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Dec 04, 2026"
+  },
+  {
+   "ticker": "MPG",
+   "company": "Leverage Shares 2X Long MP Daily ETF",
+   "date": "2026-12-04",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 04, 2026"
+  },
+  {
+   "ticker": "ONDG",
+   "company": "Leverage Shares 2X Long ONDS Daily ETF",
+   "date": "2026-12-04",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 04, 2026"
+  },
+  {
+   "ticker": "USGG",
+   "company": "Leverage Shares 2X Long USAR Daily ETF",
+   "date": "2026-12-04",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 04, 2026"
+  },
+  {
+   "ticker": "UUUG",
+   "company": "Leverage Shares 2X Long UUUU Daily ETF",
+   "date": "2026-12-04",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 04, 2026"
+  },
+  {
+   "ticker": "MDXH",
+   "company": "MDxHealth SA",
+   "date": "2026-12-04",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 04, 2026"
+  },
+  {
    "ticker": "ACP",
    "company": "abrdn Income Credit Strategies Fund",
    "date": "2026-12-07",
@@ -396,6 +476,14 @@
    "ratio": "1:6",
    "split_type": "reverse",
    "date_human": "Dec 08, 2026"
+  },
+  {
+   "ticker": "TGE",
+   "company": "The Generation Essentials Group",
+   "date": "2026-12-09",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Dec 09, 2026"
   },
   {
    "ticker": "AAOG",
@@ -577,10 +665,10 @@
  "diag": {
   "source": "nasdaq",
   "errors": [],
-  "source_rows": 70,
+  "source_rows": 81,
   "horizon_from": "2026-11-30",
   "horizon_to": "2026-12-15",
-  "in_week": 33,
+  "in_week": 43,
   "dropped_price": [
    "BFRG",
    "CHAI",
@@ -599,7 +687,11 @@
    "TGHL",
    "TOVX",
    "CHSN",
-   "FCHL"
+   "FCHL",
+   "CAN",
+   "CCHH",
+   "INVZ",
+   "MDXH"
   ],
   "dropped_cap": [
    "LAB",
@@ -617,7 +709,13 @@
    "XNDX",
    "APLX",
    "ASTX",
-   "TTMX"
+   "TTMX",
+   "CIFG",
+   "IREG",
+   "MPG",
+   "ONDG",
+   "USGG",
+   "UUUG"
   ],
   "passed": 1,
   "state": "ok"
