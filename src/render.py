@@ -584,6 +584,11 @@ def news_pool_note(nw: dict | None, diag: dict | None) -> str | None:
         if main_drops:
             why = sorted({d["reason"] for d in main_drops})
             out += f" — {len(main_drops)} паднаха при проверката на кода ({'; '.join(why)})"
+    fo = diag.get("forced") or {}
+    if fo:                                                                      # 04.12.2026 (пакет 30.11–04.12, А4): темите и нашите тикъри — винаги сред показаните
+        out += "; кодът добави " + ", ".join(f"{v} за {'темите на деня' if k == 'theme' else 'нашите тикъри'}" for k, v in fo.items()) + " (моделът ги пропусна)"
+    if diag.get("forced_left"):
+        out += f"; без място (таванът {config.NEWS_FORCE_MAX}): {', '.join(diag['forced_left'])}"
     return out + "."
 
 
@@ -713,8 +718,11 @@ def news_meta(n: dict) -> dict | None:
     if not isinstance(n, dict) or "ours" not in n:
         return None
     p = n.get("published") or ""
+    fo = n.get("forced")                                                        # 04.12.2026 (пакет 30.11–04.12, А4): редът е добавен от кода — моделът го пропусна
+    forced = (("добавено от кода — тема на деня" + (f" „{n['forced_theme']}“" if n.get("forced_theme") else "")) if fo == "theme"
+              else "добавено от кода — наш тикър" if fo == "ours" else None)
     return {"bg": n.get("headline_bg"), "note": n.get("translation_note"), "when": f"{p[8:10]}.{p[5:7]} {p[11:16]} UTC" if len(p) >= 16 else "",
-            "ours": ", ".join(n.get("ours") or []) or "няма"}
+            "ours": ", ".join(n.get("ours") or []) or "няма", "forced": forced}
 
 
 def news_meta_email(n: dict) -> str:
@@ -723,7 +731,8 @@ def news_meta_email(n: dict) -> str:
         return ""
     line = (f'<div style="color:#111827;font-size:12.5px">{_e(m["bg"])}</div>' if m["bg"] else
             f'<div style="color:#b45309;font-size:12px">{_e(m["note"] or "")}</div>' if m["note"] else "")
-    return line + (f'<div style="color:#6b7280;font-size:11.5px">{_e(n.get("source") or "")}' + (f' · {m["when"]}' if m["when"] else "") + f' · наши тикъри: {_e(m["ours"])}</div>')
+    return line + (f'<div style="color:#6b7280;font-size:11.5px">{_e(n.get("source") or "")}' + (f' · {m["when"]}' if m["when"] else "") + f' · наши тикъри: {_e(m["ours"])}'
+                   + (f' · {_e(m["forced"])}' if m.get("forced") else "") + '</div>')
 
 
 def _f(x, fmt="{:.2f}", pre="$") -> str | None:

@@ -738,7 +738,7 @@
         {# 20.11.2026 (пакет 20.11, т. 1): без AI „защо“ — преводът (проверен от кода), часът, нашите тикъри #}
         {% set nm = news_meta(n) %}{% if nm %}
         {% if nm.bg %}<div style="font-size:13px;margin-top:2px">{{ nm.bg }}</div>{% elif nm.note %}<div class="news-why" style="font-size:12px;color:var(--yellow)">{{ nm.note }}</div>{% endif %}
-        <div class="news-why" style="font-size:11.5px">{{ n.source }}{% if nm.when %} · {{ nm.when }}{% endif %} · наши тикъри: {{ nm.ours }}</div>{% endif %}</div>
+        <div class="news-why" style="font-size:11.5px">{{ n.source }}{% if nm.when %} · {{ nm.when }}{% endif %} · наши тикъри: {{ nm.ours }}{% if nm.forced %} · <span style="color:var(--yellow)">{{ nm.forced }}</span>{% endif %}</div>{% endif %}</div>
     </div>
     {% endfor %}
   </div>

@@ -225,7 +225,10 @@ _GENERIC = {"group", "holdings", "holding", "inc", "corporation", "company", "in
             "applied", "river", "banking", "express", "biotech", "booking", "fidelity", "freight", "jones",
             # 23.11.2026 (пакет 23.11, т. 1 — резервният подбор показва заглавията за нашите тикъри): „Music Review: 'Grand Theft Auto VI: The Album'“ → WMG (Warner Music Group);
             # по историята със списъка от 23.11 (38 имена) — единственото грешно попадение
-            "music"}
+            "music",
+            # 04.12.2026 (пакет 30.11–04.12, А4 — заглавията за нашите тикъри стават редове): „Browns' Deshaun Watson out for the season“ → WTW (Willis Towers Watson); по историята
+            # (1286 заглавия, 13.06–04.12) „Watson“ — 2 от 2 фалшиви (NFL). „Everest Group says“ (консултантската фирма) → EG — пълното име на EG; омоним, не се лекува с думата
+            "watson"}
 _LEGAL_RE = re.compile(r"\s*\((?:the|The)\)|,?\s+(?:Inc\.?|Incorporated|Corporation|Corp\.?|Company|Co\.?|Ltd\.?|Limited|plc|PLC|N\.V\.|S\.A\.|AG|SE)\b\.?", re.I)
 
 
@@ -784,6 +787,52 @@ def code_pick(themes_: list[dict] | None, pool_all: list[dict] | None, matchers:
     return rows[:max_items]
 
 
+def must_show(news: list[dict], themes_: list[dict] | None, pool_all: list[dict] | None, matchers: list | None, max_extra: int | None = None) -> tuple[list[dict], list[str]]:
+    """
+    04.12.2026 (пакет 30.11–04.12, А4): темите на деня и заглавията за нашите тикъри ВИНАГИ са сред показаните новини. На 02–03.12 темата „Buffett–Berkshire“ беше в „Топ теми“,
+    а сред 8-те новини — не (BRK-B е наш). Редовете, които моделът е пропуснал, се добавят от кода (code_pick — представителното заглавие на темата / най-новото за тикъра, с „също“),
+    с row["forced"] = "theme" / "ours" (и row["forced_theme"] — ключът на темата); тема е покрита, ако някое нейно заглавие е показано; тикър — ако е в показано заглавие или в „също“ (и в
+    добавения ред на тема — ANT 04.12 не се повтаря). Първо темите, после тикърите по реда на приоритета (книгите, наблюдаваните, картите). Най-много max_extra реда; останалите →
+    втория елемент („тема „X““ / тикър) — за реда под новините. Чиста функция.
+    """
+    max_extra = config.NEWS_FORCE_MAX if max_extra is None else max_extra
+    key = lambda t: (t or "").lower()[:90]
+    shown = [x for r in news or [] for x in [r.get("headline")] + [a.get("headline") for a in r.get("also") or []] if x]
+    have = {key(x) for x in shown}
+    covered = {t for x in shown for t in priority_hits(x, matchers or [])}
+    heads = {}
+    for t in themes_ or []:
+        its = [i for i in t.get("items") or [] if i.get("title")]
+        head = next((i for i in its if i["title"] == t.get("headline")), its[0] if its else None)
+        if head:
+            heads[key(head["title"])] = ({key(i["title"]) for i in its}, t.get("key"))
+    out, left = [], []
+    for r in code_pick(themes_, pool_all, matchers, max_items=len(themes_ or []) + len(matchers or []), front=None):
+        hits = {t for x in [r["headline"]] + [a.get("headline") for a in r.get("also") or []] if x for t in priority_hits(x, matchers or [])}
+        if r.get("picked_by") == "theme":
+            keys, tkey = heads.get(key(r["headline"]), ({key(r["headline"])}, None))
+            if keys & have:
+                continue
+            if len(out) >= max_extra:
+                left.append(f"тема „{tkey}“" if tkey else "тема")
+                continue
+            r["forced_theme"] = tkey
+        elif r.get("picked_by") == "ours":
+            if not hits or hits <= covered:
+                continue
+            if len(out) >= max_extra:
+                left += sorted(hits - covered)
+                covered |= hits
+                continue
+        else:
+            continue
+        covered |= hits
+        r["forced"] = r.pop("picked_by")
+        out.append(r)
+        have |= {key(r["headline"])} | {key(a.get("headline")) for a in r.get("also") or []}
+    return out, left
+
+
 def select(pool: list[dict], raw: list[dict], matchers: list | None, max_items: int = 8, call=None) -> dict:
     """
     23.11.2026 (пакет 23.11, т. 1): трите пътя на подбора → {"news", "path", "attempts", "error"}; попълва LAST_DIAG и LAST_STATUS["path"].
@@ -819,6 +868,13 @@ def select(pool: list[dict], raw: list[dict], matchers: list | None, max_items: 
         news, dropped, got = code_pick(LAST_THEMES, list(raw) + list(LAST_FRONT), matchers, max_items, front=list(LAST_FRONT)), [], []
         path = "code"
         print(f"[news] ⚠ резервен подбор от кода ({err}): {len(news)} реда")
+    forced, forced_left = [], []
+    if path != "code" and config.NEWS_FORCE_SHOWN:                            # 04.12.2026 (пакет 30.11–04.12, А4): темите и нашите тикъри — винаги сред показаните
+        try:
+            forced, forced_left = must_show(news, LAST_THEMES, list(raw) + list(LAST_FRONT), matchers)
+            news = list(news) + forced
+        except Exception as e:
+            print(f"[news] задължителните редове пропуснати: {type(e).__name__}: {e}")
     finish_rows(news, matchers, list(raw) + list(LAST_FRONT))                  # 20.11.2026 (пакет 20.11, т. 1): нашите тикъри и преводът
     LAST_DIAG.clear()
     LAST_DIAG.update(returned=len(got) if path != "code" else None, kept=len(news), dropped=dropped, translation=dict(LAST_TRANSLATION),
@@ -827,7 +883,9 @@ def select(pool: list[dict], raw: list[dict], matchers: list | None, max_items: 
                      raw=[[r.get("source"), r.get("published"), r["title"]] for r in list(raw) + list(LAST_FRONT)],
                      no_echo=sum(1 for n in got if isinstance(n, dict) and not (isinstance(n.get("h"), str) and n["h"].strip())),
                      path=path, attempts=attempts, error=err if path != "ai" else None,
-                     picked_by={b: sum(1 for r in news if r.get("picked_by") == b) for b in ("theme", "ours", "front") if any(r.get("picked_by") == b for r in news)})
+                     picked_by={b: sum(1 for r in news if r.get("picked_by") == b) for b in ("theme", "ours", "front") if any(r.get("picked_by") == b for r in news)},
+                     forced={b: sum(1 for r in forced if r.get("forced") == b) for b in ("theme", "ours") if any(r.get("forced") == b for r in forced)},     # 04.12.2026 (А4)
+                     forced_left=forced_left)
     for d in dropped:
         print(f"[news] ⚠ {d['reason']}: {d}")
     LAST_STATUS["path"] = path

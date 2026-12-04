@@ -1,0 +1,1681 @@
+{
+"_note": "РЕАЛНО: от брифовете на 02.12.2026 и 03.12.2026 (data/2026-12-02.json, data/2026-12-03.json в origin/main, извадени на 04.12.2026): показаните новини (news — заглавието, източникът, часът, „също“, нашите тикъри), Топ темите (top_themes), пулът към модела (news_diag[\"pool\"] — 100 заглавия: източник, час, заглавие), тикърите с попадения в пула (news_window.priority.tickers) с имената им от brief[\"names\"]; watson_0112 — заглавията с „Watson“ от пула на 01.12 (data/2026-12-01.json). wtw_name_0112 — името на WTW в brief[\"names\"] на 01.12 (на 01.12 WTW беше сред тикърите с попадение — само заради „Watson“).",
+"days": {
+"2026-12-02": {
+"news": [
+{
+"headline": "Nvidia’s Jensen Huang wraps marathon 12-hour interview, but leaves lawmakers frustrated - AP News",
+"source": "AP Business",
+"published": "2026-12-02T04:21Z",
+"also": [
+{
+"source": "Reuters Business",
+"headline": "White House says Lutnick to testify about Nvidia exports before Senate committee - Reuters",
+"link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPMWM5aS16ZmdHSi1nY29adHFxclgxNTNwcDdUTGtKSEhlWTZ2bnFfSjVuUkExTFR4ZFRIS1puai1Kb3Z2NXdlNDVLSHl4Mi1CdnpFeUJaMkUyUkVnWUlFdFhWaURCMHFlaDd2b2tEX1cxNklkS3BDQ2hFVGZ5YmFBRmdkNEZZX3dKQ01BTTlJX2FMeFYzTDVMVFUtLVVnR3l3NnpGMG05RFRGZjA0b2RWVWd5VnNnNjVmNmc?oc=5"
+},
+{
+"source": "Financial Times",
+"headline": "Jensen Huang admits Nvidia chips were smuggled into China",
+"link": "https://www.ft.com/content/efe15b29-ac21-474b-aa6a-9f64c636a450?syn-25a6b1a6=1"
+},
+{
+"source": "CNBC",
+"headline": "Nvidia CEO Jensen Huang had ‘willful blindness’ on chips and national security, Mast says",
+"link": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html"
+},
+{
+"source": "CNBC",
+"headline": "Nvidia’s Jensen Huang says he didn’t believe Alice Huang was a Chinese spy",
+"link": "https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-congress-china-testimony.html"
+},
+{
+"source": "CNBC",
+"headline": "Senate banking chair ‘prepared to compel’ Lutnick to testify on Nvidia after he backs out",
+"link": "https://www.cnbc.com/2026/12/01/lutnick-senate-testimony-nvidia-huang.html"
+}
+],
+"ours": []
+},
+{
+"headline": "EXCLUSIVE: Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say - Reuters",
+"source": "Reuters Business",
+"published": "2026-12-02T04:19Z",
+"also": null,
+"ours": []
+},
+{
+"headline": "House passes BAAJA permitting bill sought by energy, tech sectors",
+"source": "CNBC",
+"published": "2026-12-01T23:04Z",
+"also": [
+{
+"source": "Reuters Business",
+"headline": "US House passes landmark energy permitting bill - Reuters",
+"link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUzduSTVWQTRsWG5wM25zQmo2TU9IX0NLMTBtSVVjOERBbmZNb3RCX1hydkdfaXpRbzNHd3BtYno1VklmUjNJM2hOc3lkUjR4MTRFT1Bnck94UXZ5REZoR21JQUMwWVUtWVN2TGVSX1RCdk5yYjc5cURUZGJIOEwwOURrUU16aDZrN2gybkhVcklCejRWdXlManN2WmhLTHowNEE?oc=5"
+},
+{
+"source": "Reuters Business",
+"headline": "US House advances sweeping energy permitting bill - Reuters",
+"link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQX19zUHE5elJRZl9Za0NoTFVZZ21lTWdBcmVjRlNDY1pDX2luM0daLUlwZTVRSVc1WGJuVXFLZWpfZk5zOHNHaTU4anBmQWI3Q3hXbDNoZXp1Q0h3dEw4TS0tNThOSjRVSWliRlNCcUZBdXFDNzBOWkttcGlGRTk0RVpXRHN3VDJ6bXd0Mk5VU1RibHFKemYzbjVKeVFjcHlnenY2aA?oc=5"
+},
+{
+"source": "AP Business",
+"headline": "House passes bill to speed up permitting reviews for energy and infrastructure projects - AP News",
+"link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbUgwV19rSkRSYzIzQllqbTg2UWtTNjNIX2dJY3hmR0ZubmlDbGlST3Fmb19UUnVYSndjWW9QM0JqZEN0VUlQNF9OZVpLeEJxQXh4TnlXc0VaVHcxNUJCUjhzeEtlZ182Qk5sLW4wbnRGOVFOUEVSRTJCaU1FRHFOUkxHd1RweXBfZFUzaHRSVktXNlYxUVd6WDVXTE9XcTB3Sjh4WUNPazQ?oc=5"
+}
+],
+"ours": []
+},
+{
+"headline": "US job openings rose to 7.7 million in October, most since 2024, but hiring remains subdued - AP News",
+"source": "AP Business",
+"published": "2026-12-01T16:08Z",
+"also": [
+{
+"source": "Reuters Business",
+"headline": "Gold subdued as investors await US jobs data - Reuters",
+"link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPR1NLQnZqSmVvbDNiZWlqVG9SaEdka0U4U2JneW14dGNMNU5DNXczZFhWam9QR0o2cVkybXVCYUpzU1pIbTJwb05aYTllXzRmN296Z0VyWTQ4dlVaNVk5Y2xIQUhqZF9xV3Nra0JKT0NvUk1tQUxxM0tiUWZqOGVfZzFLLUI4TExnOGVXYTVhSk1fa2lh?oc=5"
+}
+],
+"ours": []
+},
+{
+"headline": "Oil prices extend gains on shipping attacks in Strait of Hormuz - Reuters",
+"source": "Reuters Business",
+"published": "2026-12-02T02:21Z",
+"also": null,
+"ours": []
+},
+{
+"headline": "Ford to end a century of auto production in Germany citing high costs and Chinese competition - AP News",
+"source": "AP Business",
+"published": "2026-12-01T17:56Z",
+"also": null,
+"ours": []
+},
+{
+"headline": "Xi gives North Korea’s Kim a lavish welcome in Beijing, pledges closer economic ties - AP News",
+"source": "AP Business",
+"published": "2026-12-02T02:19Z",
+"also": null,
+"ours": []
+},
+{
+"headline": "Trump’s immigration crackdown is slowing the economy and shrinking the population, report says",
+"source": "CNBC",
+"published": "2026-12-01T19:57Z",
+"also": null,
+"ours": []
+}
+],
+"top_themes": [
+{
+"key": "Nvidia–Huang–Jensen–Lutnick",
+"names": [
+"NVIDIA",
+"HUANG",
+"JENSEN",
+"LUTNICK"
+],
+"headline": "Nvidia’s Jensen Huang wraps marathon 12-hour interview, but leaves lawmakers frustrated - AP News",
+"source": "AP Business",
+"published": "2026-12-02T05:14Z",
+"publishers": [
+"AP",
+"CNBC",
+"FT",
+"Reuters"
+],
+"n_publishers": 4,
+"n_headlines": 15,
+"front": true,
+"items": [
+{
+"title": "EXCLUSIVE: Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say - Reuters",
+"source": "Reuters Business",
+"published": "2026-12-02T04:19Z"
+},
+{
+"title": "Nvidia and other AI stocks recover more of their losses as Wall Street's winning streak hits 3 days - AP News",
+"source": "AP Business",
+"published": "2026-12-01T22:02Z"
+},
+{
+"title": "Nvidia CEO Jensen Huang had ‘willful blindness’ on chips and national security, Mast says",
+"source": "CNBC",
+"published": "2026-12-02T03:32Z"
+},
+{
+"title": "Nvidia’s Jensen Huang wraps marathon 12-hour interview, but leaves lawmakers frustrated - AP News",
+"source": "AP Business",
+"published": "2026-12-02T04:21Z"
+},
+{
+"title": "Senate banking chair ‘prepared to compel’ Lutnick to testify on Nvidia after he backs out",
+"source": "CNBC",
+"published": "2026-12-02T04:20Z"
+},
+{
+"title": "Jensen Huang admits Nvidia chips were smuggled into China",
+"source": "Financial Times",
+"published": "2026-12-02T05:14Z"
+},
+{
+"title": "Nvidia’s Jensen Huang says he didn’t believe Alice Huang was a Chinese spy",
+"source": "CNBC",
+"published": "2026-12-02T04:12Z"
+},
+{
+"title": "White House says Lutnick to testify about Nvidia exports before Senate committee - Reuters",
+"source": "Reuters Business",
+"published": "2026-12-01T22:45Z"
+}
+]
+},
+{
+"key": "Trump",
+"names": [
+"TRUMP"
+],
+"headline": "Trump envoy says progress made in Ukraine talks, Democrats skeptical - Reuters",
+"source": "Reuters World",
+"published": "2026-12-02T05:01Z",
+"publishers": [
+"AP",
+"CNBC",
+"FT",
+"Reuters"
+],
+"n_publishers": 4,
+"n_headlines": 15,
+"front": true,
+"items": [
+{
+"title": "Trump’s diesel deal with Putin ‘dead in the water’ as last tanker changes course",
+"source": "Financial Times",
+"published": "2026-12-02T05:01Z"
+},
+{
+"title": "Trump’s immigration crackdown is slowing the economy and shrinking the population, report says",
+"source": "CNBC",
+"published": "2026-12-01T19:57Z"
+},
+{
+"title": "Trump Accounts get billions from major donors, but most children still haven't claimed funds",
+"source": "CNBC",
+"published": "2026-12-01T18:35Z"
+},
+{
+"title": "Trump Account 'Invest America Fund' will allow donors to pool funds",
+"source": "CNBC",
+"published": "2026-12-01T23:49Z"
+},
+{
+"title": "Vance lays out early 2028 pitch, signaling path beyond Trump - Reuters",
+"source": "Reuters Business",
+"published": "2026-12-02T00:04Z"
+},
+{
+"title": "Crypto may have grown up, but the Trump token crash shows a Wild West flavor remains",
+"source": "CNBC",
+"published": "2026-12-01T22:08Z"
+},
+{
+"title": "Trump says US is not looking for an agreement with Iran - Reuters",
+"source": "Reuters Business",
+"published": "2026-12-01T18:52Z"
+},
+{
+"title": "Trump administration names RFK Jr. ally to lead FDA on temporary basis - AP News",
+"source": "AP Business",
+"published": "2026-12-01T15:59Z"
+}
+]
+},
+{
+"key": "Warren–Buffett",
+"names": [
+"WARREN",
+"BUFFETT"
+],
+"headline": "FirstFT: Warren Buffett dies at 96",
+"source": "FT World",
+"published": "2026-12-02T05:31Z",
+"publishers": [
+"AP",
+"CNBC",
+"FT",
+"Reuters"
+],
+"n_publishers": 4,
+"n_headlines": 13,
+"front": true,
+"items": [
+{
+"title": "Warren Buffett, the billionaire sage of investing, dies at age 96",
+"source": "CNBC",
+"published": "2026-12-02T01:10Z"
+},
+{
+"title": "Warren Buffett, America’s legendary investor, dies at 96",
+"source": "Financial Times",
+"published": "2026-12-02T00:05Z"
+},
+{
+"title": "Warren Buffett bet on Japan when few others would. It became a $20 billion triumph",
+"source": "CNBC",
+"published": "2026-12-02T04:21Z"
+},
+{
+"title": "Warren Buffett, investor and philanthropist, 1930-2026",
+"source": "Financial Times",
+"published": "2026-12-02T00:13Z"
+},
+{
+"title": "'Rule No. 1: Never lose money': 15 Warren Buffett aphorisms on business, investing and life - Reuters",
+"source": "Reuters Business",
+"published": "2026-12-02T00:23Z"
+},
+{
+"title": "Warren Buffett, Berkshire Hathaway’s 'Oracle of Omaha' and billionaire philanthropist, dies at 96 - AP News",
+"source": "AP Business",
+"published": "2026-12-02T03:08Z"
+},
+{
+"title": "Warren Buffett, investing titan who appealed to the masses, dies at 96 - Reuters",
+"source": "Reuters Business",
+"published": "2026-12-02T00:06Z"
+},
+{
+"title": "Tributes pour in for Warren Buffett after legendary investor dies - Reuters",
+"source": "Reuters Business",
+"published": "2026-12-01T23:05Z"
+}
+]
+}
+],
+"pool": [
+[
+"AP Business",
+"2026-12-02T04:21Z",
+"Nvidia’s Jensen Huang wraps marathon 12-hour interview, but leaves lawmakers frustrated - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T04:19Z",
+"EXCLUSIVE: Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T03:32Z",
+"Nvidia CEO Jensen Huang had ‘willful blindness’ on chips and national security, Mast says"
+],
+[
+"Financial Times",
+"2026-12-02T05:14Z",
+"Jensen Huang admits Nvidia chips were smuggled into China"
+],
+[
+"Reuters World",
+"2026-12-01T23:07Z",
+"Trump envoy says progress made in Ukraine talks, Democrats skeptical - Reuters"
+],
+[
+"FT World",
+"2026-12-02T05:01Z",
+"Trump’s diesel deal with Putin ‘dead in the water’ as last tanker changes course"
+],
+[
+"CNBC",
+"2026-12-01T19:57Z",
+"Trump’s immigration crackdown is slowing the economy and shrinking the population, report says"
+],
+[
+"AP Business",
+"2026-12-01T15:59Z",
+"Trump administration names RFK Jr. ally to lead FDA on temporary basis - AP News"
+],
+[
+"FT World",
+"2026-12-02T05:31Z",
+"FirstFT: Warren Buffett dies at 96"
+],
+[
+"CNBC",
+"2026-12-02T01:10Z",
+"Warren Buffett, the billionaire sage of investing, dies at age 96"
+],
+[
+"Reuters Business",
+"2026-12-02T00:23Z",
+"'Rule No. 1: Never lose money': 15 Warren Buffett aphorisms on business, investing and life - Reuters"
+],
+[
+"AP Business",
+"2026-12-02T03:08Z",
+"Warren Buffett, Berkshire Hathaway’s 'Oracle of Omaha' and billionaire philanthropist, dies at 96 - AP News"
+],
+[
+"CNBC",
+"2026-12-01T22:23Z",
+"Stocks making the biggest moves Tuesday: Rocket Companies, Okta, MongoDB, Marvell, Asana & more"
+],
+[
+"Reuters Business",
+"2026-12-01T23:19Z",
+"Marvell lifts full-year revenue outlook, shares slip on Lumentum deal worries - Reuters"
+],
+[
+"CNBC",
+"2026-12-01T19:15Z",
+"Salesforce options are doing something unusual ahead of earnings"
+],
+[
+"Reuters Business",
+"2026-12-01T20:09Z",
+"Anthropic shakes off post-IPO slump to surpass debut opening price - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-01T21:30Z",
+"California sues Berkshire's Pilot unit for allegedly manipulating gas prices - Reuters"
+],
+[
+"Financial Times",
+"2026-12-02T00:05Z",
+"Warren Buffett, America’s legendary investor, dies at 96"
+],
+[
+"AP Business",
+"2026-12-01T22:02Z",
+"Nvidia and other AI stocks recover more of their losses as Wall Street's winning streak hits 3 days - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T05:03Z",
+"Rubio heads to NATO amid growing frustration over US handling of Ukraine war - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T04:21Z",
+"Warren Buffett bet on Japan when few others would. It became a $20 billion triumph"
+],
+[
+"Financial Times",
+"2026-12-02T02:17Z",
+"Industry titans from Jamie Dimon to Bill Gates remember Buffett"
+],
+[
+"AP Business",
+"2026-12-01T18:13Z",
+"2 churches and a monastery attacked in the West Bank as Israeli settler violence surges - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T03:14Z",
+"Gold subdued as investors await US jobs data - Reuters"
+],
+[
+"Financial Times",
+"2026-12-02T01:58Z",
+"Buffett in his own words"
+],
+[
+"Reuters Business",
+"2026-12-02T02:21Z",
+"Oil prices extend gains on shipping attacks in Strait of Hormuz - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T05:10Z",
+"S&P 500 futures edge lower after stocks begin December on a positive note: Live updates"
+],
+[
+"Financial Times",
+"2026-12-02T00:13Z",
+"Warren Buffett, investor and philanthropist, 1930-2026"
+],
+[
+"AP Business",
+"2026-12-01T22:39Z",
+"Officials vote to strip John Wayne’s name from California airport over actor’s racist comments - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T02:01Z",
+"Fires damage two mosques in Texas, sparking calls for investigation - Reuters"
+],
+[
+"CNBC",
+"2026-12-01T23:04Z",
+"House passes BAAJA permitting bill sought by energy, tech sectors"
+],
+[
+"Financial Times",
+"2026-12-02T01:00Z",
+"Sometimes 8% growth is better than 10%"
+],
+[
+"AP Business",
+"2026-12-01T16:08Z",
+"US job openings rose to 7.7 million in October, most since 2024, but hiring remains subdued - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T02:32Z",
+"Thai court upholds acquittal of ex-PM Thaksin Shinawatra in royal insult case - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T04:20Z",
+"Senate banking chair ‘prepared to compel’ Lutnick to testify on Nvidia after he backs out"
+],
+[
+"Financial Times",
+"2026-12-02T03:18Z",
+"How Buffett called Japan’s rally and BYD’s rise"
+],
+[
+"AP Business",
+"2026-12-02T05:33Z",
+"Florida carries out 21st execution in a record-setting year for the state - AP News"
+],
+[
+"CNBC",
+"2026-12-01T19:05Z",
+"Regeneron has three growth engines, a $17 billion war chest and a pipeline full of promise"
+],
+[
+"Reuters Business",
+"2026-12-02T00:06Z",
+"'Even oracles are mortal': investors celebrate Buffett's legacy - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T04:12Z",
+"Nvidia’s Jensen Huang says he didn’t believe Alice Huang was a Chinese spy"
+],
+[
+"Financial Times",
+"2026-12-01T22:06Z",
+"BlackRock turns bullish on US stocks following tech sell-off"
+],
+[
+"AP Business",
+"2026-12-01T20:44Z",
+"Netflix’s joke about the ‘size’ of Michelangelo’s David comes with a $445,000 fine - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T00:06Z",
+"Warren Buffett, investing titan who appealed to the masses, dies at 96 - Reuters"
+],
+[
+"CNBC",
+"2026-12-01T23:14Z",
+"Musk's push to acquire Starlink Mobile spectrum faces opposition from Ukrainian-Americans"
+],
+[
+"Financial Times",
+"2026-12-02T04:42Z",
+"Asian stocks pick up as AI demand resumes"
+],
+[
+"AP Business",
+"2026-12-01T20:28Z",
+"Nine homes in the Bangor area could be a proving ground for the 3D-printed housing market in Maine - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T00:32Z",
+"John Wayne's name stripped from California airport over racist remarks - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T05:34Z",
+"MLB begins player lockout after failing to reach new labor deal"
+],
+[
+"AP Business",
+"2026-12-01T21:35Z",
+"A new vaccine being tested in Congo aims to halt the spread of Ebola - AP News"
+],
+[
+"Reuters Business",
+"2026-12-01T23:05Z",
+"Tributes pour in for Warren Buffett after legendary investor dies - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T06:00Z",
+"Allegiant Air to install Amazon Leo Wi-Fi, the last major U.S. carrier to add in-flight internet"
+],
+[
+"Financial Times",
+"2026-12-02T05:00Z",
+"Palantir chief’s tax residency in Liechtenstein draws scrutiny"
+],
+[
+"AP Business",
+"2026-12-02T02:56Z",
+"Colorado State fires football coach Jim Mora for cause, citing 'intimidating, demeaning' behavior - AP News"
+],
+[
+"Reuters Business",
+"2026-12-01T23:02Z",
+"US House passes landmark energy permitting bill - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T01:08Z",
+"Warren Buffett was the best investor in history. He taught us all the wonders of the stock market"
+],
+[
+"AP Business",
+"2026-12-01T17:56Z",
+"Ford to end a century of auto production in Germany citing high costs and Chinese competition - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T00:24Z",
+"Then and now: Warren Buffett's America in 1956 - Reuters"
+],
+[
+"AP Business",
+"2026-12-01T23:47Z",
+"House passes bill to speed up permitting reviews for energy and infrastructure projects - AP News"
+],
+[
+"Reuters Business",
+"2026-12-01T22:45Z",
+"White House says Lutnick to testify about Nvidia exports before Senate committee - Reuters"
+],
+[
+"CNBC",
+"2026-12-01T18:35Z",
+"Trump Accounts get billions from major donors, but most children still haven't claimed funds"
+],
+[
+"AP Business",
+"2026-12-02T05:17Z",
+"MLB locks out its players in salary cap fight that risks 2027 season - AP News"
+],
+[
+"Reuters Business",
+"2026-12-01T22:29Z",
+"Parents sue Google to bar Gemini AI tools from classrooms - Reuters"
+],
+[
+"CNBC",
+"2026-12-01T17:45Z",
+"Amazon releases open-weight AI model as potential China crackdown looms"
+],
+[
+"AP Business",
+"2026-12-01T21:38Z",
+"Soldier killed during Hezbollah supporters' protests as Lebanon Cabinet decides on weapons case - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T02:15Z",
+"Papua New Guinea parliament votes against Bougainville region's independence bid - Reuters"
+],
+[
+"CNBC",
+"2026-12-01T18:11Z",
+"Year-end is approaching. JPMorgan likes these stocks going into 2027"
+],
+[
+"AP Business",
+"2026-12-02T04:58Z",
+"Massive Southern California storm unleashes mudslides and widespread flooding - AP News"
+],
+[
+"Reuters Business",
+"2026-12-01T20:29Z",
+"Amazon cuts white-collar jobs across units as company hosts flashy AWS show - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T01:15Z",
+"Australia's growth slows to more than 1-year low at 1.9% in third quarter, missing estimates"
+],
+[
+"AP Business",
+"2026-12-01T12:22Z",
+"Netanyahu backed off from striking Iran after failing to get US support, officials say - AP News"
+],
+[
+"Reuters Business",
+"2026-12-01T21:39Z",
+"Amazon taps AI startup Lila Sciences to find new materials in up to $100 million deal - Reuters"
+],
+[
+"AP Business",
+"2026-12-01T21:02Z",
+"Schumer is reelected Democratic leader, defeating an insurgent challenge from Van Hollen - AP News"
+],
+[
+"Reuters Business",
+"2026-12-01T20:42Z",
+"Any country with a threat in its airspace has a right to knock it down, says Rubio - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T00:42Z",
+"Microsoft Outlook outage could cost nearly $500 million in lost revenue, exec says"
+],
+[
+"AP Business",
+"2026-12-01T14:06Z",
+"Interpol adds Silver Notice to track criminal assets across borders - AP News"
+],
+[
+"Reuters Business",
+"2026-12-01T22:25Z",
+"Ecuador's Espinosa quits UN chief race as Nusseibeh gains ground - Reuters"
+],
+[
+"CNBC",
+"2026-12-01T23:49Z",
+"Trump Account 'Invest America Fund' will allow donors to pool funds"
+],
+[
+"AP Business",
+"2026-12-01T20:05Z",
+"After key deal, Gadi Eisenkot says he’s close to forming new Israeli government - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T00:04Z",
+"Vance lays out early 2028 pitch, signaling path beyond Trump - Reuters"
+],
+[
+"CNBC",
+"2026-12-01T21:55Z",
+"It's a new era for Nvidia as Jensen Huang testifies during the chipmaker's splashy conference"
+],
+[
+"AP Business",
+"2026-12-01T17:36Z",
+"Michael Caine, the Oscar-winning actor whose career spanned nearly 8 decades, dies at 93 - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T00:02Z",
+"South Korea launches package to bolster locally made EVs and autonomous vehicles - Reuters"
+],
+[
+"CNBC",
+"2026-12-01T19:38Z",
+"Michael Caine, the Oscar-winning actor whose career spanned nearly 8 decades, has died at 93"
+],
+[
+"AP Business",
+"2026-12-01T23:33Z",
+"Series of car bombs shake north-central Mexico as cartel turf war rages - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T02:36Z",
+"Indian shares drop as high crude, US yields dampen sentiment - Reuters"
+],
+[
+"CNBC",
+"2026-12-01T08:33Z",
+"Jaguar owner Tata Sons' board backs IPO plan, setting up clash with majority shareholder"
+],
+[
+"AP Business",
+"2026-12-01T15:55Z",
+"Alaska’s thawing ground is becoming a multibillion-dollar problem - AP News"
+],
+[
+"CNBC",
+"2026-12-01T19:27Z",
+"Disney shares are nearing a once-improbable milestone"
+],
+[
+"AP Business",
+"2026-12-02T05:23Z",
+"Alabama tumbles out of playoff position in the CFP rankings, while Iowa nudges into the top 10 - AP News"
+],
+[
+"Reuters Business",
+"2026-12-01T19:19Z",
+"US House advances sweeping energy permitting bill - Reuters"
+],
+[
+"CNBC",
+"2026-12-01T21:33Z",
+"Okta sinks 8% as Q3 earnings beat but guidance comes in light"
+],
+[
+"AP Business",
+"2026-12-02T02:56Z",
+"Paraguay arrests former first lady in investigation of bank collapse that toppled her husband - AP News"
+],
+[
+"Reuters Business",
+"2026-12-01T18:49Z",
+"EXCLUSIVE: Brazil eyes solo trade deal with Canada, breaking with Mercosur, sources say - Reuters"
+],
+[
+"AP Business",
+"2026-12-02T02:19Z",
+"Xi gives North Korea’s Kim a lavish welcome in Beijing, pledges closer economic ties - AP News"
+],
+[
+"Reuters Business",
+"2026-12-01T23:48Z",
+"BP granted license for offshore gas exploration in Venezuela - Reuters"
+],
+[
+"CNBC",
+"2026-12-01T22:08Z",
+"Crypto may have grown up, but the Trump token crash shows a Wild West flavor remains"
+],
+[
+"AP Business",
+"2026-12-01T12:58Z",
+"Naga ancestors laid to rest in India after their return from a British museum - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T00:34Z",
+"Inflation pressures see some call for 50 bps rate hike by Indian central bank - Reuters"
+],
+[
+"CNBC",
+"2026-12-01T19:28Z",
+"Chuck Schumer elected Senate majority leader over Chris Van Hollen"
+],
+[
+"AP Business",
+"2026-12-02T00:14Z",
+"House passes bill to compel the release of more Epstein records - AP News"
+]
+],
+"priority": [
+{
+"ticker": "ANT",
+"name": "Anthropic, PBC"
+},
+{
+"ticker": "BRK-B",
+"name": "Berkshire Hathaway"
+},
+{
+"ticker": "CRM",
+"name": "Salesforce"
+},
+{
+"ticker": "MRVL",
+"name": "Marvell Technology"
+}
+]
+},
+"2026-12-03": {
+"news": [
+{
+"headline": "Gold holds steady as focus shifts to US payrolls report - Reuters",
+"source": "Reuters Business",
+"published": "2026-12-03T02:33Z",
+"also": [
+{
+"source": "CNBC",
+"headline": "Stock futures mixed after Dow extends gains for a seventh day: Live updates",
+"link": "https://www.cnbc.com/2026/12/02/stock-market-today-live-updates.html"
+}
+],
+"ours": []
+},
+{
+"headline": "Oil rises for a third day as Gulf shipping attacks increase supply worries - Reuters",
+"source": "Reuters Business",
+"published": "2026-12-03T02:13Z",
+"also": [
+{
+"source": "Reuters Business",
+"headline": "Iran threatens to destroy regional energy infrastructure if its own facilities are attacked - Reuters",
+"link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNeUswaU10bzFLcVFiUXB4MEtidi1ZOWs0Wk03c0xvYVIzd3V1U1NLMEVvQVpDcUlXYzAwUmkweDQzSy1JX24xLWpBUG00LVE5OWZMWE5HaG5NVzZVQ3pYRDZWYlRFTWV1eEtkQThldGNEWnktOTRxYUZ6WE1iWDJXakVMZWpxaGFsRGthNWxNWjh6aXRPN1lxNHVxSy15MERJZVR6czZmSjRkZHVucmZORWJBaEJuLXhMUlNETjJyV281ZXh2YURmRC1uY1V6QQ?oc=5"
+},
+{
+"source": "Reuters Business",
+"headline": "Four injured as shrapnel from intercepted Houthi missile hits Riyadh office tower - Reuters",
+"link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOMHNOZ2huOU5LSDN2dkdNTG1MVmRieFhfOFNOLWtUMFlnRHFIYlE4eEpobVZ5dG9ZZkZmUGFsZXRkeUdPakJFTDFUTFZmUXBjcnN0UGdZdGxCcmp5aWt5ZGU0YXpVUldRVUFlVVlPVWp6eEdyLWlXeWZ4dG9HWWNVd0JCT0ZUbndVaWlTMlV4LVVOb0JoYllrZFJ1VEdMSEFi?oc=5"
+},
+{
+"source": "AP Business",
+"headline": "Oil is still flowing from the Mideast. But the situation is fragile and vulnerable to escalation - AP News",
+"link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSVE5aHFaa3FOOXlnNDg5U1ZYVmxtR09PZVlqOTM5OUxiMnFUOS1ucWk2a3RWWHdvY3lFMDJhRXFVclpZU3Z4aGM5MnRGSUFuOVlkQzdLT2oxYjZTU2VNZjM0aXA4NEc3ZHhZdjJkVTZEZ2poUG9xY3p0MnN6WHB3Q2FhV3JmNk5LNEJlc0pidlNhaV80NUYwTFVZUXBKNjlIa1k4?oc=5"
+},
+{
+"source": "CNBC",
+"headline": "Iran threatens to retaliate regionwide if its energy sites are hit",
+"link": "https://www.cnbc.com/2026/12/03/iran-war-trump-hormuz-oil-.html"
+}
+],
+"ours": []
+},
+{
+"headline": "China and North Korea draw closer as Xi and Kim agree to deepen cooperation - AP News",
+"source": "AP Business",
+"published": "2026-12-02T23:58Z",
+"also": [
+{
+"source": "FT World",
+"headline": "Why China rolled out the red carpet for North Korea’s Kim",
+"link": "https://www.ft.com/content/8cb3bb86-7c5c-4053-924d-5bdacad05031?syn-25a6b1a6=1"
+},
+{
+"source": "Reuters World",
+"headline": "North Korean leader Kim tours Tianjin before heading home from China state visit - Reuters",
+"link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZVpnYjFXelF4WHF1UkNMTTVsaEFwVnM4dExkZkVFVE14Tm1kWHZYYV9oczRLQ2hLX3N5a05NbU52OFl0OERLd25qWlJDcnRhcDZWVlFuOFZQbEROSmdkYUtMbEZBNHRDaWlVZi0xZU9HNUFjZHBGa1VOV3gyMjVZMlgtNGRlNzByT3haNUdlOXdNZGlHeDlscHdJZGQwUU8zaWREMGRDMkI?oc=5"
+},
+{
+"source": "Reuters World",
+"headline": "Who is accompanying North Korean leader Kim Jong Un on his state visit to China? - Reuters",
+"link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNdGNtS1lzYXJqZFJfckZhcnQzWU5CWWdxRDRXbUkxMWV6dThCUEtNdjJXaGdaQ0tPX0R0OXdRVFFJZmU2X3ZES0owZG1fZVVJU3I5WE05bVE2bGVZeWhlNVhsYjFNUXFhSlFxSjdfSGVvQWs5MUdGR0JSUGgzcHd0d3BBQWJkS1ZNb01YOUZtTGpwR1gxOGtXdjJkX2IwcWUtSVFQbjg2WWJqMlB4eGpSZVVtMzR3a2tvb2JxY1RR?oc=5"
+}
+],
+"ours": []
+},
+{
+"headline": "FTC and states sue to block Cintas' $5.5 billion acquisition of rival UniFirst - Reuters",
+"source": "Reuters Business",
+"published": "2026-12-02T22:00Z",
+"also": [
+{
+"source": "CNBC",
+"headline": "FTC and states sue to block Cintas' $5.5 billion acquisition of uniform rival UniFirst",
+"link": "https://www.cnbc.com/2026/12/03/ftc-and-states-sue-to-block-cintas-5point5-billion-acquisition-of-uniform-rival-unifirst.html"
+}
+],
+"ours": []
+},
+{
+"headline": "Canada taking Trump's threat of new tariffs seriously, negotiator says - Reuters",
+"source": "Reuters Business",
+"published": "2026-12-02T23:00Z",
+"also": null,
+"ours": [
+"RY"
+]
+},
+{
+"headline": "U.S. lawmakers set to vote on shutting Chinese automakers out of American market",
+"source": "CNBC",
+"published": "2026-12-03T05:47Z",
+"also": null,
+"ours": []
+},
+{
+"headline": "Nvidia CEO Jensen Huang to publicly testify about spy scandal",
+"source": "FT World",
+"published": "2026-12-03T05:00Z",
+"also": [
+{
+"source": "Financial Times",
+"headline": "US lawmaker blasts Nvidia’s top lawyer for ‘alarming cluelessness’",
+"link": "https://www.ft.com/content/cb35c556-53fa-435b-84d5-47ec585088a0?syn-25a6b1a6=1"
+},
+{
+"source": "CNBC",
+"headline": "Warren, Wyden question whether Nvidia changed accounting practices to hide suspect chip sales",
+"link": "https://www.cnbc.com/2026/12/02/warren-wyden-nvidia-accounting-china-chip-smuggling.html"
+},
+{
+"source": "CNBC",
+"headline": "'I did not believe Megaspeed was diverting chips to China,' Jensen Huang says ahead of public hearing",
+"link": "https://www.cnbc.com/2026/12/03/jensen-huang-nvidia-congress-testimony.html"
+},
+{
+"source": "CNBC",
+"headline": "Lutnick says he’s OK with public Senate hearing on Dec. 17: ‘I have nothing to hide’",
+"link": "https://www.cnbc.com/2026/12/02/howard-lutnick-nvidia-china-senate-banking.html"
+}
+],
+"ours": []
+},
+{
+"headline": "Salesforce stock sinks 10% on weak earnings and revenue forecast",
+"source": "CNBC",
+"published": "2026-12-02T23:09Z",
+"also": [
+{
+"source": "Reuters Business",
+"headline": "Salesforce shares slide on weaker-than-expected revenue forecast - Reuters",
+"link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNNWk1Qi1ybDlaQURqRWYtbTI2NWdyNGRtN09hUGtoTjVjckExR0d4VklGc0hIbEZLMTFVbTdUREptS2NNLWNZUUhJVFZLaEtzOXY5SE9jQUdZU1c0MGg2Ymk4TndpWFR5NjRKS2E0UWZ6M25ZbDJ2RHNlWkdrZ2M2Y19EZW5mbnBSQ0dGTkZrVENCM0FwUkFUdHAxMjUzQXFRUEZaTlQzRkVRUQ?oc=5"
+}
+],
+"ours": [
+"CRM"
+]
+}
+],
+"top_themes": [
+{
+"key": "Buffett–Berkshire–Warren",
+"names": [
+"BUFFETT",
+"BERKSHIRE",
+"WARREN"
+],
+"headline": "Warren Buffett's death isn't expected to lead to big changes at Berkshire Hathaway right away - AP News",
+"source": "AP Business",
+"published": "2026-12-03T05:00Z",
+"publishers": [
+"AP",
+"CNBC",
+"FT",
+"Reuters"
+],
+"n_publishers": 4,
+"n_headlines": 14,
+"front": true,
+"items": [
+{
+"title": "In his words: Warren Buffett’s advice on investing, wealth and giving back - AP News",
+"source": "AP Business",
+"published": "2026-12-02T18:03Z"
+},
+{
+"title": "Buffett family foundations face $8bn annual giveaway",
+"source": "Financial Times",
+"published": "2026-12-03T05:00Z"
+},
+{
+"title": "Remembering Warren Buffett: Kevin Warsh, Jamie Dimon and other leaders mourn investing legend: Live updates",
+"source": "CNBC",
+"published": "2026-12-02T20:50Z"
+},
+{
+"title": "LeBron James and other sports superstars remember the lessons Warren Buffett taught them",
+"source": "CNBC",
+"published": "2026-12-02T20:02Z"
+},
+{
+"title": "Warren Buffett’s wisdom will long outlive him: ‘You’ll always get back more than you give away’",
+"source": "CNBC",
+"published": "2026-12-02T15:44Z"
+},
+{
+"title": "Warren Buffett’s wealth grew over decades. Here’s how investors can apply his approach",
+"source": "CNBC",
+"published": "2026-12-03T00:13Z"
+},
+{
+"title": "Greg Abel on his own at Berkshire following Warren Buffett's death - Reuters",
+"source": "Reuters Business",
+"published": "2026-12-02T23:01Z"
+},
+{
+"title": "Billionaire Warren Buffett’s best and worst investments over the years - AP News",
+"source": "AP Business",
+"published": "2026-12-02T07:01Z"
+}
+]
+},
+{
+"key": "Nvidia–Huang–Jensen",
+"names": [
+"NVIDIA",
+"HUANG",
+"JENSEN"
+],
+"headline": "Nvidia CEO Jensen Huang to publicly testify about spy scandal",
+"source": "FT World",
+"published": "2026-12-03T05:00Z",
+"publishers": [
+"AP",
+"CNBC",
+"FT",
+"Reuters"
+],
+"n_publishers": 4,
+"n_headlines": 12,
+"front": true,
+"items": [
+{
+"title": "Arm CEO clinches pay deal worth hundreds of millions after Nvidia overtures",
+"source": "Financial Times",
+"published": "2026-12-03T05:00Z"
+},
+{
+"title": "US lawmaker blasts Nvidia’s top lawyer for ‘alarming cluelessness’",
+"source": "Financial Times",
+"published": "2026-12-03T03:13Z"
+},
+{
+"title": "Asian market rebound battles into sixth day as Nvidia and Fed loom large - Reuters",
+"source": "Reuters Business",
+"published": "2026-12-03T01:44Z"
+},
+{
+"title": "Warren, Wyden question whether Nvidia changed accounting practices to hide suspect chip sales",
+"source": "CNBC",
+"published": "2026-12-02T20:08Z"
+},
+{
+"title": "Huang jokes about his ouster on stage from GTC DC: ‘I missed Nvidia for like two weeks’",
+"source": "CNBC",
+"published": "2026-12-02T21:04Z"
+},
+{
+"title": "Much of Wall Street rises, but Nvidia’s drop keeps the US stock market in check - AP News",
+"source": "AP Business",
+"published": "2026-12-02T13:55Z"
+},
+{
+"title": "Nvidia’s top lawyer contradicts CEO Jensen Huang testimony in widening inquiry - AP News",
+"source": "AP Business",
+"published": "2026-12-03T02:12Z"
+},
+{
+"title": "Nvidia CEO Jensen Huang to publicly testify about spy scandal",
+"source": "FT World",
+"published": "2026-12-03T05:00Z"
+}
+]
+},
+{
+"key": "China–North–Kim–Korea",
+"names": [
+"CHINA",
+"NORTH",
+"KIM",
+"KOREA"
+],
+"headline": "Why China rolled out the red carpet for North Korea’s Kim",
+"source": "FT World",
+"published": "2026-12-03T02:50Z",
+"publishers": [
+"AP",
+"FT",
+"Reuters"
+],
+"n_publishers": 3,
+"n_headlines": 5,
+"front": true,
+"items": [
+{
+"title": "China and North Korea draw closer as Xi and Kim agree to deepen cooperation - AP News",
+"source": "AP Business",
+"published": "2026-12-02T23:58Z"
+},
+{
+"title": "North Korean leader Kim tours Tianjin before heading home from China state visit - Reuters",
+"source": "Reuters Business",
+"published": "2026-12-02T21:24Z"
+},
+{
+"title": "Why China rolled out the red carpet for North Korea’s Kim",
+"source": "FT World",
+"published": "2026-12-03T02:50Z"
+},
+{
+"title": "Who is accompanying North Korean leader Kim Jong Un on his state visit to China? - Reuters",
+"source": "Reuters World",
+"published": "2026-12-02T15:53Z"
+},
+{
+"title": "Slammed by \"China shock,\" a North Carolina area is growing again as rural areas rebound - Reuters",
+"source": "Reuters World",
+"published": "2026-12-02T13:09Z"
+}
+]
+}
+],
+"pool": [
+[
+"AP Business",
+"2026-12-02T21:59Z",
+"Warren Buffett's death isn't expected to lead to big changes at Berkshire Hathaway right away - AP News"
+],
+[
+"Financial Times",
+"2026-12-03T05:00Z",
+"Buffett family foundations face $8bn annual giveaway"
+],
+[
+"CNBC",
+"2026-12-02T20:50Z",
+"Remembering Warren Buffett: Kevin Warsh, Jamie Dimon and other leaders mourn investing legend: Live updates"
+],
+[
+"Reuters Business",
+"2026-12-02T23:01Z",
+"Greg Abel on his own at Berkshire following Warren Buffett's death - Reuters"
+],
+[
+"FT World",
+"2026-12-03T05:00Z",
+"Nvidia CEO Jensen Huang to publicly testify about spy scandal"
+],
+[
+"Reuters World",
+"2026-12-03T01:44Z",
+"Asian market rebound battles into sixth day as Nvidia and Fed loom large - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T20:08Z",
+"Warren, Wyden question whether Nvidia changed accounting practices to hide suspect chip sales"
+],
+[
+"AP Business",
+"2026-12-02T13:55Z",
+"Much of Wall Street rises, but Nvidia’s drop keeps the US stock market in check - AP News"
+],
+[
+"FT World",
+"2026-12-03T02:50Z",
+"Why China rolled out the red carpet for North Korea’s Kim"
+],
+[
+"AP Business",
+"2026-12-02T23:58Z",
+"China and North Korea draw closer as Xi and Kim agree to deepen cooperation - AP News"
+],
+[
+"Reuters World",
+"2026-12-02T21:24Z",
+"North Korean leader Kim tours Tianjin before heading home from China state visit - Reuters"
+],
+[
+"Reuters World",
+"2026-12-02T15:53Z",
+"Who is accompanying North Korean leader Kim Jong Un on his state visit to China? - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-03T04:07Z",
+"Anthropic, others support US post-quantum encryption guidance - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T23:09Z",
+"Salesforce stock sinks 10% on weak earnings and revenue forecast"
+],
+[
+"Reuters Business",
+"2026-12-02T23:37Z",
+"Salesforce shares slide on weaker-than-expected revenue forecast - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T23:34Z",
+"Cramer gives his take on Berkshire's 5 biggest stocks — and the conglomerate's own shares"
+],
+[
+"CNBC",
+"2026-12-02T22:06Z",
+"Stocks making the biggest moves Wednesday: Salesforce, Five Below, American Eagle, Netskope & more"
+],
+[
+"Reuters Business",
+"2026-12-02T22:32Z",
+"Snowflake lifts annual product revenue forecast, deepens Microsoft partnership - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T21:37Z",
+"Snowflake pops 10% on Q3 revenue beat, strong forecast"
+],
+[
+"CNBC",
+"2026-12-02T22:36Z",
+"Anthropic gives the encryption industry a scare. What investors need to know"
+],
+[
+"Reuters Business",
+"2026-12-02T23:00Z",
+"Canada taking Trump's threat of new tariffs seriously, negotiator says - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-02T21:05Z",
+"Apple retail stores face iPhone Duo parts shortages, Bloomberg News reports - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-02T11:21Z",
+"India's Jio to form $480 million enterprise AI venture with Accenture - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-02T11:45Z",
+"Apple wins UK court ruling overturning $502 million patent licence award to Optis - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-02T08:14Z",
+"India to add 800 tech centres, 1 million jobs by 2030, Everest Group says - Reuters"
+],
+[
+"CNBC",
+"2026-12-03T03:51Z",
+"'I did not believe Megaspeed was diverting chips to China,' Jensen Huang says ahead of public hearing"
+],
+[
+"Financial Times",
+"2026-12-03T05:00Z",
+"Arm CEO clinches pay deal worth hundreds of millions after Nvidia overtures"
+],
+[
+"AP Business",
+"2026-12-02T18:03Z",
+"In his words: Warren Buffett’s advice on investing, wealth and giving back - AP News"
+],
+[
+"Reuters Business",
+"2026-12-03T03:41Z",
+"Japan says it will stay alert after China cites 'provocations' for air patrols - Reuters"
+],
+[
+"CNBC",
+"2026-12-03T05:43Z",
+"Iran threatens to retaliate regionwide if its energy sites are hit"
+],
+[
+"Financial Times",
+"2026-12-03T03:13Z",
+"US lawmaker blasts Nvidia’s top lawyer for ‘alarming cluelessness’"
+],
+[
+"AP Business",
+"2026-12-03T00:17Z",
+"Lead azide detonation in Iowa shows no toxic plume, says independent research team - AP News"
+],
+[
+"Reuters Business",
+"2026-12-03T02:33Z",
+"Gold holds steady as focus shifts to US payrolls report - Reuters"
+],
+[
+"CNBC",
+"2026-12-03T05:47Z",
+"U.S. lawmakers set to vote on shutting Chinese automakers out of American market"
+],
+[
+"Financial Times",
+"2026-12-03T05:00Z",
+"America’s super-rich are on the move. Destination: Nashville"
+],
+[
+"AP Business",
+"2026-12-02T22:30Z",
+"Rep. Ayanna Pressley is released from a hospital after being treated for acute severe hypertension - AP News"
+],
+[
+"Reuters Business",
+"2026-12-03T02:13Z",
+"Oil rises for a third day as Gulf shipping attacks increase supply worries - Reuters"
+],
+[
+"CNBC",
+"2026-12-03T06:08Z",
+"Stock futures mixed after Dow extends gains for a seventh day: Live updates"
+],
+[
+"AP Business",
+"2026-12-02T23:27Z",
+"Trump’s ICE hiring surge came with steep cuts to officer training, watchdog finds - AP News"
+],
+[
+"Financial Times",
+"2026-12-03T05:00Z",
+"Don’t blame politicians for our economic woes"
+],
+[
+"AP Business",
+"2026-12-03T04:45Z",
+"Army says it will execute ex-Maj. Nidal Hasan on Saturday for Fort Hood massacre - AP News"
+],
+[
+"Reuters Business",
+"2026-12-03T00:40Z",
+"Tesla scraps AI4.5 chip over memory bandwidth issues, The Information reports - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T20:06Z",
+"Sandisk has fallen hard. Here's why I'm betting on a bounce"
+],
+[
+"Financial Times",
+"2026-12-02T14:57Z",
+"Norway replaces head of Nobel Peace Prize committee"
+],
+[
+"AP Business",
+"2026-12-02T14:43Z",
+"Ford recalling more than 704,000 vehicles in US due to potential carbon monoxide leak in the cabin - AP News"
+],
+[
+"Reuters Business",
+"2026-12-03T00:04Z",
+"OpenAI reverses plan to cut SpaceX-owned Grok Build access to its models - Reuters"
+],
+[
+"CNBC",
+"2026-12-03T02:44Z",
+"Global economy to add 89 million net new jobs by 2032 — but worker skills gap looms"
+],
+[
+"Financial Times",
+"2026-12-03T05:00Z",
+"A Belgian start-up is now Europe’s most valuable private cyber firm"
+],
+[
+"AP Business",
+"2026-12-03T01:47Z",
+"Trump administration proposes new school lunch rules and a definition of ultraprocessed food - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T23:29Z",
+"Four injured as shrapnel from intercepted Houthi missile hits Riyadh office tower - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T23:16Z",
+"Lutnick says he’s OK with public Senate hearing on Dec. 17: ‘I have nothing to hide’"
+],
+[
+"Financial Times",
+"2026-12-03T05:46Z",
+"China plans rules to stop people falling for robots"
+],
+[
+"AP Business",
+"2026-12-02T07:19Z",
+"Oil is still flowing from the Mideast. But the situation is fragile and vulnerable to escalation - AP News"
+],
+[
+"Reuters Business",
+"2026-12-03T02:25Z",
+"Indian shares reverse early gains as caution prevails ahead of RBI rate decision - Reuters"
+],
+[
+"Financial Times",
+"2026-12-03T05:00Z",
+"Lineker and Drogba join footballers pushing for Fifa voting rights"
+],
+[
+"Reuters Business",
+"2026-12-02T22:29Z",
+"Fort Hood shooter asks US Supreme Court to halt execution - Reuters"
+],
+[
+"CNBC",
+"2026-12-03T00:34Z",
+"Inside India newsletter: Why frontier AI won’t break India’s IT industry"
+],
+[
+"AP Business",
+"2026-12-03T02:51Z",
+"Army made ‘every effort’ to prevent deaths from Iranian drone in Kuwait, report obtained by AP says - AP News"
+],
+[
+"Reuters Business",
+"2026-12-03T02:27Z",
+"China's central bank to assess AI impact, keep policy supportive, governor says - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T20:02Z",
+"LeBron James and other sports superstars remember the lessons Warren Buffett taught them"
+],
+[
+"AP Business",
+"2026-12-03T00:53Z",
+"A failed case against ICE protesters puts Trump’s top Chicago prosecutor under scrutiny - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T21:43Z",
+"Eisenkot's path to ousting Netanyahu narrows as coalition ally sets new demand - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T15:44Z",
+"Warren Buffett’s wisdom will long outlive him: ‘You’ll always get back more than you give away’"
+],
+[
+"AP Business",
+"2026-12-02T20:05Z",
+"Senate passes bill allowing states and victims to sue for Epstein files, sending to Trump - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T22:00Z",
+"FTC and states sue to block Cintas' $5.5 billion acquisition of rival UniFirst - Reuters"
+],
+[
+"CNBC",
+"2026-12-03T00:39Z",
+"Trump administration proposes first definition for ultraprocessed foods, new school lunch rules"
+],
+[
+"AP Business",
+"2026-12-02T12:21Z",
+"Democrats eye big spending and tax rewrites, but Trump likely to narrow what becomes law - AP News"
+],
+[
+"AP Business",
+"2026-12-02T11:10Z",
+"Yo, Adrian! 'Rocky' turns 50 and his blue-collar symbol of spirit has never been greater in Philly - AP News"
+],
+[
+"Reuters Business",
+"2026-12-03T00:39Z",
+"Trump says he is giving 'full and complete' pardon to boxer Joe Louis for tax offenses - Reuters"
+],
+[
+"AP Business",
+"2026-12-03T01:22Z",
+"Supreme Court seems split on whether assault weapons bans violate the Second Amendment - AP News"
+],
+[
+"CNBC",
+"2026-12-02T19:29Z",
+"I’m uncomfortable with this market. Three stocks that can weather the turmoil"
+],
+[
+"AP Business",
+"2026-12-03T05:05Z",
+"Colorado State fires athletic director John Weber for cause a day after dismissing coach Jim Mora - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T23:49Z",
+"Russian drone attack kills orchestra member, Ukrainian opera suspends activity - Reuters"
+],
+[
+"CNBC",
+"2026-12-03T00:24Z",
+"FTC and states sue to block Cintas' $5.5 billion acquisition of uniform rival UniFirst"
+],
+[
+"AP Business",
+"2026-12-02T19:05Z",
+"A lone voice of dissent against Trump's agenda remains at a civil rights agency. But for how long? - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T23:03Z",
+"Ukraine appeals for more air defenses as 60 Patriot interceptors await Pentagon approval - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T21:04Z",
+"Why Boeing is rising again — and what could drive its next leg higher"
+],
+[
+"AP Business",
+"2026-12-02T16:28Z",
+"MLB locks out its players in salary cap fight that risks 2027 season - AP News"
+],
+[
+"Reuters Business",
+"2026-12-03T00:49Z",
+"Stock trade ban, 'dreamer' migrants, food stamp benefits topping US House Democrats' agenda - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T21:04Z",
+"Huang jokes about his ouster on stage from GTC DC: ‘I missed Nvidia for like two weeks’"
+],
+[
+"AP Business",
+"2026-12-02T17:38Z",
+"Poverty in France reaches record levels as millions struggle ahead of presidential election - AP News"
+],
+[
+"Reuters Business",
+"2026-12-03T04:53Z",
+"Walmart's Flipkart names former BlackRock exec as new CEO - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-02T22:39Z",
+"Telehealth platform LifeStance Health discloses data breach - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T14:24Z",
+"Want to earn up to 90,000 points toward a Southwest Companion Pass? The deadline is less than two weeks away"
+],
+[
+"AP Business",
+"2026-12-02T23:04Z",
+"AP picks the greatest power conference football championships in history - AP News"
+],
+[
+"CNBC",
+"2026-12-03T00:13Z",
+"Warren Buffett’s wealth grew over decades. Here’s how investors can apply his approach"
+],
+[
+"AP Business",
+"2026-12-02T06:53Z",
+"Massive Southern California storm unleashes mudslides and widespread flooding - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T19:03Z",
+"Iran threatens to destroy regional energy infrastructure if its own facilities are attacked - Reuters"
+],
+[
+"AP Business",
+"2026-12-02T16:50Z",
+"Alabama tumbles out of playoff position in the CFP rankings, while Iowa nudges into the top 10 - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T21:14Z",
+"Amazon Leo to invest nearly $2 billion in Washington to expand satellite production - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T21:28Z",
+"NSA urges faster encryption upgrades as AI discovery raises security risks"
+],
+[
+"AP Business",
+"2026-12-02T15:02Z",
+"Spotify Wrapped 2026 is here: Bad Bunny makes history as its most-streamed artist for a fifth time - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T19:49Z",
+"Twitch CEO Dan Clancy to step down after nearly four years in top role - Reuters"
+],
+[
+"CNBC",
+"2026-12-02T21:05Z",
+"Amazon's Twitch CEO plans to leave livestreaming site after nearly four years"
+],
+[
+"AP Business",
+"2026-12-03T03:29Z",
+"'Crazy' November record heat was so far above normal, it hit levels not expected until the 2030s - AP News"
+],
+[
+"CNBC",
+"2026-12-02T19:58Z",
+"Google to invest $17 billion in new Georgia data center campus"
+],
+[
+"AP Business",
+"2026-12-02T21:25Z",
+"How major US stock indexes fared Wednesday 12/2/2026 - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T21:09Z",
+"EXCLUSIVE: Exxon inspects large Venezuela oil project in which Russia has a stake, sources say - Reuters"
+],
+[
+"AP Business",
+"2026-12-02T18:33Z",
+"United Arab Emirates quits US-led Sudan peace group, citing lack of consensus as war grinds on - AP News"
+],
+[
+"Reuters Business",
+"2026-12-02T18:43Z",
+"Trump secures 300th judge appointment ahead of Democrats gaining Senate control - Reuters"
+]
+],
+"priority": [
+{
+"ticker": "AAPL",
+"name": "Apple Inc."
+},
+{
+"ticker": "ACN",
+"name": "Accenture"
+},
+{
+"ticker": "ANT",
+"name": "Anthropic, PBC"
+},
+{
+"ticker": "BRK-B",
+"name": "Berkshire Hathaway"
+},
+{
+"ticker": "CRM",
+"name": "Salesforce"
+},
+{
+"ticker": "EG",
+"name": "Everest Group"
+},
+{
+"ticker": "RY",
+"name": null
+},
+{
+"ticker": "SNOW",
+"name": null
+}
+]
+}
+},
+"watson_0112": [
+[
+"AP Business",
+"2026-11-30T06:47Z",
+"Mendoza gets 1st win as NFL quarterback as Raiders edge Browns 16-13, Watson injured late - AP News"
+],
+[
+"AP Business",
+"2026-11-30T22:25Z",
+"Browns' Deshaun Watson out for the season, needs multiple surgeries after breaking leg, hurting knee - AP News"
+]
+],
+"wtw_name_0112": "Willis Towers Watson"
+}

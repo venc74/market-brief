@@ -773,6 +773,10 @@ TRANSLATE_KNOWN_ONLY = int(os.getenv("TRANSLATE_KNOWN_ONLY", 1))
 NEWS_SELECT_MAX_TOKENS = int(os.getenv("NEWS_SELECT_MAX_TOKENS", 3000))
 NEWS_RETRY_POOL_SHARE = float(os.getenv("NEWS_RETRY_POOL_SHARE", 0.5))
 NEWS_CODE_PICK_ALSO = int(os.getenv("NEWS_CODE_PICK_ALSO", 3))          # резервният подбор — до толкова заглавия в „също“ на ред
+# 04.12.2026 (пакет 30.11–04.12, А4): темите на деня и заглавията за нашите тикъри — винаги сред показаните новини (news_aggregator.must_show); по брифовете 20.11–04.12
+# кодът би добавил 3–5 реда на ден (13 за теми, 23 за тикъри за 9 брифа, записаните пулове от 100); над тавана — ред „без място: …“ под новините
+NEWS_FORCE_SHOWN = int(os.getenv("NEWS_FORCE_SHOWN", 1))
+NEWS_FORCE_MAX = int(os.getenv("NEWS_FORCE_MAX", 8))
 # 19.11.2026 (пакет 19.11, т. 2): топ темите (src/top_themes.py) — първата страница / световните новини (само за темите и техния приоритет) и праговете
 NEWS_FRONT_FEEDS = {
     "FT World": "https://www.ft.com/world?format=rss",

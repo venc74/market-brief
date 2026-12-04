@@ -88,6 +88,7 @@ assert tr.problems("Saudi-led group weighs output", "Водената от Са�
 print("  ✓ Хонконг — приет; друго място — отхвърлен; „U.S.-Iran“ — по части")
 
 print("── 3. новините без AI „защо“: подборът по индекс, преводът, нашите тикъри (СИНТЕТИЧНИ отговори на AI) ──")
+config.NEWS_FORCE_SHOWN = 0                                                     # 04.12.2026 (А4): тук — само избраните от модела; добавените от кода редове — test_news_force
 pool_titles = [p[2] for p in FX["pool"]]
 raw = [{"source": p[0], "published": p[1], "title": p[2], "summary": ""} for p in FX["pool"]]
 sel = [{"i": pool_titles.index(n["headline"]), "h": " ".join(n["headline"].split()[:6])} for n in FX["news"] if n["headline"] in pool_titles]

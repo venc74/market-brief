@@ -17,6 +17,7 @@ _tmp = tempfile.TemporaryDirectory(prefix="mb_newspaths_")
 config.DATA_DIR = pathlib.Path(_tmp.name) / "data"; config.DOCS_DIR = pathlib.Path(_tmp.name) / "docs"
 config.DATA_DIR.mkdir(); config.DOCS_DIR.mkdir()
 config.NEWS_AI_WHY, config.NEWS_TRANSLATE = 0, 1
+config.NEWS_FORCE_SHOWN = 0                                                     # 04.12.2026 (А4): тук — само пътищата; добавените от кода редове — test_news_force
 from src import news_aggregator as na, ai_brief, translate as tr, render, data_warnings
 
 FX = json.loads((ROOT / "tests" / "fixtures" / "news_2026-11-23.json").read_text(encoding="utf-8"))
