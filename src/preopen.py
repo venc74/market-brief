@@ -80,7 +80,7 @@ def premarket_missing_reason(df: pd.DataFrame | None, now_utc) -> str:
     return "непозната причина"
 
 
-def missing_block(requested: list[str], frames5: dict | None, pts: dict, now_utc, important=()) -> dict:
+def missing_block(requested: list[str], frames5: dict | None, pts: dict, now_utc, important=(), why_override: dict | None = None) -> dict:
     """
     16.11.2026 (пакет 16.11, т. 5): кои поискани тикъри са БЕЗ цена в премаркета и защо — никога тихо. Реално 13.11: 534 от 924 (58%) с премаркет, а карето казваше само броя.
     → {"n", "requested", "by_reason": [{reason, n, tickers}] (по броя), "important": [{ticker, reason}] (картите, книгите, наблюдаваните, сутрешните EP), "tickers"}.
@@ -89,7 +89,7 @@ def missing_block(requested: list[str], frames5: dict | None, pts: dict, now_utc
     """
     imp = set(important or ())
     miss = [t for t in dict.fromkeys(requested or []) if t not in (pts or {})]
-    why = {t: premarket_missing_reason((frames5 or {}).get(t), now_utc) for t in miss}
+    why = {t: (why_override or {}).get(t) or premarket_missing_reason((frames5 or {}).get(t), now_utc) for t in miss}      # 04.12.2026 (А6): ключовите — след второто теглене / котировката
     by: dict[str, list[str]] = {}
     for t in miss:
         by.setdefault(why[t], []).append(t)
@@ -113,6 +113,109 @@ def missing_text(m: dict | None) -> str | None:
     return t
 
 
+def recheck_text(rc: dict | None) -> str | None:
+    """
+    04.12.2026 (пакет 30.11–04.12, А6): редът за ключовите имена — „Ключовите имена без премаркет на първото теглене: 13. Второ теглене: ANT. По котировката на Yahoo: GKOS
+    ($263.10 в 08:41). Без сделки в премаркета (котировката — без премаркет цена): RGA, USFD. Не се знае: OMC (котировката не се изтегли — RuntimeError).“ Чиста функция.
+    """
+    if not rc or not rc.get("asked"):
+        return None
+    parts = [f"Ключовите имена без премаркет на първото теглене: {len(rc['asked'])}."]
+    if rc.get("recovered"):
+        parts.append("Второ теглене: " + ", ".join(rc["recovered"]) + ".")
+    if rc.get("by_quote"):
+        parts.append("По котировката на Yahoo: " + ", ".join(f"{x['ticker']} (${x['price']:.2f} в {x['time_ny']})" for x in rc["by_quote"]) + ".")
+    if rc.get("no_trades"):
+        parts.append("Без сделки в премаркета (котировката — без премаркет цена): " + ", ".join(rc["no_trades"]) + ".")
+    if rc.get("unknown"):
+        parts.append("Не се знае: " + "; ".join(f"{x['ticker']} ({x['why']})" for x in rc["unknown"]) + ".")
+    if rc.get("refetch_error"):
+        parts.append(f"Второто теглене падна ({rc['refetch_error']}).")
+    return " ".join(parts)
+
+
+def pm_quote(sym: str) -> dict:
+    """04.12.2026 (А6): котировката на Yahoo за премаркета — {"pre_price", "pre_time" (epoch), "state", "prev_close"}; празно при празен отговор. Вдига при грешка."""
+    import yfinance as yf
+    from src import net_utils
+    i = net_utils.fetch_with_timeout(lambda: yf.Ticker(sym).info) or {}
+    return {"pre_price": i.get("preMarketPrice"), "pre_time": i.get("preMarketTime"), "state": i.get("marketState"),
+            "prev_close": i.get("regularMarketPreviousClose")} if i else {}
+
+
+def recheck_important(names: list[str], frames5: dict, pts: dict, now_utc, refetch=None, quote_fn=None) -> dict:
+    """
+    04.12.2026 (пакет 30.11–04.12, А6): ключовите имена (позициите, книгите, картите, наблюдаваните, сутрешните EP) без премаркет цена на първото теглене — второ теглене само за
+    тях, после котировката на Yahoo (preMarketPrice / preMarketTime / marketState). Различава „няма сделки в премаркета“ от „грешка при тегленето“. Реално, 04.12 в 15:05:
+    ANT — „Yahoo не върна 5-минутни бари“, а в 10:30 Ню Йорк Yahoo имаше 61 негови премаркет бара преди 09:05 (грешка при тегленето); OMC, GWW, SAIC — бари преди 09:05, които
+    в 09:05 ги нямаше; RGA, USFD, GKOS, WMG, EHC, OGE, TNL, LYV, CRBG — нито един и в 10:30 (без сделки в Yahoo).
+    Попълва frames5 / pts (на място; точка от котировката — "source": "quote", pm_bars 0, затова не влиза в гаповете и груповото движение) →
+    {"asked", "recovered", "by_quote", "no_trades", "unknown", "why" {тикър: причина за списъка}, "refetch_error"}.
+    """
+    from src import sessions
+    out = {"asked": list(names), "recovered": [], "by_quote": [], "no_trades": [], "unknown": [], "why": {}}
+    if not names:
+        return out
+    now = _ny(now_utc)
+    if refetch is not None:
+        try:
+            got = refetch(list(names)) or {}
+        except Exception as e:
+            got, out["refetch_error"] = {}, type(e).__name__
+            print(f"[preopen] второ теглене: {type(e).__name__}: {e}")
+        for t in names:
+            df = got.get(t)
+            if df is None or not len(df):
+                continue
+            p = premarket_point(df, now_utc)
+            if p:
+                frames5[t], pts[t] = df, {**p, "source": "refetch"}
+                out["recovered"].append(t)
+            elif frames5.get(t) is None or not len(frames5.get(t)):
+                frames5[t] = df                                                  # вече има бари — причината става „няма премаркет бари“, не „не върна“
+    for t in [t for t in names if t not in pts]:
+        base = premarket_missing_reason(frames5.get(t), now_utc)
+        if quote_fn is None:
+            out["why"][t] = base
+            continue
+        try:
+            q = quote_fn(t) or {}
+        except Exception as e:
+            w = f"котировката не се изтегли — {type(e).__name__}; не се знае дали има сделки"
+            out["unknown"].append({"ticker": t, "why": w}); out["why"][t] = f"{base}; {w}"
+            continue
+        pt_ = q.get("pre_price")
+        tm = pd.Timestamp(q["pre_time"], unit="s", tz="UTC").tz_convert(NY) if isinstance(q.get("pre_time"), (int, float)) else None
+        if isinstance(pt_, (int, float)) and pt_ > 0 and tm is not None and tm.date() == now.date() and tm <= now:
+            prev = sessions.prev_session(now.date())
+            prev_close = None
+            df = frames5.get(t)
+            if df is not None and len(df) and "Close" in df:
+                ix = pd.DatetimeIndex(df.index)
+                ix = (ix.tz_localize("UTC") if ix.tz is None else ix).tz_convert(NY)
+                mins = ix.hour * 60 + ix.minute
+                reg = df[(ix.date == prev) & (mins >= OPEN_MIN) & (mins < sessions.close_minute(prev))]["Close"].dropna()
+                prev_close = float(reg.iloc[-1]) if len(reg) else None
+            prev_close = prev_close or (float(q["prev_close"]) if isinstance(q.get("prev_close"), (int, float)) and q["prev_close"] > 0 else None)
+            if prev_close:
+                pts[t] = {"session": prev.isoformat(), "prev_close": prev_close, "pm_price": float(pt_), "pm_bars": 0, "pm_volume": None,
+                          "pm_last_ny": tm.strftime("%H:%M"), "source": "quote"}
+                out["by_quote"].append({"ticker": t, "price": float(pt_), "time_ny": tm.strftime("%H:%M")})
+                continue
+            w = "котировката има премаркет цена, но няма база (затварянето на предишната сесия)"
+            out["unknown"].append({"ticker": t, "why": w}); out["why"][t] = f"{base}; {w}"
+        elif not q:
+            w = "котировката на Yahoo е празна — не се знае дали има сделки"
+            out["unknown"].append({"ticker": t, "why": w}); out["why"][t] = f"{base}; {w}"
+        elif q.get("state") == "PRE":
+            out["no_trades"].append(t)
+            out["why"][t] = "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+        else:
+            w = f"котировката е в състояние {q.get('state') or '?'} — без премаркет цена; не се знае дали има сделки"
+            out["unknown"].append({"ticker": t, "why": w}); out["why"][t] = f"{base}; {w}"
+    return out
+
+
 def ep_morning(brief: dict | None, pts: dict, frames5: dict | None, shown: list[dict], now_utc) -> list[dict]:
     """
     10.11.2026 (т. 2, SANM 10.11): всеки сутрешен EP кандидат (brief["qm_ep"]["rows"]), който НЕ е сред гаповете в карето, остава с ред — не изпада тихо.
@@ -134,6 +237,10 @@ def ep_morning(brief: dict | None, pts: dict, frames5: dict | None, shown: list[
             row.update(pm_gap_pct=round(g, 2) if g is not None else None, pm_price=p["pm_price"], prev_close=p["prev_close"], pm_last_ny=p["pm_last_ny"])
             if g is None or g < config.PREOPEN_GAP_PCT:
                 row["why"] = f"под прага +{config.PREOPEN_GAP_PCT:g}%"
+            elif p.get("source") == "quote":                                          # 04.12.2026 (А6): цената е от котировката — гапът не е проверен по бари
+                row["why"] = "цената е от котировката на Yahoo (без 5-мин. бари) — гапът не е проверен"
+            elif p.get("source") == "refetch":                                        # 04.12.2026 (А6): второто теглене е след сканирането за гапове
+                row["why"] = "цената е от второто теглене — извън сканирането за гапове"
             elif p["pm_bars"] < config.PREOPEN_MIN_PM_BARS:
                 row["why"] = f"само {p['pm_bars']} бара в премаркета (< {config.PREOPEN_MIN_PM_BARS})"
             else:
@@ -829,6 +936,8 @@ def email_html(res: dict) -> str:
         parts.append(f"<div style='margin-top:6px;color:#991b1b'>⚠ Частично: {e(cov['reason'])} — празното НЕ значи, че няма гапове.</div>")
     if (res.get("missing") or {}).get("text"):                                     # 16.11.2026 (т. 5)
         parts.append(f"<div style='margin-top:6px;color:#6b7280;font-size:12px'>{e(res['missing']['text'])}</div>")
+    if (res.get("recheck") or {}).get("text"):                                     # 04.12.2026 (А6): ключовите — второ теглене и котировката
+        parts.append(f"<div style='margin-top:4px;color:#6b7280;font-size:12px'>{e(res['recheck']['text'])}</div>")
     if (res.get("market") or {}).get("text"):                                      # 12.11.2026 (т. 1)
         parts.append(f"<div style='margin-top:8px'><b>Пазарът преди отварянето:</b> {e(' '.join(res['market']['text']))}</div>")
     for r in (res.get("group_moves") or {}).get("rows") or []:                     # 04.12.2026 (А1а / А1в): груповото движение в премаркета — от цените
@@ -1035,7 +1144,7 @@ def news_refresh_lines(nr: dict | None) -> list[str]:
 def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict | None = None, records: list[dict] | None = None, watched: list[str] | None = None,
         universe: list[str] | None = None, daily_fn=None, filings_fn=None, headlines_fn=None, name_lookup=None, universe_note: str | None = None,
         econ_fn=None, exclude: set | None = None, market_fn=None, weights_fn=None, calendar_fn=None, eps_fn=None, quote_fn=None, industry: dict | None = None, fetch_add=None,
-        news_fn=None) -> dict:
+        news_fn=None, refetch_fn=None, pm_quote_fn=None) -> dict:
     """
     Целият резултат (без запис и без имейл): {date, time_ny, time_berlin, session, ok, diag, gaps, levels, watch, seconds}. frames5 — готовите 5-минутни бари (тестове, реплей);
     иначе fetch5(тикъри) / fetch_5m. brief — сутрешният бриф (за „Чака пробив“ и картите по Kullamägi); records — живите записи в книгите; watched — наблюдаваните. Не вдига.
@@ -1072,6 +1181,9 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
             fetch_add = fetch_5m
         res["universe_n"] = len([t for t in dict.fromkeys(universe or []) if t not in ex])          # 11.11.2026 (т. 2): универсът отделно от добавените (наблюдаваните и др.)
         LAST_FETCH.clear()
+        if frames5 is None and fetch5 is None and config.PREOPEN_RECHECK:             # 04.12.2026 (А6): живото пускане — второ теглене и котировката за ключовите
+            refetch_fn = refetch_fn or (lambda ts: (time.sleep(config.PREOPEN_RECHECK_WAIT_SEC), fetch_5m(ts, batch_size=len(ts)))[1])
+            pm_quote_fn = pm_quote_fn or pm_quote
         if frames5 is None:
             frames5 = (fetch5 or fetch_5m)(tickers)
         pts, gaps, diag = scan(frames5, now)
@@ -1079,8 +1191,22 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
         res["diag"] = {**diag, "requested": len(tickers)}
         res["coverage"] = coverage(res["diag"], dict(LAST_FETCH), universe_note)          # 04.11.2026 (С3): „премаркет за N от M“ и „частично“
         res["coverage"].update(universe=res["universe_n"], extra=len(tickers) - res["universe_n"])      # 11.11.2026 (т. 2)
+        rc_why = {}
+        if config.PREOPEN_RECHECK and (refetch_fn is not None or pm_quote_fn is not None):      # 04.12.2026 (А6): ключовите без премаркет — второ теглене и котировката
+            try:
+                frames5 = dict(frames5 or {})
+                snap = dict(LAST_FETCH)
+                names = [t for t in dict.fromkeys(t for t in extra if t) if t not in pts and t not in ex][:config.PREOPEN_RECHECK_MAX]
+                res["recheck"] = recheck_important(names, frames5, pts, now, refetch=refetch_fn, quote_fn=pm_quote_fn)
+                LAST_FETCH.clear(); LAST_FETCH.update(snap)
+                rc_why = res["recheck"].get("why") or {}
+                res["recheck"]["text"] = recheck_text(res["recheck"])
+                res["ok"] = bool(pts)
+            except Exception as e:
+                res["recheck"] = {"error": type(e).__name__}
+                print(f"[preopen] второто теглене за ключовите: {type(e).__name__}: {e}")
         try:                                                                           # 16.11.2026 (т. 5): кои липсват и защо — никога тихо
-            res["missing"] = missing_block(tickers, frames5, pts, now, important=[t for t in extra if t])
+            res["missing"] = missing_block(tickers, frames5, pts, now, important=[t for t in extra if t], why_override=rc_why)
             res["missing"]["text"] = missing_text(res["missing"])
         except Exception as e:
             print(f"[preopen] списъкът без премаркет: {type(e).__name__}: {e}")
