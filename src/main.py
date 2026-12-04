@@ -665,7 +665,7 @@ def run() -> dict:
     # 20.11.2026 (пакет 20.11, т. 1): AI текстът излиза — макрото е шаблон от кода (SPY / QQQ, секторите, VIX, 10Y); ENABLE_AI_MACRO=1 връща AI разказа
     ai_macro = (ai_brief.macro_and_sector_brief(macro, rotation, thermo, news=news, crypto=crypto, day=market_day, board=sector_board,     # 18.11.2026 (т. 3): посоката на RS
                                                 themes=list(news_aggregator.LAST_THEMES))                                                       # 19.11.2026 (т. 2): топ темите
-                if config.ENABLE_AI_MACRO else macro_template.macro_brief(market_day, sector_board, macro))
+                if config.ENABLE_AI_MACRO else macro_template.macro_brief(market_day, sector_board, macro, today=today))     # 04.12.2026 (Б1): + редовете
     # 17.11.2026 (пакет 1, т. 2а — решение след стратегическия преглед): AI абзацът на картите („защо сега / бизнес / катализатори / рискове“) — махнат; редът
     # „Защо е тук“ е от кода (render.why_here — RS, RS линия, Stage 2, EPS, сектор). card["ai"] остава контейнер за класа от кода (apply_hard_rules).
     # 04.12.2026 (пакет 30.11–04.12, А2): ръстът вероятно е от придобиване (8-K т. 2.01 в последните 4 тримесечия; списъците с подавания — от проверката за сделки)

@@ -1,0 +1,1888 @@
+{
+ "note": "РЕАЛНО. За брифовете от 02.12, 04.12 и 30.11.2026 (data/ДАТА.json в origin/main 564995b): market_day (дословно), sector_board.sectors (дословно), macro.global_signals — VIX и US10Y (дословно) и текстът ai_macro.macro_brief, излязъл в брифа (шаблонът от кода). 30.11 — сесията е петък 27.11 (съкратена до 13:00).",
+ "days": {
+  "2026-12-02": {
+   "market_day": {
+    "as_of": "2026-12-01",
+    "indexes": {
+     "SPY": {
+      "chg_1d_pct": 0.84,
+      "from_high_pct": -5.14
+     },
+     "RSP": {
+      "chg_1d_pct": 0.41,
+      "from_high_pct": -2.12
+     },
+     "IWM": {
+      "chg_1d_pct": 0.7,
+      "from_high_pct": -9.46
+     },
+     "QQQ": {
+      "chg_1d_pct": 1.8,
+      "from_high_pct": -11.8
+     }
+    },
+    "sectors": [
+     {
+      "etf": "XLV",
+      "sector": "Здравеопазване",
+      "chg_1d_pct": -1.37
+     },
+     {
+      "etf": "XLP",
+      "sector": "Потребителски (защитни)",
+      "chg_1d_pct": -0.76
+     },
+     {
+      "etf": "XLRE",
+      "sector": "Недвижими имоти",
+      "chg_1d_pct": -0.3
+     },
+     {
+      "etf": "XLB",
+      "sector": "Материали",
+      "chg_1d_pct": -0.27
+     },
+     {
+      "etf": "XLF",
+      "sector": "Финанси",
+      "chg_1d_pct": -0.05
+     },
+     {
+      "etf": "XLU",
+      "sector": "Комунални услуги",
+      "chg_1d_pct": 0.76
+     },
+     {
+      "etf": "XLY",
+      "sector": "Потребителски (циклични)",
+      "chg_1d_pct": 0.93
+     },
+     {
+      "etf": "XLE",
+      "sector": "Енергетика",
+      "chg_1d_pct": 1.4
+     },
+     {
+      "etf": "XLC",
+      "sector": "Комуникации",
+      "chg_1d_pct": 1.49
+     },
+     {
+      "etf": "XLI",
+      "sector": "Индустрия",
+      "chg_1d_pct": 1.84
+     },
+     {
+      "etf": "XLK",
+      "sector": "Технологии",
+      "chg_1d_pct": 2.28
+     }
+    ],
+    "down": 5,
+    "total": 11,
+    "selloff": false
+   },
+   "sector_board": {
+    "sectors": [
+     {
+      "etf": "XLC",
+      "sector": "Комуникации",
+      "chg_1d_pct": 1.49,
+      "chg_5d_pct": 7.04,
+      "rs_4w": 12.56,
+      "rs_12w": 2.21,
+      "word": "води пазара",
+      "strength": 7.38,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 5.71,
+      "rank": 1,
+      "rank_change": 6,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "SIRI",
+        "rs_rating": 93,
+        "chg_1m_pct": 13.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-04",
+        "days_to_earnings": 64,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "DIS",
+        "rs_rating": 85,
+        "chg_1m_pct": 18.1,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-01",
+        "days_to_earnings": 61,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "LYV",
+        "rs_rating": 84,
+        "chg_1m_pct": 6.3,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-18",
+        "days_to_earnings": 78,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLY",
+      "sector": "Потребителски (циклични)",
+      "chg_1d_pct": 0.93,
+      "chg_5d_pct": 3.83,
+      "rs_4w": 4.56,
+      "rs_12w": 9.41,
+      "word": "води пазара",
+      "strength": 6.99,
+      "rs_at_6m_high": true,
+      "rs_4w_prev": 8.44,
+      "rank": 2,
+      "rank_change": 1,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "SN",
+        "rs_rating": 99,
+        "chg_1m_pct": 15.6,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-10",
+        "days_to_earnings": 70,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "ANF",
+        "rs_rating": 98,
+        "chg_1m_pct": 16.4,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-03-03",
+        "days_to_earnings": 91,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "CROX",
+        "rs_rating": 98,
+        "chg_1m_pct": 7.6,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-11",
+        "days_to_earnings": 71,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLP",
+      "sector": "Потребителски (защитни)",
+      "chg_1d_pct": -0.76,
+      "chg_5d_pct": 0.15,
+      "rs_4w": 1.42,
+      "rs_12w": 10.02,
+      "word": "води пазара",
+      "strength": 5.72,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 8.88,
+      "rank": 3,
+      "rank_change": -2,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "ELF",
+        "rs_rating": 97,
+        "chg_1m_pct": 7.3,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-03",
+        "days_to_earnings": 63,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "TGT",
+        "rs_rating": 95,
+        "chg_1m_pct": 10.9,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-03-03",
+        "days_to_earnings": 91,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "CART",
+        "rs_rating": 86,
+        "chg_1m_pct": 1.3,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-04",
+        "days_to_earnings": 64,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLU",
+      "sector": "Комунални услуги",
+      "chg_1d_pct": 0.76,
+      "chg_5d_pct": 1.32,
+      "rs_4w": 2.28,
+      "rs_12w": 7.01,
+      "word": "води пазара",
+      "strength": 4.64,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 7.88,
+      "rank": 4,
+      "rank_change": 0,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "TLN",
+        "rs_rating": 75,
+        "chg_1m_pct": 11.1,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-25",
+        "days_to_earnings": 85,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "ED",
+        "rs_rating": 66,
+        "chg_1m_pct": 1.1,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-18",
+        "days_to_earnings": 78,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "WTRG",
+        "rs_rating": 66,
+        "chg_1m_pct": 5.0,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-25",
+        "days_to_earnings": 85,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLV",
+      "sector": "Здравеопазване",
+      "chg_1d_pct": -1.37,
+      "chg_5d_pct": 0.76,
+      "rs_4w": -0.33,
+      "rs_12w": 8.37,
+      "word": "в крак с пазара",
+      "strength": 4.02,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 6.05,
+      "rank": 5,
+      "rank_change": -3,
+      "leader": false,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "MRNA",
+        "rs_rating": 99,
+        "chg_1m_pct": 7.6,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-12",
+        "days_to_earnings": 72,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "GKOS",
+        "rs_rating": 99,
+        "chg_1m_pct": 11.7,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-16",
+        "days_to_earnings": 76,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "ROIV",
+        "rs_rating": 98,
+        "chg_1m_pct": 22.4,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-04",
+        "days_to_earnings": 64,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLRE",
+      "sector": "Недвижими имоти",
+      "chg_1d_pct": -0.3,
+      "chg_5d_pct": 1.54,
+      "rs_4w": 1.58,
+      "rs_12w": 3.74,
+      "word": "води пазара",
+      "strength": 2.66,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 6.21,
+      "rank": 6,
+      "rank_change": -1,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "HST",
+        "rs_rating": 90,
+        "chg_1m_pct": 0.7,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-17",
+        "days_to_earnings": 77,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "PK",
+        "rs_rating": 87,
+        "chg_1m_pct": -1.1,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-25",
+        "days_to_earnings": 85,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "SPG",
+        "rs_rating": 72,
+        "chg_1m_pct": 6.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-01",
+        "days_to_earnings": 61,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLI",
+      "sector": "Индустрия",
+      "chg_1d_pct": 1.84,
+      "chg_5d_pct": 4.65,
+      "rs_4w": 1.95,
+      "rs_12w": 1.9,
+      "word": "води пазара",
+      "strength": 1.93,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 3.11,
+      "rank": 7,
+      "rank_change": 2,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "BE",
+        "rs_rating": 98,
+        "chg_1m_pct": 11.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-04",
+        "days_to_earnings": 64,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "GNRC",
+        "rs_rating": 97,
+        "chg_1m_pct": 16.5,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-10",
+        "days_to_earnings": 70,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "R",
+        "rs_rating": 96,
+        "chg_1m_pct": 4.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-10",
+        "days_to_earnings": 70,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLF",
+      "sector": "Финанси",
+      "chg_1d_pct": -0.05,
+      "chg_5d_pct": 2.14,
+      "rs_4w": 0.49,
+      "rs_12w": 2.17,
+      "word": "в крак с пазара",
+      "strength": 1.33,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 5.26,
+      "rank": 8,
+      "rank_change": -2,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "CHYM",
+        "rs_rating": 94,
+        "chg_1m_pct": 22.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-24",
+        "days_to_earnings": 84,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "CBOE",
+        "rs_rating": 89,
+        "chg_1m_pct": 8.5,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-05",
+        "days_to_earnings": 65,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "CPAY",
+        "rs_rating": 88,
+        "chg_1m_pct": 12.0,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-03",
+        "days_to_earnings": 63,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLB",
+      "sector": "Материали",
+      "chg_1d_pct": -0.27,
+      "chg_5d_pct": 3.61,
+      "rs_4w": -1.97,
+      "rs_12w": 1.3,
+      "word": "отслабва",
+      "strength": -0.33,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 2.91,
+      "rank": 9,
+      "rank_change": -1,
+      "leader": false,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "NUE",
+        "rs_rating": 93,
+        "chg_1m_pct": -1.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-01-25",
+        "days_to_earnings": 54,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "AVNT",
+        "rs_rating": 90,
+        "chg_1m_pct": 8.5,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-18",
+        "days_to_earnings": 78,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "RS",
+        "rs_rating": 89,
+        "chg_1m_pct": -2.3,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-17",
+        "days_to_earnings": 77,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLE",
+      "sector": "Енергетика",
+      "chg_1d_pct": 1.4,
+      "chg_5d_pct": 5.38,
+      "rs_4w": -4.53,
+      "rs_12w": 0.68,
+      "word": "отслабва",
+      "strength": -1.92,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": -8.9,
+      "rank": 10,
+      "rank_change": 0,
+      "leader": false,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "APA",
+        "rs_rating": 95,
+        "chg_1m_pct": -9.9,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-24",
+        "days_to_earnings": 84,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "TRGP",
+        "rs_rating": 91,
+        "chg_1m_pct": -4.6,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-18",
+        "days_to_earnings": 78,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "COP",
+        "rs_rating": 88,
+        "chg_1m_pct": -9.1,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-04",
+        "days_to_earnings": 64,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLK",
+      "sector": "Технологии",
+      "chg_1d_pct": 2.28,
+      "chg_5d_pct": 1.95,
+      "rs_4w": -3.3,
+      "rs_12w": -6.77,
+      "word": "изостава",
+      "strength": -5.04,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": -7.65,
+      "rank": 11,
+      "rank_change": 0,
+      "leader": false,
+      "confirmed_laggard": true,
+      "leaders": [
+       {
+        "ticker": "OKTA",
+        "rs_rating": 99,
+        "chg_1m_pct": -0.9,
+        "above_50": true,
+        "above_200": true
+       },
+       {
+        "ticker": "PANW",
+        "rs_rating": 98,
+        "chg_1m_pct": 8.7,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-16",
+        "days_to_earnings": 76,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "ENTG",
+        "rs_rating": 97,
+        "chg_1m_pct": 0.5,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-04",
+        "days_to_earnings": 64,
+        "earnings_soon": false
+       }
+      ]
+     }
+    ]
+   },
+   "macro": {
+    "global_signals": {
+     "VIX": {
+      "value": 19.26,
+      "chg_5d_pct": -26.93,
+      "bar_date": "2026-12-01",
+      "chg_1d_pct": -12.3,
+      "chg_1d_date": "2026-12-01"
+     },
+     "US10Y": {
+      "value": 5.05,
+      "chg_5d_bp": 15.0,
+      "chg_1d_bp": 13.1,
+      "chg_1d_date": "2026-12-01"
+     }
+    }
+   },
+   "macro_brief": "На 01.12 SPY +0.84%, QQQ +1.80% за сесията; SPY е 5.1% под 52-седм. връх, QQQ е 11.8% под 52-седм. връх. Секторите: нагоре 6 от 11 (най-силен за деня: XLK +2.3%), надолу 5; по таблицата водят XLC (RS 4 седм. +12.6, днес +1.5%) и XLY (RS 4 седм. +4.6, днес +0.9%), най-слаби са XLK (-3.3, днес +2.3%) и XLE (-4.5, днес +1.4%). VIX 19.26 (-12.3% за сесията) и 10-годишната доходност 5.05% (+15.0 б.п. за 5 сесии)."
+  },
+  "2026-12-04": {
+   "market_day": {
+    "as_of": "2026-12-03",
+    "indexes": {
+     "SPY": {
+      "chg_1d_pct": 0.04,
+      "from_high_pct": -5.12
+     },
+     "RSP": {
+      "chg_1d_pct": 0.15,
+      "from_high_pct": -1.52
+     },
+     "IWM": {
+      "chg_1d_pct": -0.09,
+      "from_high_pct": -9.07
+     },
+     "QQQ": {
+      "chg_1d_pct": 0.89,
+      "from_high_pct": -11.52
+     }
+    },
+    "sectors": [
+     {
+      "etf": "XLC",
+      "sector": "Комуникации",
+      "chg_1d_pct": -1.75
+     },
+     {
+      "etf": "XLE",
+      "sector": "Енергетика",
+      "chg_1d_pct": -1.27
+     },
+     {
+      "etf": "XLF",
+      "sector": "Финанси",
+      "chg_1d_pct": -1.07
+     },
+     {
+      "etf": "XLV",
+      "sector": "Здравеопазване",
+      "chg_1d_pct": -0.72
+     },
+     {
+      "etf": "XLY",
+      "sector": "Потребителски (циклични)",
+      "chg_1d_pct": -0.49
+     },
+     {
+      "etf": "XLP",
+      "sector": "Потребителски (защитни)",
+      "chg_1d_pct": 0.03
+     },
+     {
+      "etf": "XLRE",
+      "sector": "Недвижими имоти",
+      "chg_1d_pct": 0.23
+     },
+     {
+      "etf": "XLU",
+      "sector": "Комунални услуги",
+      "chg_1d_pct": 0.34
+     },
+     {
+      "etf": "XLI",
+      "sector": "Индустрия",
+      "chg_1d_pct": 0.83
+     },
+     {
+      "etf": "XLB",
+      "sector": "Материали",
+      "chg_1d_pct": 1.24
+     },
+     {
+      "etf": "XLK",
+      "sector": "Технологии",
+      "chg_1d_pct": 1.84
+     }
+    ],
+    "down": 5,
+    "total": 11,
+    "selloff": false
+   },
+   "sector_board": {
+    "sectors": [
+     {
+      "etf": "XLP",
+      "sector": "Потребителски (защитни)",
+      "chg_1d_pct": 0.03,
+      "chg_5d_pct": -0.65,
+      "rs_4w": 3.47,
+      "rs_12w": 13.43,
+      "word": "води пазара",
+      "strength": 8.45,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 14.53,
+      "rank": 1,
+      "rank_change": 0,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "ELF",
+        "rs_rating": 97,
+        "chg_1m_pct": 12.3,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-03",
+        "days_to_earnings": 61,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "TGT",
+        "rs_rating": 95,
+        "chg_1m_pct": 14.0,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-03-03",
+        "days_to_earnings": 89,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "USFD",
+        "rs_rating": 87,
+        "chg_1m_pct": 11.9,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-11",
+        "days_to_earnings": 69,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLU",
+      "sector": "Комунални услуги",
+      "chg_1d_pct": 0.34,
+      "chg_5d_pct": 2.38,
+      "rs_4w": 6.21,
+      "rs_12w": 8.52,
+      "word": "води пазара",
+      "strength": 7.36,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 10.6,
+      "rank": 2,
+      "rank_change": 1,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "TLN",
+        "rs_rating": 82,
+        "chg_1m_pct": 11.5,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-25",
+        "days_to_earnings": 83,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "ED",
+        "rs_rating": 72,
+        "chg_1m_pct": 3.1,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-18",
+        "days_to_earnings": 76,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "WTRG",
+        "rs_rating": 71,
+        "chg_1m_pct": 6.5,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-25",
+        "days_to_earnings": 83,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLY",
+      "sector": "Потребителски (циклични)",
+      "chg_1d_pct": -0.49,
+      "chg_5d_pct": 2.79,
+      "rs_4w": 2.42,
+      "rs_12w": 9.48,
+      "word": "води пазара",
+      "strength": 5.95,
+      "rs_at_6m_high": true,
+      "rs_4w_prev": 9.78,
+      "rank": 3,
+      "rank_change": 2,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "SN",
+        "rs_rating": 99,
+        "chg_1m_pct": 22.5,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-10",
+        "days_to_earnings": 68,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "CROX",
+        "rs_rating": 98,
+        "chg_1m_pct": 7.2,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-11",
+        "days_to_earnings": 69,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "ANF",
+        "rs_rating": 97,
+        "chg_1m_pct": 13.0,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-03-03",
+        "days_to_earnings": 89,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLV",
+      "sector": "Здравеопазване",
+      "chg_1d_pct": -0.72,
+      "chg_5d_pct": -0.63,
+      "rs_4w": -0.17,
+      "rs_12w": 11.07,
+      "word": "в крак с пазара",
+      "strength": 5.45,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 10.13,
+      "rank": 4,
+      "rank_change": -2,
+      "leader": false,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "MRNA",
+        "rs_rating": 99,
+        "chg_1m_pct": 7.7,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-12",
+        "days_to_earnings": 70,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "GKOS",
+        "rs_rating": 99,
+        "chg_1m_pct": 13.2,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-16",
+        "days_to_earnings": 74,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "ROIV",
+        "rs_rating": 98,
+        "chg_1m_pct": 30.9,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-04",
+        "days_to_earnings": 62,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLC",
+      "sector": "Комуникации",
+      "chg_1d_pct": -1.75,
+      "chg_5d_pct": 3.08,
+      "rs_4w": 7.37,
+      "rs_12w": 1.11,
+      "word": "води пазара",
+      "strength": 4.24,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 10.1,
+      "rank": 5,
+      "rank_change": 2,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "SIRI",
+        "rs_rating": 91,
+        "chg_1m_pct": 8.3,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-04",
+        "days_to_earnings": 62,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "LYV",
+        "rs_rating": 84,
+        "chg_1m_pct": 5.9,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-18",
+        "days_to_earnings": 76,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "DIS",
+        "rs_rating": 81,
+        "chg_1m_pct": 13.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-01",
+        "days_to_earnings": 59,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLI",
+      "sector": "Индустрия",
+      "chg_1d_pct": 0.83,
+      "chg_5d_pct": 5.74,
+      "rs_4w": 5.48,
+      "rs_12w": 2.45,
+      "word": "води пазара",
+      "strength": 3.96,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 4.22,
+      "rank": 6,
+      "rank_change": 3,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "BE",
+        "rs_rating": 97,
+        "chg_1m_pct": 6.2,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-04",
+        "days_to_earnings": 62,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "SAIC",
+        "rs_rating": 97,
+        "chg_1m_pct": 11.6,
+        "above_50": true,
+        "above_200": true
+       },
+       {
+        "ticker": "GNRC",
+        "rs_rating": 96,
+        "chg_1m_pct": 12.2,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-10",
+        "days_to_earnings": 68,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLRE",
+      "sector": "Недвижими имоти",
+      "chg_1d_pct": 0.23,
+      "chg_5d_pct": 0.07,
+      "rs_4w": 0.91,
+      "rs_12w": 4.72,
+      "word": "в крак с пазара",
+      "strength": 2.81,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 12.18,
+      "rank": 7,
+      "rank_change": -3,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "PK",
+        "rs_rating": 91,
+        "chg_1m_pct": 0.9,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-25",
+        "days_to_earnings": 83,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "HST",
+        "rs_rating": 90,
+        "chg_1m_pct": -0.5,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-17",
+        "days_to_earnings": 75,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "EXR",
+        "rs_rating": 73,
+        "chg_1m_pct": 2.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-18",
+        "days_to_earnings": 76,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLE",
+      "sector": "Енергетика",
+      "chg_1d_pct": -1.27,
+      "chg_5d_pct": 3.17,
+      "rs_4w": 2.61,
+      "rs_12w": 2.55,
+      "word": "води пазара",
+      "strength": 2.58,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": -4.13,
+      "rank": 8,
+      "rank_change": 2,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "TRGP",
+        "rs_rating": 93,
+        "chg_1m_pct": 1.5,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-18",
+        "days_to_earnings": 76,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "RRC",
+        "rs_rating": 84,
+        "chg_1m_pct": -6.9,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-23",
+        "days_to_earnings": 81,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "KMI",
+        "rs_rating": 65,
+        "chg_1m_pct": 0.7,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-01-27",
+        "days_to_earnings": 54,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLB",
+      "sector": "Материали",
+      "chg_1d_pct": 1.24,
+      "chg_5d_pct": 1.93,
+      "rs_4w": 0.47,
+      "rs_12w": 3.94,
+      "word": "в крак с пазара",
+      "strength": 2.2,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 6.41,
+      "rank": 9,
+      "rank_change": -1,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "SOLS",
+        "rs_rating": 95,
+        "chg_1m_pct": 16.0,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-10",
+        "days_to_earnings": 68,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "NUE",
+        "rs_rating": 90,
+        "chg_1m_pct": -3.9,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-01-25",
+        "days_to_earnings": 52,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "AVNT",
+        "rs_rating": 89,
+        "chg_1m_pct": 7.3,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-18",
+        "days_to_earnings": 76,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLF",
+      "sector": "Финанси",
+      "chg_1d_pct": -1.07,
+      "chg_5d_pct": 0.16,
+      "rs_4w": -0.82,
+      "rs_12w": 1.61,
+      "word": "в крак с пазара",
+      "strength": 0.4,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 8.49,
+      "rank": 10,
+      "rank_change": -4,
+      "leader": false,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "CHYM",
+        "rs_rating": 95,
+        "chg_1m_pct": 25.9,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-24",
+        "days_to_earnings": 82,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "CBOE",
+        "rs_rating": 92,
+        "chg_1m_pct": 7.4,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-05",
+        "days_to_earnings": 63,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "CPAY",
+        "rs_rating": 89,
+        "chg_1m_pct": 14.0,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-03",
+        "days_to_earnings": 61,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLK",
+      "sector": "Технологии",
+      "chg_1d_pct": 1.84,
+      "chg_5d_pct": 7.25,
+      "rs_4w": -1.79,
+      "rs_12w": -7.16,
+      "word": "изостава",
+      "strength": -4.48,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": -12.11,
+      "rank": 11,
+      "rank_change": 0,
+      "leader": false,
+      "confirmed_laggard": true,
+      "leaders": [
+       {
+        "ticker": "OKTA",
+        "rs_rating": 99,
+        "chg_1m_pct": 22.4,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-03-03",
+        "days_to_earnings": 89,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "CRWD",
+        "rs_rating": 98,
+        "chg_1m_pct": 11.0,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-03-02",
+        "days_to_earnings": 88,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "ENTG",
+        "rs_rating": 98,
+        "chg_1m_pct": 11.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-04",
+        "days_to_earnings": 62,
+        "earnings_soon": false
+       }
+      ]
+     }
+    ]
+   },
+   "macro": {
+    "global_signals": {
+     "VIX": {
+      "value": 18.46,
+      "chg_5d_pct": -31.12,
+      "bar_date": "2026-12-03",
+      "chg_1d_pct": 0.44,
+      "chg_1d_date": "2026-12-03"
+     },
+     "US10Y": {
+      "value": 5.08,
+      "chg_5d_bp": 22.8,
+      "chg_1d_bp": 0.0,
+      "chg_1d_date": "2026-12-03"
+     }
+    }
+   },
+   "macro_brief": "На 03.12 SPY +0.04%, QQQ +0.89% за сесията; SPY е 5.1% под 52-седм. връх, QQQ е 11.5% под 52-седм. връх. Секторите: нагоре 6 от 11 (най-силен за деня: XLK +1.8%), надолу 5; по таблицата водят XLP (RS 4 седм. +3.5, днес +0.0%) и XLU (RS 4 седм. +6.2, днес +0.3%), най-слаби са XLK (-1.8, днес +1.8%) и XLF (-0.8, днес -1.1%). VIX 18.46 (+0.4% за сесията) и 10-годишната доходност 5.08% (+22.8 б.п. за 5 сесии)."
+  },
+  "2026-11-30": {
+   "market_day": {
+    "as_of": "2026-11-27",
+    "indexes": {
+     "SPY": {
+      "chg_1d_pct": 1.62,
+      "from_high_pct": -6.52
+     },
+     "RSP": {
+      "chg_1d_pct": 1.22,
+      "from_high_pct": -2.22
+     },
+     "IWM": {
+      "chg_1d_pct": 1.83,
+      "from_high_pct": -10.02
+     },
+     "QQQ": {
+      "chg_1d_pct": 2.69,
+      "from_high_pct": -14.31
+     }
+    },
+    "sectors": [
+     {
+      "etf": "XLV",
+      "sector": "Здравеопазване",
+      "chg_1d_pct": 0.28
+     },
+     {
+      "etf": "XLU",
+      "sector": "Комунални услуги",
+      "chg_1d_pct": 0.28
+     },
+     {
+      "etf": "XLP",
+      "sector": "Потребителски (защитни)",
+      "chg_1d_pct": 0.41
+     },
+     {
+      "etf": "XLRE",
+      "sector": "Недвижими имоти",
+      "chg_1d_pct": 0.64
+     },
+     {
+      "etf": "XLF",
+      "sector": "Финанси",
+      "chg_1d_pct": 1.15
+     },
+     {
+      "etf": "XLE",
+      "sector": "Енергетика",
+      "chg_1d_pct": 1.26
+     },
+     {
+      "etf": "XLI",
+      "sector": "Индустрия",
+      "chg_1d_pct": 1.6
+     },
+     {
+      "etf": "XLB",
+      "sector": "Материали",
+      "chg_1d_pct": 1.84
+     },
+     {
+      "etf": "XLC",
+      "sector": "Комуникации",
+      "chg_1d_pct": 1.99
+     },
+     {
+      "etf": "XLY",
+      "sector": "Потребителски (циклични)",
+      "chg_1d_pct": 2.11
+     },
+     {
+      "etf": "XLK",
+      "sector": "Технологии",
+      "chg_1d_pct": 2.8
+     }
+    ],
+    "down": 0,
+    "total": 11,
+    "selloff": false
+   },
+   "sector_board": {
+    "sectors": [
+     {
+      "etf": "XLP",
+      "sector": "Потребителски (защитни)",
+      "chg_1d_pct": 0.41,
+      "chg_5d_pct": 3.14,
+      "rs_4w": 11.03,
+      "rs_12w": 15.33,
+      "word": "води пазара",
+      "strength": 13.18,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 6.56,
+      "rank": 1,
+      "rank_change": 0,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "ELF",
+        "rs_rating": 98,
+        "chg_1m_pct": -2.1,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-03",
+        "days_to_earnings": 65,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "TGT",
+        "rs_rating": 96,
+        "chg_1m_pct": 15.4,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-03-03",
+        "days_to_earnings": 93,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "DG",
+        "rs_rating": 91,
+        "chg_1m_pct": 10.0,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2026-12-03",
+        "days_to_earnings": 3,
+        "earnings_soon": true
+       }
+      ]
+     },
+     {
+      "etf": "XLV",
+      "sector": "Здравеопазване",
+      "chg_1d_pct": 0.28,
+      "chg_5d_pct": 3.8,
+      "rs_4w": 5.73,
+      "rs_12w": 13.91,
+      "word": "води пазара",
+      "strength": 9.82,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 4.46,
+      "rank": 2,
+      "rank_change": 1,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "MRNA",
+        "rs_rating": 99,
+        "chg_1m_pct": 6.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-12",
+        "days_to_earnings": 74,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "GKOS",
+        "rs_rating": 99,
+        "chg_1m_pct": 45.5,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-16",
+        "days_to_earnings": 78,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "CRL",
+        "rs_rating": 98,
+        "chg_1m_pct": -9.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-17",
+        "days_to_earnings": 79,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLY",
+      "sector": "Потребителски (циклични)",
+      "chg_1d_pct": 2.11,
+      "chg_5d_pct": 3.53,
+      "rs_4w": 9.06,
+      "rs_12w": 8.34,
+      "word": "води пазара",
+      "strength": 8.7,
+      "rs_at_6m_high": true,
+      "rs_4w_prev": 7.52,
+      "rank": 3,
+      "rank_change": 1,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "ANF",
+        "rs_rating": 99,
+        "chg_1m_pct": 14.4,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-03-03",
+        "days_to_earnings": 93,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "CROX",
+        "rs_rating": 99,
+        "chg_1m_pct": 35.4,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-11",
+        "days_to_earnings": 73,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "SN",
+        "rs_rating": 99,
+        "chg_1m_pct": 19.6,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-10",
+        "days_to_earnings": 72,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLU",
+      "sector": "Комунални услуги",
+      "chg_1d_pct": 0.28,
+      "chg_5d_pct": 1.67,
+      "rs_4w": 7.08,
+      "rs_12w": 9.59,
+      "word": "води пазара",
+      "strength": 8.33,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 7.07,
+      "rank": 4,
+      "rank_change": -2,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "ED",
+        "rs_rating": 74,
+        "chg_1m_pct": 5.3,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-18",
+        "days_to_earnings": 80,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "WTRG",
+        "rs_rating": 73,
+        "chg_1m_pct": 10.3,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-25",
+        "days_to_earnings": 87,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "AWK",
+        "rs_rating": 71,
+        "chg_1m_pct": 10.0,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-17",
+        "days_to_earnings": 79,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLRE",
+      "sector": "Недвижими имоти",
+      "chg_1d_pct": 0.64,
+      "chg_5d_pct": 2.94,
+      "rs_4w": 8.28,
+      "rs_12w": 6.01,
+      "word": "води пазара",
+      "strength": 7.15,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 7.62,
+      "rank": 5,
+      "rank_change": 0,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "HST",
+        "rs_rating": 87,
+        "chg_1m_pct": -0.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-17",
+        "days_to_earnings": 79,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "PK",
+        "rs_rating": 83,
+        "chg_1m_pct": -4.1,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-25",
+        "days_to_earnings": 87,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "CUBE",
+        "rs_rating": 78,
+        "chg_1m_pct": 13.2,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-25",
+        "days_to_earnings": 87,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLC",
+      "sector": "Комуникации",
+      "chg_1d_pct": 1.99,
+      "chg_5d_pct": 4.59,
+      "rs_4w": 12.18,
+      "rs_12w": 1.64,
+      "word": "води пазара",
+      "strength": 6.91,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 2.09,
+      "rank": 6,
+      "rank_change": 2,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "SIRI",
+        "rs_rating": 94,
+        "chg_1m_pct": 20.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-04",
+        "days_to_earnings": 66,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "DIS",
+        "rs_rating": 81,
+        "chg_1m_pct": 16.7,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-01",
+        "days_to_earnings": 63,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "LYV",
+        "rs_rating": 78,
+        "chg_1m_pct": 5.7,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-18",
+        "days_to_earnings": 80,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLF",
+      "sector": "Финанси",
+      "chg_1d_pct": 1.15,
+      "chg_5d_pct": 2.84,
+      "rs_4w": 6.04,
+      "rs_12w": 4.42,
+      "word": "води пазара",
+      "strength": 5.23,
+      "rs_at_6m_high": true,
+      "rs_4w_prev": 4.7,
+      "rank": 7,
+      "rank_change": -1,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "CHYM",
+        "rs_rating": 95,
+        "chg_1m_pct": 16.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-24",
+        "days_to_earnings": 86,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "CPAY",
+        "rs_rating": 92,
+        "chg_1m_pct": 15.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-03",
+        "days_to_earnings": 65,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "RGA",
+        "rs_rating": 91,
+        "chg_1m_pct": 7.1,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-11",
+        "days_to_earnings": 73,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLB",
+      "sector": "Материали",
+      "chg_1d_pct": 1.84,
+      "chg_5d_pct": 5.52,
+      "rs_4w": 4.87,
+      "rs_12w": 4.46,
+      "word": "води пазара",
+      "strength": 4.66,
+      "rs_at_6m_high": true,
+      "rs_4w_prev": 2.03,
+      "rank": 8,
+      "rank_change": -1,
+      "leader": true,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "NUE",
+        "rs_rating": 92,
+        "chg_1m_pct": -5.5,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-01-25",
+        "days_to_earnings": 56,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "AVNT",
+        "rs_rating": 90,
+        "chg_1m_pct": 9.5,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-18",
+        "days_to_earnings": 80,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "RS",
+        "rs_rating": 89,
+        "chg_1m_pct": -3.2,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-17",
+        "days_to_earnings": 79,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLI",
+      "sector": "Индустрия",
+      "chg_1d_pct": 1.6,
+      "chg_5d_pct": 2.6,
+      "rs_4w": 2.8,
+      "rs_12w": -0.42,
+      "word": "набира сила",
+      "strength": 1.19,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": 3.28,
+      "rank": 9,
+      "rank_change": 0,
+      "leader": false,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "SAIC",
+        "rs_rating": 96,
+        "chg_1m_pct": 1.5,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2026-12-03",
+        "days_to_earnings": 3,
+        "earnings_soon": true
+       },
+       {
+        "ticker": "FCN",
+        "rs_rating": 94,
+        "chg_1m_pct": 33.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-25",
+        "days_to_earnings": 87,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "MIDD",
+        "rs_rating": 94,
+        "chg_1m_pct": 19.4,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-25",
+        "days_to_earnings": 87,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLE",
+      "sector": "Енергетика",
+      "chg_1d_pct": 1.26,
+      "chg_5d_pct": 1.28,
+      "rs_4w": -5.19,
+      "rs_12w": 1.9,
+      "word": "отслабва",
+      "strength": -1.65,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": -3.83,
+      "rank": 10,
+      "rank_change": 0,
+      "leader": false,
+      "confirmed_laggard": false,
+      "leaders": [
+       {
+        "ticker": "RRC",
+        "rs_rating": 90,
+        "chg_1m_pct": -8.6,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-23",
+        "days_to_earnings": 85,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "AR",
+        "rs_rating": 42,
+        "chg_1m_pct": -11.2,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-10",
+        "days_to_earnings": 72,
+        "earnings_soon": false
+       }
+      ]
+     },
+     {
+      "etf": "XLK",
+      "sector": "Технологии",
+      "chg_1d_pct": 2.8,
+      "chg_5d_pct": -0.34,
+      "rs_4w": -10.37,
+      "rs_12w": -9.68,
+      "word": "изостава",
+      "strength": -10.02,
+      "rs_at_6m_high": false,
+      "rs_4w_prev": -5.95,
+      "rank": 11,
+      "rank_change": 0,
+      "leader": false,
+      "confirmed_laggard": true,
+      "leaders": [
+       {
+        "ticker": "OKTA",
+        "rs_rating": 99,
+        "chg_1m_pct": -6.8,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2026-12-01",
+        "days_to_earnings": 1,
+        "earnings_soon": true
+       },
+       {
+        "ticker": "PANW",
+        "rs_rating": 98,
+        "chg_1m_pct": -7.0,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-16",
+        "days_to_earnings": 78,
+        "earnings_soon": false
+       },
+       {
+        "ticker": "SYNA",
+        "rs_rating": 98,
+        "chg_1m_pct": -1.0,
+        "above_50": true,
+        "above_200": true,
+        "next_earnings": "2027-02-04",
+        "days_to_earnings": 66,
+        "earnings_soon": false
+       }
+      ]
+     }
+    ]
+   },
+   "macro": {
+    "global_signals": {
+     "VIX": {
+      "value": 23.81,
+      "chg_5d_pct": -33.66,
+      "bar_date": "2026-11-27",
+      "chg_1d_pct": -11.16,
+      "chg_1d_date": "2026-11-27"
+     },
+     "US10Y": {
+      "value": 4.94,
+      "chg_5d_bp": 2.4,
+      "chg_1d_bp": 8.8,
+      "chg_1d_date": "2026-11-27"
+     }
+    }
+   },
+   "macro_brief": "На 27.11 SPY +1.62%, QQQ +2.69% за сесията; SPY е 6.5% под 52-седм. връх, QQQ е 14.3% под 52-седм. връх. Секторите: нагоре 11 от 11 (най-силен за деня: XLK +2.8%), надолу 0; по таблицата водят XLP (RS 4 седм. +11.0, днес +0.4%) и XLV (RS 4 седм. +5.7, днес +0.3%), най-слаби са XLK (-10.4, днес +2.8%) и XLE (-5.2, днес +1.3%). VIX 23.81 (-11.2% за сесията) и 10-годишната доходност 4.94% (+2.4 б.п. за 5 сесии)."
+  }
+ }
+}

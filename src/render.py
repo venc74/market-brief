@@ -1158,6 +1158,13 @@ def split_canslim(watchlist: list[dict]) -> tuple[list[dict], list[dict]]:
 # 30.10.2026 (т. 9–10): split_watchlist (карти / компактни редове, 10.10) → split_canslim (Чака пробив / На радара).
 
 
+def _macro_lines_email(lines: list | None) -> str:
+    """04.12.2026 (Б1): макрото в имейла — един факт на ред, удебелените части — <b>. Без редове → "" (старите брифове — абзаците)."""
+    if not lines:
+        return ""
+    return "".join("<div>" + "".join(f"<b>{_e(t)}</b>" if b else _e(t) for t, b in ln) + "</div>" for ln in lines)
+
+
 def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: bool = True, as_of: dt.date | None = None,
                      generated: tuple[str, str] | None = None) -> str:
     """
@@ -1198,6 +1205,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         qm_peak_max_below=config.QM_PEAK_MAX_BELOW_52W_PCT, qm_ret6m_min=config.QM_RET6M_MIN_PCT,   # 16.11.2026 (т. 16): правилото за лидер
         offering_lines=offering_lines(brief), offering_days=config.OFFERING_LOOKBACK_DAYS,   # 16.11.2026 (т. 13): книгите и наблюдаваните без карта
         macro_paragraphs=_paragraphs(brief["ai_macro"].get("macro_brief") or ""),   # 29.10.2026: разказът по абзаци; regime_comment е махнат
+        macro_lines=brief["ai_macro"].get("lines") or None,                     # 04.12.2026 (Б1): един факт на ред, ключовите числа — удебелени
         sector_logic=brief["ai_macro"].get("sector_logic", []),
         fundamentals_note=fundamentals_note(brief.get("screener_status")),   # 06.11.2026 (т. 2)
         excluded_deals=excluded_deals(brief.get("deals_closed")),            # 09.11.2026 (ROKU)
@@ -1571,7 +1579,7 @@ def render_email(brief: dict) -> str:
   {news_block}
 
   <tr><td style="padding:20px 28px;font-size:14px;color:#111827;line-height:1.6">
-    {"<br><br>".join(_e(x) for x in _paragraphs(brief['ai_macro']['macro_brief'] or "")) or _e(brief['ai_macro']['macro_brief'])}
+    {_macro_lines_email(brief['ai_macro'].get('lines')) or "<br><br>".join(_e(x) for x in _paragraphs(brief['ai_macro']['macro_brief'] or "")) or _e(brief['ai_macro']['macro_brief'])}
     {(f'<div style="color:#374151;font-size:13px;margin-top:8px">{_e(_put_call_line(brief))}</div>') if _put_call_line(brief) else ""}
     {_week_calendar_email(brief.get("week_calendar"))}
     {(f'<div style="color:#6b7280;font-size:12px;margin-top:8px">{_e(_futures_line(brief))}</div>') if _futures_line(brief) else ""}

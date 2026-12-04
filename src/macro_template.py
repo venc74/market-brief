@@ -55,7 +55,85 @@ def sentences(day: dict | None, board: dict | None, macro: dict | None) -> list[
     return out
 
 
-def macro_brief(day: dict | None, board: dict | None, macro: dict | None) -> dict:
-    """{"macro_brief": текстът, "source": "code", "sentences": N} — на мястото на ai_macro (същият ключ за страницата и имейла)."""
+# ──────────────────────────────────────────────────────────────────────────
+# 04.12.2026 (пакет 30.11–04.12, Б1): макрото — ЕДИН ФАКТ НА РЕД, числата са същите като в изреченията, ключовите — удебелени (дневната промяна на SPY / QQQ, колко сектора
+# нагоре / надолу, VIX и 10Y). Ред = списък от части [текст, удебелено]. Изреченията (macro_brief) остават същите — за проверките и за стари брифове; страницата и имейлът
+# показват редовете, когато ги има. Отрицателното число — с типографски минус „−“ (както в примера на Венци за 01.12).
+# ──────────────────────────────────────────────────────────────────────────
+_WD = ("понеделник", "вторник", "сряда", "четвъртък", "петък", "събота", "неделя")
+
+
+def _n(x: float, fmt: str) -> str:
+    return format(x, fmt).replace("-", "−")
+
+
+def lines(day: dict | None, board: dict | None, macro: dict | None, today: str | None = None) -> list[list[list]]:
+    """
+    → редове: „Вчера (01.12)“ (или „Последната сесия (27.11, петък)“, когато сесията не е вчерашният ден), SPY, QQQ, сектори, водят, изостават, VIX · 10Y. Липсва число → редът го
+    пропуска. Реално (брифът от 02.12): „SPY +0.84% · 5.1% под 52-седм. връх“, „Водят (RS 4 седм.): XLC +12.6 (днес +1.5%) · XLY +4.6 (днес +0.9%)“. Чиста функция.
+    """
+    import datetime as dt
+    out: list[list[list]] = []
+    as_of = (day or {}).get("as_of")
+    if as_of:
+        try:
+            d = dt.date.fromisoformat(str(as_of)[:10])
+            y = today and (dt.date.fromisoformat(str(today)[:10]) - d).days == 1
+            ec = None
+            try:
+                from src import sessions
+                ec = sessions.early_close(d)                                    # 27.11 — съкратена сесия (Б2): обемите за деня са непълни
+            except Exception:
+                pass
+            out.append([["Вчера" if y or not today else "Последната сесия", True], [f" ({_dm(as_of)}" + ("" if y or not today else f", {_WD[d.weekday()]}") + ")"
+                                                                                     + (f" · съкратена сесия до {ec} Ню Йорк" if ec else ""), False]])
+        except ValueError:
+            pass
+    idx = (day or {}).get("indexes") or {}
+    for name in ("SPY", "QQQ"):
+        x = idx.get(name) or {}
+        if not isinstance(x.get("chg_1d_pct"), (int, float)):
+            continue
+        ln = [[f"{name} ", False], [_n(x["chg_1d_pct"], "+.2f") + "%", True]]
+        if isinstance(x.get("from_high_pct"), (int, float)):
+            ln.append([f" · {abs(x['from_high_pct']):.1f}% под 52-седм. връх" if x["from_high_pct"] < 0 else " · на 52-седм. връх", False])
+        out.append(ln)
+    rows = [r for r in (board or {}).get("sectors") or [] if isinstance(r.get("chg_1d_pct"), (int, float))]
+    if rows:
+        up, down = sum(1 for r in rows if r["chg_1d_pct"] > 0), sum(1 for r in rows if r["chg_1d_pct"] < 0)
+        flat = len(rows) - up - down
+        ln = [["Сектори: ", False], [str(up), True], [" нагоре / ", False], [str(down), True], [" надолу", False]]
+        if flat:
+            ln.append([f" / {flat} без промяна", False])
+        ups = sorted((r for r in rows if r["chg_1d_pct"] > 0), key=lambda r: -r["chg_1d_pct"])
+        if len(ups) == 1:
+            ln.append([f" · единственият нагоре {ups[0]['etf']} {_n(ups[0]['chg_1d_pct'], '+.1f')}%", False])
+        elif ups:
+            ln.append([f" · най-силен за деня {ups[0]['etf']} {_n(ups[0]['chg_1d_pct'], '+.1f')}%", False])
+        out.append(ln)
+        rs = [r for r in rows if isinstance(r.get("rs_4w"), (int, float))]
+        f = lambda r: f"{r['etf']} {_n(r['rs_4w'], '+.1f')} (днес {_n(r['chg_1d_pct'], '+.1f')}%)"
+        if rs[:2]:
+            out.append([["Водят (RS 4 седм.): ", False], [" · ".join(f(r) for r in rs[:2]), False]])
+        if len(rs) > 3:
+            out.append([["Изостават: ", False], [" · ".join(f(r) for r in rs[-2:][::-1]), False]])
+    g = (macro or {}).get("global_signals") or {}
+    vix, y10 = g.get("VIX") or {}, g.get("US10Y") or {}
+    ln = []
+    if isinstance(vix.get("value"), (int, float)):
+        ln += [["VIX ", False], [f"{vix['value']:.2f}", True]]
+        if isinstance(vix.get("chg_1d_pct"), (int, float)):
+            ln.append([f" ({_n(vix['chg_1d_pct'], '+.1f')}%)", False])
+    if isinstance(y10.get("value"), (int, float)):
+        ln += [[" · " if ln else "", False], ["10Y ", False], [f"{y10['value']:.2f}%", True]]
+        if isinstance(y10.get("chg_5d_bp"), (int, float)):
+            ln.append([f" ({_n(y10['chg_5d_bp'], '+.1f')} б.п. за 5 сесии)", False])
+    if ln:
+        out.append([p for p in ln if p[0]])
+    return out
+
+
+def macro_brief(day: dict | None, board: dict | None, macro: dict | None, today: str | None = None) -> dict:
+    """{"macro_brief": текстът, "source": "code", "sentences": N, "lines": редовете (Б1)} — на мястото на ai_macro (същият ключ за страницата и имейла)."""
     s = sentences(day, board, macro)
-    return {"macro_brief": " ".join(s), "source": "code", "sentences": len(s)}
+    return {"macro_brief": " ".join(s), "source": "code", "sentences": len(s), "lines": lines(day, board, macro, today)}

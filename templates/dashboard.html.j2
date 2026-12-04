@@ -783,7 +783,9 @@
 <section>
   <h2>Макро бриф</h2>
   {# 29.10.2026 (разходката, т. 5): разказ в 2–3 абзаца (празен ред между тях); абзацът на AI за режима е махнат — режимът е в термометъра, от кода #}
-  <div class="prose">{% for para in macro_paragraphs %}<p style="margin:0{% if not loop.last %} 0 10px{% endif %}">{{ para }}</p>{% else %}{{ macro_brief }}{% endfor %}</div>
+  {# 04.12.2026 (пакет 30.11–04.12, Б1): един факт на ред, числата — същите, ключовите — удебелени (macro_template.lines); старите брифове — абзаците #}
+  {% if macro_lines %}<div class="prose macro-lines">{% for ln in macro_lines %}<div style="margin:0 0 3px">{% for part in ln %}{% if part[1] %}<b>{{ part[0] }}</b>{% else %}{{ part[0] }}{% endif %}{% endfor %}</div>{% endfor %}</div>
+  {% else %}<div class="prose">{% for para in macro_paragraphs %}<p style="margin:0{% if not loop.last %} 0 10px{% endif %}">{{ para }}</p>{% else %}{{ macro_brief }}{% endfor %}</div>{% endif %}
   {# 16.11.2026 (пакет 16.11, т. 2): Put/Call — изречението е от кода (AI изречение за P/C пада в проверката за термини) #}
   {% if put_call_line %}<div class="small" style="font-size:12.5px;margin-top:8px">{{ put_call_line }}</div>{% endif %}
   {# 19.10.2026: договорът и часът на цената на фючърсите — от кода (CL=F в Yahoo вече е декемврийският, Reuters котира ноемврийския) #}

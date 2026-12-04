@@ -121,9 +121,10 @@ with contextlib.redirect_stdout(io.StringIO()):
     page = render.render_dashboard(b, publish=False); mail = render.render_email(b)
 txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))
 assert "САЩ са одобрили продажбата на близо 900 000 AI чипа на Китай" in txt and "наши тикъри: NVDA" in txt and "наши тикъри: няма" in txt
-assert "преводът е пропуснат — несъответствие (липсва: 900000)" in txt and "На 19.11 SPY -1.96%, QQQ -2.19% за сесията" in txt
+assert "преводът е пропуснат — несъответствие (липсва: 900000)" in txt
+assert "SPY −1.96% · 8.1% под 52-седм. връх" in txt and "QQQ −2.19% · 15.1% под 52-седм. връх" in txt         # 04.12.2026 (Б1): страницата — по ред (изречението остава в данните, т. 1)
 assert "САЩ са одобрили продажбата на близо 900 000 AI чипа" in mail and "наши тикъри: NVDA" in mail
 src = (ROOT / "src" / "main.py").read_text(encoding="utf-8")
-assert "if config.ENABLE_AI_MACRO else macro_template.macro_brief(market_day, sector_board, macro)" in src
+assert "if config.ENABLE_AI_MACRO else macro_template.macro_brief(market_day, sector_board, macro, today=today)" in src
 print("  ✓ преводът под заглавието, бележката при несъответствие, източник · час · наши тикъри; макрото — от кода")
 print("\n✅ test_ai_out: всичко мина")
