@@ -83,7 +83,7 @@ def load_watch_names() -> dict[str, str]:
         return {}
 
 
-_NAME_SUFFIX = re.compile(r"(?:,?\s+(?:Inc\.?|Incorporated|Corporation|Corp\.?|plc|PLC|SE|N\.V\.|NV|S\.A\.|AG|Ltd\.?|Limited|Holdings?|Group|Companies|Company|Co\.?"
+_NAME_SUFFIX = re.compile(r"(?:,?\s+(?:Inc\.?|Incorporated|Corporation|Corp\.?|plc|PLC|SE|N\.V\.|NV|S\.A\.|AG|Ltd\.?|Limited|Holdings?|Group|Companies|Company|Co\.?|PBC|P\.B\.C\."
                           r"|Technologies|Technology))+\.?$")
 _UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
 
@@ -96,8 +96,8 @@ def company_keys(name: str | None, others=None) -> set[str]:
     """
     n = _NAME_SUFFIX.sub("", (name or "").strip()).strip(" ,")
     keys = {n} if n else set()
-    first = n.split()[0] if n.split() else ""
-    taken = {str(o).split()[0].lower() for o in (others or []) if str(o or "").split()}
+    first = n.split()[0].strip(",;:") if n.split() else ""                     # 04.12.2026 (А1г): „Anthropic, PBC“ даваше ключ „Anthropic,“ (със запетая)
+    taken = {str(o).split()[0].strip(",;:").lower() for o in (others or []) if str(o or "").split()}
     if len(first) >= 3 and first.lower() not in taken:
         keys.add(first)
     return keys
@@ -515,7 +515,43 @@ def split_new_old(txns: list[dict], since_day: str) -> tuple[list[dict], list[di
     return new, [t for t in txns or [] if t not in new]
 
 
-def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float | None = None, since_day: str | None = None) -> list[dict]:
+def pool_news(ticker: str, keys: set[str], pool: list | None, have: list | None = None, max_n: int | None = None) -> list[dict]:
+    """
+    04.12.2026 (пакет 30.11–04.12, А1г): заглавията от ПАЗАРНИЯ пул (главните фийдове и първата страница — news_aggregator.LAST_RAW / LAST_FRONT), които са за компанията
+    (about_company — тикърът, символът или името). На 03.12 в пула имаше „Anthropic, others support US post-quantum encryption guidance“ (Reuters) и „Anthropic gives the encryption
+    industry a scare“ (CNBC), а редът на ANT показваше само Yahoo (фийдът по тикъра). Без повторения с have; най-новите първи. Чиста функция.
+    """
+    seen = {str(n.get("title") or "").lower()[:90] for n in have or []}
+    out = []
+    for it in pool or []:
+        r = it if isinstance(it, dict) else {"source": it[0], "published": it[1], "title": it[2]}
+        title = str(r.get("title") or "").strip()
+        k = title.lower()[:90]
+        if not title or k in seen or not about_company(ticker, keys, title):
+            continue
+        seen.add(k)
+        when = r.get("published")
+        try:
+            when = dt.datetime.fromisoformat(str(when).replace("Z", "+00:00")).astimezone(dt.timezone.utc).isoformat() if when else None
+        except ValueError:
+            when = None
+        link = r.get("link") if isinstance(r.get("link"), str) and r["link"].startswith(("https://", "http://")) else None
+        out.append({"title": title, "publisher": r.get("source") or "", "when": when, "pool": True, **({"link": link} if link else {})})
+    out.sort(key=lambda n: n.get("when") or "", reverse=True)
+    return out[:max_n or config.WATCH_POOL_NEWS_MAX]
+
+
+def theme_marks(ticker: str, keys: set[str], themes: list | None) -> list[dict]:
+    """04.12.2026 (А1г): темите на деня (top_themes), в чиито заглавия е компанията → [{key, headline, source, n_headlines, n_publishers}]. Чиста функция."""
+    out = []
+    for t in themes or []:
+        if any(about_company(ticker, keys, str(x.get("title") or "")) for x in t.get("items") or []):
+            out.append({k: t.get(k) for k in ("key", "headline", "source", "n_headlines", "n_publishers")})
+    return out
+
+
+def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float | None = None, since_day: str | None = None, pool: list | None = None,
+            themes: list | None = None) -> list[dict]:
     """
     Суровите данни за всеки watched тикър, БЕЗ AI слой.
 
@@ -551,9 +587,12 @@ def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float
     since_day = since_day or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=window_hours or config.WATCH_NEWS_WINDOW_HOURS)).date().isoformat()
     for tk in tickers:
         f = fx.get(tk) or {}
-        news = _recent_news(tk, window_hours or config.WATCH_NEWS_WINDOW_HOURS, company_keys(f.get("name"), _other_names(tk, _watch_names)))      # 17.11.2026 (т. 4)
+        keys = company_keys(f.get("name") or _watch_names.get(tk), _other_names(tk, _watch_names))      # 17.11.2026 (т. 4); 04.12.2026 — и името от watch_list.json
+        news = _recent_news(tk, window_hours or config.WATCH_NEWS_WINDOW_HOURS, keys)
         checked = news is not None                                                     # 04.11.2026 (В1): None — новините не се провериха (не „няма новини“)
         news = news or []
+        news = news + pool_news(tk, keys, pool, have=news)                            # 04.12.2026 (А1г): и пазарният пул (Reuters, CNBC, AP, FT)
+        tmarks = theme_marks(tk, keys, themes)
         txns = insider.get(tk, [])
         new_f4, old_f4 = split_new_old(txns, since_day)                               # 03.11.2026 (т. 5): Form 4, подаден в прозореца (от предишния бриф)
         # 16.11.2026 (пакет 16.11, т. 4, SIRI): отметките, таблицата, ≥25% и AI — САМО от новите Form 4; старите (вече показани) — сгънати „вече показано“.
@@ -576,6 +615,7 @@ def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float
             "insider_big_sell": [b for b in big if b["owner"] in new_owners],      # 10.11.2026 (т. 5): ≥25% от дела — от кода, независимо от 10b5-1; 16.11: при нова продажба
             "insider_big_sell_old": [b for b in big if b["owner"] not in new_owners],
             "since": since_day,                                     # 16.11.2026 (т. 4): „нищо ново от ДД.ММ“
+            **({"themes": tmarks} if tmarks else {}),               # 04.12.2026 (А1г): темата на деня, в която е компанията
             "quiet": not news and not txns,
             "event": bool(news or new_f4), "f4_new": len(new_f4),               # 03.11.2026 (т. 5): AI коментар само при новина или нов Form 4
         })

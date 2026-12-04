@@ -931,7 +931,9 @@ def run() -> dict:
     # изричното "нищо" е гарантирано, не зависи от това дали моделът ще се
     # сети да го каже, и не се плащат токени за празен вход.
     def _watch():
-        rows = watch_monitor.collect(window_hours=news_hours)                # 02.11.2026: от предишния бриф
+        rows = watch_monitor.collect(window_hours=news_hours,                # 02.11.2026: от предишния бриф
+                                     pool=list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT),     # 04.12.2026 (А1г): и пазарният пул
+                                     themes=list(news_aggregator.LAST_THEMES))
         # 29.10.2026 (разходката, т. 6): маркер, ако тикърът е и в наш скрийнър / книга (Action, Watchlist, QM, GLB, EP, отворените записи в книгите)
         watch_monitor.attach_markers(rows, {"Action": action, "Watchlist": watchlist, "QM": qm_cards, "GLB": glb_candidates, "EP": (qm_ep_out or {}).get("rows")},
                                      books=config.ENABLE_BACKTEST)

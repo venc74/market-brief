@@ -30,5 +30,5 @@ assert wm.about_company("HONA", keys["HONA"], "Honeywell Aerospace wins engine c
 assert wm.about_company("HONA", keys["HONA"], "Spin-off watch: HONA shares debut") == "ticker"
 print("  ✓ „Honeywell raises…“ — не; „Honeywell Aerospace wins…“ — да; тикърът — да")
 src = (ROOT / "src" / "watch_monitor.py").read_text(encoding="utf-8")
-assert 'company_keys(f.get("name"), _other_names(tk, _watch_names))' in src
+assert 'company_keys(f.get("name") or _watch_names.get(tk), _other_names(tk, _watch_names))' in src      # 04.12.2026 (А1г): и името от watch_list.json
 print("\n✅ test_watch_news_keys: всичко мина")
