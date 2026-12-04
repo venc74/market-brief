@@ -487,6 +487,7 @@ def _display_names() -> dict:
 
 def run() -> dict:
     today = dt.date.today().isoformat()
+    run_started_utc = dt.datetime.now(dt.timezone.utc)                   # 04.12.2026 (Б5): часът на брифа — „ново“ при наблюдаваните на следващия ден е след него
     print(f"═══ AI Инвестиционен Бриф · {today} ═══")
     if config.ENABLE_MARKET_CLOSED_SKIP and not setup_rules.is_session(dt.date.fromisoformat(today)):
         print(f"[main] NYSE е затворена днес ({today}) — брифът не върви: без AI, без имейл, без записи в книгите и състоянието")
@@ -949,7 +950,9 @@ def run() -> dict:
     # изричното "нищо" е гарантирано, не зависи от това дали моделът ще се
     # сети да го каже, и не се плащат токени за празен вход.
     def _watch():
-        rows = watch_monitor.collect(window_hours=news_hours,                # 02.11.2026: от предишния бриф
+        # 04.12.2026 (Б5): „ново“ — ЕДНО правило: публикуваното / подаденото след часа на предишния бриф (brief["generated_utc"]; по-старите брифове — 07:30 Берлин по график)
+        since_utc, since_src = watch_monitor.since_previous(prev_for_regime, news_since)
+        rows = watch_monitor.collect(window_hours=news_hours, since_utc=since_utc, since_src=since_src,      # 02.11.2026: от предишния бриф
                                      pool=list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT),     # 04.12.2026 (А1г): и пазарният пул
                                      themes=list(news_aggregator.LAST_THEMES))
         # 29.10.2026 (разходката, т. 6): маркер, ако тикърът е и в наш скрийнър / книга (Action, Watchlist, QM, GLB, EP, отворените записи в книгите)
@@ -1099,6 +1102,7 @@ def run() -> dict:
     brief = {
         "group_moves": group_moves_out,                                  # 04.12.2026 (А1а): най-горе на страницата
         "date": today,
+        "generated_utc": run_started_utc.isoformat(timespec="seconds"),  # 04.12.2026 (Б5): часът на брифа (за „ново“ в следващия)
         "macro": macro,
         "thermometer": thermo,
         "rotation": rotation,

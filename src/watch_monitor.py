@@ -534,6 +534,74 @@ def _insider_cluster(txns: list[dict]) -> bool:
     return False
 
 
+def since_previous(prev_brief: dict | None, fallback: dt.datetime | None = None) -> tuple[str | None, str | None]:
+    """
+    04.12.2026 (пакет 30.11–04.12, Б5): часът, след който нещо е „ново“ при наблюдаваните — часът на предишния бриф (prev_brief["generated_utc"], от 04.12) → (ISO UTC, "brief");
+    по-стар бриф без часа си → fallback (sessions.news_window_start — 07:30 Берлин в деня на последната сесия, по графика на cron-job.org) → (ISO UTC, "schedule"). Чиста функция.
+    """
+    g = (prev_brief or {}).get("generated_utc")
+    try:
+        if g:
+            t = dt.datetime.fromisoformat(str(g).replace("Z", "+00:00"))
+            return (t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)).astimezone(dt.timezone.utc).isoformat(timespec="seconds"), "brief"
+    except ValueError:
+        pass
+    if fallback is not None:
+        return fallback.astimezone(dt.timezone.utc).isoformat(timespec="seconds"), "schedule"
+    return None, None
+
+
+def since_label(since_utc: str | None, src: str | None = None) -> str | None:
+    """„03.12 06:38 UTC (07:38 Берлин)“ (+ „ — по график; предишният бриф не пази часа си“ при src "schedule"). Чиста функция."""
+    if not since_utc:
+        return None
+    try:
+        from zoneinfo import ZoneInfo
+        t = dt.datetime.fromisoformat(str(since_utc).replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+        b = t.astimezone(ZoneInfo("Europe/Berlin"))
+    except (ValueError, TypeError):
+        return None
+    return f"{t:%d.%m %H:%M} UTC ({b:%H:%M} Берлин" + (" — по график; предишният бриф не пази часа си" if src == "schedule" else "") + ")"
+
+
+def since_berlin(since_utc: str | None) -> str | None:
+    """„03.12 07:38 Берлин“ — краткият етикет на реда. Чиста функция."""
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.fromisoformat(str(since_utc).replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Berlin")).strftime("%d.%m %H:%M") + " Берлин" if since_utc else None
+    except (ValueError, TypeError):
+        return None
+
+
+def split_news(news: list[dict], since_utc: str | None) -> tuple[list[dict], list[dict]]:
+    """04.12.2026 (Б5): заглавията — публикувани СЛЕД since_utc (нови) и до него (вече в предишния бриф). Без час → новo (не може да се докаже, че е старо). Чиста функция."""
+    if not since_utc:
+        return list(news or []), []
+    try:
+        cut = dt.datetime.fromisoformat(str(since_utc).replace("Z", "+00:00"))
+    except ValueError:
+        return list(news or []), []
+    new, old = [], []
+    for n in news or []:
+        try:
+            w = dt.datetime.fromisoformat(str(n.get("when")).replace("Z", "+00:00")) if n.get("when") else None
+        except ValueError:
+            w = None
+        (old if (w is not None and w <= cut) else new).append(n)
+    return new, old
+
+
+def since_day_ny(since_utc: str | None) -> str | None:
+    """04.12.2026 (Б5): датата по Ню Йорк на since_utc — Form 4 носи само датата на подаването (EDGAR, ET), а EDGAR приема от 06:00 ET: подаденото на тази дата е след брифа в 01:30 ET."""
+    if not since_utc:
+        return None
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.fromisoformat(str(since_utc).replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York")).date().isoformat()
+    except (ValueError, TypeError):
+        return None
+
+
 def split_new_old(txns: list[dict], since_day: str) -> tuple[list[dict], list[dict]]:
     """
     16.11.2026 (пакет 16.11, т. 4): Form 4 — подадени от деня на предишния бриф нататък (нови) и по-старите (вече показани). Сутрешният бриф е в ~01:30 Ню Йорк, а EDGAR
@@ -579,7 +647,7 @@ def theme_marks(ticker: str, keys: set[str], themes: list | None) -> list[dict]:
 
 
 def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float | None = None, since_day: str | None = None, pool: list | None = None,
-            themes: list | None = None) -> list[dict]:
+            themes: list | None = None, since_utc: str | None = None, since_src: str | None = None) -> list[dict]:
     """
     Суровите данни за всеки watched тикър, БЕЗ AI слой.
 
@@ -612,7 +680,7 @@ def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float
     except Exception:
         _watch_names = {}
     rows = []
-    since_day = since_day or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=window_hours or config.WATCH_NEWS_WINDOW_HOURS)).date().isoformat()
+    since_day = since_day or since_day_ny(since_utc) or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=window_hours or config.WATCH_NEWS_WINDOW_HOURS)).date().isoformat()
     for tk in tickers:
         f = fx.get(tk) or {}
         keys = company_keys(f.get("name") or _watch_names.get(tk), _other_names(tk, _watch_names))      # 17.11.2026 (т. 4); 04.12.2026 — и името от watch_list.json
@@ -620,6 +688,7 @@ def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float
         checked = news is not None                                                     # 04.11.2026 (В1): None — новините не се провериха (не „няма новини“)
         news = news or []
         news = news + pool_news(tk, keys, pool, have=news)                            # 04.12.2026 (А1г): и пазарният пул (Reuters, CNBC, AP, FT)
+        news, news_old = split_news(news, since_utc)                                  # 04.12.2026 (Б5): ново — след часа на предишния бриф
         tmarks = theme_marks(tk, keys, themes)
         txns = insider.get(tk, [])
         new_f4, old_f4 = split_new_old(txns, since_day)                               # 03.11.2026 (т. 5): Form 4, подаден в прозореца (от предишния бриф)
@@ -643,8 +712,9 @@ def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float
             "insider_big_sell": [b for b in big if b["owner"] in new_owners],      # 10.11.2026 (т. 5): ≥25% от дела — от кода, независимо от 10b5-1; 16.11: при нова продажба
             "insider_big_sell_old": [b for b in big if b["owner"] not in new_owners],
             "since": since_day,                                     # 16.11.2026 (т. 4): „нищо ново от ДД.ММ“
+            **({"since_utc": since_utc, "since_src": since_src, "since_bg": since_berlin(since_utc), "news_old": news_old} if since_utc else {}),   # 04.12.2026 (Б5): едно правило за „ново“
             **({"themes": tmarks} if tmarks else {}),               # 04.12.2026 (А1г): темата на деня, в която е компанията
-            "quiet": not news and not txns,
+            "quiet": not news and not txns and not (news_old if since_utc else []),
             "event": bool(news or new_f4), "f4_new": len(new_f4),               # 03.11.2026 (т. 5): AI коментар само при новина или нов Form 4
         })
     LAST_STATUS.update(tickers=len(rows), news_failed={r["ticker"]: r["news_error"] for r in rows if not r["news_checked"]},

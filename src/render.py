@@ -1158,6 +1158,15 @@ def split_canslim(watchlist: list[dict]) -> tuple[list[dict], list[dict]]:
 # 30.10.2026 (т. 9–10): split_watchlist (карти / компактни редове, 10.10) → split_canslim (Чака пробив / На радара).
 
 
+def watch_since_label(rows: list | None) -> str | None:
+    """04.12.2026 (Б5): „03.12 06:38 UTC (07:38 Берлин)“ — часът на предишния бриф от редовете на наблюдаваните (since_utc); стар бриф без него → None."""
+    r = next((x for x in rows or [] if isinstance(x, dict) and x.get("since_utc")), None)
+    if not r:
+        return None
+    from src import watch_monitor
+    return watch_monitor.since_label(r["since_utc"], r.get("since_src"))
+
+
 def half_session_prev(day: str | None) -> dict | None:
     """04.12.2026 (пакет 30.11–04.12, Б2): сесията преди брифа е съкратена → {"date", "close"} (30.11: 27.11, „13:00“); иначе None. Чиста функция."""
     if not day:
@@ -1283,6 +1292,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         premarket_missing=premarket_missing(brief),                          # 27.11.2026 (т. 3): банер във всяка секция
         market_gap=market_gap_day(brief),                                    # 23.11.2026 (т. 4): ден на пазарен гап (след 15:05)     # 18.11.2026 (т. 1): какво стигна до подбора и какво падна
         news_h=news_window_hours(brief.get("news_window")), crypto_h=news_window_hours(brief.get("news_window"), "crypto_hours"),
+        watch_since=watch_since_label(brief.get("watch")),                     # 04.12.2026 (Б5): прагът на „ново“ при наблюдаваните
         crypto_window_note=crypto_window_note(brief.get("news_window"), (brief.get("crypto") or {}).get("pool_sources")),     # 04.11.2026 (С5)
         crypto=brief.get("crypto") or {},                              # 22.10.2026 (етап 4): крипто секцията
         correlation_flags=brief.get("correlation_flags", []),
