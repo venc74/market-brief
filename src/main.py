@@ -1036,7 +1036,7 @@ def run() -> dict:
         from src import volume_alarm
         waiting_t = [c["ticker"] for c in watchlist if (c.get("setup") or {}).get("kind") == "below_pivot" and (c.get("setup") or {}).get("buy_stop")
                      and not (c.get("setup") or {}).get("triggered")]
-        return volume_alarm.annotate(watchlist, volume_alarm.fetch_profiles(waiting_t))
+        return volume_alarm.annotate(watchlist, volume_alarm.fetch_profiles(waiting_t), today=today)       # 04.12.2026 (Б2): съкратена сесия днес
     steps.step("volume_alarm", _volume_alarm, fallback=0, label="Алармата с обем на „Чака пробив“", consequence="картите „Чака пробив“ са без нужния обем по часове днес")
 
     # 09.10: маркер "корпоративно действие" (отделяне / нецял сплит коефициент в последните ~60 сесии) върху Action, Watchlist, GLB и QM картите — само информация (виж corp_actions.py)

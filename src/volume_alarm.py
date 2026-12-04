@@ -68,29 +68,45 @@ def _shares(n: float) -> str:
     return f"{n / 1e6:.2f} млн" if n >= 1e6 else f"{n / 1e3:.0f} хил."
 
 
-def alarm(card: dict, prof: dict | None) -> dict | None:
-    """Алармата за картата „Чака пробив“: {"level", "need": [{"time", "shares", "frac"}], "day", "source", "text"}; без buy-stop или среден обем → None. Чиста функция."""
+def alarm(card: dict, prof: dict | None, early_close: str | None = None) -> dict | None:
+    """
+    Алармата за картата „Чака пробив“: {"level", "need": [{"time", "shares", "frac"}], "day", "source", "text"}; без buy-stop или среден обем → None. Чиста функция.
+    04.12.2026 (пакет 30.11–04.12, Б2): early_close („13:00“ — днес сесията е съкратена; 27.11, 24.12) → само часовете ПРЕДИ затварянето, а целта за деня не се казва — средният
+    за 50 сесии е за пълен ден (27.11: CROX 0.36×, USFD 0.24× при затварянето). Дяловете до 10:30 / 12:00 са от пълните дни — сравними сутринта.
+    """
     s = (card or {}).get("setup") or {}
     level, avg = s.get("buy_stop"), (card or {}).get("avg_volume_50d")
     if not level or not avg:
         return None
     day = config.BREAKOUT_VOLUME_MULT * float(avg)
     p, own = (prof, True) if prof else (config.VOLUME_PROFILE_GENERIC, False)
-    need = [{"time": t, "frac": p[t], "shares": round(day * p[t])} for t in config.VOLUME_ALARM_TIMES]
+    times = [t for t in config.VOLUME_ALARM_TIMES if not early_close or t < early_close]
+    need = [{"time": t, "frac": p[t], "shares": round(day * p[t])} for t in times]
     src = (f"собствен профил ({prof['days']} сесии)" if own else
-           "общ профил — собственият липсва (медианата на 20 ликвидни акции: 21% до 10:30, 40% до 12:00, 60% до 14:00)")
+           "общ профил — собственият липсва (медианата на 20 ликвидни акции: " + ", ".join(f"{config.VOLUME_PROFILE_GENERIC[t] * 100:.0f}% до {t}" for t in times) + ")")
+    if early_close:
+        text = (f"Аларма над ${level:.2f} — вход само с обем: " + ", ".join(f"до {x['time']} Ню Йорк ≥ {_shares(x['shares'])} акции" for x in need)
+                + f"; днес сесията е съкратена до {early_close} Ню Йорк — обемът за деня не се сравнява със средния за пълен ден · {src}")
+        return {"level": level, "need": need, "day": None, "early_close": early_close, "source": "own" if own else "generic", "text": text}
     text = (f"Аларма над ${level:.2f} — вход само с обем: " + ", ".join(f"до {x['time']} Ню Йорк ≥ {_shares(x['shares'])} акции" for x in need)
             + f"; за деня ≥ {_shares(day)} ({config.BREAKOUT_VOLUME_MULT:g}× средния за 50 сесии) · {src}")
     return {"level": level, "need": need, "day": round(day), "source": "own" if own else "generic", "text": text}
 
 
-def annotate(watchlist: list[dict], profiles: dict | None) -> int:
-    """card["volume_alarm"] върху картите под pivot с buy-stop, незадействани; връща броя."""
+def annotate(watchlist: list[dict], profiles: dict | None, today: str | None = None) -> int:
+    """card["volume_alarm"] върху картите под pivot с buy-stop, незадействани; връща броя. 04.12.2026 (Б2): today — съкратена сесия днес → alarm(early_close=…)."""
+    ec = None
+    if today:
+        try:
+            from src import sessions
+            ec = sessions.early_close(today)
+        except Exception:
+            ec = None
     n = 0
     for c in watchlist or []:
         s = c.get("setup") or {}
         if s.get("kind") == "below_pivot" and s.get("buy_stop") and not s.get("triggered"):
-            a = alarm(c, (profiles or {}).get(c.get("ticker")))
+            a = alarm(c, (profiles or {}).get(c.get("ticker")), early_close=ec)
             if a:
                 c["volume_alarm"] = a
                 n += 1

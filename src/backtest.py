@@ -1230,13 +1230,32 @@ def fill_risk_block(records: list[dict]) -> dict | None:
             "over": [{"ticker": r.get("ticker"), "pct": r["fill_risk_pct"], "target_r": r.get("fill_target_r")} for r in sorted(over, key=lambda x: -x["fill_risk_pct"])]}
 
 
+def half_session(day) -> str | None:
+    """04.12.2026 (пакет 30.11–04.12, Б2): денят е съкратена сесия (sessions.early_close — „13:00“) → часът на затварянето; иначе / без дата → None. Чиста функция."""
+    if not day:
+        return None
+    try:
+        from src import sessions
+        return sessions.early_close(str(day)[:10])
+    except Exception:
+        return None
+
+
 def entry_volume_groups(records: list[dict], visible: bool) -> dict:
-    """Записите с вход по отметката: {"high", "low", "unknown"} + среден R на затворените във всяка група (само при stats_visible). 26.10.2026 (етап 4б, т. 2): без "deal" / "event"."""
+    """
+    Записите с вход по отметката: {"high", "low", "unknown"} + среден R на затворените във всяка група (само при stats_visible). 26.10.2026 (етап 4б, т. 2): без "deal" / "event".
+    04.12.2026 (Б2): вход в съкратена сесия (27.11 до 13:00: CROX 0.36×, USFD 0.24×) — отделно ("half", "half_tickers"), извън „потвърди / не потвърди“: обемът на половин ден
+    не се сравнява със средния за пълен.
+    """
     g = {"high": 0, "low": 0, "unknown": 0, "high_avg_r": None, "low_avg_r": None, "high_closed": 0, "low_closed": 0, "mult": config.BREAKOUT_VOLUME_MULT,
-         "excluded": sum(1 for r in records if r.get("fill_date") and label_of(r))}
+         "excluded": sum(1 for r in records if r.get("fill_date") and label_of(r)), "half": 0, "half_tickers": []}
     rs = {"high": [], "low": []}
     for r in records:
         if not r.get("fill_date") or label_of(r):
+            continue
+        if half_session(r.get("fill_date")):
+            g["half"] += 1
+            g["half_tickers"].append({"ticker": r.get("ticker"), "fill_date": str(r["fill_date"])[:10], "ratio": r.get("entry_volume_ratio")})
             continue
         k = "high" if r.get("entry_volume_ok") is True else "low" if r.get("entry_volume_ok") is False else "unknown"
         g[k] += 1
@@ -2172,7 +2191,7 @@ def get_buystop_summary() -> dict:
                 "current_r": r.get("current_r"), "regime": r.get("regime"), "also_action": _also_action(r), "spinoff_note": r.get("spinoff_note"),
                 "fill_risk_pct": r.get("fill_risk_pct"), "fill_target_r": r.get("fill_target_r"),          # 06.11.2026 (т. 1): реалният риск при входа
                 "pre_reaction": r.get("pre_reaction"), "market_gap": r.get("market_gap"),                                                     # 06.11.2026 (т. 4)
-                "entry_volume_ratio": r.get("entry_volume_ratio"), "deal": r.get("deal"),
+                "entry_volume_ratio": r.get("entry_volume_ratio"), "entry_volume_half": half_session(r.get("fill_date")), "deal": r.get("deal"),
                 "tier": r.get("tier")}                                                                     # 19.11.2026 (т. 7): нивото на картата („CANSLIM“ / „Тренд без ръст“)
 
     live = sorted((_row(r) for r in records if r.get("status") in _RESOLVABLE_STATUSES), key=lambda x: (x["entry_date"], x["ticker"]))
@@ -2465,6 +2484,7 @@ def get_glb_wish_summary(category: str = CATEGORY_GLB_WISH) -> dict:
                 "deal": r.get("deal"),                                                                       # 26.10.2026: цел на придобиване
                 # 03.11.2026 (разходката, т. 15): компактната таблица — обемът на пробива, вход по отварянето и доходността exec (реалистичната); literal остава в данните
                 "breakout_volume_ratio": r.get("breakout_volume_ratio"), "months_unpenetrated": r.get("months_unpenetrated"),
+                "breakout_half": half_session(r.get("signal_date")),                                         # 04.12.2026 (Б2): пробив в съкратена сесия
                 "fill_exec_date": r.get("fill_exec_date"), "fill_exec_price": r.get("fill_exec_price"), "return_pct": r.get("return_pct"), "return_pct_exec": r.get("return_pct_exec"),
                 "resolution_date": r.get("resolution_date"), "exec_note": gw_exec_note(r, today_iso) if r.get("status") in trade_sim.GW_TERMINAL else None,
                 "needs_review": bool(r.get("needs_manual_review"))}
@@ -2634,7 +2654,7 @@ def get_backtest_summary() -> dict:
                 "needs_manual_review": needs_review,
                 "spinoff_note": r.get("spinoff_note"),                  # 13.10.2026: "предстои отделяне на ДД.ММ (запис ДД.ММ)"
                 "deal": r.get("deal"),                                  # 26.10.2026 (етап 4б, т. 1): цел на придобиване
-                "entry_volume_ratio": r.get("entry_volume_ratio"),      # 20.10.2026 (етап 3, т. 1): обемът на деня на входа
+                "entry_volume_ratio": r.get("entry_volume_ratio"), "entry_volume_half": half_session(r.get("fill_date")),      # 20.10.2026 (етап 3, т. 1): обемът на деня на входа
                 "fill_risk_pct": r.get("fill_risk_pct"), "fill_target_r": r.get("fill_target_r"),       # 06.11.2026 (т. 1): реалният риск при входа
                 "pre_reaction": r.get("pre_reaction"), "market_gap": r.get("market_gap"),                  # 06.11.2026 (т. 4)
                 # FIX 2026-08-13: entry_date филтърът е премахнат — единен

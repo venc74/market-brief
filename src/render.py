@@ -1158,6 +1158,19 @@ def split_canslim(watchlist: list[dict]) -> tuple[list[dict], list[dict]]:
 # 30.10.2026 (т. 9–10): split_watchlist (карти / компактни редове, 10.10) → split_canslim (Чака пробив / На радара).
 
 
+def half_session_prev(day: str | None) -> dict | None:
+    """04.12.2026 (пакет 30.11–04.12, Б2): сесията преди брифа е съкратена → {"date", "close"} (30.11: 27.11, „13:00“); иначе None. Чиста функция."""
+    if not day:
+        return None
+    try:
+        from src import sessions
+        prev = sessions.prev_session(dt.date.fromisoformat(str(day)[:10]))
+        ec = sessions.early_close(prev)
+        return {"date": prev.isoformat(), "close": ec} if ec else None
+    except Exception:
+        return None
+
+
 def _macro_lines_email(lines: list | None) -> str:
     """04.12.2026 (Б1): макрото в имейла — един факт на ред, удебелените части — <b>. Без редове → "" (старите брифове — абзаците)."""
     if not lines:
@@ -1206,6 +1219,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         offering_lines=offering_lines(brief), offering_days=config.OFFERING_LOOKBACK_DAYS,   # 16.11.2026 (т. 13): книгите и наблюдаваните без карта
         macro_paragraphs=_paragraphs(brief["ai_macro"].get("macro_brief") or ""),   # 29.10.2026: разказът по абзаци; regime_comment е махнат
         macro_lines=brief["ai_macro"].get("lines") or None,                     # 04.12.2026 (Б1): един факт на ред, ключовите числа — удебелени
+        half_session_prev=half_session_prev(brief.get("date")),                 # 04.12.2026 (Б2): последната сесия е съкратена — обемът за деня е непълен
         sector_logic=brief["ai_macro"].get("sector_logic", []),
         fundamentals_note=fundamentals_note(brief.get("screener_status")),   # 06.11.2026 (т. 2)
         excluded_deals=excluded_deals(brief.get("deals_closed")),            # 09.11.2026 (ROKU)
