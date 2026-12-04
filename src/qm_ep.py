@@ -82,11 +82,28 @@ def extract_ah(df: pd.DataFrame) -> dict | None:
     return None
 
 
+def gap_prices(df: pd.DataFrame | None, session: str, prev_close: float, gap_pct: float) -> int:
+    """
+    04.12.2026 (пакет 30.11–04.12, А3): колко РАЗЛИЧНИ цени (Open / High / Low / Close) имат after-hours баровете след минутата на затварянето (без бара на затварящия търг — 16:00,
+    13:00 в съкратена сесия) в зоната на гапа (Close ≥ prev_close × (1 + gap_pct/100)). Една цена = една котировка, повторена → фантом: RVTY 27.11 — два бара (14:10 и 14:15)
+    с $181.2635 и нулев обем, отвори +0.8%. Обемът не става за праг: в after-hours на Yahoo е 0 и при истинските гапове (SMCI, APP, SANM … — 10 от 10). Чиста функция.
+    """
+    if df is None or df.empty:
+        return 0
+    from src import sessions
+    ix = df.index.tz_convert(NY) if df.index.tz is not None else df.index.tz_localize("UTC").tz_convert(NY)
+    d = dt.date.fromisoformat(session)
+    post = df[(ix.date == d) & ((ix.hour * 60 + ix.minute) > sessions.close_minute(d))]
+    zone = post[post["Close"] >= prev_close * (1 + gap_pct / 100)]
+    return len({round(float(v), 4) for col in ("Open", "High", "Low", "Close") if col in zone for v in zone[col].dropna()})
+
+
 def scan_after_hours(frames5: dict[str, pd.DataFrame], gap_pct: float | None = None, min_bars: int | None = None) -> tuple[list[dict], dict]:
     """Гаповете нагоре ≥ gap_pct от after-hours (последната сесия с post-market данни в повечето тикъри). Връща (редове по гап, diag)."""
     gap_pct = config.QM_EP_GAP_PCT if gap_pct is None else gap_pct
     min_bars = config.QM_EP_MIN_AH_BARS if min_bars is None else min_bars
     ext = {t: e for t, df in frames5.items() if (e := extract_ah(df))}
+    phantom: list[dict] = []
     sessions = [e["session"] for e in ext.values()]
     session = max(set(sessions), key=sessions.count) if sessions else None                      # сесията, която е най-често (изключва стари/спрели тикъри)
     rows = []
@@ -95,9 +112,15 @@ def scan_after_hours(frames5: dict[str, pd.DataFrame], gap_pct: float | None = N
             continue
         g = (e["ah_price"] / e["prev_close"] - 1) * 100
         if g >= gap_pct:
-            rows.append({"ticker": t, **e, "gap_pct": g})
+            n_px = gap_prices(frames5.get(t), e["session"], e["prev_close"], gap_pct)      # 04.12.2026 (А3): една котировка, повторена — не е гап
+            if n_px < config.QM_EP_AH_MIN_PRICES:
+                phantom.append({"ticker": t, "gap_pct": round(g, 2), "ah_price": e["ah_price"], "prices": n_px})
+                continue
+            rows.append({"ticker": t, **e, "gap_pct": g, "ah_gap_prices": n_px})
     rows.sort(key=lambda r: -r["gap_pct"])
-    return rows, {"session": session, "tickers_with_ah": len(ext), "in_session": sessions.count(session) if session else 0, "gappers": len(rows),
+    if phantom:
+        print(f"[qm_ep] фантомни after-hours гапове (< {config.QM_EP_AH_MIN_PRICES} различни цени в зоната): {phantom}")
+    return rows, {"session": session, "tickers_with_ah": len(ext), "in_session": sessions.count(session) if session else 0, "gappers": len(rows), "phantom": phantom,
                   "zero_volume_share": round(float(np.mean([not e["ah_volume"] for e in ext.values()])), 2) if ext else None}
 
 
@@ -492,11 +515,30 @@ def next_session(d: dt.date) -> dt.date:
     return sessions.next_session(d)                               # 20.10.2026: src/sessions.py
 
 
+# 04.12.2026 (пакет 30.11–04.12, А3): записите в дневника отпреди правилото за различните цени, измерени по реалните 5-мин. бари на Yahoo (04.12) — белег, не триене;
+# извън статистиката (summarize_log / summarize_journal). Останалите 10 after-hours записа (08.10–17.11) имат от 6 (HUM) до 118 различни цени в зоната на гапа.
+PHANTOM_AH = {("RVTY", "2026-11-27"): "2 бара след затварянето (14:10, 14:15 Ню Йорк) с една цена $181.2635 и нулев обем; отвори +0.79%"}
+
+
+def mark_phantoms(log: dict) -> int:
+    """Белегът "phantom" върху известните фантомни записи (PHANTOM_AH). Идемпотентно. → колко са отбелязани сега."""
+    n = 0
+    for e in log.get("entries") or []:
+        why = PHANTOM_AH.get((e.get("ticker"), e.get("session")))
+        if why and not e.get("phantom"):
+            e["phantom"] = {"why": why, "marked": "2026-12-04"}
+            n += 1
+    return n
+
+
 def load_log(path=None) -> dict:
     p = pathlib.Path(path or config.QM_EP_LOG_FILE)
     try:
         d = json.loads(p.read_text(encoding="utf-8"))
-        return d if isinstance(d.get("entries"), list) else {"entries": []}
+        if isinstance(d.get("entries"), list):
+            mark_phantoms(d)                                                            # 04.12.2026 (А3)
+            return d
+        return {"entries": []}
     except FileNotFoundError:
         return {"entries": []}
     except Exception as e:
@@ -631,11 +673,12 @@ def summarize_journal(entries: list[dict], gap_days: set | None = None) -> dict:
     (log.yesterday, log.yesterday_pm, summarize_log, summarize_preopen). Чиста функция.
     """
     gd = set(gap_days or ())
-    res = [e for e in entries or [] if e.get("open_gap_pct") is not None]
+    res = [e for e in entries or [] if e.get("open_gap_pct") is not None and not e.get("phantom")]          # 04.12.2026 (А3): без фантомните
     out_gap = [e for e in res if e.get("gap_session") in gd]
     keep = [e for e in res if e.get("gap_session") not in gd]
     out = {"n": len(keep), "excluded": len(out_gap), "excluded_days": sorted({e["gap_session"] for e in out_gap}),
-           "since": min((e.get("gap_session") for e in keep if e.get("gap_session")), default=None), "held_pct": None, "median_open_gap_pct": None}
+           "since": min((e.get("gap_session") for e in keep if e.get("gap_session")), default=None), "held_pct": None, "median_open_gap_pct": None,
+           "phantom": [{"ticker": e.get("ticker"), "session": e.get("session")} for e in entries or [] if e.get("phantom")]}          # 04.12.2026 (А3): за реда — кои са извън
     if keep:
         out.update(held_pct=round(100 * sum(1 for e in keep if e["open_gap_pct"] >= config.QM_EP_GAP_PCT) / len(keep), 0),
                    median_open_gap_pct=round(statistics.median(e["open_gap_pct"] for e in keep), 2))
@@ -647,7 +690,7 @@ def summarize_log(entries: list[dict]) -> dict:
     AH гап срещу реалния гап на отварянето: колко са разрешени, колко отварят ≥ прага, медианно разминаване, корелация.
     12.11.2026 (т. 2): само записите с after-hours гап — гаповете само от 15:05 (source "preopen") са в summarize_preopen.
     """
-    entries = [e for e in entries if e.get("ah_gap_pct") is not None]
+    entries = [e for e in entries if e.get("ah_gap_pct") is not None and not e.get("phantom")]          # 04.12.2026 (А3): без фантомните
     res = [e for e in entries if e.get("open_gap_pct") is not None]
     out = {"entries": len(entries), "resolved": len(res), "held_at_open": None, "held_share_pct": None, "median_diff_pp": None, "corr": None, "median_open_gap_pct": None}
     if not res:
