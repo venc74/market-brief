@@ -665,8 +665,35 @@ def themes_ctx(themes: list | None) -> list[dict] | None:
         p = t.get("published") or ""
         when = f"{p[8:10]}.{p[5:7]} {p[11:16]} UTC" if len(p) >= 16 else ""
         out.append({"headline": t.get("headline"), "source": t.get("source"), "n_publishers": t.get("n_publishers"), "publishers": ", ".join(t.get("publishers") or []),
-                    "n_headlines": t.get("n_headlines"), "when": when, "front": t.get("front"), "key": t.get("key")})
+                    "n_headlines": t.get("n_headlines"), "when": when, "front": t.get("front"), "key": t.get("key"),
+                    "n_new": t.get("n_new"), "new_theme": t.get("new_theme")})            # 04.12.2026 (А1в): в 15:05 — нова / +N след сутринта
     return out
+
+
+def _utc_hm(p: str | None) -> str:
+    p = p or ""
+    return f"{p[8:10]}.{p[5:7]} {p[11:16]} UTC" if len(p) >= 16 else ""
+
+
+def _preopen_news_lines(p: dict | None) -> list[str]:
+    """04.12.2026 (А1в): редовете за новините след сутрешния бриф (preopen.news_refresh_lines); провал → []."""
+    try:
+        from src import preopen
+        return preopen.news_refresh_lines((p or {}).get("news"))
+    except Exception:
+        return []
+
+
+def themes_now(brief: dict | None) -> tuple[list | None, str | None]:
+    """
+    04.12.2026 (пакет 30.11–04.12, А1в): темите за реда „Топ теми“ — от карето в 15:05 (brief["preopen"]["news"]["themes"] — сутрешният пул + новите заглавия), ако ги има,
+    иначе сутрешните. → (темите, часът на обновяването в Берлин или None). Чиста функция.
+    """
+    p = (brief or {}).get("preopen") or {}
+    nt = (p.get("news") or {}).get("themes")
+    if nt and not (p.get("news") or {}).get("error"):
+        return nt, p.get("time_berlin")
+    return (brief or {}).get("top_themes"), None
 
 
 def news_meta(n: dict) -> dict | None:
@@ -1064,6 +1091,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
     html = tpl.render(
         closed_notice=closed_notice,
         calendar_note=None if closed_notice else brief.get("market_calendar_note"),      # 16.10.2026 (В2б): утре / в понеделник борсата не работи или затваря рано; 27.11.2026 (т. 2): в затворен ден бележката от предишния бриф („Утре (26.11)…“) е остаряла — без нея
+        preopen_news_lines=_preopen_news_lines(brief.get("preopen")), utc_hm=_utc_hm,       # 04.12.2026 (А1в)
         preopen=brief.get("preopen"), preopen_gap=config.PREOPEN_GAP_PCT, preopen_watch_gap=config.PREOPEN_WATCH_GAP_PCT,    # 03.11.2026 (т. 10): карето преди отварянето
         date_human=f"{today.strftime('%d.%m.%Y')}, {WEEKDAYS_BG[today.weekday()]}",
         generated_at=gen_time,
@@ -1080,7 +1108,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         week_calendar=_week_calendar_ctx(brief.get("week_calendar")),       # 16.11.2026 (т. 8): календарът на седмицата
         group_moves=group_moves_ctx(brief),                                   # 04.12.2026 (А1а): „Движение на деня“ — най-горе
         overnight=overnight_ctx(brief.get("overnight")),                    # 18.11.2026 (спешно, т. 2): „Нощта“ — в началото
-        top_themes=themes_ctx(brief.get("top_themes")),                       # 19.11.2026 (пакет 19.11, т. 2): „Топ теми“ — под „Нощта“
+        top_themes=themes_ctx(themes_now(brief)[0]), top_themes_at=themes_now(brief)[1],     # 04.12.2026 (А1в): в 15:05 — обновени                       # 19.11.2026 (пакет 19.11, т. 2): „Топ теми“ — под „Нощта“
         theme_min_pub=config.THEME_MIN_PUBLISHERS, theme_min_n=config.THEME_MIN_HEADLINES,
         offering_warnings=brief.get("offering_warnings") or {},             # 16.11.2026 (т. 13): емисии на акции по тикър
         deal_buyers=brief.get("deal_buyers") or {},                         # 16.11.2026 (т. 15): купувач във висяща сделка

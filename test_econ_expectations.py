@@ -42,6 +42,6 @@ rows3 = [dict(x)]
 preopen.attach_expectations(rows3, None, dt.date(2026, 11, 13))
 assert "expectations" not in rows3[0]
 src_po = (ROOT / "src" / "preopen.py").read_text(encoding="utf-8")
-assert "calendar_fn=_calendar_fn())" in src_po
+assert "calendar_fn=_calendar_fn()," in src_po or "calendar_fn=_calendar_fn())" in src_po      # 04.12.2026 (А1в): след него — news_fn
 print(f"  ✓ „…6.5%, the highest in nearly four years“ · CNBC — {E[:60]}…")
 print("\n✅ test_econ_expectations: всичко мина")

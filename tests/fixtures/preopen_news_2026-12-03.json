@@ -1,0 +1,296 @@
+{
+"_note": "РЕАЛНО: извадка от брифа на 03.12.2026 (data/2026-12-03.json в origin/main 564995b, свален на 04.12): прозорецът на новините, сутрешните Топ теми (без заглавията им), тикърите и имената от картите / радара / Kullamägi / GLB / EP и отчетите от календара — само полетата, които чете news_aggregator.priority_entries; books — тикърите на живите записи в книгите (data/backtest_tracker.json, 04.12); watched — data/watch_list.json (04.12). Заглавията — в group_moves_2026-12-03.json.",
+"brief_0312": {
+"news_window": {
+"since": "2026-12-02T06:30:00+00:00",
+"hours": 24.08
+},
+"top_themes": [
+{
+"key": "Buffett–Berkshire–Warren",
+"names": [
+"BUFFETT",
+"BERKSHIRE",
+"WARREN"
+],
+"headline": "Warren Buffett's death isn't expected to lead to big changes at Berkshire Hathaway right away - AP News",
+"source": "AP Business",
+"published": "2026-12-03T05:00Z",
+"publishers": [
+"AP",
+"CNBC",
+"FT",
+"Reuters"
+],
+"n_publishers": 4,
+"n_headlines": 14,
+"front": true
+},
+{
+"key": "Nvidia–Huang–Jensen",
+"names": [
+"NVIDIA",
+"HUANG",
+"JENSEN"
+],
+"headline": "Nvidia CEO Jensen Huang to publicly testify about spy scandal",
+"source": "FT World",
+"published": "2026-12-03T05:00Z",
+"publishers": [
+"AP",
+"CNBC",
+"FT",
+"Reuters"
+],
+"n_publishers": 4,
+"n_headlines": 12,
+"front": true
+},
+{
+"key": "China–North–Kim–Korea",
+"names": [
+"CHINA",
+"NORTH",
+"KIM",
+"KOREA"
+],
+"headline": "Why China rolled out the red carpet for North Korea’s Kim",
+"source": "FT World",
+"published": "2026-12-03T02:50Z",
+"publishers": [
+"AP",
+"FT",
+"Reuters"
+],
+"n_publishers": 3,
+"n_headlines": 5,
+"front": true
+}
+],
+"action": [],
+"watchlist": [
+{
+"ticker": "USFD",
+"company": "US Foods Holding Corp."
+},
+{
+"ticker": "CSX",
+"company": "CSX Corporation"
+},
+{
+"ticker": "RGA",
+"company": "Reinsurance Group of America, Incorporated"
+},
+{
+"ticker": "LLY",
+"company": "Eli Lilly and Company"
+},
+{
+"ticker": "NDAQ",
+"company": "Nasdaq, Inc."
+},
+{
+"ticker": "EXPD",
+"company": "Expeditors International of Washington, Inc."
+},
+{
+"ticker": "TGT",
+"company": "Target Corporation"
+},
+{
+"ticker": "ELF",
+"company": "e.l.f. Beauty, Inc."
+},
+{
+"ticker": "BBY",
+"company": "Best Buy Co., Inc."
+},
+{
+"ticker": "CPAY",
+"company": "Corpay, Inc."
+},
+{
+"ticker": "GRMN",
+"company": "Garmin Ltd."
+},
+{
+"ticker": "OMC",
+"company": "Omnicom Group Inc."
+},
+{
+"ticker": "TTC",
+"company": "The Toro Company"
+},
+{
+"ticker": "ANF",
+"company": "Abercrombie & Fitch Co."
+}
+],
+"qm_breakout": [
+{
+"ticker": "LUV",
+"company": "LUV"
+},
+{
+"ticker": "FERG",
+"company": "FERG"
+}
+],
+"glb_candidates": [
+{
+"ticker": "EG",
+"company": "EG"
+},
+{
+"ticker": "GWW",
+"company": "GWW"
+},
+{
+"ticker": "LYV",
+"company": "LYV"
+},
+{
+"ticker": "MAR",
+"company": "MAR"
+},
+{
+"ticker": "OGE",
+"company": "OGE"
+},
+{
+"ticker": "TNL",
+"company": "TNL"
+}
+],
+"qm_ep": {
+"rows": []
+},
+"week_calendar": {
+"days": [
+{
+"date": "2026-12-03",
+"earnings": [
+{
+"ticker": "RY",
+"name": "Royal Bank Of Canada",
+"when": "преди отварянето"
+},
+{
+"ticker": "TD",
+"name": "Toronto Dominion Bank (The)",
+"when": "преди отварянето"
+},
+{
+"ticker": "DOCU",
+"name": "DocuSign, Inc.",
+"when": "след затварянето"
+}
+]
+},
+{
+"date": "2026-12-04",
+"earnings": []
+},
+{
+"date": "2026-12-07",
+"earnings": []
+},
+{
+"date": "2026-12-08",
+"earnings": [
+{
+"ticker": "BHP",
+"name": "BHP Group Limited",
+"when": "неизвестен час"
+}
+]
+},
+{
+"date": "2026-12-09",
+"earnings": [
+{
+"ticker": "AVGO",
+"name": "Broadcom Inc.",
+"when": "след затварянето"
+}
+]
+}
+]
+},
+"names": {
+"ACN": "Accenture",
+"BBY": "Best Buy",
+"CPAY": "Corpay",
+"CSX": "CSX Corporation",
+"EG": "Everest Group",
+"EXPD": "Expeditors International",
+"FERG": "Ferguson Enterprises",
+"GRMN": "Garmin",
+"HONA": "Honeywell Aerospace",
+"LLY": "Lilly (Eli)",
+"LYV": "Live Nation Entertainment",
+"MAR": "Marriott International",
+"NDAQ": "Nasdaq, Inc.",
+"OMC": "Omnicom Group",
+"LUV": "Southwest Airlines",
+"TGT": "Target Corporation",
+"GWW": "W. W. Grainger",
+"ANF": "Abercrombie & Fitch",
+"CRBG": "Corebridge Financial",
+"DOCU": "Docusign",
+"ELF": "e.l.f. Beauty",
+"OGE": "OGE Energy",
+"RGA": "Reinsurance Group of America",
+"SIRI": "SiriusXM",
+"TNL": "Travel + Leisure Co.",
+"TTC": "Toro",
+"USFD": "US Foods",
+"AI": "C3.ai, Inc.",
+"ANT": "Anthropic, PBC"
+}
+},
+"books": [
+"AAPL",
+"AFG",
+"ALLE",
+"BRK-B",
+"CART",
+"CHH",
+"CROX",
+"CSX",
+"ED",
+"EHC",
+"EXPD",
+"GILD",
+"GKOS",
+"GWW",
+"HLT",
+"ITT",
+"LIVN",
+"LLY",
+"LUV",
+"LYV",
+"MA",
+"MAR",
+"MSI",
+"NDAQ",
+"OGE",
+"OMC",
+"R",
+"RGA",
+"SAIC",
+"SN",
+"TNL",
+"USFD",
+"WMG"
+],
+"watched": [
+"AI",
+"CRBG",
+"DOCU",
+"ACN",
+"SIRI",
+"HONA",
+"ANT"
+]
+}

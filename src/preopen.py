@@ -801,7 +801,8 @@ def market_section(market_fn, weights_fn, now_utc, day: str, quote_fn=None) -> d
 
 
 def has_news(res: dict) -> bool:
-    return bool(res.get("gaps") or res.get("levels") or res.get("watch") or res.get("ep_morning") or res.get("econ"))      # 10.11.2026 (т. 2–3): и сутрешните EP кандидати, и данните
+    return bool(res.get("gaps") or res.get("levels") or res.get("watch") or res.get("ep_morning") or res.get("econ")      # 10.11.2026 (т. 2–3): и сутрешните EP кандидати, и данните
+                or (res.get("group_moves") or {}).get("rows"))                  # 04.12.2026 (А1в): груповото движение в премаркета — повод за имейл; новините сами — не
 
 
 def qm_ep_sector_bounce(gaps: list[dict]) -> list[dict]:
@@ -830,6 +831,21 @@ def email_html(res: dict) -> str:
         parts.append(f"<div style='margin-top:6px;color:#6b7280;font-size:12px'>{e(res['missing']['text'])}</div>")
     if (res.get("market") or {}).get("text"):                                      # 12.11.2026 (т. 1)
         parts.append(f"<div style='margin-top:8px'><b>Пазарът преди отварянето:</b> {e(' '.join(res['market']['text']))}</div>")
+    for r in (res.get("group_moves") or {}).get("rows") or []:                     # 04.12.2026 (А1а / А1в): груповото движение в премаркета — от цените
+        parts.append(f"<div style='margin-top:10px;font-weight:bold'>{e(r['text'])}</div>")
+        parts += [f"<div style='margin:2px 0 2px 12px'>„{e(h['title'])}“ <span style='color:#6b7280'>— {e(h.get('source') or '')}, {e(utc_hm(h.get('published')))}</span></div>"
+                  for h in r.get("headlines") or []] or ["<div style='margin:2px 0 2px 12px;color:#6b7280'>заглавия в пазарния пул за тези имена / темата: няма</div>"]
+    nr = res.get("news")
+    if nr:                                                                          # 04.12.2026 (А1в): новините след сутрешния бриф — без AI
+        parts += [f"<div style='margin-top:8px;color:#6b7280;font-size:12px'>{e(x)}</div>" for x in news_refresh_lines(nr)]
+        th = [t for t in nr.get("themes") or [] if t.get("new_theme") or t.get("n_new")]
+        if th:
+            parts.append("<div style='margin-top:6px'><b>Топ темите сега</b> <span style='color:#6b7280'>(новите и нараслите от сутринта)</span></div>")
+            parts.append(li([theme_line(t, e) for t in th]))
+        if nr.get("ours"):
+            parts.append("<div style='margin-top:6px'><b>Нови заглавия за нашите тикъри</b></div>")
+            parts.append(li([f"<b>{e(', '.join(x['tickers']))}</b> „{e(x['title'])}“ <span style='color:#6b7280'>— {e(x.get('source') or '')}, {e(utc_hm(x.get('published')))}</span>"
+                             for x in nr["ours"]]))
     if res.get("econ"):                                                             # 10.11.2026 (т. 3)
         parts.append(f"<div style='margin-top:10px'><b>Икономически данни след {config.PREOPEN_ECON_SINCE_NY} Ню Йорк</b> <span style='color:#6b7280'>(заглавията дословно, без AI)</span></div>")
         parts.append(li([e(econ_line(x)) for x in res["econ"]]))
@@ -921,9 +937,105 @@ def morning_pool(brief: dict | None) -> list:
     return list(nd.get("raw") or nd.get("pool") or [])
 
 
+def morning_end(brief: dict | None):
+    """04.12.2026 (А1в): краят на прозореца на сутрешния бриф (news_window: since + hours), UTC; няма → None. Чиста функция."""
+    w = (brief or {}).get("news_window") or {}
+    try:
+        return pd.Timestamp(w["since"]).tz_convert("UTC") + pd.Timedelta(hours=float(w["hours"]))
+    except Exception:
+        return None
+
+
+def _gather_news(since) -> dict:
+    """Заглавията от главните фийдове и първата страница след since (мрежа; news_aggregator — всеки фийд в try/except). → {"items", "window"}."""
+    from src import news_aggregator as na
+    raw = na.gather_raw(since=since.to_pydatetime())
+    return {"items": list(raw) + list(na.LAST_FRONT), "window": dict(na.LAST_WINDOW)}
+
+
+def news_refresh(brief: dict | None, now_utc, *, records: list | None = None, watched: list | None = None, gather=None) -> dict:
+    """
+    04.12.2026 (пакет 30.11–04.12, А1в): новините в 15:05 — БЕЗ AI (в options_record.yml няма ключ за модела; заглавията са дословни, без превод). Заглавията от края на
+    сутрешния прозорец до сега (главните фийдове + първата страница) → (1) Топ темите наново върху сутрешния пул + новите (top_themes.themes; „нова от сутринта“ / „+N заглавия“);
+    (2) новите заглавия за нашите тикъри (книгите, наблюдаваните, картите, отчетите днес — news_aggregator.priority_entries). На 03.12 сутрешният бриф нямаше нито дума за
+    изявлението за post-quantum криптиране, а в 15:05 карето не теглеше новини. gather(since) → {"items", "window"} (тестовете — готови). Не вдига: провал → {"error"}.
+    """
+    from src import news_aggregator as na, top_themes
+    now = pd.Timestamp(now_utc).tz_convert("UTC") if pd.Timestamp(now_utc).tzinfo else pd.Timestamp(now_utc).tz_localize("UTC")
+    since = morning_end(brief) or (now - pd.Timedelta(hours=config.PREOPEN_NEWS_FALLBACK_HOURS))
+    out = {"since": since.strftime("%Y-%m-%dT%H:%MZ"), "themes": [], "ours": [], "n_new": 0, "by_source": {}}
+    try:
+        got = (gather or _gather_news)(since)
+        rows = []
+        for it in got.get("items") or []:
+            r = it if isinstance(it, dict) else {"source": it[0], "published": it[1], "title": it[2]}
+            try:
+                ts = pd.Timestamp(r.get("published")).tz_convert("UTC")
+            except Exception:
+                continue
+            if r.get("title") and since < ts <= now:
+                rows.append({"title": r["title"], "source": r.get("source"), "published": ts.strftime("%Y-%m-%dT%H:%MZ")})
+        seen, new = set(), []
+        for r in sorted(rows, key=lambda r: r["published"], reverse=True):
+            k = r["title"].lower()[:90]
+            if k not in seen:
+                seen.add(k); new.append(r)
+        out["n_new"], out["items"] = len(new), [[r["source"], r["published"], r["title"]] for r in new]      # всички нови — за груповото движение и диагнозата
+        for r in new:
+            out["by_source"][r["source"]] = out["by_source"].get(r["source"], 0) + 1
+        w = got.get("window") or {}
+        out["dead"] = [d.get("source") for d in (w.get("dead") or []) + (w.get("front_dead") or []) if d.get("source")]
+        # (1) темите: сутрешният пул (news_diag["raw"], иначе пулът към модела) + новите
+        before = [set(t.get("names") or []) for t in (brief or {}).get("top_themes") or []]     # „нова“ — без общо име със сутрешна тема (ключът се мени при сливане)
+        for t in top_themes.themes(morning_pool(brief) + new):
+            n_after = sum(1 for x in t.get("items") or [] if (x.get("published") or "") > out["since"])
+            out["themes"].append({**{k: v for k, v in t.items() if k != "items"}, "n_new": n_after, "new_theme": not any(set(t.get("names") or []) & b for b in before),
+                                  "newest": max((x for x in t.get("items") or [] if (x.get("published") or "") > out["since"]), key=lambda x: x["published"], default=None)})
+        # (2) нашите тикъри: новите заглавия, които ги назовават
+        entries = na.priority_entries(brief, now.tz_convert(NY).date().isoformat(), None, watched, [r.get("ticker") for r in records or []])
+        m = na.priority_matchers(entries)
+        for r in new:
+            hit = na.priority_hits(r["title"], m)
+            if hit:
+                out["ours"].append({**r, "tickers": hit})
+        out["ours"] = out["ours"][:config.PREOPEN_NEWS_OURS_MAX]
+    except Exception as e:
+        out["error"] = f"{type(e).__name__}"
+        print(f"[preopen] новините след сутрешния бриф: {type(e).__name__}: {e}")
+    return out
+
+
+def utc_hm(p: str | None) -> str:
+    """„2026-12-03T20:31Z“ → „03.12 20:31 UTC“. Чиста функция."""
+    p = p or ""
+    return f"{p[8:10]}.{p[5:7]} {p[11:16]} UTC" if len(p) >= 16 else ""
+
+
+def theme_line(t: dict, esc=lambda x: x) -> str:
+    """Темата в 15:05: „„заглавие“ (източник · N издателя · M заглавия · +K след сутринта / нова от сутринта)“. Чиста функция."""
+    tags = [f"{t.get('source')}", f"{t.get('n_publishers')} издателя", f"{t.get('n_headlines')} заглавия"]
+    tags.append("нова от сутринта" if t.get("new_theme") else (f"+{t['n_new']} след сутринта" if t.get("n_new") else "без нови заглавия"))
+    return f"„{esc(t.get('headline') or '')}“ ({esc(' · '.join(tags))})"
+
+
+def news_refresh_lines(nr: dict | None) -> list[str]:
+    """Редовете за карето и имейла (без AI): колко нови заглавия и откъде, новите / нараснали теми, заглавията за нашите тикъри. Чиста функция."""
+    if not isinstance(nr, dict):
+        return []
+    s = nr.get("since") or ""
+    when = f"{s[8:10]}.{s[5:7]} {s[11:16]} UTC" if len(s) >= 16 else "сутрешния бриф"
+    if nr.get("error"):
+        return [f"Новините след сутрешния бриф не се провериха ({nr['error']}) — празното НЕ значи, че няма."]
+    src = ", ".join(f"{k} {v}" for k, v in sorted((nr.get("by_source") or {}).items(), key=lambda x: -x[1]))
+    lines = [f"Новините след сутрешния бриф (от {when}): {nr.get('n_new', 0)} нови заглавия" + (f" ({src})" if src else "")
+             + (f"; празни фийдове: {', '.join(nr['dead'])}" if nr.get("dead") else "") + ". Дословно, без превод — обновяването в 15:05 е без AI."]
+    return lines
+
+
 def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict | None = None, records: list[dict] | None = None, watched: list[str] | None = None,
         universe: list[str] | None = None, daily_fn=None, filings_fn=None, headlines_fn=None, name_lookup=None, universe_note: str | None = None,
-        econ_fn=None, exclude: set | None = None, market_fn=None, weights_fn=None, calendar_fn=None, eps_fn=None, quote_fn=None, industry: dict | None = None, fetch_add=None) -> dict:
+        econ_fn=None, exclude: set | None = None, market_fn=None, weights_fn=None, calendar_fn=None, eps_fn=None, quote_fn=None, industry: dict | None = None, fetch_add=None,
+        news_fn=None) -> dict:
     """
     Целият резултат (без запис и без имейл): {date, time_ny, time_berlin, session, ok, diag, gaps, levels, watch, seconds}. frames5 — готовите 5-минутни бари (тестове, реплей);
     иначе fetch5(тикъри) / fetch_5m. brief — сутрешният бриф (за „Чака пробив“ и картите по Kullamägi); records — живите записи в книгите; watched — наблюдаваните. Не вдига.
@@ -983,6 +1095,12 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
         except Exception as e:
             res["ep_morning"], res["ep_morning_error"] = [], f"{type(e).__name__}"
             print(f"[preopen] сутрешните EP кандидати: {type(e).__name__}: {e}")
+        if news_fn is not None:                                                        # 04.12.2026 (А1в): новините след сутрешния бриф (main подава news_refresh, тестовете — готови)
+            try:
+                res["news"] = news_fn(brief, now.tz_convert("UTC"))
+            except Exception as e:
+                res["news"] = {"error": type(e).__name__}
+                print(f"[preopen] новините след сутрешния бриф: {type(e).__name__}: {e}")
         try:                                                                           # 04.12.2026 (пакет 30.11–04.12, А1а): груповото движение в премаркета — от цените, без AI
             snap = dict(LAST_FETCH)
             frames_add = (fetch_add(added) if fetch_add else {t: frames5[t] for t in added if t in (frames5 or {})}) if added else {}
@@ -993,7 +1111,7 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
                 from src import screener as _sc
                 industry = dict(_sc.LAST_UNIVERSE_INDUSTRY)
             res["group_moves"] = _gm.build({t: v for t, v in mv.items() if t != "SPY"}, "pm", spy=mv.get("SPY"), industry=industry, universe=universe,
-                                           pool=morning_pool(brief), names=brief.get("names"), day=res["date"])
+                                           pool=morning_pool(brief) + list((res.get("news") or {}).get("items") or []), names=brief.get("names"), day=res["date"])
         except Exception as e:
             print(f"[preopen] груповото движение: {type(e).__name__}: {e}")
         res["levels"] = level_checks(pts, waiting, qm_cards, records or [], res["date"])
@@ -1155,7 +1273,8 @@ def main(now_utc=None) -> int:
         print(f"::warning::[preopen] {universe_note}: {e}")
     res = run(now, brief=brief, records=records, watched=watch_monitor.load_watch_list(), universe=universe,
               name_lookup=lambda t: watch_monitor.load_watch_names().get(t), universe_note=universe_note, econ_fn=fetch_econ, exclude=_pending_deals(),
-              market_fn=fetch_market, weights_fn=fetch_weights, calendar_fn=_calendar_fn())
+              market_fn=fetch_market, weights_fn=fetch_weights, calendar_fn=_calendar_fn(),
+              news_fn=(lambda b, n: news_refresh(b, n, records=records, watched=watch_monitor.load_watch_list())) if config.PREOPEN_NEWS_REFRESH else None)
     if res.get("coverage") is not None:
         res["coverage"]["universe_source"] = screener.LAST_DAY_UNIVERSE.get("source")      # 11.11.2026 (т. 2): "cache" — същият като сутрешния
     if brief and config.ENABLE_SOFR_PREOPEN_REFRESH:                              # 16.11.2026 (т. 10): SOFR излиза в 08:00 Ню Йорк — след сутрешния бриф

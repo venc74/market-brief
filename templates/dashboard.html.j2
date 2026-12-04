@@ -519,8 +519,8 @@
 {# 19.11.2026 (пакет 19.11, т. 2): „Топ теми“ — от кода (src/top_themes.py): до 3 теми, всяка с дословното заглавие, броя източници и часа #}
 {% if top_themes %}
 <section class="themes" style="border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0">
-  <h2 style="margin:0 0 6px">Топ теми</h2>
-  {% for t in top_themes %}<div class="small" style="font-size:12.5px;margin:4px 0">„{{ t.headline }}“ <span style="color:var(--muted)">({{ t.source }} · {{ t.n_publishers }} източника: {{ t.publishers }} · {{ t.n_headlines }} заглавия{% if t.when %} · последно {{ t.when }}{% endif %}{% if t.front %} · първа страница{% endif %})</span></div>{% endfor %}
+  <h2 style="margin:0 0 6px">Топ теми{% if top_themes_at %} <span class="small" style="font-weight:400;color:var(--muted)">· обновени в {{ top_themes_at }} Берлин (с новите заглавия след сутрешния бриф)</span>{% endif %}</h2>
+  {% for t in top_themes %}<div class="small" style="font-size:12.5px;margin:4px 0">„{{ t.headline }}“ <span style="color:var(--muted)">({{ t.source }} · {{ t.n_publishers }} източника: {{ t.publishers }} · {{ t.n_headlines }} заглавия{% if t.when %} · последно {{ t.when }}{% endif %}{% if t.front %} · първа страница{% endif %}{% if t.new_theme %} · нова от сутринта{% elif t.n_new %} · +{{ t.n_new }} след сутринта{% endif %})</span></div>{% endfor %}
   <div class="small" style="font-size:11px;color:var(--muted);margin-top:4px">От кода, без AI: заглавията от всички източници (и първата страница — FT World, Reuters World) за прозореца, групирани по общи имена; тема е група от ≥ {{ theme_min_pub }} издателя или ≥ {{ theme_min_n }} заглавия. Заглавията ѝ влизат първи в подбора на новините.</div>
 </section>
 {% endif %}
@@ -541,6 +541,11 @@
   {% if preopen.sofr_update and preopen.sofr_update.text %}<div class="small" style="font-size:11.5px;color:var(--muted);margin-bottom:6px">{{ preopen.sofr_update.text }} — плочката в термометъра е обновена.</div>{% endif %}
   {# 12.11.2026 (т. 1): фючърсите ES / NQ и компаниите с тегло > 2% в S&P 500 с гап ≥ ±3% — текстът е от кода (preopen.market_text) #}
   {% if preopen.market and preopen.market.text %}<div class="small" style="margin:2px 0 8px"><b>Пазарът преди отварянето:</b> {{ preopen.market.text|join(" ") }}</div>{% endif %}
+  {# 04.12.2026 (пакет 30.11–04.12, А1в): новините след сутрешния бриф — дословно, без AI и без превод; темите — в реда „Топ теми“ горе #}
+  {% if preopen.news %}{% for x in preopen_news_lines %}<div class="small" style="font-size:11.5px;color:{{ 'var(--yellow)' if preopen.news.error else 'var(--muted)' }};margin-bottom:4px">{{ x }}</div>{% endfor %}
+  {% if preopen.news.ours %}<div class="cs-sub">Нови заглавия за нашите тикъри · {{ preopen.news.ours|length }}</div>
+  <ul style="margin:4px 0 10px;padding-left:18px">{% for x in preopen.news.ours %}
+    <li><b class="mono">{{ x.tickers|join(", ") }}</b> „{{ x.title }}“ <span class="small" style="color:var(--muted)">— {{ x.source }}, {{ utc_hm(x.published) }}</span></li>{% endfor %}</ul>{% endif %}{% endif %}
   {% if preopen.late %}<div class="small" style="color:var(--red)">Обновяване преди отварянето днес няма: {{ (preopen.notes or [])|join("; ") }}. Празното каре НЕ значи „нищо за отбелязване“.</div>
   {% elif not preopen.ok %}<div class="small" style="color:var(--red)">Премаркетът не се изтегли днес{% if preopen.notes %} ({{ preopen.notes|join("; ") }}){% endif %}{% if preopen.coverage and preopen.coverage.reason %} ({{ preopen.coverage.reason }}){% endif %} — празното НЕ значи, че няма гапове.</div>
   {% elif not (preopen.gaps or preopen.levels or preopen.watch or preopen.ep_morning or preopen.ep_morning_error or preopen.econ or preopen.econ_error or preopen.econ_expected) %}<div class="small">Нищо за отбелязване{% if preopen.coverage and preopen.coverage.partial %} в проверената част{% endif %}: няма гап ≥ +{{ '%g'|format(preopen_gap) }}% в универса, нито ниво, пресечено в премаркета, нито наблюдаван с гап ≥ ±{{ '%g'|format(preopen_watch_gap) }}%.</div>

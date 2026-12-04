@@ -414,6 +414,11 @@ PREOPEN_LATE_UNTIL_NY = os.getenv("PREOPEN_LATE_UNTIL_NY", "10:00")
 # и час, без AI. От 08:30 Ню Йорк (часът на данните; 14:30 Берлин, в седмиците с разминаване на часа — 13:30) до часа на карето; най-много PREOPEN_ECON_MAX.
 PREOPEN_ECON_SINCE_NY = os.getenv("PREOPEN_ECON_SINCE_NY", "08:30")
 PREOPEN_ECON_MAX = int(os.getenv("PREOPEN_ECON_MAX", 3))
+# 04.12.2026 (пакет 30.11–04.12, А1в): в 15:05 — новините след сутрешния бриф (без AI): Топ темите наново и новите заглавия за нашите тикъри; без прозорец на сутрешния бриф —
+# последните PREOPEN_NEWS_FALLBACK_HOURS часа
+PREOPEN_NEWS_REFRESH = int(os.getenv("PREOPEN_NEWS_REFRESH", 1))
+PREOPEN_NEWS_OURS_MAX = int(os.getenv("PREOPEN_NEWS_OURS_MAX", 8))
+PREOPEN_NEWS_FALLBACK_HOURS = float(os.getenv("PREOPEN_NEWS_FALLBACK_HOURS", 9))
 # 12.11.2026 (т. 1): ред „Пазарът преди отварянето“ в карето — фючърсите (промяната спрямо 16:00 Ню Йорк на предишната сесия) и компаниите с тегло > PREOPEN_MEGA_WEIGHT_PCT
 # в S&P 500 (дневните позиции на SPY от SSGA; класовете на една компания — заедно, по емитента в CUSIP: GOOGL + GOOG) с гап ≥ ±PREOPEN_MEGA_GAP_PCT в двете посоки.
 # Реално 12.11, 09:05 Ню Йорк: NVDA −10.8% ($155.09; затваряне $173.85), ES −0.66%, NQ −1.34%. Отделно теглене от универса — покритието не се пипа.
