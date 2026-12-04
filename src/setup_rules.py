@@ -366,11 +366,14 @@ def canslim_tier(c: dict) -> dict:
     → „CANSLIM“; под прага → „Тренд без ръст“; без EPS от отчета → „Тренд без ръст“ с етикет „EPS: няма данни“ (не се брои за 0). Чиста функция.
     """
     pct = (((c or {}).get("earnings") or {}).get("eps_report_yoy") or {}).get("pct")
+    ino = ((c or {}).get("inorganic") or {}).get("text")
     if pct is None:
-        return {"tier": "trend", "label": "EPS: няма данни"}
+        return {"tier": "trend", "label": "EPS: няма данни" + (f" · {ino}" if ino else "")}
     if pct >= config.CANSLIM_C_MIN_EPS_PCT:
+        if ino:                                                         # 04.12.2026 (пакет 30.11–04.12, А2): ръст от придобиване не е органичен (OMC — Interpublic, 26.11.2025)
+            return {"tier": "trend", "label": f"EPS от отчета {pct:+.0f}% г/г — {ino}", "inorganic": True}
         return {"tier": "canslim", "label": f"EPS от отчета {pct:+.0f}% г/г"}
-    return {"tier": "trend", "label": f"EPS от отчета {pct:+.0f}% г/г — под {config.CANSLIM_C_MIN_EPS_PCT:g}%"}
+    return {"tier": "trend", "label": f"EPS от отчета {pct:+.0f}% г/г — под {config.CANSLIM_C_MIN_EPS_PCT:g}%" + (f" · {ino}" if ino else "")}
 
 
 def fundamentals_priority(row: dict) -> tuple:

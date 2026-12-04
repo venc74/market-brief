@@ -670,6 +670,15 @@ def themes_ctx(themes: list | None) -> list[dict] | None:
     return out
 
 
+def backtest_mod_trend_text(bt: dict | None) -> str | None:
+    """04.12.2026 (А2): редът „Извън статистиката на Action — ниво „Тренд без ръст““ (backtest.trend_excluded_text); стар бриф / провал → None."""
+    try:
+        from src import backtest
+        return backtest.trend_excluded_text((bt or {}).get("trend_excluded"))
+    except Exception:
+        return None
+
+
 def _utc_hm(p: str | None) -> str:
     p = p or ""
     return f"{p[8:10]}.{p[5:7]} {p[11:16]} UTC" if len(p) >= 16 else ""
@@ -896,6 +905,8 @@ def _radar_reason(c: dict) -> str:
     kind, rt = setup.get("kind"), ai.get("watchlist_reason_type")
     if rt == "existing_position":
         return ai.get("watchlist_trigger") or "запис в книгата — не е нов вход"
+    if rt == "trend_tier":                                                             # 04.12.2026 (пакет 30.11–04.12, А2): „Тренд без ръст“ — никога вход
+        return "пробив — само наблюдение, не е вход"
     bk = setup.get("book") if setup.get("triggered") else None
     if bk and isinstance(bk.get("fill_price"), (int, float)) and isinstance(bk.get("stop_loss"), (int, float)) and bk["fill_price"] > 0:
         # същият текст като досегашния компактен ред (12.10 / 27.10): стопът е на книгата, днешният сетъп — допълнение
@@ -1034,9 +1045,8 @@ def trend_rows(action: list[dict] | None, watchlist: list[dict] | None) -> list[
     """
     out = []
     for c in (action or []):
-        if is_trend(c):
-            p = c.get("plan") or {}
-            st = "Купува се днес" + (f": buy-stop ${p['buy_stop']:.2f}, стоп ${p['stop_loss']:.2f}" if p.get("buy_stop") and p.get("stop_loss") else "")
+        if is_trend(c):                                                               # стар бриф (до 04.12 — „Купува се днес“); от 04.12 нивото не стига до Action
+            st = "пробив — само наблюдение, не е вход"
             out.append({"ticker": c.get("ticker"), "company": c.get("company"), "state": st, "label": c["tier"].get("label"), "why": why_here(c)})
     for c in (watchlist or []):
         if is_trend(c):
@@ -1092,6 +1102,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         closed_notice=closed_notice,
         calendar_note=None if closed_notice else brief.get("market_calendar_note"),      # 16.10.2026 (В2б): утре / в понеделник борсата не работи или затваря рано; 27.11.2026 (т. 2): в затворен ден бележката от предишния бриф („Утре (26.11)…“) е остаряла — без нея
         preopen_news_lines=_preopen_news_lines(brief.get("preopen")), utc_hm=_utc_hm,       # 04.12.2026 (А1в)
+        trend_excluded_text=backtest_mod_trend_text(brief.get("backtest")),                  # 04.12.2026 (А2)
         preopen=brief.get("preopen"), preopen_gap=config.PREOPEN_GAP_PCT, preopen_watch_gap=config.PREOPEN_WATCH_GAP_PCT,    # 03.11.2026 (т. 10): карето преди отварянето
         date_human=f"{today.strftime('%d.%m.%Y')}, {WEEKDAYS_BG[today.weekday()]}",
         generated_at=gen_time,

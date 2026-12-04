@@ -24,13 +24,14 @@ def statuses(brief: dict | None) -> dict[str, dict[str, dict]]:
     """Бриф → {скрийнър: {тикър: {"status", "dist"}}} — само валидните предложения (CANSLIM: „Купува се днес“ и „Чака пробив“; Kullamägi; GLB по тип; EP)."""
     b = brief or {}
     out = {s: {} for s in SCREENERS}
+    trend = lambda c: ((c.get("tier") or {}).get("tier") == "trend")             # 04.12.2026 (пакет 30.11–04.12, А2): „Тренд без ръст“ не е предложение (OMC, LLY 01–03.12)
     for c in b.get("action") or []:
-        if c.get("ticker"):
+        if c.get("ticker") and not trend(c):
             out["canslim"][c["ticker"]] = {"status": "вход днес", "dist": None}
     for c in b.get("watchlist") or []:
         s = c.get("setup") or {}
         t = c.get("ticker")
-        if not t:
+        if not t or trend(c):
             continue
         if s.get("kind") == "below_pivot" and s.get("buy_stop") and not s.get("triggered"):
             d = (s["buy_stop"] / c["price"] - 1) * 100 if isinstance(c.get("price"), (int, float)) and c["price"] > 0 else None

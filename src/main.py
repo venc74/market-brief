@@ -34,6 +34,7 @@ from src import insider_buying
 from src import correlation_check
 from src import backtest
 from src import spinoff_watch
+from src import inorganic                       # 04.12.2026 (А2): ръстът от придобиване
 from src import regime_claims
 from src import bar_freshness
 from src import tracker_switch
@@ -333,6 +334,14 @@ def apply_hard_rules(candidates: list[dict], sizing_factor: float,
             cls = "Watchlist"
             c["ai"]["watchlist_reason_type"] = "earnings_recent" if _e.get("recent_report") else "earnings_unknown"
             forced = True
+
+        # 04.12.2026 (пакет 30.11–04.12, А2 — решено): „Тренд без ръст“ НИКОГА не е „Купува се днес“ и никога Action — само наблюдение (OMC влезе в Action v2 на 01.12 с вход
+        # $89.79, LLY — в „Нови днес · CANSLIM“ на 03.12). Книгите го пазят с нивото (buy-stop записът — tier "trend"); текстът — „пробив — само наблюдение, не е вход“.
+        if cls == "Action" and (c.get("tier") or {}).get("tier") == "trend":
+            cls = "Watchlist"
+            c["ai"]["watchlist_reason_type"] = "trend_tier"
+            forced = True
+            c["ai"]["watchlist_trigger"] = "Пробив — само наблюдение, не е вход: " + str((c.get("tier") or {}).get("label") or "Тренд без ръст") + "."
 
         # FIX 2026-10-02 (пакет 1, т.1): технически Action gate — Action е допустим САМО при потвърден пробив (close над pivot, до +5%, обем ≥ 1.5×);
         # под pivot → buy-stop, над pivot без обем, extended, твърде разтегнато → Watchlist. От 30.10.2026 (т. 9–10) това е самият клас (по-горе), не поправка върху AI класа.
@@ -659,6 +668,10 @@ def run() -> dict:
                 if config.ENABLE_AI_MACRO else macro_template.macro_brief(market_day, sector_board, macro))
     # 17.11.2026 (пакет 1, т. 2а — решение след стратегическия преглед): AI абзацът на картите („защо сега / бизнес / катализатори / рискове“) — махнат; редът
     # „Защо е тук“ е от кода (render.why_here — RS, RS линия, Stage 2, EPS, сектор). card["ai"] остава контейнер за класа от кода (apply_hard_rules).
+    # 04.12.2026 (пакет 30.11–04.12, А2): ръстът вероятно е от придобиване (8-K т. 2.01 в последните 4 тримесечия; списъците с подавания — от проверката за сделки)
+    steps.step("inorganic", lambda: inorganic.annotate(candidates, edgar_subs, today, get=spinoff_watch._http_get), fallback=0,
+               enabled=bool(config.ENABLE_INORGANIC and config.ENABLE_SPINOFF_WATCH and candidates), label="Ръстът от придобиване (EDGAR 8-K т. 2.01)",
+               consequence="картите днес не казват дали ръстът е от придобиване; ниво CANSLIM може да е от купена, не органична, печалба")
     for c in candidates:
         c["ai"] = {}
         c["tier"] = setup_rules.canslim_tier(c)                     # 17.11.2026 (пакет 2, т. 1 — А5): „CANSLIM“ (C: EPS от отчета ≥ 25%) / „Тренд без ръст“

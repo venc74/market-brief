@@ -834,6 +834,9 @@ ENABLE_WATCH_MONITOR = os.getenv("ENABLE_WATCH_MONITOR", "1") == "1"
 WATCH_NEWS_WINDOW_HOURS = int(os.getenv("WATCH_NEWS_WINDOW_HOURS", 24))     # 02.11.2026: по подразбиране (тестове); в run-а — от предишния бриф (main)
 WATCH_MAX_NEWS_PER_TICKER = int(os.getenv("WATCH_MAX_NEWS_PER_TICKER", 6))
 WATCH_POOL_NEWS_MAX = int(os.getenv("WATCH_POOL_NEWS_MAX", 5))          # 04.12.2026 (А1г): заглавията от пазарния пул за компанията (над тези от Yahoo)
+# 04.12.2026 (пакет 30.11–04.12, А2): „ръстът вероятно е от придобиване“ — 8-K т. 2.01 в последните 4 отчетени тримесечия (src/inorganic.py); кешът — имената от 8-K по номер на подаването
+ENABLE_INORGANIC = int(os.getenv("ENABLE_INORGANIC", 1))
+INORGANIC_CACHE_NAME = os.getenv("INORGANIC_CACHE_NAME", "inorganic_cache.json")
 WATCH_PARTIAL_SHARE = float(os.getenv("WATCH_PARTIAL_SHARE", 0.5))     # 04.11.2026 (четвърти преглед, В1): новини / цени не се провериха за ≥ този дял от наблюдаваните → стъпката „частично“ + банер; под него — белег на реда
 # 29.10.2026 (разходката, т. 6): новините — от RSS на Yahoo Finance по тикър (yfinance .news връща нищо: 0 и за AAPL на 29.10; в историята BLSH е с новини само 22–23.09).
 # Фийдът по тикър носи и чужди статии (за "AI" на 29.10: SoundHound, BigBear.ai, Palantir, „3 unpopular stocks“) — новина минава само ако споменава компанията

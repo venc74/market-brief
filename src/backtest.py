@@ -2457,6 +2457,28 @@ def get_glb_wish_summary(category: str = CATEGORY_GLB_WISH) -> dict:
     }
 
 
+def trend_excluded_rows(recs: list[dict]) -> list[dict]:
+    """04.12.2026 (А2): записите в Action с ниво „Тренд без ръст“ — за реда „Извън статистиката на Action“. Чиста функция."""
+    return sorted(({"ticker": r.get("ticker"), "entry_date": r.get("entry_date"), "fill_date": r.get("fill_date"), "fill_price": r.get("fill_price") or r.get("entry_price"),
+                    "status": r.get("status"), "current_r": r.get("current_r"), "realized_r": r.get("realized_r")} for r in recs or []),
+                  key=lambda x: x.get("entry_date") or "")
+
+
+def trend_excluded_text(rows: list[dict] | None) -> str | None:
+    """„Извън статистиката на Action — ниво „Тренд без ръст“ (от 04.12 не е Action): OMC · вход 01.12 $89.79 · отворен, +0.4R“. Чиста функция."""
+    if not rows:
+        return None
+    st = {"open": "отворен", "trailing": "отворен (трейлинг)", "pending": "чака buy-stop", "not_triggered": "не се задейства"}
+    parts = []
+    for r in rows:
+        d = r.get("fill_date") or r.get("entry_date") or ""
+        s = f"{r['ticker']} · вход {d[8:10]}.{d[5:7]}" + (f" ${r['fill_price']:.2f}" if isinstance(r.get("fill_price"), (int, float)) else "")
+        s += " · " + st.get(r.get("status"), r.get("status") or "?")
+        r_ = r.get("realized_r") if r.get("realized_r") is not None else r.get("current_r")
+        parts.append(s + (f", {r_:+.1f}R" if isinstance(r_, (int, float)) else ""))
+    return "Извън статистиката на Action — ниво „Тренд без ръст“ (от 04.12 не е Action, само наблюдение): " + "; ".join(parts) + "."
+
+
 def get_backtest_summary() -> dict:
     """
     Обобщение за dashboard-а. "Win" = всякакъв терминален изход с
@@ -2473,6 +2495,10 @@ def get_backtest_summary() -> dict:
     # пакет 1, т.7: Track Record-ът е само v2; v1 записите (ако още са в tracker-а) са
     # извън статистиката — v1 е един архивен ред (виж по-долу и tracker_switch.py)
     records = book_records(CATEGORY_ACTION, tracker=tracker)   # пакет 1б: buy-stop книгата е отделна
+    # 04.12.2026 (пакет 30.11–04.12, А2): „Тренд без ръст“ никога не е Action — записите от преди правилото (OMC_2026-12-01, вход $89.79) остават в книгата и се резолюират,
+    # но са ИЗВЪН статистиката на Action (и извън отворените позиции); редът „Извън статистиката“ ги показва с нивото
+    trend_recs = [r for r in records if r.get("tier") == "trend"]
+    records = [r for r in records if r.get("tier") != "trend"]
 
     resolved = [r for r in records if r.get("realized_r") is not None]
     total_resolved = len(resolved)
@@ -2594,6 +2620,7 @@ def get_backtest_summary() -> dict:
         key=lambda r: r["entry_date"])
 
     return {
+        "trend_excluded": trend_excluded_rows(trend_recs),          # 04.12.2026 (А2)
         "total_resolved": total_resolved,
         # 08.10: колко Action сигнала са записани във v2 книгата от старта (всички статуси: чакащи, отворени, затворени, незадействани, прескочени) — за заглавието на секцията
         "action_signals": sum(1 for r in records if r.get("status") != DEAL_CLOSED),      # 10.11.2026: без „приключила сделка“ — ROKU 09.11 (фантомът след приключването) не е сигнал
