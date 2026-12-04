@@ -359,8 +359,15 @@ def insider_flags(txns: list[dict], context: list[dict] | None = None) -> list[d
                                           "date": str(t.get("date"))[:10], "value": 0.0})
                 g["value"] += float(t.get("value") or 0)
         ctx = [t for t in (context if context is not None else xs) if t.get("code") == code]          # 16.11.2026 (т. 4): CLUSTER — сред всичките в посоката
+        # 04.12.2026 (пакет 30.11–04.12, А7): CLUSTER — само когато показаните (новите) Form 4 в посоката са от ≥ INSIDER_CLUSTER_MIN_COUNT души. От 16.11 до 04.12 се броеше
+        # целият 30-дневен прозорец и ANT на 02.12 носеше „CLUSTER продажби · 1 човек“ (новото — CFO Rao Krishna 27.11; другите двама — Amodei, 20.11, вече показани).
+        # Клъстерът заедно с по-старите — отделно поле (cluster_ctx) и отделен текст, без думата CLUSTER.
         f = {"dir": code, "label": label, "n": len(xs), "owners": len({t.get("owner_name") for t in xs}), "value": round(sum(float(t.get("value") or 0) for t in xs)),
-             "cluster": _insider_cluster(ctx), "plan": plan}
+             "cluster": _insider_cluster(xs), "plan": plan}
+        if not f["cluster"] and context is not None:
+            cc = context_cluster(xs, ctx)
+            if cc:
+                f["cluster_ctx"] = cc
         if groups:
             top = max(groups.values(), key=lambda g: g["value"])
             f["top_offplan"] = {**top, "value": round(top["value"])}
@@ -493,6 +500,27 @@ def translate_news(rows: list[dict], call=None, pool_titles: list | None = None)
         return {"n": len(items), "ok": 0, "skipped": [], "error": type(e).__name__}
 
 
+def context_cluster(new: list[dict], ctx: list[dict]) -> dict | None:
+    """
+    04.12.2026 (А7): клъстер ЗАЕДНО с по-старите Form 4 — около всяка нова сделка: различните хора в същата посока в ±INSIDER_CLUSTER_WINDOW_DAYS дни (в контекста, 30 дни).
+    ≥ INSIDER_CLUSTER_MIN_COUNT → {"people", "from", "to", "days", "older"} (older — хората само от по-старите), иначе None. Клъстер от стари сделки без нова в прозореца — не.
+    Реално: ANT 02.12 — Rao Krishna (27.11, ново) + Amodei Daniela, Amodei Dario (20.11) → 3 души, 20.11–27.11. Чиста функция.
+    """
+    window = config.INSIDER_CLUSTER_WINDOW_DAYS
+    best: list = []
+    for t in new or []:
+        near = [o for o in ctx or [] if o.get("code") == t.get("code") and abs((o["date"] - t["date"]).days) <= window]
+        if len({o.get("owner_name") for o in near}) > len({o.get("owner_name") for o in best}):
+            best = near
+    owners = {o.get("owner_name") for o in best}
+    if len(owners) < config.INSIDER_CLUSTER_MIN_COUNT:
+        return None
+    d0, d1 = min(o["date"] for o in best), max(o["date"] for o in best)
+    new_owners = {o.get("owner_name") for o in new or []}
+    return {"people": len(owners), "from": d0.isoformat(), "to": d1.isoformat(), "days": (d1 - d0).days + 1,
+            "older": sorted(o for o in owners - new_owners if o)}
+
+
 def _insider_cluster(txns: list[dict]) -> bool:
     """≥ INSIDER_CLUSTER_MIN_COUNT РАЗЛИЧНИ инсайдъри в клъстер прозореца."""
     if not txns:
@@ -607,8 +635,8 @@ def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float
             "news": news,
             "news_checked": checked, **({} if checked else {"news_error": _NEWS_FAIL.get(tk) or "неизвестна причина"}),     # 04.11.2026 (В1)
             "insider": [{**t, "date": t["date"].isoformat()} for t in txns],
-            "insider_cluster": _insider_cluster(txns) and bool(new_f4),
-            "insider_flags": insider_flags(new_f4, context=txns),   # 30.10.2026: по посока — покупки / продажби, с плана; 16.11: само новите
+            "insider_flags": (flags := insider_flags(new_f4, context=txns)),   # 30.10.2026: по посока — покупки / продажби, с плана; 16.11: само новите
+            "insider_cluster": any(f["cluster"] for f in flags),     # 04.12.2026 (А7): по новите (до 04.12 — 30-дневният прозорец, ANT 02.12 „1 човек“)
             "insider_days": person_days(new_f4),                    # 10.11.2026 (т. 5): по човек и ден (CRCL: 54 реда → 7); 16.11: само новите
             "insider_days_old": person_days(old_f4),                # 16.11.2026 (т. 4): вече показани — сгънати
             "insider_summary": insider_summary(person_days(new_f4)),     # 23.11.2026 (пакет 23.11, т. 2): фактите от новите Form 4 — от кода, без AI

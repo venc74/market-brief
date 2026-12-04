@@ -1,0 +1,240 @@
+{
+ "note": "РЕАЛНО: brief[\"watch\"] — Form 4 за 30 дни (EDGAR), както са записани в брифовете: ANT от data/2026-12-02.json (предишният бриф — 01.12), DOCU от data/2026-12-03.json (предишният бриф — 02.12); извадено на 04.12.2026. Пакет 30.11–04.12, А7.",
+ "rows": {
+  "ANT": {
+   "date": "2026-12-02",
+   "since": "2026-12-01",
+   "insider": [
+    {
+     "date": "2026-11-27",
+     "code": "S",
+     "shares": 564000.0,
+     "price": 90.0016,
+     "value": 50760902.4,
+     "shares_after": 2282100.0,
+     "planned_10b5_1": false,
+     "pct_of_holdings": 19.8,
+     "owner_name": "Rao Krishna",
+     "filed": "2026-12-01",
+     "owner_title": "Chief Financial Officer",
+     "is_officer": true,
+     "is_director": false
+    },
+    {
+     "date": "2026-11-27",
+     "code": "S",
+     "shares": 266000.0,
+     "price": 91.8702,
+     "value": 24437473.2,
+     "shares_after": 2016100.0,
+     "planned_10b5_1": false,
+     "pct_of_holdings": 11.7,
+     "owner_name": "Rao Krishna",
+     "filed": "2026-12-01",
+     "owner_title": "Chief Financial Officer",
+     "is_officer": true,
+     "is_director": false
+    },
+    {
+     "date": "2026-11-20",
+     "code": "P",
+     "shares": 18072.0,
+     "price": 83.0,
+     "value": 1499976.0,
+     "shares_after": 30622.0,
+     "planned_10b5_1": false,
+     "pct_of_holdings": 37.1,
+     "owner_name": "LIDDELL CHRISTOPHER P",
+     "filed": "2026-11-23",
+     "owner_title": "",
+     "is_officer": false,
+     "is_director": true
+    },
+    {
+     "date": "2026-11-20",
+     "code": "P",
+     "shares": 18072.0,
+     "price": 83.0,
+     "value": 1499976.0,
+     "shares_after": 18072.0,
+     "planned_10b5_1": false,
+     "pct_of_holdings": 50.0,
+     "owner_name": "LIDDELL CHRISTOPHER P",
+     "filed": "2026-11-23",
+     "owner_title": "",
+     "is_officer": false,
+     "is_director": true
+    },
+    {
+     "date": "2026-11-20",
+     "code": "P",
+     "shares": 24096.0,
+     "price": 83.0,
+     "value": 1999968.0,
+     "shares_after": 24096.0,
+     "planned_10b5_1": false,
+     "pct_of_holdings": 50.0,
+     "owner_name": "LIDDELL CHRISTOPHER P",
+     "filed": "2026-11-23",
+     "owner_title": "",
+     "is_officer": false,
+     "is_director": true
+    },
+    {
+     "date": "2026-11-20",
+     "code": "S",
+     "shares": 3378378.0,
+     "price": 83.0,
+     "value": 280405374.0,
+     "shares_after": 220454591.0,
+     "planned_10b5_1": false,
+     "pct_of_holdings": 1.5,
+     "owner_name": "Amodei Daniela",
+     "filed": "2026-11-23",
+     "owner_title": "President",
+     "is_officer": true,
+     "is_director": true
+    },
+    {
+     "date": "2026-11-20",
+     "code": "S",
+     "shares": 3378378.0,
+     "price": 83.0,
+     "value": 280405374.0,
+     "shares_after": 202785471.0,
+     "planned_10b5_1": false,
+     "pct_of_holdings": 1.6,
+     "owner_name": "Amodei Dario",
+     "filed": "2026-11-23",
+     "owner_title": "Chief Executive Officer",
+     "is_officer": true,
+     "is_director": true
+    }
+   ],
+   "insider_flags_shown": [
+    {
+     "dir": "S",
+     "label": "продажби",
+     "n": 2,
+     "owners": 1,
+     "value": 75198376,
+     "cluster": true,
+     "plan": "извънпланови",
+     "top_offplan": {
+      "owner": "Rao Krishna",
+      "title": "Chief Financial Officer",
+      "date": "2026-11-27",
+      "value": 75198376
+     }
+    }
+   ]
+  },
+  "DOCU": {
+   "date": "2026-12-03",
+   "since": "2026-12-02",
+   "insider": [
+    {
+     "date": "2026-12-02",
+     "code": "S",
+     "shares": 1096.0,
+     "price": 78.46,
+     "value": 85992.15999999999,
+     "shares_after": 2199.0,
+     "planned_10b5_1": true,
+     "pct_of_holdings": 33.3,
+     "owner_name": "Wilderotter Mary Agnes",
+     "filed": "2026-12-02",
+     "owner_title": "",
+     "is_officer": false,
+     "is_director": true
+    },
+    {
+     "date": "2026-12-02",
+     "code": "S",
+     "shares": 548.0,
+     "price": 78.46,
+     "value": 42996.079999999994,
+     "shares_after": 14073.0,
+     "planned_10b5_1": true,
+     "pct_of_holdings": 3.7,
+     "owner_name": "Marrs Anna",
+     "filed": "2026-12-02",
+     "owner_title": "",
+     "is_officer": false,
+     "is_director": true
+    },
+    {
+     "date": "2026-12-01",
+     "code": "S",
+     "shares": 548.0,
+     "price": 76.47,
+     "value": 41905.56,
+     "shares_after": 11359.0,
+     "planned_10b5_1": true,
+     "pct_of_holdings": 4.6,
+     "owner_name": "Briggs Teresa",
+     "filed": "2026-12-02",
+     "owner_title": "",
+     "is_officer": false,
+     "is_director": true
+    },
+    {
+     "date": "2026-12-01",
+     "code": "S",
+     "shares": 3300.0,
+     "price": 76.47,
+     "value": 252351.0,
+     "shares_after": 99958.0,
+     "planned_10b5_1": true,
+     "pct_of_holdings": 3.2,
+     "owner_name": "Hansen Paula",
+     "filed": "2026-12-02",
+     "owner_title": "Chief Revenue Officer",
+     "is_officer": true,
+     "is_director": false
+    },
+    {
+     "date": "2026-11-30",
+     "code": "S",
+     "shares": 450.0,
+     "price": 80.0,
+     "value": 36000.0,
+     "shares_after": 15232.0,
+     "planned_10b5_1": true,
+     "pct_of_holdings": 2.9,
+     "owner_name": "BEER JAMES A",
+     "filed": "2026-12-02",
+     "owner_title": "",
+     "is_officer": false,
+     "is_director": true
+    },
+    {
+     "date": "2026-11-02",
+     "code": "S",
+     "shares": 3300.0,
+     "price": 81.82,
+     "value": 270006.0,
+     "shares_after": 103258.0,
+     "planned_10b5_1": true,
+     "pct_of_holdings": 3.1,
+     "owner_name": "Hansen Paula",
+     "filed": "2026-11-03",
+     "owner_title": "Chief Revenue Officer",
+     "is_officer": true,
+     "is_director": false
+    }
+   ],
+   "insider_flags_shown": [
+    {
+     "dir": "S",
+     "label": "продажби",
+     "n": 5,
+     "owners": 5,
+     "value": 459245,
+     "cluster": true,
+     "plan": "по план (10b5-1)"
+    }
+   ]
+  }
+ }
+}
