@@ -4,6 +4,7 @@ config.ROOT / DATA_DIR / DOCS_DIR сочат там. Без мрежа (паза
 
   python replay_collect.py day YYYY-MM-DD OUT.json      — брифът на деня: страница, имейл, четирите книги, четците, сесиите за деня, сетъпите на картите
   python replay_collect.py global FIXTURES_DIR OUT.json — сесиите за всички дати 2024–2028, ADR върху реалните барове от fixture-ите
+  python replay_collect.py preopen YYYY-MM-DD OUT.json  — (04.12.2026) пускането в 15:05: сутрешният бриф + записаното каре (data/preopen/ДАТА.json) → страницата и имейлът на карето
 """
 import copy, datetime as dt, io, contextlib, json, pathlib, re, sys
 
@@ -78,6 +79,34 @@ def collect_day(date: str) -> dict:
     return out
 
 
+def collect_preopen(date: str) -> dict:
+    """
+    04.12.2026 (пакет 30.11–04.12, край на блок А): пускането в 15:05 офлайн — както preopen.main: brief["preopen"] = записаното каре, страницата с часа на сутрешния бриф, имейлът на
+    карето. Тегленето (премаркет, 8-K, заглавия, новините от А1в) е мрежа — входът е записаното каре. Изведеното от записания ред, което новият код смята без мрежа, се смята тук, ако
+    функцията я има в кода (иначе — нищо): А11 — името от сутрешния бриф, когато в реда е само тикърът (name_lookup в preopen.main), и „без ясен катализатор“ (preopen.no_catalyst).
+    """
+    import config
+    from src import render, preopen
+    render.berlin_clock = lambda: ("07:30", "CEST")
+    render.premarket_note = lambda *a, **k: ""
+    b = json.loads((config.DATA_DIR / f"{date}.json").read_text(encoding="utf-8"))
+    res = json.loads((config.DATA_DIR / "preopen" / f"{date}.json").read_text(encoding="utf-8"))
+    out = {"date": date}
+    if hasattr(preopen, "no_catalyst"):
+        names = b.get("names") or {}
+        for g in res.get("gaps") or []:
+            if g.get("company") in (None, g.get("ticker")) and names.get(g.get("ticker")):
+                g["company"] = names[g["ticker"]]
+            g["no_catalyst"] = _safe(preopen.no_catalyst, g)
+    out["box"] = {k: res.get(k) for k in ("gaps", "levels", "watch", "ep_morning", "missing", "recheck", "news", "market_gap", "market_moves")}
+    em = _safe(preopen.email_html, copy.deepcopy(res))
+    out["email"] = re.sub(r"\s+", " ", em) if isinstance(em, str) else em
+    b["preopen"] = res
+    html = _safe(render.render_dashboard, b, publish=False, as_of=D(date), generated=("07:30", "CEST"))
+    out["html"] = re.sub(r"\s+", " ", html) if isinstance(html, str) else html
+    return out
+
+
 def collect_global(fixtures: pathlib.Path) -> dict:
     import pandas as pd
     from src import trade_levels, qm_breakout, qm_ep
@@ -116,5 +145,5 @@ def collect_global(fixtures: pathlib.Path) -> dict:
 
 if __name__ == "__main__":
     mode, arg, dest = sys.argv[1], sys.argv[2], sys.argv[3]
-    res = collect_day(arg) if mode == "day" else collect_global(pathlib.Path(arg))
+    res = collect_day(arg) if mode == "day" else collect_preopen(arg) if mode == "preopen" else collect_global(pathlib.Path(arg))
     pathlib.Path(dest).write_text(json.dumps(res, ensure_ascii=False, default=str, sort_keys=True), encoding="utf-8")

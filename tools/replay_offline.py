@@ -1,12 +1,14 @@
 """
 Офлайн реплей (етап 3, част Б): стар ↔ нов код върху снимките на последните N реални брифа — без мрежа, нищо в истинските docs/ и data/.
 
-  python tools/replay_offline.py --base REF [--days 24] [--work DIR]
+  python tools/replay_offline.py --base REF [--days 24] [--work DIR] [--no-preopen]
 
   • "стар" код = git archive REF (src/, templates/, config.py); "нов" = работното дърво.
   • за всеки от последните N бот commit-а "brief: YYYY-MM-DD" — data/ от този commit (снимката, с която е излязъл брифът) във временна папка; събирачът
     (tools/replay_collect.py) се пуска в отделен процес с копие на кода и снимката, мрежата е блокирана (tests/_nonet), секретите са махнати от средата;
   • сравнява изхода (страница, имейл, книги, четци, сесии, сетъпи; веднъж — сесиите за 2024–2028 и ADR върху реалните барове от fixture-ите) и печата разликите.
+  • (04.12.2026) и пускането в 15:05: за същите дни бот commit-ът „options record / pre-open: YYYY-MM-DD“ — сутрешният бриф + записаното каре → страницата и имейлът на карето
+    (tools/replay_collect.py preopen); ключът в отчета — „ДАТА 15:05“. Тегленето в 15:05 е мрежа — входът е записаното каре (виж collect_preopen). --no-preopen — без тях.
 Изходът: WORK/report.json и обобщение на екрана. Код 0 — без разлики; 1 — има разлики (всяка трябва да е обяснена).
 """
 import argparse, json, os, pathlib, shutil, subprocess, sys, tempfile, time
@@ -20,9 +22,9 @@ def git(*a, **k) -> str:
     return subprocess.run(["git", "-C", str(REPO), *a], capture_output=True, text=True, check=True, **k).stdout
 
 
-def bot_dates(base: str, n: int) -> list[tuple[str, str]]:
-    rows = [l.split(" ", 2) for l in git("log", "--author=brief-bot", "--format=%h %s", base).splitlines()]
-    out = [(h, s.split(": ", 1)[1]) for h, s in ((r[0], r[1] + " " + r[2]) for r in rows if len(r) == 3) if s.startswith("brief: ")]
+def bot_dates(base: str, n: int, prefix: str = "brief: ") -> list[tuple[str, str]]:
+    rows = [l.split(" ", 1) for l in git("log", "--author=brief-bot", "--format=%h %s", base).splitlines()]
+    out = [(r[0], r[1][len(prefix):].strip()) for r in rows if len(r) == 2 and r[1].startswith(prefix)]
     return out[:n][::-1]
 
 
@@ -78,6 +80,7 @@ def main() -> int:
     ap.add_argument("--base", required=True)
     ap.add_argument("--days", type=int, default=24)
     ap.add_argument("--work", default=None)
+    ap.add_argument("--no-preopen", action="store_true")
     args = ap.parse_args()
     work = pathlib.Path(args.work or tempfile.mkdtemp(prefix="mb_replay_"))
     work.mkdir(parents=True, exist_ok=True)
@@ -113,6 +116,32 @@ def main() -> int:
         dd = diff(a, b)
         report["diffs"][d] = dd
         print(f"[replay] {d}: {'= същото' if not dd else f'≠ {len(dd)} разлики'}")
+    if not args.no_preopen:                                                          # 04.12.2026: пускането в 15:05 за същите дни
+        want = {d for _, d in days}
+        pre = [(h, d) for h, d in bot_dates(args.base, args.days * 3, "options record / pre-open: ") if d in want]
+        print(f"[replay] 15:05: {len(pre)} пускания ({', '.join(d for _, d in pre[:1] + pre[-1:])})")
+        for h, d in pre:
+            snap = work / "snap_pre" / d
+            if not snap.exists():
+                extract(h, ["data"], snap)
+            key = f"{d} 15:05"
+            if not (snap / "data" / "preopen" / f"{d}.json").exists() or not (snap / "data" / f"{d}.json").exists():
+                report["diffs"][key] = []
+                print(f"[replay] {key}: без каре — пропуснато")
+                continue
+            for side in ("old", "new"):
+                rd = work / side / f"{d}_pre"
+                if rd.exists():
+                    shutil.rmtree(rd)
+                shutil.copytree(work / side / "_code", rd)
+                shutil.copytree(snap / "data", rd / "data")
+                run([py, str(rd / "replay_collect.py"), "preopen", d, str(work / side / f"{d}_pre.json")], rd)
+                shutil.rmtree(rd)
+            a = json.loads((work / "old" / f"{d}_pre.json").read_text(encoding="utf-8"))
+            b = json.loads((work / "new" / f"{d}_pre.json").read_text(encoding="utf-8"))
+            dd = diff(a, b)
+            report["diffs"][key] = dd
+            print(f"[replay] {key}: {'= същото' if not dd else f'≠ {len(dd)} разлики'}")
     for side in ("old", "new"):
         run([py, str(work / side / "_code" / "replay_collect.py"), "global", str(REPO / "tests" / "fixtures"), str(work / side / "global.json")], work / side / "_code")
     g = diff(json.loads((work / "old" / "global.json").read_text(encoding="utf-8")), json.loads((work / "new" / "global.json").read_text(encoding="utf-8")))
