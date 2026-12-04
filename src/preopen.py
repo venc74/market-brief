@@ -915,9 +915,15 @@ def coverage(diag: dict, fetch: dict | None = None, universe_note: str | None = 
     return {"with_pm": k, "requested": n, "batches": fetch.get("batches"), "batches_failed": fetch.get("batches_failed"), "partial": bool(why), "reason": "; ".join(why) or None}
 
 
+def morning_pool(brief: dict | None) -> list:
+    """04.12.2026 (А1а): заглавията от сутрешния бриф — всички в прозореца (news_diag["raw"], от 04.12), иначе пулът към модела (news_diag["pool"]). Чиста функция."""
+    nd = (brief or {}).get("news_diag") or {}
+    return list(nd.get("raw") or nd.get("pool") or [])
+
+
 def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict | None = None, records: list[dict] | None = None, watched: list[str] | None = None,
         universe: list[str] | None = None, daily_fn=None, filings_fn=None, headlines_fn=None, name_lookup=None, universe_note: str | None = None,
-        econ_fn=None, exclude: set | None = None, market_fn=None, weights_fn=None, calendar_fn=None, eps_fn=None, quote_fn=None) -> dict:
+        econ_fn=None, exclude: set | None = None, market_fn=None, weights_fn=None, calendar_fn=None, eps_fn=None, quote_fn=None, industry: dict | None = None, fetch_add=None) -> dict:
     """
     Целият резултат (без запис и без имейл): {date, time_ny, time_berlin, session, ok, diag, gaps, levels, watch, seconds}. frames5 — готовите 5-минутни бари (тестове, реплей);
     иначе fetch5(тикъри) / fetch_5m. brief — сутрешният бриф (за „Чака пробив“ и картите по Kullamägi); records — живите записи в книгите; watched — наблюдаваните. Не вдига.
@@ -947,12 +953,17 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
         # 27.11.2026 (уикенд пакет, т. 13): ПЪРВО позициите, книгите, картите, наблюдаваните и сутрешните EP — на 27.11 преди срива липсваха WST, RGA, GHC, AHR, TNL, LIVN, ALLE
         # (бяха в последните партиди след универса); после универсът
         tickers = list(dict.fromkeys([t for t in extra + list(universe or []) if t and (t not in ex or t in (watched or []))]))
+        # 04.12.2026 (пакет 30.11–04.12, А1а): груповото движение — и нашата карта извън универса (NET, ZS, …) и SPY (сравнението); след универса, за да не изместват позициите
+        from src import group_moves as _gm
+        added = [t for t in _gm.theme_tickers() + ["SPY"] if t not in tickers]       # теглят се ОТДЕЛНО — извън покритието, списъка без премаркет и EP
+        if fetch_add is None and fetch5 is None and frames5 is None:                 # живото пускане; тест с готов fetch5 — без второ теглене (освен ако подаде fetch_add)
+            fetch_add = fetch_5m
         res["universe_n"] = len([t for t in dict.fromkeys(universe or []) if t not in ex])          # 11.11.2026 (т. 2): универсът отделно от добавените (наблюдаваните и др.)
         LAST_FETCH.clear()
         if frames5 is None:
             frames5 = (fetch5 or fetch_5m)(tickers)
         pts, gaps, diag = scan(frames5, now)
-        gaps = [g for g in gaps if g["ticker"] not in ex]
+        gaps = [g for g in gaps if g["ticker"] not in ex and g["ticker"] not in added]      # 04.12.2026 (А1а): добавените само за груповото движение — не са EP (универсът не се разширява)
         res["diag"] = {**diag, "requested": len(tickers)}
         res["coverage"] = coverage(res["diag"], dict(LAST_FETCH), universe_note)          # 04.11.2026 (С3): „премаркет за N от M“ и „частично“
         res["coverage"].update(universe=res["universe_n"], extra=len(tickers) - res["universe_n"])      # 11.11.2026 (т. 2)
@@ -972,6 +983,19 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
         except Exception as e:
             res["ep_morning"], res["ep_morning_error"] = [], f"{type(e).__name__}"
             print(f"[preopen] сутрешните EP кандидати: {type(e).__name__}: {e}")
+        try:                                                                           # 04.12.2026 (пакет 30.11–04.12, А1а): груповото движение в премаркета — от цените, без AI
+            snap = dict(LAST_FETCH)
+            frames_add = (fetch_add(added) if fetch_add else {t: frames5[t] for t in added if t in (frames5 or {})}) if added else {}
+            LAST_FETCH.clear(); LAST_FETCH.update(snap)                               # покритието е на главното теглене
+            pts_all = {**{t: p for t, df in (frames_add or {}).items() if (p := premarket_point(df, now))}, **pts}
+            mv = {t: (p["pm_price"] / p["prev_close"] - 1) * 100 for t, p in pts_all.items() if p.get("prev_close") and p.get("pm_bars", 0) >= config.PREOPEN_MIN_PM_BARS}
+            if industry is None:
+                from src import screener as _sc
+                industry = dict(_sc.LAST_UNIVERSE_INDUSTRY)
+            res["group_moves"] = _gm.build({t: v for t, v in mv.items() if t != "SPY"}, "pm", spy=mv.get("SPY"), industry=industry, universe=universe,
+                                           pool=morning_pool(brief), names=brief.get("names"), day=res["date"])
+        except Exception as e:
+            print(f"[preopen] груповото движение: {type(e).__name__}: {e}")
         res["levels"] = level_checks(pts, waiting, qm_cards, records or [], res["date"])
         res["watch"] = watch_gaps(pts, watched or [], watch_closes(brief))
         res["volume_note"] = volume_note(res)

@@ -1061,7 +1061,19 @@ def run() -> dict:
     novelty_out = steps.step("novelty", lambda: novelty.annotate({"action": action, "watchlist": watchlist, "qm_breakout": qm_cards, "glb_candidates": glb_candidates,
                                                                    "qm_ep": qm_ep_out or {}}, today), fallback=None, label="„Нови днес“ в скрийнърите",
                              consequence="скрийнърите днес са без „Нови днес“ — показват се пълните карти, както до 20.11")
+    # 04.12.2026 (пакет 30.11–04.12, А1а): груповото движение на ПРЕДИШНАТА сесия — от цените, без AI (src/group_moves.py); 03.12 — киберсигурността (10 имена +11…+18%)
+    def _group_moves():
+        from src import group_moves
+        chg = {t: v["pct"] for t, v in screener.LAST_DAY_CHG.items()}
+        spy, day = chg.pop("SPY", None), (screener.LAST_DAY_CHG.get("SPY") or {}).get("date")
+        extra = [t for t in group_moves.theme_tickers() if t not in chg]                         # NET, ZS и др. — извън универса
+        chg.update({t: v["pct"] for t, v in group_moves.extra_closes(extra).items() if v.get("date") == day})
+        return group_moves.build(chg, "day", spy=spy, industry=screener.LAST_UNIVERSE_INDUSTRY, universe=list(screener.LAST_UNIVERSE_INDUSTRY),
+                                 pool=list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT), names=_display_names(), day=day)
+    group_moves_out = steps.step("group_moves", _group_moves, fallback=None, label="Груповото движение на предишната сесия",
+                                 consequence="редът „Движение на предишната сесия“ липсва днес — груповите ходове не са проверени")
     brief = {
+        "group_moves": group_moves_out,                                  # 04.12.2026 (А1а): най-горе на страницата
         "date": today,
         "macro": macro,
         "thermometer": thermo,

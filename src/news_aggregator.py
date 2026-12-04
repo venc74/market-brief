@@ -823,6 +823,8 @@ def select(pool: list[dict], raw: list[dict], matchers: list | None, max_items: 
     LAST_DIAG.clear()
     LAST_DIAG.update(returned=len(got) if path != "code" else None, kept=len(news), dropped=dropped, translation=dict(LAST_TRANSLATION),
                      pool=[[r.get("source"), r.get("published"), r["title"]] for r in pool],     # 18.11.2026 (т. 1): пулът, който видя моделът
+                     # 04.12.2026 (пакет 30.11–04.12, А1б): ВСИЧКИ заглавия в прозореца (главните + първата страница) — на 03.12 записаният пул беше 100 от 218 и диагнозата не виждаше останалите
+                     raw=[[r.get("source"), r.get("published"), r["title"]] for r in list(raw) + list(LAST_FRONT)],
                      no_echo=sum(1 for n in got if isinstance(n, dict) and not (isinstance(n.get("h"), str) and n["h"].strip())),
                      path=path, attempts=attempts, error=err if path != "ai" else None,
                      picked_by={b: sum(1 for r in news if r.get("picked_by") == b) for b in ("theme", "ours", "front") if any(r.get("picked_by") == b for r in news)})

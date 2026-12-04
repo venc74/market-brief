@@ -777,6 +777,21 @@ THEME_MIN_HEADLINES = int(os.getenv("THEME_MIN_HEADLINES", 6))        # загл
 THEME_SINGLE_MAX_SHARE = float(os.getenv("THEME_SINGLE_MAX_SHARE", 0.08))   # едно име е тема само ако е в до толкова от заглавията („Trump“, „China“ — твърде общи)
 THEME_MAX = int(os.getenv("THEME_MAX", 3))
 THEME_POOL_PER_THEME = int(os.getenv("THEME_POOL_PER_THEME", 4))      # колко заглавия от темата влизат първи в пула към подбора
+# 04.12.2026 (пакет 30.11–04.12, А1а): груповото движение на деня — от цените (src/group_moves.py). Нашата карта — темите, които GICS разпръсква (киберсигурността е в 4 подиндустрии;
+# NET, ZS, CHKP, S, TENB, RPD, VRNS са извън универса — теглят се отделно). „words“ — думите на темата в заглавията (малки букви не стават ключ в Топ темите).
+GROUP_THEMES = {
+    "Киберсигурност": {"tickers": ["PANW", "CRWD", "FTNT", "ZS", "NET", "OKTA", "FFIV", "CHKP", "S", "TENB", "RPD", "VRNS", "QLYS", "GEN", "AKAM"],
+                       "words": ["cyber", "cybersecurity", "cyberattack", "encryption", "post-quantum", "quantum-safe", "cryptography", "cryptographic"]},     # цели думи („Cybercab“ — не)
+}
+# прагове по данни (измерване 04.12, 23 сесии 03.11–04.12): премаркетът 09:05 — 7 от 23 сесии; предишната сесия — 7 от 23; 03.12 — и двата хващат само киберсигурността
+GROUP_MOVE_PM_MIN_NAMES = int(os.getenv("GROUP_MOVE_PM_MIN_NAMES", 5))
+GROUP_MOVE_PM_MIN_PCT = float(os.getenv("GROUP_MOVE_PM_MIN_PCT", 5.0))         # и абсолютно, и спрямо SPY
+GROUP_MOVE_PM_MIN_SHARE = float(os.getenv("GROUP_MOVE_PM_MIN_SHARE", 0.0))
+GROUP_MOVE_DAY_MIN_NAMES = int(os.getenv("GROUP_MOVE_DAY_MIN_NAMES", 5))
+GROUP_MOVE_DAY_MIN_PCT = float(os.getenv("GROUP_MOVE_DAY_MIN_PCT", 8.0))
+GROUP_MOVE_DAY_MIN_SHARE = float(os.getenv("GROUP_MOVE_DAY_MIN_SHARE", 0.4))  # ≥ 40% от имената на групата с данни
+GROUP_MOVE_MAX = int(os.getenv("GROUP_MOVE_MAX", 3))                           # най-много групи в реда
+GROUP_MOVE_HEADLINES = int(os.getenv("GROUP_MOVE_HEADLINES", 4))               # заглавия от пазарния пул под реда
 # 02.11.2026 (поправки след брифа, т. 4): прозорците на новините (главните, наблюдаваните, крипто) започват от ПРЕДИШНИЯ бриф — часът на брифа в деня на последната
 # NYSE сесия (sessions.news_window_start): понеделник 72 ч, след празник 48 ч, иначе 24 ч; крипто — не по-малко от CRYPTO_NEWS_HOURS. До 02.11 — фиксирани 24 / 24 / 30 ч.
 BRIEF_TIME_BERLIN = os.getenv("BRIEF_TIME_BERLIN", "07:30")         # часът на брифа (cron-job.org, Europe/Berlin) — началото на прозореца е този час в деня на последната сесия

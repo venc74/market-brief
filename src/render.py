@@ -620,6 +620,39 @@ def overnight_ctx(o: dict | None) -> dict | None:
             "notes": o.get("notes") or [], "source": o.get("source")}
 
 
+def group_moves_ctx(brief: dict | None) -> dict | None:
+    """
+    04.12.2026 (пакет 30.11–04.12, А1а): редът „Движение на деня“ най-горе — премаркетът от карето в 15:05 (brief["preopen"]["group_moves"]) и предишната сесия от сутрешния
+    бриф (brief["group_moves"]); под всеки — заглавията от пазарния пул с часа (UTC). Без движение / стар бриф → None. Чиста функция.
+    """
+    blocks = [((brief or {}).get("preopen") or {}).get("group_moves"), (brief or {}).get("group_moves")]
+    rows, rules = [], []
+    for b in blocks:
+        if not isinstance(b, dict) or not b.get("rows"):
+            continue
+        rules.append(("премаркетът в 09:05 Ню Йорк" if b.get("kind") == "pm" else "предишната сесия") + ": " + (b.get("rule") or ""))
+        for r in b["rows"]:
+            hs = []
+            for h in r.get("headlines") or []:
+                p = h.get("published") or ""
+                hs.append({"title": h.get("title"), "source": h.get("source"), "when": f"{p[8:10]}.{p[5:7]} {p[11:16]} UTC" if len(p) >= 16 else ""})
+            rows.append({"text": r.get("text"), "headlines": hs, "sign": r.get("sign")})
+    return {"rows": rows, "rules": rules} if rows else None
+
+
+def _group_moves_email(brief: dict) -> str:
+    g = group_moves_ctx(brief)
+    if not g:
+        return ""
+    body = ""
+    for r in g["rows"]:
+        body += f'<div style="font-weight:bold;margin:4px 0">{_e(r["text"])}</div>'
+        body += "".join(f'<div style="margin:2px 0 2px 12px">„{_e(h["title"])}“ <span style="color:#6b7280">— {_e(h["source"] or "")}{", " + h["when"] if h["when"] else ""}</span></div>'
+                        for h in r["headlines"]) or '<div style="margin:2px 0 2px 12px;color:#6b7280">заглавия в пазарния пул за тези имена / темата: няма</div>'
+    return (f'<tr><td style="padding:12px 28px;border-bottom:1px solid #e5e7eb;font-size:13px;color:#111827;border-left:4px solid #d97706">{body}'
+            f'<div style="color:#9ca3af;font-size:11px;margin-top:4px">От кода, по цените: {_e(" · ".join(g["rules"]))}</div></td></tr>')
+
+
 def themes_ctx(themes: list | None) -> list[dict] | None:
     """
     19.11.2026 (пакет 19.11, т. 2): редът „Топ теми“ — до config.THEME_MAX теми: дословното заглавие, източникът му, колко издателя и заглавия, кога е последното (UTC).
@@ -1045,6 +1078,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         futures_line=_futures_line(brief),                                  # 19.10.2026: договорът и часът на цената на фючърсите (WTI …) — от кода
         put_call_line=_put_call_line(brief),                                # 16.11.2026 (т. 2): Put/Call — от кода, не от AI
         week_calendar=_week_calendar_ctx(brief.get("week_calendar")),       # 16.11.2026 (т. 8): календарът на седмицата
+        group_moves=group_moves_ctx(brief),                                   # 04.12.2026 (А1а): „Движение на деня“ — най-горе
         overnight=overnight_ctx(brief.get("overnight")),                    # 18.11.2026 (спешно, т. 2): „Нощта“ — в началото
         top_themes=themes_ctx(brief.get("top_themes")),                       # 19.11.2026 (пакет 19.11, т. 2): „Топ теми“ — под „Нощта“
         theme_min_pub=config.THEME_MIN_PUBLISHERS, theme_min_n=config.THEME_MIN_HEADLINES,
@@ -1414,6 +1448,8 @@ def render_email(brief: dict) -> str:
   </td></tr>
 
   {warn_block}
+
+  {_group_moves_email(brief)}
 
   {_overnight_email(brief.get("overnight"))}
 
