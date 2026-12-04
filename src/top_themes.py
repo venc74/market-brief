@@ -37,6 +37,15 @@ _PLACES = {"CHINA", "INDIA", "JAPAN", "RUSSIA", "UKRAINE", "IRAN", "ISRAEL", "GA
            "NORWAY", "DENMARK", "IRELAND", "SCOTLAND", "SCOTCH", "APEC", "G7", "G20", "NATO", "UN"}
 
 
+def _known() -> set[str]:
+    """04.12.2026 (А1б): известните имена (translate.KNOWN_NAMES — честите имена от историята на брифовете), главни; провал → празно (както до 04.12)."""
+    try:
+        from src import translate
+        return {_norm(n) for n in translate.KNOWN_NAMES}
+    except Exception:
+        return set()
+
+
 def publisher(source: str | None) -> str:
     """Издателят на фийда — „Reuters Business“ / „Reuters World“ → Reuters, „Financial Times“ / „FT World“ → FT."""
     s = (source or "").lower()
@@ -49,8 +58,12 @@ def _norm(tok: str) -> str:
     return {"U.S": "US", "U.S.": "US", "U.K": "UK"}.get(t, t).upper()
 
 
-def tokens(title: str, later_caps: set | None = None) -> set[str]:
-    """Ключовите имена в заглавието (нормализирани, главни). Първата дума — само ако е съкращение, притежателна („Nvidia's“) или е име и по-нататък в друго заглавие."""
+def tokens(title: str, later_caps: set | None = None, known: set | None = None) -> set[str]:
+    """
+    Ключовите имена в заглавието (нормализирани, главни). Първата дума — само ако е съкращение, притежателна („Nvidia's“), е име и по-нататък в друго заглавие, или (04.12.2026,
+    пакет 30.11–04.12, А1б) е известно име (known — translate.KNOWN_NAMES): на 03.12 „Anthropic, others support US post-quantum encryption guidance“ (Reuters) и „Anthropic gives the
+    encryption industry a scare“ (CNBC) не даваха нито един токен — „Anthropic“ беше първа дума и в двете.
+    """
     t = _SUFFIX.sub("", title or "")
     out = set()
     for k, m in enumerate(_TOKEN.finditer(t)):
@@ -58,7 +71,7 @@ def tokens(title: str, later_caps: set | None = None) -> set[str]:
         n = _norm(raw)
         if not n or n in _STOP or len(n) < 2:
             continue
-        if m.start() == 0 and not (raw.isupper() or re.search(r"['’]s$", raw) or (later_caps is not None and n in later_caps)):
+        if m.start() == 0 and not (raw.isupper() or re.search(r"['’]s$", raw) or (later_caps is not None and n in later_caps) or (known is not None and n in known)):
             continue
         out.add(n)
     return out
@@ -97,7 +110,8 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
     for r in uniq:
         for m in _TOKEN.finditer(_SUFFIX.sub("", r["title"])):
             disp.setdefault(_norm(m.group(0)), re.sub(r"['’]s$", "", m.group(0)).strip(".-'’"))
-    toks = [tokens(r["title"], caps) for r in uniq]
+    known = _known()
+    toks = [tokens(r["title"], caps, known) for r in uniq]
     n = len(uniq)
     freq: dict = {}
     for ts in toks:
@@ -141,7 +155,7 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
             t = _SUFFIX.sub("", r["title"])
             ps = [m.start() for m in _TOKEN.finditer(t) if _norm(m.group(0)) in names]
             return min(ps) // 15 if ps else 99
-        rep = sorted(its, key=lambda r: (-len(tokens(r["title"], caps_all) & names), _pos(r), r["source"] not in front_sources, order.get(r["source"], 99),
+        rep = sorted(its, key=lambda r: (-len(tokens(r["title"], caps_all, known) & names), _pos(r), r["source"] not in front_sources, order.get(r["source"], 99),
                                          "".join(chr(0x10FFFF - ord(ch)) for ch in (r.get("published") or ""))))[0]
         last = max((r.get("published") or "" for r in its), default="")
         out.append({"key": "–".join(disp.get(n, n) for n in c["names"]), "names": c["names"], "headline": rep["title"], "source": rep["source"],
