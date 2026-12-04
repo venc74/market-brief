@@ -403,8 +403,24 @@ def ep_rows(gaps: list[dict], *, daily_fn=None, filings_fn=None, headlines_fn=No
             print(f"[preopen] заглавия {t}: {type(ex).__name__}: {ex}")
             row["headline"], src["headlines_error"] = None, f"заглавията не се подредиха ({type(ex).__name__})"
         row["headlines_error"] = src["headlines_error"]
+        row["no_catalyst"] = no_catalyst(row)                                        # 04.12.2026 (А11)
         out.append(row)
     return out
+
+
+def no_catalyst(row: dict) -> dict | None:
+    """
+    04.12.2026 (пакет 30.11–04.12, А11): „без ясен катализатор“ — без 8-K и без собствено заглавие за компанията (market_gap.own_news: преглед на пазара, списък от акции, обяснение
+    на хода, общ преразказ, целева цена на анализатор — не са). Реално: LSCC 03.12 — само „Why Is Lattice (LSCC) Up 15% Since Last Earnings Report?“. Провал на EDGAR / заглавията →
+    None („не се провери“ ≠ „няма“). → {"why": причината за показаното заглавие | None}. Чиста функция.
+    """
+    from src import market_gap, qm_ep
+    if row.get("filings_error") or row.get("headlines_error") or market_gap.own_news(row):
+        return None
+    title = (row.get("headline") or {}).get("title")
+    kind = qm_ep.not_catalyst(title)
+    why = (f"заглавието е {qm_ep.NOT_CATALYST_BG[kind]} — не е катализатор" if kind else "заглавието не е новина за компанията") if title else None
+    return {"why": why}
 
 
 def gaps_all(gaps: list[dict], shown: list[dict]) -> list[dict]:
@@ -965,13 +981,16 @@ def email_html(res: dict) -> str:
         parts += [f"<div style='margin:4px 0;color:#92400e'>{e(x['text'])}</div>" for x in res.get("sector_bounce") or []]      # 06.11.2026 (т. 10)
         if (res.get("market_gap") or {}).get("gap"):                                # 23.11.2026 (пакет 23.11, т. 4): ден на пазарен гап
             parts.append(f"<div style='margin:4px 0;color:#92400e'><b>⚠ {e(res['market_gap']['text'])}</b> — гаповете без собствена новина или 8-K са пазарен ход, не индивидуален сетъп.</div>")
-        parts.append(li([f"<b>{e(g['ticker'])}</b>" + (" <span style='color:#92400e'>(пазарен ход)</span>" if g.get("market_move") else "") + f" {g['gap_pct']:+.1f}% (${g['pm_price']:.2f}; затваряне ${g['prev_close']:.2f})"
+        parts.append(li([f"<b>{e(g['ticker'])}</b>" + (" <span style='color:#92400e'>(пазарен ход)</span>" if g.get("market_move") else
+                                                     " <span style='color:#6b7280'>(без ясен катализатор)</span>" if g.get("no_catalyst") else "")      # 04.12.2026 (А11)
+                         + f" {g['gap_pct']:+.1f}% (${g['pm_price']:.2f}; затваряне ${g['prev_close']:.2f})"
                          + (f" · обем в премаркета {g['pm_volume']:,.0f}".replace(",", " ") if g.get("pm_volume") else "")
                          + (f" · {neglect_label(g['ret63_pct'], g.get('neglect'))} (3 мес. {g['ret63_pct']:+.0f}%)" if g.get("ret63_pct") is not None else "")      # 11.11.2026 (т. 3)
                          + "".join(f"<br><span style='color:#374151'>{e(f['text'])}</span>" for f in g.get("filings_8k") or [])
                          + "".join(f"<br><b style='color:#991b1b'>{e(x)}</b>" for x in red_8k(g.get("filings_8k")))      # 10.11.2026 (т. 1)
                          + (f"<br><b>{e(g['earnings_text'])}</b>" if g.get("earnings_text") else "")              # 17.11.2026 (т. 6)
                          + (f"<br><span style='color:#374151'>„{e(g['headline']['title'])}“" + (f" · {e(g['headline']['source'])}" if g["headline"].get("source") else "") + "</span>"
+                            + (f" <span style='color:#6b7280'>— {e(g['no_catalyst']['why'])}</span>" if (g.get("no_catalyst") or {}).get("why") else "")
                             if g.get("headline") else "")
                          + (f"<br><span style='color:#92400e'>{e(qm_ep_sources_note(g))}</span>" if qm_ep_sources_note(g) else "")      # 04.11.2026 (С1)
                          for g in res["gaps"]]))
@@ -1398,7 +1417,8 @@ def main(now_utc=None) -> int:
         universe_note = f"универсът не се зареди ({type(e).__name__}) — проверени са само картите, книгите и наблюдаваните"
         print(f"::warning::[preopen] {universe_note}: {e}")
     res = run(now, brief=brief, records=records, watched=watch_monitor.load_watch_list(), universe=universe,
-              name_lookup=lambda t: watch_monitor.load_watch_names().get(t), universe_note=universe_note, econ_fn=fetch_econ, exclude=_pending_deals(),
+              # 04.12.2026 (А11): и имената от сутрешния бриф (Wikipedia) — до 04.12 само наблюдаваните: VICR 01.12 „Vicor Announces New VPD License“ не се позна като новина за компанията
+              name_lookup=lambda t: watch_monitor.load_watch_names().get(t) or (brief.get("names") or {}).get(t), universe_note=universe_note, econ_fn=fetch_econ, exclude=_pending_deals(),
               market_fn=fetch_market, weights_fn=fetch_weights, calendar_fn=_calendar_fn(),
               news_fn=(lambda b, n: news_refresh(b, n, records=records, watched=watch_monitor.load_watch_list())) if config.PREOPEN_NEWS_REFRESH else None)
     if res.get("coverage") is not None:

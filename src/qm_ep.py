@@ -42,7 +42,7 @@ CATALYSTS = {
     "regulatory_political": "Регулации / политика",
     "sector_move": "Секторен ход",
     "m_and_a": "Придобиване (оферта) — цената се връзва към офертата, не е класически EP",
-    "unknown": "Неясен катализатор",
+    "unknown": "Без ясен катализатор",              # 04.12.2026 (А11): до 04.12 „Неясен катализатор“
 }
 SURPRISE = ("yes", "no", "unclear")
 NUM_RE = re.compile(r"\d+(?:[.,]\d+)?")
@@ -371,13 +371,49 @@ def filing_headline(f: dict) -> dict:
     return {"title": f"8-K (SEC), {when[8:10]}.{when[5:7]} {when[11:16]} ET: {items}{note}", "published": when, "source": "SEC"}
 
 
+# ──────────────────────────────────────────────────────────────────────────
+# 04.12.2026 (пакет 30.11–04.12, А11): заглавия, които НЕ са катализатор — общ преразказ на хода и целева цена на анализатор. Реално: LSCC в карето на 03.12 (гап +12.5%) с единственото
+# заглавие „Why Is Lattice (LSCC) Up 15% Since Last Earnings Report?“ (Zacks — 30 дни след отчета) и RMBS с „Rambus (RMBS) Stock Looks Reasonable After A $93 Target Price Lift“.
+# Измерено на 04.12 върху всичките 3096 заглавия в брифовете и карето (30.06–04.12): „since last earnings report“ — 2, „what you should know“ — 7 (Zacks: „… Stock Sinks As Market
+# Gains: What You Should Know“, „… is Attracting Investor Attention …“), „price target / target price“ — 5 (всички — действия на анализатори); фалшиви — 0. Рейтингите (upgrade /
+# downgrade / reiterate / maintains) — НЕ: 16 попадения, само 3 от анализатори (SAP ×2, Coinbase), 11 — обновления на протоколи (Ethereum, Zcash, Bitcoin), 2 — индекс / кредитен рейтинг.
+# ──────────────────────────────────────────────────────────────────────────
+NOT_CATALYST = (("recap", re.compile(r"\bsince (?:its |the )?last earnings report\b|\bwhat you should know\b", re.I)),
+                ("price_target", re.compile(r"\b(?:price[- ]targets?|target[- ]prices?)\b", re.I)))
+NOT_CATALYST_BG = {"recap": "общ преразказ на хода", "price_target": "целева цена на анализатор"}
+
+
+def not_catalyst(title: str | None) -> str | None:
+    """Заглавието е общ преразказ ("recap") или целева цена на анализатор ("price_target") → видът; иначе None. Чиста функция."""
+    for kind, rx in NOT_CATALYST:
+        if rx.search(title or ""):
+            return kind
+    return None
+
+
 def rank_headlines(headlines: list[dict], ticker: str, company: str | None = None) -> list[dict]:
-    """Заглавията за самата компания (тикърът или дума от името ≥ 4 букви, и не общ преглед на пазара) — първи; прегледите (OVERVIEW_RE) — след тях. Редът вътре в групите се пази."""
+    """
+    Заглавията за самата компания (тикърът или дума от името ≥ 4 букви, и не общ преглед на пазара) — първи; прегледите (OVERVIEW_RE) — след тях. Редът вътре в групите се пази.
+    04.12.2026 (А11): заглавие за компанията, което е преразказ или целева цена (not_catalyst), е след другите заглавия за нея.
+    """
     words = [w for w in re.findall(r"[A-Za-z]{4,}", company or "") if w.lower() not in ("inc", "corp", "corporation", "company", "holdings", "group", "technologies", "computer")]
     def own(h):
         t = h.get("title") or ""
         return not OVERVIEW_RE.search(t) and (re.search(rf"\b{re.escape(ticker)}\b", t) or any(re.search(rf"\b{re.escape(w)}\b", t, re.I) for w in words))
-    return sorted(headlines or [], key=lambda h: 0 if own(h) else (2 if OVERVIEW_RE.search(h.get("title") or "") else 1))
+    return sorted(headlines or [], key=lambda h: (0 if not not_catalyst(h.get("title")) else 1) if own(h) else (3 if OVERVIEW_RE.search(h.get("title") or "") else 2))
+
+
+def nc_note(headlines: list[dict] | None) -> str | None:
+    """04.12.2026 (А11): „заглавията са само общ преразказ на хода — не са катализатор“ (видовете по реда в NOT_CATALYST); без такива → None. Чиста функция."""
+    kinds = {not_catalyst(h.get("title")) for h in headlines or []} - {None}
+    if not kinds:
+        return None
+    return "заглавията са само " + " и ".join(NOT_CATALYST_BG[k] for k, _ in NOT_CATALYST if k in kinds) + " — не са катализатор"
+
+
+def catalyst_headlines(headlines: list[dict] | None) -> list[dict]:
+    """04.12.2026 (А11): заглавията без преразказите и целевите цени (8-K редовете от SEC остават) — това вижда моделът при етикета на катализатора. Чиста функция."""
+    return [h for h in headlines or [] if h.get("source") == "SEC" or not not_catalyst(h.get("title"))]
 
 
 def _nums(text: str) -> set[str]:
@@ -432,14 +468,14 @@ def code_facts(r: dict) -> dict:
 def _build_prompt(batch: list[dict]) -> str:
     cats = "\n".join(f'- "{k}": {v}' for k, v in CATALYSTS.items())
     if config.EP_AI_LABEL_ONLY:                                          # 23.11.2026 (пакет 23.11, т. 3): фактите от кода → само етикетът
-        payload = [{"ticker": r["ticker"], "headlines": [h["title"] for h in r["headlines"] if h.get("source") != "SEC"], **code_facts(r)} for r in batch]
+        payload = [{"ticker": r["ticker"], "headlines": [h["title"] for h in catalyst_headlines(r["headlines"]) if h.get("source") != "SEC"], **code_facts(r)} for r in batch]   # 04.12 (А11)
         return (f"АКЦИИ С ГАП НАГОРЕ СЛЕД ЗАТВАРЯНЕ — фактите от кода и заглавията: {json.dumps(payload, ensure_ascii=False)}\n\n"
                 f"\"eps_from_code\" е EPS при отчета срещу очаквания (от Yahoo, сметнато от кода); \"sec_8k_after_close\" са точките на 8-K, подаден от самата компания след "
                 f"затварянето — най-прякото доказателство за причината; общите прегледи на пазара (фючърси, борсите в Азия) не са причина.\n\n"
                 f"КАТАЛИЗАТОРИ (ползвай САМО тези ключове; ако фактите и заглавията не дават ясна причина — \"unknown\"):\n{cats}\n\n"
                 f"За ВСЯКА акция върни САМО етикета \"catalyst\" (ключ) — без текст, без резюме, без оценка.\n\n"
                 f"Връщай само JSON: {{\"items\": [{{\"ticker\": \"...\", \"catalyst\": \"...\"}}]}}")
-    payload = [{"ticker": r["ticker"], "headlines": [h["title"] for h in r["headlines"] if h.get("source") != "SEC"],
+    payload = [{"ticker": r["ticker"], "headlines": [h["title"] for h in catalyst_headlines(r["headlines"]) if h.get("source") != "SEC"],    # 04.12 (А11)
                 **({"sec_8k_after_close": [f"{f['accepted_et']} ET — " + "; ".join(f"Item {c} {en}" for c, en, _ in f["items"]) for f in r["filings_8k"]]} if r.get("filings_8k") else {}),
                 **({"sec_8k_after_close": "не се провери (EDGAR не отговори) — липсата НЕ значи, че няма 8-K"} if r.get("filings_error") and not r.get("filings_8k") else {})}   # 04.11.2026 (С1)
                for r in batch]
@@ -466,10 +502,13 @@ def classify_catalysts(rows: list[dict], ai_call=None, batch_size: int = 5) -> t
     """
     out: dict[str, dict] = {}
     notes: list[str] = []
-    todo = [r for r in rows if r.get("headlines")]
+    # 04.12.2026 (А11): само преразкази / целеви цени (и без 8-K и EPS от кода) → „Без ясен катализатор“ без AI — моделът не вижда тези заглавия
+    has = lambda r: bool(catalyst_headlines(r.get("headlines")) or r.get("filings_8k") or (r.get("eps") or {}).get("reported") is not None)
+    todo = [r for r in rows if r.get("headlines") and has(r)]
     for r in rows:
-        if not r.get("headlines"):
-            out[r["ticker"]] = {"ticker": r["ticker"], "catalyst": "unknown", "catalyst_label": CATALYSTS["unknown"], "summary_bg": None, "surprise": "unclear"}
+        if not r.get("headlines") or not has(r):
+            out[r["ticker"]] = {"ticker": r["ticker"], "catalyst": "unknown", "catalyst_label": CATALYSTS["unknown"], "summary_bg": None, "surprise": "unclear",
+                                **({"catalyst_note": nc_note(r["headlines"])} if r.get("headlines") else {})}
     if not todo:
         return out, notes
     if ai_call is None:

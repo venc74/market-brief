@@ -116,7 +116,7 @@ def own_news(row: dict) -> bool:
     hs = [h for h in (row.get("headlines") or ([row["headline"]] if row.get("headline") else [])) if isinstance(h, dict) and h.get("source") != "SEC"]
     for h in hs:
         title = h.get("title") or ""
-        if qm_ep.OVERVIEW_RE.search(title) or _NOT_OWN.search(title) or _TICKERS_LIST.search(title):
+        if qm_ep.OVERVIEW_RE.search(title) or _NOT_OWN.search(title) or _TICKERS_LIST.search(title) or qm_ep.not_catalyst(title):     # 04.12.2026 (А11): + преразказ / целева цена
             continue
         if (t and re.search(rf"\b{re.escape(t)}\b", title)) or any(re.search(rf"\b{re.escape(w)}\b", title, re.I) for w in words):
             return True
