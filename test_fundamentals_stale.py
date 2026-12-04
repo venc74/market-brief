@@ -14,6 +14,7 @@ import config
 _tmp = tempfile.TemporaryDirectory(prefix="mb_fstale_")
 config.DATA_DIR = pathlib.Path(_tmp.name); config.DOCS_DIR = pathlib.Path(_tmp.name) / "docs"; config.DOCS_DIR.mkdir()
 from src import screener, render
+config.FUNDAMENTALS_RETRY_WAIT_SEC = 0                                                   # 04.12.2026 (А5): повторният опит — без паузата в теста
 
 CACHE = json.loads((ROOT / "tests" / "fixtures" / "fund_cache_2026-11-27.json").read_text(encoding="utf-8"))["tickers"]
 

@@ -583,7 +583,7 @@ def run() -> dict:
         sc = screener.LAST_STATUS
         parts = ([f"{sc['batches_failed']} от {sc.get('batches')} партиди"] if sc.get("batches_failed") else []) \
             + ([f"{sc['no_bars_n']} тикъра без бар"] if (sc.get("no_bars_n") or 0) >= config.PARTIAL_DATA_WARN_SHARE * (sc.get("universe") or 0) > 0 else []) \
-            + ([f"фундаменти: {', '.join(sc['fundamentals_unavailable'][:5])}"] if sc.get("fundamentals_unavailable") else [])
+            + ([f"фундаменти: {', '.join(sc['fundamentals_unavailable'])}"] if sc.get("fundamentals_unavailable") else [])           # 04.12.2026 (А5): пълният списък
         return ("; ".join(parts), {}) if parts else None
     candidates = steps.step("screener", lambda: run_screen([s["sector"] for s in leaders], leaders=leaders), on_fail=_screen_failed, trace=True,
                             label="Скрийнърът", consequence="празните Action/Watchlist днес НЕ значат 'няма сетъпи'",

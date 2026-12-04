@@ -739,11 +739,24 @@ def info_from_cache(entry: dict, price: float | None) -> dict:
     return info
 
 
+def _yf_fresh_crumb() -> None:
+    """04.12.2026 (А5): нов cookie / crumb за следващата заявка на yfinance (YfData е сингълтон; полетата са вътрешни — провал → нищо, повторният опит върви и така)."""
+    try:
+        from yfinance.data import YfData
+        d = YfData()
+        d._cookie, d._crumb = None, None
+    except Exception as e:
+        print(f"[screener] нов crumb: {type(e).__name__}: {e}")
+
+
 def fundamental_screen(candidates: list[dict], max_checks: int = 60, today: dt.date | None = None, cache: dict | None = None, live: set | None = None) -> list[dict]:
     """
     CANSLIM фундаментите (Yahoo .info) за кандидатите по реда им (RS — setup_rules.fundamentals_priority).
     10.11.2026 (т. 7): с кеша (config.FUNDAMENTALS_CACHE) тикър с валиден запис се оценява без заявка, където и да е в списъка; max_checks (60) е таванът
     само на НОВИТЕ заявки — за първите непокрити от кеша. Всеки успешен отговор с бъдеща дата на отчета влиза в кеша. cache — за тестове (без файла).
+    04.12.2026 (пакет 30.11–04.12, А5): празен .info / грешка → ПОВТОРЕН ОПИТ преди стария кеш — след целия цикъл, след config.FUNDAMENTALS_RETRY_WAIT_SEC и с нов
+    cookie / crumb на yfinance (на 02.12 и 03.12 нито една нова заявка не мина — 5 от 5 и 10 от 10; yfinance сам опитва веднъж с другата cookie стратегия, затова веднагашен
+    повтор би бил същият). Чак след втория неуспех — последните известни от кеша, иначе „няма данни“. Причината на всеки неуспех — LAST_STATUS["fundamentals_errors"].
     """
     passed = []
     LAST_FUNDAMENTALS.clear()
@@ -753,21 +766,42 @@ def fundamental_screen(candidates: list[dict], max_checks: int = 60, today: dt.d
     cache = (load_fund_cache() if use_cache else {}) if cache is None else cache
     hits = requests_n = stored = stale_n = missing_kept = 0
     live = live_book_tickers() if live is None else set(live)
-    for row in candidates:
+    order = {r["ticker"]: i for i, r in enumerate(candidates)}
+    retry: list[dict] = []                                           # 04.12.2026 (А5): празен .info / грешка на първия опит — за втория
+    errors: dict[str, str] = {}
+    retry_on = config.FUNDAMENTALS_INFO_RETRY
+
+    def process(row: dict, final: bool) -> None:
+        nonlocal hits, requests_n, stored, stale_n, missing_kept
         sym = row["ticker"]
         entry = cache.get(sym) if use_cache else None
         cached = fund_cache_valid(entry, today)
-        if not cached and requests_n >= max_checks:
+        if not cached and requests_n >= max_checks and not final:
             LAST_FUNDAMENTALS[sym] = {"result": "not_checked", "text": f"извън първите {max_checks} за проверка на фундаментите (CANSLIM)"}
-            continue
+            return
         try:
             if cached:
                 info = info_from_cache(entry, row.get("price"))
                 hits += 1
             else:
-                requests_n += 1
+                if not final:
+                    requests_n += 1
                 tk = yf.Ticker(sym)
-                info = net_utils.fetch_with_timeout(lambda: tk.info) or {}
+                try:
+                    info = net_utils.fetch_with_timeout(lambda: tk.info) or {}
+                except Exception as e:
+                    errors[sym] = f"{type(e).__name__}: {str(e)[:80]}"
+                    if retry_on and not final:
+                        retry.append(row)
+                        return
+                    raise
+                if not info.get("marketCap"):
+                    errors.setdefault(sym, "празен отговор")
+                    if retry_on and not final:
+                        retry.append(row)
+                        return
+                else:
+                    errors.pop(sym, None)
                 nr = next_report_date(info, today) if use_cache and info.get("marketCap") else None
                 if nr:
                     cache[sym] = {"fetched": today.isoformat(), "next_report": nr, "info": {k: info.get(k) for k in _FUND_FIELDS if info.get(k) is not None}}
@@ -781,16 +815,17 @@ def fundamental_screen(candidates: list[dict], max_checks: int = 60, today: dt.d
                 row["fundamentals_asof"] = entry["fetched"]
                 stale_n += 1
             if not mcap:                                             # 20.10.2026: празен .info (таймаут / Yahoo не върна) — не е оценен, не е "малка компания"
-                LAST_FUNDAMENTALS[sym] = {"result": "unavailable", "text": "фундаментите (Yahoo .info) не се изтеглиха днес — празен отговор; CANSLIM не е проверен"}
+                LAST_FUNDAMENTALS[sym] = {"result": "unavailable", "text": "фундаментите (Yahoo .info) не се изтеглиха днес — празен отговор" + (" и при повторния опит" if final else "")
+                                          + "; CANSLIM не е проверен"}
                 if sym in live:                                     # 27.11.2026 (т. 6): отворена позиция не изпада от радара заради грешка в данните
                     row.update({"company": row.get("company") or sym, "sector": row.get("sector") or "Unknown", "industry": row.get("industry") or "",
                                 "eps_growth_yoy": None, "revenue_growth_yoy": None, "roe": None, "data_missing": "данни липсват (Yahoo .info — празен отговор, без запис в кеша)"})
                     passed.append(row)
                     missing_kept += 1
-                continue
+                return
             if mcap < config.MIN_MARKET_CAP:
                 LAST_FUNDAMENTALS[sym] = {"result": "small", "text": f"пазарна капитализация ${mcap / 1e9:.1f} млрд под прага ${config.MIN_MARKET_CAP / 1e9:g} млрд"}
-                continue
+                return
 
             eps_g = (info.get("earningsQuarterlyGrowth") or 0) * 100
             rev_g = (info.get("revenueGrowth") or 0) * 100
@@ -805,7 +840,7 @@ def fundamental_screen(candidates: list[dict], max_checks: int = 60, today: dt.d
                 # 26.10.2026: earningsQuarterlyGrowth е ръстът на нетната печалба, не EPS от отчета — честният етикет
                 LAST_FUNDAMENTALS[sym] = {"result": "criteria", "text": (f"CANSLIM: нетна печалба г/г {eps_g:+.0f}% (Yahoo), приходи {rev_g:+.0f}%, ROE {roe:.0f}% — {sum(checks)} от 3 критерия"
                                                                          + (" (нужни 2)" if sum(checks) < 2 else "") + (", нетната печалба спада" if eps_g < 0 else ""))}
-                continue
+                return
 
             row.update({
                 "company": info.get("longName") or sym,
@@ -832,16 +867,34 @@ def fundamental_screen(candidates: list[dict], max_checks: int = 60, today: dt.d
                 time.sleep(0.5)
         except Exception as e:
             print(f"[screener] fundamentals {sym} failed: {e}")
-            LAST_FUNDAMENTALS[sym] = {"result": "unavailable", "text": f"фундаментите (Yahoo .info) не се изтеглиха днес ({type(e).__name__}) — CANSLIM не е проверен"}
+            errors.setdefault(sym, f"{type(e).__name__}: {str(e)[:80]}")
+            LAST_FUNDAMENTALS[sym] = {"result": "unavailable", "text": f"фундаментите (Yahoo .info) не се изтеглиха днес ({type(e).__name__}"
+                                      + (", и при повторния опит" if final else "") + ") — CANSLIM не е проверен"}
             if sym in live:                                         # 27.11.2026 (т. 6)
                 row.update({"company": row.get("company") or sym, "sector": row.get("sector") or "Unknown", "industry": row.get("industry") or "",
                             "eps_growth_yoy": None, "revenue_growth_yoy": None, "roe": None, "data_missing": f"данни липсват (Yahoo .info — {type(e).__name__})"})
                 passed.append(row)
                 missing_kept += 1
-            continue
+            return
+
+    for row in candidates:
+        process(row, final=False)
+    retried, recovered = len(retry), 0
+    if retry:                                                        # 04.12.2026 (А5): вторият опит — след паузата и с нов cookie / crumb
+        print(f"[screener] фундаменти: {len(retry)} без данни на първия опит ({', '.join(r['ticker'] for r in retry)}) — повторен опит след "
+              f"{config.FUNDAMENTALS_RETRY_WAIT_SEC} с")
+        time.sleep(config.FUNDAMENTALS_RETRY_WAIT_SEC)
+        _yf_fresh_crumb()
+        for row in retry:
+            process(row, final=True)
+            recovered += LAST_FUNDAMENTALS.get(row["ticker"], {}).get("result") in ("passed", "small", "criteria") and row["ticker"] not in errors
+        passed.sort(key=lambda r: order.get(r["ticker"], 0))
+        print(f"[screener] фундаменти: повторният опит върна {recovered} от {retried}")
 
     LAST_STATUS["fundamentals_checked"] = hits + requests_n
-    LAST_STATUS["fundamentals_cache"] = {"hits": hits, "requests": requests_n, "stored": stored, "stale": stale_n, "missing_kept": missing_kept}   # 10.11.2026 (т. 7); 27.11.2026 (т. 6)
+    LAST_STATUS["fundamentals_cache"] = {"hits": hits, "requests": requests_n, "stored": stored, "stale": stale_n, "missing_kept": missing_kept,   # 10.11.2026 (т. 7); 27.11.2026 (т. 6)
+                                         "retried": retried, "recovered": recovered}                                                              # 04.12.2026 (А5)
+    LAST_STATUS["fundamentals_errors"] = {t: errors[t] for t in sorted(errors)}                     # 04.12.2026 (А5): причината — за диагнозата на следващия ден
     LAST_FUND_CACHE.clear(); LAST_FUND_CACHE.update(hits=hits, requests=requests_n, stored=stored, entries=len(cache))
     if use_cache and from_file and (stored or hits):
         save_fund_cache(cache, today)

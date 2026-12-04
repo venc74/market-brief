@@ -1,0 +1,1257 @@
+{
+"_note": "РЕАЛНО: извадки от брифовете на 02.12.2026 и 03.12.2026 (data/2026-12-02.json, data/2026-12-03.json в origin/main, извадени на 04.12.2026): brief[\"novelty\"], brief[\"watchlist_exits\"], brief[\"screener_status\"], картите от Action / Watchlist на отпадналите от „Нови днес · CANSLIM“ и записите в книгите (backtest — qm_breakout, glb_wish_high, glb_wish: live / recent / rows) на отпадналите от QM и GLB.",
+"days": {
+"2026-12-02": {
+"date": "2026-12-02",
+"novelty": {
+"canslim": {
+"new": [
+"CSX"
+],
+"old": [],
+"dropped": [
+"AJG",
+"NDAQ",
+"OMC"
+]
+},
+"qm": {
+"new": [
+"CHH",
+"LUV"
+],
+"old": [
+"LIVN"
+],
+"dropped": [
+"EW"
+]
+},
+"glb_classic": {
+"new": [],
+"old": [
+"EG",
+"GWW",
+"MSI",
+"OGE"
+],
+"dropped": [
+"AHR",
+"ECL",
+"GHC"
+]
+},
+"glb_momentum": {
+"new": [],
+"old": [
+"MAR",
+"TNL"
+],
+"dropped": [
+"WTW"
+]
+},
+"ep": {
+"new": [],
+"old": [],
+"dropped": []
+}
+},
+"watchlist_exits": {
+"from": "2026-12-01",
+"rows": [
+{
+"ticker": "AJG",
+"reason": "RS линия 93.4% от 52-седмичния максимум < 94% (оставане по хистерезис; вход ≥ 97%)",
+"yesterday": "под pivot — чака buy-stop",
+"kind": "screener"
+},
+{
+"ticker": "CROX",
+"reason": "база с дълбочина 35.1% (над 35%)",
+"yesterday": "под pivot — чака buy-stop",
+"kind": "screener"
+}
+]
+},
+"screener_status": {
+"ok": true,
+"kind": "ok",
+"reason": "",
+"universe": 918,
+"with_history": 912,
+"batches": 10,
+"batches_failed": 0,
+"no_trade": [
+"VAL"
+],
+"excluded_deals": [],
+"with_bars": 918,
+"no_bars_n": 0,
+"no_bars": [],
+"fundamentals_checked": 60,
+"fundamentals_cache": {
+"hits": 55,
+"requests": 5,
+"stored": 0,
+"stale": 0,
+"missing_kept": 0
+},
+"fundamentals_not_checked": {
+"n": 0,
+"max": 60,
+"top": []
+},
+"fundamentals_unavailable": [
+"AXTA",
+"CHYM",
+"EMR",
+"IEX",
+"PK"
+]
+},
+"action": [],
+"watchlist": [
+{
+"ticker": "NDAQ",
+"price": 111.29,
+"pivot": 111.45,
+"pct_from_pivot": -0.14,
+"pivot_bars_excluded": 5,
+"base_type": "база 20.6% дълбочина",
+"base_depth_pct": 20.6,
+"weinstein_stage": 2,
+"rs_status": "new_high",
+"rs_line_pct": 100.0,
+"rs_held": false,
+"ma50": 100.84,
+"ma200": 92.22,
+"above_ma50": true,
+"above_ma200": true,
+"avg_volume_50d": 3350342,
+"last_volume": 3945500,
+"volume_ratio": 1.18,
+"breakout_volume": false,
+"base_low": 88.76,
+"struct_low": 102.61,
+"adr_pct": 2.22,
+"pct_above_52w_low": 45.4,
+"pct_below_52w_high": 0.4,
+"trend_template_applied": true,
+"rs_score": 0.0717,
+"rs_rating": 75,
+"company": "Nasdaq, Inc.",
+"sector": "Financial Services",
+"industry": "Financial Data & Stock Exchanges",
+"business_summary": "Nasdaq, Inc. operates as a technology company that serves capital markets and other industries in the United States and internationally. It operates through three segments: Capital Access Platforms, Financial Technology, and Market Services. The company distributes historical and real-time market data; develops and licenses Nasdaq-branded indices and financial products; provides investor relations intelligence, governance solutions, and sustainability solution products for public and private companies, and organizations, as well as insights and workflow solutions; and operates listing platform",
+"market_cap": 62208591729.880005,
+"eps_growth_yoy": 27.7,
+"revenue_growth_yoy": 12.6,
+"roe": 17.3,
+"pe": 30.407103825136613,
+"forward_pe": 23.440774605020106,
+"debt_to_equity": 77.439,
+"inst_ownership_pct": 87.7,
+"analyst_target": 115.375,
+"short_pct_float": 2.4,
+"shares_short": 9093704,
+"short_ratio_dtc": 2.7,
+"macro_tailwind": false,
+"tailwind_etfs": [],
+"earnings": {
+"next_earnings": "2027-01-28",
+"days_to_earnings": 57,
+"in_blackout": false,
+"eps_estimate": null,
+"recap": null,
+"earnings_status": "ok",
+"last_report": "2026-10-22T07:00:00-04:00",
+"recent_report": null,
+"eps_report_yoy": {
+"pct": 18.2,
+"current": 1.04,
+"yoy": 0.88,
+"date": "2026-10-22",
+"yoy_date": "2025-10-21"
+},
+"earnings_estimate": null
+},
+"short_view": {
+"short_pct_float": 2.4,
+"days_to_cover": 2.7,
+"interpretation": "Нисък short interest (2.4%) — без squeeze динамика, но и без активна опозиция."
+},
+"markers": [],
+"setup": {
+"kind": "below_pivot",
+"eligible": false,
+"gate": "below_pivot",
+"pct_from_pivot": -0.14,
+"volume_ok": false,
+"buy_stop": 111.45,
+"max_chase": 117.02,
+"valid_through": "2026-12-08",
+"struct_stop": 101.58,
+"struct_risk_pct": 8.85,
+"stop": 102.53,
+"risk_pct": 8.0,
+"trigger_text": "✅ Задействан на 01.12 по $111.45 (buy-stop от 25.11) · стоп $102.53 · цел 2R $129.29 · текущо -0.0R — изпълнен сигнал от книгата, не нов вход.",
+"triggered": true,
+"book_status": "open",
+"valid_label": null,
+"book": {
+"fill_date": "2026-12-01",
+"fill_price": 111.45,
+"entry_date": "2026-11-25",
+"stop_loss": 102.53,
+"target_1": 129.29,
+"current_r": -0.02,
+"status": "open"
+}
+},
+"ai": {
+"watchlist_reason_type": "technical_gate",
+"watchlist_trigger": "✅ Задействан на 01.12 по $111.45 (buy-stop от 25.11) · стоп $102.53 · цел 2R $129.29 · текущо -0.0R — изпълнен сигнал от книгата, не нов вход. Режим Defensive — Action само при добър entry timing (0…+2% над pivot, с обем): Все още 0.1% под pivot — не е пробил още, изчакай реален пробив."
+},
+"tier": {
+"tier": "trend",
+"label": "EPS от отчета +18% г/г — под 25%"
+},
+"plan_preview": {
+"valid": true,
+"method": "v2",
+"entry_range": [
+111.45,
+117.02
+],
+"entry_mid": 111.45,
+"buy_stop": 111.45,
+"max_chase": 117.02,
+"stop_rule": "fill",
+"valid_through": "2026-12-08",
+"window_sessions": 5,
+"stop_loss": 102.53,
+"stop_basis": "стоп: $101.58 или 8% под цената на влизане — по-високото",
+"stop_capped": true,
+"struct_stop": 101.58,
+"struct_risk_pct": 8.85,
+"risk_pct": 8.0,
+"risk_per_share": 8.92,
+"sizing_factor": 0.5,
+"target_1": 129.29,
+"target_1_fraction": 0.5,
+"target_2": "остатъкът (50%): trailing под 10DMA след цел 1; стопът остава активен",
+"reward_risk": 2.0,
+"time_horizon": "4–8 седмици",
+"preview": true
+},
+"levels": {
+"strategy": "canslim",
+"entry": 111.45,
+"entry_label": "вход при задействане (buy-stop)",
+"stop": 102.53,
+"stop_source": "cap",
+"stop_source_text": "стоп: $101.58 или 8% под цената на влизане — по-високото",
+"stop_pct": 8.0,
+"adr_pct": 2.22,
+"regime_factor": 0.5,
+"warnings": []
+},
+"radar_days": 3
+},
+{
+"ticker": "OMC",
+"price": 91.58,
+"pivot": 89.43,
+"pct_from_pivot": 2.4,
+"pivot_bars_excluded": 5,
+"base_type": "база 20.2% дълбочина",
+"base_depth_pct": 20.2,
+"weinstein_stage": 2,
+"rs_status": "near_high",
+"rs_line_pct": 97.9,
+"rs_held": false,
+"ma50": 81.94,
+"ma200": 79.61,
+"above_ma50": true,
+"above_ma200": true,
+"avg_volume_50d": 2669838,
+"last_volume": 2758600,
+"volume_ratio": 1.03,
+"breakout_volume": false,
+"base_low": 73.63,
+"struct_low": 84.47,
+"adr_pct": 2.71,
+"pct_above_52w_low": 38.1,
+"pct_below_52w_high": 0.8,
+"trend_template_applied": true,
+"rs_score": 0.0685,
+"rs_rating": 74,
+"company": "Omnicom Group Inc.",
+"sector": "Communication Services",
+"industry": "Advertising Agencies",
+"business_summary": "Omnicom Group Inc., together with its subsidiaries, offers advertising, marketing, and corporate communications services. It provides a range of services in the areas of media and advertising, precision marketing, public relations, healthcare, branding and retail commerce, experiential, execution, and support. The company's services include advertising, branding, content marketing, crisis communications, customer data analytics and data-driven decision making, customer relationship management, decision sciences, digital experience design, digital transformation, e-commerce optimization, entert",
+"market_cap": 24987371119.44,
+"eps_growth_yoy": 92.2,
+"revenue_growth_yoy": 59.1,
+"roe": 9.9,
+"pe": 90.67326732673267,
+"forward_pe": 8.28637299717333,
+"debt_to_equity": 107.252,
+"inst_ownership_pct": 108.0,
+"analyst_target": 102.25,
+"short_pct_float": 8.86,
+"shares_short": 23967766,
+"short_ratio_dtc": 8.36,
+"macro_tailwind": true,
+"tailwind_etfs": [
+"XLC"
+],
+"markers": [
+{
+"tag": "SECT✓",
+"title": "Водещ сектор (макро попътен вятър): Комуникации (XLC, RS +12.6% за 4 седмици)"
+},
+{
+"tag": "OPEN✓",
+"title": "Отворена позиция от 2026-12-01 @ $89.79 — не е нов вход."
+}
+],
+"earnings": {
+"next_earnings": "2027-02-17",
+"days_to_earnings": 77,
+"in_blackout": false,
+"eps_estimate": null,
+"recap": null,
+"earnings_status": "ok",
+"last_report": "2026-10-22T16:00:00-04:00",
+"recent_report": null,
+"eps_report_yoy": {
+"pct": 21.9,
+"current": 2.73,
+"yoy": 2.24,
+"date": "2026-10-22",
+"yoy_date": "2025-10-21"
+},
+"earnings_estimate": null
+},
+"short_view": {
+"short_pct_float": 8.86,
+"days_to_cover": 8.36,
+"interpretation": "Умерен short interest (8.86%) — гориво при пробив с обем."
+},
+"setup": {
+"kind": "no_volume",
+"eligible": false,
+"gate": "no_volume",
+"pct_from_pivot": 2.4,
+"volume_ok": false,
+"buy_stop": null,
+"max_chase": 93.9,
+"valid_through": "2026-12-08",
+"struct_stop": 83.63,
+"struct_risk_pct": 8.69,
+"stop": 84.25,
+"risk_pct": 8.0,
+"trigger_text": "Над pivot $89.43 (+2.4%), но обемът е 1.03× (< 1.5×) — чака пробив с обем (затваряне над $89.43 с ≥ 1.5× среден обем)."
+},
+"ai": {
+"watchlist_reason_type": "existing_position",
+"watchlist_trigger": "Запис в книгата Action v2 от 01.12 (вход $89.79) — не е нов вход."
+},
+"tier": {
+"tier": "trend",
+"label": "EPS от отчета +22% г/г — под 25%"
+},
+"radar_days": 3
+}
+],
+"backtest": {
+"qm_breakout": {
+"live": [],
+"recent": [],
+"rows": []
+},
+"glb_wish_high": {
+"live": [],
+"recent": [
+{
+"ticker": "WTW",
+"entry_date": "2026-11-30",
+"signal_date": "2026-11-27",
+"status": "line_exit",
+"glb_type": "momentum",
+"regime": "Defensive",
+"line": 352.79,
+"fill_price": 359.85,
+"last_close": 349.3,
+"current_return_pct": -2.93,
+"dist_to_line_pct": -0.99,
+"hold_sessions": 2,
+"also_action": false,
+"also_buystop": false,
+"also_qm": false,
+"spinoff_note": null,
+"pre_reaction": null,
+"market_gap": null,
+"deal": null,
+"breakout_volume_ratio": 0.64,
+"months_unpenetrated": 12,
+"fill_exec_date": "2026-11-30",
+"fill_exec_price": 358.36,
+"return_pct": -2.93,
+"return_pct_exec": null,
+"resolution_date": "2026-12-01",
+"exec_note": {
+"date": "2026-12-02",
+"text": "изход по отварянето на 02.12 — днес"
+},
+"needs_review": false,
+"resolution": "line_exit",
+"alpha_pct": -4.4
+},
+{
+"ticker": "GHC",
+"entry_date": "2026-11-30",
+"signal_date": "2026-11-27",
+"status": "line_exit",
+"glb_type": "classic",
+"regime": "Defensive",
+"line": 1262.35,
+"fill_price": 1274.63,
+"last_close": 1254.51,
+"current_return_pct": -1.58,
+"dist_to_line_pct": -0.62,
+"hold_sessions": 2,
+"also_action": false,
+"also_buystop": false,
+"also_qm": false,
+"spinoff_note": null,
+"pre_reaction": null,
+"market_gap": null,
+"deal": null,
+"breakout_volume_ratio": 0.25,
+"months_unpenetrated": 3,
+"fill_exec_date": "2026-11-30",
+"fill_exec_price": 1274.63,
+"return_pct": -1.58,
+"return_pct_exec": null,
+"resolution_date": "2026-12-01",
+"exec_note": {
+"date": "2026-12-02",
+"text": "изход по отварянето на 02.12 — днес"
+},
+"needs_review": false,
+"resolution": "line_exit",
+"alpha_pct": -3.05
+},
+{
+"ticker": "ECL",
+"entry_date": "2026-11-30",
+"signal_date": "2026-11-27",
+"status": "line_exit",
+"glb_type": "classic",
+"regime": "Defensive",
+"line": 309.27,
+"fill_price": 311.67,
+"last_close": 307.72,
+"current_return_pct": -1.27,
+"dist_to_line_pct": -0.5,
+"hold_sessions": 2,
+"also_action": false,
+"also_buystop": false,
+"also_qm": false,
+"spinoff_note": null,
+"pre_reaction": null,
+"market_gap": null,
+"deal": null,
+"breakout_volume_ratio": 0.42,
+"months_unpenetrated": 8,
+"fill_exec_date": "2026-11-30",
+"fill_exec_price": 312.13,
+"return_pct": -1.27,
+"return_pct_exec": null,
+"resolution_date": "2026-12-01",
+"exec_note": {
+"date": "2026-12-02",
+"text": "изход по отварянето на 02.12 — днес"
+},
+"needs_review": false,
+"resolution": "line_exit",
+"alpha_pct": -2.74
+},
+{
+"ticker": "AHR",
+"entry_date": "2026-11-25",
+"signal_date": "2026-11-24",
+"status": "line_exit",
+"glb_type": "classic",
+"regime": "Cash",
+"line": 58.7,
+"fill_price": 59.75,
+"last_close": 58.19,
+"current_return_pct": -2.61,
+"dist_to_line_pct": -0.87,
+"hold_sessions": 4,
+"also_action": false,
+"also_buystop": false,
+"also_qm": false,
+"spinoff_note": null,
+"pre_reaction": null,
+"market_gap": {
+"date": "2026-11-25",
+"qqq": -3.29,
+"spy": -2.17,
+"rule": "open"
+},
+"deal": null,
+"breakout_volume_ratio": 0.69,
+"months_unpenetrated": 3,
+"fill_exec_date": "2026-11-25",
+"fill_exec_price": 59.95,
+"return_pct": -2.61,
+"return_pct_exec": null,
+"resolution_date": "2026-12-01",
+"exec_note": {
+"date": "2026-12-02",
+"text": "изход по отварянето на 02.12 — днес"
+},
+"needs_review": false,
+"resolution": "line_exit",
+"alpha_pct": -5.43
+},
+{
+"ticker": "GHC",
+"entry_date": "2026-11-25",
+"signal_date": "2026-11-24",
+"status": "line_exit",
+"glb_type": "classic",
+"regime": "Cash",
+"line": 1262.35,
+"fill_price": 1262.58,
+"last_close": 1258.1801,
+"current_return_pct": -0.35,
+"dist_to_line_pct": -0.33,
+"hold_sessions": 1,
+"also_action": false,
+"also_buystop": false,
+"also_qm": false,
+"spinoff_note": null,
+"pre_reaction": null,
+"market_gap": {
+"date": "2026-11-25",
+"qqq": -3.29,
+"spy": -2.17,
+"rule": "open"
+},
+"deal": null,
+"breakout_volume_ratio": 0.77,
+"months_unpenetrated": 3,
+"fill_exec_date": "2026-11-25",
+"fill_exec_price": 1261.39,
+"return_pct": -0.35,
+"return_pct_exec": -0.17,
+"resolution_date": "2026-11-25",
+"exec_note": null,
+"needs_review": false,
+"resolution": "line_exit",
+"alpha_pct": -0.06
+}
+],
+"rows": [
+{
+"ticker": "WTW",
+"entry_date": "2026-11-30",
+"signal_date": "2026-11-27",
+"status": "line_exit",
+"glb_type": "momentum",
+"regime": "Defensive",
+"line": 352.79,
+"fill_price": 359.85,
+"last_close": 349.3,
+"current_return_pct": -2.93,
+"dist_to_line_pct": -0.99,
+"hold_sessions": 2,
+"also_action": false,
+"also_buystop": false,
+"also_qm": false,
+"spinoff_note": null,
+"pre_reaction": null,
+"market_gap": null,
+"deal": null,
+"breakout_volume_ratio": 0.64,
+"months_unpenetrated": 12,
+"fill_exec_date": "2026-11-30",
+"fill_exec_price": 358.36,
+"return_pct": -2.93,
+"return_pct_exec": null,
+"resolution_date": "2026-12-01",
+"exec_note": {
+"date": "2026-12-02",
+"text": "изход по отварянето на 02.12 — днес"
+},
+"needs_review": false
+},
+{
+"ticker": "GHC",
+"entry_date": "2026-11-30",
+"signal_date": "2026-11-27",
+"status": "line_exit",
+"glb_type": "classic",
+"regime": "Defensive",
+"line": 1262.35,
+"fill_price": 1274.63,
+"last_close": 1254.51,
+"current_return_pct": -1.58,
+"dist_to_line_pct": -0.62,
+"hold_sessions": 2,
+"also_action": false,
+"also_buystop": false,
+"also_qm": false,
+"spinoff_note": null,
+"pre_reaction": null,
+"market_gap": null,
+"deal": null,
+"breakout_volume_ratio": 0.25,
+"months_unpenetrated": 3,
+"fill_exec_date": "2026-11-30",
+"fill_exec_price": 1274.63,
+"return_pct": -1.58,
+"return_pct_exec": null,
+"resolution_date": "2026-12-01",
+"exec_note": {
+"date": "2026-12-02",
+"text": "изход по отварянето на 02.12 — днес"
+},
+"needs_review": false
+},
+{
+"ticker": "ECL",
+"entry_date": "2026-11-30",
+"signal_date": "2026-11-27",
+"status": "line_exit",
+"glb_type": "classic",
+"regime": "Defensive",
+"line": 309.27,
+"fill_price": 311.67,
+"last_close": 307.72,
+"current_return_pct": -1.27,
+"dist_to_line_pct": -0.5,
+"hold_sessions": 2,
+"also_action": false,
+"also_buystop": false,
+"also_qm": false,
+"spinoff_note": null,
+"pre_reaction": null,
+"market_gap": null,
+"deal": null,
+"breakout_volume_ratio": 0.42,
+"months_unpenetrated": 8,
+"fill_exec_date": "2026-11-30",
+"fill_exec_price": 312.13,
+"return_pct": -1.27,
+"return_pct_exec": null,
+"resolution_date": "2026-12-01",
+"exec_note": {
+"date": "2026-12-02",
+"text": "изход по отварянето на 02.12 — днес"
+},
+"needs_review": false
+},
+{
+"ticker": "AHR",
+"entry_date": "2026-11-25",
+"signal_date": "2026-11-24",
+"status": "line_exit",
+"glb_type": "classic",
+"regime": "Cash",
+"line": 58.7,
+"fill_price": 59.75,
+"last_close": 58.19,
+"current_return_pct": -2.61,
+"dist_to_line_pct": -0.87,
+"hold_sessions": 4,
+"also_action": false,
+"also_buystop": false,
+"also_qm": false,
+"spinoff_note": null,
+"pre_reaction": null,
+"market_gap": {
+"date": "2026-11-25",
+"qqq": -3.29,
+"spy": -2.17,
+"rule": "open"
+},
+"deal": null,
+"breakout_volume_ratio": 0.69,
+"months_unpenetrated": 3,
+"fill_exec_date": "2026-11-25",
+"fill_exec_price": 59.95,
+"return_pct": -2.61,
+"return_pct_exec": null,
+"resolution_date": "2026-12-01",
+"exec_note": {
+"date": "2026-12-02",
+"text": "изход по отварянето на 02.12 — днес"
+},
+"needs_review": false
+},
+{
+"ticker": "GHC",
+"entry_date": "2026-11-25",
+"signal_date": "2026-11-24",
+"status": "line_exit",
+"glb_type": "classic",
+"regime": "Cash",
+"line": 1262.35,
+"fill_price": 1262.58,
+"last_close": 1258.1801,
+"current_return_pct": -0.35,
+"dist_to_line_pct": -0.33,
+"hold_sessions": 1,
+"also_action": false,
+"also_buystop": false,
+"also_qm": false,
+"spinoff_note": null,
+"pre_reaction": null,
+"market_gap": {
+"date": "2026-11-25",
+"qqq": -3.29,
+"spy": -2.17,
+"rule": "open"
+},
+"deal": null,
+"breakout_volume_ratio": 0.77,
+"months_unpenetrated": 3,
+"fill_exec_date": "2026-11-25",
+"fill_exec_price": 1261.39,
+"return_pct": -0.35,
+"return_pct_exec": -0.17,
+"resolution_date": "2026-11-25",
+"exec_note": null,
+"needs_review": false
+},
+{
+"ticker": "GHC",
+"entry_date": "2026-11-17",
+"signal_date": "2026-11-16",
+"status": "line_exit",
+"glb_type": "classic",
+"regime": "Defensive",
+"line": 1262.35,
+"fill_price": 1288.78,
+"last_close": 1251.62,
+"current_return_pct": -2.88,
+"dist_to_line_pct": -0.85,
+"hold_sessions": 3,
+"also_action": false,
+"also_buystop": false,
+"also_qm": false,
+"spinoff_note": null,
+"pre_reaction": null,
+"market_gap": null,
+"deal": null,
+"breakout_volume_ratio": 1.22,
+"months_unpenetrated": 3,
+"fill_exec_date": "2026-11-17",
+"fill_exec_price": 1285.97,
+"return_pct": -2.88,
+"return_pct_exec": -1.64,
+"resolution_date": "2026-11-19",
+"exec_note": null,
+"needs_review": false
+},
+{
+"ticker": "AHR",
+"entry_date": "2026-11-10",
+"signal_date": "2026-11-09",
+"status": "line_exit",
+"glb_type": "classic",
+"regime": "Defensive",
+"line": 58.7,
+"fill_price": 58.96,
+"last_close": 58.64,
+"current_return_pct": -0.54,
+"dist_to_line_pct": -0.1,
+"hold_sessions": 3,
+"also_action": false,
+"also_buystop": false,
+"also_qm": false,
+"spinoff_note": null,
+"pre_reaction": null,
+"market_gap": null,
+"deal": null,
+"breakout_volume_ratio": 0.91,
+"months_unpenetrated": 3,
+"fill_exec_date": "2026-11-10",
+"fill_exec_price": 58.79,
+"return_pct": -0.54,
+"return_pct_exec": 0.31,
+"resolution_date": "2026-11-12",
+"exec_note": null,
+"needs_review": false
+},
+{
+"ticker": "ECL",
+"entry_date": "2026-11-05",
+"signal_date": "2026-11-04",
+"status": "line_exit",
+"glb_type": "classic",
+"regime": "Offensive",
+"line": 309.27,
+"fill_price": 315.01,
+"last_close": 305.83,
+"current_return_pct": -2.91,
+"dist_to_line_pct": -1.11,
+"hold_sessions": 1,
+"also_action": false,
+"also_buystop": false,
+"also_qm": false,
+"spinoff_note": null,
+"pre_reaction": null,
+"market_gap": null,
+"deal": null,
+"breakout_volume_ratio": 2.06,
+"months_unpenetrated": 8,
+"fill_exec_date": "2026-11-05",
+"fill_exec_price": 318.85,
+"return_pct": -2.91,
+"return_pct_exec": -5.91,
+"resolution_date": "2026-11-05",
+"exec_note": null,
+"needs_review": false
+}
+]
+},
+"glb_wish": {
+"live": [],
+"recent": [],
+"rows": []
+}
+}
+},
+"2026-12-03": {
+"date": "2026-12-03",
+"novelty": {
+"canslim": {
+"new": [
+"LLY"
+],
+"old": [],
+"dropped": [
+"CSX"
+]
+},
+"qm": {
+"new": [
+"FERG"
+],
+"old": [
+"LUV"
+],
+"dropped": [
+"CHH",
+"LIVN"
+]
+},
+"glb_classic": {
+"new": [
+"LYV"
+],
+"old": [
+"EG",
+"GWW",
+"OGE"
+],
+"dropped": [
+"MSI"
+]
+},
+"glb_momentum": {
+"new": [],
+"old": [
+"MAR",
+"TNL"
+],
+"dropped": []
+},
+"ep": {
+"new": [],
+"old": [],
+"dropped": []
+}
+},
+"watchlist_exits": {
+"from": "2026-12-02",
+"rows": [
+{
+"ticker": "SN",
+"reason": "база с дълбочина 37.3% (над 35%)",
+"yesterday": "структурен стоп 12.8% > 10%",
+"kind": "screener"
+},
+{
+"ticker": "CRBG",
+"reason": "RS rating 65 < 70",
+"yesterday": "сделка — цената следва условията, не е сетъп",
+"kind": "screener"
+},
+{
+"ticker": "EQH",
+"reason": "RS rating 67 < 70",
+"yesterday": "сделка — цената следва условията, не е сетъп",
+"kind": "screener"
+}
+]
+},
+"screener_status": {
+"ok": true,
+"kind": "ok",
+"reason": "",
+"universe": 918,
+"with_history": 911,
+"batches": 10,
+"batches_failed": 0,
+"no_trade": [
+"TECH",
+"VAL"
+],
+"excluded_deals": [],
+"with_bars": 918,
+"no_bars_n": 0,
+"no_bars": [],
+"fundamentals_checked": 63,
+"fundamentals_cache": {
+"hits": 53,
+"requests": 10,
+"stored": 0,
+"stale": 1,
+"missing_kept": 0
+},
+"fundamentals_not_checked": {
+"n": 0,
+"max": 60,
+"top": []
+},
+"fundamentals_unavailable": [
+"AMG",
+"CHYM",
+"CR",
+"CRL",
+"EMR",
+"EXPO",
+"IEX",
+"PK",
+"TRGP"
+]
+},
+"action": [],
+"watchlist": [
+{
+"ticker": "CSX",
+"price": 52.58,
+"pivot": 52.9,
+"pct_from_pivot": -0.6,
+"pivot_bars_excluded": 5,
+"base_type": "база 13.2% дълбочина",
+"base_depth_pct": 13.2,
+"weinstein_stage": 2,
+"rs_status": "near_high",
+"rs_line_pct": 98.8,
+"rs_held": false,
+"ma50": 49.67,
+"ma200": 46.98,
+"above_ma50": true,
+"above_ma200": true,
+"avg_volume_50d": 10850046,
+"last_volume": 11280300,
+"volume_ratio": 1.04,
+"breakout_volume": false,
+"base_low": 45.99,
+"struct_low": 48.99,
+"adr_pct": 2.3,
+"pct_above_52w_low": 53.2,
+"pct_below_52w_high": 1.9,
+"trend_template_applied": true,
+"rs_score": 0.1045,
+"rs_rating": 87,
+"company": "CSX Corporation",
+"sector": "Industrials",
+"industry": "Railroads",
+"business_summary": "CSX Corporation, together with its subsidiaries, provides rail-based freight transportation services in the United States and Canada. It operates through two segments: rail and trucking. The company offers rail services; and transportation of intermodal containers and trailers, as well as other transportation services, such as rail-to-truck transfers and bulk commodity operations. It also transports chemicals, agricultural and food products, minerals, automotive, forest products, fertilizers, and metals and equipment; and coal, coke, and iron ore to electricity-generating power plants, steel m",
+"market_cap": 96925877881.8,
+"eps_growth_yoy": 51.6,
+"revenue_growth_yoy": 12.0,
+"roe": 26.4,
+"pe": 27.385416666666668,
+"forward_pe": 22.435282019772743,
+"debt_to_equity": 135.169,
+"inst_ownership_pct": 83.1,
+"analyst_target": 53.80739,
+"short_pct_float": 2.02,
+"shares_short": 37223592,
+"short_ratio_dtc": 3.41,
+"macro_tailwind": false,
+"tailwind_etfs": [],
+"earnings": {
+"next_earnings": "2027-01-28",
+"days_to_earnings": 56,
+"in_blackout": false,
+"eps_estimate": null,
+"recap": null,
+"earnings_status": "ok",
+"last_report": "2026-10-21T16:00:00-04:00",
+"recent_report": null,
+"eps_report_yoy": {
+"pct": 29.5,
+"current": 0.57,
+"yoy": 0.44,
+"date": "2026-10-21",
+"yoy_date": "2025-10-16"
+},
+"earnings_estimate": null
+},
+"short_view": {
+"short_pct_float": 2.02,
+"days_to_cover": 3.41,
+"interpretation": "Нисък short interest (2.02%) — без squeeze динамика, но и без активна опозиция."
+},
+"markers": [],
+"setup": {
+"kind": "below_pivot",
+"eligible": false,
+"gate": "below_pivot",
+"pct_from_pivot": -0.6,
+"volume_ok": false,
+"buy_stop": 52.9,
+"max_chase": 55.55,
+"valid_through": "2026-12-09",
+"struct_stop": 48.5,
+"struct_risk_pct": 8.32,
+"stop": 48.67,
+"risk_pct": 8.0,
+"trigger_text": "✅ Задействан на 02.12 по $52.90 (buy-stop от 27.11) · стоп $48.67 · цел 2R $61.36 · текущо -0.1R — изпълнен сигнал от книгата, не нов вход.",
+"triggered": true,
+"book_status": "open",
+"valid_label": null,
+"book": {
+"fill_date": "2026-12-02",
+"fill_price": 52.9,
+"entry_date": "2026-11-27",
+"stop_loss": 48.67,
+"target_1": 61.36,
+"current_r": -0.08,
+"status": "open"
+}
+},
+"ai": {
+"watchlist_reason_type": "technical_gate",
+"watchlist_trigger": "✅ Задействан на 02.12 по $52.90 (buy-stop от 27.11) · стоп $48.67 · цел 2R $61.36 · текущо -0.1R — изпълнен сигнал от книгата, не нов вход. Режим Defensive — Action само при добър entry timing (0…+2% над pivot, с обем): Все още 0.6% под pivot — не е пробил още, изчакай реален пробив."
+},
+"tier": {
+"tier": "canslim",
+"label": "EPS от отчета +30% г/г"
+},
+"plan_preview": {
+"valid": true,
+"method": "v2",
+"entry_range": [
+52.9,
+55.55
+],
+"entry_mid": 52.9,
+"buy_stop": 52.9,
+"max_chase": 55.55,
+"stop_rule": "fill",
+"valid_through": "2026-12-09",
+"window_sessions": 5,
+"stop_loss": 48.67,
+"stop_basis": "стоп: $48.50 или 8% под цената на влизане — по-високото",
+"stop_capped": true,
+"struct_stop": 48.5,
+"struct_risk_pct": 8.32,
+"risk_pct": 8.0,
+"risk_per_share": 4.23,
+"sizing_factor": 0.5,
+"target_1": 61.36,
+"target_1_fraction": 0.5,
+"target_2": "остатъкът (50%): trailing под 10DMA след цел 1; стопът остава активен",
+"reward_risk": 2.0,
+"time_horizon": "4–8 седмици",
+"preview": true
+},
+"levels": {
+"strategy": "canslim",
+"entry": 52.9,
+"entry_label": "вход при задействане (buy-stop)",
+"stop": 48.67,
+"stop_source": "cap",
+"stop_source_text": "стоп: $48.50 или 8% под цената на влизане — по-високото",
+"stop_pct": 8.0,
+"adr_pct": 2.3,
+"regime_factor": 0.5,
+"warnings": []
+},
+"radar_days": 5
+}
+],
+"backtest": {
+"qm_breakout": {
+"live": [
+{
+"ticker": "LIVN",
+"entry_date": "2026-11-24",
+"status": "open",
+"trigger": 95.4,
+"adr": 3.79,
+"expected_stop": 93.41,
+"stop_loss": 93.48,
+"fill_date": "2026-11-30",
+"fill_price": 95.6,
+"current_r": 0.75,
+"regime": "Cash",
+"trail_ma": 20,
+"risk_adr": 0.59,
+"tight_risk": false,
+"return_pct": 1.66,
+"return_pct_pess": 1.66,
+"pre_reaction": null,
+"market_gap": {
+"date": "2026-11-23",
+"qqq": 7.81,
+"spy": 5.0,
+"rule": "open"
+},
+"spinoff_note": null,
+"deal": null,
+"r_basis": "5m",
+"entry_time": null,
+"stopped_intraday": false,
+"intraday_status": null,
+"backdated": null,
+"window": [
+"2026-11-24",
+"2026-11-25",
+"2026-11-27",
+"2026-11-30"
+],
+"levels": [
+95.4,
+95.4,
+95.4,
+95.4
+],
+"also_action": false,
+"also_buystop": false
+},
+{
+"ticker": "CHH",
+"entry_date": "2026-12-02",
+"status": "open",
+"trigger": 125.5,
+"adr": 3.06,
+"expected_stop": 123.39,
+"stop_loss": 122.68,
+"fill_date": "2026-12-02",
+"fill_price": 125.5,
+"current_r": -0.33,
+"regime": "Defensive",
+"trail_ma": 20,
+"risk_adr": 0.73,
+"tight_risk": false,
+"return_pct": -0.74,
+"return_pct_pess": -0.74,
+"pre_reaction": null,
+"market_gap": null,
+"spinoff_note": null,
+"deal": null,
+"r_basis": "5m",
+"entry_time": "10:20",
+"stopped_intraday": false,
+"intraday_status": null,
+"backdated": null,
+"window": null,
+"levels": null,
+"also_action": false,
+"also_buystop": false
+}
+],
+"recent": [],
+"rows": []
+},
+"glb_wish_high": {
+"live": [
+{
+"ticker": "MSI",
+"entry_date": "2026-11-06",
+"signal_date": "2026-11-05",
+"status": "open",
+"glb_type": "classic",
+"regime": "Defensive",
+"line": 507.82,
+"fill_price": 517.01,
+"last_close": 560.12,
+"current_return_pct": 8.34,
+"dist_to_line_pct": 10.3,
+"hold_sessions": 18,
+"also_action": false,
+"also_buystop": false,
+"also_qm": false,
+"spinoff_note": null,
+"pre_reaction": null,
+"market_gap": null,
+"deal": null,
+"breakout_volume_ratio": 3.74,
+"months_unpenetrated": 23,
+"fill_exec_date": "2026-11-06",
+"fill_exec_price": 513.46,
+"return_pct": 8.34,
+"return_pct_exec": 9.09,
+"resolution_date": null,
+"exec_note": null,
+"needs_review": false
+}
+],
+"recent": [],
+"rows": [
+{
+"ticker": "MSI",
+"entry_date": "2026-11-06",
+"signal_date": "2026-11-05",
+"status": "open",
+"glb_type": "classic",
+"regime": "Defensive",
+"line": 507.82,
+"fill_price": 517.01,
+"last_close": 560.12,
+"current_return_pct": 8.34,
+"dist_to_line_pct": 10.3,
+"hold_sessions": 18,
+"also_action": false,
+"also_buystop": false,
+"also_qm": false,
+"spinoff_note": null,
+"pre_reaction": null,
+"market_gap": null,
+"deal": null,
+"breakout_volume_ratio": 3.74,
+"months_unpenetrated": 23,
+"fill_exec_date": "2026-11-06",
+"fill_exec_price": 513.46,
+"return_pct": 8.34,
+"return_pct_exec": 9.09,
+"resolution_date": null,
+"exec_note": null,
+"needs_review": false
+}
+]
+},
+"glb_wish": {
+"live": [],
+"recent": [],
+"rows": []
+}
+}
+}
+}
+}

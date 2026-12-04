@@ -3,7 +3,9 @@
 скрийнър · ниво / аларма · стоп · цел · разстояние · „Защо е тук“ · отчет ⚠ · ниво); без нови — „Няма нови предложения днес — кешът също е позиция“; старите — сгънати
 „Още валидни от предишни дни (N)“ (предложен ДД.ММ · валиден до · разстояние); пълните карти — сгънати отдолу; книгите — както досега. Стар бриф без brief["novelty"] — без промяна.
 
-РЕАЛНО: tests/fixtures/novelty_2026-11-20.json — картите от брифа на 20.11 и статусите от брифовете 23.10–19.11. СИНТЕТИЧНО (означено): т. 3 — промяната на статуса.
+РЕАЛНО: tests/fixtures/novelty_2026-11-20.json — картите от брифа на 20.11 и статусите от брифовете 23.10–19.11; от 04.12 (А5) и източниците на причината в
+„Отпаднаха от вчера“ — „Излязоха от вчера“ и записите на GHC / COST в книгата „GLB по Уиш“ от брифа на 20.11. СИНТЕТИЧНО (означено): т. 2 — промяната на статуса;
+т. 3 — рамката на брифа от 19.10.
 Пускане: python test_novelty.py
 """
 import sys as _nsys, pathlib as _npl; _nsys.path.insert(0, str(_npl.Path(__file__).resolve().parent / "tests" / "_nonet")); import nonet_guard  # noqa: E402,F401 — 23.11.2026: без мрежа и без тайни и при „python test_x.py“
@@ -42,7 +44,9 @@ print("── 3. страницата ──")
 B = json.loads((ROOT / "tests" / "fixtures" / "brief_2026-10-19.json").read_text(encoding="utf-8"))
 b = copy.deepcopy(B)
 b.update(date="2026-11-20", action=cards["action"], watchlist=cards["watchlist"], qm_breakout=cards["qm_breakout"], glb_candidates=cards["glb_candidates"],
-         qm_ep=cards["qm_ep"], novelty=res)
+         qm_ep=cards["qm_ep"], novelty=res, watchlist_exits=FX["reasons"]["watchlist_exits"])
+bt = b.get("backtest") or {}
+b["backtest"] = {**bt, "glb_wish_high": {**(bt.get("glb_wish_high") or {}), "recent": FX["reasons"]["glb_wish_high_recent"]}}    # 04.12.2026 (А5): РЕАЛНИТЕ записи от 20.11
 with contextlib.redirect_stdout(io.StringIO()):
     page = render.render_dashboard(b, publish=False)
 txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))
@@ -51,7 +55,13 @@ assert "Нови днес · Kullamägi · 2" in txt and "GKOS · Glaukos" in tx
 assert txt.count("Няма нови предложения днес — кешът също е позиция.") == 3                                   # GLB Classic, GLB Momentum, EP
 assert "Още валидни от предишни дни (9)" in txt and "AFG · American Financial Group · предложен 30.10 · валиден до 27.11 · +3.0% над линията" in txt
 assert "Още валидни от предишни дни (3)" in txt and re.search(r"DLTR · Dollar Tree · предложен 19\.11 · валиден до 20\.11 · \+[\d.]+% до нивото · ⚠ отчет на 24\.11 — вход след отчета", txt)
-assert "Отпаднаха от вчера: GHC, NDAQ" in txt and "Пълните карти (" in txt and "Пълните таблици (11)" in txt
+assert "Пълните карти (" in txt and "Пълните таблици (11)" in txt
+# 04.12.2026 (А5): с причината — реалният ред от 20.11, ако „Нови днес“ беше на живо тогава (изведен с кода на А5 върху data/2026-11-20.json, 04.12)
+assert "Отпаднаха от вчера: CSX — цената е 5.5% под pivot $52.90 (над допустимите 5%); LLY — цената е 7.5% под pivot $1460.00 (над допустимите 5%)" in txt
+assert "Отпаднаха от вчера: BAX — няма данни — причината не е записана в брифа; J — няма данни — причината не е записана в брифа" in txt
+assert ("Отпаднаха от вчера: GHC — затвори под линията на 19.11 — изход по отварянето на 20.11 — днес; "
+        "NDAQ — няма данни — причината не е записана в брифа") in txt, txt[txt.find("Отпаднаха от вчера: GHC"):][:200]
+assert "Отпаднаха от вчера: COST — затвори под линията на 19.11 — изход по отварянето на 20.11 — днес" in txt
 old = copy.deepcopy(B)
 with contextlib.redirect_stdout(io.StringIO()):
     assert "Нови днес" not in render.render_dashboard(old, publish=False)

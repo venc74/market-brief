@@ -1083,7 +1083,9 @@
     {% if t.levels %}{{ levels_block(t.levels, false, false) }}{% endif %}
   </div>{% endfor %}</div>
   {% else %}<div class="small cs-none">Няма нови предложения днес — кешът също е позиция.</div>{% endif %}
-  {% if nb.dropped %}<div class="small" style="font-size:11.5px;color:var(--muted)">Отпаднаха от вчера: {{ nb.dropped|join(", ") }}</div>{% endif %}
+  {# 04.12.2026 (пакет 30.11–04.12, А5): всеки отпаднал — с причината (CSX 03.12 изчезна без дума); неизвестна → „няма данни“ #}
+  {% if nb.dropped_why %}<div class="small" style="font-size:11.5px;color:var(--muted)">Отпаднаха от вчера: {% for d in nb.dropped_why %}<b style="color:var(--text)">{{ d.ticker }}</b> — {{ d.why }}{{ "; " if not loop.last else "" }}{% endfor %}</div>
+  {% elif nb.dropped %}<div class="small" style="font-size:11.5px;color:var(--muted)">Отпаднаха от вчера: {{ nb.dropped|join(", ") }}</div>{% endif %}
   {% if nb.old %}<details class="nov-old"><summary>Още валидни от предишни дни ({{ nb.old|length }})</summary><div class="nov-rows">
     {% for r in nb.old %}<div><b>{{ r.ticker }}</b>{% if r.name %} · {{ r.name }}{% endif %} · предложен {{ r.since }} · валиден до {{ r.valid }} · {{ r.dist }}{% if r.earnings %} · <span style="color:var(--yellow)">{{ r.earnings }}</span>{% endif %}</div>{% endfor %}</div></details>{% endif %}
 {% endif %}{% endmacro %}

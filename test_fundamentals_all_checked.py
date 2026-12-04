@@ -33,7 +33,8 @@ print(f"  ✓ „{note}“ — на страницата и в имейла")
 print("── 2. СИНТЕТИЧНО: без данни от Yahoo, без кеша, стари брифове ──")
 un = {**ST, "fundamentals_unavailable": ["EMPTY", "LLY"]}
 assert render.fundamentals_note(un) == "Фундаменти: проверени всички 79 (21 от кеша); за 2 Yahoo не върна данни (EMPTY, LLY) — те не са оценени."
-assert render.fundamentals_note({**ST, "fundamentals_unavailable": [f"T{i}" for i in range(7)]}).count("…") == 1
+_n7 = render.fundamentals_note({**ST, "fundamentals_unavailable": [f"T{i}" for i in range(7)]})
+assert "…" not in _n7 and "T0, T1, T2, T3, T4, T5, T6" in _n7                         # 04.12.2026 (А5): пълният списък, не „…“
 pre_cache = {k: v for k, v in ST.items() if k != "fundamentals_cache"}                    # 06.11–09.11: без кеша
 assert render.fundamentals_note(pre_cache) == "Фундаменти: проверени всички 79."
 assert render.fundamentals_note({**ST, "fundamentals_cache": {"hits": 0, "requests": 79, "stored": 0}}) == "Фундаменти: проверени всички 79 (0 от кеша)."

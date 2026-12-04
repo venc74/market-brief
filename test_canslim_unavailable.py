@@ -61,7 +61,7 @@ try:
         why = screener.explain_exits(["LLY", "DOCN", "PASSED"])
 finally:
     screener.explain_exclusion = real_ex
-assert why["LLY"].startswith("техническите филтри са преминати; фундаментите (Yahoo .info) не се изтеглиха днес (RuntimeError)")
+assert why["LLY"].startswith("техническите филтри са преминати; фундаментите (Yahoo .info) не се изтеглиха днес (RuntimeError, и при повторния опит)")     # 04.12.2026 (А5): вторият опит
 assert why["DOCN"].startswith("техническите филтри са преминати; CANSLIM: нетна печалба г/г -4% (Yahoo)")
 assert "CANSLIM фундаментите или лимитът" in why["PASSED"]                                            # минал CANSLIM → отпаднал по-късно (общият текст остава)
 print(f"  ✓ LLY → «{why['LLY']}»")

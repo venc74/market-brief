@@ -183,7 +183,9 @@ def _partial_warnings(sector_status: dict | None, screener_status: dict | None, 
     if fu:                                                       # 20.10.2026 (етап 3б): LLY в пробното пускане — таймаут на .info, отпадна с общия текст и без банер
         out.append({"source": "screener", "level": "warn",
                     "message": (f"CANSLIM: фундаментите (Yahoo .info) на {len(fu)} от {sc.get('fundamentals_checked') or '?'} проверени кандидата не се изтеглиха днес "
-                                f"({', '.join(fu[:8])}{' …' if len(fu) > 8 else ''}) — те НЕ са оценени и липсват в Action/Watchlist; това не значи, че не минават CANSLIM.")})
+                                f"({', '.join(fu)}) — те НЕ са оценени и липсват в Action/Watchlist; това не значи, че не минават CANSLIM"          # 04.12.2026 (А5): пълният списък
+                                + (f"; повторният опит върна {(sc.get('fundamentals_cache') or {}).get('recovered', 0)} от {(sc.get('fundamentals_cache') or {})['retried']}"
+                                   if (sc.get("fundamentals_cache") or {}).get("retried") else "") + ".")})
     g = glb_status or {}
     if g.get("ok") and g.get("universe") and not g.get("batches_failed") and (g.get("with_history") or 0) < 0.99 * g["universe"]:
         out.append({"source": "glb", "level": "warn",

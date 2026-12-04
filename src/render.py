@@ -848,6 +848,62 @@ def cash_block(brief: dict | None) -> str | None:
     return config.CASH_BLOCK_TEXT if ((brief or {}).get("thermometer") or {}).get("regime") == "Cash" else None
 
 
+def dropped_reasons(screener: str, tickers: list[str] | None, brief: dict | None) -> list[dict]:
+    """
+    04.12.2026 (пакет 30.11–04.12, А5): „Отпаднаха от вчера“ — с причината на всеки тикър, никога гол списък. На 03.12 CSX (buy-stop до 03.12) изчезна от „Нови днес“ в
+    последния си валиден ден без дума — задейства се на 02.12 и влезе в книгата. Причината — от днешната карта (задействан, „Тренд без ръст“, радарът), „Излязоха от вчера“,
+    фундаментите (Yahoo .info), книгите (QM — вход; GLB по Уиш — изход под линията, над +10% / над 20 сесии); иначе изрично „няма данни“. → [{"ticker", "why"}]. Чиста функция.
+    """
+    b = brief or {}
+    bt = b.get("backtest") or {}
+    dm = lambda iso: f"{str(iso)[8:10]}.{str(iso)[5:7]}" if iso else "?"
+    exits = {r.get("ticker"): r.get("reason") for r in (b.get("watchlist_exits") or {}).get("rows") or []}
+    unavail = set((b.get("screener_status") or {}).get("fundamentals_unavailable") or [])
+
+    def latest(books: tuple, t: str) -> dict | None:
+        recs = [r for bk in books for k in ("live", "recent", "rows") for r in (bt.get(bk) or {}).get(k) or [] if isinstance(r, dict) and r.get("ticker") == t]
+        return max(recs, key=lambda r: (r.get("entry_date") or "", r.get("resolution_date") or "")) if recs else None
+    canslim = {c.get("ticker"): c for c in list(b.get("action") or []) + list(b.get("watchlist") or [])}
+    out = []
+    for t in tickers or []:
+        why = None
+        try:
+            if screener == "canslim":
+                c = canslim.get(t)
+                st = (c or {}).get("setup") or {}
+                bk = st.get("book") or {}
+                if c and st.get("triggered") and bk.get("fill_date"):
+                    why = (f"задейства се на {dm(bk['fill_date'])}" + (f" по ${bk['fill_price']:.2f}" if isinstance(bk.get("fill_price"), (int, float)) else "")
+                           + " — в книгата, не е ново предложение")
+                elif c and ((c.get("tier") or {}).get("tier") == "trend"):
+                    why = "ниво „Тренд без ръст“ — само наблюдение"
+                elif c:
+                    why = radar_reason(c)
+                elif exits.get(t):
+                    why = exits[t]
+                elif t in unavail:
+                    why = "няма данни — фундаментите (Yahoo .info) не се изтеглиха днес"
+            elif screener == "qm":
+                r = latest(("qm_breakout",), t)
+                if r and r.get("fill_date"):
+                    why = (f"в книгата от {dm(r['fill_date'])}" + (f" (вход ${r['fill_price']:.2f})" if isinstance(r.get("fill_price"), (int, float)) else "")
+                           + (f"; изход {dm(r['resolution_date'])}" if r.get("resolution_date") else "") + " — не е ново предложение")
+            elif screener.startswith("glb"):
+                r = latest(("glb_wish_high", "glb_wish"), t)
+                if r and r.get("status") == "line_exit":
+                    why = f"затвори под линията на {dm(r.get('resolution_date'))}" + (f" — {r['exec_note']['text']}" if (r.get("exec_note") or {}).get("text") else "")
+                elif r and isinstance(r.get("dist_to_line_pct"), (int, float)) and r["dist_to_line_pct"] > config.GLB_CARD_MAX_ABOVE_PCT:
+                    why = f"{r['dist_to_line_pct']:+.1f}% над линията — над +{config.GLB_CARD_MAX_ABOVE_PCT:g}% (картата е само за свеж пробив)"
+                elif r and isinstance(r.get("hold_sessions"), int) and r["hold_sessions"] + 1 > config.GLB_CARD_MAX_SESSIONS:
+                    why = f"пробивът е от {dm(r.get('signal_date'))} — над {config.GLB_CARD_MAX_SESSIONS} сесии (картата е само за свеж пробив); в книгата — отворен"
+            elif screener == "ep":
+                why = "EP е само за сутринта след гапа"
+        except Exception as e:                                                 # причината не бива да чупи страницата
+            why = f"причината не се определи ({type(e).__name__})"
+        out.append({"ticker": t, "why": why or "няма данни — причината не е записана в брифа"})
+    return out
+
+
 def novelty_ctx(brief: dict) -> dict | None:
     """{скрийнър: {"label", "tiles", "old", "dropped"}} за шаблона; стар бриф без brief["novelty"] → None (страницата — както досега). Чиста функция."""
     nov = brief.get("novelty")
@@ -865,7 +921,8 @@ def novelty_ctx(brief: dict) -> dict | None:
         by = {c.get("ticker"): c for c in cards[s] if c.get("novelty")}
         out[s] = {"label": novelty.LABELS[s], "tiles": [{**novelty_tile(s, by[t]), "cash": cash_block(brief)} for t in n.get("new") or [] if t in by],
                   "market_gap": (market_gap_day(brief) or {}).get("text"),                       # 23.11.2026 (т. 4): новите сигнали от ден на пазарен гап
-                  "old": [novelty_row(s, by[t], today) for t in n.get("old") or [] if t in by], "dropped": n.get("dropped") or []}
+                  "old": [novelty_row(s, by[t], today) for t in n.get("old") or [] if t in by], "dropped": n.get("dropped") or [],
+                  "dropped_why": dropped_reasons(s, n.get("dropped") or [], brief)}                # 04.12.2026 (А5): с причината
     return out
 
 
@@ -1020,11 +1077,13 @@ def fundamentals_all_checked(status: dict | None) -> str | None:
         parts = [f"проверени {total}", f"днес от Yahoo {max(live - (fc.get('hits') or 0), 0)}", f"от кеша {fc.get('hits') or 0}"]
         if fc.get("stale"):
             parts.append(f"последните известни (стар кеш) {fc['stale']}")
-        parts.append(f"без данни {len(un)}" + (f" ({', '.join(un[:5])}{', …' if len(un) > 5 else ''})" if un else ""))
+        parts.append(f"без данни {len(un)}" + (f" ({', '.join(un)})" if un else ""))                    # 04.12.2026 (А5): пълният списък
+        if fc.get("retried"):
+            parts.append(f"повторен опит {fc['retried']} → върнати {fc.get('recovered', 0)}")
         tail = f"; от тях с отворена позиция — остават с „данни липсват“: {fc['missing_kept']}" if fc.get("missing_kept") else ""
         return "Фундаменти: " + " · ".join(parts) + tail + "."
     cache = f' ({fc["hits"]} от кеша)' if isinstance(fc.get("hits"), int) else ""
-    tail = f'; за {len(un)} Yahoo не върна данни ({", ".join(un[:5])}{", …" if len(un) > 5 else ""}) — те не са оценени' if un else ""
+    tail = f'; за {len(un)} Yahoo не върна данни ({", ".join(un)}) — те не са оценени' if un else ""
     return f"Фундаменти: проверени всички {total}{cache}{tail}."
 
 
