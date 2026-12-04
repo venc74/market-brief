@@ -86,17 +86,17 @@ print("  ✓ „… (AMG, CHYM, CR, CRL, EMR, EXPO, IEX, PK, TRGP) …“ — д
 print("── 4. „Отпаднаха от вчера“ — с причината (РЕАЛНО 02.12 и 03.12) ──")
 b3, b2 = ND["2026-12-03"], ND["2026-12-02"]
 r3 = {s: {x["ticker"]: x["why"] for x in render.dropped_reasons(s, b3["novelty"][s]["dropped"], b3)} for s in ("canslim", "qm", "glb_classic")}
-assert r3["canslim"] == {"CSX": "задейства се на 02.12 по $52.90 — в книгата, не е ново предложение"}, r3
-assert r3["qm"] == {"CHH": "в книгата от 02.12 (вход $125.50) — не е ново предложение", "LIVN": "в книгата от 30.11 (вход $95.60) — не е ново предложение"}, r3
+assert r3["canslim"] == {"CSX": "задейства се на 02.12 по $52.90 — в позиция (buy-stop книгата), не е ново предложение"}, r3
+assert r3["qm"] == {"CHH": "в позиция от 02.12 @ $125.50 (книгата qm_breakout) — не е ново предложение", "LIVN": "в позиция от 30.11 @ $95.60 (книгата qm_breakout) — не е ново предложение"}, r3
 assert r3["glb_classic"] == {"MSI": "+10.3% над линията — над +10% (картата е само за свеж пробив)"}, r3
 r2 = {s: {x["ticker"]: x["why"] for x in render.dropped_reasons(s, b2["novelty"][s]["dropped"], b2)} for s in ("canslim", "qm", "glb_classic")}
-assert r2["canslim"]["AJG"].startswith("RS линия 93.4%") and r2["canslim"]["NDAQ"] == "задейства се на 01.12 по $111.45 — в книгата, не е ново предложение"
+assert r2["canslim"]["AJG"].startswith("RS линия 93.4%") and r2["canslim"]["NDAQ"] == "задейства се на 01.12 по $111.45 — в позиция (buy-stop книгата), не е ново предложение"
 assert r2["canslim"]["OMC"] == "ниво „Тренд без ръст“ — само наблюдение"
 assert r2["qm"] == {"EW": "няма данни — причината не е записана в брифа"}                       # скенерът на Kullamägi не записва защо — казва го
 assert r2["glb_classic"]["AHR"] == "затвори под линията на 01.12 — изход по отварянето на 02.12 — днес"
 assert render.dropped_reasons("canslim", ["EMR"], {"screener_status": {"fundamentals_unavailable": ["EMR"]}}) == [
     {"ticker": "EMR", "why": "няма данни — фундаментите (Yahoo .info) не се изтеглиха днес"}]          # СИНТЕТИЧНО: отпаднал заради .info
-print(f"  ✓ CSX — «{r3['canslim']['CSX']}»; CHH, LIVN — в книгата; MSI — над +10%; EW — „няма данни“ изрично")
+print(f"  ✓ CSX — «{r3['canslim']['CSX']}»; CHH, LIVN — в позиция (от 04.12, Б6: „в позиция от …“ вместо „в книгата от …“); MSI — над +10%; EW — „няма данни“ изрично")
 
 print("── 5. страницата (СИНТЕТИЧНО: рамката от 19.10 с реалните части на 03.12) ──")
 B = json.loads((ROOT / "tests" / "fixtures" / "brief_2026-10-19.json").read_text(encoding="utf-8"))
@@ -108,7 +108,7 @@ br["backtest"] = {**(br.get("backtest") or {}), **b3["backtest"]}
 with contextlib.redirect_stdout(io.StringIO()):
     page = render.render_dashboard(br, publish=False)
 txt = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", page)))
-assert "Отпаднаха от вчера: CSX — задейства се на 02.12 по $52.90 — в книгата, не е ново предложение" in txt, txt[txt.find("Отпаднаха"):][:200]
-assert "Отпаднаха от вчера: CHH — в книгата от 02.12 (вход $125.50)" in txt
-print("  ✓ „Отпаднаха от вчера: CSX — задейства се на 02.12 по $52.90 — в книгата …“")
+assert "Отпаднаха от вчера: CSX — задейства се на 02.12 по $52.90 — в позиция (buy-stop книгата), не е ново предложение" in txt, txt[txt.find("Отпаднаха"):][:200]
+assert "Отпаднаха от вчера: CHH — в позиция от 02.12 @ $125.50 (книгата qm_breakout)" in txt
+print("  ✓ „Отпаднаха от вчера: CSX — задейства се на 02.12 по $52.90 — в позиция (buy-stop книгата) …“")
 print("\n✅ test_fundamentals_retry: всичко мина")

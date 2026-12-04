@@ -128,6 +128,62 @@ def compute(prior_cards: list[dict], action: list[dict], watchlist: list[dict], 
     return rows
 
 
+_BOOKS = {"buystop": "buy-stop книгата", "action": "книгата Action", "qm_breakout": "книгата qm_breakout"}
+_RESOLUTION = {"stopped": "стоп", "trailing_stop_exit": "trailing изход", "expired": "изтекла по време", "expired_in_trail": "изтекла в trail", "deal_closed": "сделката приключи"}
+
+
+def positions(records: list[dict] | None, today_iso: str, since_iso: str | None) -> dict[str, dict]:
+    """
+    04.12.2026 (пакет 30.11–04.12, Б6): тикър → позицията му в buy-stop / Action книгите (v2 записи с реален вход, fill_date ≤ днес), жива или затворена след предишния бриф
+    (resolution_date ≥ неговата дата) → {"book", "fill_date", "fill_price", "status", "resolution_date"}; при няколко — с най-късния вход. Чиста функция.
+    """
+    out: dict = {}
+    for r in records or []:
+        t, fd = r.get("ticker"), r.get("fill_date")
+        if not t or not fd or fd > today_iso:
+            continue
+        rd, st = r.get("resolution_date"), r.get("status")
+        if rd and rd > today_iso:                                               # изход след днешния ден (стар бриф, прочетен с днешния tracker) — тогава още жива
+            rd, st = None, "open"
+        if rd and since_iso and rd < since_iso:
+            continue
+        if t not in out or fd > out[t]["fill_date"]:
+            out[t] = {"book": r.get("category") or "action", "fill_date": fd, "fill_price": r.get("fill_price"), "status": st, "resolution_date": rd}
+    return out
+
+
+def position_text(p: dict) -> str:
+    """„в позиция от 27.11 @ $161.88 (buy-stop книгата) — позицията остава“ / „позицията от 09.10 @ $215.38 (buy-stop книгата) е затворена на 13.10 (стоп)“. Чиста функция."""
+    dm = lambda iso: f"{iso[8:10]}.{iso[5:7]}"
+    px = f" @ ${p['fill_price']:.2f}" if isinstance(p.get("fill_price"), (int, float)) else ""
+    book = _BOOKS.get(p.get("book"), p.get("book") or "книгата")
+    if p.get("resolution_date"):
+        return f"позицията от {dm(p['fill_date'])}{px} ({book}) е затворена на {dm(p['resolution_date'])} ({_RESOLUTION.get(p.get('status'), p.get('status') or '?')})"
+    return f"в позиция от {dm(p['fill_date'])}{px} ({book})" + (" — позицията остава" if p.get("book") != "qm_breakout" else "")
+
+
+def mark_positions(info: dict | None, records: list[dict] | None, today_iso: str) -> int:
+    """
+    04.12.2026 (пакет 30.11–04.12, Б6): „Излязоха от вчера“ обяснява и преминаването в позиция. Ред на тикър с позиция в buy-stop / Action книгата (жива или затворена след предишния
+    бриф) → row["position"] и причината става „<позицията> · картата излезе: <филтърът>“. 13.10–04.12: 18 от 95 реда бяха такива, с причина само от филтъра (CROX 02.12 — „база с
+    дълбочина 35.1% (над 35%)“, а е в позиция от 27.11). Връща броя маркирани; всяка грешка → 0 (редовете — както бяха).
+    """
+    try:
+        rows = (info or {}).get("rows") or []
+        pos = positions(records, today_iso, (info or {}).get("from"))
+        n = 0
+        for r in rows:
+            p = pos.get(r.get("ticker"))
+            if p and not r.get("position"):
+                r["position"] = {**p, "text": position_text(p)}
+                r["reason"] = f"{r['position']['text']} · картата излезе: {r.get('reason')}"
+                n += 1
+        return n
+    except Exception as e:
+        print(f"[watchlist_exits] позициите не се отбелязаха: {type(e).__name__}: {e}")
+        return 0
+
+
 def run(today_iso: str, action: list[dict], watchlist: list[dict], candidates: list[dict], explain=None, data_dir=None, expired: dict | None = None,
         corp_excluded: dict | None = None) -> dict:
     """{"from": дата на предишния бриф, "rows": [...]} или {} (няма предишен бриф / грешка)."""

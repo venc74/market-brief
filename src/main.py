@@ -697,6 +697,8 @@ def run() -> dict:
     wl_exits = watchlist_exits.run(today, action, watchlist, candidates, explain=screener.explain_exits,
                                    expired=watchlist_expiry.LAST_EXPIRED,       # В2: изтекъл прозорец → тази причина, не "извън 10-те карти"
                                    corp_excluded={e["ticker"]: e["text"] for e in corp_ex_screener})   # 13.10.2026: изключен заради корпоративно действие — тази причина
+    if config.ENABLE_BACKTEST and wl_exits.get("rows"):                            # 04.12.2026 (Б6): позицията в buy-stop / Action книгата — пред причината на филтъра
+        watchlist_exits.mark_positions(wl_exits, backtest.book_records(backtest.CATEGORY_BUYSTOP) + backtest.book_records(backtest.CATEGORY_ACTION), today)
     print(f"      Излязоха от Watchlist ({wl_exits.get('from', 'няма предишен бриф')}): {[r['ticker'] for r in wl_exits.get('rows', [])]}")
     # 30.10.2026 (разходката, т. 9–10): „от колко дни е на радара“ — поредните брифове в Action / Watchlist (за реда в „На радара“; само показване)
     _days = watchlist_exits.radar_days([c["ticker"] for c in action + watchlist], today)

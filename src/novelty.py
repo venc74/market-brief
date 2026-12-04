@@ -20,6 +20,18 @@ def _near(dist) -> bool:
     return isinstance(dist, (int, float)) and 0 <= dist <= config.NOVELTY_NEAR_PCT
 
 
+def _status_text(x: dict) -> str:
+    """
+    „днес близо до вход“; 04.12.2026 (пакет 30.11–04.12, Б6): в позиция → „в позиция от 30.11 @ $95.60“ — денят на входа в книгата, не „днес“ (LIVN 01.12: „от 24.11 — днес в позиция“,
+    а входът е на 30.11 и новото ниво $95.80 на картата не е вход). Чиста функция.
+    """
+    f = x.get("fill") or {}
+    if x.get("status") == "в позиция" and f.get("date"):
+        d = str(f["date"])
+        return f"в позиция от {d[8:10]}.{d[5:7]}" + (f" @ ${f['price']:.2f}" if isinstance(f.get("price"), (int, float)) else "")
+    return f"днес {x.get('status')}"
+
+
 def statuses(brief: dict | None) -> dict[str, dict[str, dict]]:
     """Бриф → {скрийнър: {тикър: {"status", "dist"}}} — само валидните предложения (CANSLIM: „Купува се днес“ и „Чака пробив“; Kullamägi; GLB по тип; EP)."""
     b = brief or {}
@@ -48,6 +60,8 @@ def statuses(brief: dict | None) -> dict[str, dict[str, dict]]:
         bo = c.get("book_open") or {}
         st = "в позиция" if bo.get("filled") else ("близо до вход" if _near(d) else "чака пробив")
         out["qm"][t] = {"status": st, "dist": None if not isinstance(d, (int, float)) else round(d, 2)}
+        if bo.get("filled"):                                                     # 04.12.2026 (Б6): входът в книгата — денят и цената (LIVN 01.12: „днес в позиция“, а входът е от 30.11)
+            out["qm"][t]["fill"] = {"date": bo.get("since"), "price": bo.get("price")}
     for c in b.get("glb_candidates") or []:
         t = c.get("ticker")
         if not t:
@@ -93,7 +107,7 @@ def classify(today: str, current: dict[str, dict], hist: list[tuple[str, dict]])
             in_prev = t in (prev.get(s) or {})
             new = not in_prev
             changed = in_prev and pstat is not None and pstat != x["status"]
-            label = "нов днес" if new else (f"от {first[8:10]}.{first[5:7]} — днес {x['status']}" if changed else None)
+            label = "нов днес" if new else (f"от {first[8:10]}.{first[5:7]} — {_status_text(x)}" if changed else None)
             items[t] = {**x, "new": new, "changed": changed, "first_seen": first, "prev_status": pstat, "label": label}
         dropped = sorted(t for t in (prev.get(s) or {}) if t not in (current.get(s) or {}))
         out[s] = {"items": items, "dropped": dropped}

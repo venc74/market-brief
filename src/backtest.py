@@ -2147,7 +2147,8 @@ def qm_open_marks(cards: list[dict], today: str, tracker: dict | None = None) ->
                 # 20.11.2026 (пакет 20.11, т. 4): „OPEN“ — само при реален вход (fill_date); иначе „в книгата · чака пробив“; първоначалното ниво и денят му — за „ниво от ДД.ММ X → днес Y“
                 wd = (r.get("window_days") or [{}])[0]
                 c["book_open"] = {"since": r.get("fill_date") or r.get("entry_date"), "price": r.get("fill_price") or r.get("buy_stop"), "status": r.get("status"),
-                                  "filled": bool(r.get("fill_date")), "level0": wd.get("buy_stop") or r.get("buy_stop"), "level0_date": wd.get("date") or r.get("entry_date")}
+                                  "filled": bool(r.get("fill_date")), "level0": wd.get("buy_stop") or r.get("buy_stop"), "level0_date": wd.get("date") or r.get("entry_date"),
+                                  "stop": r.get("stop_loss") if r.get("fill_date") else None}           # 04.12.2026 (Б6): стопът на позицията — за плочката „в позиция“
                 n += 1
         return n
     except Exception as e:

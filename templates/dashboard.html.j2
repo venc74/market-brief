@@ -1099,6 +1099,7 @@
     <div class="kv"><span>Стоп</span><b>{{ t.stop or "—" }}</b></div>
     <div class="kv"><span>Цел</span><b>{{ t.target or "—" }}</b></div>
     <div class="kv"><span>Разстояние</span><b>{{ t.dist or "—" }}</b></div>
+    {% if t.note %}<div style="color:var(--yellow);margin-top:4px">{{ t.note }}</div>{% endif %}{# 04.12.2026 (Б6): в позиция — новото ниво не е вход #}
     {% if t.why %}<div style="color:var(--muted);margin-top:4px">Защо е тук: {{ t.why }}</div>{% endif %}
     {% if t.earnings %}<div class="earn-warn">{{ t.earnings }}</div>{% endif %}
     {% if t.levels %}{{ levels_block(t.levels, false, false) }}{% endif %}
@@ -1671,8 +1672,14 @@
       {# 20.11.2026 (пакет 20.11, т. 4): „OPEN“ — само при реален вход; без вход — „в книгата · чака пробив“; преместено ниво — „ниво от ДД.ММ X → днес Y“ #}
       {% if c.get("book_open") %}{% set bo = c.book_open %}{% set bo_filled = bo.filled if bo.filled is defined else (bo.status not in ('pending', none)) %}{% if bo_filled %}<div class="si-flag" title="Книгата не прави втори запис, докато този е отворен.">📈 OPEN — вход в книгата qm_breakout от {{ bo.since[8:10] }}.{{ bo.since[5:7] }}{% if bo.price %} @ ${{ "%.2f"|format(bo.price) }}{% endif %} — новото ниво не е нов вход</div>{% else %}{% set bo_d = bo.level0_date or bo.since %}<div class="si-flag" style="color:var(--muted)" title="Записът е в книгата, входът още не е задействан.">в книгата · чака пробив (от {{ bo_d[8:10] }}.{{ bo_d[5:7] }})</div>{% endif %}
       {% if bo.level0 and c.trigger and (bo.level0 - c.trigger)|abs > 0.005 %}<div class="qm-sm" style="font-family:inherit">ниво от {{ bo.level0_date[8:10] }}.{{ bo.level0_date[5:7] }} ${{ "%.2f"|format(bo.level0) }} → днес ${{ "%.2f"|format(c.trigger) }}</div>{% endif %}{% endif %}
+      {# 04.12.2026 (пакет 30.11–04.12, Б6): в позиция (реален вход в книгата) — новото ниво НЕ е вход: без „Вход над“, без указанието за входа и без размер (LIVN 01–02.12) #}
+      {% set qpos = qm_position(c) %}
+      {% if qpos %}<div class="qm-stat">В позиция от {{ qpos.date }}{% if qpos.price %} @ ${{ "%.2f"|format(qpos.price) }}{% endif %}{% if qpos.pnl_pct is not none %} <span class="qm-sm">({{ "%+.1f"|format(qpos.pnl_pct) }}% от входа)</span>{% endif %}</div>
+      <div class="qm-sm" style="font-family:inherit;margin:2px 0 4px">{% if qpos.stop %}Стоп на позицията ${{ "%.2f"|format(qpos.stop) }}. {% endif %}{{ qm_position_note(qpos) }}.</div>
+      {% else %}
       <div class="qm-stat" title="Ниво на пробива = най-високият High на последните {{ qm_trigger_bars }} сесии; +{{ "%.1f"|format(c.pct_to_trigger) }}% над затварянето">Вход над ${{ "%.2f"|format(c.trigger) }} <span class="qm-sm">(+{{ "%.1f"|format(c.pct_to_trigger) }}%)</span>{% if c.dist_adr is defined %} <span class="qm-sm">· до нивото {{ "%.2f"|format(c.dist_adr) }} ADR</span>{% endif %}</div>
       <div class="qm-sm" style="font-family:inherit;margin:2px 0 4px">Пробив в първия 5-мин. бар → изчакай бара да приключи, вход над неговия връх; стоп — дъното на деня в момента на входа; без пробив над върха — без вход.</div>{# 17.11.2026 (пакет 2, т. 3 — А6) #}
+      {% endif %}
       {% if c.earnings_gate and c.earnings_gate.soon %}<div class="earn-warn">{{ c.earnings_gate.text }}</div>{% elif c.earnings_warning %}<div class="earn-warn">{{ c.earnings_warning.text }}</div>{% endif %}
       {% if c.earnings_gate and c.earnings_gate.unknown %}<div class="qm-sm" style="font-family:inherit;color:var(--muted)">{{ c.earnings_gate.text }}</div>{% endif %}
       {% if c.corp_action %}<div class="corp-warn">{{ c.corp_action.text }}</div>{% endif %}
@@ -1682,7 +1689,7 @@
         <span>Предходен ръст</span><b>+{{ "%.0f"|format(c.runup_pct) }}%</b>
         <span>Консолидация</span><b title="дълбочина {{ "%.1f"|format(c.depth_pct) }}% · стягане {{ "%.2f"|format(c.tight) }}× ADR · обем {{ "%.2f"|format(c.vol_ratio) }}× от 50-дневния · цена {{ "%+.1f"|format(c.vs_sma10_pct) }}% от 10 MA, {{ "%+.1f"|format(c.vs_sma20_pct) }}% от 20 MA">{{ c.base_days }} дни</b>
       </div>
-      {{ levels_block(c.levels, false, false) }}
+      {% if not qpos %}{{ levels_block(c.levels, false, false) }}{% endif %}
     </div>
     {% endfor %}
   </div>

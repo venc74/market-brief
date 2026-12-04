@@ -298,6 +298,8 @@ def why_here(c: dict | None) -> str:
 
 
 env.globals["why_here"] = why_here
+env.globals["qm_position"] = lambda c: qm_position(c)                 # 04.12.2026 (Б6): QM карта в позиция
+env.globals["qm_position_note"] = lambda p: qm_position_note(p)
 
 
 def offering_lines(brief: dict) -> list[str]:
@@ -748,6 +750,32 @@ def _tier_label(c: dict) -> str | None:
     return "Тренд без ръст" if t == "trend" else ("CANSLIM" if t == "canslim" else None)
 
 
+def qm_position(c: dict | None) -> dict | None:
+    """
+    04.12.2026 (пакет 30.11–04.12, Б6): QM карта на тикър с РЕАЛЕН вход в книгата qm_breakout (book_open с fill) → {"date": "30.11", "price", "stop", "pnl_pct" (затварянето спрямо
+    входа), "level", "level_pct" (новото ниво — не е вход)}; иначе None. LIVN 01.12: плочката казваше „от 24.11 — днес в позиция“ с „ниво на пробива $95.80 · +1.3% до нивото“ —
+    не личеше вход ли е или чакане; входът е от 30.11 @ $95.60. Стар бриф без "filled" — по статуса на записа (както OPEN на картата). Чиста функция.
+    """
+    b = (c or {}).get("book_open") or {}
+    filled = b["filled"] if "filled" in b else (bool(b) and b.get("status") not in ("pending", None))
+    if not filled or not b.get("since"):
+        return None
+    price = b["price"] if isinstance(b.get("price"), (int, float)) and b["price"] > 0 else None
+    close = c.get("close") if isinstance(c.get("close"), (int, float)) else None
+    return {"date": _dm(b["since"]), "price": price, "stop": b.get("stop") if isinstance(b.get("stop"), (int, float)) else None,
+            "pnl_pct": round((close / price - 1) * 100, 1) if price and close else None,
+            "level": c.get("trigger") if isinstance(c.get("trigger"), (int, float)) else None,
+            "level_pct": c.get("pct_to_trigger") if isinstance(c.get("pct_to_trigger"), (int, float)) else None}
+
+
+def qm_position_note(pos: dict | None) -> str | None:
+    """„новото ниво $95.80 (+1.3%) не е нов вход — книгата не прави втори запис, докато този е отворен“ (Б6). Чиста функция."""
+    if not pos or pos.get("level") is None:
+        return None
+    return (f"новото ниво ${pos['level']:.2f}" + (f" (+{pos['level_pct']:.1f}%)" if pos.get("level_pct") is not None else "")
+            + " не е нов вход — книгата не прави втори запис, докато този е отворен")
+
+
 def novelty_tile(screener: str, c: dict) -> dict:
     """
     20.11.2026 (пакет 20.11, т. 2): еднаквата плочка „Нови днес“ — тикър · име · скрийнър · ниво / аларма · стоп · цел · разстояние · „Защо е тук“ · отчет ⚠ · ниво (CANSLIM / Тренд
@@ -766,6 +794,15 @@ def novelty_tile(screener: str, c: dict) -> dict:
             t.update(level=f"аларма над {_f(s.get('buy_stop'))} — вход само с обем" if s.get("buy_stop") else "—", stop=_f(pp.get("stop_loss") or s.get("stop")),
                      target=_f(pp.get("target_1")), dist=(f"{nv['dist']:+.1f}% до buy-stop" if isinstance(nv.get("dist"), (int, float)) else None))
         t["why"] = why_here(c)
+    elif screener == "qm" and qm_position(c):
+        # 04.12.2026 (Б6): в позиция — входът от книгата, стопът на позицията, затварянето спрямо входа; новото ниво — изрично „не е нов вход“; без размер (нов вход няма)
+        pos = qm_position(c)
+        t.update(level=f"в позиция от {pos['date']}" + (f" @ {_f(pos['price'])}" if pos["price"] else "") + " (книгата qm_breakout)",
+                 stop=(f"{_f(pos['stop'])} (на позицията)" if pos["stop"] is not None else None),
+                 target=f"частична на {config.QM_PARTIAL_DAYS}-ия ден от входа, после SMA10 / SMA20",
+                 dist=(f"{pos['pnl_pct']:+.1f}% от входа" if pos["pnl_pct"] is not None else None), note=qm_position_note(pos), levels=None,
+                 why=" · ".join(x for x in (f"ръст +{c['runup_pct']:.0f}% преди базата" if isinstance(c.get("runup_pct"), (int, float)) else None,
+                                            f"база {c['base_days']} дни" if c.get("base_days") else None) if x))
     elif screener == "qm":
         t.update(level=f"ниво на пробива {_f(c.get('trigger'))}", stop=(f"{_f(c.get('max_stop'))} (макс. 1×ADR)" if isinstance(c.get("max_stop"), (int, float)) else None),
                  target=f"частична на {config.QM_PARTIAL_DAYS}-ия ден, после SMA10 / SMA20",
@@ -792,6 +829,8 @@ def novelty_row(screener: str, c: dict, today: str) -> dict:
     fs = nv.get("first_seen") or ""
     if screener == "canslim":
         vt = (c.get("setup") or {}).get("valid_through")
+    elif screener == "qm" and qm_position(c):
+        vt = None                                                                # 04.12.2026 (Б6): в позиция — „валиден до“ няма (не е предложение за вход)
     elif screener == "qm":
         vt = today                                                               # входът е за една сесия; новият ден е нов ден в прозореца
     elif screener.startswith("glb") and c.get("sessions") and c.get("max_sessions"):
@@ -803,9 +842,14 @@ def novelty_row(screener: str, c: dict, today: str) -> dict:
         vt = None
     dist = nv.get("dist")
     unit = {"canslim": "до buy-stop", "qm": "до нивото"}.get(screener, "над линията" if screener.startswith("glb") else "")
+    dist_txt = f"{dist:+.1f}% {unit}".strip() if isinstance(dist, (int, float)) else "—"
+    pos = qm_position(c) if screener == "qm" else None
+    if pos:                                                                      # 04.12.2026 (Б6): LIVN 02.12 — „+1.4% до нивото“ на ред „в позиция“
+        dist_txt = (f"в позиция от {pos['date']}" + (f" @ {_f(pos['price'])}" if pos["price"] else "")
+                    + (f" · {pos['pnl_pct']:+.1f}% от входа" if pos["pnl_pct"] is not None else "") + " · новото ниво не е вход")
     return {"ticker": c.get("ticker"), "name": names.display_name(c.get("company") or c.get("name"), 28) if (c.get("company") or c.get("name")) else "",
             "since": f"{fs[8:10]}.{fs[5:7]}" if fs else "", "valid": f"{vt[8:10]}.{vt[5:7]}" if vt else "—",
-            "dist": f"{dist:+.1f}% {unit}".strip() if isinstance(dist, (int, float)) else "—", "status": nv.get("status"),
+            "dist": dist_txt, "status": nv.get("status"),
             "earnings": (c.get("earnings_gate") or {}).get("text") if (c.get("earnings_gate") or {}).get("soon") else None}
 
 
@@ -878,7 +922,7 @@ def dropped_reasons(screener: str, tickers: list[str] | None, brief: dict | None
                 bk = st.get("book") or {}
                 if c and st.get("triggered") and bk.get("fill_date"):
                     why = (f"задейства се на {dm(bk['fill_date'])}" + (f" по ${bk['fill_price']:.2f}" if isinstance(bk.get("fill_price"), (int, float)) else "")
-                           + " — в книгата, не е ново предложение")
+                           + " — в позиция (buy-stop книгата), не е ново предложение")          # 04.12.2026 (Б6): „в книгата“ → „в позиция“ — преминаването е изрично
                 elif c and ((c.get("tier") or {}).get("tier") == "trend"):
                     why = "ниво „Тренд без ръст“ — само наблюдение"
                 elif c:
@@ -889,9 +933,9 @@ def dropped_reasons(screener: str, tickers: list[str] | None, brief: dict | None
                     why = "няма данни — фундаментите (Yahoo .info) не се изтеглиха днес"
             elif screener == "qm":
                 r = latest(("qm_breakout",), t)
-                if r and r.get("fill_date"):
-                    why = (f"в книгата от {dm(r['fill_date'])}" + (f" (вход ${r['fill_price']:.2f})" if isinstance(r.get("fill_price"), (int, float)) else "")
-                           + (f"; изход {dm(r['resolution_date'])}" if r.get("resolution_date") else "") + " — не е ново предложение")
+                if r and r.get("fill_date"):                                   # 04.12.2026 (Б6): същият текст като „Излязоха от вчера“ — „в позиция от 30.11 @ $95.60 (книгата qm_breakout)“
+                    why = watchlist_exits.position_text({"book": "qm_breakout", "fill_date": r["fill_date"], "fill_price": r.get("fill_price"), "status": r.get("status"),
+                                                         "resolution_date": r.get("resolution_date")}) + " — не е ново предложение"
             elif screener.startswith("glb"):
                 r = latest(("glb_wish_high", "glb_wish"), t)
                 if r and r.get("status") == "line_exit":
@@ -1368,7 +1412,7 @@ def _qm_email_block(brief: dict) -> str:
                 name = cname_t(c.get("company"), c["ticker"], 26)                         # 17.11.2026 (т. 5): никога тикърът втори път
                 rows += (f'<tr><td style="{td};font-family:monospace;font-weight:bold">{_e(c["ticker"])}{badge if c["ticker"] in ours else ""}'
                          f'{f"<br><span style=font-weight:normal;font-family:Arial;color:#6b7280>{_e(name)}</span>" if name else ""}</td>'
-                         f'<td style="{td};font-family:monospace;white-space:nowrap">вход над ${c["trigger"]:.2f}{f" · до нивото {c['dist_adr']:.2f} ADR" if c.get("dist_adr") is not None else ""}<br><span style="color:#6b7280">стоп (макс. {config.QM_MAX_STOP_ADR:g}×ADR) ${(lv or {}).get("stop", c["max_stop"]):.2f} '
+                         f'<td style="{td};font-family:monospace;white-space:nowrap">{"новото ниво (не е вход)" if qm_position(c) else "вход над"} ${c["trigger"]:.2f}{f" · до нивото {c['dist_adr']:.2f} ADR" if c.get("dist_adr") is not None else ""}<br><span style="color:#6b7280">стоп (макс. {config.QM_MAX_STOP_ADR:g}×ADR) ${(lv or {}).get("stop", c["max_stop"]):.2f} '
                          f'(−{(lv or {}).get("stop_pct", c["max_risk_pct"]):.1f}%)</span></td>'
                          f'<td style="{td}">ADR {c["adr"]:.1f}% · очакван стоп ({config.QM_EXPECTED_STOP_ADR:g}×ADR) ≈ ${c["expected_stop"]:.2f}<br>'
                          f'<span style="color:#6b7280">ръст +{c["runup_pct"]:.0f}% преди базата · консолидация {c["base_days"]} дни</span>{_qm_open_html(c)}{_ew_html(c)}{_corp_html(c)}{_spinoff_html(c)}{_merger_html(c)}</td></tr>')

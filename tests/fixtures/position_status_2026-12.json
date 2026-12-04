@@ -1,0 +1,1436 @@
+{
+ "_note": "РЕАЛНО — от data/ на origin/main (564995b, след 15:05 на 04.12.2026): (1) qm_cards — картата на LIVN от брифовете 24.11–02.12 (непроменена; 26.11 — Thanksgiving, бриф няма); (2) qm_record_LIVN — записът ѝ в книгата qm_breakout от tracker-а (без window_days); (3) exits — brief[\"watchlist_exits\"] от всички брифове с такъв ключ (непроменен); (4) book_records — записите на buy-stop и Action (v2) книгите с реален вход (fill_date), полетата — подмножество: ticker, category, method, entry_date, fill_date, fill_price, status, resolution_date, stop_loss.",
+ "qm_cards": {
+  "2026-11-24": {
+   "ticker": "LIVN",
+   "peak_vs_52wh_pct": 0.0,
+   "ret6m_pct": 22.12941241926265,
+   "close": 92.11000061035156,
+   "trigger": 95.4000015258789,
+   "adr": 3.6692982605276425,
+   "runup_pct": 34.09795767770745,
+   "peak": 99.37999725341797,
+   "base_days": 13,
+   "depth_pct": 11.02736962836065,
+   "tight": 0.955303954870704,
+   "vol_ratio": 0.9855280301994604,
+   "lead": 0.9483516483516483,
+   "vs_sma10_pct": 0.397842008574556,
+   "vs_sma20_pct": 4.27055351644654,
+   "pct_to_trigger": 3.5718172768719025,
+   "signal_date": "2026-11-23",
+   "dist_adr": 0.97,
+   "expected_stop": 93.47,
+   "expected_risk_pct": 2.0,
+   "max_stop": 91.9,
+   "max_risk_pct": 3.7,
+   "levels": {
+    "strategy": "kullamagi",
+    "entry": 95.4,
+    "entry_label": "ниво на пробива",
+    "stop": 91.9,
+    "stop_source": "adr",
+    "stop_source_text": "стоп за оразмеряване (макс. 1×ADR)",
+    "stop_pct": 3.67,
+    "adr_pct": 3.67,
+    "stop_note": "ориентировъчен — реалният стоп е дъното на деня на влизане",
+    "regime_factor": 0.5,
+    "regime_note": null,
+    "warnings": [],
+    "expected_stop": 93.47,
+    "expected_stop_pct": 2.02,
+    "expected_stop_label": "очакван стоп (0.55×ADR)"
+   },
+   "note": "Входът е по opening range high в сесията, стопът — low of day; брифът дава нивата, не самия вход. Отделна стратегия — измерване, не препоръка.",
+   "company": "LIVN",
+   "earnings": {
+    "next_earnings": "2027-02-24"
+   },
+   "novelty": {
+    "status": "чака пробив",
+    "dist": 3.57,
+    "new": true,
+    "changed": false,
+    "first_seen": "2026-11-24",
+    "prev_status": null,
+    "label": "нов днес"
+   }
+  },
+  "2026-11-25": {
+   "ticker": "LIVN",
+   "peak_vs_52wh_pct": 0.0,
+   "ret6m_pct": 27.10419264644075,
+   "close": 93.93000030517578,
+   "trigger": 95.4000015258789,
+   "adr": 3.768913922756667,
+   "runup_pct": 34.09795767770745,
+   "peak": 99.37999725341797,
+   "base_days": 14,
+   "depth_pct": 11.02736962836065,
+   "tight": 0.9903036454096555,
+   "vol_ratio": 0.9567491585602841,
+   "lead": 0.9527472527472527,
+   "vs_sma10_pct": 2.0711985400351463,
+   "vs_sma20_pct": 5.521541023007304,
+   "pct_to_trigger": 1.564996503701832,
+   "signal_date": "2026-11-24",
+   "dist_adr": 0.42,
+   "expected_stop": 93.42,
+   "expected_risk_pct": 2.1,
+   "max_stop": 91.8,
+   "max_risk_pct": 3.8,
+   "levels": {
+    "strategy": "kullamagi",
+    "entry": 95.4,
+    "entry_label": "ниво на пробива",
+    "stop": 91.8,
+    "stop_source": "adr",
+    "stop_source_text": "стоп за оразмеряване (макс. 1×ADR)",
+    "stop_pct": 3.77,
+    "adr_pct": 3.77,
+    "stop_note": "ориентировъчен — реалният стоп е дъното на деня на влизане",
+    "regime_factor": 0.5,
+    "regime_note": null,
+    "warnings": [],
+    "expected_stop": 93.42,
+    "expected_stop_pct": 2.07,
+    "expected_stop_label": "очакван стоп (0.55×ADR)"
+   },
+   "note": "Входът е по opening range high в сесията, стопът — low of day; брифът дава нивата, не самия вход. Отделна стратегия — измерване, не препоръка.",
+   "company": "LIVN",
+   "earnings": {
+    "next_earnings": "2027-02-24"
+   },
+   "book_open": {
+    "since": "2026-11-24",
+    "price": 95.4,
+    "status": "pending",
+    "filled": false,
+    "level0": 95.4,
+    "level0_date": "2026-11-24"
+   },
+   "novelty": {
+    "status": "близо до вход",
+    "dist": 1.56,
+    "new": false,
+    "changed": true,
+    "first_seen": "2026-11-24",
+    "prev_status": "чака пробив",
+    "label": "от 24.11 — днес близо до вход"
+   }
+  },
+  "2026-11-27": {
+   "ticker": "LIVN",
+   "peak_vs_52wh_pct": 0.0,
+   "ret6m_pct": 28.778746412361865,
+   "close": 94.05999755859375,
+   "trigger": 95.4000015258789,
+   "adr": 3.7641268276096262,
+   "runup_pct": 34.09795767770745,
+   "peak": 99.37999725341797,
+   "base_days": 15,
+   "depth_pct": 11.02736962836065,
+   "tight": 0.8160452255127626,
+   "vol_ratio": 0.7209954483322295,
+   "lead": 0.9483516483516483,
+   "vs_sma10_pct": 1.871504559288728,
+   "vs_sma20_pct": 4.878181767906176,
+   "pct_to_trigger": 1.4246268361323366,
+   "signal_date": "2026-11-25",
+   "dist_adr": 0.38,
+   "expected_stop": 93.42,
+   "expected_risk_pct": 2.1,
+   "max_stop": 91.81,
+   "max_risk_pct": 3.8,
+   "levels": {
+    "strategy": "kullamagi",
+    "entry": 95.4,
+    "entry_label": "ниво на пробива",
+    "stop": 91.81,
+    "stop_source": "adr",
+    "stop_source_text": "стоп за оразмеряване (макс. 1×ADR)",
+    "stop_pct": 3.76,
+    "adr_pct": 3.76,
+    "stop_note": "ориентировъчен — реалният стоп е дъното на деня на влизане",
+    "regime_factor": 0.5,
+    "regime_note": null,
+    "warnings": [],
+    "expected_stop": 93.42,
+    "expected_stop_pct": 2.07,
+    "expected_stop_label": "очакван стоп (0.55×ADR)"
+   },
+   "note": "Входът е по opening range high в сесията, стопът — low of day; брифът дава нивата, не самия вход. Отделна стратегия — измерване, не препоръка.",
+   "company": "LIVN",
+   "earnings": {
+    "next_earnings": "2027-02-24"
+   },
+   "book_open": {
+    "since": "2026-11-24",
+    "price": 95.4,
+    "status": "pending",
+    "filled": false,
+    "level0": 95.4,
+    "level0_date": "2026-11-24"
+   },
+   "novelty": {
+    "status": "близо до вход",
+    "dist": 1.42,
+    "new": false,
+    "changed": false,
+    "first_seen": "2026-11-24",
+    "prev_status": "близо до вход",
+    "label": null
+   }
+  },
+  "2026-11-30": {
+   "ticker": "LIVN",
+   "peak_vs_52wh_pct": 0.0,
+   "ret6m_pct": 28.834685500450007,
+   "close": 95.08000183105469,
+   "trigger": 95.4000015258789,
+   "adr": 3.790201297439988,
+   "runup_pct": 34.09795767770745,
+   "peak": 99.37999725341797,
+   "base_days": 16,
+   "depth_pct": 11.02736962836065,
+   "tight": 0.7254535242381955,
+   "vol_ratio": 0.6323849269809777,
+   "lead": 0.9471947194719472,
+   "vs_sma10_pct": 2.434821549391608,
+   "vs_sma20_pct": 5.204341276707547,
+   "pct_to_trigger": 0.3365583599722832,
+   "signal_date": "2026-11-27",
+   "dist_adr": 0.09,
+   "expected_stop": 93.41,
+   "expected_risk_pct": 2.1,
+   "max_stop": 91.78,
+   "max_risk_pct": 3.8,
+   "levels": {
+    "strategy": "kullamagi",
+    "entry": 95.4,
+    "entry_label": "ниво на пробива",
+    "stop": 91.78,
+    "stop_source": "adr",
+    "stop_source_text": "стоп за оразмеряване (макс. 1×ADR)",
+    "stop_pct": 3.79,
+    "adr_pct": 3.79,
+    "stop_note": "ориентировъчен — реалният стоп е дъното на деня на влизане",
+    "regime_factor": 0.5,
+    "regime_note": null,
+    "warnings": [],
+    "expected_stop": 93.41,
+    "expected_stop_pct": 2.08,
+    "expected_stop_label": "очакван стоп (0.55×ADR)"
+   },
+   "note": "Входът е по opening range high в сесията, стопът — low of day; брифът дава нивата, не самия вход. Отделна стратегия — измерване, не препоръка.",
+   "company": "LIVN",
+   "earnings": {
+    "next_earnings": "2027-02-24"
+   },
+   "book_open": {
+    "since": "2026-11-24",
+    "price": 95.4,
+    "status": "pending",
+    "filled": false,
+    "level0": 95.4,
+    "level0_date": "2026-11-24"
+   },
+   "novelty": {
+    "status": "близо до вход",
+    "dist": 0.34,
+    "new": false,
+    "changed": false,
+    "first_seen": "2026-11-24",
+    "prev_status": "близо до вход",
+    "label": null
+   }
+  },
+  "2026-12-01": {
+   "ticker": "LIVN",
+   "peak_vs_52wh_pct": 0.0,
+   "ret6m_pct": 28.180468418584926,
+   "close": 94.61000061035156,
+   "trigger": 95.80000305175781,
+   "adr": 3.6340042280093687,
+   "runup_pct": 34.09795767770745,
+   "peak": 99.37999725341797,
+   "base_days": 17,
+   "depth_pct": 11.02736962836065,
+   "tight": 0.7143002908729921,
+   "vol_ratio": 0.6826917760985134,
+   "lead": 0.9714599341383096,
+   "vs_sma10_pct": 1.5684548974431944,
+   "vs_sma20_pct": 3.7862627286073813,
+   "pct_to_trigger": 1.2577977314546684,
+   "signal_date": "2026-11-30",
+   "dist_adr": 0.35,
+   "expected_stop": 93.89,
+   "expected_risk_pct": 2.0,
+   "max_stop": 92.32,
+   "max_risk_pct": 3.6,
+   "levels": {
+    "strategy": "kullamagi",
+    "entry": 95.8,
+    "entry_label": "ниво на пробива",
+    "stop": 92.32,
+    "stop_source": "adr",
+    "stop_source_text": "стоп за оразмеряване (макс. 1×ADR)",
+    "stop_pct": 3.63,
+    "adr_pct": 3.63,
+    "stop_note": "ориентировъчен — реалният стоп е дъното на деня на влизане",
+    "regime_factor": 0.5,
+    "regime_note": null,
+    "warnings": [],
+    "expected_stop": 93.89,
+    "expected_stop_pct": 2.0,
+    "expected_stop_label": "очакван стоп (0.55×ADR)"
+   },
+   "note": "Входът е по opening range high в сесията, стопът — low of day; брифът дава нивата, не самия вход. Отделна стратегия — измерване, не препоръка.",
+   "company": "LivaNova PLC",
+   "earnings": {
+    "next_earnings": "2027-02-24"
+   },
+   "book_open": {
+    "since": "2026-11-30",
+    "price": 95.6,
+    "status": "open",
+    "filled": true,
+    "level0": 95.4,
+    "level0_date": "2026-11-24"
+   },
+   "novelty": {
+    "status": "в позиция",
+    "dist": 1.26,
+    "new": false,
+    "changed": true,
+    "first_seen": "2026-11-24",
+    "prev_status": "близо до вход",
+    "label": "от 24.11 — днес в позиция"
+   }
+  },
+  "2026-12-02": {
+   "ticker": "LIVN",
+   "peak_vs_52wh_pct": 0.0,
+   "ret6m_pct": 30.601383133347415,
+   "close": 95.7699966430664,
+   "trigger": 97.06999969482422,
+   "adr": 3.606111086243713,
+   "runup_pct": 34.09795767770745,
+   "peak": 99.37999725341797,
+   "base_days": 18,
+   "depth_pct": 11.02736962836065,
+   "tight": 0.7689919557691839,
+   "vol_ratio": 0.7135679851309752,
+   "lead": 0.9824175824175824,
+   "vs_sma10_pct": 2.4475264482263004,
+   "vs_sma20_pct": 4.1697220018393155,
+   "pct_to_trigger": 1.3574220500423673,
+   "signal_date": "2026-12-01",
+   "dist_adr": 0.38,
+   "expected_stop": 95.14,
+   "expected_risk_pct": 2.0,
+   "max_stop": 93.57,
+   "max_risk_pct": 3.6,
+   "levels": {
+    "strategy": "kullamagi",
+    "entry": 97.07,
+    "entry_label": "ниво на пробива",
+    "stop": 93.57,
+    "stop_source": "adr",
+    "stop_source_text": "стоп за оразмеряване (макс. 1×ADR)",
+    "stop_pct": 3.61,
+    "adr_pct": 3.61,
+    "stop_note": "ориентировъчен — реалният стоп е дъното на деня на влизане",
+    "regime_factor": 0.5,
+    "regime_note": null,
+    "warnings": [],
+    "expected_stop": 95.14,
+    "expected_stop_pct": 1.98,
+    "expected_stop_label": "очакван стоп (0.55×ADR)"
+   },
+   "note": "Входът е по opening range high в сесията, стопът — low of day; брифът дава нивата, не самия вход. Отделна стратегия — измерване, не препоръка.",
+   "company": "LIVN",
+   "earnings": {
+    "next_earnings": "2027-02-24"
+   },
+   "book_open": {
+    "since": "2026-11-30",
+    "price": 95.6,
+    "status": "open",
+    "filled": true,
+    "level0": 95.4,
+    "level0_date": "2026-11-24"
+   },
+   "novelty": {
+    "status": "в позиция",
+    "dist": 1.36,
+    "new": false,
+    "changed": false,
+    "first_seen": "2026-11-24",
+    "prev_status": "в позиция",
+    "label": null
+   }
+  }
+ },
+ "exits": {
+  "2026-10-12": {
+   "from": "2026-10-09",
+   "rows": []
+  },
+  "2026-10-13": {
+   "from": "2026-10-12",
+   "rows": [
+    {
+     "ticker": "FTNT",
+     "reason": "в скрийнъра, но извън 10-те карти (структурен стоп 13.0% > 10%)",
+     "yesterday": "структурен стоп 14.9% > 10%",
+     "kind": "limit"
+    }
+   ]
+  },
+  "2026-10-14": {
+   "from": "2026-10-13",
+   "rows": [
+    {
+     "ticker": "ANET",
+     "reason": "цената е 5.3% под pivot $216.07 (над допустимите 5%)",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "KEYS",
+     "reason": "цената е 5.1% под pivot $389.93 (над допустимите 5%)",
+     "yesterday": "структурен стоп 13.7% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "VLO",
+     "reason": "база с дълбочина 36.0% (над 35%)",
+     "yesterday": "структурен стоп 17.1% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-10-15": {
+   "from": "2026-10-14",
+   "rows": [
+    {
+     "ticker": "NTAP",
+     "reason": "RS линия 93.9% от 52-седмичния максимум < 94% (оставане по хистерезис; вход ≥ 97%)",
+     "yesterday": "структурен стоп 20.3% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "DDOG",
+     "reason": "RS линия 92.9% от 52-седмичния максимум < 94% (оставане по хистерезис; вход ≥ 97%)",
+     "yesterday": "структурен стоп 16.4% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "AMG",
+     "reason": "цената е 5.3% под pivot $392.92 (над допустимите 5%)",
+     "yesterday": "структурен стоп 10.3% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-10-16": {
+   "from": "2026-10-15",
+   "rows": [
+    {
+     "ticker": "FTNT",
+     "reason": "цената е 5.5% под pivot $192.41 (над допустимите 5%)",
+     "yesterday": "структурен стоп 12.8% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-10-19": {
+   "from": "2026-10-16",
+   "rows": [
+    {
+     "ticker": "ZBRA",
+     "reason": "цената е 5.6% под pivot $390.80 (над допустимите 5%)",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "HUM",
+     "reason": "цената е 9.5% под pivot $456.50 (над допустимите 5%)",
+     "yesterday": "структурен стоп 13.9% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "THC",
+     "reason": "цената е 5.6% под pivot $283.05 (над допустимите 5%)",
+     "yesterday": "структурен стоп 13.0% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-10-20": {
+   "from": "2026-10-19",
+   "rows": [
+    {
+     "ticker": "BBY",
+     "reason": "цената е 5.6% под pivot $96.53 (над допустимите 5%)",
+     "yesterday": "структурен стоп 14.2% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-10-21": {
+   "from": "2026-10-20",
+   "rows": []
+  },
+  "2026-10-22": {
+   "from": "2026-10-21",
+   "rows": [
+    {
+     "ticker": "EBAY",
+     "reason": "в скрийнъра, но извън 10-те карти (структурен стоп 15.7% > 10%)",
+     "yesterday": "структурен стоп 14.5% > 10%",
+     "kind": "limit"
+    }
+   ]
+  },
+  "2026-10-23": {
+   "from": "2026-10-22",
+   "rows": [
+    {
+     "ticker": "PSX",
+     "reason": "в скрийнъра, но извън 10-те карти (структурен стоп 14.8% > 10%)",
+     "yesterday": "структурен стоп 15.9% > 10%",
+     "kind": "limit"
+    },
+    {
+     "ticker": "BBY",
+     "reason": "в скрийнъра, но извън 10-те карти (структурен стоп 17.1% > 10%)",
+     "yesterday": "структурен стоп 14.2% > 10%",
+     "kind": "limit"
+    }
+   ]
+  },
+  "2026-10-26": {
+   "from": "2026-10-23",
+   "rows": []
+  },
+  "2026-10-27": {
+   "from": "2026-10-26",
+   "rows": [
+    {
+     "ticker": "ROKU",
+     "reason": "в скрийнъра, но извън 10-те карти (сделка — цената следва условията, не е сетъп)",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "limit"
+    },
+    {
+     "ticker": "EBAY",
+     "reason": "RS rating 67 < 70",
+     "yesterday": "структурен стоп 16.8% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-10-28": {
+   "from": "2026-10-27",
+   "rows": [
+    {
+     "ticker": "LLY",
+     "reason": "в скрийнъра, но извън 10-те карти (структурен стоп 14.6% > 10%)",
+     "yesterday": "структурен стоп 13.4% > 10%",
+     "kind": "limit"
+    },
+    {
+     "ticker": "BBY",
+     "reason": "в скрийнъра, но извън 10-те карти (структурен стоп 15.9% > 10%)",
+     "yesterday": "структурен стоп 15.4% > 10%",
+     "kind": "limit"
+    }
+   ]
+  },
+  "2026-10-29": {
+   "from": "2026-10-28",
+   "rows": [
+    {
+     "ticker": "PR",
+     "reason": "в скрийнъра, но извън 10-те карти (структурен стоп 12.5% > 10%)",
+     "yesterday": "структурен стоп 14.7% > 10%",
+     "kind": "limit"
+    }
+   ]
+  },
+  "2026-10-30": {
+   "from": "2026-10-29",
+   "rows": [
+    {
+     "ticker": "URI",
+     "reason": "в скрийнъра, но извън 10-те карти (структурен стоп 16.9% > 10%)",
+     "yesterday": "структурен стоп 15.6% > 10%",
+     "kind": "limit"
+    },
+    {
+     "ticker": "AMGN",
+     "reason": "в скрийнъра, но извън 10-те карти (структурен стоп 13.2% > 10%)",
+     "yesterday": "структурен стоп 12.3% > 10%",
+     "kind": "limit"
+    }
+   ]
+  },
+  "2026-11-02": {
+   "from": "2026-10-30",
+   "rows": [
+    {
+     "ticker": "ZBRA",
+     "reason": "trend template: цената е под 50DMA",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-03": {
+   "from": "2026-11-02",
+   "rows": [
+    {
+     "ticker": "AMG",
+     "reason": "trend template: цената е под 50DMA",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "OVV",
+     "reason": "RS линия 92.1% от 52-седмичния максимум < 94% (оставане по хистерезис; вход ≥ 97%)",
+     "yesterday": "структурен стоп 12.1% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "PR",
+     "reason": "цената е 5.4% под pivot $25.96 (над допустимите 5%)",
+     "yesterday": "структурен стоп 11.7% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "THC",
+     "reason": "цената е 5.0% под pivot $283.05 (над допустимите 5%)",
+     "yesterday": "структурен стоп 10.6% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "CVLT",
+     "reason": "RS линия 93.6% от 52-седмичния максимум < 94% (оставане по хистерезис; вход ≥ 97%)",
+     "yesterday": "структурен стоп 15.6% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "CROX",
+     "reason": "техническите филтри са преминати; извън първите 60 за проверка на фундаментите (CANSLIM)",
+     "yesterday": "структурен стоп 24.8% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-04": {
+   "from": "2026-11-03",
+   "rows": [
+    {
+     "ticker": "AAPL",
+     "reason": "trend template: цената е под 50DMA",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "BBY",
+     "reason": "цената е 6.7% под pivot $100.58 (над допустимите 5%)",
+     "yesterday": "структурен стоп 14.5% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-05": {
+   "from": "2026-11-04",
+   "rows": [
+    {
+     "ticker": "URI",
+     "reason": "RS линия 93.8% от 52-седмичния максимум < 94% (оставане по хистерезис; вход ≥ 97%)",
+     "yesterday": "структурен стоп 15.6% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "LLY",
+     "reason": "техническите филтри са преминати; извън първите 60 за проверка на фундаментите (CANSLIM)",
+     "yesterday": "структурен стоп 17.5% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "CROX",
+     "reason": "техническите филтри са преминати; извън първите 60 за проверка на фундаментите (CANSLIM)",
+     "yesterday": "структурен стоп 25.4% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-06": {
+   "from": "2026-11-05",
+   "rows": [
+    {
+     "ticker": "WST",
+     "reason": "цената е 10.4% под pivot $438.27 (над допустимите 5%)",
+     "yesterday": "потвърден пробив",
+     "kind": "screener"
+    },
+    {
+     "ticker": "EXPD",
+     "reason": "trend template: цената е под 50DMA",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "RS",
+     "reason": "цената е 6.1% под pivot $440.95 (над допустимите 5%)",
+     "yesterday": "структурен стоп 10.7% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "AIZ",
+     "reason": "техническите филтри са преминати; CANSLIM: нетна печалба г/г +4% (Yahoo), приходи +9%, ROE 18% — 1 от 3 критерия (нужни 2)",
+     "yesterday": "структурен стоп 10.6% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "PFG",
+     "reason": "цената е 6.9% под pivot $121.18 (над допустимите 5%)",
+     "yesterday": "структурен стоп 13.2% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "NUE",
+     "reason": "trend template: цената е под 50DMA",
+     "yesterday": "структурен стоп 12.2% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "AMGN",
+     "reason": "техническите филтри са преминати; CANSLIM: нетна печалба г/г +20% (Yahoo), приходи +8%, ROE 78% — 1 от 3 критерия (нужни 2)",
+     "yesterday": "структурен стоп 12.1% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-09": {
+   "from": "2026-11-06",
+   "rows": [
+    {
+     "ticker": "WSM",
+     "reason": "техническите филтри са преминати; извън първите 60 за проверка на фундаментите (CANSLIM)",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "MNST",
+     "reason": "RS линия 93.3% от 52-седмичния максимум < 94% (оставане по хистерезис; вход ≥ 97%)",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "WELL",
+     "reason": "техническите филтри са преминати; извън първите 60 за проверка на фундаментите (CANSLIM)",
+     "yesterday": "структурен стоп 12.2% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "LLY",
+     "reason": "цената е 6.6% под pivot $1449.68 (над допустимите 5%)",
+     "yesterday": "структурен стоп 12.9% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-10": {
+   "from": "2026-11-09",
+   "rows": [
+    {
+     "ticker": "NDAQ",
+     "reason": "техническите филтри са преминати; извън първите 60 за проверка на фундаментите (CANSLIM)",
+     "yesterday": "структурен стоп 14.7% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-11": {
+   "from": "2026-11-10",
+   "rows": [
+    {
+     "ticker": "TGT",
+     "reason": "цената е 5.3% под pivot $170.75 (над допустимите 5%)",
+     "yesterday": "структурен стоп 15.7% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "AMG",
+     "reason": "техническите филтри са преминати; CANSLIM: нетна печалба г/г -18% (Yahoo), приходи +13%, ROE 24% — 1 от 3 критерия (нужни 2), нетната печалба спада",
+     "yesterday": "структурен стоп 13.9% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "TREX",
+     "reason": "RS линия 93.0% от 52-седмичния максимум < 94% (оставане по хистерезис; вход ≥ 97%)",
+     "yesterday": "структурен стоп 20.8% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-12": {
+   "from": "2026-11-11",
+   "rows": [
+    {
+     "ticker": "ABNB",
+     "reason": "RS линия 92.3% от 52-седмичния максимум < 94% (оставане по хистерезис; вход ≥ 97%)",
+     "yesterday": "структурен стоп 16.0% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-13": {
+   "from": "2026-11-12",
+   "rows": [
+    {
+     "ticker": "WSM",
+     "reason": "RS линия 93.7% от 52-седмичния максимум < 94% (оставане по хистерезис; вход ≥ 97%)",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "ELF",
+     "reason": "цената е 7.8% под pivot $123.13 (над допустимите 5%)",
+     "yesterday": "структурен стоп 12.3% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "KDP",
+     "reason": "RS линия 92.9% от 52-седмичния максимум < 94% (оставане по хистерезис; вход ≥ 97%)",
+     "yesterday": "структурен стоп 11.3% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-16": {
+   "from": "2026-11-13",
+   "rows": [
+    {
+     "ticker": "CVLT",
+     "reason": "trend template: цената е под 50DMA",
+     "yesterday": "структурен стоп 12.7% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "THC",
+     "reason": "цената е 5.1% под pivot $301.44 (над допустимите 5%)",
+     "yesterday": "структурен стоп 16.1% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "ANET",
+     "reason": "RS линия 93.9% от 52-седмичния максимум < 94% (оставане по хистерезис; вход ≥ 97%)",
+     "yesterday": "структурен стоп 27.9% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-17": {
+   "from": "2026-11-16",
+   "rows": [
+    {
+     "ticker": "ELF",
+     "reason": "цената е 5.8% под pivot $123.13 (над допустимите 5%)",
+     "yesterday": "структурен стоп 15.3% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-18": {
+   "from": "2026-11-17",
+   "rows": [
+    {
+     "ticker": "NDAQ",
+     "reason": "цената е 5.7% под pivot $111.45 (над допустимите 5%)",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "AJG",
+     "reason": "RS rating 65 < 70",
+     "yesterday": "структурен стоп 14.0% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "BBY",
+     "reason": "цената е 7.9% под pivot $106.83 (над допустимите 5%)",
+     "yesterday": "структурен стоп 13.7% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "THC",
+     "reason": "цената е 6.4% под pivot $301.44 (над допустимите 5%)",
+     "yesterday": "структурен стоп 16.1% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "CPAY",
+     "reason": "цената е 5.7% под pivot $479.53 (над допустимите 5%)",
+     "yesterday": "структурен стоп 19.3% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "SN",
+     "reason": "цената е 5.4% под pivot $232.76 (над допустимите 5%)",
+     "yesterday": "структурен стоп 17.6% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "WST",
+     "reason": "цената е 5.5% под pivot $438.27 (над допустимите 5%)",
+     "yesterday": "структурен стоп 12.6% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "EQH",
+     "reason": "цената е 5.0% под pivot $56.83 (над допустимите 5%)",
+     "yesterday": "сделка — цената следва условията, не е сетъп",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-19": {
+   "from": "2026-11-18",
+   "rows": [
+    {
+     "ticker": "MET",
+     "reason": "цената е 6.5% под pivot $106.72 (над допустимите 5%)",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "WELL",
+     "reason": "RS rating 66 < 70",
+     "yesterday": "структурен стоп 13.5% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "BTSG",
+     "reason": "цената е 7.1% под pivot $73.53 (над допустимите 5%)",
+     "yesterday": "структурен стоп 20.4% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "MORN",
+     "reason": "RS rating 67 < 70",
+     "yesterday": "структурен стоп 15.3% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "CRBG",
+     "reason": "trend template: цената е под 50DMA",
+     "yesterday": "сделка — цената следва условията, не е сетъп",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-20": {
+   "from": "2026-11-19",
+   "rows": [
+    {
+     "ticker": "CSX",
+     "reason": "цената е 5.5% под pivot $52.90 (над допустимите 5%)",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "LLY",
+     "reason": "цената е 7.5% под pivot $1460.00 (над допустимите 5%)",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "SN",
+     "reason": "цената е 6.9% под pivot $232.76 (над допустимите 5%)",
+     "yesterday": "структурен стоп 16.0% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "CBOE",
+     "reason": "цената е 5.5% под pivot $378.35 (над допустимите 5%)",
+     "yesterday": "структурен стоп 17.4% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "USFD",
+     "reason": "цената е 5.1% под pivot $112.57 (над допустимите 5%)",
+     "yesterday": "структурен стоп 11.2% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "GWW",
+     "reason": "цената е 6.4% под pivot $1521.41 (над допустимите 5%)",
+     "yesterday": "структурен стоп 12.3% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-23": {
+   "from": "2026-11-20",
+   "rows": [
+    {
+     "ticker": "CROX",
+     "reason": "цената е 5.8% под pivot $164.13 (над допустимите 5%)",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-24": {
+   "from": "2026-11-23",
+   "rows": [
+    {
+     "ticker": "RGA",
+     "reason": "техническите филтри са преминати; фундаментите (Yahoo .info) не се изтеглиха днес — празен отговор; CANSLIM не е проверен",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "TGT",
+     "reason": "техническите филтри са преминати; фундаментите (Yahoo .info) не се изтеглиха днес — празен отговор; CANSLIM не е проверен",
+     "yesterday": "структурен стоп 11.8% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "USFD",
+     "reason": "техническите филтри са преминати; фундаментите (Yahoo .info) не се изтеглиха днес — празен отговор; CANSLIM не е проверен",
+     "yesterday": "структурен стоп 11.2% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-25": {
+   "from": "2026-11-24",
+   "rows": []
+  },
+  "2026-11-27": {
+   "from": "2026-11-25",
+   "rows": [
+    {
+     "ticker": "NDAQ",
+     "reason": "RS rating 68 < 70",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "DLTR",
+     "reason": "техническите филтри са преминати; CANSLIM: нетна печалба г/г -5% (Yahoo), приходи +7%, ROE 46% — 1 от 3 критерия (нужни 2), нетната печалба спада",
+     "yesterday": "структурен стоп 16.2% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "CBOE",
+     "reason": "цената е 7.4% под pivot $379.76 (над допустимите 5%)",
+     "yesterday": "структурен стоп 12.3% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "LLY",
+     "reason": "цената е 5.6% под pivot $1475.25 (над допустимите 5%)",
+     "yesterday": "структурен стоп 10.5% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-11-30": {
+   "from": "2026-11-27",
+   "rows": [
+    {
+     "ticker": "WMG",
+     "reason": "RS линия 93.8% от 52-седмичния максимум < 94% (оставане по хистерезис; вход ≥ 97%)",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-12-01": {
+   "from": "2026-11-30",
+   "rows": [
+    {
+     "ticker": "AFG",
+     "reason": "trend template: цената не е поне 30% над 52-седмичния минимум",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "CPAY",
+     "reason": "цената е 5.5% под pivot $479.53 (над допустимите 5%)",
+     "yesterday": "структурен стоп 11.6% > 10%",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-12-02": {
+   "from": "2026-12-01",
+   "rows": [
+    {
+     "ticker": "AJG",
+     "reason": "RS линия 93.4% от 52-седмичния максимум < 94% (оставане по хистерезис; вход ≥ 97%)",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "CROX",
+     "reason": "база с дълбочина 35.1% (над 35%)",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-12-03": {
+   "from": "2026-12-02",
+   "rows": [
+    {
+     "ticker": "SN",
+     "reason": "база с дълбочина 37.3% (над 35%)",
+     "yesterday": "структурен стоп 12.8% > 10%",
+     "kind": "screener"
+    },
+    {
+     "ticker": "CRBG",
+     "reason": "RS rating 65 < 70",
+     "yesterday": "сделка — цената следва условията, не е сетъп",
+     "kind": "screener"
+    },
+    {
+     "ticker": "EQH",
+     "reason": "RS rating 67 < 70",
+     "yesterday": "сделка — цената следва условията, не е сетъп",
+     "kind": "screener"
+    }
+   ]
+  },
+  "2026-12-04": {
+   "from": "2026-12-03",
+   "rows": [
+    {
+     "ticker": "RGA",
+     "reason": "RS линия 93.4% от 52-седмичния максимум < 94% (оставане по хистерезис; вход ≥ 97%)",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "LLY",
+     "reason": "цената е 5.7% под pivot $1475.25 (над допустимите 5%)",
+     "yesterday": "под pivot — чака buy-stop",
+     "kind": "screener"
+    },
+    {
+     "ticker": "ANF",
+     "reason": "RS линия 93.0% от 52-седмичния максимум < 94% (оставане по хистерезис; вход ≥ 97%)",
+     "yesterday": "структурен стоп 27.9% > 10%",
+     "kind": "screener"
+    }
+   ]
+  }
+ },
+ "book_records": [
+  {
+   "ticker": "EXPD",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-10-09",
+   "fill_date": "2026-10-09",
+   "fill_price": 194.59,
+   "status": "open",
+   "resolution_date": null,
+   "stop_loss": 181.53
+  },
+  {
+   "ticker": "ANET",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-10-09",
+   "fill_date": "2026-10-09",
+   "fill_price": 215.38,
+   "status": "stopped",
+   "resolution_date": "2026-10-13",
+   "stop_loss": 197.7
+  },
+  {
+   "ticker": "EXPD",
+   "category": null,
+   "method": "v2",
+   "entry_date": "2026-10-16",
+   "fill_date": "2026-10-16",
+   "fill_price": 199.77,
+   "status": "open",
+   "resolution_date": null,
+   "stop_loss": 182.75
+  },
+  {
+   "ticker": "AAPL",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-10-19",
+   "fill_date": "2026-10-19",
+   "fill_price": 345.34,
+   "status": "open",
+   "resolution_date": null,
+   "stop_loss": 322.55
+  },
+  {
+   "ticker": "AMG",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-10-20",
+   "fill_date": "2026-10-21",
+   "fill_price": 395.0,
+   "status": "stopped",
+   "resolution_date": "2026-11-04",
+   "stop_loss": 363.4
+  },
+  {
+   "ticker": "ROKU",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-10-20",
+   "fill_date": "2026-10-22",
+   "fill_price": 159.89,
+   "status": "deal_closed",
+   "resolution_date": "2026-11-06",
+   "stop_loss": 148.53
+  },
+  {
+   "ticker": "ZBRA",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-10-21",
+   "fill_date": "2026-10-21",
+   "fill_price": 390.8,
+   "status": "stopped",
+   "resolution_date": "2026-10-30",
+   "stop_loss": 362.1
+  },
+  {
+   "ticker": "RS",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-10-23",
+   "fill_date": "2026-10-27",
+   "fill_price": 433.02,
+   "status": "stopped",
+   "resolution_date": "2026-11-20",
+   "stop_loss": 398.38
+  },
+  {
+   "ticker": "WSM",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-10-27",
+   "fill_date": "2026-10-29",
+   "fill_price": 255.33,
+   "status": "stopped",
+   "resolution_date": "2026-11-19",
+   "stop_loss": 234.9
+  },
+  {
+   "ticker": "WST",
+   "category": null,
+   "method": "v2",
+   "entry_date": "2026-11-04",
+   "fill_date": "2026-11-04",
+   "fill_price": 416.46,
+   "status": "stopped",
+   "resolution_date": "2026-11-25",
+   "stop_loss": 374.43
+  },
+  {
+   "ticker": "RGA",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-11-09",
+   "fill_date": "2026-11-10",
+   "fill_price": 272.44,
+   "status": "open",
+   "resolution_date": null,
+   "stop_loss": 255.73
+  },
+  {
+   "ticker": "KDP",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-11-10",
+   "fill_date": "2026-11-10",
+   "fill_price": 37.38,
+   "status": "stopped",
+   "resolution_date": "2026-11-19",
+   "stop_loss": 34.39
+  },
+  {
+   "ticker": "MET",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-11-12",
+   "fill_date": "2026-11-12",
+   "fill_price": 103.65,
+   "status": "stopped",
+   "resolution_date": "2026-11-20",
+   "stop_loss": 96.68
+  },
+  {
+   "ticker": "CROX",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-11-20",
+   "fill_date": "2026-11-27",
+   "fill_price": 161.88,
+   "status": "open",
+   "resolution_date": null,
+   "stop_loss": 148.93
+  },
+  {
+   "ticker": "WMG",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-11-23",
+   "fill_date": "2026-11-23",
+   "fill_price": 33.24,
+   "status": "open",
+   "resolution_date": null,
+   "stop_loss": 30.58
+  },
+  {
+   "ticker": "SN",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-11-25",
+   "fill_date": "2026-11-25",
+   "fill_price": 232.76,
+   "status": "open",
+   "resolution_date": null,
+   "stop_loss": 214.14
+  },
+  {
+   "ticker": "USFD",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-11-25",
+   "fill_date": "2026-11-27",
+   "fill_price": 112.57,
+   "status": "open",
+   "resolution_date": null,
+   "stop_loss": 103.56
+  },
+  {
+   "ticker": "NDAQ",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-11-25",
+   "fill_date": "2026-12-01",
+   "fill_price": 111.45,
+   "status": "open",
+   "resolution_date": null,
+   "stop_loss": 102.53
+  },
+  {
+   "ticker": "CSX",
+   "category": "buystop",
+   "method": "v2",
+   "entry_date": "2026-11-27",
+   "fill_date": "2026-12-02",
+   "fill_price": 52.9,
+   "status": "open",
+   "resolution_date": null,
+   "stop_loss": 48.67
+  },
+  {
+   "ticker": "OMC",
+   "category": null,
+   "method": "v2",
+   "entry_date": "2026-12-01",
+   "fill_date": "2026-12-01",
+   "fill_price": 89.79,
+   "status": "open",
+   "resolution_date": null,
+   "stop_loss": 83.63
+  }
+ ],
+ "qm_record_LIVN": {
+  "method": "v2",
+  "category": "qm_breakout",
+  "ticker": "LIVN",
+  "entry_date": "2026-11-24",
+  "status": "open",
+  "regime": "Cash",
+  "regime_rule": "2026-11-18",
+  "entry_rule": "first_bar_wait",
+  "nasdaq": {
+   "date": "2026-11-23",
+   "close": 651.03,
+   "sma10": 661.59,
+   "sma20": 675.47,
+   "above10": false,
+   "above20": false
+  },
+  "buy_stop": 95.4,
+  "adr": 3.79,
+  "signal_price": 95.08000183105469,
+  "entry_price": 95.6,
+  "signal_date": "2026-11-23",
+  "expected_stop": 93.41,
+  "max_stop": 91.78,
+  "base_days": 13,
+  "runup_pct": 34.09795767770745,
+  "tight": 0.955303954870704,
+  "window_sessions": 4,
+  "valid_through": "2026-11-30",
+  "resolution_date": null,
+  "discovered_date": "2026-11-25",
+  "spy_return_pct": 1.0,
+  "alpha_pct": 0.55,
+  "fill_date": "2026-11-30",
+  "fill_price": 95.6,
+  "stop_loss": 93.48,
+  "risk_per_share": 2.12,
+  "target1_hit_date": null,
+  "partial_price": null,
+  "partial_fraction": 0.0,
+  "trail_ma": 20,
+  "exit_date": null,
+  "exit_price": null,
+  "R": null,
+  "R_pess": 0.7,
+  "realized_r": null,
+  "realized_r_pess": null,
+  "current_r": 0.7,
+  "return_pct": 1.55,
+  "return_pct_pess": 1.55,
+  "last_close": 97.08,
+  "last_close_date": "2026-12-03",
+  "how": null,
+  "r_risk": 2.12,
+  "r_floored": false,
+  "r_basis": "5m",
+  "hy_oas": {
+   "value": 3.76,
+   "as_of": "2026-11-20",
+   "chg_bp": 38,
+   "percentile": 96.4,
+   "chg_pct": 92.1
+  },
+  "pre_reaction_checked": "2026-11-24",
+  "market_gap": {
+   "date": "2026-11-23",
+   "qqq": 7.81,
+   "spy": 5.0,
+   "rule": "open"
+  },
+  "r_method": "floor_adr",
+  "buy_stop_today": 95.4,
+  "needs_manual_review": null,
+  "fill_window_day": "2026-11-30",
+  "event_checked": "2026-12-02"
+ }
+}
