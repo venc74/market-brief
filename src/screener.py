@@ -263,11 +263,14 @@ def explain_exclusion(sym: str, df: pd.DataFrame, spy: pd.Series, rs_scores: dic
         ma150 = close.rolling(config.WEINSTEIN_MA_WEEKS * 5).mean(); ma50 = close.rolling(50).mean(); ma200 = close.rolling(200).mean()
         tt = trend_template_checks(price, float(ma50.iloc[-1]), float(ma150.iloc[-1]), float(ma200.iloc[-1]),
                                    ma150_prev=float(ma150.iloc[-21]), ma200_prev=float(ma200.iloc[-1 - config.TT_MA200_RISING_BARS]),
-                                   high52=float(high.iloc[-252:].max()), low52=float(df["Low"].iloc[-252:].min()))
+                                   high52=float(high.iloc[-252:].max()), low52=float(df["Low"].iloc[-252:].min()), held=held)
         required = list(tt) if config.TREND_TEMPLATE_ENABLED else ["stage2_price_above_ma150", "stage2_ma150_rising"]
         failed = [k for k in required if not tt[k]]
         if failed:
-            return "trend template: " + "; ".join(_TT_TEXT[k] for k in failed)
+            lo = float(df["Low"].iloc[-252:].min())
+            txt = {**_TT_TEXT, "above_52w_low": (f"цената е {(price / lo - 1) * 100:.1f}% над 52-седмичния минимум < {low52_limit(held):g}%"     # 04.12.2026 (Б7): с числото
+                                                 + (f" (оставане по хистерезис; вход ≥ {config.TT_MIN_ABOVE_52W_LOW_PCT:g}%)" if held and config.TT_BASE_HYSTERESIS else ""))}
+            return "trend template: " + "; ".join(txt[k] for k in failed)
         rs = (close / spy.reindex(close.index).ffill()).dropna().iloc[-252:]
         now, top = float(rs.iloc[-1]), float(rs.max())
         limit = RS_LINE_STAY if held else RS_LINE_NEAR_HIGH
@@ -280,8 +283,9 @@ def explain_exclusion(sym: str, df: pd.DataFrame, spy: pd.Series, rs_scores: dic
             return f"цената е {abs(pct):.1f}% под pivot ${pivot:.2f} (над допустимите {config.MAX_PCT_BELOW_PIVOT:g}%)"
         base_high = float(high.iloc[-config.PIVOT_BASE_BARS:].max()); base_low = float(close.iloc[-config.PIVOT_BASE_BARS:].min())
         depth = (base_high - base_low) / base_high * 100
-        if depth > 35:
-            return f"база с дълбочина {depth:.1f}% (над 35%)"
+        if depth > depth_limit(held):                                         # 04.12.2026 (Б7): тикър от предишния списък — до BASE_DEPTH_STAY_PCT
+            return (f"база с дълбочина {depth:.1f}% (над {depth_limit(held):g}%"
+                    + (f"; оставане по хистерезис; вход ≤ {config.BASE_DEPTH_MAX_PCT:g}%)" if held and config.TT_BASE_HYSTERESIS else ")"))
         if rs_scores and config.TREND_TEMPLATE_ENABLED and len(rs_scores) >= config.RS_RATING_MIN_UNIVERSE:
             own = rs_score(close)
             if own is not None:
@@ -458,7 +462,7 @@ def technical_screen(universe: list[str], batch_size: int = 100, held: set[str] 
 
 def trend_template_checks(price: float, ma50: float, ma150: float, ma200: float, *,
                           ma150_prev: float, ma200_prev: float,
-                          high52: float, low52: float) -> dict[str, bool]:
+                          high52: float, low52: float, held: bool = False) -> dict[str, bool]:
     """
     Пакет 1, т.9 (2026-10-03): Weinstein Stage 2 + Minervini trend template — чиста функция
     върху числа. Първите две проверки са старата Stage 2 (цена над покачваща се 30-седмична
@@ -473,9 +477,19 @@ def trend_template_checks(price: float, ma50: float, ma150: float, ma200: float,
         "ma200_rising": ma200 > ma200_prev,
         "ma50_above_ma150_ma200": ma50 > ma150 and ma50 > ma200,
         "price_above_ma50": price > ma50,
-        "above_52w_low": price >= low52 * (1 + config.TT_MIN_ABOVE_52W_LOW_PCT / 100),
+        "above_52w_low": price >= low52 * (1 + low52_limit(held) / 100),        # 04.12.2026 (Б7): тикър от предишния списък (held) — до TT_STAY_ABOVE_52W_LOW_PCT
         "near_52w_high": price >= high52 * (1 - config.TT_MAX_BELOW_52W_HIGH_PCT / 100),
     }
+
+
+def low52_limit(held: bool = False) -> float:
+    """04.12.2026 (Б7): прагът „X% над 52-седмичното дъно“ — за вход 30%, за тикър от предишния технически списък (held) — TT_STAY_ABOVE_52W_LOW_PCT."""
+    return config.TT_STAY_ABOVE_52W_LOW_PCT if (held and config.TT_BASE_HYSTERESIS) else config.TT_MIN_ABOVE_52W_LOW_PCT
+
+
+def depth_limit(held: bool = False) -> float:
+    """04.12.2026 (Б7): най-дълбоката база — за вход BASE_DEPTH_MAX_PCT (35%), за тикър от предишния технически списък (held) — BASE_DEPTH_STAY_PCT."""
+    return config.BASE_DEPTH_STAY_PCT if (held and config.TT_BASE_HYSTERESIS) else config.BASE_DEPTH_MAX_PCT
 
 
 def rs_score(close: pd.Series) -> float | None:
@@ -566,7 +580,7 @@ def _evaluate_technicals(sym: str, df: pd.DataFrame, spy: pd.Series, held: bool 
         price, float(ma50_s.iloc[-1]), float(ma150.iloc[-1]), float(ma200_s.iloc[-1]),
         ma150_prev=float(ma150.iloc[-21]),
         ma200_prev=float(ma200_s.iloc[-1 - config.TT_MA200_RISING_BARS]),
-        high52=high52, low52=low52)
+        high52=high52, low52=low52, held=held)
     required = list(tt) if config.TREND_TEMPLATE_ENABLED else [
         "stage2_price_above_ma150", "stage2_ma150_rising"]      # изключен шаблон = само старата Stage 2
     if not all(tt[k] for k in required):
@@ -600,8 +614,10 @@ def _evaluate_technicals(sym: str, df: pd.DataFrame, spy: pd.Series, held: bool 
     base_high = float(high.iloc[-config.PIVOT_BASE_BARS:].max())
     base_low = float(close.iloc[-config.PIVOT_BASE_BARS:].min())
     depth = (base_high - base_low) / base_high * 100
-    if depth > 35:                                      # счупена структура
+    if depth > depth_limit(held):                       # счупена структура; 04.12.2026 (Б7): тикър от предишния списък — до BASE_DEPTH_STAY_PCT
         return None
+    depth_held = depth > config.BASE_DEPTH_MAX_PCT              # допуснат САМО заради хистерезиса (CROX 02.12: 35.1%)
+    low_held = bool(config.TREND_TEMPLATE_ENABLED and price < low52 * (1 + config.TT_MIN_ABOVE_52W_LOW_PCT / 100))   # под 30% над дъното — само заради хистерезиса
     # 2026-10-03 (пакет 4а т.6): кодът мери САМО дълбочина (връх − най-ниско затваряне за 13 седмици),
     # не разпознава форма — затова етикетът е честното "база X% дълбочина", не "cup with handle"/
     # "flat base" (прагове 15/30 нямаха връзка с реалната формация).
@@ -629,6 +645,7 @@ def _evaluate_technicals(sym: str, df: pd.DataFrame, spy: pd.Series, held: bool 
         "weinstein_stage": 2,
         "rs_status": rs_status,
         "rs_line_pct": round(rs_now / rs_max * 100, 1), "rs_held": rs_held,
+        "low52_held": low_held, "depth_held": depth_held,                      # 04.12.2026 (Б7): задържан по хистерезиса на дъното / на базата
         "ma50": round(ma50, 2), "ma200": round(ma200, 2),
         "above_ma50": price > ma50, "above_ma200": price > ma200,
         "avg_volume_50d": int(avg_vol_50), "last_volume": int(last_vol),

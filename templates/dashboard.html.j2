@@ -1260,12 +1260,12 @@
       </div>
       <div class="block">
         <h3>Техническа картина</h3>
-        <div class="kv"><span>База (13 седмици)</span><b>{{ st.base_type }}</b></div>
+        <div class="kv"><span>База (13 седмици)</span><b>{{ st.base_type }}{% if st.depth_held %} <span title="Нов тикър влиза при база до {{ '%g'|format(base_depth_max) }}%, а такъв от предишния технически списък остава до {{ '%g'|format(base_depth_stay) }}% (хистерезис, 04.12) — по-малко мигане на списъка" style="font-weight:400;color:var(--yellow)">· задържан (вход ≤ {{ '%g'|format(base_depth_max) }}%)</span>{% endif %}</b></div>
         <div class="kv"><span>Weinstein Stage</span><b>{{ st.weinstein_stage }}</b></div>
         <div class="kv"><span>RS Line</span><b>{{ "нов максимум" if st.rs_status == "new_high" else "близо до максимум" }}{% if st.rs_held %} <span title="Влиза от 97% от 52-седмичния максимум на RS линията и остава до 94% (хистерезис, 09.10) — по-малко мигане на списъка" style="font-weight:400;color:var(--yellow)">· {{ "%.1f"|format(st.rs_line_pct) }}% от макс. (задържан)</span>{% endif %}</b></div>
         {# FIX 2026-10-03 (пакет 1, т.9): RS rating = перцентил на претеглената 12-месечна доходност в универса #}
         {% if st.rs_rating is not none and st.rs_rating is defined %}<div class="kv"><span>RS rating (перцентил)</span><b>{{ st.rs_rating }}</b></div>{% endif %}
-        {% if st.pct_above_52w_low is defined %}<div class="kv"><span>52-седмичен диапазон</span><b>+{{ st.pct_above_52w_low }}% над дъното · −{{ st.pct_below_52w_high }}% под върха</b></div>{% endif %}
+        {% if st.pct_above_52w_low is defined %}<div class="kv"><span>52-седмичен диапазон</span><b>+{{ st.pct_above_52w_low }}% над дъното · −{{ st.pct_below_52w_high }}% под върха{% if st.low52_held %} <span title="Нов тикър влиза от {{ '%g'|format(low52_min) }}% над 52-седмичното дъно, а такъв от предишния технически списък остава до {{ '%g'|format(low52_stay) }}% (хистерезис, 04.12)" style="font-weight:400;color:var(--yellow)">· задържан (вход ≥ {{ '%g'|format(low52_min) }}%)</span>{% endif %}</b></div>{% endif %}
         <div class="kv"><span>50DMA / 200DMA</span><b>${{ st.ma50 }} / ${{ st.ma200 }}</b></div>
         {# 22.10.2026 (етап 4): „пробивен“ само над pivot — флагът е само обем ≥ 1.5× (ROKU 22.10: 3.5x при −1.32% под pivot) #}
         <div class="kv"><span>Обем (vs 50d avg)</span><b>{{ st.volume_ratio }}x{% if st.breakout_volume %}{{ " ✓ пробивен" if (st.pct_from_pivot or 0) >= 0 else " · над 1.5× средния, без пробив (под pivot)" }}{% endif %}</b></div>

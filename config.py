@@ -179,6 +179,16 @@ TREND_TEMPLATE_ENABLED = os.getenv("TREND_TEMPLATE_ENABLED", "1") == "1"
 TT_MA200_RISING_BARS = int(os.getenv("TT_MA200_RISING_BARS", 21))
 TT_MIN_ABOVE_52W_LOW_PCT = float(os.getenv("TT_MIN_ABOVE_52W_LOW_PCT", 30.0))
 TT_MAX_BELOW_52W_HIGH_PCT = float(os.getenv("TT_MAX_BELOW_52W_HIGH_PCT", 25.0))
+# 04.12.2026 (пакет 30.11–04.12, Б7): ХИСТЕРЕЗИС и за „поне 30% над 52-седмичното дъно“ и за дълбочината на базата — по модела на RS линията (09.10): тикър от предишния технически
+# списък (същото състояние — data/screener_rs_state.json, RS_LINE_STATE_FILE) остава до *_STAY; нов влиза само от прага за вход. AFG влизаше и излизаше около 30%, CROX отпадна на 02.12 при
+# 35.1% срещу 35% (в позиция от 27.11). Без RS_LINE_HYSTERESIS състоянието не се чете — и тези прагове са единни. TT_BASE_HYSTERESIS=0 връща единните прагове.
+# Измерено на 05.12 върху РЕАЛНИ дневни данни (Yahoo) на 918-те тикъра за 122 сесии (12.06–04.12.2026), технически списък ден по ден (_evaluate_technicals + RS rating, held = вчерашният):
+# излизания заради базата 34 → 22 (връщане до 5 сесии 6 → 2), заради дъното 17 → 4 (5 → 1); общо връщане до 5 сесии 227 → 223 — мигането идва главно от „над 5% под pivot“ (133 от 227).
+# Задържаните по базата: +20 сесии −0.24% (68 дни) срещу −1.35% за целия списък; при оставане до 38% / 40% — −2.67% / −4.85% (по-дълбоките бази влошават) → 37%; дъното 25% / 27% — без разлика.
+TT_BASE_HYSTERESIS = os.getenv("TT_BASE_HYSTERESIS", "1") == "1"
+TT_STAY_ABOVE_52W_LOW_PCT = float(os.getenv("TT_STAY_ABOVE_52W_LOW_PCT", 27.0))
+BASE_DEPTH_MAX_PCT = float(os.getenv("BASE_DEPTH_MAX_PCT", 35.0))           # до 04.12 — числото 35 в screener.py (два пъти)
+BASE_DEPTH_STAY_PCT = float(os.getenv("BASE_DEPTH_STAY_PCT", 37.0))
 RS_RATING_MIN = float(os.getenv("RS_RATING_MIN", 70))
 RS_RATING_WEIGHTS = (0.4, 0.2, 0.2, 0.2)          # [последно тримесечие, 3–6м, 6–9м, 9–12м]
 RS_QUARTER_BARS = 63

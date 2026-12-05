@@ -1337,6 +1337,8 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         market_gap=market_gap_day(brief),                                    # 23.11.2026 (т. 4): ден на пазарен гап (след 15:05)     # 18.11.2026 (т. 1): какво стигна до подбора и какво падна
         news_h=news_window_hours(brief.get("news_window")), crypto_h=news_window_hours(brief.get("news_window"), "crypto_hours"),
         watch_since=watch_since_label(brief.get("watch")),                     # 04.12.2026 (Б5): прагът на „ново“ при наблюдаваните
+        base_depth_max=config.BASE_DEPTH_MAX_PCT, base_depth_stay=config.BASE_DEPTH_STAY_PCT,                       # 04.12.2026 (Б7): хистерезисът на базата и на дъното
+        low52_min=config.TT_MIN_ABOVE_52W_LOW_PCT, low52_stay=config.TT_STAY_ABOVE_52W_LOW_PCT,
         crypto_window_note=crypto_window_note(brief.get("news_window"), (brief.get("crypto") or {}).get("pool_sources")),     # 04.11.2026 (С5)
         crypto=brief.get("crypto") or {},                              # 22.10.2026 (етап 4): крипто секцията
         correlation_flags=brief.get("correlation_flags", []),
