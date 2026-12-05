@@ -1,0 +1,294 @@
+"""
+04.12.2026 (пакет 30.11–04.12, Б8): данните след 08:30 Ню Йорк в карето в 15:05 — ЧИСЛА, не заглавия; и кои предстоят и кога.
+
+До 04.12 карето търсеше само заглавия в RSS фийдовете. На 04.12 NFP беше −6K при консенсус 92K (календарът на Nasdaq сутринта), а карето каза „заглавия в източниците няма,
+а календарът очаква днес … Michigan Consumer Sentiment (10:00)“ — и 10:00 се четеше като вече излязло. Сега:
+  • ключовите (Nonfarm Payrolls, Unemployment Rate, Average Hourly Earnings, CPI, Core CPI, PPI, Core PPI) — от BLS (публичният API v1, без ключ; една заявка за всички серии
+    на деня): резултат за месеца на изданието, консенсус и предишно — от календара на Nasdaq; при NFP и ревизираното предишно от BLS;
+  • молбите за помощ (Initial Jobless Claims) — изданието на DoL не е достъпно за скрипт (www.dol.gov/ui/data.pdf → 403 на 05.12; базата на ETA, oui.doleta.gov, изостава с
+    3 седмици — последната седмица там беше 07.11), затова числото е фактът от календара на Nasdaq, с етикет „Nasdaq“; без факт — казва го;
+  • останалите излезли (ISM, JOLTS, GDP …) — фактът от Nasdaq, ако го има;
+  • предстоящите — часът (Ню Йорк и Берлин), консенсусът.
+BLS не стига / месецът още не е публикуван → изрично (≠ „няма“). BLS няма октомври 2025 за CPI и домакинското проучване (спирането на правителството през 2025) — г/г за
+октомври 2026 не се смята; редът казва „BLS няма октомври 2025 — г/г не се смята“ и показва факта от календара (не сравнява м/м с консенсуса за г/г). Чисти функции освен fetch_bls.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import re
+
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
+import config
+
+_MONTHS = ("януари", "февруари", "март", "април", "май", "юни", "юли", "август", "септември", "октомври", "ноември", "декември")
+
+# Събитието в календара на Nasdaq → сериите на BLS. "level" — стойността (безработица); "diff_k" — промяна на нивото в хиляди (NFP); "mom" — % спрямо предишния месец
+# (сезонно изгладената серия), "yoy" — % спрямо същия месец на миналата година (неизгладената, както ги дава BLS). Двойките m/m и y/y в Nasdaq са с едно име — коя е коя,
+# решава близостта до консенсуса (или до предишното).
+SPECS = {
+    "Nonfarm Payrolls": {"calc": "diff_k", "series": "CES0000000001"},
+    "Unemployment Rate": {"calc": "level", "series": "LNS14000000"},
+    "Average Hourly Earnings": {"calc": "mom_yoy", "series": "CES0500000003", "yoy_series": "CES0500000003"},
+    "Average Hourly Earnings (YoY)": {"calc": "yoy", "series": "CES0500000003", "yoy_series": "CES0500000003"},
+    "CPI": {"calc": "mom_yoy", "series": "CUSR0000SA0", "yoy_series": "CUUR0000SA0"},
+    "Core CPI": {"calc": "mom_yoy", "series": "CUSR0000SA0L1E", "yoy_series": "CUUR0000SA0L1E"},
+    "PPI": {"calc": "mom_yoy", "series": "WPSFD4", "yoy_series": "WPUFD4"},
+    "Core PPI": {"calc": "mom_yoy", "series": "WPSFD4131", "yoy_series": "WPUFD4131"},
+}
+YOY_GUESS_PP = 1.0      # г/г не се смята (липсващ месец в BLS), а консенсусът е на повече от 1 п.п. от м/м → редът е г/г (CPI / AHE: м/м ~0.3, г/г ~3)
+DOL_NOTE = "DoL: изданието не е достъпно за скрипт — числото е от календара на Nasdaq"
+
+
+def _num(s) -> float | None:
+    """„92K“ → 92.0, „−6K“ → −6.0, „4.1%“ → 4.1, „7.44M“ → 7.44; празно / нечислово → None."""
+    m = re.search(r"[-−+]?\d+(?:[.,]\d+)?", str(s or "").replace(",", ""))
+    return float(m.group(0).replace("−", "-")) if m else None
+
+
+def _fmt_k(x: float) -> str:
+    return f"{x:+.0f}K".replace("-", "−")
+
+
+def _fmt_pct(x: float, signed: bool = True) -> str:
+    return (f"{x:+.1f}%" if signed else f"{x:.1f}%").replace("-", "−")
+
+
+def series_for(rows: list[dict] | None) -> list[str]:
+    """Сериите на BLS за днешните събития (в реда на календара, без повторения)."""
+    out = []
+    for r in rows or []:
+        sp = SPECS.get(str(r.get("event") or ""))
+        for k in ("series", "yoy_series"):
+            if sp and sp.get(k) and sp[k] not in out:
+                out.append(sp[k])
+    return out
+
+
+def fetch_bls(series: list[str], post=None) -> dict:
+    """BLS API v1 (мрежа; публичен, без ключ; лимит 25 заявки на ден) — една заявка за всички серии. Вдига при провал или отговор без REQUEST_SUCCEEDED."""
+    body = {"seriesid": list(series)}
+    if post is not None:
+        payload = post(config.BLS_API_URL, body)
+    else:
+        import requests
+        r = requests.post(config.BLS_API_URL, json=body, headers={"User-Agent": "market-brief/1.0", "Content-Type": "application/json"}, timeout=20)
+        r.raise_for_status()
+        payload = r.json()
+    if (payload or {}).get("status") != "REQUEST_SUCCEEDED":
+        raise ValueError("BLS: " + ("; ".join(payload.get("message") or []) if isinstance(payload, dict) else "непознат отговор")[:160])
+    return payload
+
+
+def parse_bls(payload: dict | None) -> dict[str, dict[tuple[int, int], float]]:
+    """Отговорът на BLS → {серия: {(година, месец): стойност}} (само месечните периоди M01–M12)."""
+    out: dict = {}
+    for s in ((payload or {}).get("Results") or {}).get("series") or []:
+        d = out.setdefault(s.get("seriesID"), {})
+        for x in s.get("data") or []:
+            p = str(x.get("period") or "")
+            v = _num(x.get("value"))
+            if re.fullmatch(r"M(0[1-9]|1[0-2])", p) and v is not None:
+                d[(int(x["year"]), int(p[1:]))] = v
+    return out
+
+
+def _prev(ym: tuple[int, int], k: int = 1) -> tuple[int, int]:
+    y, m = ym
+    m -= k
+    while m <= 0:
+        m += 12
+        y -= 1
+    return y, m
+
+
+def expected_month(day: dt.date) -> tuple[int, int]:
+    """Месецът, за който е изданието на `day` — предишният месец (заетост, CPI, PPI)."""
+    return _prev((day.year, day.month))
+
+
+def month_label(ym: tuple[int, int]) -> str:
+    return f"{_MONTHS[ym[1] - 1]} {ym[0]}"
+
+
+def bls_value(event: str, row: dict, data: dict, day: dt.date) -> dict:
+    """
+    Резултатът от BLS за едно събитие → {"actual", "num", "basis", "period", "revised_prev"?} или {"stale": "<месецът> още не е публикуван (последното — …)"} / {"missing": серия}.
+    """
+    sp = SPECS[event]
+    want = expected_month(day)
+    main = data.get(sp["series"]) or {}
+    if not main:
+        return {"missing": sp["series"]}
+    latest = max(main)
+    if latest != want:
+        return {"stale": f"BLS още не е публикувал {month_label(want)} (последното — {month_label(latest)})", "period": month_label(want)}
+    out = {"period": month_label(want), "source": f"BLS {sp['series']}"}
+    if sp["calc"] == "level":
+        v = main[want]
+        return {**out, "num": v, "actual": _fmt_pct(v, signed=False), "basis": "ниво"}
+    if sp["calc"] == "diff_k":
+        p1, p2 = _prev(want), _prev(want, 2)
+        if p1 not in main:
+            return {"missing": sp["series"]}
+        v = main[want] - main[p1]
+        out.update(num=v, actual=_fmt_k(v), basis="промяна")
+        if p2 in main:
+            out["revised_prev"] = _fmt_k(main[p1] - main[p2])
+        return out
+    yoy_s = data.get(sp["yoy_series"]) or {}
+    mom = (main[want] / main[_prev(want)] - 1) * 100 if _prev(want) in main else None
+    yoy = (yoy_s[want] / yoy_s[(want[0] - 1, want[1])] - 1) * 100 if want in yoy_s and (want[0] - 1, want[1]) in yoy_s else None
+    if sp["calc"] == "yoy":
+        pick = "yoy"
+    else:
+        ref = _num(row.get("consensus"))
+        ref = ref if ref is not None else _num(row.get("previous"))
+        pick = "mom"
+        if ref is not None and mom is not None and yoy is not None and abs(ref - yoy) < abs(ref - mom):
+            pick = "yoy"
+        elif ref is not None and mom is not None and yoy is None and abs(ref - mom) > YOY_GUESS_PP:
+            pick = "yoy"                                                            # редът е г/г, а г/г не се смята — не сравнявай м/м с консенсуса за г/г
+    v = mom if pick == "mom" else yoy
+    if v is None:
+        gap = _prev(want) if pick == "mom" else (want[0] - 1, want[1])
+        src = main if pick == "mom" else yoy_s
+        if src and gap not in src:                                                  # 05.12: BLS няма октомври 2025 (CPI, домакинското проучване) — спирането на правителството
+            return {"missing": sp["series"] if pick == "mom" else sp["yoy_series"],
+                    "gap": f"BLS няма {month_label(gap)} — {'м/м' if pick == 'mom' else 'г/г'} не се смята"}
+        return {"missing": sp["series"] if pick == "mom" else sp["yoy_series"]}
+    if pick == "yoy":
+        out["source"] = f"BLS {sp['yoy_series']}"
+    return {**out, "num": round(v, 1), "actual": _fmt_pct(round(v, 1)) + (" м/м" if pick == "mom" else " г/г"), "basis": "м/м" if pick == "mom" else "г/г"}
+
+
+def versus(num: float | None, consensus) -> str | None:
+    """„под консенсуса“ / „над консенсуса“ / „колкото консенсуса“; без числа → None."""
+    c = _num(consensus)
+    if num is None or c is None:
+        return None
+    n = round(num, 1)
+    return "колкото консенсуса" if abs(n - c) < 1e-9 else ("под консенсуса" if n < c else "над консенсуса")
+
+
+def _berlin(day: dt.date, hm: str) -> str:
+    from zoneinfo import ZoneInfo
+    h, m = (int(x) for x in hm.split(":"))
+    t = dt.datetime(day.year, day.month, day.day, h, m, tzinfo=ZoneInfo("America/New_York"))
+    return t.astimezone(ZoneInfo("Europe/Berlin")).strftime("%H:%M")
+
+
+def build(day: dt.date, now_hm: str, rows: list[dict] | None, bls: dict | None = None, bls_error: str | None = None, rows_source: str = "Nasdaq") -> dict:
+    """
+    rows — днешните събития от календара (само основните — econ_calendar.key_kind); now_hm — часът в Ню Йорк („09:05“); bls — parse_bls(...) или None; bls_error — защо BLS не се изтегли.
+    → {"released": [{time_ny, time_berlin, event, actual, consensus, previous, revised_prev, period, vs, source, note}], "upcoming": [{time_ny, time_berlin, event, consensus, previous}],
+       "bls_error", "rows_source"}. Чиста функция.
+    """
+    from src import econ_calendar
+    rel, up = [], []
+    for r in rows or []:
+        ev, hm = str(r.get("event") or ""), str(r.get("time_ny") or "")
+        if not ev or not econ_calendar.key_kind(ev) or not re.fullmatch(r"\d\d:\d\d", hm):
+            continue
+        base = {"time_ny": hm, "time_berlin": _berlin(day, hm), "event": ev, "consensus": r.get("consensus") or "", "previous": r.get("previous") or ""}
+        if hm > now_hm:
+            up.append(base)
+            continue
+        x = {**base, "actual": None, "source": None, "note": None}
+        if ev in SPECS:
+            if bls is None:
+                x["note"] = f"BLS: не се провери ({bls_error or 'няма отговор'}) — числото не е прочетено"
+            else:
+                v = bls_value(ev, r, bls, day)
+                if v.get("actual"):
+                    x.update(actual=v["actual"], period=v["period"], source=v["source"], vs=versus(v["num"], r.get("consensus")))
+                    if v.get("revised_prev"):
+                        x["revised_prev"] = v["revised_prev"]
+                else:
+                    x["note"] = v.get("stale") or v.get("gap") or f"BLS: серията {v.get('missing')} не е в отговора"
+            if not x["actual"] and r.get("actual"):                                # BLS няма числото — фактът от календара, с етикет
+                x.update(actual=r["actual"], source=rows_source, vs=versus(_num(r["actual"]), r.get("consensus")))
+        elif r.get("actual"):
+            x.update(actual=r["actual"], source=rows_source, vs=versus(_num(r["actual"]), r.get("consensus")),
+                     note=DOL_NOTE if ev == "Initial Jobless Claims" else None)
+        else:
+            x["note"] = ("DoL: изданието не е достъпно за скрипт, а календарът още няма факта — виж заглавията" if ev == "Initial Jobless Claims"
+                         else "числото не се чете от първоизточника, а календарът още няма факта — виж заглавията")
+        rel.append(x)
+    return {"released": rel, "upcoming": up, "bls_error": bls_error, "rows_source": rows_source}
+
+
+def line(x: dict) -> str:
+    """„08:30 · Nonfarm Payrolls (ноември 2026): −6K · консенсус 92K · предишно 165K (ревизирано +144K) — под консенсуса · BLS CES0000000001“ — страницата и имейлът."""
+    head = f"{x['time_ny']} · {x['event']}" + (f" ({x['period']})" if x.get("period") else "") + ": "
+    body = (x["actual"] if x.get("actual") else "няма число")
+    rest = [f"консенсус {x['consensus']}" if x.get("consensus") else "консенсус: няма данни"]
+    if x.get("previous"):
+        same = x.get("revised_prev") and _num(x["revised_prev"]) == _num(x["previous"])                  # календарът вече е с ревизираното — без повторение
+        rest.append(f"предишно {x['previous']}" + (f" (ревизирано {x['revised_prev']})" if x.get("revised_prev") and not same else ""))
+    tail = (f" — {x['vs']}" if x.get("vs") else "") + (f" · {x['source']}" if x.get("source") else "") + (f" · {x['note']}" if x.get("note") else "")
+    return head + body + " · " + " · ".join(rest) + tail
+
+
+def upcoming_line(items: list[dict]) -> str | None:
+    """„Предстоят днес: 10:00 Ню Йорк (16:00 Берлин) — Michigan Consumer Sentiment (консенсус 53.4), Michigan 1-Year Inflation Expectations“; нищо → None."""
+    if not items:
+        return None
+    by: dict = {}
+    for x in items:
+        by.setdefault((x["time_ny"], x["time_berlin"]), []).append(x["event"] + (f" (консенсус {x['consensus']})" if x.get("consensus") else ""))
+    return "Предстоят днес: " + "; ".join(f"{t} Ню Йорк ({b} Берлин) — " + ", ".join(evs) for (t, b), evs in sorted(by.items()))
+
+
+def merge_rows(morning: list[dict] | None, fresh: list[dict] | None) -> list[dict]:
+    """
+    Сутрешните редове на календара + календарът в 09:05 (по името и реда на събитието): фактът и консенсусът — от 09:05 (по-свеж; 01.12 сутрешният ISM беше пренесен от 30.11 —
+    55.2, а в 09:05 — 55.0), предишното — сутрешното (както е било преди изданието; ревизията на NFP идва от BLS); без сутрешни → свежите (само основните). Чиста функция.
+    """
+    from src import econ_calendar
+    fresh = [r for r in fresh or [] if econ_calendar.key_kind(str(r.get("event") or ""))]
+    if not morning:
+        return [dict(r) for r in fresh]
+    seen: dict = {}
+    out = []
+    for r in morning:
+        ev = r.get("event")
+        k = seen.get(ev, 0)
+        seen[ev] = k + 1
+        same = [f for f in fresh if f.get("event") == ev]
+        x = dict(r)
+        if k < len(same):
+            for f in ("actual", "consensus"):
+                if same[k].get(f):
+                    x[f] = same[k][f]
+            if not x.get("previous") and same[k].get("previous"):
+                x["previous"] = same[k]["previous"]
+        out.append(x)
+    return out
+
+
+def collect(day: dt.date, now_hm: str, morning_rows: list[dict] | None, calendar_fn=None, bls_fn=None) -> dict:
+    """
+    Карето в 15:05: календарът сега (calendar_fn — econ_calendar.fetch_econ; мрежа) + сутрешният → редовете; BLS (bls_fn — fetch_bls; мрежа) — само ако днес е излязло нещо от SPECS.
+    Всеки провал — в "calendar_error" / "bls_error", не изключение.
+    """
+    fresh, cal_err = None, None
+    if calendar_fn is not None:
+        try:
+            fresh = calendar_fn(day)
+        except Exception as e:
+            cal_err = f"{type(e).__name__}"
+    rows = merge_rows(morning_rows, fresh)
+    due = [r for r in rows if r.get("event") in SPECS and str(r.get("time_ny") or "99") <= now_hm]
+    bls, err = None, None
+    if due:
+        if bls_fn is None:
+            err = "не е включено"
+        else:
+            try:
+                bls = parse_bls(bls_fn(series_for(due)))
+            except Exception as e:
+                err = f"{type(e).__name__}: {e}"[:140]
+    out = build(day, now_hm, rows, bls, err)
+    out.update(calendar_error=cal_err, calendar_source="Nasdaq в " + now_hm if fresh is not None else "сутрешният бриф")
+    return out

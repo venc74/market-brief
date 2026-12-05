@@ -1,0 +1,5049 @@
+{
+ "_note": "РЕАЛНО: (1) bls — отговорът на BLS API v1 (POST api.bls.gov/publicAPI/v1/timeseries/data/, 11 серии: CES0000000001, LNS14000000, CES0500000003, CUSR0000SA0, CUUR0000SA0, CUSR0000SA0L1E, CUUR0000SA0L1E, WPSFD4, WPUFD4, WPSFD4131, WPUFD4131), свален на 05.12.2026, непроменен; (2) nasdaq — отговорите на календара на Nasdaq за 01.12, 03.12 и 04.12 (econ_calendar: заявката е за деня + 1), свалени на 05.12.2026 — с факта след изданието; 03.12 — празен (така го върна Nasdaq на 05.12); (3) morning — brief['week_calendar'] денят на брифа от сутрешните брифове 01.12, 03.12, 04.12 (data/ на origin/main); (4) boxes — полетата econ / econ_expected / econ_error / time_ny на карето в 15:05 (data/preopen/) от същите дни. DoL на 05.12: www.dol.gov/ui/data.pdf → HTTP 403; oui.doleta.gov/unemploy/wkclaims/report.asp (национално, XML) — последната седмица с данни 11/07/2026 (изостава).",
+ "bls": {
+  "status": "REQUEST_SUCCEEDED",
+  "responseTime": 87,
+  "message": [],
+  "Results": {
+   "series": [
+    {
+     "seriesID": "CES0000000001",
+     "data": [
+      {
+       "year": "2026",
+       "period": "M11",
+       "periodName": "November",
+       "latest": "true",
+       "value": "159209",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "preliminary"
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M10",
+       "periodName": "October",
+       "value": "159215",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "preliminary"
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M09",
+       "periodName": "September",
+       "value": "159071",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M08",
+       "periodName": "August",
+       "value": "159068",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M07",
+       "periodName": "July",
+       "value": "158882",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M06",
+       "periodName": "June",
+       "value": "158892",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M05",
+       "periodName": "May",
+       "value": "158861",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M04",
+       "periodName": "April",
+       "value": "158798",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M03",
+       "periodName": "March",
+       "value": "158650",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M02",
+       "periodName": "February",
+       "value": "158436",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M01",
+       "periodName": "January",
+       "value": "158592",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M12",
+       "periodName": "December",
+       "value": "158432",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M11",
+       "periodName": "November",
+       "value": "158449",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M10",
+       "periodName": "October",
+       "value": "158408",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M09",
+       "periodName": "September",
+       "value": "158548",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M08",
+       "periodName": "August",
+       "value": "158472",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M07",
+       "periodName": "July",
+       "value": "158542",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M06",
+       "periodName": "June",
+       "value": "158478",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M05",
+       "periodName": "May",
+       "value": "158498",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M04",
+       "periodName": "April",
+       "value": "158485",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M03",
+       "periodName": "March",
+       "value": "158377",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M02",
+       "periodName": "February",
+       "value": "158310",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M01",
+       "periodName": "January",
+       "value": "158268",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M12",
+       "periodName": "December",
+       "value": "158316",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M11",
+       "periodName": "November",
+       "value": "158079",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M10",
+       "periodName": "October",
+       "value": "157945",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M09",
+       "periodName": "September",
+       "value": "157912",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M08",
+       "periodName": "August",
+       "value": "157757",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M07",
+       "periodName": "July",
+       "value": "157748",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M06",
+       "periodName": "June",
+       "value": "157695",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M05",
+       "periodName": "May",
+       "value": "157608",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M04",
+       "periodName": "April",
+       "value": "157530",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M03",
+       "periodName": "March",
+       "value": "157466",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M02",
+       "periodName": "February",
+       "value": "157238",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M01",
+       "periodName": "January",
+       "value": "157032",
+       "footnotes": [
+        {}
+       ]
+      }
+     ]
+    },
+    {
+     "seriesID": "LNS14000000",
+     "data": [
+      {
+       "year": "2026",
+       "period": "M11",
+       "periodName": "November",
+       "latest": "true",
+       "value": "4.0",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M10",
+       "periodName": "October",
+       "value": "4.1",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M09",
+       "periodName": "September",
+       "value": "4.2",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M08",
+       "periodName": "August",
+       "value": "4.1",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M07",
+       "periodName": "July",
+       "value": "4.1",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M06",
+       "periodName": "June",
+       "value": "4.2",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M05",
+       "periodName": "May",
+       "value": "4.3",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M04",
+       "periodName": "April",
+       "value": "4.3",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M03",
+       "periodName": "March",
+       "value": "4.3",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M02",
+       "periodName": "February",
+       "value": "4.4",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M01",
+       "periodName": "January",
+       "value": "4.3",
+       "footnotes": [
+        {
+         "code": "12",
+         "text": "January 2026 estimates were revised to incorporate updated population controls. For more information, see www.bls.gov/cps/documentation.htm#pop."
+        }
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M12",
+       "periodName": "December",
+       "value": "4.4",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M11",
+       "periodName": "November",
+       "value": "4.5",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M10",
+       "periodName": "October",
+       "value": "-",
+       "footnotes": [
+        {
+         "code": "9",
+         "text": "Data unavailable due to the 2025 lapse in appropriations."
+        }
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M09",
+       "periodName": "September",
+       "value": "4.4",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M08",
+       "periodName": "August",
+       "value": "4.3",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M07",
+       "periodName": "July",
+       "value": "4.3",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M06",
+       "periodName": "June",
+       "value": "4.1",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M05",
+       "periodName": "May",
+       "value": "4.3",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M04",
+       "periodName": "April",
+       "value": "4.2",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M03",
+       "periodName": "March",
+       "value": "4.2",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M02",
+       "periodName": "February",
+       "value": "4.2",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M01",
+       "periodName": "January",
+       "value": "4.0",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M12",
+       "periodName": "December",
+       "value": "4.1",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M11",
+       "periodName": "November",
+       "value": "4.2",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M10",
+       "periodName": "October",
+       "value": "4.1",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M09",
+       "periodName": "September",
+       "value": "4.1",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M08",
+       "periodName": "August",
+       "value": "4.2",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M07",
+       "periodName": "July",
+       "value": "4.2",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M06",
+       "periodName": "June",
+       "value": "4.1",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M05",
+       "periodName": "May",
+       "value": "3.9",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M04",
+       "periodName": "April",
+       "value": "3.9",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M03",
+       "periodName": "March",
+       "value": "3.9",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M02",
+       "periodName": "February",
+       "value": "3.9",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M01",
+       "periodName": "January",
+       "value": "3.7",
+       "footnotes": [
+        {}
+       ]
+      }
+     ]
+    },
+    {
+     "seriesID": "CES0500000003",
+     "data": [
+      {
+       "year": "2026",
+       "period": "M11",
+       "periodName": "November",
+       "latest": "true",
+       "value": "38.10",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "preliminary"
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M10",
+       "periodName": "October",
+       "value": "38.02",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "preliminary"
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M09",
+       "periodName": "September",
+       "value": "37.88",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M08",
+       "periodName": "August",
+       "value": "37.76",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M07",
+       "periodName": "July",
+       "value": "37.64",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M06",
+       "periodName": "June",
+       "value": "37.59",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M05",
+       "periodName": "May",
+       "value": "37.49",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M04",
+       "periodName": "April",
+       "value": "37.41",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M03",
+       "periodName": "March",
+       "value": "37.35",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M02",
+       "periodName": "February",
+       "value": "37.27",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M01",
+       "periodName": "January",
+       "value": "37.15",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M12",
+       "periodName": "December",
+       "value": "37.02",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M11",
+       "periodName": "November",
+       "value": "37.00",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M10",
+       "periodName": "October",
+       "value": "36.85",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M09",
+       "periodName": "September",
+       "value": "36.70",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M08",
+       "periodName": "August",
+       "value": "36.62",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M07",
+       "periodName": "July",
+       "value": "36.47",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M06",
+       "periodName": "June",
+       "value": "36.36",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M05",
+       "periodName": "May",
+       "value": "36.28",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M04",
+       "periodName": "April",
+       "value": "36.12",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M03",
+       "periodName": "March",
+       "value": "36.11",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M02",
+       "periodName": "February",
+       "value": "35.94",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M01",
+       "periodName": "January",
+       "value": "35.84",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M12",
+       "periodName": "December",
+       "value": "35.69",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M11",
+       "periodName": "November",
+       "value": "35.60",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M10",
+       "periodName": "October",
+       "value": "35.46",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M09",
+       "periodName": "September",
+       "value": "35.34",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M08",
+       "periodName": "August",
+       "value": "35.22",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M07",
+       "periodName": "July",
+       "value": "35.08",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M06",
+       "periodName": "June",
+       "value": "35.01",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M05",
+       "periodName": "May",
+       "value": "34.89",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M04",
+       "periodName": "April",
+       "value": "34.76",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M03",
+       "periodName": "March",
+       "value": "34.65",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M02",
+       "periodName": "February",
+       "value": "34.52",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M01",
+       "periodName": "January",
+       "value": "34.47",
+       "footnotes": [
+        {}
+       ]
+      }
+     ]
+    },
+    {
+     "seriesID": "CUSR0000SA0",
+     "data": [
+      {
+       "year": "2026",
+       "period": "M10",
+       "periodName": "October",
+       "latest": "true",
+       "value": "337.476",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M09",
+       "periodName": "September",
+       "value": "336.298",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M08",
+       "periodName": "August",
+       "value": "334.131",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M07",
+       "periodName": "July",
+       "value": "332.813",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M06",
+       "periodName": "June",
+       "value": "332.568",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M05",
+       "periodName": "May",
+       "value": "333.979",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M04",
+       "periodName": "April",
+       "value": "332.407",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M03",
+       "periodName": "March",
+       "value": "330.293",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M02",
+       "periodName": "February",
+       "value": "327.460",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M01",
+       "periodName": "January",
+       "value": "326.588",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M12",
+       "periodName": "December",
+       "value": "326.031",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M11",
+       "periodName": "November",
+       "value": "325.063",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M10",
+       "periodName": "October",
+       "value": "-",
+       "footnotes": [
+        {
+         "code": "X",
+         "text": "Data unavailable due to the 2025 lapse in appropriations"
+        }
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M09",
+       "periodName": "September",
+       "value": "324.245",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M08",
+       "periodName": "August",
+       "value": "323.291",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M07",
+       "periodName": "July",
+       "value": "322.169",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M06",
+       "periodName": "June",
+       "value": "321.435",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M05",
+       "periodName": "May",
+       "value": "320.620",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M04",
+       "periodName": "April",
+       "value": "320.302",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M03",
+       "periodName": "March",
+       "value": "319.785",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M02",
+       "periodName": "February",
+       "value": "319.679",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M01",
+       "periodName": "January",
+       "value": "318.961",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M12",
+       "periodName": "December",
+       "value": "317.604",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M11",
+       "periodName": "November",
+       "value": "316.528",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M10",
+       "periodName": "October",
+       "value": "315.631",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M09",
+       "periodName": "September",
+       "value": "314.732",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M08",
+       "periodName": "August",
+       "value": "314.062",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M07",
+       "periodName": "July",
+       "value": "313.569",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M06",
+       "periodName": "June",
+       "value": "313.044",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M05",
+       "periodName": "May",
+       "value": "313.175",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M04",
+       "periodName": "April",
+       "value": "313.023",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M03",
+       "periodName": "March",
+       "value": "312.345",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M02",
+       "periodName": "February",
+       "value": "310.967",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M01",
+       "periodName": "January",
+       "value": "309.698",
+       "footnotes": [
+        {}
+       ]
+      }
+     ]
+    },
+    {
+     "seriesID": "CUUR0000SA0",
+     "data": [
+      {
+       "year": "2026",
+       "period": "M10",
+       "periodName": "October",
+       "latest": "true",
+       "value": "337.511",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M09",
+       "periodName": "September",
+       "value": "336.940",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M08",
+       "periodName": "August",
+       "value": "334.980",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M07",
+       "periodName": "July",
+       "value": "333.918",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M06",
+       "periodName": "June",
+       "value": "333.952",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M05",
+       "periodName": "May",
+       "value": "335.123",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M04",
+       "periodName": "April",
+       "value": "333.020",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M03",
+       "periodName": "March",
+       "value": "330.213",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M02",
+       "periodName": "February",
+       "value": "326.785",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M01",
+       "periodName": "January",
+       "value": "325.252",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M12",
+       "periodName": "December",
+       "value": "324.054",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M11",
+       "periodName": "November",
+       "value": "324.122",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M10",
+       "periodName": "October",
+       "value": "-",
+       "footnotes": [
+        {
+         "code": "X",
+         "text": "Data unavailable due to the 2025 lapse in appropriations"
+        }
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M09",
+       "periodName": "September",
+       "value": "324.800",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M08",
+       "periodName": "August",
+       "value": "323.976",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M07",
+       "periodName": "July",
+       "value": "323.048",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M06",
+       "periodName": "June",
+       "value": "322.561",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M05",
+       "periodName": "May",
+       "value": "321.465",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M04",
+       "periodName": "April",
+       "value": "320.795",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M03",
+       "periodName": "March",
+       "value": "319.799",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M02",
+       "periodName": "February",
+       "value": "319.082",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M01",
+       "periodName": "January",
+       "value": "317.671",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M12",
+       "periodName": "December",
+       "value": "315.605",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M11",
+       "periodName": "November",
+       "value": "315.493",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M10",
+       "periodName": "October",
+       "value": "315.664",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M09",
+       "periodName": "September",
+       "value": "315.301",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M08",
+       "periodName": "August",
+       "value": "314.796",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M07",
+       "periodName": "July",
+       "value": "314.540",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M06",
+       "periodName": "June",
+       "value": "314.175",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M05",
+       "periodName": "May",
+       "value": "314.069",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M04",
+       "periodName": "April",
+       "value": "313.548",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M03",
+       "periodName": "March",
+       "value": "312.332",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M02",
+       "periodName": "February",
+       "value": "310.326",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M01",
+       "periodName": "January",
+       "value": "308.417",
+       "footnotes": [
+        {}
+       ]
+      }
+     ]
+    },
+    {
+     "seriesID": "CUSR0000SA0L1E",
+     "data": [
+      {
+       "year": "2026",
+       "period": "M10",
+       "periodName": "October",
+       "latest": "true",
+       "value": "339.900",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M09",
+       "periodName": "September",
+       "value": "338.896",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M08",
+       "periodName": "August",
+       "value": "337.765",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M07",
+       "periodName": "July",
+       "value": "336.789",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M06",
+       "periodName": "June",
+       "value": "336.065",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M05",
+       "periodName": "May",
+       "value": "336.121",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M04",
+       "periodName": "April",
+       "value": "335.423",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M03",
+       "periodName": "March",
+       "value": "334.165",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M02",
+       "periodName": "February",
+       "value": "333.512",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M01",
+       "periodName": "January",
+       "value": "332.793",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M12",
+       "periodName": "December",
+       "value": "331.814",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M11",
+       "periodName": "November",
+       "value": "331.043",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M10",
+       "periodName": "October",
+       "value": "-",
+       "footnotes": [
+        {
+         "code": "X",
+         "text": "Data unavailable due to the 2025 lapse in appropriations"
+        }
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M09",
+       "periodName": "September",
+       "value": "330.418",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M08",
+       "periodName": "August",
+       "value": "329.700",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M07",
+       "periodName": "July",
+       "value": "328.682",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M06",
+       "periodName": "June",
+       "value": "327.658",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M05",
+       "periodName": "May",
+       "value": "326.893",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M04",
+       "periodName": "April",
+       "value": "326.467",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M03",
+       "periodName": "March",
+       "value": "325.690",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M02",
+       "periodName": "February",
+       "value": "325.465",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M01",
+       "periodName": "January",
+       "value": "324.638",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M12",
+       "periodName": "December",
+       "value": "323.259",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M11",
+       "periodName": "November",
+       "value": "322.657",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M10",
+       "periodName": "October",
+       "value": "321.731",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M09",
+       "periodName": "September",
+       "value": "320.732",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M08",
+       "periodName": "August",
+       "value": "319.750",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M07",
+       "periodName": "July",
+       "value": "318.940",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M06",
+       "periodName": "June",
+       "value": "318.390",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M05",
+       "periodName": "May",
+       "value": "318.095",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M04",
+       "periodName": "April",
+       "value": "317.649",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M03",
+       "periodName": "March",
+       "value": "316.792",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M02",
+       "periodName": "February",
+       "value": "315.564",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M01",
+       "periodName": "January",
+       "value": "314.319",
+       "footnotes": [
+        {}
+       ]
+      }
+     ]
+    },
+    {
+     "seriesID": "CUUR0000SA0L1E",
+     "data": [
+      {
+       "year": "2026",
+       "period": "M10",
+       "periodName": "October",
+       "latest": "true",
+       "value": "339.921",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M09",
+       "periodName": "September",
+       "value": "339.287",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M08",
+       "periodName": "August",
+       "value": "338.041",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M07",
+       "periodName": "July",
+       "value": "337.133",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M06",
+       "periodName": "June",
+       "value": "336.882",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M05",
+       "periodName": "May",
+       "value": "336.846",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M04",
+       "periodName": "April",
+       "value": "335.803",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M03",
+       "periodName": "March",
+       "value": "334.391",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M02",
+       "periodName": "February",
+       "value": "333.242",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M01",
+       "periodName": "January",
+       "value": "331.950",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M12",
+       "periodName": "December",
+       "value": "330.506",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M11",
+       "periodName": "November",
+       "value": "330.425",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M10",
+       "periodName": "October",
+       "value": "-",
+       "footnotes": [
+        {
+         "code": "X",
+         "text": "Data unavailable due to the 2025 lapse in appropriations"
+        }
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M09",
+       "periodName": "September",
+       "value": "330.804",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M08",
+       "periodName": "August",
+       "value": "329.970",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M07",
+       "periodName": "July",
+       "value": "328.980",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M06",
+       "periodName": "June",
+       "value": "328.364",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M05",
+       "periodName": "May",
+       "value": "327.509",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M04",
+       "periodName": "April",
+       "value": "326.815",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M03",
+       "periodName": "March",
+       "value": "325.933",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M02",
+       "periodName": "February",
+       "value": "325.252",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M01",
+       "periodName": "January",
+       "value": "323.842",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M12",
+       "periodName": "December",
+       "value": "322.007",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M11",
+       "periodName": "November",
+       "value": "321.947",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M10",
+       "periodName": "October",
+       "value": "321.758",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M09",
+       "periodName": "September",
+       "value": "321.109",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M08",
+       "periodName": "August",
+       "value": "320.017",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M07",
+       "periodName": "July",
+       "value": "319.214",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M06",
+       "periodName": "June",
+       "value": "319.003",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M05",
+       "periodName": "May",
+       "value": "318.629",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M04",
+       "periodName": "April",
+       "value": "317.978",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M03",
+       "periodName": "March",
+       "value": "317.088",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M02",
+       "periodName": "February",
+       "value": "315.419",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M01",
+       "periodName": "January",
+       "value": "313.623",
+       "footnotes": [
+        {}
+       ]
+      }
+     ]
+    },
+    {
+     "seriesID": "WPSFD4",
+     "data": [
+      {
+       "year": "2026",
+       "period": "M10",
+       "periodName": "October",
+       "latest": "true",
+       "value": "160.254",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M09",
+       "periodName": "September",
+       "value": "159.699",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M08",
+       "periodName": "August",
+       "value": "157.482",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M07",
+       "periodName": "July",
+       "value": "156.834",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M06",
+       "periodName": "June",
+       "value": "156.675",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M05",
+       "periodName": "May",
+       "value": "156.874",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M04",
+       "periodName": "April",
+       "value": "156.061",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M03",
+       "periodName": "March",
+       "value": "154.393",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M02",
+       "periodName": "February",
+       "value": "153.204",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M01",
+       "periodName": "January",
+       "value": "152.468",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M12",
+       "periodName": "December",
+       "value": "151.592",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M11",
+       "periodName": "November",
+       "value": "151.054",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M10",
+       "periodName": "October",
+       "value": "150.439",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M09",
+       "periodName": "September",
+       "value": "150.245",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M08",
+       "periodName": "August",
+       "value": "149.327",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M07",
+       "periodName": "July",
+       "value": "149.597",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M06",
+       "periodName": "June",
+       "value": "148.393",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M05",
+       "periodName": "May",
+       "value": "148.153",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M04",
+       "periodName": "April",
+       "value": "147.655",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M03",
+       "periodName": "March",
+       "value": "148.055",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M02",
+       "periodName": "February",
+       "value": "148.233",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M01",
+       "periodName": "January",
+       "value": "147.975",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M12",
+       "periodName": "December",
+       "value": "147.052",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M11",
+       "periodName": "November",
+       "value": "146.447",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M10",
+       "periodName": "October",
+       "value": "146.294",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M09",
+       "periodName": "September",
+       "value": "145.803",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M08",
+       "periodName": "August",
+       "value": "145.409",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M07",
+       "periodName": "July",
+       "value": "144.922",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M06",
+       "periodName": "June",
+       "value": "144.869",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M05",
+       "periodName": "May",
+       "value": "144.224",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M04",
+       "periodName": "April",
+       "value": "144.197",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M03",
+       "periodName": "March",
+       "value": "143.521",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M02",
+       "periodName": "February",
+       "value": "143.356",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M01",
+       "periodName": "January",
+       "value": "142.576",
+       "footnotes": [
+        {}
+       ]
+      }
+     ]
+    },
+    {
+     "seriesID": "WPUFD4",
+     "data": [
+      {
+       "year": "2026",
+       "period": "M10",
+       "periodName": "October",
+       "latest": "true",
+       "value": "160.248",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M09",
+       "periodName": "September",
+       "value": "159.535",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M08",
+       "periodName": "August",
+       "value": "157.673",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M07",
+       "periodName": "July",
+       "value": "157.205",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M06",
+       "periodName": "June",
+       "value": "157.149",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M05",
+       "periodName": "May",
+       "value": "157.219",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M04",
+       "periodName": "April",
+       "value": "156.443",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M03",
+       "periodName": "March",
+       "value": "154.675",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M02",
+       "periodName": "February",
+       "value": "153.156",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M01",
+       "periodName": "January",
+       "value": "152.145",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M12",
+       "periodName": "December",
+       "value": "150.773",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M11",
+       "periodName": "November",
+       "value": "150.580",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M10",
+       "periodName": "October",
+       "value": "150.439",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M09",
+       "periodName": "September",
+       "value": "150.100",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M08",
+       "periodName": "August",
+       "value": "149.466",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M07",
+       "periodName": "July",
+       "value": "149.898",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M06",
+       "periodName": "June",
+       "value": "148.838",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M05",
+       "periodName": "May",
+       "value": "148.427",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M04",
+       "periodName": "April",
+       "value": "148.009",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M03",
+       "periodName": "March",
+       "value": "148.319",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M02",
+       "periodName": "February",
+       "value": "148.169",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M01",
+       "periodName": "January",
+       "value": "147.604",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M12",
+       "periodName": "December",
+       "value": "146.189",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M11",
+       "periodName": "November",
+       "value": "145.994",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M10",
+       "periodName": "October",
+       "value": "146.291",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M09",
+       "periodName": "September",
+       "value": "145.671",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M08",
+       "periodName": "August",
+       "value": "145.589",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M07",
+       "periodName": "July",
+       "value": "145.264",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M06",
+       "periodName": "June",
+       "value": "145.321",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M05",
+       "periodName": "May",
+       "value": "144.504",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M04",
+       "periodName": "April",
+       "value": "144.563",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M03",
+       "periodName": "March",
+       "value": "143.784",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M02",
+       "periodName": "February",
+       "value": "143.260",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M01",
+       "periodName": "January",
+       "value": "142.186",
+       "footnotes": [
+        {}
+       ]
+      }
+     ]
+    },
+    {
+     "seriesID": "WPSFD4131",
+     "data": [
+      {
+       "year": "2026",
+       "period": "M10",
+       "periodName": "October",
+       "latest": "true",
+       "value": "272.948",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M09",
+       "periodName": "September",
+       "value": "272.078",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M08",
+       "periodName": "August",
+       "value": "271.414",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M07",
+       "periodName": "July",
+       "value": "270.388",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M06",
+       "periodName": "June",
+       "value": "269.375",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M05",
+       "periodName": "May",
+       "value": "268.760",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M04",
+       "periodName": "April",
+       "value": "267.764",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M03",
+       "periodName": "March",
+       "value": "266.770",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M02",
+       "periodName": "February",
+       "value": "266.221",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M01",
+       "periodName": "January",
+       "value": "265.531",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M12",
+       "periodName": "December",
+       "value": "264.384",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M11",
+       "periodName": "November",
+       "value": "263.630",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M10",
+       "periodName": "October",
+       "value": "263.020",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M09",
+       "periodName": "September",
+       "value": "261.828",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M08",
+       "periodName": "August",
+       "value": "261.319",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M07",
+       "periodName": "July",
+       "value": "260.313",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M06",
+       "periodName": "June",
+       "value": "259.585",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M05",
+       "periodName": "May",
+       "value": "258.900",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M04",
+       "periodName": "April",
+       "value": "258.088",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M03",
+       "periodName": "March",
+       "value": "257.259",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M02",
+       "periodName": "February",
+       "value": "256.739",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M01",
+       "periodName": "January",
+       "value": "255.929",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M12",
+       "periodName": "December",
+       "value": "255.717",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M11",
+       "periodName": "November",
+       "value": "255.312",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M10",
+       "periodName": "October",
+       "value": "254.752",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M09",
+       "periodName": "September",
+       "value": "254.413",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M08",
+       "periodName": "August",
+       "value": "253.866",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M07",
+       "periodName": "July",
+       "value": "253.112",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M06",
+       "periodName": "June",
+       "value": "252.767",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M05",
+       "periodName": "May",
+       "value": "252.445",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M04",
+       "periodName": "April",
+       "value": "251.800",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M03",
+       "periodName": "March",
+       "value": "251.433",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M02",
+       "periodName": "February",
+       "value": "250.907",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M01",
+       "periodName": "January",
+       "value": "250.053",
+       "footnotes": [
+        {}
+       ]
+      }
+     ]
+    },
+    {
+     "seriesID": "WPUFD4131",
+     "data": [
+      {
+       "year": "2026",
+       "period": "M10",
+       "periodName": "October",
+       "latest": "true",
+       "value": "272.836",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M09",
+       "periodName": "September",
+       "value": "271.623",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M08",
+       "periodName": "August",
+       "value": "271.183",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M07",
+       "periodName": "July",
+       "value": "270.313",
+       "footnotes": [
+        {
+         "code": "P",
+         "text": "Preliminary. All indexes are subject to monthly revisions up to four months after original publication."
+        }
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M06",
+       "periodName": "June",
+       "value": "269.364",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M05",
+       "periodName": "May",
+       "value": "268.829",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M04",
+       "periodName": "April",
+       "value": "267.928",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M03",
+       "periodName": "March",
+       "value": "266.991",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M02",
+       "periodName": "February",
+       "value": "266.632",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2026",
+       "period": "M01",
+       "periodName": "January",
+       "value": "265.874",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M12",
+       "periodName": "December",
+       "value": "264.213",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M11",
+       "periodName": "November",
+       "value": "263.491",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M10",
+       "periodName": "October",
+       "value": "262.918",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M09",
+       "periodName": "September",
+       "value": "261.384",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M08",
+       "periodName": "August",
+       "value": "261.084",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M07",
+       "periodName": "July",
+       "value": "260.231",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M06",
+       "periodName": "June",
+       "value": "259.570",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M05",
+       "periodName": "May",
+       "value": "258.960",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M04",
+       "periodName": "April",
+       "value": "258.242",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M03",
+       "periodName": "March",
+       "value": "257.469",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M02",
+       "periodName": "February",
+       "value": "257.134",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2025",
+       "period": "M01",
+       "periodName": "January",
+       "value": "256.261",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M12",
+       "periodName": "December",
+       "value": "255.538",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M11",
+       "periodName": "November",
+       "value": "255.178",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M10",
+       "periodName": "October",
+       "value": "254.671",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M09",
+       "periodName": "September",
+       "value": "253.988",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M08",
+       "periodName": "August",
+       "value": "253.642",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M07",
+       "periodName": "July",
+       "value": "253.049",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M06",
+       "periodName": "June",
+       "value": "252.762",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M05",
+       "periodName": "May",
+       "value": "252.514",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M04",
+       "periodName": "April",
+       "value": "251.946",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M03",
+       "periodName": "March",
+       "value": "251.629",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M02",
+       "periodName": "February",
+       "value": "251.280",
+       "footnotes": [
+        {}
+       ]
+      },
+      {
+       "year": "2024",
+       "period": "M01",
+       "periodName": "January",
+       "value": "250.373",
+       "footnotes": [
+        {}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "nasdaq": {
+  "2026-12-01": {
+   "data": {
+    "asOf": "Sat, Dec 5, 2026",
+    "headers": {
+     "gmt": "Time",
+     "country": "Country",
+     "eventName": "Event",
+     "actual": "Actual",
+     "consensus": "Consensus",
+     "previous": "Previous",
+     "description": "Description"
+    },
+    "rows": [
+     {
+      "gmt": "24H",
+      "country": "India",
+      "eventName": "HSBC India Manufacturing PMI",
+      "actual": "55.7",
+      "consensus": "56.0",
+      "previous": "54.7",
+      "description": "The Purchasing Managers Index (PMI) is a composite indicator designed to provide an overall view of activity in the manufacturing sector and acts as an leading indicator for the whole economy. The PMI is a composite index based on the diffusion indexes for the following five indicators and their weight: New orders - 0.3, Output - 0.25 , Employment - 0.2, Suppliers delivery times - 0.15 and Stock of items purchased - 0.1 with the Delivery times index inverted so that it moves in a comparable direction. When PMI is below 50.0 this indicates that the manufacturing economy is declining and a value above 50.0 indicates an expansion of the manufacturing economy. The individual survey indexes have been seasonally adjusted using the US Bureau of Census X-11 programme. The seasonally adjusted series are then used to calculate the seasonally adjusted PMI. &lt;/BR&gt;A higher than expected reading should be taken as positive/bullish for the INR , while a lower than expected reading should be taken as negative/bearish for the INR."
+     },
+     {
+      "gmt": "00:30",
+      "country": "Australia",
+      "eventName": "Commodity Prices",
+      "actual": "8.1%",
+      "consensus": " ",
+      "previous": "12.5%",
+      "description": "Commodity Prices measures the change in the selling price of exported commodities.\r\nThe commodity sector accounts for over half of Australia&#039;s export income.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the AUD, while a lower than expected reading should be taken as negative/bearish for the AUD."
+     },
+     {
+      "gmt": "01:00",
+      "country": "Russia",
+      "eventName": "S&P Global Manufacturing PMI",
+      "actual": "48.9",
+      "consensus": " ",
+      "previous": "49.9",
+      "description": "The Russian HSBC Manufacturing PMI is a composite indicator designed to provide an overall view of activity in the manufacturing sector and acts as an leading indicator for the whole economy. When the PMI is below 50.0 this indicates that the manufacturing economy is declining and a value above 50.0 indicates an expansion of the manufacturing economy.&lt;br/&gt;&lt;br/&gt;\r\nFlash figures are released approximately 6 business days prior to the end of the month. Final figures overwrite the flash figures upon release and are in turn overwritten as the next Flash is available. &lt;br/&gt;&lt;br/&gt;\r\nThe HSBC Manufacturing PMI is concluded from a monthly survey of hundreds of purchasing managers, which asks respondents to rate the relative level of business conditions including employment, production, new orders, prices, supplier deliveries, and inventories.&lt;br/&gt;&lt;br/&gt;A higher than expected reading should be taken as positive/bullish for the RUB , while a lower than expected reading should be taken as negative/bearish for the RUB."
+     },
+     {
+      "gmt": "02:00",
+      "country": "United Kingdom",
+      "eventName": "Nationwide HPI",
+      "actual": "-0.2%",
+      "consensus": "-0.2%",
+      "previous": "-0.1%",
+      "description": "The Nationwide Housing Price Index (HPI) measures the change in the selling price of homes with mortgages backed by Nationwide. It is the U.K.&#039;s second earliest report on housing inflation.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the GBP, while a lower than expected reading should be taken as negative/bearish for the GBP."
+     },
+     {
+      "gmt": "02:00",
+      "country": "United Kingdom",
+      "eventName": "Nationwide HPI",
+      "actual": "0.0%",
+      "consensus": " ",
+      "previous": "0.5%",
+      "description": "The Nationwide House price index is a statistic designed to reflect the average change of house prices across the country . This survey is preformed by Nationwide Housing society, UK&#039;s second largest mortgage provider, Nationwide bases its index on its own mortgage approvals. Unlike Halifax, however, it covers only 10% of the mortgage market. Nationwide only takes into account owner occupied properties and houses sold at &quot;true market prices&quot;, i.e. no council estate sales etc. Nationwide has been publishing quarterly property price reports since 1952, and monthly indices since 1993. Like the Halifax, this is a volume-weighted index of typically transacted house prices. A higher than expected number should be taken as positive to the GBP while a lower than expected number as negative."
+     },
+     {
+      "gmt": "02:30",
+      "country": "Switzerland",
+      "eventName": "Retail Sales",
+      "actual": "3.8%",
+      "consensus": "1.8%",
+      "previous": "2.0%",
+      "description": "Retail Sales measure the change in the total value of inflation-adjusted sales at the retail level. It is the foremost indicator of consumer spending, which accounts for the majority of overall economic activity.\r\n&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the CHF, while a lower than expected reading should be taken as negative/bearish for the CHF."
+     },
+     {
+      "gmt": "03:15",
+      "country": "Australia",
+      "eventName": "RBA Gov Bullock Speaks",
+      "actual": "&nbsp;",
+      "consensus": " ",
+      "previous": "&nbsp;",
+      "description": "Ms Bullock commenced as Governor on 18 September 2023. She is Chair of the Reserve Bank Board, Payments System Board and Council of Financial Regulators. Prior to her current role, Ms Bullock was the Deputy Governor of the Reserve Bank of Australia."
+     },
+     {
+      "gmt": "03:15",
+      "country": "Spain",
+      "eventName": "HCOB Spain Manufacturing PMI",
+      "actual": "52.3",
+      "consensus": "52.5",
+      "previous": "52.2",
+      "description": "The Spanish Manufacturing PMI is a composite indicator designed to provide an overall view of activity in the manufacturing sector and acts as an leading indicator for the whole economy.When PMI is below 50.0 this indicates that the manufacturing economy is declining and a value above 50.0 indicates an expansion of the manufacturing economy. The individual survey indexes have been seasonally adjusted using the US Bureau of Census X-11 program. The seasonally adjusted series are then used to calculate the seasonally adjusted PMI.&lt;/BR&gt;A higher than expected reading should be taken as positive/bullish for the EUR , while a lower than expected reading should be taken as negative/bearish for the EUR."
+     },
+     {
+      "gmt": "03:30",
+      "country": "Switzerland",
+      "eventName": "procure.ch Manufacturing PMI",
+      "actual": "56.7",
+      "consensus": "56.2",
+      "previous": "56.7",
+      "description": "procure.ch Purchasing Manager&#039;s Index (PMI) measures the activity level of purchasing managers in the manufacturing sector. A reading above 50 indicates expansion in the sector; a reading below 50 indicates contraction. Traders watch these surveys closely as purchasing managers usually have early access to data about their company’s performance, which can be a leading indicator of overall economic performance.\r\n\r\nA higher than expected reading should be taken as positive/bullish for the CHF, while a lower than expected reading should be taken as negative/bearish for the CHF."
+     },
+     {
+      "gmt": "03:30",
+      "country": "Hong Kong",
+      "eventName": "Retail Sales",
+      "actual": "0.3%",
+      "consensus": " ",
+      "previous": "6.4%",
+      "description": "Retail Sales measure the change in the total value of inflation-adjusted sales at the retail level. It is the foremost indicator of consumer spending, which accounts for the majority of overall economic activity. &lt;/BR&gt;A higher than expected reading should be taken as positive/bullish for the HKD , while a lower than expected reading should be taken as negative/bearish for the HKD."
+     },
+     {
+      "gmt": "03:45",
+      "country": "Italy",
+      "eventName": "HCOB Italy Manufacturing PMI",
+      "actual": "50.6",
+      "consensus": "50.0",
+      "previous": "49.4",
+      "description": "The Italian Manufacturing Purchasing Managers&#039; Index (PMI) measures the activity level of purchasing managers in the manufacturing sector. A reading above 50 indicates expansion in the sector; below indicates contraction. Traders watch these surveys closely as purchasing managers usually have early access to data about their company’s performance, which can be a leading indicator of overall economic performance.\r\n\r\nA higher than expected reading should be taken as positive/bullish for the EUR, while a lower than expected reading should be taken as negative/bearish for the EUR."
+     },
+     {
+      "gmt": "03:50",
+      "country": "France",
+      "eventName": "HCOB France Manufacturing PMI",
+      "actual": "47.6",
+      "consensus": "47.9",
+      "previous": "49.5",
+      "description": "The French Manufacturing Purchasing Manager&#039;s Index (PMI) measures the activity level of purchasing managers in the manufacturing sector. A reading above 50 indicates expansion in the sector; a reading below 50 indicates contraction. Traders watch these surveys closely as purchasing managers usually have early access to data about their company’s performance, which can be a leading indicator of overall economic performance.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the EUR, while a lower than expected reading should be taken as negative/bearish for the EUR."
+     },
+     {
+      "gmt": "03:55",
+      "country": "United Kingdom",
+      "eventName": "BoE MPC Member Pill Speaks",
+      "actual": "&nbsp;",
+      "consensus": " ",
+      "previous": "&nbsp;",
+      "description": ""
+     },
+     {
+      "gmt": "03:55",
+      "country": "Germany",
+      "eventName": "HCOB Germany Manufacturing PMI",
+      "actual": "55.1",
+      "consensus": "55.0",
+      "previous": "54.2",
+      "description": "The German Manufacturing Purchasing Managers&#039; Index (PMI) measures the activity level of purchasing managers in the manufacturing sector. A reading above 50 indicates expansion in the sector; below indicates contraction. Traders watch these surveys closely as purchasing managers usually have early access to data about their company’s performance, which can be a leading indicator of overall economic performance.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the EUR, while a lower than expected reading should be taken as negative/bearish for the EUR."
+     },
+     {
+      "gmt": "04:00",
+      "country": "Italy",
+      "eventName": "Italian GDP",
+      "actual": "0.1%",
+      "consensus": "0.0%",
+      "previous": "0.2%",
+      "description": "Gross Domestic Product (GDP) is the broadest measure of economic activity and is a key indicator of economic health. The quarterly percent changes in GDP show the growth rate of the economy as a whole. &lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the EUR, while a lower than expected reading should be taken as negative/bearish for the EUR."
+     },
+     {
+      "gmt": "04:00",
+      "country": "Italy",
+      "eventName": "Italian GDP",
+      "actual": "0.9%",
+      "consensus": "0.8%",
+      "previous": "1.0%",
+      "description": "Gross Domestic Product (GDP) is the broadest measure of economic activity and is a key indicator of economic health. The quarterly percent changes in GDP show the growth rate of the economy as a whole. &lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the EUR, while a lower than expected reading should be taken as negative/bearish for the EUR."
+     },
+     {
+      "gmt": "04:00",
+      "country": "Euro Zone",
+      "eventName": "HCOB Eurozone Manufacturing PMI",
+      "actual": "53.0",
+      "consensus": "52.9",
+      "previous": "52.7",
+      "description": "The Manufacturing Purchasing Managers&#039; Index (PMI) measures the activity level of purchasing managers in the manufacturing sector. A reading above 50 indicates expansion in the sector; below 50 indicates contraction. Traders watch these surveys closely as purchasing managers usually have early access to data about their company’s performance, which can be a leading indicator of overall economic performance.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the EUR, while a lower than expected reading should be taken as negative/bearish for the EUR."
+     },
+     {
+      "gmt": "04:00",
+      "country": "South Africa",
+      "eventName": "GDP Annualized",
+      "actual": "0.4%",
+      "consensus": " ",
+      "previous": "-0.1%",
+      "description": "Gross National Product and Gross Domestic Product is the total value of the finished goods and services produced in the economy. It is not a precise measure of national economic well-being but expressed in volume (adjusted for inflation) it is the closest single number we have got to such a measure. It is the sum of final expenditures; Export of goods and services, Imports of goods and services, Private Consumption, Government Consumption, Gross Fixed Capital Formation and Increases/Decreases(-) in stocks&lt;/BR&gt;A higher than expected reading should be taken as positive/bullish for the ZAR , while a lower than expected reading should be taken as negative/bearish for the ZAR."
+     },
+     {
+      "gmt": "04:00",
+      "country": "South Africa",
+      "eventName": "GDP",
+      "actual": "1.1%",
+      "consensus": " ",
+      "previous": "1.0%",
+      "description": "Gross National Product and Gross Domestic Product is the total value of the finished goods and services produced in the economy. It is not a precise measure of national economic well-being but expressed in volume (adjusted for inflation) it is the closest single number we have got to such a measure. It is the sum of final expenditures; Export of goods and services, Imports of goods and services, Private Consumption, Government Consumption, Gross Fixed Capital Formation and Increases/Decreases(-) in stocks&lt;/BR&gt;A higher than expected reading should be taken as positive/bullish for the ZAR , while a lower than expected reading should be taken as negative/bearish for the ZAR."
+     },
+     {
+      "gmt": "04:30",
+      "country": "United Kingdom",
+      "eventName": "S&P Global Manufacturing PMI",
+      "actual": "53.0",
+      "consensus": "52.7",
+      "previous": "52.8",
+      "description": "The Manufacturing Purchasing Managers&#039; Index (PMI) measures the activity level of purchasing managers in the manufacturing sector. A reading above 50 indicates expansion in the sector; below 50 indicates contraction. Traders watch these surveys closely as purchasing managers usually have early access to data about their company’s performance, which can be a leading indicator of overall economic performance.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the GBP, while a lower than expected reading should be taken as negative/bearish for the GBP."
+     },
+     {
+      "gmt": "04:40",
+      "country": "Spain",
+      "eventName": "Spanish 12-Month Letras Auction",
+      "actual": "3.071%",
+      "consensus": " ",
+      "previous": "3.045%",
+      "description": "The figures displayed in the calendar represent the average yield on the Letras del Tesoro auctioned. &lt;BR/&gt;&lt;BR/&gt;Spanish Bills have maturities of less then two years. Governments issue treasuries to borrow money to cover the gap between the amount they receive in taxes and the amount they spend to refinance existing debt and/or to raise capital.&lt;BR/&gt;&lt;BR/&gt;The yield on the Letras del Tesoro represents the return an investor will receive by holding the treasury for its entire duration. All bidders receive the same rate at the highest accepted bid.&lt;BR/&gt;&lt;BR/&gt;Yield fluctuations should be monitored closely as an indicator of the government debt situation. Investors compare the average rate at auction to the rate at previous auctions of the same security."
+     },
+     {
+      "gmt": "04:40",
+      "country": "Spain",
+      "eventName": "Spanish 6-Month Letras Auction",
+      "actual": "2.892%",
+      "consensus": " ",
+      "previous": "2.822%",
+      "description": "The figures displayed in the calendar represent the average yield on the Letras del Tesoro auctioned. &lt;BR/&gt;&lt;BR/&gt;Spanish Bills have maturities of less then two years. Governments issue treasuries to borrow money to cover the gap between the amount they receive in taxes and the amount they spend to refinance existing debt and/or to raise capital.&lt;BR/&gt;&lt;BR/&gt;The yield on the Letras del Tesoro represents the return an investor will receive by holding the treasury for its entire duration. All bidders receive the same rate at the highest accepted bid.&lt;BR/&gt;&lt;BR/&gt;Yield fluctuations should be monitored closely as an indicator of the government debt situation. Investors compare the average rate at auction to the rate at previous auctions of the same security."
+     },
+     {
+      "gmt": "05:00",
+      "country": "Euro Zone",
+      "eventName": "Core CPI",
+      "actual": "2.4%",
+      "consensus": "2.6%",
+      "previous": "2.6%",
+      "description": "The Core Consumer Price Index (CPI) measures the change in the price of goods and services purchased by consumers, excluding food, energy, alcohol, and tobacco. The data has a relatively mild impact because overall CPI is the European Central Bank&#039;s mandated <a href=\"https://www.investing.com/academy/trading/inflation-definition/\">inflation</a> target.\n&lt;BR/&gt;\nA higher than expected reading should be taken as positive/bullish for the EUR, while a lower than expected reading should be taken as negative/bearish for the EUR."
+     },
+     {
+      "gmt": "05:00",
+      "country": "Euro Zone",
+      "eventName": "Core CPI",
+      "actual": "-0.7%",
+      "consensus": " ",
+      "previous": "0.3%",
+      "description": "The Core Consumer Price Index (CPI) measures the changes in the price of goods and services, excluding food and energy. The CPI measures price change from the perspective of the consumer. It is a key way to measure changes in purchasing trends and <a href=\"https://www.investing.com/academy/trading/inflation-definition/\">inflation</a>.\n\nA higher than expected reading should be taken as positive/bullish for the EUR, while a lower than expected reading should be taken as negative/bearish for the EUR."
+     },
+     {
+      "gmt": "05:00",
+      "country": "Euro Zone",
+      "eventName": "CPI",
+      "actual": "3.7%",
+      "consensus": "3.8%",
+      "previous": "4.0%",
+      "description": "The Consumer Price Index (CPI) measures the change in the price of goods and services from the perspective of the consumer. It is a key way to measure changes in purchasing trends and <a href=\"https://www.investing.com/academy/trading/inflation-definition/\">inflation</a>. &lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the EUR, while a lower than expected reading should be taken as negative/bearish for the EUR."
+     },
+     {
+      "gmt": "05:00",
+      "country": "Euro Zone",
+      "eventName": "CPI",
+      "actual": "-0.6%",
+      "consensus": "-0.4%",
+      "previous": "0.5%",
+      "description": "The Consumer Price Index (CPI) measures the change in the price of goods and services from the perspective of the consumer. It is a key way to measure changes in purchasing trends and <a href=\"https://www.investing.com/academy/trading/inflation-definition/\">inflation</a>. The impact on the currency may go both ways, a rise in CPI may lead to a rise in interest rates and a rise in local currency, on the other hand, during recession, a rise in CPI may lead to a deepened recession and therefore a fall in local currency."
+     },
+     {
+      "gmt": "05:00",
+      "country": "Euro Zone",
+      "eventName": "CPI, n.s.a",
+      "actual": "104.15",
+      "consensus": " ",
+      "previous": "104.80",
+      "description": ""
+     },
+     {
+      "gmt": "05:00",
+      "country": "Euro Zone",
+      "eventName": "HICP ex Energy & Food",
+      "actual": "2.1%",
+      "consensus": " ",
+      "previous": "2.2%",
+      "description": "The harmonised indices of consumer prices (HICPs) are calculated according to harmonised definitions and therefore provide the best statistical basis for international comparisons of consumer price inflation from the European Union perspective.The HICP for the euro area is the key indicator of price stability recognised by the European Central Bank and the European System of Central Banks."
+     },
+     {
+      "gmt": "05:00",
+      "country": "Euro Zone",
+      "eventName": "HICP ex Energy and Food",
+      "actual": "-0.6%",
+      "consensus": " ",
+      "previous": "0.3%",
+      "description": "The harmonised indices of consumer prices (HICPs) are calculated according to harmonised definitions and therefore provide the best statistical basis for international comparisons of consumer price inflation from the European Union perspective.The HICP for the euro area is the key indicator of price stability recognised by the European Central Bank and the European System of Central Banks."
+     },
+     {
+      "gmt": "05:30",
+      "country": "United Kingdom",
+      "eventName": "5-Year Treasury Gilt Auction",
+      "actual": "4.944%",
+      "consensus": " ",
+      "previous": "5.036%",
+      "description": "The figures displayed in the calendar represent the yield on the Treasury Gilt auctioned.&lt;BR/&gt;&lt;BR/&gt;U.K. Treasury Gilts have maturities up to 50 years. Governments issue treasuries to borrow money to cover the gap between the amount they receive in taxes and the amount they spend to refinance existing debt and/or to raise capital. The rate on a Treasury Gilt represents the return an investor will receive by holding the note for its entire duration. All bidders receive the same rate at the highest accepted bid.&lt;BR/&gt;&lt;BR/&gt;Yield fluctuations should be monitored closely as an indicator of the government debt situation. Investors compare the average rate at auction to the rate at previous auctions of the same security."
+     },
+     {
+      "gmt": "05:30",
+      "country": "Germany",
+      "eventName": "German 5-Year Bobl Auction",
+      "actual": "3.120%",
+      "consensus": " ",
+      "previous": "3.140%",
+      "description": "The figures displayed in the calendar represent the average yield on the Bobls note auctioned.&lt;BR/&gt;&lt;BR/&gt; German Bobls notes have maturities of five years. Governments issue treasuries to borrow money to cover the gap between the amount they receive in taxes and the amount they spend to refinance existing debt and/or to raise capital.&lt;BR/&gt;&lt;BR/&gt;\r\nThe yield on the Bobls represents the return an investor will receive by holding the treasury for its entire duration. All bidders receive the same rate at the highest accepted bid.&lt;BR/&gt;&lt;BR/&gt;\r\nYield fluctuations should be monitored closely as an indicator of the government debt situation. Investors compare the average rate at auction to the rate at previous auctions of the same security.\r\n"
+     },
+     {
+      "gmt": "06:30",
+      "country": "India",
+      "eventName": "Balance of Payments (USD)",
+      "actual": "74.900B",
+      "consensus": " ",
+      "previous": "-8.100B",
+      "description": "The overall balance is the sum of the total capital account, current account and errors and omissions.\nBalance of payments is a set of accounts recording all economic transactions between the residents of the country and the rest of the world in a given period of time, usually one year. Payments into the country are called credits, payments out of the country are called debits.\nThere are three main components of a balance of payments:\n- current account\n- capital account\n- financial account\n \nEither a surplus or a deficit can be shown in any of these components.\nBalance of payments shows strenghts and weaknesses in a country's economy and therefore helps to achieve balanced economic growth. The release of a balance of payments report can have a significant effect on the exchange rate of a national currency against other currencies. It is also important to investors of domestic companies that depend on exports."
+     },
+     {
+      "gmt": "06:30",
+      "country": "India",
+      "eventName": "Current Account % of GDP",
+      "actual": "-2.00%",
+      "consensus": " ",
+      "previous": "-0.50%",
+      "description": ""
+     },
+     {
+      "gmt": "06:30",
+      "country": "India",
+      "eventName": "Current Account (USD)",
+      "actual": "-19.20B",
+      "consensus": "-19.60B",
+      "previous": "-4.20B",
+      "description": "Current account is the international flow of money for purposes other than investments. It offers a broad picture of how an economy is managing its finances with the rest of the world. If a country has a deficit in its current account it means that it has a saving deficit. The country is living above its means and is gradually becoming indebted to the world. The current account consists of the net total of:\n- (BOP) TRADE BALANCE: Export f.o.b. less Imports c.i.f.\n- (BOP) GENERAL GOVERNMENT: This covers all government current expenditure and receipts not appropriated to trade balance or to other transactions.\n- (BOP) TRANSPORT: Sea Transport and Civil Aviation: Receipts and payments for passenger fares, freight, charter hire, passage money, oil bunkers, airport charges and other disbursements.\n- (BOP) TRAVEL: The net value of Personal expenditure from tourism.\n- (BOP) FINANCIALS AND OTHER SERVICES\n- (BOP) INTEREST, PROFITS, AND DIVIDENDS\n- (BOP) TRANSFERS\nA higher than expected reading should be taken as positive/bullish for the INR, while a lower than expected reading should be taken as negative/bearish for the INR."
+     },
+     {
+      "gmt": "06:30",
+      "country": "India",
+      "eventName": "Trade Balance (USD)",
+      "actual": "-88.600B",
+      "consensus": " ",
+      "previous": "-86.100B",
+      "description": "Balance of payments is a set of accounts recording all economic transactions between the residents of the country and the rest of the world in a given period of time, usually one year. Payments into the country are called credits, payments out of the country are called debits. Current account records the values of the following:\n- TRADE BALANCE Exports and Imports of goods and services\n- income payments and expenditure interest, dividends, salaries\n- unilateral transfers aid, taxes, one-way gifts\n \nIt shows how a country deals with the global economy on a non-investment basis."
+     },
+     {
+      "gmt": "07:00",
+      "country": "New Zealand",
+      "eventName": "GlobalDairyTrade Price Index",
+      "actual": "-3.6%",
+      "consensus": " ",
+      "previous": "0.0%",
+      "description": "Measures the weighted-average price of 9 dairy products sold at auction every 2 weeks. It is viewed as a leading indicator of New Zealand's trade balance because rising commodity prices boost export income. The dairy industry is New Zealand's biggest export earner, accounting for more than 29% by value of the country's exports."
+     },
+     {
+      "gmt": "07:00",
+      "country": "New Zealand",
+      "eventName": "Milk Auctions",
+      "actual": "4,020.0",
+      "consensus": " ",
+      "previous": "4,182.0",
+      "description": "Measures the weighted-average price of 9 dairy products sold at auction every 2 weeks. It is viewed as a leading indicator of New Zealand's trade balance because rising commodity prices boost export income. The dairy industry is New Zealand's biggest export earner, accounting for more than 29% by value of the country's exports."
+     },
+     {
+      "gmt": "07:00",
+      "country": "South Africa",
+      "eventName": "Total Vehicle Sales",
+      "actual": "5.00%",
+      "consensus": " ",
+      "previous": "10.40%",
+      "description": "Retail sales data represents total consumer purchase from retail stores. It provides valuable information about consumer spending which makes up the consumption part of GDP. The most volatile components like autos, gas prices and food prices are often removed from the report to show more underlying demand patterns as changes in sales in these categories are frequently a result of price changes. It is not adjusted for inflation. Spending on services is not included.Rising retail sales indicate stronger economic growth. However, if the increase is larger than forecast, it may be inflationary."
+     },
+     {
+      "gmt": "07:00",
+      "country": "South Africa",
+      "eventName": "Total Vehicle Sales",
+      "actual": "57.66K",
+      "consensus": " ",
+      "previous": "61.90K",
+      "description": "Retail sales data represents total consumer purchase from retail stores. It provides valuable information about consumer spending which makes up the consumption part of GDP. The most volatile components like autos, gas prices and food prices are often removed from the report to show more underlying demand patterns as changes in sales in these categories are frequently a result of price changes. It is not adjusted for inflation. Spending on services is not included.Rising retail sales indicate stronger economic growth. However, if the increase is larger than forecast, it may be inflationary."
+     },
+     {
+      "gmt": "07:50",
+      "country": "United Kingdom",
+      "eventName": "BoE Breeden Speaks",
+      "actual": "&nbsp;",
+      "consensus": " ",
+      "previous": "&nbsp;",
+      "description": ""
+     },
+     {
+      "gmt": "08:00",
+      "country": "Brazil",
+      "eventName": "S&P Global Manufacturing PMI",
+      "actual": "43.4",
+      "consensus": " ",
+      "previous": "46.1",
+      "description": "The HSBC Brazil Manufacturing PMI is based on data compiled from monthly replies to questionnaires sent to purchasing executives in around 400 manufacturing companies. The panel is stratified geographically and by Standard Industrial Classification (SIC) group, based on industry contribution to Brazilian GDP. \r\nSurvey responses reflect the change, if any, in the current month compared to the previous month based on data collected mid-month.An index reading above 50 indicates an overall increase in that variable, below 50 an overall decrease."
+     },
+     {
+      "gmt": "08:30",
+      "country": "Germany",
+      "eventName": "German Buba Vice President Buch Speaks",
+      "actual": "&nbsp;",
+      "consensus": " ",
+      "previous": "&nbsp;",
+      "description": ""
+     },
+     {
+      "gmt": "08:55",
+      "country": "United States",
+      "eventName": "Redbook",
+      "actual": "13.0%",
+      "consensus": " ",
+      "previous": "11.3%",
+      "description": "The Redbook Index is a sales-weighted of year-over-year same-store sales growth in a sample of large US general merchandise retailers representing about 9,000 stores. A higher than expected number should be taken as positive to the USD, while a lower than expected number as negative."
+     },
+     {
+      "gmt": "09:30",
+      "country": "Canada",
+      "eventName": "S&P Global Manufacturing PMI",
+      "actual": "50.1",
+      "consensus": " ",
+      "previous": "49.6",
+      "description": "The Index (PMI) measures the activity level of purchasing managers in the services sector. A reading above 50 indicates expansion in the manufacturing sector; a reading below 50 indicates contraction.\r\nA higher than expected reading should be taken as positive/bullish for the CAD , while a lower than expected reading should be taken as negative/bearish for the CAD."
+     },
+     {
+      "gmt": "09:45",
+      "country": "United States",
+      "eventName": "S&P Global Manufacturing PMI",
+      "actual": "53.8",
+      "consensus": "54.5",
+      "previous": "54.9",
+      "description": "The Manufacturing Purchasing Managers&#039; Index (PMI) measures the activity level of purchasing managers in the manufacturing sector. A reading above 50 indicates expansion in the sector; below 50 indicates contraction. Traders watch these surveys closely as purchasing managers usually have early access to data about their company’s performance, which can be a leading indicator of overall economic performance.\r\n\r\nA higher than expected reading should be taken as positive/bullish for the USD while a lower than expected reading should be taken as negative/bearish for the USD."
+     },
+     {
+      "gmt": "10:00",
+      "country": "United States",
+      "eventName": "Construction Spending",
+      "actual": "1.7%",
+      "consensus": "0.7%",
+      "previous": "-1.2%",
+      "description": "The Construction Spending index measures the change in the total amount spent on construction. The data is subject to large revisions and as such, this report rarely has any market impact.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the USD, while a lower than expected reading should be taken as negative/bearish for the USD."
+     },
+     {
+      "gmt": "10:00",
+      "country": "United States",
+      "eventName": "FOMC Member Bowman Speaks",
+      "actual": "&nbsp;",
+      "consensus": " ",
+      "previous": "&nbsp;",
+      "description": "Michelle W. Bowman took office as a member of the Board of Governors of the Federal Reserve System on November 26, 2018, to fill an unexpired term ending January 31, 2020. Her public engagements are often used to drop subtle clues regarding future monetary policy."
+     },
+     {
+      "gmt": "10:00",
+      "country": "United States",
+      "eventName": "IBD/TIPP Economic Optimism",
+      "actual": "45.4",
+      "consensus": "49.3",
+      "previous": "48.5",
+      "description": "The Investor&#039;s Business Daily (IBD), TechnoMetrica Institute of Policy and Politics (TIPP) Economic Optimism Index rates the relative level of economic conditions, including six-month economic outlook, personal financial outlook and confidence in federal economic policies. A level above 50.0 indicates optimism; below indicates pessimism.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the USD, while a lower than expected reading should be taken as negative/bearish for the USD."
+     },
+     {
+      "gmt": "10:00",
+      "country": "United States",
+      "eventName": "ISM Manufacturing Employment",
+      "actual": "54.2",
+      "consensus": " ",
+      "previous": "52.4",
+      "description": "The Institute of Supply Management (ISM) Manufacturing Purchasing Managers Index (PMI) Report on Business is based on data compiled from monthly replies to questions asked of purchasing and supply executives in over 400 industrial companies. For each of the indicators measured (New Orders, Backlog of Orders, New Export Orders, Imports, Production, Supplier Deliveries, Inventories, Customers Inventories, Employment, and Prices), this report shows the percentage reporting each response, the net difference between the number of responses in the positive economic direction and the negative economic direction and the diffusion index. Responses are raw data and are never changed. &lt;br/&gt;&lt;br/&gt;The diffusion index includes the percent of positive responses plus one-half of those responding the same (considered positive). The resulting single index number is then seasonally adjusted to allow for the effects of repetitive intra-year variations resulting primarily from normal differences in weather conditions, various institutional arrangements, and differences attributable to non-moveable holidays. All seasonal adjustment factors are supplied by the U.S. Department of Commerce and are subject annually to relatively minor changes when conditions warrant them. &lt;BR/&gt;&lt;BR/&gt;The PMI is a composite index based on the seasonally adjusted diffusion indices for five of the indicators with varying weights: New Orders --30% Production --25% Employment --20% Supplier Deliveries --15% and Inventories -- 10%. &lt;br/&gt;&lt;br/&gt;A higher than expected reading should be taken as positive/bullish for the USD, while a lower than expected reading should be taken as negative/bearish for the USD."
+     },
+     {
+      "gmt": "10:00",
+      "country": "United States",
+      "eventName": "ISM Manufacturing New Orders Index",
+      "actual": "56.9",
+      "consensus": " ",
+      "previous": "55.5",
+      "description": "The Manufacturing ISM Report On Business is based on data compiled from monthly replies to questions asked of purchasing and supply executives in over 400 industrial companies.For each of the indicators measured (New Orders, Backlog of Orders, New Export Orders, Imports, Production, Supplier Deliveries, Inventories, Customers Inventories, Employment, and Prices), this report shows the percentage reporting each response,the net difference between the number of responses in the positive economic directionand the negative economic direction and the diffusion index. Responses are raw data and are never changed. The diffusion index includes the percent of positive responses plus one-half of those responding the same (considered positive). The resulting single index number is then seasonally adjusted to allow for the effects of repetitive intra-year variations resulting primarily from normal differences in weather conditions, various institutional arrangements, and differences attributable to non-moveable holidays. All seasonal adjustment factors are supplied by the U.S. Department of Commerce and are subject annually to relatively minor changes when conditions warrant them. The PMI is a composite index based on the seasonally adjusted diffusion indices for five of the indicators with varying weights: New Orders --30% Production --25% Employment --20% Supplier Deliveries --15% and Inventories -- 10%."
+     },
+     {
+      "gmt": "10:00",
+      "country": "United States",
+      "eventName": "ISM Manufacturing PMI",
+      "actual": "55.4",
+      "consensus": "55.0",
+      "previous": "55.5",
+      "description": "The Institute of Supply Management (ISM) Manufacturing Purchasing Managers Index (PMI) Report on Business is based on data compiled from monthly replies to questions asked of purchasing and supply executives in over 400 industrial companies. For each of the indicators measured (New Orders, Backlog of Orders, New Export Orders, Imports, Production, Supplier Deliveries, Inventories, Customers Inventories, Employment, and Prices), this report shows the percentage reporting each response, the net difference between the number of responses in the positive economic direction and the negative economic direction and the diffusion index. Responses are raw data and are never changed. &lt;br/&gt;&lt;br/&gt;The diffusion index includes the percent of positive responses plus one-half of those responding the same (considered positive). The resulting single index number is then seasonally adjusted to allow for the effects of repetitive intra-year variations resulting primarily from normal differences in weather conditions, various institutional arrangements, and differences attributable to non-moveable holidays. All seasonal adjustment factors are supplied by the U.S. Department of Commerce and are subject annually to relatively minor changes when conditions warrant them. &lt;BR/&gt;&lt;BR/&gt;The PMI is a composite index based on the seasonally adjusted diffusion indices for five of the indicators with varying weights: New Orders --30% Production --25% Employment --20% Supplier Deliveries --15% and Inventories -- 10%. &lt;br/&gt;&lt;br/&gt;A higher than expected reading should be taken as positive/bullish for the USD, while a lower than expected reading should be taken as negative/bearish for the USD."
+     },
+     {
+      "gmt": "10:00",
+      "country": "United States",
+      "eventName": "ISM Manufacturing Prices",
+      "actual": "70.2",
+      "consensus": "71.4",
+      "previous": "75.2",
+      "description": "The Institute of Supply Management (ISM) Manufacturing Purchasing Managers Index (PMI) Report on Business is based on data compiled from monthly replies to questions asked of purchasing and supply executives in over 400 industrial companies. For each of the indicators measured (New Orders, Backlog of Orders, New Export Orders, Imports, Production, Supplier Deliveries, Inventories, Customers Inventories, Employment, and Prices), this report shows the percentage reporting each response, the net difference between the number of responses in the positive economic direction and the negative economic direction and the diffusion index. Responses are raw data and are never changed. &lt;br/&gt;&lt;br/&gt;The diffusion index includes the percent of positive responses plus one-half of those responding the same (considered positive). The resulting single index number is then seasonally adjusted to allow for the effects of repetitive intra-year variations resulting primarily from normal differences in weather conditions, various institutional arrangements, and differences attributable to non-moveable holidays. All seasonal adjustment factors are supplied by the U.S. Department of Commerce and are subject annually to relatively minor changes when conditions warrant them. &lt;BR/&gt;&lt;BR/&gt;The PMI is a composite index based on the seasonally adjusted diffusion indices for five of the indicators with varying weights: New Orders --30% Production --25% Employment --20% Supplier Deliveries --15% and Inventories -- 10%. &lt;br/&gt;&lt;br/&gt;The Prices Paid subcategory is a diffusion index calculated by adding the percent of responses indicating they paid more for inputs plus one-half of those responding that they paid the same for inputs. The resulting single index number is then seasonally adjusted.<BR/><BR/>The Prices Paid diffusion index is one of a number of indicators pointing to the degree of inflationary pressures in the economy. <br/><br/>\r\nA higher than expected reading should be taken as positive/bullish for the USD, while a lower than expected reading should be taken as negative/bearish for the USD."
+     },
+     {
+      "gmt": "10:00",
+      "country": "United States",
+      "eventName": "JOLTS Job Openings",
+      "actual": "7.739M",
+      "consensus": "7.440M",
+      "previous": "7.525M",
+      "description": "A survey done by the US Bureau of Labor Statistics to help measure job vacancies. It collects data from employers about their businesses&#039; employment, job openings, recruitment, hires and separations. &lt;BR/&gt;\nJOLTS defines Job Openings as all positions that are open (not filled) on the last business day of the month. A job is &quot;open&quot; only if it meets all three of the following conditions: &lt;BR/&gt;\n1. A specific position exists and there is work available for that position. &lt;BR/&gt;\n2. The job could start within 30 days, whether or not the establishment finds a suitable candidate during that time. &lt;BR/&gt;\n3. There is active recruiting for workers from outside the establishment location that has the opening. &lt;BR/&gt;\nA reading that is stronger than forecast is generally supportive (bullish) for the USD,  while a weaker than forecast reading is generally negative (bearish) for the USD."
+     },
+     {
+      "gmt": "10:30",
+      "country": "United States",
+      "eventName": "Dallas Fed Services Revenues",
+      "actual": "4.5",
+      "consensus": " ",
+      "previous": "4.4",
+      "description": "survey responses are used to calculate an index for each indicator. Each index is calculated by subtracting the percentage of respondents reporting a decrease from the percentage reporting an increase. When the share of firms reporting an increase exceeds the share of firms reporting a decrease, the index will be greater than zero, suggesting the indicator has increased over the prior month. If the share of firms reporting a decrease exceeds the share reporting an increase, the index will be below zero, suggesting the indicator has decreased over the prior month. An index will be zero when the number of firms reporting an increase is equal to the number of firms reporting a decrease."
+     },
+     {
+      "gmt": "10:30",
+      "country": "United States",
+      "eventName": "Texas Services Sector Outlook",
+      "actual": "-2.1",
+      "consensus": " ",
+      "previous": "4.0",
+      "description": "Survey responses are used to calculate an index for each indicator. Each index is calculated by subtracting the percentage of respondents reporting a decrease from the percentage reporting an increase. When the share of firms reporting an increase exceeds the share of firms reporting a decrease, the index will be greater than zero, suggesting the indicator has increased over the prior month. If the share of firms reporting a decrease exceeds the share reporting an increase, the index will be below zero, suggesting the indicator has decreased over the prior month. An index will be zero when the number of firms reporting an increase is equal to the number of firms reporting a decrease."
+     },
+     {
+      "gmt": "10:45",
+      "country": "Euro Zone",
+      "eventName": "ECB's Lane Speaks",
+      "actual": "&nbsp;",
+      "consensus": " ",
+      "previous": "&nbsp;",
+      "description": "Philip R. Lane, member of the Executive Board of the European Central Bank, is set to speak. His speeches often contain indications on the future possible direction of monetary policy."
+     },
+     {
+      "gmt": "11:30",
+      "country": "United States",
+      "eventName": "Atlanta Fed GDPNow",
+      "actual": "3.1%",
+      "consensus": "2.9%",
+      "previous": "2.9%",
+      "description": "GDPNow is not an official forecast of the Atlanta Fed. Rather, it is best viewed as a running estimate of real GDP growth based on available economic data for the current measured quarter. There are no subjective adjustments made to GDPNow‚Äîthe estimate is based solely on the mathematical results of the model. In particular, it does not capture the impact of COVID-19 and social mobility beyond their impact on GDP source data and relevant economic reports that have already been released. It does not anticipate their impact on forthcoming economic reports beyond the standard internal dynamics of the model."
+     },
+     {
+      "gmt": "13:00",
+      "country": "Euro Zone",
+      "eventName": "ECB's Lane Speaks",
+      "actual": "&nbsp;",
+      "consensus": " ",
+      "previous": "&nbsp;",
+      "description": "Philip R. Lane, member of the Executive Board of the European Central Bank, is set to speak. His speeches often contain indications on the future possible direction of monetary policy."
+     },
+     {
+      "gmt": "14:15",
+      "country": "Australia",
+      "eventName": "RBA Gov Bullock Speaks",
+      "actual": "&nbsp;",
+      "consensus": " ",
+      "previous": "&nbsp;",
+      "description": "Ms Bullock commenced as Governor on 18 September 2023. She is Chair of the Reserve Bank Board, Payments System Board and Council of Financial Regulators. Prior to her current role, Ms Bullock was the Deputy Governor of the Reserve Bank of Australia."
+     },
+     {
+      "gmt": "16:30",
+      "country": "United States",
+      "eventName": "API Weekly Crude Oil Stock",
+      "actual": "-1.191M",
+      "consensus": "-0.410M",
+      "previous": "0.126M",
+      "description": "The American Petroleum Institute reports inventory levels of US crude oil, gasoline and distillates stocks. The figure shows how much oil and product is available in storage.The indicator gives an overview of US petroleum demand.&lt;BR/&gt;&lt;BR/&gt;\r\nIf the increase in crude inventories is more than expected, it implies weaker demand and is bearish for crude prices. The same can be said if a decline in inventories is less than expected. \r\n&lt;BR/&gt;\r\nIf the increase in crude is less than expected, it implies greater demand and is bullish for crude prices. The same can be said if a decline in inventories is more than expected. "
+     },
+     {
+      "gmt": "16:45",
+      "country": "New Zealand",
+      "eventName": "Building Consents",
+      "actual": "-1.1%",
+      "consensus": " ",
+      "previous": "-8.0%",
+      "description": "Building Consents (also known as Building Permits) measures the change in the number of new building consents issued by the government. Building consents are a key indicator of demand in the housing market.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the NZD, while a lower than expected reading should be taken as negative/bearish for the NZD."
+     },
+     {
+      "gmt": "16:45",
+      "country": "New Zealand",
+      "eventName": "Terms of Trade - Exports Prices",
+      "actual": "1.0%",
+      "consensus": " ",
+      "previous": "3.9%",
+      "description": "Export price index is a measure of the average prices of a group of the goods that a country exports. The headline is the percentage change in the index from the previous month or year. It is generally preferable when the index is based on prices taken directly from the exporter. However, in the absence of national sources, data for wholesale prices are taken from world commodity markets and are converted into national currency at period average exchange rates. Changes in this figure represent either a change in the amount of sold goods or in the prices of the goods which might be caused by changing production costs. Export price index servers is an indicator of the economy's total demand for goods and services. Therefore it directly influences GDP."
+     },
+     {
+      "gmt": "16:45",
+      "country": "New Zealand",
+      "eventName": "Terms of Trade - Exports Volume",
+      "actual": "-1.3%",
+      "consensus": " ",
+      "previous": "5.4%",
+      "description": "Exports of goods and services consist of transactions in goods and services (sales, barter, gifts or grants) from residents to non-residents.Excludes re-exports and bunkering, ships stores and passengers effects."
+     },
+     {
+      "gmt": "16:45",
+      "country": "New Zealand",
+      "eventName": "Terms of Trade - Imports Prices",
+      "actual": "0.8%",
+      "consensus": " ",
+      "previous": "13.8%",
+      "description": "Import price index is a measure of the average prices of the goods that a country imports. The headline is the percentage change in the index from the previous month or year. It is generally preferable when the index is based on prices taken directly from the importer. However, in the absence of national sources, data for wholesale prices are taken from world commodity markets and are converted into national currency at period average exchange rates. Changes in this figure represent either a changing foreign demand or a change in prices of foreign goods. Significant changes in foreign goods prices might affect inflation. Increasing index causes higher retail prices in the country. Import price index is an indicator of the economy's total suppy of goods and services."
+     },
+     {
+      "gmt": "16:45",
+      "country": "New Zealand",
+      "eventName": "Terms of Trade Index",
+      "actual": "0.2%",
+      "consensus": "3.1%",
+      "previous": "-8.7%",
+      "description": "The Terms of Trade Index measures the ratio of an export to the price of an import, per commodity. Because New Zealand&#039;s economy relies so highly on exports, this number gives an important indication of the nation&#039;s growth.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the NZD, while a lower than expected reading should be taken as negative/bearish for the NZD."
+     },
+     {
+      "gmt": "17:00",
+      "country": "Australia",
+      "eventName": "AIG Construction Index",
+      "actual": "-18.8",
+      "consensus": " ",
+      "previous": "-25.7",
+      "description": "The Australian Industry Group (AIG) Construction Index rates the relative level of business conditions among construction companies. On the index, a reading above 50 indicates industry expansion, below indicates contraction.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the AUD,\r\nwhile a lower than expected reading should be taken as negative/bearish for the AUD."
+     },
+     {
+      "gmt": "17:00",
+      "country": "Australia",
+      "eventName": "AIG Manufacturing Index",
+      "actual": "-14.4",
+      "consensus": " ",
+      "previous": "-19.9",
+      "description": "The Australian Industry Group (AIG) Manufacturing index rates the relative level of business conditions in the sector. The data is based on a survey of about 200 manufacturers. A reading above 50 indicates expansion in the sector; below 50 indicates contraction. Traders watch these surveys closely as purchasing managers usually have early access to data about their company’s performance, which can be a leading indicator of overall economic performance.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the AUD, while a lower than expected reading should be taken as negative/bearish for the AUD."
+     },
+     {
+      "gmt": "18:00",
+      "country": "South Korea",
+      "eventName": "CPI",
+      "actual": "2.7%",
+      "consensus": "2.9%",
+      "previous": "2.8%",
+      "description": "The Consumer Price Index (CPI) measures the change in the price of goods and services from the perspective of the consumer. It is a key way to measure changes in purchasing trends and <a href=\"https://www.investing.com/academy/trading/inflation-definition/\">inflation</a>.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the KRW, while a lower than expected reading should be taken as negative/bearish for the KRW."
+     },
+     {
+      "gmt": "18:00",
+      "country": "South Korea",
+      "eventName": "CPI",
+      "actual": "-0.3%",
+      "consensus": "-0.2%",
+      "previous": "0.2%",
+      "description": "The Consumer Price Index (CPI) measures the change in the price of goods and services from the perspective of the consumer. It is a key way to measure changes in purchasing trends and <a href=\"https://www.investing.com/academy/trading/inflation-definition/\">inflation</a>.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the KRW, while a lower than expected reading should be taken as negative/bearish for the KRW."
+     },
+     {
+      "gmt": "18:50",
+      "country": "Japan",
+      "eventName": "Monetary Base",
+      "actual": "-13.5%",
+      "consensus": "-11.2%",
+      "previous": "-13.7%",
+      "description": "Monetary Base measures the change in the total amount of domestic currency in circulation and current account deposits held at the Bank of Japan. An increasing supply of money leads to additional spending, which in turn leads to inflation."
+     },
+     {
+      "gmt": "19:30",
+      "country": "Australia",
+      "eventName": "GDP",
+      "actual": "0.3%",
+      "consensus": "0.5%",
+      "previous": "0.5%",
+      "description": "Gross Domestic Product (GDP) measures the annualized change in the inflation-adjusted value of all goods and services produced by the economy. It is the broadest measure of economic activity and the primary indicator of the economy&#039;s health.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the AUD, while a lower than expected reading should be taken as negative/bearish for the AUD."
+     },
+     {
+      "gmt": "19:30",
+      "country": "Australia",
+      "eventName": "GDP",
+      "actual": "1.9%",
+      "consensus": "2.1%",
+      "previous": "2.0%",
+      "description": "Gross Domestic Product (GDP) measures the annualized change in the inflation-adjusted value of all goods and services produced by the economy. It is the broadest measure of economic activity and the primary indicator of the economy&#039;&#039;s health. A stronger than expected number should be taken as positive for the AUD and a lower than expected number as negative to the AUD."
+     },
+     {
+      "gmt": "19:30",
+      "country": "Australia",
+      "eventName": "GDP Capital Expenditure",
+      "actual": "3.1%",
+      "consensus": " ",
+      "previous": "0.4%",
+      "description": "GDP measures summary value of goods and services generated in a relevant country or region. A region's gross domestic product, or GDP, is one of the ways for measuring the size of its economy. Production approach - The sum of the value added created through the production of goods and services within the economy. \r\nCalculation: GDP using the production approach is derived as the sum of gross value added for each industry plus taxes less subsidies on products. \r\nMarket influence of GDP Unexpectedly high quarterly GDP growth is perceived to be potentially inflationary if the economy is close to full capacity; this, in turn, causes bond prices to drop and yields and interest rates to rise. Where the stock market is concerned on one side higher than expected growth leads to \r\nhigher profits and that's good for the stock market."
+     },
+     {
+      "gmt": "19:30",
+      "country": "Australia",
+      "eventName": "GDP Chain Price Index",
+      "actual": "1.7%",
+      "consensus": " ",
+      "previous": "-0.6%",
+      "description": "GDP measures summary value of goods and services generated in a relevant country or region. A region's gross domestic product, or GDP, is one of the ways for measuring the size of its economy. Production approach - The sum of the value added created through the production of goods and services within the economy. \r\nCalculation: GDP using the production approach is derived as the sum of gross value added for each industry plus taxes less subsidies on products. \r\nMarket influence of GDP Unexpectedly high quarterly GDP growth is perceived to be potentially inflationary if the economy is close to full capacity; this, in turn, causes bond prices to drop and yields and interest rates to rise. Where the stock market is concerned on one side higher than expected growth leads to \r\nhigher profits and that's good for the stock market."
+     },
+     {
+      "gmt": "19:30",
+      "country": "Australia",
+      "eventName": "GDP Final Consumption",
+      "actual": "0.5%",
+      "consensus": " ",
+      "previous": "0.6%",
+      "description": "GDP measures summary value of goods and services generated in a relevant country or region. A region's gross domestic product, or GDP, is one of the ways for measuring the size of its economy. Production approach - The sum of the value added created through the production of goods and services within the economy. \r\nCalculation: GDP using the production approach is derived as the sum of gross value added for each industry plus taxes less subsidies on products. \r\nMarket influence of GDP Unexpectedly high quarterly GDP growth is perceived to be potentially inflationary if the economy is close to full capacity; this, in turn, causes bond prices to drop and yields and interest rates to rise. Where the stock market is concerned on one side higher than expected growth leads to \r\nhigher profits and that's good for the stock market."
+     }
+    ]
+   },
+   "message": null,
+   "status": {
+    "rCode": 200,
+    "bCodeMessage": null,
+    "developerMessage": null
+   }
+  },
+  "2026-12-03": {
+   "data": null,
+   "message": null,
+   "status": {
+    "rCode": 200,
+    "bCodeMessage": [
+     {
+      "code": 1002,
+      "errorMessage": "Economic Events Calendar: No record found."
+     }
+    ],
+    "developerMessage": null
+   }
+  },
+  "2026-12-04": {
+   "data": {
+    "asOf": "Sat, Dec 5, 2026",
+    "headers": {
+     "gmt": "Time",
+     "country": "Country",
+     "eventName": "Event",
+     "actual": "Actual",
+     "consensus": "Consensus",
+     "previous": "Previous",
+     "description": "Description"
+    },
+    "rows": [
+     {
+      "gmt": "02:45",
+      "country": "France",
+      "eventName": "French Industrial Production",
+      "actual": "1.7%",
+      "consensus": "0.2%",
+      "previous": "-0.6%",
+      "description": "French Industrial Production measures the change in the total inflation-adjusted value of output produced by French manufacturers, mines, and utilities.\r\n&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the EUR, while a lower than expected reading should be taken as negative/bearish for the EUR."
+     },
+     {
+      "gmt": "03:00",
+      "country": "Spain",
+      "eventName": "Spanish Industrial Production",
+      "actual": "0.2%",
+      "consensus": " ",
+      "previous": "1.9%",
+      "description": "Industrial Production measures the change in the total inflation-adjusted value of output produced by manufacturers, mines, and utilities.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the EUR, while a lower than expected reading should be taken as negative/bearish for the EUR."
+     },
+     {
+      "gmt": "03:30",
+      "country": "Italy",
+      "eventName": "HCOB Italy Construction PMI",
+      "actual": "46.9",
+      "consensus": " ",
+      "previous": "47.3",
+      "description": ""
+     },
+     {
+      "gmt": "03:30",
+      "country": "Germany",
+      "eventName": "HCOB Germany Construction PMI",
+      "actual": "42.6",
+      "consensus": " ",
+      "previous": "41.6",
+      "description": "IHS Markit Germany Construction PMI is compiled from responses to questionnaires\nsent to a panel of about 150 construction company purchasing managers. The panel is stratified by\ncompany workforce size based on contributions to GDP.\n\nSurvey responses are collected during the second half of each month and indicate the direction of change\ncompared to the previous month. A reading above 50 indicates an overall increase compared to the\nprevious month; below 50 signals an overall decrease."
+     },
+     {
+      "gmt": "03:30",
+      "country": "France",
+      "eventName": "HCOB France Construction PMI",
+      "actual": "38.3",
+      "consensus": " ",
+      "previous": "38.8",
+      "description": ""
+     },
+     {
+      "gmt": "03:30",
+      "country": "Euro Zone",
+      "eventName": "HCOB Eurozone Construction PMI",
+      "actual": "42.6",
+      "consensus": " ",
+      "previous": "42.5",
+      "description": ""
+     },
+     {
+      "gmt": "04:00",
+      "country": "United Kingdom",
+      "eventName": "Car Registration",
+      "actual": "5.6%",
+      "consensus": " ",
+      "previous": "5.4%",
+      "description": "The car registrations published by the European Automobile Manufacturers’ Association (ACEA) describe the number of new passenger car registrations in the United Kingdom. If the number increases, this is a sign of increasing consumption. At the same time, British carmakers are earning more money, leading to rising profits. This generally boosts the economy - and vice versa. If car registrations are higher than expected, this usually leads to a rising pound (GBP) exchange rate on the currency markets. Conversely, the pound exchange rate (GBP) falls if new registrations are lower than expected or if expectations are missed."
+     },
+     {
+      "gmt": "04:00",
+      "country": "United Kingdom",
+      "eventName": "United Kingdom New Passenger Cars Registration",
+      "actual": "159,681.0",
+      "consensus": " ",
+      "previous": "152,730.0",
+      "description": "New Passenger Cars Registration"
+     },
+     {
+      "gmt": "04:30",
+      "country": "United Kingdom",
+      "eventName": "S&P Global Construction PMI",
+      "actual": "43.0",
+      "consensus": "44.2",
+      "previous": "43.6",
+      "description": "The Chartered Institute of Purchasing and Supply (CIPS) Construction Purchasing Manager&#039;s Index (PMI) measures the activity level of purchasing managers in the construction industry. A reading above 50 indicates expansion in the construction industry; a reading below indicates contraction. It gives an indication about the health of the construction section in the UK.\r\nTraders watch these surveys closely as purchasing managers usually have early access to data about their company’s performance, which can be a leading indicator of overall economic performance. \r\n&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the GBP, while a lower than expected reading should be taken as negative/bearish for the GBP."
+     },
+     {
+      "gmt": "05:00",
+      "country": "Italy",
+      "eventName": "Italian Retail Sales",
+      "actual": "-0.2%",
+      "consensus": "0.1%",
+      "previous": "0.1%",
+      "description": "Italian Retail Sales measures the change in the total value of sales at the retail level.\r\nIt is the foremost indicator of consumer spending, which accounts for the majority of overall economic activity.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the EUR,\r\nwhile a lower than expected reading should be taken as negative/bearish for the EUR."
+     },
+     {
+      "gmt": "05:00",
+      "country": "Italy",
+      "eventName": "Italian Retail Sales",
+      "actual": "0.9%",
+      "consensus": " ",
+      "previous": "1.5%",
+      "description": "Retail Sales measure the change in the total value of inflation-adjusted sales at the retail level. It is the foremost indicator of consumer spending, which accounts for the majority of overall economic activity.\r\nA higher than expected reading should be taken as positive/bullish for the EUR while a lower than expected reading should be taken as negative/bearish for the EUR."
+     },
+     {
+      "gmt": "05:00",
+      "country": "Euro Zone",
+      "eventName": "Retail Sales",
+      "actual": "0.4%",
+      "consensus": "0.3%",
+      "previous": "-0.7%",
+      "description": "Retail Sales measure the change in the total value of inflation-adjusted sales at the retail level. It is the foremost indicator of consumer spending, which accounts for the majority of overall economic activity.\r\n&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the EUR, while a lower than expected reading should be taken as negative/bearish for the EUR."
+     },
+     {
+      "gmt": "05:00",
+      "country": "Euro Zone",
+      "eventName": "Retail Sales",
+      "actual": "0.1%",
+      "consensus": "0.4%",
+      "previous": "0.2%",
+      "description": "Retail Sales measure the change in the total value of inflation-adjusted sales at the retail level. It is the foremost indicator of consumer spending, which accounts for the majority of overall economic activity.\r\nA higher than expected reading should be taken as positive/bullish for the EUR while a lower than expected reading should be taken as negative/bearish for the EUR."
+     },
+     {
+      "gmt": "06:00",
+      "country": "Germany",
+      "eventName": "German Car Registration",
+      "actual": "4.4%",
+      "consensus": " ",
+      "previous": "1.7%",
+      "description": "Vehicle registrations are used to calculate the number of newly registered passenger cars in a country or region. If the quantity increases, it indicates increased consumption. At the same time, carmakers will earn more revenue and profits. Usually it will boost the economy and vice versa. Actual Data&gt;Forecast Data, Bullish for currency; Actual Data&lt;Forecast Data, Bearish for currency."
+     },
+     {
+      "gmt": "06:30",
+      "country": "India",
+      "eventName": "FX Reserves, USD",
+      "actual": "699.39B",
+      "consensus": " ",
+      "previous": "700.90B",
+      "description": "International reserves are used to settle balance of payments deficits between countries. International reserves are made up of foreign currency assets, gold, holdings of SDRs and reserve position in the IMF.Usually includes foreign currencies themselves, other assets denominated in foreign currencies, and particular amount of special drawing rights (SDRs). A foreign exchange reserve is a useful precaution for countries exposed to financial crises. It can be used for the purpose of intervening in the exchange market to influence or peg the exchange rate.&lt;/BR&gt;A higher than expected reading should be taken as positive/bullish for the INR , while a lower than expected reading should be taken as negative/bearish for the INR."
+     },
+     {
+      "gmt": "08:00",
+      "country": "Euro Zone",
+      "eventName": "ECB's Lane Speaks",
+      "actual": "&nbsp;",
+      "consensus": " ",
+      "previous": "&nbsp;",
+      "description": "Philip R. Lane, member of the Executive Board of the European Central Bank, is set to speak. His speeches often contain indications on the future possible direction of monetary policy."
+     },
+     {
+      "gmt": "08:30",
+      "country": "United States",
+      "eventName": "Average Hourly Earnings",
+      "actual": "0.2%",
+      "consensus": "0.3%",
+      "previous": "0.4%",
+      "description": "Average Hourly Earnings measures the change in the price businesses pay for labor, not including the agricultural sector.\r\n&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the USD, while a lower than expected reading should be taken as negative/bearish for the USD."
+     },
+     {
+      "gmt": "08:30",
+      "country": "United States",
+      "eventName": "Average Hourly Earnings",
+      "actual": "3.0%",
+      "consensus": "3.0%",
+      "previous": "3.2%",
+      "description": ""
+     },
+     {
+      "gmt": "08:30",
+      "country": "United States",
+      "eventName": "Average Weekly Hours",
+      "actual": "34.4",
+      "consensus": "34.4",
+      "previous": "34.4",
+      "description": "Average Weekly Hours (also known as Average Workweek) measures the average number of hours worked by employees on non-farm payrolls.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the USD, while a lower than expected reading should be taken as negative/bearish for the USD."
+     },
+     {
+      "gmt": "08:30",
+      "country": "United States",
+      "eventName": "Government Payrolls",
+      "actual": "-12.0K",
+      "consensus": " ",
+      "previous": "3.0K",
+      "description": "In a company, payroll is the sum of all financial records of salaries for an employee, wages, bonuses and deductions. In accounting, payroll refers to the amount paid to employees for services they provided during a certain period of time. Payroll plays a major role in a company for several reasons. From an accounting point of view, payroll is crucial because payroll and payroll taxes considerably affect the net income of most companies and they are subject to laws and regulations (e.g. in the US payroll is subject to federal and state regulations). From an ethics in business viewpoint payroll is a critical department as employees are responsive to payroll errors and irregularities: good employee morale requires payroll to be paid timely and accurately. The primary mission of the payroll department is to ensure that all employees are paid accurately and timely with the correct withholdings and deductions, and to ensure the withholdings and deductions are remitted in a timely manner. This includes salary payments, tax withholdings, and deductions from a paycheck."
+     },
+     {
+      "gmt": "08:30",
+      "country": "United States",
+      "eventName": "Manufacturing Payrolls",
+      "actual": "13K",
+      "consensus": "15K",
+      "previous": "20K",
+      "description": "Employment data, except those for the Federal Government, refer to persons on establishment payrolls who received pay for any part of the pay period which includes the 12th of the month. For Federal Government establishments, employment figures represent the number of persons who occupied positions on the last day of the calendar month. Intermittent workers are counted if they performed any service during the month.The data exclude proprietors, the self-employed, unpaid volunteer or family workers, farm workers, and domestic workers. Salaried officers of \r\ncorporations are included. Government employment covers only civilian employees; military personnel are excluded. Employees of the Central Intelligence Agency and the National Security Agency also are excluded.Persons on establishment payrolls who are on paid sick leave (when pay is received directly from the firm), on paid holiday, on paid vacation, or work during a part of the pay period even though they are unemployed or on strike during the rest of the period are counted as employed. Not counted as employed are persons who are on layoff, on leave without pay, on strike for the entire period, or who were hired but have not yet reported during\r\nthe period."
+     },
+     {
+      "gmt": "08:30",
+      "country": "United States",
+      "eventName": "Nonfarm Payrolls",
+      "actual": "-6K",
+      "consensus": "92K",
+      "previous": "144K",
+      "description": "Nonfarm Payrolls measures the change in the number of people employed during the previous month, excluding the farming industry. Job creation is the foremost indicator of consumer spending, which accounts for the majority of economic activity.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the USD, while a lower than expected reading should be taken as negative/bearish for the USD."
+     },
+     {
+      "gmt": "08:30",
+      "country": "United States",
+      "eventName": "Participation Rate",
+      "actual": "61.8%",
+      "consensus": " ",
+      "previous": "61.9%",
+      "description": "The participation rate is an important indicator of the supply of labor. It measures the share of the working-age population either working or looking for work. The number of people who are no longer actively searching for work would not be included in the participation rate. &lt;BR/&gt;\r\nA reading that is stronger than forecast is generally supportive (bullish) for the USD, while a weaker than forecast reading is generally negative (bearish) for the USD."
+     },
+     {
+      "gmt": "08:30",
+      "country": "United States",
+      "eventName": "Private Nonfarm Payrolls",
+      "actual": "6K",
+      "consensus": "86K",
+      "previous": "141K",
+      "description": "Private Nonfarm Payrolls measures the change in the number of total number of paid U.S. workers of any business, excluding general government employees, private household employees, employees of nonprofit organizations that provide assistance to individuals and farm employees.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the USD, while a lower than expected reading should be taken as negative/bearish for the USD."
+     },
+     {
+      "gmt": "08:30",
+      "country": "United States",
+      "eventName": "U6 Unemployment Rate",
+      "actual": "7.5%",
+      "consensus": " ",
+      "previous": "7.9%",
+      "description": "Percentage of the total work force that is unemployed and actively seeking employment during the previous month. The figure also includes all persons marginally attached to the labor force, plus total employed part time for economic reasons, as a percent of the civilian labor force plus all persons marginally attached to the labor force."
+     },
+     {
+      "gmt": "08:30",
+      "country": "United States",
+      "eventName": "Unemployment Rate",
+      "actual": "4.0%",
+      "consensus": "4.1%",
+      "previous": "4.1%",
+      "description": "The Unemployment Rate measures the percentage of the total work force that is unemployed and actively seeking employment during the previous month.\r\n&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as negative/bearish for the USD, while a lower than expected reading should be taken as positive/bullish for the USD."
+     },
+     {
+      "gmt": "08:30",
+      "country": "Canada",
+      "eventName": "Avg hourly wages Permanent employee",
+      "actual": "2.3%",
+      "consensus": " ",
+      "previous": "2.0%",
+      "description": "Average Weekly Hours (also known as Average Workweek) measures the average number of hours worked by employees"
+     },
+     {
+      "gmt": "08:30",
+      "country": "Canada",
+      "eventName": "Employment Change",
+      "actual": "23.9K",
+      "consensus": "20.0K",
+      "previous": "-4.7K",
+      "description": "Employment Change measures the change in the number of people employed. Job creation is an important indicator of consumer spending.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the CAD, while a lower than expected reading should be taken as negative/bearish for the CAD."
+     },
+     {
+      "gmt": "08:30",
+      "country": "Canada",
+      "eventName": "Full Employment Change",
+      "actual": "47.2K",
+      "consensus": " ",
+      "previous": "-18.1K",
+      "description": "Full Employment Change is the change in employment of full-time employees. A higher than expected number should be taken as positive for the CAD, while a lower than expected number is viewed as negative."
+     },
+     {
+      "gmt": "08:30",
+      "country": "Canada",
+      "eventName": "Part Time Employment Change",
+      "actual": "-23.2K",
+      "consensus": " ",
+      "previous": "13.4K",
+      "description": "Part Time Employment Change is the change in employment of part-time employees.A higher than expected number should be taken as positive to the AUD, while a lower than expected number as negative."
+     },
+     {
+      "gmt": "08:30",
+      "country": "Canada",
+      "eventName": "Participation Rate",
+      "actual": "64.7%",
+      "consensus": " ",
+      "previous": "64.8%",
+      "description": "The participation rate is the percentage of the total number of people of labour-force age (15 years and over) that is in the labour force (either working or looking for work). The data provided by Statistics Canada is monthly and deseasonalized; this eliminates the impact of seasonal variations and makes it possible to compare data throughout the year.&lt;/BR&gt;A higher than expected reading should be taken as positive/bullish for the CAD , while a lower than expected reading should be taken as negative/bearish for the CAD."
+     },
+     {
+      "gmt": "08:30",
+      "country": "Canada",
+      "eventName": "Unemployment Rate",
+      "actual": "6.4%",
+      "consensus": "6.7%",
+      "previous": "6.7%",
+      "description": "The Unemployment Rate measures the percentage of the total work force that is unemployed and actively seeking employment during the previous month.\r\n&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as negative/bearish for the CAD, while a lower than expected reading should be taken as positive/bullish for the CAD."
+     },
+     {
+      "gmt": "10:00",
+      "country": "United States",
+      "eventName": "Michigan 1-Year Inflation Expectations",
+      "actual": "3.5%",
+      "consensus": "3.5%",
+      "previous": "3.7%",
+      "description": "University of Michigan (UoM) Inflation Expectations measures the percentage that consumers expect the price of goods and services to change during the next 12 months. There are two versions of this data released two weeks apart,Preliminary and Revised. The preliminary release is the earliest so tends to have more impact.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the USD, while a lower than expected reading should be taken as negative/bearish for the USD."
+     },
+     {
+      "gmt": "10:00",
+      "country": "United States",
+      "eventName": "Michigan 5-Year Inflation Expectations",
+      "actual": "3.2%",
+      "consensus": "3.3%",
+      "previous": "3.3%",
+      "description": "The University of Michigan Inflation Expectations survey of consumers presents the median expected price changes for the next 5 years. &lt;BR/&gt;\r\nA reading that is stronger than forecast is generally supportive (bullish) for the USD,  while a weaker than forecast reading is generally negative (bearish) for the USD. \r\n"
+     },
+     {
+      "gmt": "10:00",
+      "country": "United States",
+      "eventName": "Michigan Consumer Expectations",
+      "actual": "58.8",
+      "consensus": " ",
+      "previous": "52.9",
+      "description": "The Michigan sentiment index includes two major components, a &quot;current conditions&quot; component and an &quot;expectations&quot; component. The current conditions component index is based on the answers to two standard questions and the expectations component index is based on three standard questions. This number is the expectations part of the overall index. A higher than expected number should be taken as positive to the USD, while a lower than expected number as negative. This is the final number."
+     },
+     {
+      "gmt": "10:00",
+      "country": "United States",
+      "eventName": "Michigan Consumer Sentiment",
+      "actual": "55.7",
+      "consensus": "53.4",
+      "previous": "51.5",
+      "description": "The University of Michigan Consumer Sentiment Index rates the relative level of current and future economic conditions. There are two versions of this data released two weeks apart, preliminary and revised. The preliminary data tends to have a greater impact. The reading is compiled from a survey of around 500 consumers.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the USD, while a lower than expected reading should be taken as negative/bearish for the USD."
+     },
+     {
+      "gmt": "10:00",
+      "country": "United States",
+      "eventName": "Michigan Current Conditions",
+      "actual": "50.8",
+      "consensus": " ",
+      "previous": "49.4",
+      "description": "The Michigan sentiment index includes two major components, a &quot;current conditions&quot; component and an &quot;expectations&quot; component. The current conditions component index is based on the answers to two standard questions and the expectations component index is based on three standard questions. All five questions have equal weight in determining the overall index. A higher than expected number should be taken as positive to the USD, while a lower than expected number as negative. This is the final number. This is the preliminary number."
+     },
+     {
+      "gmt": "10:00",
+      "country": "Canada",
+      "eventName": "Ivey PMI n.s.a",
+      "actual": "52.0",
+      "consensus": " ",
+      "previous": "56.4",
+      "description": "The Ivey Purchasing Managers Index is jointly sponsored by the Purchasing Management Association of Canada (PMAC) and the Richard Ivey School of Business. The Ivey Purchasing Managers Index measures month to month changes in dollars of purchases as indicated by a panel of purchasing managers from across Canada. The 175 participants in this survey have been carefully selected geographically and \r\nby sector of activity to match the Canadian economy as a whole. The index includes both the public and private sectors. Index panel members indicate whether their organizations activity is higher than the same as, or lower than the previous month across the following five categories: purchases, employment, inventories, supplier deliveries and prices."
+     },
+     {
+      "gmt": "10:00",
+      "country": "Canada",
+      "eventName": "Ivey PMI",
+      "actual": "55.8",
+      "consensus": "57.5",
+      "previous": "58.3",
+      "description": "The Ivey Purchasing Managers&#039; Index (PMI) measures the activity level of purchasing managers in Canada. A reading above 50 indicates expansion; a reading below 50 indicates contraction. The index is a joint project of the Purchasing Management Association of Canada and the Richard Ivey School of Business. Traders watch these surveys closely as purchasing managers usually have early access to data about their company’s performance, which can be a leading indicator of overall economic performance.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the CAD, while a lower than expected reading should be taken as negative/bearish for the CAD."
+     },
+     {
+      "gmt": "10:30",
+      "country": "Germany",
+      "eventName": "German Buba President Nagel Speaks",
+      "actual": "&nbsp;",
+      "consensus": " ",
+      "previous": "&nbsp;",
+      "description": "Deutsche Bundesbank President and voting member of the ECB Governing Council from Jan 2022. He's believed to be one of the most influential members of the council. ECB Governing Council members vote on where to set the Eurozone's key interest rates and their public engagements are often used to drop subtle clues regarding future monetary policy."
+     },
+     {
+      "gmt": "13:00",
+      "country": "United States",
+      "eventName": "U.S. Baker Hughes Oil Rig Count",
+      "actual": "470",
+      "consensus": "469",
+      "previous": "470",
+      "description": "The Baker Hughes rig count is an important business barometer for the oil drilling industry. When drilling rigs are active they consume products and services produced by the oil service industry.\r\nThe active rig count acts as a leading indicator of demand for oil products."
+     },
+     {
+      "gmt": "13:00",
+      "country": "United States",
+      "eventName": "U.S. Baker Hughes Total Rig Count",
+      "actual": "607",
+      "consensus": " ",
+      "previous": "607",
+      "description": ""
+     },
+     {
+      "gmt": "13:00",
+      "country": "Brazil",
+      "eventName": "Trade Balance",
+      "actual": "7.66B",
+      "consensus": "8.60B",
+      "previous": "9.14B",
+      "description": "The Trade Balance measures the difference in value between imported and exported goods and services over the reported period. A positive number indicates that more goods and services were exported than imported.&lt;BR/&gt;&lt;BR/&gt;A higher than expected reading should be taken as positive/bullish for the BRL, while a lower than expected reading should be taken as negative/bearish for the BRL."
+     },
+     {
+      "gmt": "15:30",
+      "country": "United Kingdom",
+      "eventName": "CFTC GBP speculative net positions",
+      "actual": "-36.0K",
+      "consensus": " ",
+      "previous": "-36.6K",
+      "description": "The Commodity Futures Trading Commission's (CFTC) weekly Commitments of Traders (COT) report provides a breakdown of the net positions for \"non-commercial\" (speculative) traders in U.S. futures markets.</br>\r\nAll data corresponds to positions held by participants primarily based in Chicago and New York futures markets.</br>\r\nThe Commitments of Traders report is considered an indicator for analyzing market sentiment and many speculative traders use the data to help them decide whether or not to take a long or short position.</br>\r\nCommitments of Traders (COT) data is released each Friday at 3:30pm Eastern Time, pending a holiday in the U.S., to reflect the commitments of traders on the prior Tuesday."
+     },
+     {
+      "gmt": "15:30",
+      "country": "United States",
+      "eventName": "CFTC Aluminium speculative net positions",
+      "actual": "-2.3K",
+      "consensus": " ",
+      "previous": "-2.3K",
+      "description": "The Commodity Futures Trading Commission's (CFTC) weekly Commitments of Traders (COT) report provides a breakdown of the net positions for \"\"non-commercial\"\" (speculative) traders in U.S. futures markets.</br>\r\nAll data corresponds to positions held by participants primarily based in Chicago and New York futures markets.</br>\r\nThe Commitments of Traders report is considered an indicator for analyzing market sentiment and many speculative traders use the data to help them decide whether or not to take a long or short position.</br>\r\nCommitments of Traders (COT) data is released each Friday at 3:30pm Eastern Time, pending a holiday in the U.S., to reflect the commitments of traders on the prior Tuesday."
+     },
+     {
+      "gmt": "15:30",
+      "country": "United States",
+      "eventName": "CFTC Copper speculative net positions",
+      "actual": "8.2K",
+      "consensus": " ",
+      "previous": "9.6K",
+      "description": "The Commodity Futures Trading Commission's (CFTC) weekly Commitments of Traders (COT) report provides a breakdown of the net positions for \"non-commercial\" (speculative) traders in U.S. futures markets.</br>\r\nAll data corresponds to positions held by participants primarily based in Chicago and New York futures markets.</br>\r\nThe Commitments of Traders report is considered an indicator for analyzing market sentiment and many speculative traders use the data to help them decide whether or not to take a long or short position.</br>\r\nCommitments of Traders (COT) data is released each Friday at 3:30pm Eastern Time, pending a holiday in the U.S., to reflect the commitments of traders on the prior Tuesday."
+     },
+     {
+      "gmt": "15:30",
+      "country": "United States",
+      "eventName": "CFTC Corn speculative net positions",
+      "actual": "22.0K",
+      "consensus": " ",
+      "previous": "5.3K",
+      "description": ""
+     },
+     {
+      "gmt": "15:30",
+      "country": "United States",
+      "eventName": "CFTC Crude Oil speculative net positions",
+      "actual": "41.6K",
+      "consensus": " ",
+      "previous": "52.4K",
+      "description": ""
+     },
+     {
+      "gmt": "15:30",
+      "country": "United States",
+      "eventName": "CFTC Gold speculative net positions",
+      "actual": "151.2K",
+      "consensus": " ",
+      "previous": "157.3K",
+      "description": "The Commodity Futures Trading Commission's (CFTC) weekly Commitments of Traders (COT) report provides a breakdown of the net positions for \"non-commercial\" (speculative) traders in U.S. futures markets.</br>\r\nAll data corresponds to positions held by participants primarily based in Chicago and New York futures markets.</br>\r\nThe Commitments of Traders report is considered an indicator for analyzing market sentiment and many speculative traders use the data to help them decide whether or not to take a long or short position.</br>\r\nCommitments of Traders (COT) data is released each Friday at 3:30pm Eastern Time, pending a holiday in the U.S., to reflect the commitments of traders on the prior Tuesday."
+     },
+     {
+      "gmt": "15:30",
+      "country": "United States",
+      "eventName": "CFTC Nasdaq 100 speculative net positions",
+      "actual": "15.8K",
+      "consensus": " ",
+      "previous": "14.4K",
+      "description": ""
+     },
+     {
+      "gmt": "15:30",
+      "country": "United States",
+      "eventName": "CFTC Natural Gas speculative net positions",
+      "actual": "-257.3K",
+      "consensus": " ",
+      "previous": "-257.5K",
+      "description": "The Commodity Futures Trading Commission's (CFTC) weekly Commitments of Traders (COT) report provides a breakdown of the net positions for \"\"non-commercial\"\" (speculative) traders in U.S. futures markets.</br>\r\nAll data corresponds to positions held by participants primarily based in Chicago and New York futures markets.</br>\r\nThe Commitments of Traders report is considered an indicator for analyzing market sentiment and many speculative traders use the data to help them decide whether or not to take a long or short position.</br>\r\nCommitments of Traders (COT) data is released each Friday at 3:30pm Eastern Time, pending a holiday in the U.S., to reflect the commitments of traders on the prior Tuesday."
+     },
+     {
+      "gmt": "15:30",
+      "country": "United States",
+      "eventName": "CFTC S&P 500 speculative net positions",
+      "actual": "-41.4K",
+      "consensus": " ",
+      "previous": "-52.2K",
+      "description": "The Commodity Futures Trading Commission's (CFTC) weekly Commitments of Traders (COT) report provides a breakdown of the net positions for \"non-commercial\" (speculative) traders in U.S. futures markets.</br>\r\nAll data corresponds to positions held by participants primarily based in Chicago and New York futures markets.</br>\r\nThe Commitments of Traders report is considered an indicator for analyzing market sentiment and many speculative traders use the data to help them decide whether or not to take a long or short position.</br>\r\nCommitments of Traders (COT) data is released each Friday at 3:30pm Eastern Time, pending a holiday in the U.S., to reflect the commitments of traders on the prior Tuesday."
+     },
+     {
+      "gmt": "15:30",
+      "country": "United States",
+      "eventName": "CFTC Silver speculative net positions",
+      "actual": "14.5K",
+      "consensus": " ",
+      "previous": "15.8K",
+      "description": "The Commodity Futures Trading Commission's (CFTC) weekly Commitments of Traders (COT) report provides a breakdown of the net positions for \"non-commercial\" (speculative) traders in U.S. futures markets.</br>\r\nAll data corresponds to positions held by participants primarily based in Chicago and New York futures markets.</br>\r\nThe Commitments of Traders report is considered an indicator for analyzing market sentiment and many speculative traders use the data to help them decide whether or not to take a long or short position.</br>\r\nCommitments of Traders (COT) data is released each Friday at 3:30pm Eastern Time, pending a holiday in the U.S., to reflect the commitments of traders on the prior Tuesday."
+     },
+     {
+      "gmt": "15:30",
+      "country": "United States",
+      "eventName": "CFTC Soybeans speculative net positions",
+      "actual": "168.0K",
+      "consensus": " ",
+      "previous": "155.7K",
+      "description": ""
+     },
+     {
+      "gmt": "15:30",
+      "country": "United States",
+      "eventName": "CFTC Wheat speculative net positions",
+      "actual": "-58.4K",
+      "consensus": " ",
+      "previous": "-64.6K",
+      "description": ""
+     },
+     {
+      "gmt": "15:30",
+      "country": "Canada",
+      "eventName": "CFTC CAD speculative net positions",
+      "actual": "-65.1K",
+      "consensus": " ",
+      "previous": "-35.0K",
+      "description": "The Commodity Futures Trading Commission's (CFTC) weekly Commitments of Traders (COT) report provides a breakdown of the net positions for \"non-commercial\" (speculative) traders in U.S. futures markets.</br>\r\nAll data corresponds to positions held by participants primarily based in Chicago and New York futures markets.</br>\r\nThe Commitments of Traders report is considered an indicator for analyzing market sentiment and many speculative traders use the data to help them decide whether or not to take a long or short position.</br>\r\nCommitments of Traders (COT) data is released each Friday at 3:30pm Eastern Time, pending a holiday in the U.S., to reflect the commitments of traders on the prior Tuesday."
+     },
+     {
+      "gmt": "15:30",
+      "country": "Switzerland",
+      "eventName": "CFTC CHF speculative net positions",
+      "actual": "-8.3K",
+      "consensus": " ",
+      "previous": "-4.0K",
+      "description": "The Commodity Futures Trading Commission's (CFTC) weekly Commitments of Traders (COT) report provides a breakdown of the net positions for \"non-commercial\" (speculative) traders in U.S. futures markets.</br>\r\nAll data corresponds to positions held by participants primarily based in Chicago and New York futures markets.</br>\r\nThe Commitments of Traders report is considered an indicator for analyzing market sentiment and many speculative traders use the data to help them decide whether or not to take a long or short position.</br>\r\nCommitments of Traders (COT) data is released each Friday at 3:30pm Eastern Time, pending a holiday in the U.S., to reflect the commitments of traders on the prior Tuesday."
+     },
+     {
+      "gmt": "15:30",
+      "country": "Australia",
+      "eventName": "CFTC AUD speculative net positions",
+      "actual": "-167.4K",
+      "consensus": " ",
+      "previous": "-184.8K",
+      "description": "The Commodity Futures Trading Commission's (CFTC) weekly Commitments of Traders (COT) report provides a breakdown of the net positions for \"non-commercial\" (speculative) traders in U.S. futures markets.</br>\r\nAll data corresponds to positions held by participants primarily based in Chicago and New York futures markets.</br>\r\nThe Commitments of Traders report is considered an indicator for analyzing market sentiment and many speculative traders use the data to help them decide whether or not to take a long or short position.</br>\r\nCommitments of Traders (COT) data is released each Friday at 3:30pm Eastern Time, pending a holiday in the U.S., to reflect the commitments of traders on the prior Tuesday."
+     },
+     {
+      "gmt": "15:30",
+      "country": "Brazil",
+      "eventName": "CFTC BRL speculative net positions",
+      "actual": "42.4K",
+      "consensus": " ",
+      "previous": "38.5K",
+      "description": "The Commodity Futures Trading Commission's (CFTC) weekly Commitments of Traders (COT) report provides a breakdown of the net positions for \"\"non-commercial\"\" (speculative) traders in U.S. futures markets.</br> \r\nAll data corresponds to positions held by participants primarily based in Chicago and New York futures markets.</br> \r\nThe Commitments of Traders report is considered an indicator for analyzing market sentiment and many speculative traders use the data to help them decide whether or not to take a long or short position.</br> \r\nCommitments of Traders (COT) data is released each Friday at 3:30pm Eastern Time, pending a holiday in the U.S., to reflect the commitments of traders on the prior Tuesday."
+     },
+     {
+      "gmt": "15:30",
+      "country": "Japan",
+      "eventName": "CFTC JPY speculative net positions",
+      "actual": "90.6K",
+      "consensus": " ",
+      "previous": "139.7K",
+      "description": "The Commodity Futures Trading Commission's (CFTC) weekly Commitments of Traders (COT) report provides a breakdown of the net positions for \"non-commercial\" (speculative) traders in U.S. futures markets.</br>\r\nAll data corresponds to positions held by participants primarily based in Chicago and New York futures markets.</br>\r\nThe Commitments of Traders report is considered an indicator for analyzing market sentiment and many speculative traders use the data to help them decide whether or not to take a long or short position.</br>\r\nCommitments of Traders (COT) data is released each Friday at 3:30pm Eastern Time, pending a holiday in the U.S., to reflect the commitments of traders on the prior Tuesday."
+     },
+     {
+      "gmt": "15:30",
+      "country": "New Zealand",
+      "eventName": "CFTC NZD speculative net positions",
+      "actual": "-58.8K",
+      "consensus": " ",
+      "previous": "-63.2K",
+      "description": "The Commodity Futures Trading Commission's (CFTC) weekly Commitments of Traders (COT) report provides a breakdown of the net positions for \"non-commercial\" (speculative) traders in U.S. futures markets.</br>\r\nAll data corresponds to positions held by participants primarily based in Chicago and New York futures markets.</br>\r\nThe Commitments of Traders report is considered an indicator for analyzing market sentiment and many speculative traders use the data to help them decide whether or not to take a long or short position.</br>\r\nCommitments of Traders (COT) data is released each Friday at 3:30pm Eastern Time, pending a holiday in the U.S., to reflect the commitments of traders on the prior Tuesday."
+     },
+     {
+      "gmt": "15:30",
+      "country": "Euro Zone",
+      "eventName": "CFTC EUR speculative net positions",
+      "actual": "-95.1K",
+      "consensus": " ",
+      "previous": "-122.9K",
+      "description": "The Commodity Futures Trading Commission's (CFTC) weekly Commitments of Traders (COT) report provides a breakdown of the net positions for \"non-commercial\" (speculative) traders in U.S. futures markets.</br>\r\nAll data corresponds to positions held by participants primarily based in Chicago and New York futures markets.</br>\r\nThe Commitments of Traders report is considered an indicator for analyzing market sentiment and many speculative traders use the data to help them decide whether or not to take a long or short position.</br>\r\nCommitments of Traders (COT) data is released each Friday at 3:30pm Eastern Time, pending a holiday in the U.S., to reflect the commitments of traders on the prior Tuesday."
+     }
+    ]
+   },
+   "message": null,
+   "status": {
+    "rCode": 200,
+    "bCodeMessage": null,
+    "developerMessage": null
+   }
+  }
+ },
+ "morning": {
+  "2026-12-01": {
+   "date": "2026-12-01",
+   "weekday": "вторник",
+   "earnings": [
+    {
+     "date": "2026-12-01",
+     "ticker": "BHP",
+     "name": "BHP Group Limited",
+     "when": "неизвестен час",
+     "eps_forecast": "",
+     "market_cap": 186154795000.0,
+     "why": "капитализация $186 млрд (Nasdaq, 01.12)"
+    },
+    {
+     "date": "2026-12-01",
+     "ticker": "MRVL",
+     "name": "Marvell Technology, Inc.",
+     "when": "след затварянето",
+     "eps_forecast": "$0.79",
+     "market_cap": 123239522000.0,
+     "why": "капитализация $123 млрд (Nasdaq, 01.12)"
+    }
+   ],
+   "fed": [],
+   "econ": [
+    {
+     "date": "2026-12-01",
+     "time_ny": "10:00",
+     "event": "ISM Manufacturing PMI",
+     "actual": "",
+     "consensus": "55.2",
+     "previous": "55.5",
+     "kind": "ISM",
+     "stale_from": "2026-11-30"
+    },
+    {
+     "date": "2026-12-01",
+     "time_ny": "10:00",
+     "event": "JOLTS Job Openings",
+     "actual": "",
+     "consensus": "7.490M",
+     "previous": "7.523M",
+     "kind": "JOLTS",
+     "stale_from": "2026-11-30"
+    }
+   ],
+   "stale_note": "Nasdaq днес не върна данните за деня — последните известни от 30.11"
+  },
+  "2026-12-03": {
+   "date": "2026-12-03",
+   "weekday": "четвъртък",
+   "earnings": [
+    {
+     "date": "2026-12-03",
+     "ticker": "RY",
+     "name": "Royal Bank Of Canada",
+     "when": "преди отварянето",
+     "eps_forecast": "$2.94",
+     "market_cap": 256750928000.0,
+     "why": "капитализация $257 млрд (Nasdaq, 03.12)"
+    },
+    {
+     "date": "2026-12-03",
+     "ticker": "TD",
+     "name": "Toronto Dominion Bank (The)",
+     "when": "преди отварянето",
+     "eps_forecast": "$1.76",
+     "market_cap": 188289434000.0,
+     "why": "капитализация $188 млрд (Nasdaq, 03.12)"
+    },
+    {
+     "date": "2026-12-03",
+     "ticker": "DOCU",
+     "name": "DocuSign, Inc.",
+     "when": "след затварянето",
+     "eps_forecast": "$0.53",
+     "market_cap": 14546617300.0,
+     "why": "наблюдаван"
+    }
+   ],
+   "fed": [],
+   "econ": [
+    {
+     "date": "2026-12-03",
+     "time_ny": "08:30",
+     "event": "Initial Jobless Claims",
+     "actual": "",
+     "consensus": "188K",
+     "previous": "189K",
+     "kind": "заетост",
+     "stale_from": "2026-12-02"
+    },
+    {
+     "date": "2026-12-03",
+     "time_ny": "10:00",
+     "event": "ISM Non-Manufacturing PMI",
+     "actual": "",
+     "consensus": "54.5",
+     "previous": "54.5",
+     "kind": "ISM",
+     "stale_from": "2026-12-02"
+    }
+   ],
+   "stale_note": "Nasdaq днес не върна данните за деня — последните известни от 02.12"
+  },
+  "2026-12-04": {
+   "date": "2026-12-04",
+   "weekday": "петък",
+   "earnings": [],
+   "fed": [],
+   "econ": [
+    {
+     "date": "2026-12-04",
+     "time_ny": "08:30",
+     "event": "Average Hourly Earnings",
+     "actual": "",
+     "consensus": "0.3%",
+     "previous": "0.4%",
+     "kind": "заетост"
+    },
+    {
+     "date": "2026-12-04",
+     "time_ny": "08:30",
+     "event": "Average Hourly Earnings",
+     "actual": "",
+     "consensus": "3.0%",
+     "previous": "3.1%",
+     "kind": "заетост"
+    },
+    {
+     "date": "2026-12-04",
+     "time_ny": "08:30",
+     "event": "Nonfarm Payrolls",
+     "actual": "",
+     "consensus": "92K",
+     "previous": "165K",
+     "kind": "заетост"
+    },
+    {
+     "date": "2026-12-04",
+     "time_ny": "08:30",
+     "event": "Unemployment Rate",
+     "actual": "",
+     "consensus": "4.1%",
+     "previous": "4.1%",
+     "kind": "заетост"
+    },
+    {
+     "date": "2026-12-04",
+     "time_ny": "10:00",
+     "event": "Michigan 1-Year Inflation Expectations",
+     "actual": "",
+     "consensus": "",
+     "previous": "3.7%",
+     "kind": "потребители"
+    },
+    {
+     "date": "2026-12-04",
+     "time_ny": "10:00",
+     "event": "Michigan Consumer Sentiment",
+     "actual": "",
+     "consensus": "53.4",
+     "previous": "51.5",
+     "kind": "потребители"
+    }
+   ]
+  }
+ },
+ "boxes": {
+  "2026-12-01": {
+   "date": "2026-12-01",
+   "time_ny": "09:05",
+   "time_berlin": "15:05",
+   "econ": [],
+   "econ_expected": [
+    "ISM Manufacturing PMI (10:00)",
+    "JOLTS Job Openings (10:00)"
+   ],
+   "econ_error": null
+  },
+  "2026-12-03": {
+   "date": "2026-12-03",
+   "time_ny": "09:05",
+   "time_berlin": "15:05",
+   "econ": [],
+   "econ_expected": [
+    "Initial Jobless Claims (08:30)",
+    "ISM Non-Manufacturing PMI (10:00)"
+   ],
+   "econ_error": null
+  },
+  "2026-12-04": {
+   "date": "2026-12-04",
+   "time_ny": "09:05",
+   "time_berlin": "15:05",
+   "econ": [],
+   "econ_expected": [
+    "Average Hourly Earnings (08:30)",
+    "Nonfarm Payrolls (08:30)",
+    "Unemployment Rate (08:30)",
+    "Michigan 1-Year Inflation Expectations (10:00)",
+    "Michigan Consumer Sentiment (10:00)"
+   ],
+   "econ_error": null
+  }
+ }
+}

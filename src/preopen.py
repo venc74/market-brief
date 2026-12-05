@@ -502,6 +502,14 @@ def _calendar_fn():
         return None
 
 
+def _bls_fn():
+    """04.12.2026 (Б8): BLS API за числата на данните; config.ENABLE_ECON_ACTUALS=0 → None."""
+    if not config.ENABLE_ECON_ACTUALS:
+        return None
+    from src import econ_actuals
+    return econ_actuals.fetch_bls
+
+
 def _pending_deals() -> set:
     """11.11.2026 (т. 1): висящите сделки (data/deal_state.json) — graceful: провал → празно."""
     try:
@@ -971,6 +979,14 @@ def email_html(res: dict) -> str:
             parts.append("<div style='margin-top:6px'><b>Нови заглавия за нашите тикъри</b></div>")
             parts.append(li([f"<b>{e(', '.join(x['tickers']))}</b> „{e(x['title'])}“ <span style='color:#6b7280'>— {e(x.get('source') or '')}, {e(utc_hm(x.get('published')))}</span>"
                              for x in nr["ours"]]))
+    et = res.get("econ_today") or {}
+    if et.get("released") or et.get("upcoming"):                                    # 04.12.2026 (Б8): числата и предстоящите
+        from src import econ_actuals
+        parts.append("<div style='margin-top:10px'><b>Икономически данни днес</b> <span style='color:#6b7280'>(часът — Ню Йорк; числата — BLS, консенсус и предишно — Nasdaq; без AI)</span></div>")
+        if et.get("released"):
+            parts.append(li([e(econ_actuals.line(x)) for x in et["released"]]))
+        if et.get("upcoming"):
+            parts.append(f"<div style='margin:4px 0'>{e(econ_actuals.upcoming_line(et['upcoming']))}</div>")
     if res.get("econ"):                                                             # 10.11.2026 (т. 3)
         parts.append(f"<div style='margin-top:10px'><b>Икономически данни след {config.PREOPEN_ECON_SINCE_NY} Ню Йорк</b> <span style='color:#6b7280'>(заглавията дословно, без AI)</span></div>")
         parts.append(li([e(econ_line(x)) for x in res["econ"]]))
@@ -1163,7 +1179,7 @@ def news_refresh_lines(nr: dict | None) -> list[str]:
 def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict | None = None, records: list[dict] | None = None, watched: list[str] | None = None,
         universe: list[str] | None = None, daily_fn=None, filings_fn=None, headlines_fn=None, name_lookup=None, universe_note: str | None = None,
         econ_fn=None, exclude: set | None = None, market_fn=None, weights_fn=None, calendar_fn=None, eps_fn=None, quote_fn=None, industry: dict | None = None, fetch_add=None,
-        news_fn=None, refetch_fn=None, pm_quote_fn=None) -> dict:
+        news_fn=None, refetch_fn=None, pm_quote_fn=None, bls_fn=None) -> dict:
     """
     Целият резултат (без запис и без имейл): {date, time_ny, time_berlin, session, ok, diag, gaps, levels, watch, seconds}. frames5 — готовите 5-минутни бари (тестове, реплей);
     иначе fetch5(тикъри) / fetch_5m. brief — сутрешният бриф (за „Чака пробив“ и картите по Kullamägi); records — живите записи в книгите; watched — наблюдаваните. Не вдига.
@@ -1268,6 +1284,15 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
             res["econ_expected"] = list(dict.fromkeys(f"{e.get('event')} ({e.get('time_ny')})" for e in today_day.get("econ") or [] if e.get("event")))
         except Exception:
             res["econ_expected"] = []
+            today_day = {}
+        # 04.12.2026 (пакет 30.11–04.12, Б8): числата (BLS; молбите — фактът от Nasdaq) и кои предстоят — не само заглавия (04.12: NFP −6K при консенсус 92K, а карето — „заглавия няма“)
+        if bls_fn is not None or calendar_fn is not None:
+            try:
+                from src import econ_actuals
+                res["econ_today"] = econ_actuals.collect(now.date(), now.strftime("%H:%M"), today_day.get("econ"), calendar_fn, bls_fn)
+            except Exception as e:
+                res["econ_today"] = {"released": [], "upcoming": [], "bls_error": f"{type(e).__name__}"}
+                print(f"[preopen] числата на данните: {type(e).__name__}: {e}")
         if econ_fn is not None:                                                        # 10.11.2026 (т. 3): заглавията за данните; main подава fetch_econ, тестовете — готови
             try:
                 res["econ"], err = econ_block(econ_fn(now.tz_convert("UTC").to_pydatetime()), now)
@@ -1419,7 +1444,7 @@ def main(now_utc=None) -> int:
     res = run(now, brief=brief, records=records, watched=watch_monitor.load_watch_list(), universe=universe,
               # 04.12.2026 (А11): и имената от сутрешния бриф (Wikipedia) — до 04.12 само наблюдаваните: VICR 01.12 „Vicor Announces New VPD License“ не се позна като новина за компанията
               name_lookup=lambda t: watch_monitor.load_watch_names().get(t) or (brief.get("names") or {}).get(t), universe_note=universe_note, econ_fn=fetch_econ, exclude=_pending_deals(),
-              market_fn=fetch_market, weights_fn=fetch_weights, calendar_fn=_calendar_fn(),
+              market_fn=fetch_market, weights_fn=fetch_weights, calendar_fn=_calendar_fn(), bls_fn=_bls_fn(),
               news_fn=(lambda b, n: news_refresh(b, n, records=records, watched=watch_monitor.load_watch_list())) if config.PREOPEN_NEWS_REFRESH else None)
     if res.get("coverage") is not None:
         res["coverage"]["universe_source"] = screener.LAST_DAY_UNIVERSE.get("source")      # 11.11.2026 (т. 2): "cache" — същият като сутрешния

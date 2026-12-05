@@ -298,6 +298,9 @@ def why_here(c: dict | None) -> str:
 
 
 env.globals["why_here"] = why_here
+from src import econ_actuals as _econ_actuals                            # 04.12.2026 (Б8): числата на данните в карето в 15:05
+env.globals["econ_today_line"] = _econ_actuals.line
+env.globals["econ_upcoming_line"] = _econ_actuals.upcoming_line
 env.globals["qm_position"] = lambda c: qm_position(c)                 # 04.12.2026 (Б6): QM карта в позиция
 env.globals["qm_position_note"] = lambda p: qm_position_note(p)
 

@@ -458,6 +458,9 @@ FOMC_MEETINGS = (("2026-01-27", "2026-01-28"), ("2026-03-17", "2026-03-18"), ("2
 FOMC_MINUTES_DAYS = int(os.getenv("FOMC_MINUTES_DAYS", 21))
 ENABLE_WEEK_CALENDAR = os.getenv("ENABLE_WEEK_CALENDAR", "1") == "1"
 ECON_CAL_URL = "https://api.nasdaq.com/api/calendar/economicevents?date={date}"
+# 04.12.2026 (пакет 30.11–04.12, Б8): числата на данните след 08:30 Ню Йорк в карето в 15:05 — BLS API v1 (публичен, без ключ, лимит 25 заявки на ден; една заявка на пускане)
+BLS_API_URL = os.getenv("BLS_API_URL", "https://api.bls.gov/publicAPI/v1/timeseries/data/")
+ENABLE_ECON_ACTUALS = os.getenv("ENABLE_ECON_ACTUALS", "1") == "1"
 EARNINGS_CAL_URL = "https://api.nasdaq.com/api/calendar/earnings?date={date}"
 ECON_CAL_DAY_SHIFT = int(os.getenv("ECON_CAL_DAY_SHIFT", 1))
 # 04.12.2026 (пакет 30.11–04.12, А9): резервата и сверката за основните данни — седмичният календар на ForexFactory (публичен JSON, изрична дата и час, прогноза и предишно,
