@@ -1,367 +1,73 @@
 {
- "date": "2026-12-04",
+ "date": "2026-12-07",
  "rows": [
   {
-   "ticker": "CBSH",
-   "company": "Commerce Bancshares, Inc.",
-   "date": "2026-12-01",
-   "ratio": "5%",
-   "split_type": null,
-   "date_human": "Dec 01, 2026",
-   "price": 48.48,
-   "market_cap": 7205800395.000526
+   "ticker": "ACP",
+   "company": "abrdn Income Credit Strategies Fund",
+   "date": "2026-12-07",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026",
+   "price": 16.36,
+   "market_cap": 513175083.9853058
+  },
+  {
+   "ticker": "SITM",
+   "company": "SiTime Corporation",
+   "date": "2026-12-07",
+   "ratio": "3:1",
+   "split_type": "normal",
+   "date_human": "Dec 07, 2026",
+   "price": 141.44,
+   "market_cap": 12818277979.86621
   }
  ],
  "horizon": [
   {
-   "ticker": "BFRG",
-   "company": "Bullfrog AI Holdings, Inc.",
-   "date": "2026-11-30",
-   "ratio": "1:10",
+   "ticker": "ABTS",
+   "company": "Abits Group Inc",
+   "date": "2026-12-07",
+   "ratio": "1:22",
    "split_type": "reverse",
-   "date_human": "Nov 30, 2026"
-  },
-  {
-   "ticker": "CHAI",
-   "company": "Core AI Holdings, Inc.",
-   "date": "2026-11-30",
-   "ratio": "1:20",
-   "split_type": "reverse",
-   "date_human": "Nov 30, 2026"
-  },
-  {
-   "ticker": "DDC",
-   "company": "DDC Enterprise Limited",
-   "date": "2026-11-30",
-   "ratio": "1:7.99",
-   "split_type": "reverse",
-   "date_human": "Nov 30, 2026"
-  },
-  {
-   "ticker": "GDHG",
-   "company": "Golden Heaven Group Holdings Ltd.",
-   "date": "2026-11-30",
-   "ratio": "1:80",
-   "split_type": "reverse",
-   "date_human": "Nov 30, 2026"
-  },
-  {
-   "ticker": "MTEN",
-   "company": "Mingteng International Corporation Inc.",
-   "date": "2026-11-30",
-   "ratio": "1:5",
-   "split_type": "reverse",
-   "date_human": "Nov 30, 2026"
-  },
-  {
-   "ticker": "NIVF",
-   "company": "NewGenIvf Group Limited",
-   "date": "2026-11-30",
-   "ratio": "1:100",
-   "split_type": "reverse",
-   "date_human": "Nov 30, 2026"
-  },
-  {
-   "ticker": "POWB",
-   "company": "PowerBank Corporation",
-   "date": "2026-11-30",
-   "ratio": "1:20",
-   "split_type": "reverse",
-   "date_human": "Nov 30, 2026"
-  },
-  {
-   "ticker": "LAB",
-   "company": "Standard BioTools Inc.",
-   "date": "2026-11-30",
-   "ratio": "1:35",
-   "split_type": "reverse",
-   "date_human": "Nov 30, 2026"
-  },
-  {
-   "ticker": "VBIO",
-   "company": "Valion Bio, Inc.",
-   "date": "2026-11-30",
-   "ratio": "1:4",
-   "split_type": "reverse",
-   "date_human": "Nov 30, 2026"
-  },
-  {
-   "ticker": "WHLR",
-   "company": "Wheeler Real Estate Investment Trust, Inc.",
-   "date": "2026-11-30",
-   "ratio": "1:4",
-   "split_type": "reverse",
-   "date_human": "Nov 30, 2026"
-  },
-  {
-   "ticker": "CBSH",
-   "company": "Commerce Bancshares, Inc.",
-   "date": "2026-12-01",
-   "ratio": "5%",
-   "split_type": null,
-   "date_human": "Dec 01, 2026"
-  },
-  {
-   "ticker": "CRIS",
-   "company": "Curis, Inc.",
-   "date": "2026-12-01",
-   "ratio": "1:12",
-   "split_type": "reverse",
-   "date_human": "Dec 01, 2026"
-  },
-  {
-   "ticker": "HXHX",
-   "company": "Haoxin Holdings Limited",
-   "date": "2026-12-01",
-   "ratio": "1:18",
-   "split_type": "reverse",
-   "date_human": "Dec 01, 2026"
-  },
-  {
-   "ticker": "TRUG",
-   "company": "TruGolf Holdings, Inc.",
-   "date": "2026-12-01",
-   "ratio": "1:5",
-   "split_type": "reverse",
-   "date_human": "Dec 01, 2026"
-  },
-  {
-   "ticker": "VIVK",
-   "company": "Vivakor, Inc.",
-   "date": "2026-12-01",
-   "ratio": "1:15",
-   "split_type": "reverse",
-   "date_human": "Dec 01, 2026"
-  },
-  {
-   "ticker": "SXTP",
-   "company": "60 Degrees Pharmaceuticals, Inc.",
-   "date": "2026-12-02",
-   "ratio": "1:7",
-   "split_type": "reverse",
-   "date_human": "Dec 02, 2026"
-  },
-  {
-   "ticker": "AAOX",
-   "company": "Investment Managers Series Trust II Tradr 2X Long AAOI Daily E",
-   "date": "2026-12-02",
-   "ratio": "1:16",
-   "split_type": "reverse",
-   "date_human": "Dec 02, 2026"
-  },
-  {
-   "ticker": "CBRX",
-   "company": "Investment Managers Series Trust II Tradr 2X Long CBRS Daily E",
-   "date": "2026-12-02",
-   "ratio": "1:16",
-   "split_type": "reverse",
-   "date_human": "Dec 02, 2026"
-  },
-  {
-   "ticker": "CLSX",
-   "company": "Investment Managers Series Trust II Tradr 2X Long CLSK Daily E",
-   "date": "2026-12-02",
-   "ratio": "1:14",
-   "split_type": "reverse",
-   "date_human": "Dec 02, 2026"
-  },
-  {
-   "ticker": "FLYT",
-   "company": "Investment Managers Series Trust II Tradr 2X Long FLY Daily ET",
-   "date": "2026-12-02",
-   "ratio": "1:12",
-   "split_type": "reverse",
-   "date_human": "Dec 02, 2026"
-  },
-  {
-   "ticker": "IREX",
-   "company": "Investment Managers Series Trust II Tradr 2X Long IREN Daily E",
-   "date": "2026-12-02",
-   "ratio": "1:12",
-   "split_type": "reverse",
-   "date_human": "Dec 02, 2026"
-  },
-  {
-   "ticker": "OPEX",
-   "company": "Investment Managers Series Trust II Tradr 2X Long OPEN Daily E",
-   "date": "2026-12-02",
-   "ratio": "1:14",
-   "split_type": "reverse",
-   "date_human": "Dec 02, 2026"
-  },
-  {
-   "ticker": "QNTU",
-   "company": "Investment Managers Series Trust II Tradr 2X Long QNT Daily ET",
-   "date": "2026-12-02",
-   "ratio": "1:12",
-   "split_type": "reverse",
-   "date_human": "Dec 02, 2026"
-  },
-  {
-   "ticker": "USAX",
-   "company": "Investment Managers Series Trust II Tradr 2X Long USAR Daily E",
-   "date": "2026-12-02",
-   "ratio": "1:16",
-   "split_type": "reverse",
-   "date_human": "Dec 02, 2026"
-  },
-  {
-   "ticker": "XNDX",
-   "company": "Investment Managers Series Trust II Tradr 2X Long XNDU Daily E",
-   "date": "2026-12-02",
-   "ratio": "1:40",
-   "split_type": "reverse",
-   "date_human": "Dec 02, 2026"
-  },
-  {
-   "ticker": "LARK",
-   "company": "Landmark Bancorp Inc.",
-   "date": "2026-12-02",
-   "ratio": "5%",
-   "split_type": null,
-   "date_human": "Dec 02, 2026"
-  },
-  {
-   "ticker": "TGHL",
-   "company": "The GrowHub Limited",
-   "date": "2026-12-02",
-   "ratio": "1:10",
-   "split_type": "reverse",
-   "date_human": "Dec 02, 2026"
-  },
-  {
-   "ticker": "TOVX",
-   "company": "Theriva Biologics, Inc.",
-   "date": "2026-12-02",
-   "ratio": "1:30",
-   "split_type": "reverse",
-   "date_human": "Dec 02, 2026"
-  },
-  {
-   "ticker": "APLX",
-   "company": "Tradr 2X Long APLD Daily ETF",
-   "date": "2026-12-02",
-   "ratio": "1:12",
-   "split_type": "reverse",
-   "date_human": "Dec 02, 2026"
-  },
-  {
-   "ticker": "ASTX",
-   "company": "Tradr 2X Long ASTS Daily ETF",
-   "date": "2026-12-02",
-   "ratio": "1:12",
-   "split_type": "reverse",
-   "date_human": "Dec 02, 2026"
-  },
-  {
-   "ticker": "TTMX",
-   "company": "Tradr 2X Long CIEN Daily ETF Tradr 2X Long TTMI Daily ETF",
-   "date": "2026-12-02",
-   "ratio": "1:16",
-   "split_type": "reverse",
-   "date_human": "Dec 02, 2026"
-  },
-  {
-   "ticker": "CHSN",
-   "company": "Chanson International Holding",
-   "date": "2026-12-03",
-   "ratio": "1:100",
-   "split_type": "reverse",
-   "date_human": "Dec 03, 2026"
-  },
-  {
-   "ticker": "FCHL",
-   "company": "Fitness Champs Holdings Limited",
-   "date": "2026-12-03",
-   "ratio": "1:200",
-   "split_type": "reverse",
-   "date_human": "Dec 03, 2026"
-  },
-  {
-   "ticker": "CAN",
-   "company": "Canaan Inc.",
-   "date": "2026-12-04",
-   "ratio": "1:25",
-   "split_type": "reverse",
-   "date_human": "Dec 04, 2026"
-  },
-  {
-   "ticker": "CCHH",
-   "company": "CCH Holdings Ltd",
-   "date": "2026-12-04",
-   "ratio": "1:3",
-   "split_type": "reverse",
-   "date_human": "Dec 04, 2026"
-  },
-  {
-   "ticker": "INVZ",
-   "company": "Innoviz Technologies Ltd.",
-   "date": "2026-12-04",
-   "ratio": "1:20",
-   "split_type": "reverse",
-   "date_human": "Dec 04, 2026"
-  },
-  {
-   "ticker": "CIFG",
-   "company": "Leverage Shares 2X Long CIFR Daily ETF",
-   "date": "2026-12-04",
-   "ratio": "1:50",
-   "split_type": "reverse",
-   "date_human": "Dec 04, 2026"
-  },
-  {
-   "ticker": "IREG",
-   "company": "Leverage Shares 2X Long IREN Daily ETF",
-   "date": "2026-12-04",
-   "ratio": "1:15",
-   "split_type": "reverse",
-   "date_human": "Dec 04, 2026"
-  },
-  {
-   "ticker": "MPG",
-   "company": "Leverage Shares 2X Long MP Daily ETF",
-   "date": "2026-12-04",
-   "ratio": "1:10",
-   "split_type": "reverse",
-   "date_human": "Dec 04, 2026"
-  },
-  {
-   "ticker": "ONDG",
-   "company": "Leverage Shares 2X Long ONDS Daily ETF",
-   "date": "2026-12-04",
-   "ratio": "1:20",
-   "split_type": "reverse",
-   "date_human": "Dec 04, 2026"
-  },
-  {
-   "ticker": "USGG",
-   "company": "Leverage Shares 2X Long USAR Daily ETF",
-   "date": "2026-12-04",
-   "ratio": "1:20",
-   "split_type": "reverse",
-   "date_human": "Dec 04, 2026"
-  },
-  {
-   "ticker": "UUUG",
-   "company": "Leverage Shares 2X Long UUUU Daily ETF",
-   "date": "2026-12-04",
-   "ratio": "1:20",
-   "split_type": "reverse",
-   "date_human": "Dec 04, 2026"
-  },
-  {
-   "ticker": "MDXH",
-   "company": "MDxHealth SA",
-   "date": "2026-12-04",
-   "ratio": "1:20",
-   "split_type": "reverse",
-   "date_human": "Dec 04, 2026"
+   "date_human": "Dec 07, 2026"
   },
   {
    "ticker": "ACP",
    "company": "abrdn Income Credit Strategies Fund",
    "date": "2026-12-07",
    "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "CIGL",
+   "company": "Concorde International Group Ltd",
+   "date": "2026-12-07",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "FRSX",
+   "company": "Foresight Autonomous Holdings Ltd.",
+   "date": "2026-12-07",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "YMAT",
+   "company": "J-Star Holding Co., Ltd.",
+   "date": "2026-12-07",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "LABT",
+   "company": "Lakewood-Amedex Biotherapeutics Inc.",
+   "date": "2026-12-07",
+   "ratio": "1:17",
    "split_type": "reverse",
    "date_human": "Dec 07, 2026"
   },
@@ -374,11 +80,35 @@
    "date_human": "Dec 07, 2026"
   },
   {
+   "ticker": "OPNW",
+   "company": "OpenWorld, Inc.",
+   "date": "2026-12-07",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
    "ticker": "SITM",
    "company": "SiTime Corporation",
    "date": "2026-12-07",
    "ratio": "3:1",
    "split_type": "normal",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "VWAV",
+   "company": "VisionWave Holdings, Inc.",
+   "date": "2026-12-07",
+   "ratio": "1:200",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "VIVS",
+   "company": "VivoSim Labs, Inc.",
+   "date": "2026-12-07",
+   "ratio": "1:20",
+   "split_type": "reverse",
    "date_human": "Dec 07, 2026"
   },
   {
@@ -660,64 +390,61 @@
    "ratio": "1:4",
    "split_type": "reverse",
    "date_human": "Dec 15, 2026"
+  },
+  {
+   "ticker": "GLTR",
+   "company": "abrdn Physical Precious Metals Basket Shares ETF",
+   "date": "2026-12-21",
+   "ratio": "10:1",
+   "split_type": "normal",
+   "date_human": "Dec 21, 2026"
   }
  ],
  "diag": {
   "source": "nasdaq",
   "errors": [],
-  "source_rows": 81,
-  "horizon_from": "2026-11-30",
-  "horizon_to": "2026-12-15",
-  "in_week": 43,
+  "source_rows": 47,
+  "horizon_from": "2026-12-07",
+  "horizon_to": "2026-12-21",
+  "in_week": 34,
   "dropped_price": [
-   "BFRG",
-   "CHAI",
-   "DDC",
-   "GDHG",
-   "MTEN",
-   "NIVF",
-   "POWB",
-   "VBIO",
-   "WHLR",
-   "CRIS",
-   "HXHX",
-   "TRUG",
-   "VIVK",
-   "SXTP",
-   "TGHL",
-   "TOVX",
-   "CHSN",
-   "FCHL",
-   "CAN",
-   "CCHH",
-   "INVZ",
-   "MDXH"
+   "ABTS",
+   "CIGL",
+   "FRSX",
+   "YMAT",
+   "LABT",
+   "MYND",
+   "OPNW",
+   "VWAV",
+   "VIVS",
+   "TGE"
   ],
-  "dropped_cap": [
-   "LAB",
-   "LARK"
-  ],
+  "dropped_cap": [],
   "dropped_no_data": [
-   "AAOX",
-   "CBRX",
-   "CLSX",
-   "FLYT",
-   "IREX",
-   "OPEX",
-   "QNTU",
-   "USAX",
-   "XNDX",
-   "APLX",
-   "ASTX",
-   "TTMX",
-   "CIFG",
-   "IREG",
-   "MPG",
-   "ONDG",
-   "USGG",
-   "UUUG"
+   "CSEX",
+   "COZX",
+   "CRDU",
+   "LEUX",
+   "ONX",
+   "SNXX",
+   "LABX",
+   "CIEX",
+   "CWVX",
+   "JOBX",
+   "RGTU",
+   "SMU",
+   "AAOG",
+   "AEHG",
+   "ASTG",
+   "AXTL",
+   "CBRG",
+   "CIEG",
+   "COHH",
+   "FOMG",
+   "FPSX",
+   "SNDG"
   ],
-  "passed": 1,
+  "passed": 2,
   "state": "ok"
  }
 }

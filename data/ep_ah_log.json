@@ -1122,10 +1122,10 @@
    "ah_volume": null,
    "neglect": null,
    "ret63_pct": null,
-   "open_gap_pct": null,
-   "close_pct": null,
-   "high_pct": null,
-   "resolved_on": null
+   "open_gap_pct": 24.32,
+   "close_pct": 10.61,
+   "high_pct": 24.93,
+   "resolved_on": "2026-12-07"
   },
   {
    "ticker": "MSTR",
@@ -1815,6 +1815,23 @@
    "close_pct": 7.36,
    "high_pct": 15.57,
    "resolved_on": "2026-12-04"
+  },
+  {
+   "ticker": "SITM",
+   "session": "2026-12-04",
+   "brief_date": "2026-12-07",
+   "gap_session": "2026-12-07",
+   "prev_close": 141.4167,
+   "ah_price": 415.0,
+   "ah_gap_pct": 193.46,
+   "ah_bars": 8,
+   "ah_volume": null,
+   "neglect": null,
+   "ret63_pct": null,
+   "open_gap_pct": null,
+   "close_pct": null,
+   "high_pct": null,
+   "resolved_on": null
   }
  ]
 }
