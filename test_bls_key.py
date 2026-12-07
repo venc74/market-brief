@@ -5,7 +5,8 @@
 
 РЕАЛНО: tests/fixtures/bls_v2_key_2026-12-07.json — отговорите на v2 от 07.12 (с нарочно невалиден ключ — 32 нули — и без ключ; структурата на успешния отговор е като с ключ);
          tests/fixtures/econ_actuals_2026-12.json — отговорът на BLS v1 (05.12), календарът на Nasdaq и сутрешните редове за 04.12; tests/fixtures/brief_2026-10-19.json — рамката.
-СИНТЕТИЧНО (означено на реда): „валидният“ ключ (няма истински в теста), вторият невалиден ключ, вмъкнат в реалното съобщение на BLS, мрежовият провал, рамката на календара.
+СИНТЕТИЧНО (означено на реда): „валидният“ ключ (няма истински в теста), вторият невалиден ключ, вмъкнат в реалното съобщение на BLS, мрежовият провал, рамката на календара,
+             отговорите без успех на v2 (4б), часовете на повторния сутрешен бриф (5).
 Без мрежа: заявките отиват към post=…, който връща реалните отговори. Пускане: python test_bls_key.py
 """
 import sys as _nsys, pathlib as _npl; _nsys.path.insert(0, str(_npl.Path(__file__).resolve().parent / "tests" / "_nonet")); import nonet_guard  # noqa: E402,F401 — 23.11.2026: без мрежа и без тайни и при „python test_x.py“
@@ -128,6 +129,24 @@ odd = {"status": "REQUEST_NOT_PROCESSED", "message": [f"daily threshold reached 
 assert ea.key_check(key=GOOD, post=server(odd)[0]) == {"state": "unchecked", "note": "BLS: daily threshold reached for key:***"}
 print("  ✓ „не се провери (ConnectionError)“; отказ по друга причина — „не се провери (BLS: … key:***)“")
 
+print("── 4б. „валиден“ — САМО успешен отговор на v2 на заявка с ключа при това пускане; тайната сама по себе си не стига ──")
+import requests as _rq
+config.BLS_API_KEY = GOOD                                                                                   # СИНТЕТИЧНО: „тайната“ — както я чете config в задачата
+try:
+    post, calls = server(V2["no_key"])                                                                     # сутрешната стъпка bls_key вика key_check() без аргументи
+    assert ea.key_check(post=post) == {"state": "valid"} and len(calls) == 1 and calls[0][0] == config.BLS_API_URL_V2
+    assert calls[0][1]["registrationkey"] == GOOD and calls[0][1]["seriesid"] == [config.BLS_KEY_CHECK_SERIES]                  # една заявка, една серия
+    not_ok = [invalid_for(GOOD), odd, {}, None, [], "REQUEST_SUCCEEDED", {"status": "REQUEST_FAILED"}, {"status": "request_succeeded"},
+              {"Results": V2["no_key"]["Results"]}, _rq.HTTPError("503 Server Error"), ValueError("Expecting value: line 1 column 1"), TimeoutError("timed out")]
+    for reply in not_ok:                                                                                    # СИНТЕТИЧНО (освен реалния отказ): всичко, което не е успех на v2
+        chk = ea.key_check(post=server(reply)[0])
+        raw, log = quiet(ea.fetch_bls, ["CES0000000001"], post=server(reply)[0])
+        assert chk["state"] in ("invalid", "unchecked") and raw["_key_state"] in ("invalid", "unchecked"), (reply, chk, raw["_key_state"])
+        assert ea.key_line({"bls_key": chk})["text"] != "BLS ключ: валиден" and GOOD not in log + json.dumps(chk, ensure_ascii=False)
+finally:
+    config.BLS_API_KEY = ""
+print(f"  ✓ с тайната: една заявка към v2 (една серия); {len(not_ok)} отговора / провала без успех на v2 → „невалиден“ / „не се провери“, никога „валиден“")
+
 print("── 5. страницата: ЕДИН ред „BLS ключ: …“; 15:05 печели над сутринта; ключът — никъде (страница, имейл, JSON) ──")
 WEEK = {"ok": True, "source": "Nasdaq", "errors": [], "days": [FX["morning"]["2026-12-04"]]}                    # СИНТЕТИЧНО: рамката (денят — РЕАЛНИЯТ сутрешен ред от 04.12)
 want = {"valid": "BLS ключ: валиден", "invalid": "BLS ключ: невалиден", "missing": "BLS ключ: липсва", "unchecked": "BLS ключ: не се провери (ConnectionError)"}
@@ -150,13 +169,25 @@ assert t.count("BLS ключ:") == 1 and "BLS ключ: невалиден" in t
 b["preopen"]["econ_today"].pop("bls_key")                                                                       # 15:05 без заявка към BLS → сутрешното
 t = flat(page_of(b))
 assert t.count("BLS ключ:") == 1 and "BLS ключ: валиден" in t
+# повторен сутрешен бриф СЛЕД 15:05 (main.preopen_today пази карето на деня) — неговата проверка е по-новата и печели (СИНТЕТИЧНО: часовете и състоянията)
+b["preopen"]["econ_today"]["bls_key"], b["bls_key"] = {"state": "valid"}, {"state": "invalid"}
+b["generated_utc"] = "2026-12-07T06:30:04+00:00"                                       # обичайният бриф (07:30 Берлин) — преди карето → 15:05 печели
+assert ea.key_line(b)["text"] == "BLS ключ: валиден"
+b["generated_utc"] = "2026-12-07T15:40:00+00:00"                                       # повторен бриф в 16:40 Берлин — след карето (09:05 Ню Йорк = 14:05 UTC)
+t = flat(page_of(b))
+assert t.count("BLS ключ:") == 1 and "BLS ключ: невалиден" in t
+b["generated_utc"] = "нечетимо"                                                        # без час → 15:05, както досега
+assert ea.key_line(b)["text"] == "BLS ключ: валиден"
+b.pop("generated_utc")
+b["preopen"]["econ_today"].pop("bls_key")
+b["bls_key"] = {"state": "valid"}
 old = copy.deepcopy(B19)                                                                                        # старите брифове (без поле) — без реда
 assert "BLS ключ" not in flat(page_of(old)) and ea.key_line(old) is None
 with contextlib.redirect_stdout(io.StringIO()):
     mail = render.render_email(b)
 assert "BLS ключ" not in mail and all(k not in mail for k in (BAD0, BAD1, GOOD))                               # редът е само на страницата
 assert ea.key_line({"bls_key": {"state": "unchecked", "note": f"BLS: x key:{GOOD}"}})["text"] == "BLS ключ: не се провери (BLS: x key:***)"
-print("  ✓ „BLS ключ: валиден / невалиден / липсва / не се провери (…)“ — по един ред, с и без календара; 15:05 печели; старите брифове и имейлът — без реда")
+print("  ✓ „BLS ключ: валиден / невалиден / липсва / не се провери (…)“ — по един ред, с и без календара; 15:05 печели (повторен бриф след 15:05 — неговата проверка); старите брифове и имейлът — без реда")
 
 print("── 6. задачите: тайната е подадена на сутрешния бриф и на 15:05; сутринта — стъпката bls_key ──")
 for wf in ("daily_brief.yml", "options_record.yml"):

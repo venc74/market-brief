@@ -145,20 +145,40 @@ def key_check(key: str | None = None, post=None) -> dict:
         p = _post(config.BLS_API_URL_V2, {"seriesid": [config.BLS_KEY_CHECK_SERIES], "startyear": str(y - 1), "endyear": str(y), "registrationkey": key}, post)
     except Exception as e:
         return {"state": "unchecked", "note": type(e).__name__}
-    if (p or {}).get("status") == "REQUEST_SUCCEEDED":
+    if isinstance(p, dict) and p.get("status") == "REQUEST_SUCCEEDED":            # „валиден“ — САМО успешен отговор на v2 на заявка с ключа, при това пускане
         return {"state": "valid"}
     if key_invalid(p):
         return {"state": "invalid"}
     return {"state": "unchecked", "note": _bls_msg(p, key)}
 
 
+def _morning_is_newer(b: dict) -> bool:
+    """
+    07.12.2026: сутрешната проверка е по-новата от заявката в 15:05 — повторен сутрешен бриф СЛЕД 15:05 (main.preopen_today пази карето на деня). Сравнява часа на брифа
+    (brief["generated_utc"]) с часа на карето (preopen date + time_ny). Без часове / нечетими → False (15:05 печели).
+    """
+    try:
+        from zoneinfo import ZoneInfo
+        p = b.get("preopen") or {}
+        t_pre = dt.datetime.fromisoformat(f"{p['date']}T{p['time_ny']}").replace(tzinfo=ZoneInfo("America/New_York"))
+        t_mor = dt.datetime.fromisoformat(str(b["generated_utc"]))
+        if t_mor.tzinfo is None:
+            t_mor = t_mor.replace(tzinfo=dt.timezone.utc)
+        return t_mor > t_pre
+    except Exception:
+        return False
+
+
 def key_line(brief: dict | None) -> dict | None:
     """
     07.12.2026: единственият ред на страницата — „BLS ключ: валиден / невалиден / липсва“ (+ „не се провери (причина)“). Последното известно: заявката в 15:05, ако е имало,
-    иначе сутрешната проверка; старите брифове (без поле) → None. Ключът никога не е в реда.
+    иначе сутрешната проверка; повторен сутрешен бриф след 15:05 — неговата проверка (по-новата, _morning_is_newer); старите брифове (без поле) → None. И двете са от ДНЕС
+    (сутрешният бриф взима само днешното каре — main.preopen_today; 15:05 — само днешния бриф). Ключът никога не е в реда.
     """
     b = brief or {}
-    k = ((b.get("preopen") or {}).get("econ_today") or {}).get("bls_key") or b.get("bls_key")
+    pre = ((b.get("preopen") or {}).get("econ_today") or {}).get("bls_key")
+    mor = b.get("bls_key")
+    k = mor if (pre and mor and _morning_is_newer(b)) else (pre or mor)
     if not isinstance(k, dict) or k.get("state") not in KEY_WORDS:
         return None
     st = k["state"]
