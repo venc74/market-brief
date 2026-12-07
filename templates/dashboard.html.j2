@@ -807,8 +807,11 @@
   {% if week_calendar.errors %}<div class="small" style="color:var(--red);margin-bottom:6px">⚠ Календарът е непълен: {{ week_calendar.errors|join("; ") }} — празното НЕ значи, че няма събития.</div>{% endif %}
   {# 04.12.2026 (пакет 30.11–04.12, А9): отчет, изчезнал от Nasdaq, който по Yahoo вече е минал (CRWD — 23.11, Nasdaq го държеше за 01.12) #}
   {% for x in week_calendar.dropped or [] %}<div class="small" style="font-size:11.5px;color:var(--muted);margin-bottom:4px">Махнат от Nasdaq: {{ x }}</div>{% endfor %}
+  {# 07.12.2026: ключът за BLS API v2 — един ред (последното известно: 15:05 или сутринта); самият ключ не е никъде на страницата #}
+  {% if bls_key_line %}<div class="small" id="bls-key" style="font-size:11.5px;color:var(--{{ bls_key_line.color }});margin-bottom:6px">{{ bls_key_line.text }}</div>{% endif %}
   {% for d in week_calendar.days %}<div class="small" style="font-size:12.5px;margin:3px 0"><b>{{ d.weekday }} {{ d.date[8:10] }}.{{ d.date[5:7] }}</b>{% if d.lines %}<ul style="margin:2px 0 6px;padding-left:18px">{% for l in d.lines %}<li{% if l.startswith("⚠") %} style="color:var(--red)"{% endif %}>{{ l }}</li>{% endfor %}</ul>{% else %} — <span style="color:var(--muted)">нищо от следените</span>{% endif %}</div>{% endfor %}
 </section>
+{% elif bls_key_line %}<div class="small" id="bls-key" style="font-size:11.5px;color:var(--{{ bls_key_line.color }});margin:0 0 10px">{{ bls_key_line.text }}</div>{# 07.12.2026: без календара — редът сам #}
 {% endif %}
 
 {# 03.11.2026 (разходката, т. 16): сплитовете — веднага след макро разказа (до 03.11 — след книгите на GLB) #}

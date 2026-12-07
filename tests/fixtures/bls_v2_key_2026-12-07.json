@@ -1,0 +1,129 @@
+{
+"_note": "РЕАЛНО: два отговора на BLS Public Data API v2 (https://api.bls.gov/publicAPI/v2/timeseries/data/, POST, User-Agent „market-brief/1.0“), свалени на 07.12.2026 в 15:15 UTC: invalid_key — заявка с НАРОЧНО НЕВАЛИДЕН ключ (32 нули, не е истински ключ): BLS отговаря с HTTP 200, status REQUEST_NOT_PROCESSED и ВРЪЩА КЛЮЧА ДОСЛОВНО в съобщението („The key:… provided by the User is invalid“); no_key — същата заявка без ключ (серия LNS14000000, 2026): REQUEST_SUCCEEDED, структурата е като на v1 (econ_actuals_2026-12.json). Отговор с ВАЛИДЕН ключ не е свален — ключът е само в тайните на GitHub; v2 с ключ дава същата структура (status / message / Results.series).",
+"invalid_key_sent": "00000000000000000000000000000000",
+"invalid_key": {
+"status": "REQUEST_NOT_PROCESSED",
+"responseTime": 0,
+"message": [
+"The key:00000000000000000000000000000000 provided by the User is invalid. Please provide a proper key for the operation to be successful"
+],
+"Results": {}
+},
+"no_key": {
+"status": "REQUEST_SUCCEEDED",
+"responseTime": 12,
+"message": [],
+"Results": {
+"series": [
+{
+"seriesID": "LNS14000000",
+"data": [
+{
+"year": "2026",
+"period": "M11",
+"periodName": "November",
+"latest": "true",
+"value": "4.0",
+"footnotes": [
+{}
+]
+},
+{
+"year": "2026",
+"period": "M10",
+"periodName": "October",
+"value": "4.1",
+"footnotes": [
+{}
+]
+},
+{
+"year": "2026",
+"period": "M09",
+"periodName": "September",
+"value": "4.2",
+"footnotes": [
+{}
+]
+},
+{
+"year": "2026",
+"period": "M08",
+"periodName": "August",
+"value": "4.1",
+"footnotes": [
+{}
+]
+},
+{
+"year": "2026",
+"period": "M07",
+"periodName": "July",
+"value": "4.1",
+"footnotes": [
+{}
+]
+},
+{
+"year": "2026",
+"period": "M06",
+"periodName": "June",
+"value": "4.2",
+"footnotes": [
+{}
+]
+},
+{
+"year": "2026",
+"period": "M05",
+"periodName": "May",
+"value": "4.3",
+"footnotes": [
+{}
+]
+},
+{
+"year": "2026",
+"period": "M04",
+"periodName": "April",
+"value": "4.3",
+"footnotes": [
+{}
+]
+},
+{
+"year": "2026",
+"period": "M03",
+"periodName": "March",
+"value": "4.3",
+"footnotes": [
+{}
+]
+},
+{
+"year": "2026",
+"period": "M02",
+"periodName": "February",
+"value": "4.4",
+"footnotes": [
+{}
+]
+},
+{
+"year": "2026",
+"period": "M01",
+"periodName": "January",
+"value": "4.3",
+"footnotes": [
+{
+"code": "12",
+"text": "January 2026 estimates were revised to incorporate updated population controls. For more information, see www.bls.gov/cps/documentation.htm#pop."
+}
+]
+}
+]
+}
+]
+}
+}
+}

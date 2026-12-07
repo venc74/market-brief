@@ -44,6 +44,7 @@ jobs:
           # Махни този ред, за да се върне автоматичният избор.
           CLAUDE_MODEL: claude-sonnet-4-6
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}          # 07.12.2026: BLS API v2 — сутрешната проверка на ключа (редът „BLS ключ“); без тайната — „липсва“, без заявка
           EDGAR_UA: ${{ secrets.EDGAR_UA }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}

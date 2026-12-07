@@ -38,6 +38,7 @@ jobs:
         id: preopen
         env:
           EDGAR_UA: ${{ secrets.EDGAR_UA }}
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}          # 07.12.2026: числата на данните в карето — BLS API v2 с ключа; без тайната — v1, както досега
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}

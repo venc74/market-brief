@@ -461,6 +461,12 @@ ECON_CAL_URL = "https://api.nasdaq.com/api/calendar/economicevents?date={date}"
 # 04.12.2026 (пакет 30.11–04.12, Б8): числата на данните след 08:30 Ню Йорк в карето в 15:05 — BLS API v1 (публичен, без ключ, лимит 25 заявки на ден; една заявка на пускане)
 BLS_API_URL = os.getenv("BLS_API_URL", "https://api.bls.gov/publicAPI/v1/timeseries/data/")
 ENABLE_ECON_ACTUALS = os.getenv("ENABLE_ECON_ACTUALS", "1") == "1"
+# 07.12.2026: ключът за BLS API v2 — тайната BLS_API_KEY в GitHub (сутрешният бриф и 15:05). С ключ — v2 (500 заявки на ден; ключът е в тялото на POST, не в адреса); без ключ —
+# v1, както досега; невалиден ключ → данните пак през v1 и ред „BLS ключ: невалиден“. Ключът не се печата никъде: BLS го връща ДОСЛОВНО в грешката („The key:… provided by the
+# User is invalid“ — пробата на 07.12, tests/fixtures/bls_v2_key_2026-12-07.json), затова econ_actuals го маскира преди всеки текст (лог, страница, имейл, JSON).
+BLS_API_KEY = os.getenv("BLS_API_KEY", "").strip()
+BLS_API_URL_V2 = os.getenv("BLS_API_URL_V2", "https://api.bls.gov/publicAPI/v2/timeseries/data/")
+BLS_KEY_CHECK_SERIES = "LNS14000000"     # сутрешната проверка на ключа — една серия (безработицата), текущата и предишната година
 EARNINGS_CAL_URL = "https://api.nasdaq.com/api/calendar/earnings?date={date}"
 ECON_CAL_DAY_SHIFT = int(os.getenv("ECON_CAL_DAY_SHIFT", 1))
 # 04.12.2026 (пакет 30.11–04.12, А9): резервата и сверката за основните данни — седмичният календар на ForexFactory (публичен JSON, изрична дата и час, прогноза и предишно,

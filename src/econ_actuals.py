@@ -11,6 +11,8 @@
   • предстоящите — часът (Ню Йорк и Берлин), консенсусът.
 BLS не стига / месецът още не е публикуван → изрично (≠ „няма“). BLS няма октомври 2025 за CPI и домакинското проучване (спирането на правителството през 2025) — г/г за
 октомври 2026 не се смята; редът казва „BLS няма октомври 2025 — г/г не се смята“ и показва факта от календара (не сравнява м/м с консенсуса за г/г). Чисти функции освен fetch_bls.
+07.12.2026: ключът за v2 (тайната BLS_API_KEY) — fetch_bls го подава в тялото на заявката, key_check (сутрешният бриф) казва валиден / невалиден / липсва, key_line — редът на
+страницата; без ключ — v1, както досега. BLS връща ключа дословно в грешката — redact() го маха преди всеки текст.
 """
 from __future__ import annotations
 
@@ -65,19 +67,103 @@ def series_for(rows: list[dict] | None) -> list[str]:
     return out
 
 
-def fetch_bls(series: list[str], post=None) -> dict:
-    """BLS API v1 (мрежа; публичен, без ключ; лимит 25 заявки на ден) — една заявка за всички серии. Вдига при провал или отговор без REQUEST_SUCCEEDED."""
-    body = {"seriesid": list(series)}
+KEY_WORDS = {"valid": "валиден", "invalid": "невалиден", "missing": "липсва", "unchecked": "не се провери"}     # 07.12.2026: редът „BLS ключ: …“
+
+
+def redact(s, key: str | None = None) -> str:
+    """07.12.2026: текстът без ключа — BLS връща ключа дословно в грешката („The key:<ключът> provided by the User is invalid“, пробата на 07.12); и всичко след „key:“."""
+    s = str(s or "")
+    key = config.BLS_API_KEY if key is None else key
+    if key:
+        s = s.replace(key, "***")
+    return re.sub(r"(?i)(\bkey\s*:\s*)\S+", r"\1***", s)
+
+
+def _post(url: str, body: dict, post=None) -> dict:
     if post is not None:
-        payload = post(config.BLS_API_URL, body)
-    else:
-        import requests
-        r = requests.post(config.BLS_API_URL, json=body, headers={"User-Agent": "market-brief/1.0", "Content-Type": "application/json"}, timeout=20)
-        r.raise_for_status()
-        payload = r.json()
-    if (payload or {}).get("status") != "REQUEST_SUCCEEDED":
-        raise ValueError("BLS: " + ("; ".join(payload.get("message") or []) if isinstance(payload, dict) else "непознат отговор")[:160])
-    return payload
+        return post(url, body)
+    import requests
+    r = requests.post(url, json=body, headers={"User-Agent": "market-brief/1.0", "Content-Type": "application/json"}, timeout=20)
+    r.raise_for_status()
+    return r.json()
+
+
+def key_invalid(payload) -> bool:
+    """Отговорът на v2 казва, че ключът е невалиден (REQUEST_NOT_PROCESSED + „… provided by the User is invalid“)."""
+    p = payload if isinstance(payload, dict) else {}
+    return p.get("status") != "REQUEST_SUCCEEDED" and any(re.search(r"(?i)\bkey\b.*\binvalid\b", str(m)) for m in p.get("message") or [])
+
+
+def _bls_msg(payload, key: str) -> str:
+    p = payload if isinstance(payload, dict) else {}
+    return redact("BLS: " + ("; ".join(str(m) for m in p.get("message") or []) or str(p.get("status") or "непознат отговор")), key)[:140]
+
+
+def fetch_bls(series: list[str], post=None, key: str | None = None) -> dict:
+    """
+    Една заявка за всички серии (мрежа). 07.12.2026: с ключ (config.BLS_API_KEY) — v2 (500 заявки на ден); без ключ — v1 (публичен, 25 заявки на ден), както досега;
+    v2 отказа (невалиден ключ, лимит) / падна → v1 без ключ. Отговорът носи "_key_state" (valid / invalid / unchecked / missing); провалът на v1 — атрибута key_state.
+    Вдига при провал или отговор без REQUEST_SUCCEEDED. Ключът е само в тялото на заявката към v2 — никога в адреса, в лога или в текста на грешката.
+    """
+    key = (config.BLS_API_KEY if key is None else key) or ""
+    body = {"seriesid": list(series)}
+    state = "missing"
+    if key:
+        y = dt.date.today().year
+        try:
+            p2 = _post(config.BLS_API_URL_V2, {**body, "startyear": str(y - 2), "endyear": str(y), "registrationkey": key}, post)
+            if (p2 or {}).get("status") == "REQUEST_SUCCEEDED":
+                return {**p2, "_key_state": "valid"}
+            state = "invalid" if key_invalid(p2) else "unchecked"
+            print(f"[bls] v2 с ключа: {KEY_WORDS[state]} ({_bls_msg(p2, key)}) — данните през v1 без ключ")
+        except Exception as e:
+            state = "unchecked"
+            print(f"[bls] v2 с ключа не отговори ({type(e).__name__}) — данните през v1 без ключ")
+    try:
+        payload = _post(config.BLS_API_URL, body, post)
+        if (payload or {}).get("status") != "REQUEST_SUCCEEDED":
+            raise ValueError("BLS: " + ("; ".join(payload.get("message") or []) if isinstance(payload, dict) else "непознат отговор")[:160])
+    except Exception as e:
+        try:
+            e.key_state = state
+        except Exception:
+            pass
+        raise
+    return {**payload, "_key_state": state}
+
+
+def key_check(key: str | None = None, post=None) -> dict:
+    """
+    07.12.2026: сутрешният бриф — валиден ли е ключът: {"state": valid / invalid / missing / unchecked, "note"?}. Без ключ — без мрежа ("missing"); с ключ — една малка заявка
+    към v2 (config.BLS_KEY_CHECK_SERIES, текущата и предишната година). Не вдига; "note" е без ключа.
+    """
+    key = (config.BLS_API_KEY if key is None else key) or ""
+    if not key:
+        return {"state": "missing"}
+    y = dt.date.today().year
+    try:
+        p = _post(config.BLS_API_URL_V2, {"seriesid": [config.BLS_KEY_CHECK_SERIES], "startyear": str(y - 1), "endyear": str(y), "registrationkey": key}, post)
+    except Exception as e:
+        return {"state": "unchecked", "note": type(e).__name__}
+    if (p or {}).get("status") == "REQUEST_SUCCEEDED":
+        return {"state": "valid"}
+    if key_invalid(p):
+        return {"state": "invalid"}
+    return {"state": "unchecked", "note": _bls_msg(p, key)}
+
+
+def key_line(brief: dict | None) -> dict | None:
+    """
+    07.12.2026: единственият ред на страницата — „BLS ключ: валиден / невалиден / липсва“ (+ „не се провери (причина)“). Последното известно: заявката в 15:05, ако е имало,
+    иначе сутрешната проверка; старите брифове (без поле) → None. Ключът никога не е в реда.
+    """
+    b = brief or {}
+    k = ((b.get("preopen") or {}).get("econ_today") or {}).get("bls_key") or b.get("bls_key")
+    if not isinstance(k, dict) or k.get("state") not in KEY_WORDS:
+        return None
+    st = k["state"]
+    text = "BLS ключ: " + KEY_WORDS[st] + (f" ({redact(k['note'])})" if st == "unchecked" and k.get("note") else "")
+    return {"text": text, "state": st, "color": {"valid": "muted", "missing": "muted", "invalid": "red", "unchecked": "yellow"}[st]}
 
 
 def parse_bls(payload: dict | None) -> dict[str, dict[tuple[int, int], float]]:
@@ -280,15 +366,20 @@ def collect(day: dt.date, now_hm: str, morning_rows: list[dict] | None, calendar
             cal_err = f"{type(e).__name__}"
     rows = merge_rows(morning_rows, fresh)
     due = [r for r in rows if r.get("event") in SPECS and str(r.get("time_ny") or "99") <= now_hm]
-    bls, err = None, None
+    bls, err, key_state = None, None, None
     if due:
         if bls_fn is None:
             err = "не е включено"
         else:
             try:
-                bls = parse_bls(bls_fn(series_for(due)))
+                raw = bls_fn(series_for(due))
+                key_state = (raw or {}).get("_key_state") if isinstance(raw, dict) else None
+                bls = parse_bls(raw)
             except Exception as e:
-                err = f"{type(e).__name__}: {e}"[:140]
+                err = redact(f"{type(e).__name__}: {e}")[:140]                     # 07.12.2026: без ключа
+                key_state = getattr(e, "key_state", None)
     out = build(day, now_hm, rows, bls, err)
     out.update(calendar_error=cal_err, calendar_source="Nasdaq в " + now_hm if fresh is not None else "сутрешният бриф")
+    if key_state:                                                                    # 07.12.2026: ключът при заявката в 15:05 — за реда „BLS ключ: …“
+        out["bls_key"] = {"state": key_state}
     return out

@@ -1027,6 +1027,12 @@ def run() -> dict:
     week_calendar = steps.step("week_calendar", _week_calendar, fallback={"ok": False, "errors": ["стъпката пропадна"], "days": []}, enabled=config.ENABLE_WEEK_CALENDAR,
                                label="Календарът на седмицата (Nasdaq)", consequence="календарът на седмицата липсва днес — червен ред на страницата")
     _reconcile_earnings_dates(week_calendar, action + watchlist + (qm_cards or []))      # 17.11.2026 (пакет 1, т. 8): една дата на отчета за страницата
+    # 07.12.2026: ключът за BLS API v2 (тайната BLS_API_KEY) — валиден / невалиден / липсва; ред на страницата. Без ключ — без заявка; самият ключ не стига до текст.
+    def _bls_key():
+        from src import econ_actuals
+        return econ_actuals.key_check()
+    bls_key = steps.step("bls_key", _bls_key, fallback=None, enabled=config.ENABLE_ECON_ACTUALS, on_fail=lambda e: {"state": "unchecked", "note": type(e).__name__},
+                         label="Проверката на ключа за BLS", consequence="редът „BLS ключ“ казва „не се провери“")
 
     # 18.11.2026 (спешно, т. 2): „Нощта“ — отчетите след затварянето на предишната сесия (EPS, приходи, прогноза — дословно заглавие, движението след затварянето) и ES / NQ /
     # 10Y / доларът, от кода, с източник; липсва → „няма данни“. Показва се в началото на брифа.
@@ -1146,6 +1152,7 @@ def run() -> dict:
         "watchlist_exits": wl_exits,
         "splits": splits_month,
         "week_calendar": week_calendar if config.ENABLE_WEEK_CALENDAR else None,     # 16.11.2026 (т. 8)
+        "bls_key": bls_key,                                              # 07.12.2026: {"state": valid / invalid / missing / unchecked} — без самия ключ
         "overnight": overnight_block if config.ENABLE_OVERNIGHT else None,          # 18.11.2026 (спешно, т. 2): „Нощта“
         "top_themes": [{**t, "items": (t.get("items") or [])[:8]} for t in news_aggregator.LAST_THEMES] if config.ENABLE_NEWS else None,     # 19.11.2026 (пакет 19.11, т. 2)
         "novelty": novelty_out,                                          # 20.11.2026 (пакет 20.11, т. 2): „Нови днес“ във всеки скрийнър
