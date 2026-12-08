@@ -1,5 +1,5 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "rows": [
   {
    "ticker": "ACP",
@@ -8,8 +8,8 @@
    "ratio": "1:4",
    "split_type": "reverse",
    "date_human": "Dec 07, 2026",
-   "price": 16.36,
-   "market_cap": 513175083.9853058
+   "price": 16.44,
+   "market_cap": 515684511.5521431
   },
   {
    "ticker": "SITM",
@@ -18,8 +18,8 @@
    "ratio": "3:1",
    "split_type": "normal",
    "date_human": "Dec 07, 2026",
-   "price": 141.44,
-   "market_cap": 12818277979.86621
+   "price": 130.09,
+   "market_cap": 11789951385.475983
   }
  ],
  "horizon": [
@@ -88,6 +88,22 @@
    "date_human": "Dec 07, 2026"
   },
   {
+   "ticker": "OGEN",
+   "company": "Oragenics Inc.",
+   "date": "2026-12-07",
+   "ratio": "2:13",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "RYDE",
+   "company": "Ryde Group Ltd.",
+   "date": "2026-12-07",
+   "ratio": "1:150",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
    "ticker": "SITM",
    "company": "SiTime Corporation",
    "date": "2026-12-07",
@@ -110,6 +126,14 @@
    "ratio": "1:20",
    "split_type": "reverse",
    "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "APRE",
+   "company": "Aprea Therapeutics, Inc.",
+   "date": "2026-12-08",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Dec 08, 2026"
   },
   {
    "ticker": "CSEX",
@@ -219,7 +243,7 @@
    "ticker": "AAOG",
    "company": "Themes ETF Trust Leverage Shares 2X Long AAOI Daily ETF",
    "date": "2026-12-09",
-   "ratio": "1:50",
+   "ratio": "1:10",
    "split_type": "reverse",
    "date_human": "Dec 09, 2026"
   },
@@ -294,6 +318,14 @@
    "ratio": "1:10",
    "split_type": "reverse",
    "date_human": "Dec 09, 2026"
+  },
+  {
+   "ticker": "OPTT",
+   "company": "Ocean Power Technologies, Inc.",
+   "date": "2026-12-14",
+   "ratio": "5:33",
+   "split_type": "reverse",
+   "date_human": "Dec 14, 2026"
   },
   {
    "ticker": "COHX",
@@ -403,10 +435,10 @@
  "diag": {
   "source": "nasdaq",
   "errors": [],
-  "source_rows": 47,
+  "source_rows": 51,
   "horizon_from": "2026-12-07",
   "horizon_to": "2026-12-21",
-  "in_week": 34,
+  "in_week": 37,
   "dropped_price": [
    "ABTS",
    "CIGL",
@@ -415,11 +447,15 @@
    "LABT",
    "MYND",
    "OPNW",
+   "OGEN",
    "VWAV",
    "VIVS",
+   "APRE",
    "TGE"
   ],
-  "dropped_cap": [],
+  "dropped_cap": [
+   "RYDE"
+  ],
   "dropped_no_data": [
    "CSEX",
    "COZX",

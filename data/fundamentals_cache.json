@@ -1,6 +1,6 @@
 {
  "version": 1,
- "saved": "2026-12-07",
+ "saved": "2026-12-08",
  "tickers": {
   "A": {
    "fetched": "2026-12-01",
@@ -2673,6 +2673,37 @@
     "isEarningsDateEstimate": true
    }
   },
+  "MORN": {
+   "fetched": "2026-12-08",
+   "next_report": "2027-02-11",
+   "info": {
+    "marketCap": 8943994880,
+    "sharesOutstanding": 37104311,
+    "currentPrice": 241.05,
+    "regularMarketPrice": 241.05,
+    "earningsQuarterlyGrowth": 0.261,
+    "revenueGrowth": 0.089,
+    "returnOnEquity": 0.35084,
+    "longName": "Morningstar, Inc.",
+    "sector": "Financial Services",
+    "industry": "Financial Data & Stock Exchanges",
+    "longBusinessSummary": "Morningstar, Inc. provides independent investment insights for investors in the United States, Asia, Australia, Canada, Continental Europe, the United Kingdom, and internationally. It operates through five segments: Morningstar Direct Platform, PitchBook, Morningstar Credit, Morningstar Wealth, and Morningstar Retirement. The company offers managed investments, including mutual funds, exchanged traded funds, separate accounts, collective investment trusts, model portfolios, equities, and fixed-income securities; Morningstar Direct, an investment analysis and reporting application; and Morningstar Advisor Workstation, a suite of tools to provide advice to clients. It also provides PitchBook that offers data and research covering the private capital markets comprising venture capital, private equity and credit, bank loans, and merger and acquisition activities through the PitchBook platform; Morningstar Model Portfolios, an advisor service with model portfolios for fee-based financial advisors; Morningstar International Wealth Platform, which offers discretionary asset management services; and Morningstar Investor/Morningstar.com, an individual investor platform and media site. In addition, the company offers credit ratings, research, data, and credit analytics solutions through Morningstar DBRS and Morningstar Credit Analytics agencies. Further, it provides managed retirement accounts, fiduciary services, and custom models; Morningstar Sustainalytics that provides environmental, social and governance data, research, and ratings; and Morningstar Indexes that offers market indexes used for performance benchmarks and as the basis for investment products and other portfolio strategies. The company was incorporated in 1984 and is headquartered in Chicago, Illinois.",
+    "trailingPE": 21.144737,
+    "forwardPE": 16.117138,
+    "trailingEps": 11.4,
+    "forwardEps": 14.95613,
+    "debtToEquity": 181.299,
+    "heldPercentInstitutions": 0.64275,
+    "targetMeanPrice": 252.66667,
+    "shortPercentOfFloat": 0.0513,
+    "sharesShort": 1132058,
+    "shortRatio": 4.37,
+    "earningsTimestamp": 1793217600,
+    "earningsTimestampStart": 1802379600,
+    "earningsTimestampEnd": 1802379600,
+    "isEarningsDateEstimate": true
+   }
+  },
   "MRSH": {
    "fetched": "2026-11-25",
    "next_report": "2027-01-28",
@@ -4177,6 +4208,37 @@
     "earningsTimestamp": 1793826000,
     "earningsTimestampStart": 1802293200,
     "earningsTimestampEnd": 1802293200,
+    "isEarningsDateEstimate": true
+   }
+  },
+  "ZBH": {
+   "fetched": "2026-12-08",
+   "next_report": "2027-02-10",
+   "info": {
+    "marketCap": 20658954240,
+    "sharesOutstanding": 189253888,
+    "currentPrice": 109.16,
+    "regularMarketPrice": 109.16,
+    "earningsQuarterlyGrowth": -0.17,
+    "revenueGrowth": 0.031,
+    "returnOnEquity": 0.060310002,
+    "longName": "Zimmer Biomet Holdings, Inc.",
+    "sector": "Healthcare",
+    "industry": "Medical Devices",
+    "longBusinessSummary": "Zimmer Biomet Holdings, Inc., together with its subsidiaries, operates as a medical technology company worldwide. The company designs, manufactures, and markets orthopedic reconstructive products, such as knee and hip products; S.E.T. products, including sports medicine, biologics, foot and ankle, upper extremities, and trauma and CMFT products; sports medicine products for the repair of soft tissue injuries, used in the knee and shoulder; and craniomaxillofacial and thoracic products comprising face and skull reconstruction products, as well as products that fixate and stabilize the bones of the chest to facilitate healing or reconstruction after open-heart surgery, trauma, or for deformities of the chest. It offers technology and data, bone cement, and surgical products; and a suite of integrated digital and robotic technologies that leverage data, data analytics and artificial intelligence. The company's products and solutions are used to treat patients suffering from disorders of, or injuries to, bones, joints, or supporting soft tissues. It serves orthopedic surgeons, neurosurgeons, hospitals, healthcare institutions, stocking distributors, healthcare dealers, and other specialists, as well as agents, healthcare purchasing organizations, or buying groups. It also offers ROSA Robot, which utilizes robotic technologies to assist a surgeon with implant positioning in total knee arthroplasty or partial knee arthroplasty; and the ZBEdge Platform connects robotic and digital technologies together to collect data before, during and after surgery, that can deliver insights to surgeons to assist in making informed decisions on patient care. The company was formerly known as Zimmer Holdings, Inc. and changed its name to Zimmer Biomet Holdings, Inc. in June 2015. Zimmer Biomet Holdings, Inc. was founded in 1927 and is headquartered in Warsaw, Indiana.",
+    "trailingPE": 27.565657,
+    "forwardPE": 12.172669,
+    "trailingEps": 3.96,
+    "forwardEps": 8.96763,
+    "debtToEquity": 60.172,
+    "heldPercentInstitutions": 1.0462201,
+    "targetMeanPrice": 117.09091,
+    "shortPercentOfFloat": 0.0514,
+    "sharesShort": 7348912,
+    "shortRatio": 3.14,
+    "earningsTimestamp": 1793799000,
+    "earningsTimestampStart": 1802266200,
+    "earningsTimestampEnd": 1802266200,
     "isEarningsDateEstimate": true
    }
   }
