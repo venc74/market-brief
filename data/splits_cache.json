@@ -1,5 +1,5 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "rows": [
   {
    "ticker": "ACP",
@@ -18,8 +18,8 @@
    "ratio": "3:1",
    "split_type": "normal",
    "date_human": "Dec 07, 2026",
-   "price": 130.09,
-   "market_cap": 11789951385.475983
+   "price": 133.64,
+   "market_cap": 12111685297.20433
   }
  ],
  "horizon": [
@@ -184,6 +184,14 @@
    "date_human": "Dec 08, 2026"
   },
   {
+   "ticker": "RC",
+   "company": "Ready Capital Corporation",
+   "date": "2026-12-08",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 08, 2026"
+  },
+  {
    "ticker": "LABX",
    "company": "Tradr 2X Long ALAB Daily ETF",
    "date": "2026-12-08",
@@ -232,6 +240,14 @@
    "date_human": "Dec 08, 2026"
   },
   {
+   "ticker": "PRZO",
+   "company": "ParaZero Technologies Ltd.",
+   "date": "2026-12-09",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 09, 2026"
+  },
+  {
    "ticker": "TGE",
    "company": "The Generation Essentials Group",
    "date": "2026-12-09",
@@ -243,7 +259,7 @@
    "ticker": "AAOG",
    "company": "Themes ETF Trust Leverage Shares 2X Long AAOI Daily ETF",
    "date": "2026-12-09",
-   "ratio": "1:10",
+   "ratio": "1:50",
    "split_type": "reverse",
    "date_human": "Dec 09, 2026"
   },
@@ -326,6 +342,14 @@
    "ratio": "5:33",
    "split_type": "reverse",
    "date_human": "Dec 14, 2026"
+  },
+  {
+   "ticker": "IGC",
+   "company": "IGC Pharma, Inc.",
+   "date": "2026-12-15",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 15, 2026"
   },
   {
    "ticker": "COHX",
@@ -435,10 +459,10 @@
  "diag": {
   "source": "nasdaq",
   "errors": [],
-  "source_rows": 51,
+  "source_rows": 54,
   "horizon_from": "2026-12-07",
   "horizon_to": "2026-12-21",
-  "in_week": 37,
+  "in_week": 39,
   "dropped_price": [
    "ABTS",
    "CIGL",
@@ -451,6 +475,8 @@
    "VWAV",
    "VIVS",
    "APRE",
+   "RC",
+   "PRZO",
    "TGE"
   ],
   "dropped_cap": [

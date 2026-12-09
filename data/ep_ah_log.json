@@ -1836,6 +1836,23 @@
    "close_pct": -8.01,
    "high_pct": -2.84,
    "resolved_on": "2026-12-08"
+  },
+  {
+   "ticker": "AVAV",
+   "session": "2026-12-08",
+   "brief_date": "2026-12-09",
+   "gap_session": "2026-12-09",
+   "prev_close": 104.64,
+   "ah_price": 122.5,
+   "ah_gap_pct": 17.07,
+   "ah_bars": 47,
+   "ah_volume": null,
+   "neglect": true,
+   "ret63_pct": -25.7,
+   "open_gap_pct": null,
+   "close_pct": null,
+   "high_pct": null,
+   "resolved_on": null
   }
  ]
 }

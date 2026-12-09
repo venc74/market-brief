@@ -1,228 +1,209 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "news": [
   {
-   "headline": "Nvidia agreed to ‘non public’ conditions with China to get key technology, testimony shows - AP News",
-   "source": "AP Business",
-   "why": "",
-   "source_text": "Nvidia agreed to ‘non public’ conditions with China to get key technology, testimony shows - AP News Nvidia agreed to ‘non public’ conditions with China to get key technology, testimony shows AP News Nvidia lawyer Tim Teter contradicted Jensen Huang on Megaspeed sales block: Transcript Two House committees released the transcript of their interview with Nvidia general counsel Tim Teter, who spoke with them Tuesday about CEO Jensen Huang. Nvidia legal chief distances himself from customer vetting over chip smuggling links Tim Teter rejects idea he had ‘ultimate responsibility’ for compliance with US export controls and points to sales team Takeaways from Nvidia lawyer's testimony on China chip sales - Reuters Takeaways from Nvidia lawyer's testimony on China chip sales Reuters Nvidia lawyer says Megaspeed raised no 'red flags' during customer review - Reuters Nvidia lawyer says Megaspeed raised no 'red flags' during customer review Reuters Vance says US told Nvidia's Jensen Huang he is not under investigation - Reuters Vance says US told Nvidia's Jensen Huang he is not under investigation Reuters",
-   "published": "2026-12-08T02:33Z",
-   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPOUhCU2hGa1gxM3N1OE9QNG9yYjNZc19MdC16dUI3OUpaN1QtTXFRRWQwZ0lmQkRhTm9uU0xSdXlhVzVONlJ3Z00ya092UEctaXRoSng1Uk0wYnNOcHZmdjBiRWtfWDljb1hPX0h5Mk03a250eWtmRWV1YWVsejZxQk5DWmp3YnppMGFUYVMxZV9qQQ?oc=5",
-   "also": [
-    {
-     "source": "Reuters Business",
-     "headline": "Takeaways from Nvidia lawyer's testimony on China chip sales - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNclNLckZyVHhYbU5rVWVPNjFVNWYtbXA4VW1xUGdDNnRPeGJCTElWWEpvSG1YNHhDRDJLLTk3OWVxRFg5QS1uWDJMUFFFZ0laeGFuVVRyOERRN3cwd0cxU19vaHVBcV9WSWtKZ01mNGhiUEVEVXZORUF1Nmdha0xYRHpPaTBzQi1aVl9Qa01MSzNwbEpSU2VVOFl6MVlTWW5G?oc=5"
-    },
-    {
-     "source": "Reuters Business",
-     "headline": "Nvidia lawyer says Megaspeed raised no 'red flags' during customer review - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOOWdaZS1hdlZUWUNLdG1lTnpJbXUxV1FXWXJ6YTNLQUNYWHoyY2lEa1JpalFzSGQyLUVTY0s0WnA1ZHhMTXQ0U3hKQUtJZ2N3WGYzUTZKVF9jT2FKV21jREpzRHZvN0x4STFxc2k4OHR2bXF5czZ5RE1QbUtoaXA0NTk3LU5FTV9IR09YeG9vM1JldTVfbTZqSlAzRm9qV1FJMERJZDVhT3laeC1uaXdqdDNiM2d2bUVPbDVZ?oc=5"
-    },
-    {
-     "source": "Reuters Business",
-     "headline": "Vance says US told Nvidia's Jensen Huang he is not under investigation - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcS03ZXV6eEgwdXNUQ0ZvUWdmM3Eza0RJTlhsWTM0cVZPdV9zdnZmNW9lOWF6TjZCN21OVXB1aGVzVk9WZUhDZzdwQ0RIaTdkTGFSUWdHd0J5V1lPeXRfX1MzcTZxRnF5WnZRdVV1Q1o0eGd1MHhnc2hkWGNpcFlUMmVtel9IbU9VMlRrbUZsem5Kc1ZBdnRHOE1LMWQwaENQMlA0YzI5eC1oanl3OUNBSA?oc=5"
-    },
-    {
-     "source": "CNBC",
-     "headline": "Nvidia lawyer Tim Teter contradicted Jensen Huang on Megaspeed sales block: Transcript",
-     "link": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html"
-    },
-    {
-     "source": "FT World",
-     "headline": "Nvidia legal chief distances himself from customer vetting over chip smuggling links",
-     "link": "https://www.ft.com/content/6be18d8a-aa05-40f9-9189-b0620d50e2af?syn-25a6b1a6=1"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Nvidia се е съгласила с „непублични“ условия с Китай, за да получи ключова технология, показват показания"
-  },
-  {
-   "headline": "Tesla and SpaceX call off potentially biggest merger ever after failing to agree on a price - AP News",
-   "source": "AP Business",
-   "why": "",
-   "source_text": "Tesla and SpaceX call off potentially biggest merger ever after failing to agree on a price - AP News Tesla and SpaceX call off potentially biggest merger ever after failing to agree on a price AP News SpaceX and Tesla terminate merger talks after valuation clash SpaceX and Tesla ended potential merger talks after their special committees failed to agree on terms, including valuation.",
-   "published": "2026-12-07T19:46Z",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQYTdyV29hZkd4dllIMVR5bEJ0XzNrNjFDNUVUTWJ4U21fb0txbk1DSF9qMW83ZnFKREtaZzZDd0dYSThUR1BpdWxURlRjb0huY1l2TDlia3M2ZjNJMXJxWjYzWndoMDlSLV9IaG1QVDdEOEFSaFI3OE14em9VdGd5T1dmQTByMjY5dVRmWGloUVNJLXYtb0Fn?oc=5",
-   "also": [
-    {
-     "source": "CNBC",
-     "headline": "SpaceX and Tesla terminate merger talks after valuation clash",
-     "link": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Tesla и SpaceX отменят потенциално най-голямото сливане в историята, след като не успяват да се договорят за цена"
-  },
-  {
-   "headline": "Pentagon readies Ukraine aid halt, European troop drawdown if no budget deal in Congress, memo says - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Pentagon readies Ukraine aid halt, European troop drawdown if no budget deal in Congress, memo says - Reuters Pentagon readies Ukraine aid halt, European troop drawdown if no budget deal in Congress, memo says Reuters Trump threatens to cut military aid to Ukraine The Republican-led Congress must pass bills funding the government by the end of the week",
-   "published": "2026-12-08T02:03Z",
-   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSndyRHM2VllvM1VBNGFHSHJELTNHTDBmSENlUENreUJSRHl5QTFzdXliUFFmNDFVeTJ5ZW5IY3V1WjVLNVgxZXRfU0ZUYU5yWEJFUzYyQkN0V0Z6eW01RUJGa2dUU3JlOXZxTU1ldjFYdFNyQ3pMQkxQT3RNcmUxcUFrRXc2ajZJa19vbkdBMUt4U1lyVlJaakxBMkY0MXpQd1lpRGZUM2UyWnVlUVZMUVFyOE90Z3FVb1ltRTlsVDRBdw?oc=5",
-   "also": [
-    {
-     "source": "FT World",
-     "headline": "Trump threatens to cut military aid to Ukraine",
-     "link": "https://www.ft.com/content/b0d9f9c6-db6e-4fe2-9c12-2397f9d3859a?syn-25a6b1a6=1"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Pentagon подготвя спиране на помощта за Украйна и изтегляне на европейски войски при липса на бюджетна сделка в Конгреса, сочи меморандум"
-  },
-  {
-   "headline": "Oil extends decline as surplus concern outweighs Hormuz shipping risk - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Oil extends decline as surplus concern outweighs Hormuz shipping risk - Reuters Oil extends decline as surplus concern outweighs Hormuz shipping risk Reuters",
-   "published": "2026-12-08T05:03Z",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOMmNEeHY1a2F2X2d6SWcwYVp3N1lBZk0xdDFabHBPYzI5Y1JNdlFFUEpXQXVoTmdFT3h1N1lua0hhVmNRdm5wLWhSRHdDSDRxUFdnbzlDUUM1bWM2SUVmUDVaalRzVUxxalltRlBHVmRLNWd6VG5QQ0JxREVTRFMtdUFxRllfeDhKejJaMmpPVnNmc0IwY3FMWjNPdmxGNGo3Z2tqdHo2TnZIMXkzTVFtVFdzb05Gam9GR1E?oc=5",
-   "ours": [],
-   "headline_bg": "Петролът продължава да поевтинява, тъй като опасенията за излишък надделяват над риска за корабоплаването в Hormuz"
-  },
-  {
-   "headline": "China's trade surplus hits record $1.16 trillion as AI demand powers exports - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "China's trade surplus hits record $1.16 trillion as AI demand powers exports - Reuters China's trade surplus hits record $1.16 trillion as AI demand powers exports Reuters China’s exports jump by a third despite pushback from EU and US Latest data comes as report shows Donald Trump’s new tariffs will hit Beijing harder than other trading partners",
-   "published": "2026-12-08T05:19Z",
-   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPcjNFU0hLaVd4VWFkRjhKMWlkUExQRlQ4XzFMV0ViZVdvMEhZRFJkejRheFp4N3JBbW9NSUJyNzZtQlVCdld0clFnVXdKWm5MeE9vN1N5c0ZvWUxyRUFmaHpPS0pVSWw0eXFyY08xS2RrU3FEUlRwajduWmF0R2NuWG1IT2VqQkZ2dEtTcGI0S1U0aFBRdEhyWUdKSi1oUGhSWE1OVDNKSXBoYjZablE?oc=5",
-   "also": [
-    {
-     "source": "Financial Times",
-     "headline": "China’s exports jump by a third despite pushback from EU and US",
-     "link": "https://www.ft.com/content/dbbc1e78-b791-4429-8cbd-2392ef296cce?syn-25a6b1a6=1"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Търговският излишък на Китай достига рекордните 1,16 трлн долара, тъй като търсенето на AI захранва износа"
-  },
-  {
-   "headline": "Gold subdued as markets await Fed decision - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Gold subdued as markets await Fed decision - Reuters Gold subdued as markets await Fed decision Reuters The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers The Federal Reserve is widely expected to raise its benchmark interest rate by a quarter percentage point at its December meeting. The Fed's looming interest rate increase is the easy part. What comes next will be harder Raising rates might be the easiest decision the Fed will have to make for a while.",
-   "published": "2026-12-08T05:35Z",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOXoyVDMweDgyOVNVUzNvV3dlVDRFMFBIb2w1ZEZveWw3eTdidzBrSWJubHBtQWNZZVRaOFdhTEZ6M2k0al9DZWxQUkpRd09VMF9RZWZuVDk1M004Z3QyZnlaX1lhZ1ZMMk1DMGpMOFRmRXljLXNUTWx6WlpjcVQ5RjRzbjk3U0tFbHdvX0tnbWlmMW1DRGVJ?oc=5",
-   "also": [
-    {
-     "source": "CNBC",
-     "headline": "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers",
-     "link": "https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html"
-    },
-    {
-     "source": "CNBC",
-     "headline": "The Fed's looming interest rate increase is the easy part. What comes next will be harder",
-     "link": "https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Златото е вяло, тъй като пазарите очакват решението на Fed"
-  },
-  {
-   "headline": "US removes 8 Iran-linked tankers from sanctions list, appearing to clear the way for scrapping - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "US removes 8 Iran-linked tankers from sanctions list, appearing to clear the way for scrapping - Reuters US removes 8 Iran-linked tankers from sanctions list, appearing to clear the way for scrapping Reuters",
-   "published": "2026-12-08T00:08Z",
-   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPbE5VT01ia0hHVm0wbV9JVGdab184SDZLclVJZVlzQUlmZkZubUhOeHFHWEFMa0lPWWRONncwSjRVMXVBeXdHcWF6ZEtWeVVMVGk4dkoxdmN0eFlHc0hwWEN2MHo2TklWSm5yVVhGZmFhSUFCS2hLQWNEZmNfOVVzRTE5enpqX1dkTWh3MWp4Yi1yRk0zTDg0Z0N1clY0bmMxdG14dnNVTGV4THZiT0V3cFJya2pIRnNlU1Y1clB3VWxfTFcxRjZ0Zw?oc=5",
-   "ours": [],
-   "headline_bg": "САЩ премахват 8 танкера, свързани с Иран, от санкционния списък, очевидно проправяйки пътя за скрапирането им"
-  },
-  {
-   "headline": "Japan's Q3 GDP contraction widens on weak exports, inventories - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Japan's Q3 GDP contraction widens on weak exports, inventories - Reuters Japan's Q3 GDP contraction widens on weak exports, inventories Reuters",
-   "published": "2026-12-08T05:05Z",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOdktveG9CZWlSWjAwdWFmRVpHdVdTOFpSV1JlRGVWa1pWRjhjSDlSQmlPWERJUkE3QmEzMnYyeG5JTkF1Q2RRV2lzcDVaS0FQajNTUWlrV1JFOEZMSFNOSkVCV1F1NlR0ZlJjRzlpOFU3UGQ0cDJBS1FaVHZ5U1FFSHZYT1liUnNRbXAzeWRMbG9rVFlsaW9Ccg?oc=5",
-   "ours": [],
-   "headline_bg": "Свиването на БВП на Япония за 3-то тримесечие се задълбочава заради слаб износ и запаси"
-  },
-  {
-   "headline": "New conditions, less frequent doses: Eli Lilly CEO tells CNBC how the drugmaker plans to build on rapid growth",
+   "headline": "Trump aide Natalie Harp emailed Fed board members to demand interest-rate cuts",
    "source": "CNBC",
    "why": "",
-   "published": "2026-12-07T21:25Z",
-   "link": "https://www.cnbc.com/2026/12/07/eli-lilly-monthly-obesity-drug-brenipatide.html",
+   "source_text": "Trump aide Natalie Harp emailed Fed board members to demand interest-rate cuts Natalie Harp’s email to Fed governors conveying Trump’s views on interest rates shows the president escalating efforts to influence the central bank. Trump aide emails Fed board members seeking rate cuts, CNBC reports - Reuters Trump aide emails Fed board members seeking rate cuts, CNBC reports Reuters Trump aide Natalie Harp emailed Fed officials to demand rate cut Attempt set to reignite concerns that the US central bank’s independence is under threat from the White House",
+   "published": "2026-12-09T03:01Z",
+   "link": "https://www.cnbc.com/2026/12/08/trump-natalie-harp-fed-interest-rates.html",
    "also": [
     {
-     "source": "CNBC",
-     "headline": "Eli Lilly makes its case for growth beyond obesity as cyclical fears hit AI stocks",
-     "link": "https://www.cnbc.com/investingclub/2026/12/07/lilly-makes-case-for-growth-beyond-obesity-as-cyclical-fears-hit-ai-stocks.html"
+     "source": "Reuters Business",
+     "headline": "Trump aide emails Fed board members seeking rate cuts, CNBC reports - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNaGtLbmtVNTViU3VmT0NjSzdCMG52X3h1OUE1NndXNC1iMkNwbXdjTy1FU052NlY1eGhtOHI2a1EtMmJyTTRPUktaeTBQTWdSNFNEN05XQmpWb1l3RWVqRVI5akUzcVdyVWRrZW9faGxpbUlfV05sdjhTTjVaU1FCMGRoLWZRVnFsdVI2dGswV05peUJwWmM5YTFxcUFsTV94eWNxakJ1ekI1Qmt3OXJUeg?oc=5"
     },
     {
-     "source": "Reuters Business",
-     "headline": "Lilly's next-generation obesity drug tops its current best seller in head-to-head trial - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcV9CSFFSR1pnbWc0aHpRWEU3TmpQb214b3JkQVAtMTdiM1R5NkdyeDJmVmFDZWk1Zjg0RVI4dU5tNGRpZERNcVNFTXZnMGJ2S0RUNjVkZ3g0WUlrai1ZRHJ5ZE9YLWhwdDl0RVVnSFBRU0JqNEJ4S29ZcUFHRzV4M0lPeS1ybjFWNFBrNWZhX05pUEZmVW1EZWd2TlBzUVItMGVlYWVXZVVYa0JMaEFJaG1WTFloaGV2R0E2b0ZtTGV3RDQ2bUJoMWpn?oc=5"
+     "source": "FT World",
+     "headline": "Trump aide Natalie Harp emailed Fed officials to demand rate cut",
+     "link": "https://www.ft.com/content/b7038898-3d17-49fd-a619-8093cab65a36?syn-25a6b1a6=1"
     }
    ],
-   "forced": "ours",
-   "ours": [
-    "LLY"
-   ],
-   "headline_bg": "Нови показания, по-редки дози: изпълнителният директор на Eli Lilly разказва пред CNBC как компанията планира да надгради бързия си растеж"
+   "ours": [],
+   "headline_bg": "Помощникът на Trump Natalie Harp е изпратила имейл до членовете на борда на Fed с искане за намаляване на лихвените проценти"
   },
   {
-   "headline": "Accenture fires Americas CEO over undisclosed employee relationship - Reuters",
-   "source": "Reuters Business",
+   "headline": "Fed interest rate hike anticipated with inflation remaining stubbornly persistent - AP News",
+   "source": "AP Business",
    "why": "",
-   "published": "2026-12-07T19:35Z",
-   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOZ2tfMDhRZ290T21NWmdHbHFMOUU0UGw1QmpJWEtBX1VNQTFTT3RHX3JUZk14TF9GX0lxQUNROFg4MWZXdm9iZ242VG5IQlppTDBmVWdUTC1uR2x4bVdfZnZKc0Q0SEZXLVNzMG5jTkk2djZDLW5CNE4yWGI0UzdYOFBIcHJtZW84RFRoX0FMZ0dIYzZnc29ORGkxQnFRc3R5SU5WS1prbmk0cmc1OTJGUWo5WTdkTWdVWWVfaEowUmg?oc=5",
-   "forced": "ours",
-   "ours": [
-    "ACN"
-   ],
-   "headline_bg": "Accenture уволнява изпълнителния директор за Америките заради неоповестена връзка със служител"
+   "source_text": "Fed interest rate hike anticipated with inflation remaining stubbornly persistent - AP News Fed interest rate hike anticipated with inflation remaining stubbornly persistent AP News",
+   "published": "2026-12-08T17:44Z",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRXR2YUp5QlBSUElXcVZGb3hTM3lHUlFuSXdfUFhOMlg5LTNpVkFQTEhCMHJ2MFBvYTM0Q2VLUmxfNVlMY2hUQ0hFclpiSXNHejFqTU04YmU5cXBEMXFDY2tHV0RqX3hXc0NHQ19rMThUUXFmUUZiUmlGMVZfN2xGaUdId0ZXZ3JZeEVhYmhyR05UZ0xfMGc?oc=5",
+   "ours": [],
+   "headline_bg": "Очаква се повишение на лихвения процент на Fed при упорито висока инфлация"
   },
   {
-   "headline": "Anthropic CEO says US should only pause AI development if China does too - Reuters",
+   "headline": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China - Reuters",
    "source": "Reuters Business",
    "why": "",
-   "published": "2026-12-07T11:29Z",
-   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ3hoMEpJd3FKQy1qTjBjU0ExaFd2VEdXU01rcy1Mb1JIekh5WGQxSE5leGRrblh4RTAwU0k0UU5tenRnM2lvV1ZSVGZMcW4wUmN4N3VMbGZYbnZaRmhKeGlQQXV0OVBZRXFDRlpBYk1JeHZrUDNwUHRXX3J6YlJTbzFSUnZMaUxTYnhlbU5oSmQydk9RX2MtYl9ZV0VFVUZXREZaZ0FhNWJVZlhjY3Axd3h6RTJ4YV9nUUowdA?oc=5",
+   "source_text": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China - Reuters US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China Reuters Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, US indictment alleges - AP News Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, US indictment alleges AP News Megaspeed executives reportedly linked to China spy agency as U.S. brings chip-diversion charges Multiple Megaspeed executives were reportedly in contact with China’s top spy agency as U.S. prosecutors brought chip-diversion charges. Chinese CEO charged with conspiracy to divert Nvidia tech to China The criminal case in the Southern District of New York is the first known prosecution related to the diversion of Nvidia's GPUs to China.",
+   "published": "2026-12-09T03:33Z",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTzhqakNycFR5ZUptM08yMXhSS001andsNzZfeDJ4ZmhFcllVQ0ljUlJFTzNqdU5kVk9HelZ1enVPdHVfLXc3UU9MdW9GY1ZqX3diTngzd2kxZmRMR2RicTU1ajltMmlBLUx2VVByWXZDV0JWUUxwS2pVdUs4WkFRYUdTVURjQWIyZHZETW12SFNSbHRNaUVrVEswak9JMTVUV0lvalNXMV9xZXpvRFlwcmlZSlpnQmFVSThjX3hFdw?oc=5",
+   "also": [
+    {
+     "source": "AP Business",
+     "headline": "Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, US indictment alleges - AP News",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOanN1LWF4TzltU0tsRW1LaG5OcHNrOXN2dVlMcG8ta2JRS3NjalVSTk1Bc0xFS09sTVRPSVAyYUc5X2xxZkxaTGlfZzY5VndRZzlSYWVsOU1XeVVBRnhfUDFkekRtclVmSlJLTzN0YVZKaS1XeDFnWHBKZnUzS3JGTHNSRmxCM0V2Yzh3UDZVSkdfR2VyeE5UR3Vya1NhN1JJNFRRSmk2MExXWDg?oc=5"
+    },
+    {
+     "source": "CNBC",
+     "headline": "Megaspeed executives reportedly linked to China spy agency as U.S. brings chip-diversion charges",
+     "link": "https://www.cnbc.com/2026/12/09/megaspeed-nvidia-china-spy-chip-diversion.html"
+    },
+    {
+     "source": "CNBC",
+     "headline": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
+     "link": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "САЩ твърдят, че китайски изпълнителен директор е работил с Megaspeed за пренасочване на технология на Nvidia към Китай"
+  },
+  {
+   "headline": "Houthi strike on Riyadh tower injures 13 as U.S. doubles down on Iran oil sanctions",
+   "source": "CNBC",
+   "why": "",
+   "source_text": "Houthi strike on Riyadh tower injures 13 as U.S. doubles down on Iran oil sanctions A Houthi projectile struck Riyadh's landmark Kingdom Centre tower in the latest escalation in their fight with Saudi Arabia. Saudi Kingdom Tower damaged, 13 injured in latest Houthi attack on a Riyadh landmark - Reuters Saudi Kingdom Tower damaged, 13 injured in latest Houthi attack on a Riyadh landmark Reuters Houthi attack on Saudi Arabia’s Kingdom Tower injures 13 Strike is latest to target skyscrapers in the heart of Riyadh Houthi drone hits Saudi gas facility as group threatens famous Riyadh tower - Reuters Houthi drone hits Saudi gas facility as group threatens famous Riyadh tower Reuters",
+   "published": "2026-12-09T06:24Z",
+   "link": "https://www.cnbc.com/2026/12/09/iran-trump-war-oil-hormuz.html",
    "also": [
     {
      "source": "Reuters World",
-     "headline": "Anthropic CEO says US should only pause AI development if China does too - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ3hoMEpJd3FKQy1qTjBjU0ExaFd2VEdXU01rcy1Mb1JIekh5WGQxSE5leGRrblh4RTAwU0k0UU5tenRnM2lvV1ZSVGZMcW4wUmN4N3VMbGZYbnZaRmhKeGlQQXV0OVBZRXFDRlpBYk1JeHZrUDNwUHRXX3J6YlJTbzFSUnZMaUxTYnhlbU5oSmQydk9RX2MtYl9ZV0VFVUZXREZaZ0FhNWJVZlhjY3Axd3h6RTJ4YV9nUUowdA?oc=5"
+     "headline": "Saudi Kingdom Tower damaged, 13 injured in latest Houthi attack on a Riyadh landmark - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWEV1aXA3TU5DQUFzbmVsbXQtejd2ejZESEwzalVwN24ycWR2Qmx5YldPQ0hPYzJHbm01MkdsWFhKcHBPVllqUEhVT1VNcFpnQW9ZNmFoX3RwT0J1VllhVl9MdWMyTTU4cjhWbHpJZnBKQ1AxV0t5NFNhQlNUanV1M2hHOVEwTnFBYnp5eXpEc0ZCdmYwY3RhOWJYU1NCZkZSU2ZkWEhCSzZsV3ZzckJKdjN5cFB6SFgzNVVLbmZDbkxZb3NfSW5SU0h2VnB6UQ?oc=5"
+    },
+    {
+     "source": "FT World",
+     "headline": "Houthi attack on Saudi Arabia’s Kingdom Tower injures 13",
+     "link": "https://www.ft.com/content/298561c9-fad6-4261-b1d1-c019af1936fc?syn-25a6b1a6=1"
+    },
+    {
+     "source": "Reuters World",
+     "headline": "Houthi drone hits Saudi gas facility as group threatens famous Riyadh tower - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNejRITmZwaG9jWFF3aV9rOEdhOHBFb3k1OEMyYkRaeDk2Y3RwbHRSU1ZGWHl4YXZkQjFtOUh4VnN1N0I1dU1YNnhCNHFuMkJRS3ZQcjExMTI2eFN1QVdwRmRGR09sRUdvazBIU1dnZk10SzN5bWN1czFxMGFHWU9WQzBDYndPVl9PLTRnLTZyNmRPVWdmQTRQQkhqZkJUekxRS0cySDBMeDZqb0xqUEFkZTd0dGlDQkU2V2tpakJZNWhyemhzcjVITHAtZw?oc=5"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Удар на Houthi по кула в Riyadh ранява 13 души, докато САЩ засилват санкциите върху иранския петрол"
+  },
+  {
+   "headline": "US Senate narrowly rejects bid to stop Trump's Saudi nuclear deal - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "US Senate narrowly rejects bid to stop Trump's Saudi nuclear deal - Reuters US Senate narrowly rejects bid to stop Trump's Saudi nuclear deal Reuters Senate turns away effort to reject Trump’s nuclear deal with Saudi Arabia - AP News Senate turns away effort to reject Trump’s nuclear deal with Saudi Arabia AP News",
+   "published": "2026-12-09T00:35Z",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUkZHY0VBTjIzZVlvNG83WUItWnd3VGNScFpNbWhRZmVaTDY0T1ZjamRfVVgzeXprLVhxNV9RR1dtaU9JLTVBdXVDc0hoMUx3aGl1TENuMnkzeXlUVldLUTRnemRaMHBrY2lsZzJZc2VPOHNRUUlHdmVRa3pkME5FV1ptNl8zODZxTVNNbXE5T1B1WkVIcmxuZkk4bGg?oc=5",
+   "also": [
+    {
+     "source": "AP Business",
+     "headline": "Senate turns away effort to reject Trump’s nuclear deal with Saudi Arabia - AP News",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNm96YnZqbVR2dTA2STZGYUJhZGxXMk4zU0FOeTExcHBsZ1hWUk9NUlZFNXFnbWlYOGsyQnhJdjVGSmFqaU5MRnJWcjRyNThTSlhFTTFOdjJGUVMtZjV6ajNNYjh5RDJvYnlZT1NhdWJXQlAxZ1JnNUtFb3J0RXVUZlRqVVNNdDJRVWlENWZVOG40SEI1NmZXd0tTQkc?oc=5"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Сенатът на САЩ с малко гласове отхвърли опит да спре ядрената сделка на Trump със Саудитска Арабия"
+  },
+  {
+   "headline": "US House set to consider defense bill with new China chip restrictions - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "US House set to consider defense bill with new China chip restrictions - Reuters US House set to consider defense bill with new China chip restrictions Reuters",
+   "published": "2026-12-09T03:32Z",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdTlmVWN6MFZYQnpsb2pfSGlnd3phbi1wWXdRa3laYmYzV0dCZVg1dEZvdHZwMG1kMUtWZ05jMjhJa2dhVzJxS2xMalJ5SUFkZUVCcHNKNjBUZlhfeGk4cUU2LUl5Rl9OV214d2RncDBXSDAwdDE4OE5Kc2haN0Iya3d0RkVhU3VIQzA5N08yeGZXM2p3VWJsM3JyOHVCN1V1ZUJUZGZUSENKekZ1N3c?oc=5",
+   "ours": [],
+   "headline_bg": "Камарата на представителите на САЩ се готви да разгледа отбранителен закон с нови ограничения върху чипове за Китай"
+  },
+  {
+   "headline": "Congress scrambles to avoid government shutdown looming days away",
+   "source": "CNBC",
+   "why": "",
+   "source_text": "Congress scrambles to avoid government shutdown looming days away The House and Senate are on different pages with the U.S. government just days away from shutting down. US House tees up Wednesday vote to extend government funding and avert shutdown - Reuters US House tees up Wednesday vote to extend government funding and avert shutdown Reuters",
+   "published": "2026-12-08T23:16Z",
+   "link": "https://www.cnbc.com/2026/12/08/government-shutdown-congress.html",
+   "also": [
+    {
+     "source": "Reuters Business",
+     "headline": "US House tees up Wednesday vote to extend government funding and avert shutdown - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPSUowRDdVbWJTVU5Ed2dwRXZ0ZzRmb3BTa01zN09NckhPS3JlZnlBdzdfeWRjWW5VYVRteVBrSjRiMDFoM0dlWXVrVHFMMmE5M2ZMRUJQdXdfc1JMeGVrYXJ2SXh1YVBWZ1hONXZOQ3pidV8ySzBtVVY1S2pfcUVoWC0xWnIzWHVKNTRydk9kQm0wSEc5MlBQbEcyNUM0cWhZRW9NX0hqZjhiNW14VEpLdmZpTFkzaUREaUQtcUU3OVZYWUU?oc=5"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Конгресът се бори да избегне спиране на правителствената дейност, което се задава след дни"
+  },
+  {
+   "headline": "US allows private assets to be included in 401(k) retirement plans - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "US allows private assets to be included in 401(k) retirement plans - Reuters US allows private assets to be included in 401(k) retirement plans Reuters 401(k) alternative asset rule issued by Labor Department to ease litigation risk for employers The Labor Department issued a final rule aiming to boost uptake of alts like private equity and venture capital in 401(k) plans.",
+   "published": "2026-12-08T22:11Z",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOblpEM3JEMmc0UGxFaElZN1RuWlE5RFA1dnJjZXN1a3pxNm5kU1BJRFpOOHdjLXppYUMzXzlnbjBFazVfNVp3N3dDWHYzeklRMHFvSFJZWm5ObHN0aGI5cHYtNTBQbXJiNC1INVFOT0QxMlFrRlRLRlVzNGFrQjVjTERWSlljd01hRUtBSFZJM2Y3OUp0eElPQzhPT2hFeV9NTWF4QlliSHhVUEJiWFJiMw?oc=5",
+   "also": [
+    {
+     "source": "CNBC",
+     "headline": "401(k) alternative asset rule issued by Labor Department to ease litigation risk for employers",
+     "link": "https://www.cnbc.com/2026/12/08/401k-alts-rule-labor-department.html"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "САЩ разрешават включването на частни активи в пенсионните планове 401(k)"
+  },
+  {
+   "headline": "Anthropic to stop users from developing new or improved code-breaking methods - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "published": "2026-12-09T00:15Z",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNUVRid2VBRzhHSnVMcWh0NmhmVGdVa2UxNFJGbHpHYUdQVlJDRllsdmVtNmhBMEFQVG1IMnRma0dSX1NiUGQxR2V0OVIyR3hyWE5VMXJqLU15MHJkQUg0OWNBMmx1NTRvU2RCdlJSMjFuZ0E2RG82V19SdmxvM2pIMjlMV1hHQmg2ZHZFUE5GWWNCVDZ2WWIzVlU4M3B4ei01WS1UZmxuczd3eElUZV8yREVqaEJlQlpXUTBMdHNlOVlBQQ?oc=5",
+   "also": [
+    {
+     "source": "Reuters Business",
+     "headline": "EXCLUSIVE: Five US state leaders want to delay Anthropic's index entry, citing SpaceX volatility - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQSWZxR3RkdlpkS1hITkMwRjN3WGtELS1VdllkbTlGRFZzaDBqOWp1dlBjMEJ2MHplYktZTktoOWNzWEhCeTlGbmhPTU5UWGJDSHdkalRUTFM4WWJFNk83NVp5WHdNb0V2a3oybHZCLW5nazhRTjVfT2lOUVlCbUt2dm1qaU1QQXNJVWdWTk5jb1hzS0RfZDAwSnFBQ0E1bmtVSjQxb0c3dFpDR1dPclNaMGJsSTYwNFJFcEczNzlFWVVUNThIamVzamJraE9qUQ?oc=5"
+    },
+    {
+     "source": "AP Business",
+     "headline": "Anthropic restricts Claude’s cryptography work as concerns mount over AI's rapid development - AP News",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRjFnXzlhN2ozM25jaDFzQUtwYWlidlpqcE11R1oyU2RDenE4QWtuUU9MSE02d3dobzJ3dVVNclRkTzBnSlFPVGZKZXJfdmFwT3gwYkNMSHNSenVFRkpNdVZTNFYxUkYxbWRPWS1TdFRnOW8xWW8zUkItN2FKa0F4RFdBdURBNkFLZTB4LVExb2hzTlAtcG80SUxrOWQ3RE1BZG9DOEg2em9PZW8?oc=5"
+    },
+    {
+     "source": "CNBC",
+     "headline": "Anthropic restricts Claude AI models from being used to break cryptography",
+     "link": "https://www.cnbc.com/2026/12/08/anthropic-claude-ai-cryptography.html"
     }
    ],
    "forced": "ours",
    "ours": [
     "ANT"
    ],
-   "headline_bg": "Изпълнителният директор на Anthropic казва, че САЩ трябва да спрат развитието на AI само ако Китай също го направи"
+   "headline_bg": "Anthropic ще спре потребителите да разработват нови или подобрени методи за разбиване на кодове"
   }
  ],
  "window": {
-  "since": "2026-12-07T06:30:00+00:00",
-  "hours": 24.07,
+  "since": "2026-12-08T06:30:00+00:00",
+  "hours": 24.11,
   "day_queries": 0,
   "sources": {
    "Reuters Business": {
-    "count": 53,
-    "oldest": "2026-12-07T11:29Z"
+    "count": 51,
+    "oldest": "2026-12-08T14:10Z"
    },
    "CNBC": {
-    "count": 30,
-    "oldest": "2026-12-07T12:00Z"
+    "count": 29,
+    "oldest": "2026-12-08T15:16Z"
    },
    "Financial Times": {
-    "count": 9,
-    "oldest": "2026-12-07T23:53Z"
+    "count": 10,
+    "oldest": "2026-12-09T02:00Z"
    },
    "AP Business": {
     "count": 50,
-    "oldest": "2026-12-07T10:03Z"
+    "oldest": "2026-12-08T06:39Z"
    }
   },
   "fetched": {
-   "Reuters Business": 53,
-   "CNBC": 30,
-   "Financial Times": 9,
+   "Reuters Business": 51,
+   "CNBC": 29,
+   "Financial Times": 10,
    "AP Business": 50
   },
   "dead": [],
@@ -231,39 +212,37 @@
    "Reuters World": 50
   },
   "front_dead": [],
-  "pool_total": 142,
+  "pool_total": 140,
   "pool_used": 100,
   "to_model": {
-   "AP Business": 28,
-   "CNBC": 29,
-   "Reuters Business": 32,
-   "FT World": 3,
-   "Reuters World": 1,
-   "Financial Times": 7
+   "Reuters Business": 30,
+   "CNBC": 28,
+   "AP Business": 29,
+   "FT World": 2,
+   "Reuters World": 3,
+   "Financial Times": 8
   },
   "themes_in_pool": 12,
   "priority": {
-   "names": 57,
+   "names": 55,
    "hits": 5,
    "in_pool": 5,
-   "beyond_limit": 3,
+   "beyond_limit": 1,
    "tickers": [
-    "ACN",
-    "ANT",
-    "LLY"
+    "ANT"
    ]
   }
  },
  "themes": [
   {
-   "key": "Nvidia–China",
+   "key": "Fed–Trump",
    "names": [
-    "NVIDIA",
-    "CHINA"
+    "FED",
+    "TRUMP"
    ],
-   "headline": "Nvidia agreed to ‘non public’ conditions with China to get key technology, testimony shows - AP News",
-   "source": "AP Business",
-   "published": "2026-12-08T05:28Z",
+   "headline": "Trump aide emails Fed board members seeking rate cuts, CNBC reports - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-09T06:07Z",
    "publishers": [
     "AP",
     "CNBC",
@@ -271,183 +250,155 @@
     "Reuters"
    ],
    "n_publishers": 4,
-   "n_headlines": 13,
+   "n_headlines": 11,
    "front": true,
    "items": [
     {
-     "title": "Nvidia lawyer Tim Teter contradicted Jensen Huang on Megaspeed sales block: Transcript",
-     "source": "CNBC",
-     "published": "2026-12-08T00:00Z"
-    },
-    {
-     "title": "Nvidia agreed to ‘non public’ conditions with China to get key technology, testimony shows - AP News",
-     "source": "AP Business",
-     "published": "2026-12-08T02:33Z"
-    },
-    {
-     "title": "Nvidia directors mull further delay in filing earnings report, Semafor says - Reuters",
+     "title": "Trump aide emails Fed board members seeking rate cuts, CNBC reports - Reuters",
      "source": "Reuters Business",
-     "published": "2026-12-08T03:46Z"
+     "published": "2026-12-09T03:13Z"
+    },
+    {
+     "title": "Trump aide Natalie Harp emailed Fed board members to demand interest-rate cuts",
+     "source": "CNBC",
+     "published": "2026-12-09T03:01Z"
+    },
+    {
+     "title": "Asian shares dip on tech losses as Nvidia, Fed jitters weigh - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-09T04:06Z"
+    },
+    {
+     "title": "Gold ticks up with Fed rate decision on tap - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-09T04:21Z"
+    },
+    {
+     "title": "Stock futures slip as traders await Fed interest rate decision: Live updates",
+     "source": "CNBC",
+     "published": "2026-12-09T06:07Z"
+    },
+    {
+     "title": "Fed interest rate hike anticipated with inflation remaining stubbornly persistent - AP News",
+     "source": "AP Business",
+     "published": "2026-12-08T17:44Z"
+    },
+    {
+     "title": "Trump aide Natalie Harp emailed Fed officials to demand rate cut",
+     "source": "Financial Times",
+     "published": "2026-12-09T04:51Z"
+    },
+    {
+     "title": "IT leads Indian shares higher contrasting Asia slide; Fed decision eyed - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-09T04:48Z"
+    },
+    {
+     "title": "Gold edges down as traders brace for Fed's final rate decision of the year - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-08T19:12Z"
+    },
+    {
+     "title": "Stocks rise along with tech shares; US dollar up before Fed decision - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-08T22:24Z"
+    },
+    {
+     "title": "Dollar holds near 21-month peak as markets brace for Fed hike - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-08T20:33Z"
+    }
+   ]
+  },
+  {
+   "key": "Nvidia–China–Chinese–Megaspeed",
+   "names": [
+    "NVIDIA",
+    "CHINA",
+    "CHINESE",
+    "MEGASPEED"
+   ],
+   "headline": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-09T04:06Z",
+   "publishers": [
+    "AP",
+    "CNBC",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 6,
+   "front": true,
+   "items": [
+    {
+     "title": "Asian shares dip on tech losses as Nvidia, Fed jitters weigh - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-09T04:06Z"
+    },
+    {
+     "title": "Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, US indictment alleges - AP News",
+     "source": "AP Business",
+     "published": "2026-12-08T21:56Z"
+    },
+    {
+     "title": "Nvidia's credit rating could be next casualty of Jensen Huang scandal",
+     "source": "CNBC",
+     "published": "2026-12-08T22:56Z"
+    },
+    {
+     "title": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
+     "source": "CNBC",
+     "published": "2026-12-09T03:22Z"
+    },
+    {
+     "title": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-09T03:33Z"
     },
     {
      "title": "Takeaways from Nvidia lawyer's testimony on China chip sales - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-08T01:10Z"
-    },
-    {
-     "title": "Nvidia legal chief distances himself from customer vetting over chip smuggling links",
-     "source": "Financial Times",
-     "published": "2026-12-08T01:50Z"
-    },
-    {
-     "title": "Nvidia and other AI stocks drag Wall Street lower as Tesla tumbles 10% - AP News",
-     "source": "AP Business",
-     "published": "2026-12-07T21:54Z"
-    },
-    {
-     "title": "US senator blasts Nvidia donation for Trump ballroom as 'pay-to-play scheme' - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-08T05:28Z"
-    },
-    {
-     "title": "Nvidia lawyer says Megaspeed raised no 'red flags' during customer review - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-08T03:17Z"
-    },
-    {
-     "title": "Nvidia investor sues board for damage caused by rehiring Huang - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-07T20:21Z"
-    },
-    {
-     "title": "AMD is under scrutiny over China, but analysts say it’s not another Nvidia",
-     "source": "CNBC",
-     "published": "2026-12-07T19:34Z"
-    },
-    {
-     "title": "Vance says US told Nvidia's Jensen Huang he is not under investigation - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-08T00:44Z"
-    },
-    {
-     "title": "Nvidia, OpenAI, Microsoft to form consortium to make AI agents interoperable - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-07T18:39Z"
-    },
-    {
-     "title": "Stocks fall with Tesla, Nvidia; US yields and dollar ease ahead of Fed - Reuters",
      "source": "Reuters World",
-     "published": "2026-12-07T22:39Z"
+     "published": "2026-12-08T15:40Z"
     }
    ]
   },
   {
-   "key": "SpaceX–Tesla",
+   "key": "Houthi–Tower",
    "names": [
-    "SPACEX",
-    "TESLA"
+    "HOUTHI",
+    "TOWER"
    ],
-   "headline": "Tesla faces pressure to prove Cybercab, Optimus plans after SpaceX deal collapse - Reuters",
+   "headline": "Saudi Kingdom Tower damaged, 13 injured in latest Houthi attack on a Riyadh landmark - Reuters",
    "source": "Reuters Business",
-   "published": "2026-12-08T05:00Z",
+   "published": "2026-12-09T06:24Z",
    "publishers": [
-    "AP",
     "CNBC",
-    "FT",
-    "Reuters"
-   ],
-   "n_publishers": 4,
-   "n_headlines": 5,
-   "front": true,
-   "items": [
-    {
-     "title": "Tesla and SpaceX call off potentially biggest merger ever after failing to agree on a price - AP News",
-     "source": "AP Business",
-     "published": "2026-12-07T19:46Z"
-    },
-    {
-     "title": "Tesla faces pressure to prove Cybercab, Optimus plans after SpaceX deal collapse - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-07T20:30Z"
-    },
-    {
-     "title": "SpaceX and Tesla terminate merger talks after valuation clash",
-     "source": "CNBC",
-     "published": "2026-12-07T21:44Z"
-    },
-    {
-     "title": "Tesla, SpaceX end merger talks: mapping Musk's vast business empire - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-07T18:22Z"
-    },
-    {
-     "title": "Legal practitioners: Texas, SpaceX and the future shape of legal work",
-     "source": "FT World",
-     "published": "2026-12-08T05:00Z"
-    }
-   ]
-  },
-  {
-   "key": "Trump",
-   "names": [
-    "TRUMP"
-   ],
-   "headline": "Trump DOJ memo justifies using TikTok settlement funds to pay for triumphal arch - Reuters",
-   "source": "Reuters Business",
-   "published": "2026-12-08T05:28Z",
-   "publishers": [
-    "AP",
     "FT",
     "Reuters"
    ],
    "n_publishers": 3,
-   "n_headlines": 9,
+   "n_headlines": 4,
    "front": true,
    "items": [
     {
-     "title": "Trump threatens to cut military aid to Ukraine",
+     "title": "Houthi strike on Riyadh tower injures 13 as U.S. doubles down on Iran oil sanctions",
+     "source": "CNBC",
+     "published": "2026-12-09T06:24Z"
+    },
+    {
+     "title": "Houthi attack on Saudi Arabia’s Kingdom Tower injures 13",
      "source": "Financial Times",
-     "published": "2026-12-08T02:06Z"
+     "published": "2026-12-09T02:00Z"
     },
     {
-     "title": "Trump celebrates Kennedy Center Honors that was moved across town with the venue closed for repairs - AP News",
-     "source": "AP Business",
-     "published": "2026-12-08T05:25Z"
-    },
-    {
-     "title": "US senator blasts Nvidia donation for Trump ballroom as 'pay-to-play scheme' - Reuters",
+     "title": "Saudi Kingdom Tower damaged, 13 injured in latest Houthi attack on a Riyadh landmark - Reuters",
      "source": "Reuters Business",
-     "published": "2026-12-08T05:28Z"
+     "published": "2026-12-09T05:10Z"
     },
     {
-     "title": "Trump approval holds steady, rating on economy edges higher, Reuters/Ipsos poll finds - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-07T21:11Z"
-    },
-    {
-     "title": "Trump DOJ memo justifies using TikTok settlement funds to pay for triumphal arch - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-08T03:48Z"
-    },
-    {
-     "title": "White House taps $300M from TikTok settlement to pay for Trump’s construction projects in Washington - AP News",
-     "source": "AP Business",
-     "published": "2026-12-07T21:51Z"
-    },
-    {
-     "title": "Trump officials issue a ban on synthetic kratom but spare plant favored by supplement industry - AP News",
-     "source": "AP Business",
-     "published": "2026-12-07T21:01Z"
-    },
-    {
-     "title": "US judge says memo on Boasberg's comments about Trump was meant to be secret - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-07T21:15Z"
-    },
-    {
-     "title": "Vietnam's leader prepares for Eric Trump meeting amid crucial US trade talks - Reuters",
+     "title": "Houthi drone hits Saudi gas facility as group threatens famous Riyadh tower - Reuters",
      "source": "Reuters World",
-     "published": "2026-12-07T07:26Z"
+     "published": "2026-12-08T19:55Z"
     }
    ]
   }
