@@ -1364,7 +1364,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         correlation_flags=brief.get("correlation_flags", []),
         distribution_days=brief.get("distribution_days"),
         distribution_days_status=brief.get("distribution_days_status"),
-        core_inflation=(brief.get("macro") or {}).get("core_inflation"),
+        core_inflation=(brief.get("macro") or {}).get("core_inflation"), core_inflation_series=config.CORE_PCE_SERIES,      # 10.12.2026 (В5): серията — на плочката
         pce_core=(brief.get("macro") or {}).get("pce_core"),                  # 30.10.2026 (поправки от брифа, т. 6): базов PCE — в „Информативни“
         pio_next=next_pio_release(brief.get("date") or today),               # 27.11.2026 (т. 7): следващото публикуване (BEA)
         backtest=brief.get("backtest", {}),

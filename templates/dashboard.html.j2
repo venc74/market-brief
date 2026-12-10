@@ -697,6 +697,8 @@
       <div class="t-name">Основна инфлация</div>
       {% if ci.value is not none %}
       <div class="t-val">{{ "%.2f"|format(ci.value) }}%</div>
+      {# 10.12.2026 (пакет 10.12, В5): серията на видно място, не само в подсказката — „2.37%“ на какво #}
+      <div class="t-label" style="margin-bottom:2px">Trimmed Mean PCE на Dallas Fed — 12 месеца, % г/г (FRED {{ core_inflation_series }})</div>
       <div class="t-label"><b>данни за {{ ci.month }}{% if ci.date %} {{ ci.date[:4] }}{% endif %}</b> · {{ ci_lag }}{% if ci.avg_recent is defined %} · <span title="Средно {{ ci.recent_span }} срещу {{ ci.prior_span }}; под ±{{ ci.flat_threshold_pp }} пп = стабилна">{{ {'up': '↑ расте', 'down': '↓ пада', 'flat': '→ стабилна'}[ci.direction] }}: 3м средно {{ "%.2f"|format(ci.avg_recent) }}% срещу {{ "%.2f"|format(ci.avg_prior) }}%</span>{% elif ci.prev is defined %} · {{ {'up': '↑', 'down': '↓', 'flat': '→'}[ci.direction] }} {% if ci.direction == 'flat' %}без промяна спрямо{% else %}от{% endif %} {{ "%.2f"|format(ci.prev) }}% през {{ ci.prev_month }}{% endif %} · <b>следващо публикуване: {{ pio_next ~ " (BEA)" if pio_next else "няма в графика" }}</b> · информативно, не влиза в режима</div>
       {% else %}
       <div class="t-val">—</div>
