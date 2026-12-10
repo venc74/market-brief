@@ -895,6 +895,15 @@ def run() -> dict:
                label="Етикетът „пробив с гап от отчета“ върху записите на GLB по Уиш",
                consequence="новите записи не са проверени за пробив в деня на отчета — статистиката „без тях“ може да ги съдържа",
                failed_if=lambda v: (v.get("reason") or "не се изпълни") if v.get("ok") is False else None)
+    # 10.12.2026 (пакет 10.12, В9): и GLB картата — пробив с гап от отчета (от записа в книгата за същия ден, иначе датите на отчетите от Yahoo)
+    def _glb_card_gap():
+        from src import event_label as _el
+        recs = [r for c in backtest.GW_CATEGORIES for r in backtest.book_records(c)]
+        return _el.label_glb_cards(glb_candidates, recs)
+    steps.step("glb_card_earnings_gap", _glb_card_gap, fallback={}, enabled=bool(glb_candidates and config.GLB_EARNINGS_GAP_LABEL),
+               label="Етикетът „пробив с гап от отчета“ на GLB картите",
+               consequence="картите не казват дали пробивът е в деня на отчета",
+               failed_if=lambda v: (f"Yahoo не върна датите на отчетите ({v.get('failed')})" if v.get("failed") and not v.get("checked") else None))
     # 23.11.2026 (пакет 23.11, т. 4): етикет „ден на пазарен гап“ — вход или сигнал в ден с NQ ≥ ±3% / ES ≥ ±2% в 08:55 Ню Йорк (по записаното каре); статистиката — с и без
     steps.step("market_gap_labels", lambda: backtest.apply_market_gap_labels(today), fallback={}, enabled=bool(config.ENABLE_BACKTEST),
                label="Етикетът „ден на пазарен гап“ върху записите в книгите",

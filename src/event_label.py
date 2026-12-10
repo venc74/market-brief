@@ -321,3 +321,49 @@ def label_earnings_gap(tracker: dict, today: str, categories, fetch=None, budget
     if todo and st["failed"] == len(todo):
         st.update(ok=False, reason="Yahoo не върна датите на отчетите")
     return st
+
+
+def label_glb_cards(cards: list[dict], records: list[dict] | None = None, fetch=None, budget_sec: float | None = None) -> dict:
+    """
+    10.12.2026 (пакет 10.12, В9): GLB картата казва дали пробивът е дошъл с гап от отчета — както записите в книгите на GLB по Уиш (А10, 04.12). SAIC 04.12: картата
+    „GLB от 03.12 · +8.2% над линията“ без дума, че 03.12 е денят на отчета (06:00 ET; книгата го етикетира чак на 08.12). Пробивът на картата е сесията card["since_bar"]
+    (иначе card["since"]). Първо — проверен запис от книгите за същия тикър и същия сигнален ден (records); иначе датите на отчетите от Yahoo (report_times, по веднъж на тикър,
+    в бюджета). Попадение → card["earnings_gap"]; без отчет в списъка на Yahoo → card["earnings_gap_unknown"]; провал → нищо (утре пак). Връща {"checked", "labelled", "from_book",
+    "unknown", "failed", "left"}.
+    """
+    import time
+    st = {"checked": 0, "labelled": [], "from_book": 0, "unknown": [], "failed": 0, "left": 0}
+    book = {(r.get("ticker"), str(r.get("signal_date"))[:10]): r for r in records or [] if isinstance(r, dict) and r.get("earnings_gap_checked") and r.get("signal_date")}
+    budget = config.PRE_REACTION_BUDGET_SEC if budget_sec is None else budget_sec
+    t0, cache = time.monotonic(), {}
+    for c in cards or []:
+        day = str(c.get("since_bar") or c.get("since") or "")[:10]
+        sym = c.get("ticker")
+        if not sym or not day:
+            continue
+        c.pop("earnings_gap", None); c.pop("earnings_gap_unknown", None)
+        r = book.get((sym, day))
+        if r is not None:
+            if r.get("earnings_gap"):
+                c["earnings_gap"] = r["earnings_gap"]; st["labelled"].append(f"{sym} {day}")
+            elif r.get("earnings_gap_unknown"):
+                c["earnings_gap_unknown"] = True; st["unknown"].append(f"{sym} {day}")
+            st["from_book"] += 1; st["checked"] += 1
+            continue
+        if sym not in cache:
+            if time.monotonic() - t0 > budget:
+                st["left"] += 1
+                continue
+            cache[sym] = report_times(sym, fetch)
+        times = cache[sym]
+        if times is None:
+            st["failed"] += 1
+            continue
+        rec = {"signal_date": day}
+        hit = earnings_gap(rec, times)
+        if hit:
+            c["earnings_gap"] = hit; st["labelled"].append(f"{sym} {day}")
+        elif not report_known(rec, times):
+            c["earnings_gap_unknown"] = True; st["unknown"].append(f"{sym} {day}")
+        st["checked"] += 1
+    return st

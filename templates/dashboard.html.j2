@@ -1907,6 +1907,7 @@
       {% if g.ath_label == 'new_high_since_listing' %}<div class="glb-caveat">⚠ по-кратка налична история — "нов връх откакто имаме данни", не потвърден буквален all-time high</div>{% endif %}
       {% if g.get("corp_action") %}<div class="corp-warn">{{ g.corp_action.text }}</div>{% endif %}
       {% if g.get("spinoff_warning") %}<div class="corp-warn">{{ g.spinoff_warning.text }}</div>{% endif %}{% if g.get("merger_target") %}<div class="corp-warn">{{ g.merger_target.text }}</div>{% endif %}{% if g.get("offering_warning") %}<div class="corp-warn">{{ g.offering_warning }}</div>{% endif %}{% if g.get("deal_buyer") %}<div class="small" style="color:var(--muted)">{{ g.deal_buyer }}</div>{% endif %}
+      {{ earnings_gap_note(g) }}{% if g.get("earnings_gap_unknown") %}<div style="font-size:11.5px;color:var(--muted)">отчет в деня на пробива: не се знае (Yahoo няма отчет в списъка до пробива)</div>{% endif %}{# 10.12.2026 (пакет 10.12, В9) #}
       {% if g.in_screener %}<div class="si-flag">✓ и в нашия скрийнър — конвергенция</div>{% endif %}
       {% if g.already_open_position %}<div class="si-flag">📈 OPEN — вече отворена Track Record позиция</div>{% endif %}
     </div>
