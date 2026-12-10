@@ -1,0 +1,195 @@
+{
+"_note": "РЕАЛНО: (1) qualifier_pairs — всички записани двойки оригинал → превод от брифовете (data/2026-*.json, полетата headline_bg / title_bg / translation_rejected; 259 двойки, 19.10–10.12) с условност в оригинала (28); (2) nscale_1012 — заглавията за Nscale в брифа от 10.12 (news[6] и наблюдаваният ANT) с приетите преводи. Свалено 10.12.2026. Пакет 10.12, А6.",
+"qualifier_pairs": [
+{
+"en": "Trump weighs easing restrictions on Russian and Iranian ‘shadow fleet’",
+"bg": "Тръмп обмисля облекчаване на ограниченията върху руския и иранския 'shadow fleet'",
+"brief": "2026-10-16",
+"rejected_then": false
+},
+{
+"en": "Oil tumbles as Trump's Russia sanctions waiver may lead to more fuel supplies - Reuters",
+"bg": "Петролът се срива, тъй като освобождаването от руските санкции от страна на Тръмп може да доведе до повече петролни доставки",
+"brief": "2026-10-19",
+"rejected_then": false
+},
+{
+"en": "Putin reportedly suggests summit with Trump and Xi to decide fate of Ukraine",
+"bg": "Путин предлага среща на върха с Тръмп и Си за решаване на съдбата на Украйна",
+"brief": "2026-10-19",
+"rejected_then": false
+},
+{
+"en": "Oil prices jump on Middle East worries as U.S., Israel reportedly weigh fresh Iran strikes",
+"bg": "Цените на петрола скачат заради опасения за Близкия изток докато САЩ и Израел обмислят нови удари срещу Иран",
+"brief": "2026-10-22",
+"rejected_then": false
+},
+{
+"en": "Oil slides over 2% as traders weigh Saudi attack risks, demand destruction",
+"bg": "Петролът пада над 2% докато търговците претеглят рисковете от атака срещу Саудитска Арабия и разрушаване на търсенето",
+"brief": "2026-10-26",
+"rejected_then": false
+},
+{
+"en": "Audi defends plans for a $4 billion Georgia plant amid VW restructuring, tariffs",
+"bg": "Audi защитава плановете за завод за 4 млрд. долара в Джорджия на фона на преструктурирането на VW и тарифите",
+"brief": "2026-10-26",
+"rejected_then": false
+},
+{
+"en": "EXCLUSIVE: US, Canada working on deal to ease steel, auto tariffs, sources say - Reuters",
+"bg": "ЕКСКЛУЗИВНО: САЩ и Канада работят по споразумение за облекчаване на тарифите за стомана и автомобили",
+"brief": "2026-10-27",
+"rejected_then": false
+},
+{
+"en": "EXCLUSIVE: US DOJ is inquiring about Nvidia's purchase of Hugging Face, sources say - Reuters",
+"bg": "ЕКСКЛУЗИВНО: Министерството на правосъдието на САЩ разследва покупката на Hugging Face от Nvidia.",
+"brief": "2026-10-29",
+"rejected_then": false
+},
+{
+"en": "Fairmint plans tokenized stock venue on Canton, Ethereum under SEC experiment",
+"bg": "Fairmint планира платформа за токенизирани акции върху Canton и Ethereum в рамките на експеримент на SEC",
+"brief": "2026-11-23",
+"rejected_then": false
+},
+{
+"en": "Trump administration proposes rule that could curb ESG investing in 401(k)s",
+"bg": "Администрацията на Trump предлага правило, което би могло да ограничи ESG инвестирането в 401(k)",
+"brief": "2026-11-24",
+"rejected_then": false
+},
+{
+"en": "US ready to slap tariffs on China, EU and others over subsidized production, AP sources say - AP News",
+"bg": "САЩ готови да наложат мита на Китай, ЕС и други заради субсидирано производство, съобщават източници на AP",
+"brief": "2026-11-25",
+"rejected_then": false
+},
+{
+"en": "Saudi Energy Minister says OPEC is not breaking up after report Iraq is considering leaving",
+"bg": "Енергийният министър на Саудитска Арабия заявява, че OPEC не се разпада, след доклади, че Ирак обмисля излизане",
+"brief": "2026-12-01",
+"rejected_then": false
+},
+{
+"en": "EXCLUSIVE: Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say - Reuters",
+"bg": "ЕКСКЛУЗИВНО: Tencent, Alibaba и ByteDance пренасочват бюджети за Nvidia към местни чипове след ограниченията на САЩ, твърдят източници",
+"brief": "2026-12-02",
+"rejected_then": false
+},
+{
+"en": "Trump’s immigration crackdown is slowing the economy and shrinking the population, report says",
+"bg": "Имиграционните ограничения на Trump забавят икономиката и свиват населението, сочи доклад",
+"brief": "2026-12-02",
+"rejected_then": false
+},
+{
+"en": "Fed’s Bowman warns stablecoin rules may miss GENIUS Act start date",
+"bg": "Bowman от Fed предупреждава, че правилата за стейбълкойни може да не спазят началната дата на GENIUS Act",
+"brief": "2026-12-02",
+"rejected_then": false
+},
+{
+"en": "Alpaca's FINRA approval could bring tokenized stocks to hundreds of brokers and fintechs",
+"bg": "Одобрението на Alpaca от FINRA може да донесе токенизирани акции до стотици брокери и финтех компании",
+"brief": "2026-12-03",
+"rejected_then": false
+},
+{
+"en": "BOJ has told Japan government it plans to raise rate to 1.5% next week, Kyodo reports - Reuters",
+"bg": "BOJ е уведомила японското правителство, че планира да повиши лихвата до 1,5% следващата седмица, съобщава Kyodo",
+"brief": "2026-12-07",
+"rejected_then": false
+},
+{
+"en": "EU capitals in ‘messy’ talks to clinch deal on cars and carbon",
+"bg": "Столиците на ЕС водят „объркани\" преговори за постигане на споразумение относно автомобилите и въглеродните емисии",
+"brief": "2026-12-07",
+"rejected_then": false
+},
+{
+"en": "SK Hynix drops plans for $45 billion chip factory in New York - Reuters",
+"bg": "SK Hynix се отказва от плановете за завод за чипове на стойност 45 млрд. долара в Ню Йорк",
+"brief": "2026-12-07",
+"rejected_then": false
+},
+{
+"en": "France’s DeFi liability proposal could leave platforms paying",
+"bg": "Френското предложение за отговорност при DeFi може да остави платформите да плащат",
+"brief": "2026-12-07",
+"rejected_then": false
+},
+{
+"en": "BlackRock says L2 fee sharing may improve Ether value accrual",
+"bg": "BlackRock казва, че споделянето на такси при L2 може да подобри натрупването на стойност на Ether",
+"brief": "2026-12-07",
+"rejected_then": false
+},
+{
+"en": "New conditions, less frequent doses: Eli Lilly CEO tells CNBC how the drugmaker plans to build on rapid growth",
+"bg": "Нови показания, по-редки дози: изпълнителният директор на Eli Lilly разказва пред CNBC как компанията планира да надгради бързия си растеж",
+"brief": "2026-12-08",
+"rejected_then": false
+},
+{
+"en": "BlackRock, Fidelity back plan to shield Bitcoin from quantum attacks",
+"bg": "BlackRock и Fidelity подкрепят план за защита на Bitcoin от квантови атаки",
+"brief": "2026-12-08",
+"rejected_then": false
+},
+{
+"en": "US House set to consider defense bill with new China chip restrictions - Reuters",
+"bg": "Камарата на представителите на САЩ се готви да разгледа отбранителен закон с нови ограничения върху чипове за Китай",
+"brief": "2026-12-09",
+"rejected_then": false
+},
+{
+"en": "US allows private assets to be included in 401(k) retirement plans - Reuters",
+"bg": "САЩ разрешават включването на частни активи в пенсионните планове 401(k)",
+"brief": "2026-12-09",
+"rejected_then": false
+},
+{
+"en": "ECB sets May 2027 test for Pontes DLT platform as adoption reaches 34 firms",
+"bg": "ECB определя май 2027 г. като тест за платформата Pontes DLT, тъй като броят на участниците достига 34 фирми",
+"brief": "2026-12-09",
+"rejected_then": false
+},
+{
+"en": "EU weighs KuCoin transaction ban in new Russia sanctions package",
+"bg": "ЕС обмисля забрана на транзакции с KuCoin в новия пакет санкции срещу Русия",
+"brief": "2026-12-09",
+"rejected_then": false
+},
+{
+"en": "Nscale to temporarily pause work at West Virginia AI campus over financing delays - Reuters",
+"bg": "Nscale временно спира работата на AI кампуса в Западна Вирджиния заради забавяне на финансирането",
+"brief": "2026-12-10",
+"rejected_then": false
+}
+],
+"nscale_1012": [
+{
+"en": "Nscale to temporarily pause work at West Virginia AI campus over financing delays - Reuters",
+"bg": "Nscale временно спира работата на AI кампуса в Западна Вирджиния заради забавяне на финансирането",
+"where": "news[6]"
+},
+{
+"en": "Neocloud stocks fall after-hours as Nscale delays $45 bln Anthropic project",
+"bg": "Акциите на neocloud падат след борсовите часове, след като Nscale отлага проекта с Anthropic за 45 млрд. долара",
+"where": "watch ANT news[1]"
+},
+{
+"en": "Nscale to temporarily pause construction of Anthropic data centre",
+"bg": "Nscale временно спира строителството на центъра за данни на Anthropic",
+"where": "watch ANT news[3]"
+},
+{
+"en": "Nscale halts construction of $45bn Anthropic data centre",
+"bg": "Nscale спира строителството на центъра за данни на Anthropic за 45 млрд. долара",
+"where": "watch ANT news[6]"
+}
+]
+}

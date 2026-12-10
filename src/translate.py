@@ -18,7 +18,9 @@ SYSTEM = ("Ти си преводач на финансови заглавия �
 RULES = ("Преведи всяко заглавие на български. Правила: (1) всички числа — със същата стойност (може с българско форматиране: 900 000, 1,8); мащабът — млн / млрд / трлн; "
          "(2) имената на хора, компании, продукти, организации и тикърите — на латиница, точно както са в оригинала (Trump, Xi, Nvidia, Anthropic, ANT, Fed, OPEC); "
          "(3) държави и градове — на български (China → Китай, US → САЩ); (4) без коментар, без оценка, без добавени факти; само преводът; "
-         "(5) кавичките в превода — само българските „ и “, никога \" (ASCII кавичката чупи JSON-а). "      # 04.12.2026 (Б3)
+         "(5) кавичките в превода — само българските „ и “, никога \" (ASCII кавичката чупи JSON-а); "      # 04.12.2026 (Б3)
+         "(6) условностите остават: temporarily → временно, partially → частично, reportedly / sources say → според източници, may / could / might → може, "
+         "plans to → планира, considers / weighs / mulls → обмисля, talks → преговори, denies → отрича. "      # 10.12.2026 (пакет 10.12, А6)
          'Върни JSON: {"bg": ["превод на заглавие 0", "превод на заглавие 1", ...]} — в същия ред и същия брой.')
 
 _SUFFIX = re.compile(r"\s+-\s+(?:Reuters|AP News|AP|CNBC|Financial Times|FT|Bloomberg)\s*$")
@@ -255,6 +257,43 @@ def names(orig: str, caps: set | None = None) -> list[str]:
     return list(dict.fromkeys(out))
 
 
+# 10.12.2026 (пакет 10.12, А6): условностите в оригинала — (етикет, английски, български). Липсва ли в превода → преводът не се приема (оригиналът с бележка).
+# Над записаните преводи (259 двойки, 19.10–10.12): условност в 29; липсваше в 4 — „Putin reportedly suggests …“ → „Путин предлага …“, „U.S., Israel reportedly weigh …“,
+# два пъти „…, sources say“ без „според източници“; фалшиви — 0 („weighs“ = натиск, „report says“ → „сочи доклад“, „negotiator“, „set to consider“ → „разгледа“ — изключени по-долу).
+QUALIFIERS = [
+    ("temporarily", r"\btemporar(?:y|ily)\b", r"временн"),
+    ("partially", r"\bpartial(?:ly)?\b", r"частичн|отчасти"),
+    ("reportedly", r"\breportedly\b|\bsources? say\b|\bsay sources\b|\breport says\b",
+     r"според|съобщ|по информация|по данни|източни|твърд|информира|доклад|сочи"),
+    ("may", r"\bmay\b", r"мож|могат|възможн|вероятн|\bби\b|\bбиха\b|евентуалн|допуска"),
+    ("could", r"\bcould\b", r"мож|могат|възможн|вероятн|\bби\b|\bбиха\b|евентуалн|допуска|рискува"),
+    ("might", r"\bmight\b", r"мож|могат|възможн|вероятн|\bби\b|\bбиха\b|евентуалн"),
+    ("plans to", r"\bplan(?:s|ning|ned)?\s+to\b|\bplans\b", r"план|възнамер|смята да|намерени|кани се|подготвя"),
+    ("considers", r"\bconsider(?:s|ing|ed)?\b|\bweigh(?:s|ing)?\s+(?!on\b|down\b|in\b)\w|\bmull(?:s|ing)?\b|\bexplor(?:es|ing)\b",
+     r"обмисл|обсъжд|разгле|претегл|проучв|преценя|търс"),
+    ("talks", r"\btalks\b|\bnegotiat(?:e|es|ing|ions?)\b", r"разговор|прегов|обсъжд|говор|срещ|договар"),
+    ("denies", r"\bden(?:y|ies|ied)\b", r"отрич|отрек|опроверг|отхвърл"),
+]
+_QUAL = [(lab, re.compile(en, re.I), re.compile(bgx, re.I)) for lab, en, bgx in QUALIFIERS]
+
+
+def qualifier_problems(orig: str, bg: str) -> list[str]:
+    """
+    10.12.2026 (пакет 10.12, А6): условностите (временно, частично, според източници, може, планира, обмисля, преговори, отрича), които са в оригинала, а не в превода → [„temporarily“, …].
+    „May“ като месец (May 5, in May) не е условност (_WHEN_CTX). Чиста функция.
+    """
+    o = _SUFFIX.sub("", orig or "")
+    out = []
+    for lab, en, bgx in _QUAL:
+        for m in en.finditer(o):
+            if lab == "may" and (_WHEN_CTX.search(o[max(0, m.start() - 8): m.end() + 4]) or re.match(r"May\s+\d", o[m.start():])):
+                continue
+            if not bgx.search(bg or ""):
+                out.append(f"„{lab}“")
+            break
+    return out
+
+
 def problems(orig: str, bg: str | None, caps: set | None = None, must: list | None = None, known: tuple | None = None) -> list[str]:
     """
     Какво от оригинала липсва в превода: числа, мащаб, тикъри и собствени имена. [] → преводът е приет. Чиста функция.
@@ -288,7 +327,7 @@ def problems(orig: str, bg: str | None, caps: set | None = None, must: list | No
         for w in must or []:
             if w and w.lower() in (orig or "").lower() and w.lower() not in low and w.upper() not in miss:
                 miss.append(w.upper())
-        return miss + when_problems(orig, bg)
+        return miss + when_problems(orig, bg) + qualifier_problems(orig, bg)          # 10.12.2026 (А6): и условностите
     for n in names(o, caps):
         plain = n.replace("'", "").lower()
         if plain and plain in low.replace("'", "").replace("’", ""):
@@ -303,7 +342,7 @@ def problems(orig: str, bg: str | None, caps: set | None = None, must: list | No
     for w in must or []:
         if w and w.lower() in (orig or "").lower() and w.lower() not in low and w.upper() not in miss:
             miss.append(w.upper())
-    return miss
+    return miss + qualifier_problems(orig, bg)                                      # 10.12.2026 (А6)
 
 
 def translation_call(system: str, user: str) -> str:
