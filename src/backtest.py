@@ -829,6 +829,62 @@ def _stamp_entry_context(tracker: dict, keys_before: set, regime: str | None, hy
 
 
 LAST_DAY_REGIME: dict[str, str] = {}                             # 10.12.2026 (А3): дата → режимът по сутрешния бриф (от последния ingest)
+LAST_DAY_EVENTS: dict[str, list] = {}                            # 10.12.2026 (Б3): дата → събитията (FOMC / CPI / NFP / PPI) по календара на брифовете
+
+
+def calendar_events(day: dict | None) -> list[str]:
+    """
+    10.12.2026 (пакет 10.12, Б3): събитията от календара на седмицата за един ден (week_calendar.days[*]) — "FOMC" (решението: Nasdaq „Interest Rate Decision“ или графикът на Fed),
+    "CPI", "PPI" (econ_calendar.key_kind), "NFP" (Nonfarm Payrolls). Чиста функция.
+    """
+    from src import econ_calendar
+    ev = set()
+    for r in (day or {}).get("econ") or []:
+        k = econ_calendar.key_kind(str(r.get("event") or ""))
+        if k in ("CPI", "PPI"):
+            ev.add(k)
+        if str(r.get("event") or "") == "Nonfarm Payrolls":
+            ev.add("NFP")
+    for r in (day or {}).get("fed") or []:
+        if r.get("kind") == "decision" or "Interest Rate Decision" in str(r.get("event") or ""):
+            ev.add("FOMC")
+    return sorted(ev)
+
+
+def event_day(date: str | None, day_events: dict | None) -> dict | None:
+    """
+    10.12.2026 (Б3): {"events": [...], "calendar": bool} за деня — по календара на брифовете (day_events) + решенията на FOMC по config.FOMC_MEETINGS (известни и без календар).
+    "calendar": False — календарът за деня липсва (преди 16.11) и CPI / NFP / PPI не са проверени. Без дата → None. Чиста функция.
+    """
+    d = str(date or "")[:10]
+    if not d:
+        return None
+    fomc = {str(b)[:10] for _, b in getattr(config, "FOMC_MEETINGS", [])}
+    known = d in (day_events or {})
+    ev = set((day_events or {}).get(d) or [])
+    if d in fomc:
+        ev.add("FOMC")
+    return {"events": sorted(ev), "calendar": known}
+
+
+def stamp_event_days(tracker: dict, day_events: dict | None) -> int:
+    """
+    10.12.2026 (пакет 10.12, Б3): "event_day" (денят на записа — картата) и "fill_event_day" (денят на входа) — само данни, не се показват на картите. Идемпотентно: веднъж записано
+    с календар не се пипа; без календар (calendar False) — допълва се, ако календарът се появи. → броят записани / допълнени полета.
+    """
+    n = 0
+    for rec in (tracker or {}).values():
+        if not (isinstance(rec, dict) and rec.get("method") == "v2"):
+            continue
+        for field, date in (("event_day", rec.get("entry_date")), ("fill_event_day", rec.get("fill_date"))):
+            cur = rec.get(field)
+            if not date or (isinstance(cur, dict) and cur.get("calendar")):
+                continue
+            new = event_day(date, day_events)
+            if new and new != cur:
+                rec[field] = new
+                n += 1
+    return n
 
 
 def stamp_fill_regime(tracker: dict, day_regime: dict | None) -> int:
@@ -854,6 +910,7 @@ def _ingest_new_positions(tracker: dict, today_action: list[dict] | None = None,
                           today_glb_wish: list[dict] | None = None, today_glb_wish_high: list[dict] | None = None, today_context: dict | None = None) -> None:
     ctx = today_context or {}                                     # 03.11.2026: състоянието на пазара в деня на картата — "nasdaq" (QM), "hy_oas" (всички книги)
     day_regime: dict[str, str] = {}                               # 03.11.2026 (т. 5): режимът по брифа на деня — за записите без него (Action до 03.11)
+    day_events: dict[str, list] = {}                              # 10.12.2026 (Б3): събитията по календара на брифовете
     for path in _snapshot_files():
         try:
             snap = json.loads(path.read_text(encoding="utf-8"))
@@ -863,6 +920,9 @@ def _ingest_new_positions(tracker: dict, today_action: list[dict] | None = None,
         entry_date = snap.get("date") or path.stem
         if (snap.get("thermometer") or {}).get("regime"):
             day_regime[str(entry_date)[:10]] = snap["thermometer"]["regime"]
+        for _d in (snap.get("week_calendar") or {}).get("days") or []:          # 10.12.2026 (Б3): по-новият бриф презаписва (файловете — по дата)
+            if isinstance(_d, dict) and _d.get("date") and not _d.get("closed"):
+                day_events[str(_d["date"])[:10]] = calendar_events(_d)
         if today_date and str(entry_date)[:10] == str(today_date)[:10]:
             continue                # 19.10.2026 (С2): днешният snapshot е от ПО-РАННИЯ run в същия ден (22.06: 5 run-а, всеки с различни Action) — днешните карти са in-memory по-долу
         keys_before = set(tracker)                                    # 03.11.2026 (т. 5): режимът и HY OAS в деня на входа — от snapshot-а на деня
@@ -906,6 +966,8 @@ def _ingest_new_positions(tracker: dict, today_action: list[dict] | None = None,
             print(f"[backtest] {rec.get('ticker')} {rec.get('entry_date')} ({record_category(rec)}): режимът в деня на записа — {rec['regime']} (от брифа на деня)")
     LAST_DAY_REGIME.clear()                                       # 10.12.2026 (пакет 10.12, А3): за режима при входа (stamp_fill_regime) — след резолюцията
     LAST_DAY_REGIME.update(day_regime)
+    LAST_DAY_EVENTS.clear()                                       # 10.12.2026 (Б3)
+    LAST_DAY_EVENTS.update(day_events)
     if today_date and today_regime:
         LAST_DAY_REGIME[str(today_date)[:10]] = today_regime
 
@@ -2088,6 +2150,7 @@ def update_backtest_tracker(today_action: list[dict] | None = None,
             _resolve_open_positions(tracker)
         stamp_fill_regime(tracker, LAST_DAY_REGIME)                 # 10.12.2026 (пакет 10.12, А3): режимът в деня на входа (LIVN — Cash при картата, Defensive при входа)
         stamp_renewals(tracker)                                        # 10.12.2026 (пакет 10.12, Б2): подновеният buy-stop на същото ниво (LLY 03.12 → 10.12)
+        stamp_event_days(tracker, LAST_DAY_EVENTS)                     # 10.12.2026 (пакет 10.12, Б3): FOMC / CPI / NFP / PPI в деня на записа и на входа — само данни
         _save_tracker(tracker)
     except Exception as e:
         print(f"[backtest] update_backtest_tracker failed: {e}")
