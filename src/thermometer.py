@@ -372,7 +372,6 @@ def vix_term_structure() -> dict:
                 "hide": True, "label": ""}
 
 
-VIX_TERM_FLAT_BAND = 0.02          # 10.12.2026 (пакет 10.12, В3): до 2% над 1.00 — „изравнена“; над това — краят на кривата е обърнат
 
 
 def vix_term_note(ratio: float) -> tuple[str, str]:
@@ -384,7 +383,7 @@ def vix_term_note(ratio: float) -> tuple[str, str]:
     if ratio < config.VIX_TERM_WARNING_THRESHOLD:
         return "green", "contango, нормално"
     if ratio < config.VIX_TERM_BACKWARDATION_THRESHOLD:
-        if ratio < config.VIX_TERM_WARNING_THRESHOLD + VIX_TERM_FLAT_BAND:
+        if ratio < config.VIX_TERM_WARNING_THRESHOLD + config.VIX_TERM_FLAT_BAND:
             return "yellow", "изравнена — VIX9D ≈ VIX3M, contango-то изчезна"
         return "yellow", f"обърната в късия край — VIX9D с {(ratio - 1) * 100:.0f}% над VIX3M: защитата за дните напред е по-скъпа от тримесечната"
     return "red", "backwardation — остър стрес ⚠"

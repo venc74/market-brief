@@ -1135,16 +1135,15 @@ def gw_breakout_volume(signal_date: str | None, volume) -> float | None:
         return None
 
 
-GW_BETA_SESSIONS = 60                                             # 10.12.2026 (пакет 10.12, Б4): бета спрямо SPY — дневните доходности за 60 сесии преди сигнала
-GW_BETA_MIN_RETURNS = 40
-GW_BETA_FETCH_DAYS = 100                                          # календарни дни преди сигнала в тегленето за записите без бета
+# 10.12.2026 (пакет 10.12, Б4): прозорецът на бетата — config.GW_BETA_SESSIONS / GW_BETA_MIN_RETURNS / GW_BETA_FETCH_DAYS
 
 
-def beta_vs_spy(close, spy_close, signal_date: str, n: int = GW_BETA_SESSIONS) -> float | None:
+def beta_vs_spy(close, spy_close, signal_date: str, n: int | None = None) -> float | None:
     """
     10.12.2026 (пакет 10.12, Б4): бета на акцията спрямо SPY — cov / var на дневните доходности (Close) за n сесии ПРЕДИ сигналния ден (без него — пробивът не влиза);
     под GW_BETA_MIN_RETURNS общи доходности → None. Чиста функция.
     """
+    n = config.GW_BETA_SESSIONS if n is None else n
     try:
         a = pd.Series(close).dropna()
         b = pd.Series(spy_close).dropna()
@@ -1154,7 +1153,7 @@ def beta_vs_spy(close, spy_close, signal_date: str, n: int = GW_BETA_SESSIONS) -
         cut = pd.Timestamp(str(signal_date)[:10])
         df = pd.DataFrame({"a": a[a.index < cut], "b": b[b.index < cut]}).dropna().iloc[-(n + 1):]
         r = df.pct_change().dropna()
-        if len(r) < GW_BETA_MIN_RETURNS or float(r["b"].var()) <= 0:
+        if len(r) < config.GW_BETA_MIN_RETURNS or float(r["b"].var()) <= 0:
             return None
         return round(float(r["a"].cov(r["b"]) / r["b"].var()), 2)
     except Exception:
@@ -1934,7 +1933,7 @@ def _resolve_open_positions(tracker: dict, today: dt.date | None = None) -> None
                 - dt.timedelta(days=max(30, ENTRY_VOLUME_LOOKBACK_DAYS))).isoformat()
     beta_due = [r["signal_date"] for _, r in gw_backfill if "beta" not in r]                       # 10.12.2026 (Б4): 60 сесии преди сигнала за бетата
     if beta_due:
-        earliest = min(earliest, (dt.date.fromisoformat(min(beta_due)) - dt.timedelta(days=GW_BETA_FETCH_DAYS)).isoformat())
+        earliest = min(earliest, (dt.date.fromisoformat(min(beta_due)) - dt.timedelta(days=config.GW_BETA_FETCH_DAYS)).isoformat())
     # т.8: SPY за сравнението със v2 позициите — във ВСЕКИ случай в същия batch (нула втори fetch)
     dl = tickers + (["SPY"] if "SPY" not in tickers and any(r.get("method") == "v2" for _, r in live_items) else [])
     try:
@@ -2331,8 +2330,7 @@ def other_statuses(records: list[dict], counted: set) -> list[dict]:
     return sorted(by.values(), key=lambda g: -g["n"])
 
 
-RENEWAL_LEVEL_TOL_PCT = 0.5                                       # 10.12.2026 (пакет 10.12, Б2): „същото ниво“ — до 0.5%
-RENEWAL_MAX_GAP_SESSIONS = 10                                     # и до 10 сесии след края на предишния прозорец
+# 10.12.2026 (пакет 10.12, Б2): „същото ниво“ и разстоянието — config.RENEWAL_LEVEL_TOL_PCT / RENEWAL_MAX_GAP_SESSIONS
 
 
 def renewal_links(records: list[dict]) -> dict:
@@ -2352,13 +2350,13 @@ def renewal_links(records: list[dict]) -> dict:
             try:
                 if a.get("status") != "not_triggered" or not a.get("buy_stop") or not b.get("buy_stop") or not a.get("valid_through"):
                     continue
-                if abs(b["buy_stop"] / a["buy_stop"] - 1) * 100 > RENEWAL_LEVEL_TOL_PCT:
+                if abs(b["buy_stop"] / a["buy_stop"] - 1) * 100 > config.RENEWAL_LEVEL_TOL_PCT:
                     continue
                 d, end = sessions.next_session(dt.date.fromisoformat(str(a["valid_through"])[:10])), dt.date.fromisoformat(str(b["entry_date"])[:10])
                 gap = 0
-                while d < end and gap <= RENEWAL_MAX_GAP_SESSIONS:
+                while d < end and gap <= config.RENEWAL_MAX_GAP_SESSIONS:
                     d, gap = sessions.next_session(d), gap + 1
-                if gap <= RENEWAL_MAX_GAP_SESSIONS:
+                if gap <= config.RENEWAL_MAX_GAP_SESSIONS:
                     out[(t, str(b["entry_date"])[:10])] = (t, str(a["entry_date"])[:10])
             except (TypeError, ValueError, ZeroDivisionError):
                 continue

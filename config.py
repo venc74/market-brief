@@ -198,6 +198,16 @@ RS_RATING_MIN = float(os.getenv("RS_RATING_MIN", 70))
 # 127 / 119, но задържаните по RS −1.01% / −1.42% (като списъка или по-зле); 69 → 140. Средният размер на списъка 43.7 → 48.2 имена.
 MAX_PCT_BELOW_PIVOT_STAY = float(os.getenv("MAX_PCT_BELOW_PIVOT_STAY", 7.0))
 RS_RATING_STAY = float(os.getenv("RS_RATING_STAY", 68))
+# 10.12.2026 (пакет 10.12) — праговете на останалите точки (до края на пакета бяха в модулите):
+VIX_TERM_FLAT_BAND = float(os.getenv("VIX_TERM_FLAT_BAND", 0.02))            # В3: VIX9D / VIX3M до 1.00 + 0.02 — „изравнена“; над това — „обърната в късия край“ (цветът — по VIX_TERM_WARNING_THRESHOLD)
+GW_BETA_SESSIONS = int(os.getenv("GW_BETA_SESSIONS", 60))                    # Б4: бета спрямо SPY — дневните доходности за 60 сесии преди сигнала
+GW_BETA_MIN_RETURNS = int(os.getenv("GW_BETA_MIN_RETURNS", 40))              # под толкова общи доходности → без бета
+GW_BETA_FETCH_DAYS = int(os.getenv("GW_BETA_FETCH_DAYS", 100))               # календарни дни преди сигнала в тегленето за записите без бета
+RENEWAL_LEVEL_TOL_PCT = float(os.getenv("RENEWAL_LEVEL_TOL_PCT", 0.5))       # Б2: подновен buy-stop — „същото ниво“ до 0.5%
+RENEWAL_MAX_GAP_SESSIONS = int(os.getenv("RENEWAL_MAX_GAP_SESSIONS", 10))    # и до 10 сесии след края на предишния прозорец
+EP_R_OPEN_SESSIONS = int(os.getenv("EP_R_OPEN_SESSIONS", 5))                 # А5: дневникът на EP — R след 5 сесии от входа на отварянето
+EP_R_OPEN_MAX_AGE_DAYS = int(os.getenv("EP_R_OPEN_MAX_AGE_DAYS", 60))        # до колко дни след гапа се допълва R
+COVERAGE_HISTORY_BOXES = int(os.getenv("COVERAGE_HISTORY_BOXES", 20))        # А7: с колко предишни карета в 15:05 се сравнява делът с премаркет
 RS_RATING_WEIGHTS = (0.4, 0.2, 0.2, 0.2)          # [последно тримесечие, 3–6м, 6–9м, 9–12м]
 RS_QUARTER_BARS = 63
 RS_RATING_MIN_UNIVERSE = int(os.getenv("RS_RATING_MIN_UNIVERSE", 150))

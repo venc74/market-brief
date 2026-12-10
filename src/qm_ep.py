@@ -684,17 +684,16 @@ def add_entries(log: dict, rows: list[dict], brief_date: str) -> int:
     return n
 
 
-R_OPEN_SESSIONS = 5                                                # 10.12.2026 (пакет 10.12, А5): R след 5 сесии от входа на отварянето
-R_OPEN_MAX_AGE_DAYS = 60                                           # до колко дни след гапа се допълва R (и назад — за записите отпреди)
 
 
-def r_after_open(d: pd.DataFrame | None, gap_session: str, stop_adr: float | None = None, sessions_n: int = R_OPEN_SESSIONS) -> dict | None:
+def r_after_open(d: pd.DataFrame | None, gap_session: str, stop_adr: float | None = None, sessions_n: int | None = None) -> dict | None:
     """
     10.12.2026 (пакет 10.12, А5): резултатът в R след отварянето — „83% държат“ мери само дали гапът оцелява до отварянето. Вход = Open на деня на гапа, стоп = вход × (1 − stop_adr × ADR20 %)
     (ADR20 — 20-те сесии преди гапа, trade_levels; като максималния стоп на картата), 1R = вход − стоп. Ден 1: Low ≤ стоп → −1R (консервативно — редът в деня не се знае), иначе
     (Close − вход) / 1R. 5 сесии: първият ден с Low ≤ стоп → −1R, иначе по Close на 5-ата сесия; още няма 5 сесии → r5 None. Без 20 бара преди гапа → None. Чиста функция.
     """
     stop_adr = config.QM_EP_STOP_ADR if stop_adr is None else stop_adr
+    sessions_n = config.EP_R_OPEN_SESSIONS if sessions_n is None else sessions_n
     if d is None or d.empty:
         return None
     ts = pd.Timestamp(gap_session)
@@ -731,12 +730,12 @@ def r_after_open(d: pd.DataFrame | None, gap_session: str, stop_adr: float | Non
 def resolve_entries(log: dict, today: dt.date, daily_fetch=None) -> int:
     """
     Попълва реалния гап на отварянето (Open на gap_session спрямо затварянето на сесията), деня (close %, high %) за записите, чиято gap_session вече е минала. Връща броя разрешени.
-    10.12.2026 (пакет 10.12, А5): и "r_open" (r_after_open) — в същото теглене; записите без R (и отпреди) или с още непълни 5 сесии — до R_OPEN_MAX_AGE_DAYS след гапа.
+    10.12.2026 (пакет 10.12, А5): и "r_open" (r_after_open) — в същото теглене; записите без R (и отпреди) или с още непълни 5 сесии — до EP_R_OPEN_MAX_AGE_DAYS след гапа.
     """
     daily_fetch = daily_fetch or fetch_daily
     todo = [e for e in log["entries"] if e.get("open_gap_pct") is None and dt.date.fromisoformat(e["gap_session"]) < today]
     r_todo = [e for e in log["entries"] if e.get("open_gap_pct") is not None and (e.get("r_open") is None or e["r_open"].get("r5") is None)
-              and dt.date.fromisoformat(e["gap_session"]) >= today - dt.timedelta(days=R_OPEN_MAX_AGE_DAYS) and not e.get("r_open_na")]
+              and dt.date.fromisoformat(e["gap_session"]) >= today - dt.timedelta(days=config.EP_R_OPEN_MAX_AGE_DAYS) and not e.get("r_open_na")]
     if not todo and not r_todo:
         return 0
     daily = daily_fetch(sorted({e["ticker"] for e in todo + r_todo}))
@@ -869,7 +868,7 @@ def summarize_journal(entries: list[dict], gap_days: set | None = None) -> dict:
     if keep:
         out.update(held_pct=round(100 * sum(1 for e in keep if e["open_gap_pct"] >= config.QM_EP_GAP_PCT) / len(keep), 0),
                    median_open_gap_pct=round(statistics.median(e["open_gap_pct"] for e in keep), 2))
-    out["r_open"] = {**r_stats(keep), "stop_adr": config.QM_EP_STOP_ADR, "sessions": R_OPEN_SESSIONS}            # 10.12.2026 (пакет 10.12, А5): R след отварянето
+    out["r_open"] = {**r_stats(keep), "stop_adr": config.QM_EP_STOP_ADR, "sessions": config.EP_R_OPEN_SESSIONS}            # 10.12.2026 (пакет 10.12, А5): R след отварянето
     return out
 
 

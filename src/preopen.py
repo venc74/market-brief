@@ -1081,11 +1081,11 @@ def coverage(diag: dict, fetch: dict | None = None, universe_note: str | None = 
     return {"with_pm": k, "requested": n, "batches": fetch.get("batches"), "batches_failed": fetch.get("batches_failed"), "partial": bool(why), "reason": "; ".join(why) or None}
 
 
-COVERAGE_HISTORY_BOXES = 20                                         # 10.12.2026 (пакет 10.12, А7): с колко предишни карета се сравнява делът
 
 
-def coverage_history(today: dt.date, folder=None, n: int = COVERAGE_HISTORY_BOXES) -> list[float]:
+def coverage_history(today: dt.date, folder=None, n: int | None = None) -> list[float]:
     """10.12.2026 (А7): делът с премаркет (%) в последните n карета преди днес (data/preopen/<дата>.json); 0 от N (27.11 — без бари) — извън. Нечетимо → пропуска се."""
+    n = config.COVERAGE_HISTORY_BOXES if n is None else n
     d = pathlib.Path(folder or config.DATA_DIR / "preopen")
     out = []
     try:
