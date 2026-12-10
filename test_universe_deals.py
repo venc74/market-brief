@@ -92,9 +92,10 @@ bb = copy.deepcopy(B19); bb["preopen"] = res
 bb["deals_pending_scan"] = [{"ticker": t, "buyer": v.get("buyer"), "announced": v.get("announced")} for t, v in sorted(screener.LAST_SCAN_EXCLUDED.items())]
 with q():
     page = render.render_dashboard(bb, publish=False)
-assert "(универсът на скенерите 915, както сутринта + 8 извън него — наблюдаваните, картите и книгите)" in page and "Висящи сделки — извън карето: CART, NWE." in page
-line = page[page.index("<b>Висяща сделка — извън скенерите</b>"):][:400]
-assert page.count("<b>Висяща сделка — извън скенерите</b>") == 2 and "CART (" in line and "NWE (" in line                         # QM и GLB
-assert page.index('<section id="qm">') < page.index("Висяща сделка — извън скенерите") < page.index('<section id="qm-ep">')
+assert "(универсът на скенерите 915, както сутринта + 8 извън него — наблюдаваните, картите и книгите)" in page and "M&A сделки в процес — извън карето: CART, NWE." in page
+line = page[page.index("<b>M&A сделки в процес — извън скенерите</b>"):][:400]
+assert page.count("<b>M&A сделки в процес — извън скенерите</b>") == 2 and "CART (" in line and "NWE (" in line                         # QM и GLB
+assert page.index('<section id="qm">') < page.index("M&A сделки в процес — извън скенерите") < page.index('<section id="qm-ep">')
+import re as _re; assert "Висящ" not in _re.sub(r"<[^>]+>|\{#.*?#\}", " ", page)          # 10.12.2026 (пакет 10.12, В7): „Висящи сделки“ → „M&A сделки в процес“ навсякъде на страницата
 print("  ✓ CART и NWE не се теглят в 15:05 (и картата CART от QM, и записът в книгата); „Премаркет за … (универсът на скенерите 915 … + 8)“; редът в QM и GLB")
 print("\n✅ test_universe_deals: всичко мина")
