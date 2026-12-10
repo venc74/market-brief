@@ -828,6 +828,26 @@ def _stamp_entry_context(tracker: dict, keys_before: set, regime: str | None, hy
             rec.setdefault("hy_oas", dict(hy_oas) if hy_oas else None)
 
 
+LAST_DAY_REGIME: dict[str, str] = {}                             # 10.12.2026 (А3): дата → режимът по сутрешния бриф (от последния ingest)
+
+
+def stamp_fill_regime(tracker: dict, day_regime: dict | None) -> int:
+    """
+    10.12.2026 (пакет 10.12, А3): "fill_regime" — режимът в деня на ВХОДА (fill_date) по сутрешния бриф на този ден; "regime" остава режимът в деня на записа (картата).
+    LIVN (qm_breakout): картата 23–24.11 при Cash, входът 30.11 при Defensive — колоната показваше „Cash“; GKOS: картата 20.11 при Defensive, входът 23.11 при Cash.
+    Към 10.12 — 20 от 108 записа с вход са с различен режим при входа. Книгите записват във всички режими (пакет 1б — режимът е таг); статистиката по режим — както досега,
+    по деня на записа. Идемпотентно (не презаписва); без бриф за деня на входа → без поле. → броят нови. Чиста спрямо входа.
+    """
+    n = 0
+    for rec in (tracker or {}).values():
+        if isinstance(rec, dict) and rec.get("method") == "v2" and rec.get("fill_date") and "fill_regime" not in rec:
+            reg = (day_regime or {}).get(str(rec["fill_date"])[:10])
+            if reg:
+                rec["fill_regime"] = reg
+                n += 1
+    return n
+
+
 def _ingest_new_positions(tracker: dict, today_action: list[dict] | None = None,
                           today_date: str | None = None, today_watchlist: list[dict] | None = None,
                           today_regime: str | None = None, today_qm: list[dict] | None = None,
@@ -884,6 +904,10 @@ def _ingest_new_positions(tracker: dict, today_action: list[dict] | None = None,
         if isinstance(rec, dict) and rec.get("method") == "v2" and rec.get("regime") is None and day_regime.get(str(rec.get("entry_date"))[:10]):
             rec["regime"], rec["regime_source"] = day_regime[str(rec["entry_date"])[:10]], "брифът на деня (попълнено 03.11.2026)"
             print(f"[backtest] {rec.get('ticker')} {rec.get('entry_date')} ({record_category(rec)}): режимът в деня на записа — {rec['regime']} (от брифа на деня)")
+    LAST_DAY_REGIME.clear()                                       # 10.12.2026 (пакет 10.12, А3): за режима при входа (stamp_fill_regime) — след резолюцията
+    LAST_DAY_REGIME.update(day_regime)
+    if today_date and today_regime:
+        LAST_DAY_REGIME[str(today_date)[:10]] = today_regime
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -2062,6 +2086,7 @@ def update_backtest_tracker(today_action: list[dict] | None = None,
                   "пропускам втория price fetch")
         else:
             _resolve_open_positions(tracker)
+        stamp_fill_regime(tracker, LAST_DAY_REGIME)                 # 10.12.2026 (пакет 10.12, А3): режимът в деня на входа (LIVN — Cash при картата, Defensive при входа)
         _save_tracker(tracker)
     except Exception as e:
         print(f"[backtest] update_backtest_tracker failed: {e}")
@@ -2229,7 +2254,7 @@ def get_buystop_summary() -> dict:
         return {"ticker": r["ticker"], "entry_date": r["entry_date"], "status": r.get("status"), "buy_stop": r.get("buy_stop"),
                 "max_chase": r.get("max_chase"), "stop_loss": r.get("stop_loss"), "target_1": r.get("target_1"),
                 "valid_through": r.get("valid_through"), "fill_date": r.get("fill_date"), "fill_price": r.get("fill_price"),
-                "current_r": r.get("current_r"), "regime": r.get("regime"), "also_action": _also_action(r), "spinoff_note": r.get("spinoff_note"),
+                "current_r": r.get("current_r"), "regime": r.get("regime"), "fill_regime": r.get("fill_regime"), "also_action": _also_action(r), "spinoff_note": r.get("spinoff_note"),
                 "fill_risk_pct": r.get("fill_risk_pct"), "fill_target_r": r.get("fill_target_r"),          # 06.11.2026 (т. 1): реалният риск при входа
                 "pre_reaction": r.get("pre_reaction"), "market_gap": r.get("market_gap"),                                                     # 06.11.2026 (т. 4)
                 "entry_volume_ratio": r.get("entry_volume_ratio"), "entry_volume_half": half_session(r.get("fill_date")), "deal": r.get("deal"),
@@ -2373,7 +2398,7 @@ def get_qm_summary() -> dict:
         ra = _risk_adr(r)
         return {"ticker": r["ticker"], "entry_date": r["entry_date"], "status": r.get("status"), "trigger": r.get("buy_stop"), "adr": r.get("adr"),
                 "expected_stop": r.get("expected_stop"), "stop_loss": r.get("stop_loss"), "fill_date": r.get("fill_date"), "fill_price": r.get("fill_price"),
-                "current_r": r.get("current_r"), "regime": r.get("regime"), "trail_ma": r.get("trail_ma"),
+                "current_r": r.get("current_r"), "regime": r.get("regime"), "fill_regime": r.get("fill_regime"), "trail_ma": r.get("trail_ma"),
                 "risk_adr": ra, "tight_risk": ra is not None and ra < config.QM_R_RISK_FLOOR_ADR,          # 12.10: флаг — R е смятан от пода 0.25×ADR (ELF 09.10: 0.09×ADR)
                 "return_pct": r.get("return_pct"), "return_pct_pess": r.get("return_pct_pess"),           # 12.10: доходност в % до R
                 "pre_reaction": r.get("pre_reaction"), "market_gap": r.get("market_gap"),                                                       # 06.11.2026 (т. 4)
@@ -2518,6 +2543,7 @@ def get_glb_wish_summary(category: str = CATEGORY_GLB_WISH) -> dict:
 
     def _row(r: dict) -> dict:
         return {"ticker": r["ticker"], "entry_date": r["entry_date"], "signal_date": r.get("signal_date"), "status": r.get("status"), "glb_type": r.get("glb_type"), "regime": r.get("regime"),
+                "fill_regime": r.get("fill_regime"), "fill_date": r.get("fill_date"),                                                        # 10.12.2026 (А3): режимът при входа
                 "line": r.get("line_used") or r.get("line"), "fill_price": r.get("fill_price"), "last_close": r.get("last_close"), "current_return_pct": r.get("current_return_pct"),
                 "dist_to_line_pct": r.get("dist_to_line_pct"), "hold_sessions": r.get("hold_sessions"),
                 "also_action": overlaps(r, act), "also_buystop": overlaps(r, bst), "also_qm": overlaps(r, qmb), "spinoff_note": r.get("spinoff_note"),
