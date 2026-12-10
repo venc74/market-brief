@@ -1,0 +1,102 @@
+{
+ "_note": "РЕАЛНО: записът LUV_2026-12-02_qm от книгата qm_breakout (data/backtest_tracker.json към 10.12.2026): прозорец 02–04.12, нивата $47.59 → $47.59 → $47.29, вход на 04.12 в 10:05 по $47.37 (над първия 5-мин. бар), стоп 07.12. Публикувано (07.12): „Ниво $47.59 · Вход $47.37“. Пакет 10.12, В10.",
+ "record": {
+  "method": "v2",
+  "category": "qm_breakout",
+  "ticker": "LUV",
+  "entry_date": "2026-12-02",
+  "status": "stopped",
+  "regime": "Defensive",
+  "regime_rule": "2026-11-18",
+  "entry_rule": "first_bar_wait",
+  "nasdaq": {
+   "date": "2026-12-01",
+   "close": 670.01,
+   "sma10": 647.22,
+   "sma20": 661.34,
+   "above10": true,
+   "above20": true
+  },
+  "buy_stop": 47.59,
+  "adr": 3.22,
+  "signal_price": 47.130001068115234,
+  "entry_price": 47.37,
+  "signal_date": "2026-12-01",
+  "expected_stop": 46.45,
+  "max_stop": 45.77,
+  "base_days": 8,
+  "runup_pct": 23.610390006721804,
+  "tight": 0.8689513438845804,
+  "window_sessions": 3,
+  "valid_through": "2026-12-04",
+  "resolution_date": "2026-12-07",
+  "discovered_date": "2026-12-03",
+  "spy_return_pct": -1.77,
+  "alpha_pct": 0.1,
+  "fill_date": "2026-12-04",
+  "fill_price": 47.37,
+  "stop_loss": 46.58,
+  "risk_per_share": 0.79,
+  "target1_hit_date": null,
+  "partial_price": null,
+  "partial_fraction": 0.0,
+  "trail_ma": 20,
+  "exit_date": "2026-12-07",
+  "exit_price": 46.58,
+  "R": -1.0,
+  "R_pess": -1.0,
+  "realized_r": -1.0,
+  "realized_r_pess": -1.0,
+  "current_r": -1.0,
+  "return_pct": -1.67,
+  "return_pct_pess": -1.67,
+  "last_close": 42.84,
+  "last_close_date": "2026-12-09",
+  "how": "stop",
+  "r_risk": 0.79,
+  "r_floored": false,
+  "r_basis": "5m",
+  "window_days": [
+   {
+    "date": "2026-12-02",
+    "buy_stop": 47.59
+   },
+   {
+    "date": "2026-12-03",
+    "buy_stop": 47.59
+   },
+   {
+    "date": "2026-12-04",
+    "buy_stop": 47.29,
+    "intraday": {
+     "entry_time": "10:05",
+     "fill": 47.37,
+     "stop": 46.58,
+     "low_time": "09:35",
+     "low_of_day": 46.58,
+     "stopped": false,
+     "stop_time": null,
+     "bars": 78,
+     "rule": "first_bar_wait",
+     "first_bar_high": 47.37,
+     "date": "2026-12-04",
+     "source": "yfinance 5m",
+     "fetched": "2026-12-07"
+    }
+   }
+  ],
+  "hy_oas": {
+   "value": 3.6,
+   "as_of": "2026-11-30",
+   "chg_bp": 17,
+   "percentile": 94.4,
+   "chg_pct": 79.3
+  },
+  "pre_reaction_checked": "2026-12-02",
+  "r_method": "floor_adr",
+  "buy_stop_today": 47.29,
+  "needs_manual_review": null,
+  "fill_window_day": "2026-12-04",
+  "event_checked": "2026-12-08"
+ }
+}

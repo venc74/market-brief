@@ -668,6 +668,19 @@ def _ingest_qm_list(tracker: dict, entry_date: str, cards: list[dict], regime: s
 QM_NO_FILL = ("not_triggered", "pending", "skipped_extended", "skipped_adr", "invalid_risk")
 
 
+def qm_fill_level(rec: dict) -> dict:
+    """
+    10.12.2026 (пакет 10.12, В10): нивото на ДЕНЯ НА ВХОДА и първият 5-мин. бар. LUV: прозорец 02–04.12, нивото $47.59 → $47.59 → $47.29; входът на 04.12 — $47.37 (пробив
+    в първия бар → вход над върха му, правилото от 18.11). Таблицата показваше „Ниво $47.59 · Вход $47.37“ — първото ниво на записа (buy_stop), не това на деня на входа.
+    → {"fill_level", "first_bar_high"} (None без вход / без запис за деня). Чиста функция.
+    """
+    fd = rec.get("fill_date")
+    wd = next((d for d in qm_window_days(rec) if d.get("date") == fd), None) if fd else None
+    intr = (wd or {}).get("intraday") if isinstance((wd or {}).get("intraday"), dict) else (rec.get("intraday") if isinstance(rec.get("intraday"), dict) else {})
+    fb = intr.get("first_bar_high") if (intr or {}).get("rule") == "first_bar_wait" else None
+    return {"fill_level": (wd or {}).get("buy_stop") if wd else (rec.get("buy_stop") if fd else None), "first_bar_high": fb}
+
+
 def qm_window_days(rec: dict) -> list[dict]:
     """Дните на прозореца на записа [{date, buy_stop}] — стар запис без поле → само денят на записа."""
     return list(rec.get("window_days") or [{"date": rec.get("entry_date"), "buy_stop": rec.get("buy_stop")}])
@@ -2602,6 +2615,7 @@ def get_qm_summary() -> dict:
                 "r_basis": r.get("r_basis"), "entry_time": (r.get("intraday") or {}).get("entry_time") if isinstance(r.get("intraday"), dict) else None,   # 03.11.2026 (т. 11)
                 "stopped_intraday": r.get("how") == "stop_intraday", "intraday_status": r.get("intraday_status"),
                 "backdated": r.get("backdated"),                                                             # 04.11.2026 (прегледът): записан със задна дата
+                **qm_fill_level(r),                                                                          # 10.12.2026 (пакет 10.12, В10): нивото на деня на входа
                 "window": [d.get("date") for d in r.get("window_days") or []] if len(r.get("window_days") or []) > 1 else None,     # 19.11.2026 (т. 6): прозорецът
                 "levels": [d.get("buy_stop") for d in r.get("window_days") or []] if len(r.get("window_days") or []) > 1 else None,
                 "also_action": overlaps(r, act), "also_buystop": overlaps(r, bst)}
