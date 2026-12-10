@@ -279,8 +279,9 @@ def explain_exclusion(sym: str, df: pd.DataFrame, spy: pd.Series, rs_scores: dic
                     + (f" (оставане по хистерезис; вход ≥ {RS_LINE_NEAR_HIGH * 100:.0f}%)" if held else ""))
         pivot = compute_pivot(high)
         pct = (price / pivot - 1) * 100
-        if pct < -config.MAX_PCT_BELOW_PIVOT:
-            return f"цената е {abs(pct):.1f}% под pivot ${pivot:.2f} (над допустимите {config.MAX_PCT_BELOW_PIVOT:g}%)"
+        if pct < -pivot_limit(held):                                           # 10.12.2026 (Б7): тикър от предишния списък — до MAX_PCT_BELOW_PIVOT_STAY
+            return (f"цената е {abs(pct):.1f}% под pivot ${pivot:.2f} (над допустимите {pivot_limit(held):g}%"
+                    + (f"; оставане по хистерезис; вход ≤ {config.MAX_PCT_BELOW_PIVOT:g}%)" if held and config.TT_BASE_HYSTERESIS else ")"))
         base_high = float(high.iloc[-config.PIVOT_BASE_BARS:].max()); base_low = float(close.iloc[-config.PIVOT_BASE_BARS:].min())
         depth = (base_high - base_low) / base_high * 100
         if depth > depth_limit(held):                                         # 04.12.2026 (Б7): тикър от предишния списък — до BASE_DEPTH_STAY_PCT
@@ -290,8 +291,9 @@ def explain_exclusion(sym: str, df: pd.DataFrame, spy: pd.Series, rs_scores: dic
             own = rs_score(close)
             if own is not None:
                 rating = rs_ratings({**rs_scores, sym: own}).get(sym)
-                if rating is not None and rating < config.RS_RATING_MIN:
-                    return f"RS rating {rating} < {config.RS_RATING_MIN:g}"
+                if rating is not None and rating < rs_min(held):                 # 10.12.2026 (Б7): тикър от предишния списък — до RS_RATING_STAY
+                    return (f"RS rating {rating} < {rs_min(held):g}"
+                            + (f" (оставане по хистерезис; вход ≥ {config.RS_RATING_MIN:g})" if held and config.TT_BASE_HYSTERESIS else ""))
         return None
     except Exception as e:
         return f"не може да се обясни ({type(e).__name__})"
@@ -487,6 +489,16 @@ def low52_limit(held: bool = False) -> float:
     return config.TT_STAY_ABOVE_52W_LOW_PCT if (held and config.TT_BASE_HYSTERESIS) else config.TT_MIN_ABOVE_52W_LOW_PCT
 
 
+def pivot_limit(held: bool = False) -> float:
+    """10.12.2026 (пакет 10.12, Б7): най-много X% под pivot — за вход MAX_PCT_BELOW_PIVOT (5%), за тикър от предишния технически списък (held) — MAX_PCT_BELOW_PIVOT_STAY."""
+    return config.MAX_PCT_BELOW_PIVOT_STAY if (held and config.TT_BASE_HYSTERESIS) else config.MAX_PCT_BELOW_PIVOT
+
+
+def rs_min(held: bool = False) -> float:
+    """10.12.2026 (Б7): долната граница на RS rating — за вход RS_RATING_MIN (70), за тикър от предишния технически списък (held) — RS_RATING_STAY."""
+    return config.RS_RATING_STAY if (held and config.TT_BASE_HYSTERESIS) else config.RS_RATING_MIN
+
+
 def depth_limit(held: bool = False) -> float:
     """04.12.2026 (Б7): най-дълбоката база — за вход BASE_DEPTH_MAX_PCT (35%), за тикър от предишния технически списък (held) — BASE_DEPTH_STAY_PCT."""
     return config.BASE_DEPTH_STAY_PCT if (held and config.TT_BASE_HYSTERESIS) else config.BASE_DEPTH_MAX_PCT
@@ -538,8 +550,10 @@ def apply_rs_rating(rows: list[dict], scores: dict[str, float]) -> list[dict]:
     out = []
     for r in rows:
         r["rs_rating"] = ratings.get(r["ticker"])
-        if config.TREND_TEMPLATE_ENABLED and (r["rs_rating"] is None or r["rs_rating"] < config.RS_RATING_MIN):
+        lim = rs_min(bool(r.get("tech_held")))                             # 10.12.2026 (Б7): тикър от предишния списък (row["tech_held"]) — до RS_RATING_STAY
+        if config.TREND_TEMPLATE_ENABLED and (r["rs_rating"] is None or r["rs_rating"] < lim):
             continue
+        r["rs_rating_held"] = bool(config.TREND_TEMPLATE_ENABLED and r["rs_rating"] < config.RS_RATING_MIN)
         out.append(r)
     return out
 
@@ -605,8 +619,9 @@ def _evaluate_technicals(sym: str, df: pd.DataFrame, spy: pd.Series, held: bool 
     # сортиран най-отзад (виж run_screen). Под pivot — най-много MAX_PCT_BELOW_PIVOT.
     pivot = compute_pivot(high)
     pct_from_pivot = (price / pivot - 1) * 100      # <0 = под pivot, >0 = над (пробив)
-    if pct_from_pivot < -config.MAX_PCT_BELOW_PIVOT:   # твърде дълбоко под
+    if pct_from_pivot < -pivot_limit(held):           # твърде дълбоко под; 10.12.2026 (Б7): тикър от предишния списък — до MAX_PCT_BELOW_PIVOT_STAY
         return None
+    pivot_held = pct_from_pivot < -config.MAX_PCT_BELOW_PIVOT     # допуснат САМО заради хистерезиса (между 5% и 7% под pivot)
 
     # ── Дълбочина на базата: проста класификация на формацията ──────────
     # спрямо ПЪЛНИЯ 13-седмичен връх (включва последните бара), като досега —
@@ -646,6 +661,7 @@ def _evaluate_technicals(sym: str, df: pd.DataFrame, spy: pd.Series, held: bool 
         "rs_status": rs_status,
         "rs_line_pct": round(rs_now / rs_max * 100, 1), "rs_held": rs_held,
         "low52_held": low_held, "depth_held": depth_held,                      # 04.12.2026 (Б7): задържан по хистерезиса на дъното / на базата
+        "pivot_held": pivot_held, "tech_held": bool(held),                    # 10.12.2026 (пакет 10.12, Б7): задържан по хистерезиса на pivot; tech_held — от предишния списък (за RS rating)
         "ma50": round(ma50, 2), "ma200": round(ma200, 2),
         "above_ma50": price > ma50, "above_ma200": price > ma200,
         "avg_volume_50d": int(avg_vol_50), "last_volume": int(last_vol),

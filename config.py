@@ -190,6 +190,14 @@ TT_STAY_ABOVE_52W_LOW_PCT = float(os.getenv("TT_STAY_ABOVE_52W_LOW_PCT", 27.0))
 BASE_DEPTH_MAX_PCT = float(os.getenv("BASE_DEPTH_MAX_PCT", 35.0))           # до 04.12 — числото 35 в screener.py (два пъти)
 BASE_DEPTH_STAY_PCT = float(os.getenv("BASE_DEPTH_STAY_PCT", 37.0))
 RS_RATING_MIN = float(os.getenv("RS_RATING_MIN", 70))
+# 10.12.2026 (пакет 10.12, Б7): хистерезис и за „най-много 5% под pivot“ и за RS rating 70 — същото състояние (data/screener_rs_state.json) и същият ключ TT_BASE_HYSTERESIS:
+# тикър от предишния технически списък остава до *_STAY; нов влиза само от прага за вход. 09.12: WELL излезе с RS 69, MMM влезе със 70; 04.12: LLY излезе на 5.7% под pivot.
+# Измерено на 10.12 върху РЕАЛНИ дневни данни (Yahoo) на 917 тикъра за 125 сесии (12.06–09.12.2026), списъкът ден по ден, held = вчерашният: мигането (излизане и връщане
+# до 5 сесии) 231 → 131; по pivot 135 → 27, по RS rating 34 → 20. Задържаните дни: по pivot 417, +20 сесии −0.37%; по RS 76, −0.64% — срещу −1.25% за целия списък.
+# Варианти (pivot / RS → мигания; +20 сесии на задържаните по pivot): 6/70 → 180 (−0.97%), 7/70 → 153 (−0.32%), 8/70 → 141 (−0.90%), 10/70 → 132 (−1.06%); RS 67 / 65 при 7% →
+# 127 / 119, но задържаните по RS −1.01% / −1.42% (като списъка или по-зле); 69 → 140. Средният размер на списъка 43.7 → 48.2 имена.
+MAX_PCT_BELOW_PIVOT_STAY = float(os.getenv("MAX_PCT_BELOW_PIVOT_STAY", 7.0))
+RS_RATING_STAY = float(os.getenv("RS_RATING_STAY", 68))
 RS_RATING_WEIGHTS = (0.4, 0.2, 0.2, 0.2)          # [последно тримесечие, 3–6м, 6–9м, 9–12м]
 RS_QUARTER_BARS = 63
 RS_RATING_MIN_UNIVERSE = int(os.getenv("RS_RATING_MIN_UNIVERSE", 150))

@@ -1351,6 +1351,8 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         watch_since=watch_since_label(brief.get("watch")),                     # 04.12.2026 (Б5): прагът на „ново“ при наблюдаваните
         base_depth_max=config.BASE_DEPTH_MAX_PCT, base_depth_stay=config.BASE_DEPTH_STAY_PCT,                       # 04.12.2026 (Б7): хистерезисът на базата и на дъното
         low52_min=config.TT_MIN_ABOVE_52W_LOW_PCT, low52_stay=config.TT_STAY_ABOVE_52W_LOW_PCT,
+        pivot_below_max=config.MAX_PCT_BELOW_PIVOT, pivot_below_stay=config.MAX_PCT_BELOW_PIVOT_STAY,                 # 10.12.2026 (Б7): хистерезисът на pivot и на RS rating
+        rs_rating_min=config.RS_RATING_MIN, rs_rating_stay=config.RS_RATING_STAY,
         crypto_window_note=crypto_window_note(brief.get("news_window"), (brief.get("crypto") or {}).get("pool_sources")),     # 04.11.2026 (С5)
         crypto=brief.get("crypto") or {},                              # 22.10.2026 (етап 4): крипто секцията
         correlation_flags=brief.get("correlation_flags", []),

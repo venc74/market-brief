@@ -1251,7 +1251,7 @@
         {{ markers_html(st.markers) }}
         {{ earnings_icon(earn_modal_id, st.earnings.recap) }}
       </div>
-      <div class="price-tag">${{ st.price }} <span style="color:var(--muted);font-size:13px">pivot ${{ st.pivot }} ({{ st.pct_from_pivot }}%)</span></div>
+      <div class="price-tag">${{ st.price }} <span style="color:var(--muted);font-size:13px">pivot ${{ st.pivot }} ({{ st.pct_from_pivot }}%)</span>{% if st.pivot_held %} <span title="Нов тикър влиза до {{ '%g'|format(pivot_below_max) }}% под pivot, а такъв от предишния технически списък остава до {{ '%g'|format(pivot_below_stay) }}% (хистерезис, 10.12) — по-малко мигане на списъка" style="font-size:12.5px;color:var(--yellow)">· задържан (вход ≤ {{ '%g'|format(pivot_below_max) }}% под pivot)</span>{% endif %}</div>
     </div>
     {% if st.prev_position %}
     <div class="re-entry">↻ Предишна позиция от {{ st.prev_position.entry_date }} приключи на
@@ -1278,7 +1278,7 @@
         <div class="kv"><span>Weinstein Stage</span><b>{{ st.weinstein_stage }}</b></div>
         <div class="kv"><span>RS Line</span><b>{{ "нов максимум" if st.rs_status == "new_high" else "близо до максимум" }}{% if st.rs_held %} <span title="Влиза от 97% от 52-седмичния максимум на RS линията и остава до 94% (хистерезис, 09.10) — по-малко мигане на списъка" style="font-weight:400;color:var(--yellow)">· {{ "%.1f"|format(st.rs_line_pct) }}% от макс. (задържан)</span>{% endif %}</b></div>
         {# FIX 2026-10-03 (пакет 1, т.9): RS rating = перцентил на претеглената 12-месечна доходност в универса #}
-        {% if st.rs_rating is not none and st.rs_rating is defined %}<div class="kv"><span>RS rating (перцентил)</span><b>{{ st.rs_rating }}</b></div>{% endif %}
+        {% if st.rs_rating is not none and st.rs_rating is defined %}<div class="kv"><span>RS rating (перцентил)</span><b>{{ st.rs_rating }}{% if st.rs_rating_held %} <span title="Нов тикър влиза от RS rating {{ '%g'|format(rs_rating_min) }}, а такъв от предишния технически списък остава до {{ '%g'|format(rs_rating_stay) }} (хистерезис, 10.12)" style="font-weight:400;color:var(--yellow)">· задържан (вход ≥ {{ '%g'|format(rs_rating_min) }})</span>{% endif %}</b></div>{% endif %}
         {% if st.pct_above_52w_low is defined %}<div class="kv"><span>52-седмичен диапазон</span><b>+{{ st.pct_above_52w_low }}% над дъното · −{{ st.pct_below_52w_high }}% под върха{% if st.low52_held %} <span title="Нов тикър влиза от {{ '%g'|format(low52_min) }}% над 52-седмичното дъно, а такъв от предишния технически списък остава до {{ '%g'|format(low52_stay) }}% (хистерезис, 04.12)" style="font-weight:400;color:var(--yellow)">· задържан (вход ≥ {{ '%g'|format(low52_min) }}%)</span>{% endif %}</b></div>{% endif %}
         <div class="kv"><span>50DMA / 200DMA</span><b>${{ st.ma50 }} / ${{ st.ma200 }}</b></div>
         {# 22.10.2026 (етап 4): „пробивен“ само над pivot — флагът е само обем ≥ 1.5× (ROKU 22.10: 3.5x при −1.32% под pivot) #}
@@ -1353,7 +1353,7 @@
     <div class="watch-card">
       <span class="ticker">{{ st.ticker }}</span>
       {% set cn = st.company|cname_t(st.ticker) %}{% if cn %}<span class="company">{{ cn }}</span>{% endif %}
-      {% if st.rs_rating is defined and st.rs_rating is not none %}<span class="rs-badge" title="RS rating — перцентил на претеглената 12-месечна доходност в универса">RS {{ st.rs_rating }}</span>{% endif %}
+      {% if st.rs_rating is defined and st.rs_rating is not none %}<span class="rs-badge" title="RS rating — перцентил на претеглената 12-месечна доходност в универса{% if st.rs_rating_held %}; нов тикър влиза от {{ '%g'|format(rs_rating_min) }}, а такъв от предишния технически списък остава до {{ '%g'|format(rs_rating_stay) }} (хистерезис, 10.12){% endif %}">RS {{ st.rs_rating }}{% if st.rs_rating_held %} · задържан (вход ≥ {{ '%g'|format(rs_rating_min) }}){% endif %}</span>{% endif %}
       {{ markers_html(st.markers) }}
       {# FIX 2026-09-23: маркерът RE-ENTRY пътува и до Watchlist картите
          (слага се в apply_hard_rules ПРЕДИ класификацията), но обясняващият ред
@@ -1375,7 +1375,7 @@
       {# 07.10: жив запис в книгата, задействан (open/trailing) — картата казва изпълнения сигнал, не "чака пробив" #}
       {% if not (st.setup and st.setup.triggered) %}
       <div class="watch-trigger"><b>Trigger:</b> {{ st.ai.watchlist_trigger }}
-        · pivot ${{ st.pivot }} ({{ "%+.1f"|format(st.pct_from_pivot) }}%)</div>
+        · pivot ${{ st.pivot }} ({{ "%+.1f"|format(st.pct_from_pivot) }}%){% if st.pivot_held %} <span title="Нов тикър влиза до {{ '%g'|format(pivot_below_max) }}% под pivot, а такъв от предишния технически списък остава до {{ '%g'|format(pivot_below_stay) }}% (хистерезис, 10.12) — по-малко мигане на списъка" style="color:var(--yellow)">· задържан (вход ≤ {{ '%g'|format(pivot_below_max) }}% под pivot)</span>{% endif %}</div>
       {% endif %}
       {# FIX 2026-10-02 (пакет 1, т.1): код-изчислен сетъп — buy-stop ниво за кандидатите
          под pivot; за останалите (над pivot без обем / extended) — причината от кода #}
