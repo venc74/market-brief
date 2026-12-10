@@ -390,6 +390,16 @@ def vix_term_note(ratio: float) -> tuple[str, str]:
     return "red", "backwardation — остър стрес ⚠"
 
 
+def oas_span(x: dict | None) -> str:
+    """10.12.2026 (пакет 10.12, В4): за колко години е перцентилът на HY / IG OAS — FRED дава история от 12.2023 → „~3 г.“; без дати → "". Чиста функция."""
+    try:
+        a, b = dt.date.fromisoformat(str(x["history_from"])[:10]), dt.date.fromisoformat(str(x["as_of"])[:10])
+        y = (b - a).days / 365.25
+        return f"~{y:.0f} г." if y >= 1.5 else f"~{y * 12:.0f} мес."
+    except Exception:
+        return ""
+
+
 def _pct_ord(p: float, ref: float | None = None, near: float = 2.0) -> str:
     """
     Перцентилът за текст (08.10, 2д): цяло число с точка ("91."), а на по-малко от `near` пункта от прага (по подразбиране прагът на IEI/HYG spike) — с един знак след запетаята ("90.4"),
@@ -1175,7 +1185,8 @@ def _credit_oas_indicator(oas: dict | None, iei_hyg: dict | None) -> dict | None
     if hy.get("value") is None:
         return {"name": name, "value": None, "status": "yellow", "hide": True, "informational": True, "label": "", "hide_reason": "HY OAS — " + (hy.get("hide_reason") or "няма данни")}
     n = config.CREDIT_OAS_CHG_SESSIONS
-    part = lambda k, x: (f"{k} {x['value']:.2f}% ({x['chg_bp']:+d} б.п. за {n} дни — {x['chg_pct']:.0f}. percentile на промяната; нивото — {x['percentile']:.0f}. percentile)"
+    sp = lambda x: (" за " + oas_span(x)) if oas_span(x) else ""                   # 10.12.2026 (пакет 10.12, В4): „перцентил за ~3 г.“ — FRED дава история от 12.2023
+    part = lambda k, x: (f"{k} {x['value']:.2f}% ({x['chg_bp']:+d} б.п. за {n} дни — {x['chg_pct']:.0f}-и перцентил{sp(x)} на промяната; нивото — {x['percentile']:.0f}-и перцентил{sp(x)})"
                          if x.get("value") is not None else f"{k} — {x.get('hide_reason') or 'няма данни'}")
     level = credit_oas_level(hy, ig)
     wide, high = level == "wide", hy["percentile"] >= config.CREDIT_OAS_PCT_YELLOW
@@ -1183,7 +1194,7 @@ def _credit_oas_indicator(oas: dict | None, iei_hyg: dict | None) -> dict | None
     hf, d = hy.get("history_from") or "", hy["as_of"]
     verdict = credit_oas_verdict(hy, iei_hyg, ig)
     return {"name": name, "value": hy["value"], "status": status, "informational": True, "as_of": d, "hy": hy, "ig": ig, "level": level, **({"verdict": verdict} if verdict else {}),
-            "label": (f"{part('HY', hy)} · {part('IG', ig)} · към {d[8:10]}.{d[5:7]}, перцентил спрямо историята от {hf[8:10]}.{hf[5:7]}.{hf[:4]} (FRED дава ~3 г.)"
+            "label": (f"{part('HY', hy)} · {part('IG', ig)} · към {d[8:10]}.{d[5:7]}; историята на FRED — от {hf[8:10]}.{hf[5:7]}.{hf[:4]}"
                       + (f" · {verdict}" if verdict else "") + " · само информативен, не влиза в режима")}
 
 
@@ -1627,12 +1638,12 @@ def credit_pressure(credit_ind: dict | None, oas_ind: dict | None) -> dict:
     hyg = (credit_ind or {}).get("hyg_10d_pct") if not (credit_ind or {}).get("hide") else None
     hy = (oas_ind or {}).get("hy") or {}
     oas = hy.get("chg_pct") if (oas_ind and not hy.get("hide") and hy.get("chg_pct") is not None) else None
-    out = {"hyg_10d_pct": hyg, "oas_chg_pct": oas, "oas_as_of": hy.get("as_of"), "oas_missing": oas is None, "active": None, "text": ""}
+    out = {"hyg_10d_pct": hyg, "oas_chg_pct": oas, "oas_as_of": hy.get("as_of"), "oas_missing": oas is None, "active": None, "text": "", "oas_span": oas_span(hy)}
     parts = []
     if hyg is not None:
         parts.append(f"HYG за 10 дни {hyg:+.1f}% (праг {config.CREDIT_PRESSURE_HYG_10D_PCT:g}%)")
     if oas is not None:
-        parts.append(f"HY OAS — {oas:.0f}-и перцентил на 20-дневната промяна (праг {config.CREDIT_PRESSURE_OAS_CHG_PCT:.0f}-и)")
+        parts.append(f"HY OAS — {oas:.0f}-и перцентил" + (f" за {oas_span(hy)}" if oas_span(hy) else "") + f" на 20-дневната промяна (праг {config.CREDIT_PRESSURE_OAS_CHG_PCT:.0f}-и)")      # 10.12.2026 (В4)
     else:
         last = hy.get("as_of") or (oas_ind or {}).get("as_of")
         parts.append(f"HY OAS: няма данни" + (f" от {last[8:10]}.{last[5:7]}" if last else "") + " — само по HYG")
@@ -1758,7 +1769,8 @@ def credit_override_status(thermo: dict | None) -> dict | None:
         since = cp.get("oas_missing_since")
         oa = {"ok": None, "text": "HY OAS 20д: няма данни" + (f" от {since[8:10]}.{since[5:7]}" if since else "") + " — само по HYG"}
     else:
-        oa = {"ok": oas >= ox, "text": f"HY OAS 20д ≥ {ox:g}-и перц. — {oas:.0f}-и " + ("✓" if oas >= ox else "✗")}
+        sp_ = cp.get("oas_span") or ""                                                       # 10.12.2026 (В4): „за ~3 г.“
+        oa = {"ok": oas >= ox, "text": f"HY OAS 20д ≥ {ox:g}-и перц.{(' за ' + sp_) if sp_ else ''} — {oas:.0f}-и " + ("✓" if oas >= ox else "✗")}
     pressure = cp.get("active")
     active = bool(held)
     verdict = ("→ override: Defensive" if active else "→ няма override" + (" (скок без натиск)" if spike_now and pressure is False else "")

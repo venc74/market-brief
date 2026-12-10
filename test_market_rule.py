@@ -25,7 +25,7 @@ IND = {i["name"]: i for i in T17["indicators"]}
 print("── 1. РЕАЛНО: кредитният натиск на 17.11 ──")
 cp = th.credit_pressure(IND["IEI/HYG (Credit Spread)"], IND["HY / IG OAS (кредитни спредове)"])
 assert cp["active"] is False and cp["hyg_10d_pct"] == -0.21 and cp["oas_chg_pct"] == 44.2
-assert cp["text"] == "HYG за 10 дни -0.2% (праг -1%); HY OAS — 44-и перцентил на 20-дневната промяна (праг 75-и)"
+assert cp["text"] == "HYG за 10 дни -0.2% (праг -1%); HY OAS — 44-и перцентил за ~3 г. на 20-дневната промяна (праг 75-и)"     # 10.12.2026 (пакет 10.12, В4)
 print(f"  ✓ {cp['text']} → няма натиск")
 
 print("── 2. РЕАЛНО: правилото върху 17.11 — Defensive, с причините ──")
