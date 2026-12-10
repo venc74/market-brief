@@ -283,7 +283,12 @@ def why_here(c: dict | None) -> str:
     stg = (["Stage 2"] if c.get("weinstein_stage") == 2 else []) + (["trend template ✓"] if c.get("trend_template_applied") else [])
     if stg:
         parts.append(", ".join(stg))
-    fund = [f"{lab} {v:+.0f}% г/г" for lab, v in (("EPS", c.get("eps_growth_yoy")), ("приходи", c.get("revenue_growth_yoy"))) if isinstance(v, (int, float))]
+    # 10.12.2026 (пакет 10.12, В6): двете числа за печалбата — с името си. WMG 10.12: „EPS +63% г/г“ тук и „EPS от отчета +8% г/г — под 25%“ в нивото — +63% е
+    # earningsQuarterlyGrowth на Yahoo (нетната печалба на тримесечието г/г), +8% — EPS от отчета (по него е нивото CANSLIM, setup_rules.canslim_tier).
+    rep = (((c.get("earnings") or {}).get("eps_report_yoy")) or {}).get("pct")
+    fund = ([f"{rep:+.0f}% EPS от отчета (по него е нивото CANSLIM)"] if isinstance(rep, (int, float)) else []) \
+        + ([f"{c['eps_growth_yoy']:+.0f}% тримесечна печалба (Yahoo)"] if isinstance(c.get("eps_growth_yoy"), (int, float)) else []) \
+        + ([f"приходи {c['revenue_growth_yoy']:+.0f}% г/г"] if isinstance(c.get("revenue_growth_yoy"), (int, float)) else [])
     if fund:
         parts.append(", ".join(fund))
     sec = c.get("sector")

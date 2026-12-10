@@ -1,0 +1,30 @@
+{
+ "_note": "РЕАЛНО: картата на WMG от Watchlist в брифа на 10.12.2026 (data/2026-12-10.json) — полетата за „Защо е тук“ и нивото. Пакет 10.12, В6.",
+ "card": {
+  "ticker": "WMG",
+  "company": "Warner Music Group Corp.",
+  "sector": "Communication Services",
+  "rs_rating": 79,
+  "rs_status": "near_high",
+  "weinstein_stage": 2,
+  "trend_template_applied": true,
+  "eps_growth_yoy": 63.3,
+  "revenue_growth_yoy": 7.1,
+  "macro_tailwind": true,
+  "pct_below_52w_high": 5.0,
+  "tier": {
+   "tier": "trend",
+   "label": "EPS от отчета +8% г/г — под 25%"
+  },
+  "canslim_tier": null,
+  "earnings": {
+   "eps_report_yoy": {
+    "pct": 7.8,
+    "current": 0.55,
+    "yoy": 0.51,
+    "date": "2026-11-19",
+    "yoy_date": "2025-11-20"
+   }
+  }
+ }
+}

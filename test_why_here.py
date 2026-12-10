@@ -20,9 +20,9 @@ from src import render, ai_brief
 FX = {c["ticker"]: c for c in json.loads((ROOT / "tests" / "fixtures" / "why_here_cards_2026-11-17.json").read_text(encoding="utf-8"))["cards"]}
 
 print("── 1. РЕАЛНО: картите от 17.11 ──")
-assert render.why_here(FX["RGA"]) == ("RS 85 (перцентил в универса) · RS линията на нов връх · Stage 2, trend template ✓ · EPS +80% г/г, приходи +22% г/г · "
+assert render.why_here(FX["RGA"]) == ("RS 85 (перцентил в универса) · RS линията на нов връх · Stage 2, trend template ✓ · +80% тримесечна печалба (Yahoo), приходи +22% г/г · "     # 10.12.2026 (В6): с името
                                       "Финанси — водещ сектор (XLF) · 1.9% под 52-седм. връх"), render.why_here(FX["RGA"])
-assert render.why_here(FX["CSX"]) == ("RS 83 (перцентил в универса) · RS линията близо до върха · Stage 2, trend template ✓ · EPS +52% г/г, приходи +12% г/г · "
+assert render.why_here(FX["CSX"]) == ("RS 83 (перцентил в универса) · RS линията близо до върха · Stage 2, trend template ✓ · +52% тримесечна печалба (Yahoo), приходи +12% г/г · "
                                       "Индустрия (XLI) · 2.9% под 52-седм. връх")
 for t in ("NDAQ", "MET"):
     assert "водещ сектор (XLF)" in render.why_here(FX[t])
