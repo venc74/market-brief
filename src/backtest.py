@@ -2195,6 +2195,25 @@ def live_buystop_by_ticker() -> dict[str, dict]:
         return {}
 
 
+STATUS_LABELS_OTHER = {"deal_closed": "приключила сделка — извън статистиката"}     # 10.12.2026 (пакет 10.12, Б1)
+
+
+def other_statuses(records: list[dict], counted: set) -> list[dict]:
+    """
+    10.12.2026 (пакет 10.12, Б1): записите, които не влизат в нито един брой на реда (чакат / отворени / затворени / не се задействаха / над тавана) — по статус, с тикърите.
+    Buy-stop: „Записани: 30“, а сборът — 29: ROKU 20.10 („deal_closed“ — сделката приключи 09.11, записът е извън статистиката). counted — статусите, които редът брои. Чиста функция.
+    """
+    by: dict = {}
+    for r in records:
+        st = r.get("status")
+        if st in counted or r.get("realized_r") is not None:
+            continue
+        g = by.setdefault(st, {"status": st, "label": STATUS_LABELS_OTHER.get(st, f"статус „{st}“"), "n": 0, "tickers": []})
+        g["n"] += 1
+        g["tickers"].append(f"{r.get('ticker')} {str(r.get('entry_date') or '')[8:10]}.{str(r.get('entry_date') or '')[5:7]}")
+    return sorted(by.values(), key=lambda g: -g["n"])
+
+
 def get_buystop_summary() -> dict:
     """
     Пакет 1б: обобщение на ОТДЕЛНАТА книга "buystop" (Watchlist buy-stop кандидати) — не е препоръка и не е позиция. Чисто локално четене
@@ -2268,6 +2287,7 @@ def get_buystop_summary() -> dict:
         "enabled": True, "records": len(records),
         "pending": by_status.get("pending", 0), "open": by_status.get("open", 0) + by_status.get("trailing", 0),
         "closed": len(closed), "triggered": len(triggered), "not_triggered": not_triggered, "skipped": skipped,
+        "other": other_statuses(records, {"pending", "open", "trailing", "not_triggered", "skipped_extended", "invalid_risk"}),     # 10.12.2026 (Б1): сборът = „Записани“
         "also_action": sum(1 for r in records if _also_action(r)),
         "not_triggered_pct": round(100 * not_triggered / window_done, 1) if window_done else None,
         "avg_realized_r": round(sum(rs) / len(rs), 2) if rs else None,

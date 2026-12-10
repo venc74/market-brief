@@ -1592,7 +1592,7 @@
     {% else %}
     <b>Записани: {{ bs.records }}</b> · чакат buy-stop {{ bs.pending }} · отворени {{ bs.open }} · затворени {{ bs.closed }}
     · не се задействаха {{ bs.not_triggered }}{% if bs.not_triggered_pct is not none %} ({{ bs.not_triggered_pct }}% от приключилите прозорци){% endif %}{% if bs.skipped %}
-    · над тавана за вход {{ bs.skipped }}{% endif %}{% if bs.also_action %} · и в Action: {{ bs.also_action }}{% endif %}<br>
+    · над тавана за вход {{ bs.skipped }}{% endif %}{% for o in bs.other or [] %} · {{ o.label }} {{ o.n }} ({{ o.tickers|join(", ") }}){% endfor %}{% if bs.also_action %} · и в Action: {{ bs.also_action }}{% endif %}<br>
     {% if bs.needs_review %}<span style="color:var(--yellow)">⚠ {{ bs.needs_review }} запис(а) с отделяне след входа — не се коригират като сплит, нужен е ръчен преглед.</span><br>{% endif %}
     {% if bs.closed %}Затворени: {{ bs.closed }} · среден R: {{ "%+.2f"|format(bs.avg_realized_r) }}<br>{% endif %}
     {% if bs.stats_visible %}
