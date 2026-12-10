@@ -787,14 +787,19 @@ def qm_position_note(pos: dict | None) -> str | None:
             + " не е нов вход — книгата не прави втори запис, докато този е отворен")
 
 
-def novelty_tile(screener: str, c: dict) -> dict:
+def _tile_name(c: dict, name_map: dict | None, limit: int) -> str:
+    """10.12.2026 (пакет 10.12, В1): името в „Нови днес“ — short_name (картата, иначе brief["names"]); „BMRN · BMRN“ (QM картата носи company = тикъра) → „BMRN · BioMarin Pharmaceutical“."""
+    return short_name(c.get("ticker"), c.get("company") or c.get("name"), name_map, limit)
+
+
+def novelty_tile(screener: str, c: dict, name_map: dict | None = None) -> dict:
     """
     20.11.2026 (пакет 20.11, т. 2): еднаквата плочка „Нови днес“ — тикър · име · скрийнър · ниво / аларма · стоп · цел · разстояние · „Защо е тук“ · отчет ⚠ · ниво (CANSLIM / Тренд
     без ръст); стар с нов статус — етикет „от ДД.ММ — днес …“. Полетата — от картата на скрийнъра. Чиста функция.
     """
     from src import novelty
     nv = c.get("novelty") or {}
-    t = {"ticker": c.get("ticker"), "name": names.display_name(c.get("company") or c.get("name"), 32) if (c.get("company") or c.get("name")) else "",
+    t = {"ticker": c.get("ticker"), "name": _tile_name(c, name_map, 32),
          "screener": novelty.LABELS.get(screener, screener), "label": nv.get("label"), "status": nv.get("status"),
          "earnings": (c.get("earnings_gate") or {}).get("text") if (c.get("earnings_gate") or {}).get("soon") else None, "tier": _tier_label(c), "levels": c.get("levels")}
     if screener == "canslim":
@@ -833,7 +838,7 @@ def novelty_tile(screener: str, c: dict) -> dict:
     return t
 
 
-def novelty_row(screener: str, c: dict, today: str) -> dict:
+def novelty_row(screener: str, c: dict, today: str, name_map: dict | None = None) -> dict:
     """Компактният ред „Още валидни“: тикър · име · предложен ДД.ММ · валиден до · разстояние до входа."""
     from src import sessions
     nv = c.get("novelty") or {}
@@ -858,7 +863,7 @@ def novelty_row(screener: str, c: dict, today: str) -> dict:
     if pos:                                                                      # 04.12.2026 (Б6): LIVN 02.12 — „+1.4% до нивото“ на ред „в позиция“
         dist_txt = (f"в позиция от {pos['date']}" + (f" @ {_f(pos['price'])}" if pos["price"] else "")
                     + (f" · {pos['pnl_pct']:+.1f}% от входа" if pos["pnl_pct"] is not None else "") + " · новото ниво не е вход")
-    return {"ticker": c.get("ticker"), "name": names.display_name(c.get("company") or c.get("name"), 28) if (c.get("company") or c.get("name")) else "",
+    return {"ticker": c.get("ticker"), "name": _tile_name(c, name_map, 28),
             "since": f"{fs[8:10]}.{fs[5:7]}" if fs else "", "valid": f"{vt[8:10]}.{vt[5:7]}" if vt else "—",
             "dist": dist_txt, "status": nv.get("status"),
             "earnings": (c.get("earnings_gate") or {}).get("text") if (c.get("earnings_gate") or {}).get("soon") else None}
@@ -978,9 +983,10 @@ def novelty_ctx(brief: dict) -> dict | None:
     for s in novelty.SCREENERS:
         n = nov.get(s) or {}
         by = {c.get("ticker"): c for c in cards[s] if c.get("novelty")}
-        out[s] = {"label": novelty.LABELS[s], "tiles": [{**novelty_tile(s, by[t]), "cash": cash_block(brief)} for t in n.get("new") or [] if t in by],
+        nm = brief.get("names") or {}                                                                # 10.12.2026 (В1): името и за картите без company
+        out[s] = {"label": novelty.LABELS[s], "tiles": [{**novelty_tile(s, by[t], nm), "cash": cash_block(brief)} for t in n.get("new") or [] if t in by],
                   "market_gap": (market_gap_day(brief) or {}).get("text"),                       # 23.11.2026 (т. 4): новите сигнали от ден на пазарен гап
-                  "old": [novelty_row(s, by[t], today) for t in n.get("old") or [] if t in by], "dropped": n.get("dropped") or [],
+                  "old": [novelty_row(s, by[t], today, nm) for t in n.get("old") or [] if t in by], "dropped": n.get("dropped") or [],
                   "dropped_why": dropped_reasons(s, n.get("dropped") or [], brief)}                # 04.12.2026 (А5): с причината
     return out
 

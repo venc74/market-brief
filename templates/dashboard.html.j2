@@ -1106,7 +1106,7 @@
   <div class="cs-sub">Нови днес · {{ nb.label }} · {{ nb.tiles|length }}</div>
   {% if nb.market_gap %}<div class="small" style="font-size:12px;color:var(--yellow);margin:0 0 6px">⚠ {{ nb.market_gap }} — новите сигнали от днес може да са пазарният ход, не сетъпът</div>{% endif %}
   {% if nb.tiles %}<div class="nov-grid">{% for t in nb.tiles %}<div class="nov-tile">
-    <div><b>{{ t.ticker }}</b>{% if t.name %} · {{ t.name }}{% endif %} <span class="wt-mark">{{ t.screener }}</span>{% if t.tier %} <span class="wt-mark" style="{{ 'color:var(--yellow)' if t.tier == 'Тренд без ръст' else '' }}">ниво: {{ t.tier }}</span>{% endif %}</div>
+    <div><b>{{ t.ticker }}</b>{% if t.name %} · {{ t.name }}{% endif %} · <span class="wt-mark">{{ t.screener }}</span>{% if t.tier %} <span class="wt-mark" style="{{ 'color:var(--yellow)' if t.tier == 'Тренд без ръст' else '' }}">ниво: {{ t.tier }}</span>{% endif %}</div>
     <div class="nov-label">{{ t.label }}{% if t.status and t.label == 'нов днес' %} · {{ t.status }}{% endif %}</div>
     {% if t.cash %}<div class="earn-warn">⚠ {{ t.cash }}</div>{% endif %}
     <div class="kv"><span>Ниво / аларма</span><b>{{ t.level or "—" }}</b></div>
