@@ -16,6 +16,7 @@ https://qullamaggie.com/my-3-timeless-setups-that-have-made-me-tens-of-millions/
 from __future__ import annotations
 import datetime as dt
 import json
+import math
 import re
 import statistics
 import xml.etree.ElementTree as ET
@@ -98,8 +99,48 @@ def gap_prices(df: pd.DataFrame | None, session: str, prev_close: float, gap_pct
     return len({round(float(v), 4) for col in ("Open", "High", "Low", "Close") if col in zone for v in zone[col].dropna()})
 
 
-def scan_after_hours(frames5: dict[str, pd.DataFrame], gap_pct: float | None = None, min_bars: int | None = None) -> tuple[list[dict], dict]:
-    """Гаповете нагоре ≥ gap_pct от after-hours (последната сесия с post-market данни в повечето тикъри). Връща (редове по гап, diag)."""
+def split_factor(ratio) -> float | None:
+    """10.12.2026 (пакет 10.12, А5): „3:1“ → 3.0 (новите акции за една стара), „1:4“ → 0.25 (обратен сплит); иначе None. Чиста функция."""
+    try:
+        a, b = (float(x) for x in str(ratio).split(":"))
+        return a / b if a > 0 and b > 0 and a != b else None
+    except (ValueError, TypeError):
+        return None
+
+
+def split_for(ticker: str, session: str, splits: list[dict] | None) -> dict | None:
+    """10.12.2026 (А5): сплитът на тикъра с дата (първият ден по новата цена) след сесията и до деня на гапа (следващата сесия) — от календара на сплитовете (splits_calendar). Чиста функция."""
+    try:
+        s = dt.date.fromisoformat(session)
+        nxt = next_session(s)
+    except (TypeError, ValueError):
+        return None
+    for sp in splits or []:
+        try:
+            if sp.get("ticker") == ticker and s < dt.date.fromisoformat(str(sp.get("date"))[:10]) <= nxt and split_factor(sp.get("ratio")):
+                return sp
+        except (TypeError, ValueError):
+            continue
+    return None
+
+
+def split_basis(ah_price: float, ref_close: float, factor: float) -> float:
+    """
+    10.12.2026 (А5): after-hours цената в основата на затварянето. SITM 04.12 (сплит 3:1 на 07.12): редовните 5-мин. бари и дневното затваряне на Yahoo — вече след корекцията
+    ($141.42 = $424.25 / 3), а after-hours баровете — не ($415.00) → „+193.5%“. Отношението е по-близо до фактора, отколкото до 1 → цената се дели на фактора; иначе — същата. Чиста функция.
+    """
+    if not (ah_price and ref_close and factor) or ah_price <= 0 or ref_close <= 0:
+        return ah_price
+    r = math.log(ah_price / ref_close)
+    return ah_price / factor if abs(r - math.log(factor)) < abs(r) else ah_price
+
+
+def scan_after_hours(frames5: dict[str, pd.DataFrame], gap_pct: float | None = None, min_bars: int | None = None, splits: list[dict] | None = None) -> tuple[list[dict], dict]:
+    """
+    Гаповете нагоре ≥ gap_pct от after-hours (последната сесия с post-market данни в повечето тикъри). Връща (редове по гап, diag).
+    10.12.2026 (пакет 10.12, А5): сплит между сесията и деня на гапа (splits — календарът на сплитовете) → after-hours цената в основата на затварянето (split_basis); редът носи
+    "split" ({ratio, date, ah_price_raw}); гапът, изчезнал след корекцията, е в diag["split_adjusted"] (казва се, не изчезва тихо).
+    """
     gap_pct = config.QM_EP_GAP_PCT if gap_pct is None else gap_pct
     min_bars = config.QM_EP_MIN_AH_BARS if min_bars is None else min_bars
     ext = {t: e for t, df in frames5.items() if (e := extract_ah(df))}
@@ -107,9 +148,23 @@ def scan_after_hours(frames5: dict[str, pd.DataFrame], gap_pct: float | None = N
     sessions = [e["session"] for e in ext.values()]
     session = max(set(sessions), key=sessions.count) if sessions else None                      # сесията, която е най-често (изключва стари/спрели тикъри)
     rows = []
+    split_adj: list[dict] = []
     for t, e in ext.items():
         if e["session"] != session or e["ah_bars"] < min_bars:
             continue
+        sp = split_for(t, e["session"], splits)
+        if sp:                                                                             # 10.12.2026 (А5): SITM 04.12 — „+193.5%“ от сплита 3:1
+            f = split_factor(sp["ratio"])
+            px = split_basis(e["ah_price"], e["prev_close"], f)
+            e = {**e, "split": {"ratio": sp["ratio"], "date": str(sp["date"])[:10], "ah_price_raw": e["ah_price"], "factor": f}}
+            if px != e["ah_price"]:
+                raw_g = (e["ah_price"] / e["prev_close"] - 1) * 100
+                e.update(ah_price=px, ah_high=e["ah_high"] / f, ah_low=e["ah_low"] / f)
+                g_adj = (px / e["prev_close"] - 1) * 100
+                if g_adj < gap_pct:
+                    split_adj.append({"ticker": t, "raw_gap_pct": round(raw_g, 1), "gap_pct": round(g_adj, 1), "ratio": sp["ratio"], "date": str(sp["date"])[:10],
+                                      "ah_price_raw": e["split"]["ah_price_raw"], "ah_price": round(px, 2), "prev_close": round(e["prev_close"], 2)})
+                    continue
         g = (e["ah_price"] / e["prev_close"] - 1) * 100
         if g >= gap_pct:
             n_px = gap_prices(frames5.get(t), e["session"], e["prev_close"], gap_pct)      # 04.12.2026 (А3): една котировка, повторена — не е гап
@@ -120,7 +175,10 @@ def scan_after_hours(frames5: dict[str, pd.DataFrame], gap_pct: float | None = N
     rows.sort(key=lambda r: -r["gap_pct"])
     if phantom:
         print(f"[qm_ep] фантомни after-hours гапове (< {config.QM_EP_AH_MIN_PRICES} различни цени в зоната): {phantom}")
+    if split_adj:
+        print(f"[qm_ep] гапове от сплит (after-hours цената — преди сплита): {split_adj}")
     return rows, {"session": session, "tickers_with_ah": len(ext), "in_session": sessions.count(session) if session else 0, "gappers": len(rows), "phantom": phantom,
+                  "split_adjusted": split_adj,
                   "zero_volume_share": round(float(np.mean([not e["ah_volume"] for e in ext.values()])), 2) if ext else None}
 
 
@@ -189,6 +247,11 @@ def enrich_gappers(rows: list[dict], daily: dict[str, pd.DataFrame]) -> list[dic
                 i = pos
                 official = float(c[i])
                 e["prev_close"] = official
+                if r.get("split"):                                                         # 10.12.2026 (А5): основата спрямо официалното затваряне
+                    sp = r["split"]
+                    px = split_basis(sp["ah_price_raw"], official, sp["factor"])
+                    e.update(ah_price=px, ah_high=r["ah_high"] * px / r["ah_price"], ah_low=r["ah_low"] * px / r["ah_price"])
+                    r = {**r, "ah_price": px}
                 e["gap_pct"] = (r["ah_price"] / official - 1) * 100
                 e["ret63_pct"] = float((c[i] / c[i - 63] - 1) * 100)
                 n_adr = trade_levels.ADR_BARS
@@ -560,13 +623,21 @@ def next_session(d: dt.date) -> dt.date:
 PHANTOM_AH = {("RVTY", "2026-11-27"): "2 бара след затварянето (14:10, 14:15 Ню Йорк) с една цена $181.2635 и нулев обем; отвори +0.79%"}
 
 
+# 10.12.2026 (пакет 10.12, А5): записите, изкривени от сплит (after-hours цената — преди сплита, затварянето — след) — белег "split_artifact", извън статистиката
+SPLIT_AH = {("SITM", "2026-12-04"): "сплит 3:1 на 07.12 — after-hours цената $415.00 е преди сплита, затварянето $141.42 — след; в една основа $138.33, −2.2% (не е гап)"}
+
+
 def mark_phantoms(log: dict) -> int:
-    """Белегът "phantom" върху известните фантомни записи (PHANTOM_AH). Идемпотентно. → колко са отбелязани сега."""
+    """Белегът "phantom" върху известните фантомни записи (PHANTOM_AH) и (10.12.2026, А5) "split_artifact" върху SPLIT_AH. Идемпотентно. → колко са отбелязани сега."""
     n = 0
     for e in log.get("entries") or []:
         why = PHANTOM_AH.get((e.get("ticker"), e.get("session")))
         if why and not e.get("phantom"):
             e["phantom"] = {"why": why, "marked": "2026-12-04"}
+            n += 1
+        why = SPLIT_AH.get((e.get("ticker"), e.get("session")))
+        if why and not e.get("split_artifact"):
+            e["split_artifact"] = {"why": why, "marked": "2026-12-10"}
             n += 1
     return n
 
@@ -607,18 +678,76 @@ def add_entries(log: dict, rows: list[dict], brief_date: str) -> int:
                                "gap_session": next_session(dt.date.fromisoformat(r["session"])).isoformat(), "prev_close": round(r["prev_close"], 4),
                                "ah_price": round(r["ah_price"], 4), "ah_gap_pct": round(r["gap_pct"], 2), "ah_bars": r["ah_bars"], "ah_volume": r["ah_volume"],
                                "neglect": r.get("neglect"), "ret63_pct": None if r.get("ret63_pct") is None else round(r["ret63_pct"], 1),
-                               "open_gap_pct": None, "close_pct": None, "high_pct": None, "resolved_on": None})
+                               "open_gap_pct": None, "close_pct": None, "high_pct": None, "resolved_on": None,
+                               **({"split": {k: r["split"][k] for k in ("ratio", "date", "ah_price_raw")}} if r.get("split") else {})})      # 10.12.2026 (А5)
         n += 1
     return n
 
 
+R_OPEN_SESSIONS = 5                                                # 10.12.2026 (пакет 10.12, А5): R след 5 сесии от входа на отварянето
+R_OPEN_MAX_AGE_DAYS = 60                                           # до колко дни след гапа се допълва R (и назад — за записите отпреди)
+
+
+def r_after_open(d: pd.DataFrame | None, gap_session: str, stop_adr: float | None = None, sessions_n: int = R_OPEN_SESSIONS) -> dict | None:
+    """
+    10.12.2026 (пакет 10.12, А5): резултатът в R след отварянето — „83% държат“ мери само дали гапът оцелява до отварянето. Вход = Open на деня на гапа, стоп = вход × (1 − stop_adr × ADR20 %)
+    (ADR20 — 20-те сесии преди гапа, trade_levels; като максималния стоп на картата), 1R = вход − стоп. Ден 1: Low ≤ стоп → −1R (консервативно — редът в деня не се знае), иначе
+    (Close − вход) / 1R. 5 сесии: първият ден с Low ≤ стоп → −1R, иначе по Close на 5-ата сесия; още няма 5 сесии → r5 None. Без 20 бара преди гапа → None. Чиста функция.
+    """
+    stop_adr = config.QM_EP_STOP_ADR if stop_adr is None else stop_adr
+    if d is None or d.empty:
+        return None
+    ts = pd.Timestamp(gap_session)
+    if ts not in d.index:
+        return None
+    pos = int(d.index.get_loc(ts))
+    n_adr = trade_levels.ADR_BARS
+    if pos < n_adr:
+        return None
+    o, h, l, c = (d[k].to_numpy(dtype=float) for k in ("Open", "High", "Low", "Close"))
+    adr = trade_levels.adr_window(h[pos - n_adr:pos], l[pos - n_adr:pos])
+    if not adr or not o[pos] or o[pos] <= 0:
+        return None
+    entry = float(o[pos])
+    stop = entry * (1 - stop_adr * adr / 100)
+    risk = entry - stop
+    if risk <= 0:
+        return None
+    r = lambda px: round(float((px - entry) / risk), 2)
+    r1 = -1.0 if l[pos] <= stop else r(c[pos])
+    r5, r5_day, stopped = None, None, None
+    for k in range(sessions_n):
+        i = pos + k
+        if i >= len(d):
+            break
+        if l[i] <= stop:
+            r5, r5_day, stopped = -1.0, k + 1, True
+            break
+        if k == sessions_n - 1:
+            r5, r5_day, stopped = r(c[i]), sessions_n, False
+    return {"entry": round(entry, 4), "stop": round(stop, 4), "adr": round(float(adr), 2), "r1": r1, "r5": r5, "r5_day": r5_day, "stopped": stopped}
+
+
 def resolve_entries(log: dict, today: dt.date, daily_fetch=None) -> int:
-    """Попълва реалния гап на отварянето (Open на gap_session спрямо затварянето на сесията), деня (close %, high %) за записите, чиято gap_session вече е минала. Връща броя разрешени."""
+    """
+    Попълва реалния гап на отварянето (Open на gap_session спрямо затварянето на сесията), деня (close %, high %) за записите, чиято gap_session вече е минала. Връща броя разрешени.
+    10.12.2026 (пакет 10.12, А5): и "r_open" (r_after_open) — в същото теглене; записите без R (и отпреди) или с още непълни 5 сесии — до R_OPEN_MAX_AGE_DAYS след гапа.
+    """
     daily_fetch = daily_fetch or fetch_daily
     todo = [e for e in log["entries"] if e.get("open_gap_pct") is None and dt.date.fromisoformat(e["gap_session"]) < today]
-    if not todo:
+    r_todo = [e for e in log["entries"] if e.get("open_gap_pct") is not None and (e.get("r_open") is None or e["r_open"].get("r5") is None)
+              and dt.date.fromisoformat(e["gap_session"]) >= today - dt.timedelta(days=R_OPEN_MAX_AGE_DAYS) and not e.get("r_open_na")]
+    if not todo and not r_todo:
         return 0
-    daily = daily_fetch(sorted({e["ticker"] for e in todo}))
+    daily = daily_fetch(sorted({e["ticker"] for e in todo + r_todo}))
+    for e in r_todo:                                                                   # 10.12.2026 (А5)
+        try:
+            ro = r_after_open(daily.get(e["ticker"]), e["gap_session"])
+        except Exception as ex:
+            print(f"[qm_ep] R след отварянето {e['ticker']}: {type(ex).__name__}: {ex}")
+            ro = None
+        if ro:
+            e["r_open"] = ro
     n = 0
     for e in todo:
         d = daily.get(e["ticker"])
@@ -631,8 +760,25 @@ def resolve_entries(log: dict, today: dt.date, daily_fetch=None) -> int:
         pc = e["prev_close"]
         e.update(open_gap_pct=round((float(row["Open"]) / pc - 1) * 100, 2), close_pct=round((float(row["Close"]) / pc - 1) * 100, 2),
                  high_pct=round((float(row["High"]) / pc - 1) * 100, 2), resolved_on=today.isoformat())
+        try:                                                                           # 10.12.2026 (А5): R след отварянето — от същите бари
+            ro = r_after_open(d, e["gap_session"])
+            if ro:
+                e["r_open"] = ro
+        except Exception as ex:
+            print(f"[qm_ep] R след отварянето {e['ticker']}: {type(ex).__name__}: {ex}")
         n += 1
     return n
+
+
+def r_stats(entries: list[dict]) -> dict:
+    """10.12.2026 (А5): R след отварянето за реда на дневника — ден 1 и 5 сесии: N, средно, медиана, дял на печелившите, спрени. Чиста функция."""
+    out = {}
+    for k in ("r1", "r5"):
+        xs = [e["r_open"][k] for e in entries if isinstance(e.get("r_open"), dict) and e["r_open"].get(k) is not None]
+        xs = [float(x) for x in xs]
+        out[k] = ({"n": len(xs), "avg": round(sum(xs) / len(xs), 2), "median": round(statistics.median(xs), 2), "win_pct": round(100 * sum(1 for x in xs if x > 0) / len(xs)),
+                   "stopped": sum(1 for x in xs if x <= -1.0)} if xs else {"n": 0})
+    return out
 
 
 def preopen_gaps(today: dt.date, folder=None, max_days: int = 30) -> list[dict]:
@@ -713,15 +859,17 @@ def summarize_journal(entries: list[dict], gap_days: set | None = None) -> dict:
     (log.yesterday, log.yesterday_pm, summarize_log, summarize_preopen). Чиста функция.
     """
     gd = set(gap_days or ())
-    res = [e for e in entries or [] if e.get("open_gap_pct") is not None and not e.get("phantom")]          # 04.12.2026 (А3): без фантомните
+    res = [e for e in entries or [] if e.get("open_gap_pct") is not None and not e.get("phantom") and not e.get("split_artifact")]   # 04.12.2026 (А3): без фантомните; 10.12 (А5): и сплита
     out_gap = [e for e in res if e.get("gap_session") in gd]
     keep = [e for e in res if e.get("gap_session") not in gd]
     out = {"n": len(keep), "excluded": len(out_gap), "excluded_days": sorted({e["gap_session"] for e in out_gap}),
            "since": min((e.get("gap_session") for e in keep if e.get("gap_session")), default=None), "held_pct": None, "median_open_gap_pct": None,
-           "phantom": [{"ticker": e.get("ticker"), "session": e.get("session")} for e in entries or [] if e.get("phantom")]}          # 04.12.2026 (А3): за реда — кои са извън
+           "phantom": [{"ticker": e.get("ticker"), "session": e.get("session")} for e in entries or [] if e.get("phantom")],          # 04.12.2026 (А3): за реда — кои са извън
+           "split": [{"ticker": e.get("ticker"), "session": e.get("session"), "why": e["split_artifact"].get("why")} for e in entries or [] if e.get("split_artifact")]}   # 10.12.2026 (А5)
     if keep:
         out.update(held_pct=round(100 * sum(1 for e in keep if e["open_gap_pct"] >= config.QM_EP_GAP_PCT) / len(keep), 0),
                    median_open_gap_pct=round(statistics.median(e["open_gap_pct"] for e in keep), 2))
+    out["r_open"] = {**r_stats(keep), "stop_adr": config.QM_EP_STOP_ADR, "sessions": R_OPEN_SESSIONS}            # 10.12.2026 (пакет 10.12, А5): R след отварянето
     return out
 
 
@@ -730,7 +878,7 @@ def summarize_log(entries: list[dict]) -> dict:
     AH гап срещу реалния гап на отварянето: колко са разрешени, колко отварят ≥ прага, медианно разминаване, корелация.
     12.11.2026 (т. 2): само записите с after-hours гап — гаповете само от 15:05 (source "preopen") са в summarize_preopen.
     """
-    entries = [e for e in entries if e.get("ah_gap_pct") is not None and not e.get("phantom")]          # 04.12.2026 (А3): без фантомните
+    entries = [e for e in entries if e.get("ah_gap_pct") is not None and not e.get("phantom") and not e.get("split_artifact")]   # 04.12.2026 (А3): без фантомните; 10.12 (А5): и сплита
     res = [e for e in entries if e.get("open_gap_pct") is not None]
     out = {"entries": len(entries), "resolved": len(res), "held_at_open": None, "held_share_pct": None, "median_diff_pp": None, "corr": None, "median_open_gap_pct": None}
     if not res:
@@ -772,7 +920,7 @@ def sector_bounce(tickers: list[str], industry: dict | None = None) -> list[dict
 
 
 def run(universe: list[str], today: dt.date | None = None, *, fetch_5m_fn=None, fetch_daily_fn=None, headlines_fn=None, ai_call=None, name_lookup=None, log_path=None, filings_fn=None,
-        preopen_dir=None, gap_days_fn=None) -> dict:
+        preopen_dir=None, gap_days_fn=None, splits: list[dict] | None = None) -> dict:
     """
     След затваряне → гапове ≥ 10% → (нейният) ръст за 3 месеца, ADR, максимален стоп → заглавия + AI класификация на катализатора за показаните → дневник. Връща
     {"ok", "session", "rows" (показаните — "пренебрегнати", най-много QM_EP_MAX_ROWS), "not_neglected" (останалите гапове ≥ 10%), "diag", "log" (обобщение), "notes"}. Не вдига.
@@ -781,7 +929,7 @@ def run(universe: list[str], today: dt.date | None = None, *, fetch_5m_fn=None, 
     out = {"ok": False, "session": None, "rows": [], "not_neglected": [], "diag": {}, "log": {}, "notes": []}
     try:
         f5, st = (fetch_5m_fn or fetch_5m)(universe)
-        gappers, diag = scan_after_hours(f5)
+        gappers, diag = scan_after_hours(f5, splits=splits)                             # 10.12.2026 (А5): сплитът между сесията и гапа
         diag.update(st)
         out.update(session=diag.get("session"), diag=diag, ok=bool(f5) and st.get("batches_failed", 0) < max(1, st.get("batches", 1)))
         daily = (fetch_daily_fn or fetch_daily)([g["ticker"] for g in gappers]) if gappers else {}

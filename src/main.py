@@ -792,7 +792,7 @@ def run() -> dict:
     qm_by_ticker = {r["ticker"]: r for r in qm_rows}
     attach_qm_markers(action + watchlist, qm_by_ticker)             # QM✓ върху нашите карти, ако са и кандидати за пробив
     # EP наблюдение (САМО информация, без Track Record): after-hours гапове ≥ 10% при "пренебрегване"; AI само класифицира катализатора от заглавията; дневник на AH гап срещу реалния гап
-    qm_ep_out = steps.step("qm_ep", lambda: qm_ep.run(qm_universe, name_lookup=lambda t: ai_brief._verified_company_name(t)["name"]), fallback=qm_ep_out,
+    qm_ep_out = steps.step("qm_ep", lambda: qm_ep.run(qm_universe, name_lookup=lambda t: ai_brief._verified_company_name(t)["name"], splits=splits_month), fallback=qm_ep_out,
                            enabled=bool(config.ENABLE_QM_EP and qm_universe), source="qm_ep",
                            on_fail=lambda e: {"ok": False, "notes": [f"{type(e).__name__}: {e}"], "rows": []},
                            partial=lambda v: (f"{(v.get('diag') or {})['batches_failed']} партиди не се изтеглиха", {}) if (v.get("diag") or {}).get("batches_failed") else None,
