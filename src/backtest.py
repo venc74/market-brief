@@ -1122,11 +1122,46 @@ def gw_breakout_volume(signal_date: str | None, volume) -> float | None:
         return None
 
 
+GW_BETA_SESSIONS = 60                                             # 10.12.2026 (пакет 10.12, Б4): бета спрямо SPY — дневните доходности за 60 сесии преди сигнала
+GW_BETA_MIN_RETURNS = 40
+GW_BETA_FETCH_DAYS = 100                                          # календарни дни преди сигнала в тегленето за записите без бета
+
+
+def beta_vs_spy(close, spy_close, signal_date: str, n: int = GW_BETA_SESSIONS) -> float | None:
+    """
+    10.12.2026 (пакет 10.12, Б4): бета на акцията спрямо SPY — cov / var на дневните доходности (Close) за n сесии ПРЕДИ сигналния ден (без него — пробивът не влиза);
+    под GW_BETA_MIN_RETURNS общи доходности → None. Чиста функция.
+    """
+    try:
+        a = pd.Series(close).dropna()
+        b = pd.Series(spy_close).dropna()
+        for x in (a, b):
+            ix = pd.DatetimeIndex(x.index)
+            x.index = ix.tz_localize(None) if ix.tz is not None else ix
+        cut = pd.Timestamp(str(signal_date)[:10])
+        df = pd.DataFrame({"a": a[a.index < cut], "b": b[b.index < cut]}).dropna().iloc[-(n + 1):]
+        r = df.pct_change().dropna()
+        if len(r) < GW_BETA_MIN_RETURNS or float(r["b"].var()) <= 0:
+            return None
+        return round(float(r["a"].cov(r["b"]) / r["b"].var()), 2)
+    except Exception:
+        return None
+
+
+def beta_alpha(x: dict | None, beta: float | None, exec_: bool = True) -> float | None:
+    """10.12.2026 (Б4): алфата на срок, коригирана с бета — доходност − β × SPY за същите дати (exec или literal). Чиста функция."""
+    if not x or beta is None:
+        return None
+    ret, spy = (x.get("ret_exec"), x.get("spy_exec")) if exec_ else (x.get("ret"), x.get("spy"))
+    return None if ret is None or spy is None else round(ret - beta * spy, 2)
+
+
 def _gw_needs_backfill(rec: dict) -> bool:
-    """03.11.2026 (т. 15, 5–6): запис от книгите тип Уиш без обема на пробива или с минал срок без exec доходността (записите отпреди 03.11) — попълва се веднъж от тегленето на резолюцията."""
+    """03.11.2026 (т. 15, 5–6): запис от книгите тип Уиш без обема на пробива или с минал срок без exec доходността (записите отпреди 03.11) — попълва се веднъж от тегленето на резолюцията.
+    10.12.2026 (Б4): и без бета ("beta" липсва — веднъж; None е отговор)."""
     if rec.get("category") not in GW_CATEGORIES or not rec.get("signal_date"):
         return False
-    return "breakout_volume_ratio" not in rec or any("ret_exec" not in (x or {}) for x in (rec.get("horizons") or {}).values())
+    return "breakout_volume_ratio" not in rec or any("ret_exec" not in (x or {}) for x in (rec.get("horizons") or {}).values()) or "beta" not in rec
 
 
 def label_of(rec: dict) -> str | None:
@@ -1884,6 +1919,9 @@ def _resolve_open_positions(tracker: dict, today: dt.date | None = None) -> None
     earliest = (dt.date.fromisoformat(min([rec["entry_date"] for _, rec in live_items] + [r["fill_date"] for _, r in vol_backfill] + [r["entry_date"] for _, r in qm_backfill]
                                           + [r["signal_date"] for _, r in gw_backfill]))
                 - dt.timedelta(days=max(30, ENTRY_VOLUME_LOOKBACK_DAYS))).isoformat()
+    beta_due = [r["signal_date"] for _, r in gw_backfill if "beta" not in r]                       # 10.12.2026 (Б4): 60 сесии преди сигнала за бетата
+    if beta_due:
+        earliest = min(earliest, (dt.date.fromisoformat(min(beta_due)) - dt.timedelta(days=GW_BETA_FETCH_DAYS)).isoformat())
     # т.8: SPY за сравнението със v2 позициите — във ВСЕКИ случай в същия batch (нула втори fetch)
     dl = tickers + (["SPY"] if "SPY" not in tickers and any(r.get("method") == "v2" for _, r in live_items) else [])
     try:
@@ -1984,6 +2022,8 @@ def _resolve_open_positions(tracker: dict, today: dt.date | None = None) -> None
     # 03.11.2026 (разходката, т. 15, 5–6): книгите тип Уиш — обемът на пробива (None, ако Yahoo няма обем за деня) и exec доходността на срок
     for _, rec in gw_backfill:
         t = rec["ticker"]
+        if "beta" not in rec and closes is not None and t in getattr(closes, "columns", []) and spy_bars is not None:      # 10.12.2026 (Б4)
+            rec["beta"] = beta_vs_spy(closes[t], spy_bars["Close"], rec["signal_date"])
         if volumes is not None and t in getattr(volumes, "columns", []) and "breakout_volume_ratio" not in rec:
             rec["breakout_volume_ratio"] = gw_breakout_volume(rec["signal_date"], volumes[t])
         if rec.get("horizons") and opens is not None and t in getattr(opens, "columns", []) and t in getattr(closes, "columns", []) and not rec.get("needs_manual_review"):
@@ -2669,6 +2709,9 @@ def get_glb_wish_summary(category: str = CATEGORY_GLB_WISH) -> dict:
             out[str(h)] = {"n": len(xs), "avg_ret": avg([x["ret"] for x in xs]), "avg_spy": avg(sp), "avg_alpha": avg(al),
                            "n_exec": len(xe), "avg_ret_exec": avg([x["ret_exec"] for x in xe]), "avg_spy_exec": avg([x["spy_exec"] for x in xe if x.get("spy_exec") is not None]),
                            "avg_alpha_exec": avg([x["alpha_exec"] for x in xe if x.get("alpha_exec") is not None])}
+            ab = [a for a in (beta_alpha((r.get("horizons") or {}).get(str(h)), r.get("beta")) for r in group) if a is not None]     # 10.12.2026 (Б4): алфа с бета
+            bs_ = [r["beta"] for r in group if r.get("beta") is not None and beta_alpha((r.get("horizons") or {}).get(str(h)), r.get("beta")) is not None]
+            out[str(h)].update(n_beta=len(ab), avg_alpha_beta_exec=avg(ab), avg_beta=avg(bs_))
         return out
 
     # 23.11.2026 (пакет 23.11, т. 9): срокове и сравнението по тип / режим — без записите от сделки (цел на придобиване: цената следва офертата — CART на 23.11 беше единственият с 20 сесии)
