@@ -50,7 +50,8 @@ print("── 2. 01.12, 09:05: ISM и JOLTS са в 10:00 — само „пре
 asked.clear()
 r1 = ea.collect(D01, "09:05", morning("2026-12-01"), calendar_fn=lambda d: nasdaq("2026-12-01"), bls_fn=lambda s: asked.append(s))
 assert r1["released"] == [] and asked == []
-assert ea.upcoming_line(r1["upcoming"]) == "Предстоят днес: 10:00 Ню Йорк (16:00 Берлин) — ISM Manufacturing PMI (консенсус 55.0), JOLTS Job Openings (консенсус 7.440M)"
+assert ea.upcoming_line(r1["upcoming"]) == ("Предстоят днес: 10:00 Ню Йорк (16:00 Берлин) — ISM Manufacturing PMI (консенсус 55.0), JOLTS Job Openings (консенсус 7.440M), "
+                                            "FOMC Member Bowman Speaks")      # 10.12.2026 (пакет 10.12, А4): и Fed — речта е в календара на Nasdaq в 09:05 (сутрешният бриф я нямаше)
 assert FX["boxes"]["2026-12-01"]["econ_expected"] == ["ISM Manufacturing PMI (10:00)", "JOLTS Job Openings (10:00)"]       # до 04.12 — „очаква днес … празното НЕ значи, че не са излезли“
 assert morning("2026-12-01")[0]["consensus"] == "55.2"                                                     # сутрешният — пренесен от 30.11; в 09:05 Nasdaq — 55.0
 r1b = ea.collect(D01, "10:20", morning("2026-12-01"), calendar_fn=lambda d: nasdaq("2026-12-01"))       # закъсняло пускане (СИНТЕТИЧНО: 10:20) — фактът от Nasdaq

@@ -1,0 +1,222 @@
+{
+"_note": "РЕАЛНО: денят от календара на сутрешните брифове (data/<дата>.json → week_calendar.days[дата], Nasdaq + графика на Fed) за 09.12 (решението на FOMC), 18.11 (протоколите и речи) и 20.11 (реч преди 09:05 Ню Йорк), и econ_today от карето в 15:05 на 09.12 (data/preopen/2026-12-09.json) — без Fed. Свалено 10.12.2026. Пакет 10.12, А4.",
+"days": {
+"2026-12-09": {
+"fed": [
+{
+"date": "2026-12-09",
+"time_ny": "14:00",
+"event": "FOMC Economic Projections",
+"actual": "",
+"consensus": "",
+"previous": ""
+},
+{
+"date": "2026-12-09",
+"time_ny": "14:00",
+"event": "FOMC Statement",
+"actual": "",
+"consensus": "",
+"previous": ""
+},
+{
+"date": "2026-12-09",
+"time_ny": "14:00",
+"event": "Fed Interest Rate Decision",
+"actual": "",
+"consensus": "4.25%",
+"previous": "4.00%"
+},
+{
+"date": "2026-12-09",
+"time_ny": "14:00",
+"event": "FOMC — решение за лихвите (заседанието 08–09.12)",
+"source": "график на Fed",
+"kind": "decision"
+},
+{
+"date": "2026-12-09",
+"time_ny": "14:30",
+"event": "FOMC Press Conference",
+"actual": "",
+"consensus": "",
+"previous": ""
+}
+],
+"econ": [
+{
+"date": "2026-12-09",
+"time_ny": "10:00",
+"event": "Existing Home Sales",
+"actual": "",
+"consensus": "3.65M",
+"previous": "3.75M",
+"kind": "жилища"
+},
+{
+"date": "2026-12-09",
+"time_ny": "10:00",
+"event": "Existing Home Sales",
+"actual": "",
+"consensus": "",
+"previous": "-5.5%",
+"kind": "жилища"
+}
+]
+},
+"2026-11-18": {
+"fed": [
+{
+"date": "2026-11-18",
+"time_ny": "12:15",
+"event": "FOMC Member Daly Speaks",
+"actual": "",
+"consensus": "",
+"previous": ""
+},
+{
+"date": "2026-11-18",
+"time_ny": "13:35",
+"event": "Fed Vice Chair for Supervision Barr Speaks",
+"actual": "",
+"consensus": "",
+"previous": ""
+},
+{
+"date": "2026-11-18",
+"time_ny": "14:00",
+"event": "FOMC Meeting Minutes",
+"actual": "",
+"consensus": "",
+"previous": ""
+},
+{
+"date": "2026-11-18",
+"time_ny": "14:30",
+"event": "FOMC Member Williams Speaks",
+"actual": "",
+"consensus": "",
+"previous": ""
+},
+{
+"date": "2026-11-18",
+"time_ny": "16:15",
+"event": "FOMC Member Kashkari Speaks",
+"actual": "",
+"consensus": "",
+"previous": ""
+}
+],
+"econ": [
+{
+"date": "2026-11-18",
+"time_ny": "08:30",
+"event": "Building Permits",
+"actual": "",
+"consensus": "1.380M",
+"previous": "1.398M",
+"kind": "жилища"
+},
+{
+"date": "2026-11-18",
+"time_ny": "08:30",
+"event": "Building Permits",
+"actual": "",
+"consensus": "",
+"previous": "-0.4%",
+"kind": "жилища"
+},
+{
+"date": "2026-11-18",
+"time_ny": "08:30",
+"event": "Housing Starts",
+"actual": "",
+"consensus": "",
+"previous": "-5.2%",
+"kind": "жилища"
+},
+{
+"date": "2026-11-18",
+"time_ny": "08:30",
+"event": "Housing Starts",
+"actual": "",
+"consensus": "1.250M",
+"previous": "1.221M",
+"kind": "жилища"
+},
+{
+"date": "2026-11-18",
+"time_ny": "10:00",
+"event": "Pending Home Sales",
+"actual": "",
+"consensus": "-2.0%",
+"previous": "-7.3%",
+"kind": "жилища"
+}
+]
+},
+"2026-11-20": {
+"fed": [
+{
+"date": "2026-11-20",
+"time_ny": "08:25",
+"event": "Fed Waller Speaks",
+"actual": "",
+"consensus": "",
+"previous": ""
+},
+{
+"date": "2026-11-20",
+"time_ny": "12:15",
+"event": "Fed Governor Cook Speaks",
+"actual": "",
+"consensus": "",
+"previous": ""
+}
+],
+"econ": [
+{
+"date": "2026-11-20",
+"time_ny": "10:00",
+"event": "Michigan 1-Year Inflation Expectations",
+"actual": "",
+"consensus": "4.3%",
+"previous": "4.3%",
+"kind": "потребители"
+},
+{
+"date": "2026-11-20",
+"time_ny": "10:00",
+"event": "Michigan Consumer Sentiment",
+"actual": "",
+"consensus": "51.0",
+"previous": "51.0",
+"kind": "потребители"
+}
+]
+}
+},
+"box_0912_econ_today": {
+"released": [],
+"upcoming": [
+{
+"time_ny": "10:00",
+"time_berlin": "16:00",
+"event": "Existing Home Sales",
+"consensus": "3.65M",
+"previous": "3.75M"
+},
+{
+"time_ny": "10:00",
+"time_berlin": "16:00",
+"event": "Existing Home Sales",
+"consensus": "",
+"previous": "-5.5%"
+}
+],
+"bls_error": null,
+"rows_source": "Nasdaq",
+"calendar_error": null,
+"calendar_source": "Nasdaq в 09:05"
+}
+}

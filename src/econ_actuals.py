@@ -342,8 +342,10 @@ def upcoming_line(items: list[dict]) -> str | None:
         return None
     by: dict = {}
     for x in items:
-        by.setdefault((x["time_ny"], x["time_berlin"]), []).append(x["event"] + (f" (консенсус {x['consensus']})" if x.get("consensus") else ""))
-    return "Предстоят днес: " + "; ".join(f"{t} Ню Йорк ({b} Берлин) — " + ", ".join(evs) for (t, b), evs in sorted(by.items()))
+        by.setdefault((x["time_ny"], x["time_berlin"]), []).append(x["event"] + (f" (консенсус {x['consensus']}" + (f", предишно {x['previous']}" if x.get("fed") and x.get("previous") else "")
+                                                                               + ")" if x.get("consensus") else ""))
+    return "Предстоят днес: " + "; ".join((f"{t} Ню Йорк ({b} Берлин) — " if t else "час неизвестен — ") + ", ".join(evs)
+                                          for (t, b), evs in sorted(by.items(), key=lambda kv: kv[0][0] or "99"))
 
 
 def merge_rows(morning: list[dict] | None, fresh: list[dict] | None) -> list[dict]:
@@ -373,7 +375,44 @@ def merge_rows(morning: list[dict] | None, fresh: list[dict] | None) -> list[dic
     return out
 
 
-def collect(day: dt.date, now_hm: str, morning_rows: list[dict] | None, calendar_fn=None, bls_fn=None) -> dict:
+_FED_DUP = {"decision": re.compile(r"Interest Rate Decision|Rate Statement", re.I), "press": re.compile(r"Press Conference", re.I), "minutes": re.compile(r"Minutes", re.I)}
+
+
+def fed_events(day: dt.date, now_hm: str, morning_fed: list[dict] | None, fresh: list[dict] | None = None) -> dict:
+    """
+    10.12.2026 (пакет 10.12, А4): събитията на Fed за деня — решение, изявление, прогнози, пресконференция, протоколи, речи — от сутрешния календар (day["fed"]: Nasdaq + графика
+    на Fed) и календара в 09:05 (econ_calendar.is_fed). До 10.12 карето получаваше само данните: на 09.12 (решението на FOMC в 14:00 Ню Йорк) „Предстоят днес“ казваше само
+    Existing Home Sales. Редът от графика не се повтаря, ако Nasdaq има същия вид (решение / пресконференция / протоколи). → {"fed_upcoming": [...], "fed_past": [...]} —
+    {time_ny, time_berlin, event, consensus, previous, fed: True}. Думите на Fed не се четат. Чиста функция.
+    """
+    from src import econ_calendar
+    rows, seen = [], set()
+    for r in list(morning_fed or []) + [f for f in fresh or [] if econ_calendar.is_fed(str(f.get("event") or ""))]:
+        ev, hm = str(r.get("event") or ""), str(r.get("time_ny") or "")
+        if not ev or (ev, hm) in seen:
+            continue
+        seen.add((ev, hm))
+        rows.append(r)
+    nas = [str(r.get("event") or "") for r in rows if r.get("source") != "график на Fed"]
+    up, past = [], []
+    for r in rows:
+        ev, hm = str(r.get("event") or ""), str(r.get("time_ny") or "")
+        if r.get("source") == "график на Fed" and r.get("kind") in _FED_DUP and any(_FED_DUP[r["kind"]].search(n) for n in nas):
+            continue                                                                  # Nasdaq има същото събитие — едно име
+        x = {"time_ny": hm, "time_berlin": _berlin(day, hm) if re.fullmatch(r"\d\d:\d\d", hm) else "", "event": ev, "consensus": r.get("consensus") or "",
+             "previous": r.get("previous") or "", "fed": True}
+        (up if not re.fullmatch(r"\d\d:\d\d", hm) or hm > now_hm else past).append(x)
+    return {"fed_upcoming": up, "fed_past": past}
+
+
+def fed_past_line(items: list[dict] | None) -> str | None:
+    """„Fed днес, вече минало: 08:00 Ню Йорк — Fed Waller Speaks (думите не се четат — виж заглавията)“; нищо → None. Чиста функция."""
+    if not items:
+        return None
+    return "Fed днес, вече минало: " + "; ".join(f"{x['time_ny']} Ню Йорк — {x['event']}" for x in items) + " (думите не се четат — виж заглавията)"
+
+
+def collect(day: dt.date, now_hm: str, morning_rows: list[dict] | None, calendar_fn=None, bls_fn=None, morning_fed: list[dict] | None = None) -> dict:
     """
     Карето в 15:05: календарът сега (calendar_fn — econ_calendar.fetch_econ; мрежа) + сутрешният → редовете; BLS (bls_fn — fetch_bls; мрежа) — само ако днес е излязло нещо от SPECS.
     Всеки провал — в "calendar_error" / "bls_error", не изключение.
@@ -400,6 +439,9 @@ def collect(day: dt.date, now_hm: str, morning_rows: list[dict] | None, calendar
                 key_state = getattr(e, "key_state", None)
     out = build(day, now_hm, rows, bls, err)
     out.update(calendar_error=cal_err, calendar_source="Nasdaq в " + now_hm if fresh is not None else "сутрешният бриф")
+    fe = fed_events(day, now_hm, morning_fed, fresh)                                  # 10.12.2026 (пакет 10.12, А4): и Fed — решение, пресконференция, протоколи, речи
+    out["upcoming"] = sorted(out["upcoming"] + fe["fed_upcoming"], key=lambda x: x.get("time_ny") or "99")   # без час — накрая
+    out["fed_past"] = fe["fed_past"]
     if key_state:                                                                    # 07.12.2026: ключът при заявката в 15:05 — за реда „BLS ключ: …“
         out["bls_key"] = {"state": key_state}
     return out

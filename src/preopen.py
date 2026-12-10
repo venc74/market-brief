@@ -980,13 +980,15 @@ def email_html(res: dict) -> str:
             parts.append(li([f"<b>{e(', '.join(x['tickers']))}</b> „{e(x['title'])}“ <span style='color:#6b7280'>— {e(x.get('source') or '')}, {e(utc_hm(x.get('published')))}</span>"
                              for x in nr["ours"]]))
     et = res.get("econ_today") or {}
-    if et.get("released") or et.get("upcoming"):                                    # 04.12.2026 (Б8): числата и предстоящите
+    if et.get("released") or et.get("upcoming") or et.get("fed_past"):              # 04.12.2026 (Б8): числата и предстоящите; 10.12.2026 (А4): и Fed
         from src import econ_actuals
         parts.append("<div style='margin-top:10px'><b>Икономически данни днес</b> <span style='color:#6b7280'>(часът — Ню Йорк; числата — BLS, консенсус и предишно — Nasdaq; без AI)</span></div>")
         if et.get("released"):
             parts.append(li([e(econ_actuals.line(x)) for x in et["released"]]))
         if et.get("upcoming"):
             parts.append(f"<div style='margin:4px 0'>{e(econ_actuals.upcoming_line(et['upcoming']))}</div>")
+        if et.get("fed_past"):                                                      # 10.12.2026 (А4)
+            parts.append(f"<div style='margin:4px 0;color:#6b7280'>{e(econ_actuals.fed_past_line(et['fed_past']))}</div>")
     if res.get("econ"):                                                             # 10.11.2026 (т. 3)
         parts.append(f"<div style='margin-top:10px'><b>Икономически данни след {config.PREOPEN_ECON_SINCE_NY} Ню Йорк</b> <span style='color:#6b7280'>(заглавията дословно, без AI)</span></div>")
         parts.append(li([e(econ_line(x)) for x in res["econ"]]))
@@ -1289,7 +1291,8 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
         if bls_fn is not None or calendar_fn is not None:
             try:
                 from src import econ_actuals
-                res["econ_today"] = econ_actuals.collect(now.date(), now.strftime("%H:%M"), today_day.get("econ"), calendar_fn, bls_fn)
+                res["econ_today"] = econ_actuals.collect(now.date(), now.strftime("%H:%M"), today_day.get("econ"), calendar_fn, bls_fn,
+                                                         morning_fed=today_day.get("fed"))           # 10.12.2026 (пакет 10.12, А4): и събитията на Fed
             except Exception as e:
                 res["econ_today"] = {"released": [], "upcoming": [], "bls_error": f"{type(e).__name__}"}
                 print(f"[preopen] числата на данните: {type(e).__name__}: {e}")
