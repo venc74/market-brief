@@ -641,17 +641,21 @@ def group_moves_ctx(brief: dict | None) -> dict | None:
     """
     blocks = [((brief or {}).get("preopen") or {}).get("group_moves"), (brief or {}).get("group_moves")]
     rows, rules = [], []
+    from src import group_moves as _gm
     for b in blocks:
-        if not isinstance(b, dict) or not b.get("rows"):
+        if not isinstance(b, dict):
             continue
         rules.append(("премаркетът в 09:05 Ню Йорк" if b.get("kind") == "pm" else "предишната сесия") + ": " + (b.get("rule") or ""))
+        if not b.get("rows"):                                                     # 10.12.2026 (пакет 10.12, А2): правилото е минало, група няма — ред, не тишина
+            rows.append({"text": _gm.none_text(b), "headlines": [], "sign": 0, "none": True})
+            continue
         for r in b["rows"]:
             hs = []
             for h in r.get("headlines") or []:
                 p = h.get("published") or ""
                 hs.append({"title": h.get("title"), "source": h.get("source"), "when": f"{p[8:10]}.{p[5:7]} {p[11:16]} UTC" if len(p) >= 16 else ""})
             rows.append({"text": r.get("text"), "headlines": hs, "sign": r.get("sign")})
-    return {"rows": rows, "rules": rules} if rows else None
+    return {"rows": rows, "rules": rules, "all_none": all(r.get("none") for r in rows)} if rows else None
 
 
 def _group_moves_email(brief: dict) -> str:
@@ -660,6 +664,9 @@ def _group_moves_email(brief: dict) -> str:
         return ""
     body = ""
     for r in g["rows"]:
+        if r.get("none"):                                                          # 10.12.2026 (А2): „няма група над праговете“
+            body += f'<div style="margin:4px 0;color:#6b7280">{_e(r["text"])}</div>'
+            continue
         body += f'<div style="font-weight:bold;margin:4px 0">{_e(r["text"])}</div>'
         body += "".join(f'<div style="margin:2px 0 2px 12px">„{_e(h["title"])}“ <span style="color:#6b7280">— {_e(h["source"] or "")}{", " + h["when"] if h["when"] else ""}</span></div>'
                         for h in r["headlines"]) or '<div style="margin:2px 0 2px 12px;color:#6b7280">заглавия в пазарния пул за тези имена / темата: няма</div>'

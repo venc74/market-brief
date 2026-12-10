@@ -108,7 +108,43 @@ def build(moves: dict | None, kind: str, *, spy: float | None, industry: dict | 
         rows.append({**h, "text": text(h, kind, day), "headlines": headlines(h, pool, names, g.get("words"))})
     rule = (f"≥ {n} имена на ≥ {p:g}% в една посока — и абсолютно, и спрямо SPY" + (f", ≥ {sh:.0%} от групата" if sh else "")
             + (f"; SPY {spy:+.2f}%" if isinstance(spy, (int, float)) else ""))
-    return {"kind": kind, "day": day, "rule": rule, "rows": rows, "n_moves": len(moves or {})}
+    out = {"kind": kind, "day": day, "rule": rule, "rows": rows, "n_moves": len(moves or {})}
+    if not rows and moves:
+        out["closest"] = closest(moves, grps, min_pct=p, spy=spy)                 # 10.12.2026 (пакет 10.12, А2): редът „няма група над праговете“ — и коя е най-близо
+    return out
+
+
+def closest(moves: dict | None, grps: dict, *, min_pct: float, spy: float | None = None) -> dict | None:
+    """
+    10.12.2026 (пакет 10.12, А2): групата с най-много имена на ≥ min_pct в една посока (и спрямо SPY) — без праговете за брой и дял → {group, sign, n, of}; нито едно име → None.
+    Само за реда „няма група над праговете“. Чиста функция.
+    """
+    mv = {t: float(v) for t, v in (moves or {}).items() if isinstance(v, (int, float))}
+    base = float(spy) if isinstance(spy, (int, float)) else 0.0
+    best = None
+    for gname, g in grps.items():
+        have = [t for t in g["tickers"] if t in mv]
+        for sgn in (1, -1):
+            k = sum(1 for t in have if sgn * mv[t] >= min_pct and sgn * (mv[t] - base) >= min_pct)
+            if k and (best is None or (k, k / len(have)) > (best["n"], best["n"] / best["of"])):
+                best = {"group": g.get("label") or gname, "sign": sgn, "n": k, "of": len(have)}
+    return best
+
+
+def none_text(block: dict) -> str:
+    """
+    10.12.2026 (пакет 10.12, А2): „Движение на деня: няма група над праговете (най-близо: Полупроводници — 3 от 25 имена ≥ +8%)“; без цени — „не се провери“. Чиста функция.
+    """
+    kind, day = block.get("kind"), block.get("day") or ""
+    head = "Движение на деня (премаркетът)" if kind == "pm" else (f"Движение на предишната сесия ({day[8:10]}.{day[5:7]})" if len(day) >= 10 else "Движение на предишната сесия")
+    if not block.get("n_moves"):
+        return f"{head}: не се провери — няма цени"
+    c = block.get("closest")
+    p = config.GROUP_MOVE_PM_MIN_PCT if kind == "pm" else config.GROUP_MOVE_DAY_MIN_PCT
+    near = ("" if "closest" not in block else                                     # брифовете 08–10.12 — без полето: само броят
+            f"; най-близо: {c['group']} — {c['n']} от {c['of']} имена {'≥ +' if c['sign'] > 0 else '≤ −'}{p:g}%" if c and c["n"] >= 2 else
+            f"; най-много по 1 име в група на ≥ ±{p:g}%" if c else f"; нито едно име на ≥ ±{p:g}%")
+    return f"{head}: няма група над праговете (проверени {block['n_moves']} тикъра{near})"
 
 
 def extra_closes(tickers: list[str], download=None) -> dict[str, dict]:

@@ -496,10 +496,10 @@
 {% if calendar_note %}<div class="model-banner">📅 {{ calendar_note }}</div>{% endif %}
 {# 04.12.2026 (пакет 30.11–04.12, А1а): „Движение на деня“ — груповото движение по цените (src/group_moves.py), най-горе; под реда — заглавията от пазарния пул #}
 {% if group_moves %}
-<section class="group-moves" style="border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:8px;padding:10px 16px;margin:12px 0">
-  {% for g in group_moves.rows %}<div style="font-weight:600;margin:4px 0">{{ g.text }}</div>
+<section class="group-moves" style="border:1px solid var(--line);border-left:4px solid var(--{{ 'line' if group_moves.all_none else 'yellow' }});border-radius:8px;padding:10px 16px;margin:12px 0">
+  {% for g in group_moves.rows %}{% if g.none %}<div class="small" style="font-size:12.5px;margin:4px 0;color:var(--muted)">{{ g.text }}</div>{% else %}<div style="font-weight:600;margin:4px 0">{{ g.text }}</div>
   {% for h in g.headlines %}<div class="small" style="font-size:12.5px;margin:2px 0 2px 12px">„{{ h.title }}“ <span style="color:var(--muted)">— {{ h.source }}{% if h.when %}, {{ h.when }}{% endif %}</span></div>{% endfor %}
-  {% if not g.headlines %}<div class="small" style="font-size:12px;margin:2px 0 2px 12px;color:var(--muted)">заглавия в пазарния пул за тези имена / темата: няма</div>{% endif %}
+  {% if not g.headlines %}<div class="small" style="font-size:12px;margin:2px 0 2px 12px;color:var(--muted)">заглавия в пазарния пул за тези имена / темата: няма</div>{% endif %}{% endif %}
   {% endfor %}
   <div class="small" style="font-size:11px;color:var(--muted);margin-top:4px">От кода, по цените: {{ group_moves.rules|join(" · ") }}</div>
 </section>
