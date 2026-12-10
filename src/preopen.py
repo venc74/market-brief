@@ -19,6 +19,8 @@ from __future__ import annotations
 import datetime as dt
 import html as _html
 import json
+import re
+import statistics
 import time
 
 import pandas as pd
@@ -956,6 +958,8 @@ def email_html(res: dict) -> str:
     if volume_note(res):
         parts.append(f"<div style='margin-top:6px;color:#92400e'>⚠ {e(volume_note(res))}.</div>")
     cov = res.get("coverage") or {}
+    if cov.get("note"):                                                             # 10.12.2026 (пакет 10.12, А7): покритието и причината
+        parts.append(f"<div style='margin-top:6px;color:#6b7280;font-size:12px'>Премаркет за {cov.get('with_pm')} от {cov.get('requested')} тикъра — {e(cov['note'])}.</div>")
     if cov.get("partial"):                                                          # 04.11.2026 (С3)
         parts.append(f"<div style='margin-top:6px;color:#991b1b'>⚠ Частично: {e(cov['reason'])} — празното НЕ значи, че няма гапове.</div>")
     if (res.get("missing") or {}).get("text"):                                     # 16.11.2026 (т. 5)
@@ -1077,6 +1081,59 @@ def coverage(diag: dict, fetch: dict | None = None, universe_note: str | None = 
     return {"with_pm": k, "requested": n, "batches": fetch.get("batches"), "batches_failed": fetch.get("batches_failed"), "partial": bool(why), "reason": "; ".join(why) or None}
 
 
+COVERAGE_HISTORY_BOXES = 20                                         # 10.12.2026 (пакет 10.12, А7): с колко предишни карета се сравнява делът
+
+
+def coverage_history(today: dt.date, folder=None, n: int = COVERAGE_HISTORY_BOXES) -> list[float]:
+    """10.12.2026 (А7): делът с премаркет (%) в последните n карета преди днес (data/preopen/<дата>.json); 0 от N (27.11 — без бари) — извън. Нечетимо → пропуска се."""
+    d = pathlib.Path(folder or config.DATA_DIR / "preopen")
+    out = []
+    try:
+        files = sorted(f for f in d.glob("*.json") if re.fullmatch(r"\d{4}-\d\d-\d\d", f.stem) and f.stem < today.isoformat())
+    except Exception:
+        return out
+    for f in reversed(files):                                                       # от най-новото назад, докато станат n
+        if len(out) >= n:
+            break
+        try:
+            c = json.loads(f.read_text(encoding="utf-8")).get("coverage") or {}
+            if c.get("requested") and c.get("with_pm"):
+                out.append(100.0 * c["with_pm"] / c["requested"])
+        except Exception:
+            continue
+    return out[::-1]
+
+
+def coverage_note(cov: dict | None, missing: dict | None, history: list[float] | None) -> str | None:
+    """
+    10.12.2026 (пакет 10.12, А7): причината до „Премаркет за N от M“. 08.12 — 501 от 918 (55%) при 64% предишния ден: всички 10 партиди изтеглени, 398 от 417-те без цена — без нито една
+    сделка в премаркета до 09:05 Ню Йорк (Yahoo дава 5-мин. бар само при сделка; и големи имена — ADP, AIG, COF), т.е. по-тих премаркет, не провал на тегленето.
+    → „55% — под обичайното (последните 20 карета: 55–80%, медиана 64%); всички 10 партиди изтеглени — 398 от 417 без нито една сделка в премаркета до 09:05 Ню Йорк“. Чиста функция.
+    """
+    cov = cov or {}
+    n, k = cov.get("requested") or 0, cov.get("with_pm") or 0
+    if not n:
+        return None
+    pct = 100.0 * k / n
+    parts = [f"{pct:.0f}%"]
+    h = [x for x in history or [] if x is not None]
+    if len(h) >= 5:
+        med = statistics.median(h)
+        lo, hi = min(h), max(h)
+        where = "под обичайното" if pct < lo + 0.5 else ("над обичайното" if pct > hi - 0.5 else ("под медианата" if pct < med - 2 else ("над медианата" if pct > med + 2 else "колкото обикновено")))
+        parts.append(f"{where} (последните {len(h)} карета: {lo:.0f}–{hi:.0f}%, медиана {med:.0f}%)")
+    miss = missing or {}
+    nob = sum(x["n"] for x in miss.get("by_reason") or [] if str(x.get("reason") or "").startswith(("няма премаркет бари", "няма сделки в премаркета")))
+    tail = []
+    if cov.get("batches") and not cov.get("batches_failed"):
+        tail.append(f"всички {cov['batches']} партиди изтеглени")
+    elif cov.get("batches_failed"):
+        tail.append(f"{cov['batches_failed']} от {cov.get('batches')} партиди не се изтеглиха")
+    if miss.get("n") and nob:
+        tail.append(f"{nob} от {miss['n']} без нито една сделка в премаркета (Yahoo дава бар само при сделка)")
+    return "; ".join([" — ".join(parts[:1] + parts[1:2])] + ([" — ".join(tail)] if tail else []))
+
+
 def morning_pool(brief: dict | None) -> list:
     """04.12.2026 (А1а): заглавията от сутрешния бриф — всички в прозореца (news_diag["raw"], от 04.12), иначе пулът към модела (news_diag["pool"]). Чиста функция."""
     nd = (brief or {}).get("news_diag") or {}
@@ -1181,7 +1238,7 @@ def news_refresh_lines(nr: dict | None) -> list[str]:
 def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict | None = None, records: list[dict] | None = None, watched: list[str] | None = None,
         universe: list[str] | None = None, daily_fn=None, filings_fn=None, headlines_fn=None, name_lookup=None, universe_note: str | None = None,
         econ_fn=None, exclude: set | None = None, market_fn=None, weights_fn=None, calendar_fn=None, eps_fn=None, quote_fn=None, industry: dict | None = None, fetch_add=None,
-        news_fn=None, refetch_fn=None, pm_quote_fn=None, bls_fn=None) -> dict:
+        news_fn=None, refetch_fn=None, pm_quote_fn=None, bls_fn=None, coverage_dir=None) -> dict:
     """
     Целият резултат (без запис и без имейл): {date, time_ny, time_berlin, session, ok, diag, gaps, levels, watch, seconds}. frames5 — готовите 5-минутни бари (тестове, реплей);
     иначе fetch5(тикъри) / fetch_5m. brief — сутрешният бриф (за „Чака пробив“ и картите по Kullamägi); records — живите записи в книгите; watched — наблюдаваните. Не вдига.
@@ -1247,6 +1304,11 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
             res["missing"]["text"] = missing_text(res["missing"])
         except Exception as e:
             print(f"[preopen] списъкът без премаркет: {type(e).__name__}: {e}")
+        try:                                                                           # 10.12.2026 (пакет 10.12, А7): причината до „Премаркет за N от M“
+            if res.get("coverage") is not None:
+                res["coverage"]["note"] = coverage_note(res["coverage"], res.get("missing"), coverage_history(now.date(), coverage_dir))
+        except Exception as e:
+            print(f"[preopen] причината за покритието: {type(e).__name__}: {e}")
         from src import sessions as _ss
         res["session"] = next(iter(pts.values()))["session"] if pts else _ss.prev_session(now.date()).isoformat()     # 27.11.2026 (т. 3): и без премаркет — датата за сравнението
         res["ok"] = bool(pts)
