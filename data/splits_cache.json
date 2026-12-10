@@ -1,5 +1,5 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "rows": [
   {
    "ticker": "ACP",
@@ -8,8 +8,8 @@
    "ratio": "1:4",
    "split_type": "reverse",
    "date_human": "Dec 07, 2026",
-   "price": 16.44,
-   "market_cap": 515684511.5521431
+   "price": 16.4,
+   "market_cap": 514429776.0341835
   },
   {
    "ticker": "SITM",
@@ -18,8 +18,8 @@
    "ratio": "3:1",
    "split_type": "normal",
    "date_human": "Dec 07, 2026",
-   "price": 133.64,
-   "market_cap": 12111685297.20433
+   "price": 141.69,
+   "market_cap": 12841250577.432678
   }
  ],
  "horizon": [
@@ -336,6 +336,62 @@
    "date_human": "Dec 09, 2026"
   },
   {
+   "ticker": "AIFC",
+   "company": "AI Financial Corporation",
+   "date": "2026-12-10",
+   "ratio": "1:40",
+   "split_type": "reverse",
+   "date_human": "Dec 10, 2026"
+  },
+  {
+   "ticker": "BLNK",
+   "company": "Blink Energy Co.",
+   "date": "2026-12-11",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Dec 11, 2026"
+  },
+  {
+   "ticker": "CETX",
+   "company": "Cemtrex Inc.",
+   "date": "2026-12-11",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Dec 11, 2026"
+  },
+  {
+   "ticker": "CYPH",
+   "company": "Cypherpunk Technologies Inc.",
+   "date": "2026-12-11",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 11, 2026"
+  },
+  {
+   "ticker": "HPAI",
+   "company": "Helport AI Limited",
+   "date": "2026-12-11",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 11, 2026"
+  },
+  {
+   "ticker": "JDZG",
+   "company": "JIADE LIMITED",
+   "date": "2026-12-11",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 11, 2026"
+  },
+  {
+   "ticker": "MYSZ",
+   "company": "My Size, Inc.",
+   "date": "2026-12-11",
+   "ratio": "1:3",
+   "split_type": "reverse",
+   "date_human": "Dec 11, 2026"
+  },
+  {
    "ticker": "OPTT",
    "company": "Ocean Power Technologies, Inc.",
    "date": "2026-12-14",
@@ -459,10 +515,10 @@
  "diag": {
   "source": "nasdaq",
   "errors": [],
-  "source_rows": 54,
+  "source_rows": 61,
   "horizon_from": "2026-12-07",
   "horizon_to": "2026-12-21",
-  "in_week": 39,
+  "in_week": 46,
   "dropped_price": [
    "ABTS",
    "CIGL",
@@ -477,7 +533,14 @@
    "APRE",
    "RC",
    "PRZO",
-   "TGE"
+   "TGE",
+   "AIFC",
+   "BLNK",
+   "CETX",
+   "CYPH",
+   "HPAI",
+   "JDZG",
+   "MYSZ"
   ],
   "dropped_cap": [
    "RYDE"

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "saved": "2026-12-09",
+ "saved": "2026-12-10",
  "tickers": {
   "A": {
    "fetched": "2026-12-01",
@@ -91,6 +91,37 @@
     "earningsTimestampStart": 1801661400,
     "earningsTimestampEnd": 1801661400,
     "isEarningsDateEstimate": false
+   }
+  },
+  "ABNB": {
+   "fetched": "2026-12-10",
+   "next_report": "2027-02-11",
+   "info": {
+    "marketCap": 113130389504,
+    "sharesOutstanding": 424579862,
+    "currentPrice": 189.58,
+    "regularMarketPrice": 189.58,
+    "earningsQuarterlyGrowth": 0.376,
+    "revenueGrowth": 0.189,
+    "returnOnEquity": 0.35788,
+    "longName": "Airbnb, Inc.",
+    "sector": "Consumer Cyclical",
+    "industry": "Travel Services",
+    "longBusinessSummary": "Airbnb, Inc., together with its subsidiaries, operates a platform for stays, experiences, and services worldwide. The company's marketplace connects hosts and guests online or through mobile devices to book spaces, experiences, and services. It also offers gift cards. The company was formerly known as AirBed & Breakfast, Inc. and changed its name to Airbnb, Inc. in November 2010. Airbnb, Inc. was founded in 2007 and is headquartered in San Francisco, California.",
+    "trailingPE": 35.23792,
+    "forwardPE": 29.904709,
+    "trailingEps": 5.38,
+    "forwardEps": 6.33947,
+    "debtToEquity": 27.008,
+    "heldPercentInstitutions": 0.92366,
+    "targetMeanPrice": 206.9295,
+    "shortPercentOfFloat": 0.0322,
+    "sharesShort": 13513951,
+    "shortRatio": 2.97,
+    "earningsTimestamp": 1793912400,
+    "earningsTimestampStart": 1802379600,
+    "earningsTimestampEnd": 1802379600,
+    "isEarningsDateEstimate": true
    }
   },
   "ADP": {
@@ -2187,6 +2218,37 @@
     "isEarningsDateEstimate": false
    }
   },
+  "HAS": {
+   "fetched": "2026-12-10",
+   "next_report": "2027-02-09",
+   "info": {
+    "marketCap": 16811483136,
+    "sharesOutstanding": 139862589,
+    "currentPrice": 120.2,
+    "regularMarketPrice": 120.2,
+    "earningsQuarterlyGrowth": 0.692,
+    "revenueGrowth": 0.15,
+    "returnOnEquity": 1.3978101,
+    "longName": "Hasbro, Inc.",
+    "sector": "Consumer Cyclical",
+    "industry": "Leisure",
+    "longBusinessSummary": "Hasbro, Inc. operates as a toy and game company in the United States, Europe, Canada, Mexico, Latin America, Australia, China, and Hong Kong. The company offers trading cards and collectibles, action figures, arts and crafts and creative play products, dolls, play sets, preschool toys, plush products, vehicles and toy-related specialty products, sports action products and accessories, and other consumer products; and licensed products, such as apparel, publishing products, home goods and electronics, and toy products. It also engages in the sourcing, marketing, and sale of toy and game products; and promotes its brands through the out-licensing of trademarks, characters, and other brand and intellectual property rights to third parties through the sale of branded consumer products, such as toys and apparel. In addition, the company is involved in the promotion of its brands through the development of trading cards, role-playing, and digital game experiences based on Hasbro and Wizards of the Coast games; and license certain brands to other third-party digital game developers who transform Hasbro brand-based characters and other intellectual properties, into digital gaming experiences. Further, it develops and produces of Hasbro-branded entertainment content, including film, television, children's programming, digital content, and live entertainment. The company sells its products to retailers, distributors, wholesalers, discount stores, specialty hobby stores, drug stores, mail order houses, catalog stores, department stores, and other traditional retailers, as well as ecommerce retailers under the MAGIC: THE GATHERING, MONOPOLY, HASBRO GAMES, PLAY-DOH, TRANSFORMERS, DUNGEONS & DRAGONS, NERF, and PEPPA PIG, as well as LUCASFILMS' STAR WARS, BEYBLADE, Final Fantasy, The Lord of the Rings, Fallout, SPIDER-MAN, and THE AVENGERS brands. Hasbro, Inc. was founded in 1923 and is headquartered in Pawtucket, Rhode Island.",
+    "trailingPE": 17.91356,
+    "forwardPE": 17.167381,
+    "trailingEps": 6.71,
+    "forwardEps": 7.00165,
+    "debtToEquity": 410.35,
+    "heldPercentInstitutions": 1.00072,
+    "targetMeanPrice": 128.3077,
+    "shortPercentOfFloat": 0.0588,
+    "sharesShort": 7219003,
+    "shortRatio": 2.79,
+    "earningsTimestamp": 1792499400,
+    "earningsTimestampStart": 1802179800,
+    "earningsTimestampEnd": 1802179800,
+    "isEarningsDateEstimate": true
+   }
+  },
   "HLT": {
    "fetched": "2026-11-25",
    "next_report": "2027-02-10",
@@ -3376,6 +3438,35 @@
     "earningsTimestamp": 1796304600,
     "earningsTimestampStart": 1805113800,
     "earningsTimestampEnd": 1805113800,
+    "isEarningsDateEstimate": true
+   }
+  },
+  "SBUX": {
+   "fetched": "2026-12-10",
+   "next_report": "2027-01-27",
+   "info": {
+    "marketCap": 123222007808,
+    "sharesOutstanding": 1140100000,
+    "currentPrice": 108.08,
+    "regularMarketPrice": 108.08,
+    "earningsQuarterlyGrowth": 4.083,
+    "revenueGrowth": -0.045,
+    "longName": "Starbucks Corporation",
+    "sector": "Consumer Cyclical",
+    "industry": "Restaurants",
+    "longBusinessSummary": "Starbucks Corporation, together with its subsidiaries, operates as a roaster, marketer, and retailer of coffee internationally. The company operates through three segments: North America, International, and Channel Development. Its stores offer coffee, tea, and other beverages, roasted whole beans and ground coffees, complementary food, packaged coffees, single-serve products, and ready-to-drink beverages; and various food products, such as pastries, breakfast sandwiches, and lunch items. The company also licenses its trademarks through licensed stores, and grocery and foodservice accounts. The company offers its products under the Starbucks Coffee, Teavana, Ethos, and Starbucks Reserve brands. Starbucks Corporation was founded in 1971 and is based in Seattle, Washington.",
+    "trailingPE": 49.127274,
+    "forwardPE": 28.999195,
+    "trailingEps": 2.2,
+    "forwardEps": 3.727,
+    "heldPercentInstitutions": 0.8665,
+    "targetMeanPrice": 111.58065,
+    "shortPercentOfFloat": 0.0509,
+    "sharesShort": 52242079,
+    "shortRatio": 6.25,
+    "earningsTimestamp": 1793304000,
+    "earningsTimestampStart": 1801083600,
+    "earningsTimestampEnd": 1801083600,
     "isEarningsDateEstimate": true
    }
   },

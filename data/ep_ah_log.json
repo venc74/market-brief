@@ -1849,10 +1849,34 @@
    "ah_volume": null,
    "neglect": true,
    "ret63_pct": -25.7,
-   "open_gap_pct": null,
-   "close_pct": null,
-   "high_pct": null,
-   "resolved_on": null
+   "open_gap_pct": 18.23,
+   "close_pct": 33.84,
+   "high_pct": 35.99,
+   "resolved_on": "2026-12-10",
+   "pm_price": 122.8,
+   "pm_gap_pct": 17.35,
+   "pm_last_ny": "09:00"
+  },
+  {
+   "ticker": "CHWY",
+   "session": "2026-12-08",
+   "brief_date": "2026-12-10",
+   "source": "preopen",
+   "gap_session": "2026-12-09",
+   "prev_close": 20.57,
+   "pm_price": 24.6,
+   "pm_gap_pct": 19.59,
+   "pm_last_ny": "09:00",
+   "ah_price": null,
+   "ah_gap_pct": null,
+   "ah_bars": null,
+   "ah_volume": null,
+   "neglect": true,
+   "ret63_pct": -0.9,
+   "open_gap_pct": 20.08,
+   "close_pct": 28.25,
+   "high_pct": 32.47,
+   "resolved_on": "2026-12-10"
   }
  ]
 }
