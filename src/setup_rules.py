@@ -148,6 +148,20 @@ def _volume_ok(c: dict) -> bool:
     return isinstance(vr, (int, float)) and vr >= config.BREAKOUT_VOLUME_MULT
 
 
+def half_session(c: dict, today=None) -> dict | None:
+    """
+    10.12.2026 (пакет 10.12, Б6): последният дневен бар на картата е от съкратена сесия (27.11, 24.12 — до 13:00 Ню Йорк) → {"date", "close"}; иначе None. Барът — c["bar_date"],
+    ако го има, иначе сесията преди деня на брифа (сутрешният бриф вижда завършения бар). Чиста функция (sessions).
+    """
+    from src import sessions
+    try:
+        d = dt.date.fromisoformat(str(c.get("bar_date"))[:10]) if c.get("bar_date") else sessions.prev_session(today if isinstance(today, dt.date) else dt.date.fromisoformat(str(today)[:10]))
+        ec = sessions.early_close(d)
+        return {"date": d.isoformat(), "close": ec} if ec else None
+    except Exception:
+        return None
+
+
 def classify_setup(c: dict, today=None) -> dict:
     """
     Връща {kind, eligible, gate, pct_from_pivot, volume_ok, buy_stop, max_chase,
@@ -198,9 +212,15 @@ def classify_setup(c: dict, today=None) -> dict:
                 f"Потвърден пробив: close ${price:.2f} над pivot ${pivot:.2f} ({pct:+.1f}%), "
                 f"обем {vol_txt} ≥ {mult:g}× — купува се до ${chase:.2f}."))
         else:
-            out.update(kind="no_volume", gate="no_volume", trigger_text=(
-                f"Над pivot ${pivot:.2f} ({pct:+.1f}%), но обемът е {vol_txt} (< {mult:g}×) — "
-                f"чака пробив с обем (затваряне над ${pivot:.2f} с ≥ {mult:g}× среден обем)."))
+            hs = half_session(c, today)                                               # 10.12.2026 (пакет 10.12, Б6): OMC 30.11 — 0.45× от 27.11 до 13:00
+            if hs:
+                out.update(kind="no_volume", gate="no_volume", half_session=hs, trigger_text=(
+                    f"Над pivot ${pivot:.2f} ({pct:+.1f}%); последната сесия ({_dm(hs['date'])}) беше до {hs['close']} Ню Йорк — половин сесия — обемът не е сравним "
+                    f"({vol_txt} от средния за пълен ден); чака затваряне над ${pivot:.2f} с ≥ {mult:g}× среден обем в пълна сесия."))
+            else:
+                out.update(kind="no_volume", gate="no_volume", trigger_text=(
+                    f"Над pivot ${pivot:.2f} ({pct:+.1f}%), но обемът е {vol_txt} (< {mult:g}×) — "
+                    f"чака пробив с обем (затваряне над ${pivot:.2f} с ≥ {mult:g}× среден обем)."))
     else:
         out.update(kind="below_pivot", gate="below_pivot", buy_stop=round(pivot, 2), trigger_text=(
             f"Чака пробив: buy-stop ${pivot:.2f} (валиден {config.BUY_STOP_WINDOW_SESSIONS} сесии, "
