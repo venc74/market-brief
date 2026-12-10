@@ -1,0 +1,138 @@
+{
+ "_note": "РЕАЛНО. (1) morning_0730 — EPS в „Нощта“ на сутрешните брифове (Nasdaq в 07:30 Берлин; data/<дата>.json → overnight.companies): DELL 25.11, MRVL 02.12, AVGO 10.12. (2) nasdaq_later — календарът на отчетите на Nasdaq (econ_calendar.fetch_earnings), изтеглен на 10.12.2026 ~16:00 UTC — същите отчети след обновяването (със „surprise“). (3) yahoo — get_earnings_dates (Yahoo), изтеглен на 10.12.2026: отчетеното тримесечие. (4) sec_8k — прессъобщенията на компаниите (8-K т. 2.02, ex. 99.1, sec.gov, прочетени на 10.12.2026): GAAP и коригиран (non-GAAP) разреден EPS.",
+ "morning_0730": {
+  "DELL": {
+   "date": "2026-11-25",
+   "eps": "$2.35",
+   "eps_forecast": "$6.55"
+  },
+  "MRVL": {
+   "date": "2026-12-02",
+   "eps": "$0.62",
+   "eps_forecast": "$0.79"
+  },
+  "AVGO": {
+   "date": "2026-12-10",
+   "eps": "$1.61",
+   "eps_forecast": "$3.45"
+  }
+ },
+ "nasdaq_later": {
+  "DELL": {
+   "date": "2026-11-24",
+   "eps": "$9.16",
+   "eps_forecast": "$6.55",
+   "surprise": "39.85",
+   "fiscal_quarter": null,
+   "last_year_eps": null,
+   "time": null
+  },
+  "MRVL": {
+   "date": "2026-12-01",
+   "eps": "$0.85",
+   "eps_forecast": "$0.79",
+   "surprise": "7.59",
+   "fiscal_quarter": null,
+   "last_year_eps": null,
+   "time": null
+  },
+  "DOCU": {
+   "date": "2026-12-03",
+   "eps": "$0.59",
+   "eps_forecast": "$0.53",
+   "surprise": "11.32",
+   "fiscal_quarter": null,
+   "last_year_eps": null,
+   "time": null
+  },
+  "AVAV": {
+   "date": "2026-12-08",
+   "eps": "$0.89",
+   "eps_forecast": "$0.46",
+   "surprise": "93.48",
+   "fiscal_quarter": null,
+   "last_year_eps": null,
+   "time": null
+  },
+  "AVGO": {
+   "date": "2026-12-09",
+   "eps": "$3.60",
+   "eps_forecast": "$3.45",
+   "surprise": "4.35",
+   "fiscal_quarter": null,
+   "last_year_eps": null,
+   "time": null
+  },
+  "CHWY": {
+   "date": "2026-12-09",
+   "eps": "$0.19",
+   "eps_forecast": "$0.19",
+   "surprise": "N/A",
+   "fiscal_quarter": null,
+   "last_year_eps": null,
+   "time": null
+  }
+ },
+ "yahoo": {
+  "AVGO": {
+   "date": "2026-12-09",
+   "estimate": 3.83,
+   "reported": 3.91,
+   "surprise_pct": 2.14
+  },
+  "DELL": {
+   "date": "2026-11-24",
+   "estimate": 6.59,
+   "reported": 9.45,
+   "surprise_pct": 43.46
+  },
+  "MRVL": {
+   "date": "2026-12-01",
+   "estimate": 1.1,
+   "reported": 1.11,
+   "surprise_pct": 0.82
+  },
+  "AVAV": {
+   "date": "2026-12-08",
+   "estimate": 0.42,
+   "reported": 0.89,
+   "surprise_pct": 111.37
+  },
+  "CHWY": {
+   "date": "2026-12-09",
+   "estimate": 0.39,
+   "reported": 0.39,
+   "surprise_pct": 1.27
+  },
+  "DOCU": {
+   "date": "2026-12-03",
+   "estimate": 1.18,
+   "reported": 1.25,
+   "surprise_pct": 6.03
+  }
+ },
+ "sec_8k": {
+  "AVGO": {
+   "filed": "2026-12-09",
+   "gaap": 3.22,
+   "non_gaap": 3.91,
+   "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
+  },
+  "DELL": {
+   "filed": "2026-11-24",
+   "non_gaap": 9.45,
+   "url": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm"
+  },
+  "MRVL": {
+   "filed": "2026-12-01",
+   "gaap": 0.75,
+   "non_gaap": 1.11,
+   "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm"
+  },
+  "AVAV": {
+   "filed": "2026-12-08",
+   "non_gaap": 0.89,
+   "url": "https://www.sec.gov/Archives/edgar/data/1368622/000110465926135575/avav-ex99d1.htm"
+  }
+ }
+}

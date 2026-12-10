@@ -124,14 +124,19 @@ def company_row(c: dict, nasdaq: dict | None, qs: dict | None, frame, pool: list
     eps, fc = _num(nd.get("eps")), _num(nd.get("eps_forecast") or c.get("eps_forecast"))
     from src import qm_ep
     eps, fc = qm_ep.eps_num(nd.get("eps")), qm_ep.eps_num(nd.get("eps_forecast") or c.get("eps_forecast"))       # 27.11.2026 (т. 9): и „($0.12)“
-    if eps is not None:
-        basis = qm_ep.eps_basis(eps, fc)                                        # 27.11.2026 (уикенд пакет, т. 9): едно към едно или „основата е различна“
+    # 10.12.2026 (пакет 10.12, А1): Nasdaq — само със сметната изненада (иначе числото е предварително: AVGO $1.61 на 10.12 при GAAP $3.22 / коригиран $3.91); тогава двойката
+    # на Yahoo (един доставчик — същата основа); без нея — числото на Nasdaq с бележката и без изненада
+    nasdaq_ok = eps is not None and _num(nd.get("surprise")) is not None
+    if eps is not None and (nasdaq_ok or ye.get("eps_actual") is None):
+        basis = qm_ep.eps_note(eps, fc, "Nasdaq", _num(nd.get("surprise")))     # 27.11.2026 (т. 9) знак / отношение; 10.12.2026 (А1) и без сметната изненада
         out["eps"] = {"actual": eps, "estimate": fc, "source": "Nasdaq", "surprise": None if basis else _num(nd.get("surprise")), **({"basis": basis} if basis else {})}
         eps_text = (f"EPS ${eps:.2f}" + (f" срещу ${fc:.2f} очаквана" if fc is not None else " (очаквана: няма данни)") + " (Nasdaq)"
                     + (f" — {basis}" if basis else ""))
     elif ye.get("eps_actual") is not None:
-        out["eps"] = {"actual": ye["eps_actual"], "estimate": ye.get("eps_estimate"), "source": "Yahoo"}
-        eps_text = f"EPS ${ye['eps_actual']:.2f}" + (f" срещу ${ye['eps_estimate']:.2f} очаквана" if ye.get("eps_estimate") is not None else "") + " (Yahoo)"
+        basis = qm_ep.eps_basis(ye["eps_actual"], ye.get("eps_estimate"))
+        out["eps"] = {"actual": ye["eps_actual"], "estimate": ye.get("eps_estimate"), "source": "Yahoo", **({"basis": basis} if basis else {})}
+        eps_text = (f"EPS ${ye['eps_actual']:.2f}" + (f" срещу ${ye['eps_estimate']:.2f} очаквана" if ye.get("eps_estimate") is not None else "") + " (Yahoo)"
+                    + (f" — {basis}" if basis else "") + (f"; Nasdaq — ${eps:.2f}, предварително" if eps is not None else ""))
     else:
         eps_text = "EPS: няма данни (отчетът още не е в Nasdaq / Yahoo)"
     est = c.get("revenue_estimate")

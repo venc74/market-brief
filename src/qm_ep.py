@@ -455,7 +455,8 @@ def code_facts(r: dict) -> dict:
     out = {}
     e = r.get("eps") or {}
     if e.get("reported") is not None:
-        out["eps_from_code"] = {"reported": e["reported"], "estimate": e.get("estimate"), "surprise_pct": e.get("surprise_pct")}
+        note = eps_note(e["reported"], e.get("estimate"), e.get("source"), e.get("surprise_pct"))          # 10.12.2026 (А1): различна / непотвърдена основа — без изненада
+        out["eps_from_code"] = {"reported": e["reported"], "estimate": e.get("estimate"), "surprise_pct": None if note else e.get("surprise_pct"), **({"basis": note} if note else {})}
     elif e.get("error"):
         out["eps_from_code"] = f"не е наличен ({e['error']})"
     if r.get("filings_8k"):
@@ -944,6 +945,25 @@ def eps_basis(reported, estimate) -> str | None:
     return None
 
 
+# 10.12.2026 (пакет 10.12, А1): Nasdaq без сметната изненада — числото е предварително. Реално (сутрешните брифове срещу прессъобщенията, 8-K ex. 99.1):
+# AVGO 10.12 $1.61 (GAAP $3.22, коригиран $3.91; Nasdaq по-късно $3.60), MRVL 02.12 $0.62 (GAAP $0.75, коригиран $1.11), DELL 25.11 $2.35 (коригиран $9.45) —
+# и трите без „surprise“ в Nasdaq; Yahoo даде коригираното число и в четирите случая с 8-K (+ AVAV $0.89).
+EPS_UNCONFIRMED = "основата не е потвърдена (Nasdaq още не е сметнал изненадата — числото е предварително) — изненадата не се смята"
+
+
+def eps_note(reported, estimate, source: str | None = None, surprise_pct=None) -> str | None:
+    """
+    10.12.2026 (пакет 10.12, А1): сравнява се САМО еднаква основа → бележка, ако не е; иначе None. eps_basis (знак / отношение) + Nasdaq без сметната изненада
+    (EPS_UNCONFIRMED). Двойката на Yahoo („Reported EPS“ / „EPS Estimate“) е от един доставчик — същата основа. Чиста функция.
+    """
+    b = eps_basis(reported, estimate)
+    if b:
+        return b
+    if source == "Nasdaq" and isinstance(reported, (int, float)) and isinstance(estimate, (int, float)) and surprise_pct is None:
+        return EPS_UNCONFIRMED
+    return None
+
+
 def eps_nasdaq(sym: str, session: str | None, fetch=None) -> dict:
     """
     27.11.2026 (уикенд пакет, т. 9): втори източник за EPS при отчета — календарът на Nasdaq за деня на сесията и следващия делничен (след затварянето / преди отварянето):
@@ -998,7 +1018,7 @@ def earnings_line(s: dict | None) -> str:
     if s.get("reported") is None:
         return f"отчет (8-K т. 2.02): изненадата в EPS не е налична ({s.get('error') or 'няма данни'})"
     est = f" срещу очаквани ${s['estimate']:.2f}" if s.get("estimate") is not None else ""
-    basis = eps_basis(s.get("reported"), s.get("estimate"))                # 27.11.2026 (т. 9): едно към едно или „основата е различна“
+    basis = eps_note(s.get("reported"), s.get("estimate"), s.get("source"), s.get("surprise_pct"))     # 10.12.2026 (А1): и Nasdaq без сметната изненада
     sp = f" — {basis}" if basis else (f" (изненада {s['surprise_pct']:+.1f}%)" if s.get("surprise_pct") is not None else "")
     src = f", {s['source']}" if s.get("source") == "Nasdaq" else ""
     return f"отчет: EPS ${s['reported']:.2f}{est}{sp}" + (f" ({s['source']})" if src else "")
