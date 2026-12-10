@@ -1,21 +1,19 @@
 {
- "_note": "Ръчно поддържан списък за секцията '🔎 Наблюдавани тикъри'. Добавяй/махай тикъри тук и commit-ни — ефектът е видим в следващия дневен бриф. Премахването оттук НЕ влияе на това дали компанията се появява другаде в брифа (GLB / COT / CANSLIM са независими механизми). Имената (\"names\") — записани веднъж на 03.11.2026 от брифа на 30.10 (Yahoo longName); брифът не ги тегли от Yahoo .info. Нов тикър → добави и името му. 16.11.2026: махнати SAP, BFLY, TDOC, BHC, BLSH, CRCL, ELF, BMNR; добавен HONA (името — от списъка на SEC company_tickers, „Honeywell Aerospace“; 17.11.2026: имената тук не зависят от 13F модула — той е махнат). 19.11.2026: добавен ANT (Anthropic; на борсата от 19.11 — без 52-седм. показатели; името — Yahoo quoteSummary „Anthropic, PBC Class A Common Stock“ без класа).",
+ "_note": "Ръчно поддържан списък за секцията '🔎 Наблюдавани тикъри'. Добавяй/махай тикъри тук и commit-ни — ефектът е видим в следващия дневен бриф. Премахването оттук НЕ влияе на това дали компанията се появява другаде в брифа (GLB / COT / CANSLIM са независими механизми). Имената (\"names\") — записани веднъж на 03.11.2026 от брифа на 30.10 (Yahoo longName); брифът не ги тегли от Yahoo .info. Нов тикър → добави и името му. 16.11.2026: махнати SAP, BFLY, TDOC, BHC, BLSH, CRCL, ELF, BMNR; добавен HONA (името — от списъка на SEC company_tickers, „Honeywell Aerospace“; 17.11.2026: имената тук не зависят от 13F модула — той е махнат). 19.11.2026: добавен ANT (Anthropic; на борсата от 19.11 — без 52-седм. показатели; името — Yahoo quoteSummary „Anthropic, PBC Class A Common Stock“ без класа). 10.12.2026: махнати AI (C3.ai), CRBG, SIRI; добавени KLAR (името — SEC submissions „Klarna Group plc“; на NYSE от 09.2025 — 315 бара към 10.12, 52-седм. показатели — от последните 252) и TYL („Tyler Technologies, Inc.“).",
  "tickers": [
-  "AI",
-  "CRBG",
   "DOCU",
   "ACN",
-  "SIRI",
   "HONA",
-  "ANT"
+  "ANT",
+  "KLAR",
+  "TYL"
  ],
  "names": {
-  "AI": "C3.ai, Inc.",
-  "CRBG": "Corebridge Financial, Inc.",
   "DOCU": "DocuSign, Inc.",
   "ACN": "Accenture plc",
-  "SIRI": "Sirius XM Holdings Inc.",
   "HONA": "Honeywell Aerospace Inc.",
-  "ANT": "Anthropic, PBC"
+  "ANT": "Anthropic, PBC",
+  "KLAR": "Klarna Group plc",
+  "TYL": "Tyler Technologies, Inc."
  }
 }
