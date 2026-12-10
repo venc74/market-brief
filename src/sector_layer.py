@@ -135,6 +135,24 @@ def rs_word(rs_4w, rs_12w) -> str | None:
     return _w(rs_4w, rs_12w)
 
 
+def word_12w(rs_4w, rs_12w) -> str | None:
+    """
+    10.12.2026 (пакет 10.12, В11): 4 седм. в мъртвата зона (±RS_WORD_DEAD_ZONE) решават „в крак с пазара“ независимо от 12 седм. — XLK 07.12: RS −0.3 / −10.1 → „в крак с
+    пазара“, а за 12 седм. изостава с 10 пункта. → „за 12 седм. изостава“ / „за 12 седм. води“ до думата; извън мъртвата зона на 4 седм. или 12 седм. в нея → None. Думата
+    (rs_word) не се сменя — по нея са водещите, изоставащите и проверките. Чиста функция.
+    """
+    from src.watch_monitor import rs_sign
+    if rs_4w is None or rs_12w is None or rs_sign(rs_4w) != 0:
+        return None
+    s12 = rs_sign(rs_12w)
+    return None if s12 == 0 else ("за 12 седм. води" if s12 > 0 else "за 12 седм. изостава")
+
+
+def lag_12w_only(r: dict) -> bool:
+    """10.12.2026 (В11): редът е „в крак с пазара“ за 4 седм., но изостава за 12 седм. (стар бриф без word_12w — по числата)."""
+    return r.get("word") == "в крак с пазара" and word_12w(r.get("rs_4w"), r.get("rs_12w")) == "за 12 седм. изостава"
+
+
 def board_rows(data, spy, etfs: dict, lag: int | None = None) -> list[dict]:
     """
     Затварянията (DataFrame, колона на ETF) и SPY → редове за картата, подредени по сила: RS 4 / 12 седм. (RS линията ETF/SPY — промяна за 21 и 63 сесии, както
@@ -155,6 +173,7 @@ def board_rows(data, spy, etfs: dict, lag: int | None = None) -> list[dict]:
             day = round((float(px.iloc[-1]) / float(px.iloc[-2]) - 1) * 100, 2)          # 06.11.2026 (пакет 05–06.11, т. 6): промяната за деня (абсолютна)
             wk = round((float(px.iloc[-1]) / float(px.iloc[-6]) - 1) * 100, 2) if len(px) > 5 else None    # 18.11.2026 (спешно, т. 4): за 5 сесии (абсолютна)
             rows.append({"etf": sym, "sector": name, "chg_1d_pct": day, "chg_5d_pct": wk, "rs_4w": round(r4, 2), "rs_12w": round(r12, 2), "word": rs_word(r4, r12),
+                         "word_12w": word_12w(round(r4, 2), round(r12, 2)),                                    # 10.12.2026 (В11): „в крак“ за 4 седм., а за 12 — не
                          "strength": round((r4 + r12) / 2, 2), "strength_prev": (p4 + p12) / 2, "rs_at_6m_high": bool(float(rs.iloc[-1]) >= float(rs.max()) * 0.99),          # както sector_rotation (данните са 6 месеца)
                          "rs_4w_prev": round(p4, 2)})                                    # 16.11.2026 (пакет 16.11, т. 6): RS 4 седм. преди `lag` сесии — посоката на преднината
         except Exception as e:
@@ -311,8 +330,13 @@ def board_summary(rows: list[dict], spy_1d: float | None = None, spy_5d: float |
     lead_all = [r["sector"] for r in rows if r.get("leader", r.get("word") == "води пазара")]
     lead = lead_all[:3]
     lag = [r["sector"] for r in reversed(rows) if r.get("word") == "изостава"][:3]
+    # 10.12.2026 (пакет 10.12, В11): изоставащите само за 12 седм. (4 седм. — в мъртвата зона) не изчезват от изречението; мега-технологиите сред тях пазят „широката
+    # ротация“ — 07.12 XLK −0.3 / −10.1 обърна смисъла в „отбранителна ротация“ за един ден (06.12 и 08.12 — „широка“), без промяна в картината за 12 седм.
+    lag12 = sorted((r for r in rows if lag_12w_only(r)), key=lambda r: r["rs_12w"])[:3]
+    mega_lag4 = any(r.get("etf") in config.SECTOR_MEGA_TECH_ETFS and r.get("word") == "изостава" for r in rows)
+    mega_lag12 = any(r.get("etf") in config.SECTOR_MEGA_TECH_ETFS and lag_12w_only(r) for r in rows)
     top3 = {r["etf"] for r in rows[:3]}
-    broad = len(lead_all) >= config.SECTOR_BROAD_MIN_LEADERS and any(r.get("etf") in config.SECTOR_MEGA_TECH_ETFS and r.get("word") == "изостава" for r in rows)
+    broad = len(lead_all) >= config.SECTOR_BROAD_MIN_LEADERS and (mega_lag4 or mega_lag12)
     rd = rotation_days(rows, spy_1d, spy_5d, rsp_5d) if spy_5d is not None else None     # 18.11.2026 (спешно, т. 4): денят и седмицата; стар вход без 5 сесии — както досега
     if broad and rd and not rd["week_ok"]:                                       # по RS 4 седм. — широка, но последната седмица не я потвърждава
         why = [f"над SPY са {rd['beat_5d']} от {rd['total']} сектора"]
@@ -320,7 +344,8 @@ def board_summary(rows: list[dict], spy_1d: float | None = None, spy_5d: float |
             why.append(f"водещите средно {rd['lead_5d']:+.1f}% срещу SPY {rd['spy_5d']:+.1f}%")
         if isinstance(rsp_5d, (int, float)):
             why.append(f"RSP {rsp_5d:+.1f}%")
-        broad_text = "по RS за 4 седм. — широка ротация извън мега-технологиите, но за 5 сесии не се потвърждава (" + ", ".join(why) + ")"
+        broad_text = (f"по RS за {'4' if mega_lag4 else '12'} седм. — широка ротация извън мега-технологиите, но за 5 сесии не се потвърждава ("
+                      + ", ".join(why) + ")")
     else:
         broad_text = config.SECTOR_BROAD_TEXT
     meaning = selloff_text(rows, spy_1d) or (broad_text if broad else next((m for m, etfs in config.SECTOR_GROUPS.items() if len(top3 & set(etfs)) >= 2),
@@ -331,6 +356,9 @@ def board_summary(rows: list[dict], spy_1d: float | None = None, spy_5d: float |
     lst = _lst
     head = (f"Водят {len(lead_all)} от {len(rows)} (първите три: {lst(lead)})" if len(lead_all) > 3 else f"Водят {lst(lead)}") if lead else "Нито един сектор не води и на двата периода"
     parts = [head, f"изостават {lst(lag)}" if lag else "нито един не изостава и на двата"]
+    if lag12:                                                                    # 10.12.2026 (В11)
+        parts[1] += (f"; само за 12 седм. изостава{'т' if len(lag12) > 1 else ''} " + lst([f"{r['sector']} ({r['rs_12w']:+.1f})" for r in lag12])
+                     + " (за 4 седм. — в крак с пазара)")
     tr = leaders_trend(rows)                                                     # 16.11.2026 (т. 6): посоката на преднината — от числата
     return f"{parts[0]}; {parts[1]} — {meaning}" + (f"; {tr['text']}" if tr else "") + "."
 
