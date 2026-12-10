@@ -32,7 +32,7 @@ t = copy.deepcopy(T); t["rule"]["credit_override"] = co
 m = rc.margin(t, FX["distribution_days"])
 assert m["parts"][0] == ("до Offensive: SPY 730 под 50DMA (762) — нужни +4.4% и 50DMA да расте; distribution days червени (SPY 8, QQQ 8; праг 9) — по хистерезис — "
                          "после 2 поредни дни с изпълнени условия"), m["parts"][0]
-assert m["parts"][1] == "до Cash: още 2 червени броени уреда (сега 1: VIX)"
+assert m["parts"][1] == "до Cash: още 2 червени броени уреда (сега 1: VIX; distribution days не са сред тях — те са отделното условие)"     # 10.12.2026 (В2)
 assert not any("по броенето до Offensive" in p or "≥ 90 → червен и override Defensive" in p for p in m["parts"])
 assert "distribution days SPY 8/9, QQQ 8/9 — под прага, но блокът на Offensive се държи по хистерезис" in m["parts"]
 assert any(p.startswith("IEI/HYG: скок IEI/HYG (10д RoC ≥ 90-и перц.) — 84-и ✗; override само при кредитен натиск — сега има") for p in m["parts"])

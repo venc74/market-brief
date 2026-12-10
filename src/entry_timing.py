@@ -144,7 +144,56 @@ def _count_distribution_days(sym: str, lookback: int) -> int | None:
     close, volume = hist["Close"], hist["Volume"]
     pct_chg = close.pct_change() * 100
     is_dd = (pct_chg <= -config.DISTRIBUTION_DAYS_MIN_DECLINE_PCT) & (volume > volume.shift(1))
+    try:
+        LAST_DD[sym] = dd_window(close, volume, lookback)                       # 10.12.2026 (пакет 10.12, В2): кои дни влязоха / излязоха
+    except Exception:
+        LAST_DD.pop(sym, None)
     return int(is_dd.iloc[-lookback:].sum())
+
+
+LAST_DD: dict[str, dict] = {}
+
+
+def dd_window(close, volume, lookback: int) -> dict:
+    """
+    10.12.2026 (пакет 10.12, В2): distribution days в прозореца и промяната с последната сесия — {"count", "dates", "last": {"date", "pct", "vol_up", "dd"}, "dropped": дата | None}.
+    04.12: SPY −1.50% при обем 54.1 млн. > 36.8 млн. — distribution day, но същия ден 29.10 (също такъв) излезе от 25-те сесии → броят остана 9. Чиста функция.
+    """
+    pct = close.pct_change() * 100
+    up = volume > volume.shift(1)
+    dd = (pct <= -config.DISTRIBUTION_DAYS_MIN_DECLINE_PCT) & up
+    win = dd.iloc[-lookback:]
+    d = lambda ts: ts.date().isoformat() if hasattr(ts, "date") else str(ts)[:10]
+    out_ts = dd.index[-lookback - 1] if len(dd) > lookback else None
+    return {"count": int(win.sum()), "dates": [d(x) for x in win[win].index],
+            "last": {"date": d(dd.index[-1]), "pct": round(float(pct.iloc[-1]), 2), "vol_up": bool(up.iloc[-1]), "dd": bool(dd.iloc[-1])},
+            "dropped": d(out_ts) if out_ts is not None and bool(dd.loc[out_ts]) else None}
+
+
+def dd_change_text(changes: dict) -> str:
+    """
+    10.12.2026 (В2): какво се промени с последната сесия — „04.12: +1 (−1.50% при по-висок обем) и −1 (29.10 излезе от 25-те сесии) — броят не се мени“. SPY и QQQ с еднакви
+    дати — веднъж („SPY и QQQ“). Без промяна и без спад ≥ прага → "". Чиста функция.
+    """
+    _dm = lambda iso: f"{iso[8:10]}.{iso[5:7]}"
+    lines = {}
+    for sym, w in (changes or {}).items():
+        if not w or not w.get("last"):
+            continue
+        last, gone = w["last"], w.get("dropped")
+        bits = []
+        if last["dd"]:
+            bits.append(f"+1 ({last['pct']:+.2f}% при по-висок обем)")
+        elif last["pct"] <= -config.DISTRIBUTION_DAYS_MIN_DECLINE_PCT:
+            bits.append(f"{last['pct']:+.2f}%, но обемът е под предходния — не е distribution day")
+        if gone:
+            bits.append(f"−1 ({_dm(gone)} излезе от {config.DISTRIBUTION_DAYS_LOOKBACK}-те сесии)")
+        if not bits:
+            continue
+        net = int(last["dd"]) - int(bool(gone))
+        txt = f"{_dm(last['date'])}: " + " и ".join(bits) + (" — броят не се мени" if last["dd"] and gone else "")
+        lines.setdefault((txt, net), []).append(sym)
+    return " · ".join(f"{' и '.join(syms)} {txt}" for (txt, _), syms in lines.items())
 
 
 def distribution_series(spy_hist, qqq_hist) -> list[dict]:
@@ -209,7 +258,7 @@ def evaluate_distribution_days() -> dict | None:
     Graceful: провал на fetch за ДВАТА индекса → None (dashboard-ът скрива
     целия елемент). Провал само на единия → продължава с наличния.
     """
-    LAST_BAR.clear(); LAST_STATUS.clear()
+    LAST_BAR.clear(); LAST_STATUS.clear(); LAST_DD.clear()
     spy_count, qqq_count = None, None
     errors = {}
     for sym in ("SPY", "QQQ"):
@@ -247,7 +296,9 @@ def evaluate_distribution_days() -> dict | None:
 
     if missing:
         label += f" · {missing[0]} не се изтегли днес — само по {'QQQ' if missing[0] == 'SPY' else 'SPY'}"
-    return {"count": gate_count, "spy_count": spy_count, "qqq_count": qqq_count,
+    changes = {s: LAST_DD[s] for s in ("SPY", "QQQ") if s in LAST_DD}                 # 10.12.2026 (В2): +1 / −1 с последната сесия
+    change_text = dd_change_text(changes)
+    return {"count": gate_count, "spy_count": spy_count, "qqq_count": qqq_count, "changes": changes, "change_text": change_text,
             "status": status, "label": label, "methodology_note": METHODOLOGY_NOTE,
             "as_of": LAST_BAR.get("SPY") or LAST_BAR.get("QQQ"), "fetch_status": LAST_STATUS["status"], "missing": missing}
 

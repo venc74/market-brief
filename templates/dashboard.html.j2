@@ -468,7 +468,7 @@
          Стари брифове без `counts` показват regime_reason както преди. #}
       {% if thermometer.rule is defined and thermometer.rule %}
         {# 17.11.2026 (пакет 3): едното пазарно правило — ред с условията (✓ / ✗) и престоя; уредите — само информация #}
-        <div class="regime-reason">{% for c in thermometer.rule.conditions %}<span style="color:{{ 'var(--green)' if c.ok else 'var(--red)' }}">{{ c.text }}</span>{{ " · " if not loop.last else "" }}{% endfor %}</div>
+        <div class="regime-reason">{% for c in thermometer.rule.conditions %}<span style="color:{{ 'var(--green)' if c.ok else 'var(--red)' }}">{{ c.text }}</span>{% if c.key == "dd" and not c.ok %} <span style="color:var(--muted)">(отделно условие — не е сред броените уреди)</span>{% endif %}{{ " · " if not loop.last else "" }}{% endfor %}</div>{# 10.12.2026 (В2) #}
         {% if thermometer.rule.pending %}<div class="regime-reason" style="color:var(--yellow)">⏳ {{ thermometer.rule.pending }}</div>{% endif %}
         {% if thermometer.rule.cash %}<div class="regime-reason" style="color:var(--red)">{{ thermometer.rule.line.split(" · Cash: ")[1].split(" · ")[0] if " · Cash: " in thermometer.rule.line else "" }}</div>{% endif %}
         {% if thermometer.overrides %}<div class="regime-reason" style="color:var(--yellow)">{% for o in thermometer.overrides %}⚡ {{ o.text }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
@@ -671,6 +671,7 @@
       <div class="t-name">Distribution Days <span style="opacity:.6">(подобно на IBD)</span></div>
       <div class="t-val">{{ distribution_days.count }}</div>
       <div class="t-label">{{ distribution_days.label }}</div>
+      {% if distribution_days.change_text %}<div class="t-label" style="margin-top:4px">{{ distribution_days.change_text }}</div>{% endif %}{# 10.12.2026 (В2): +1 / −1 с последната сесия #}
     </div>
     {% endif %}
   </div>

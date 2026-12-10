@@ -508,7 +508,9 @@ def _rule_margin(t: dict, R: int, reds: str) -> list[str]:
     elif r.get("pending"):
         parts.append(r["pending"])
     if not r.get("cash") and t.get("regime") != "Cash":
-        parts.append(f"до Cash: още {_plural(max(3 - R, 0), 'червен', 'червени')} броени уреда (сега {R}{reds})")
+        dd_red = any(c.get("key") == "dd" and not c.get("ok") for c in r.get("conditions") or [])            # 10.12.2026 (пакет 10.12, В2)
+        parts.append(f"до Cash: още {_plural(max(3 - R, 0), 'червен', 'червени')} броени уреда (сега {R}{reds}"
+                     + ("; distribution days не са сред тях — те са отделното условие" if dd_red else "") + ")")
     return parts
 
 
