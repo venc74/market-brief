@@ -2087,6 +2087,7 @@ def update_backtest_tracker(today_action: list[dict] | None = None,
         else:
             _resolve_open_positions(tracker)
         stamp_fill_regime(tracker, LAST_DAY_REGIME)                 # 10.12.2026 (пакет 10.12, А3): режимът в деня на входа (LIVN — Cash при картата, Defensive при входа)
+        stamp_renewals(tracker)                                        # 10.12.2026 (пакет 10.12, Б2): подновеният buy-stop на същото ниво (LLY 03.12 → 10.12)
         _save_tracker(tracker)
     except Exception as e:
         print(f"[backtest] update_backtest_tracker failed: {e}")
@@ -2214,6 +2215,75 @@ def other_statuses(records: list[dict], counted: set) -> list[dict]:
     return sorted(by.values(), key=lambda g: -g["n"])
 
 
+RENEWAL_LEVEL_TOL_PCT = 0.5                                       # 10.12.2026 (пакет 10.12, Б2): „същото ниво“ — до 0.5%
+RENEWAL_MAX_GAP_SESSIONS = 10                                     # и до 10 сесии след края на предишния прозорец
+
+
+def renewal_links(records: list[dict]) -> dict:
+    """
+    10.12.2026 (пакет 10.12, Б2): подновен buy-stop — нов запис за същия тикър на същото ниво (±RENEWAL_LEVEL_TOL_PCT), след като предишният прозорец изтече без вход
+    (not_triggered) и до RENEWAL_MAX_GAP_SESSIONS сесии след края му. LLY: 03.12 ($1475.25, до 09.12) → 10.12 ($1475.25, до 16.12). → {(тикър, ден на новия): (тикър, ден на предишния)}.
+    Чиста функция (NYSE сесии — sessions).
+    """
+    from src import sessions
+    by: dict = {}
+    for r in records:
+        by.setdefault(r.get("ticker"), []).append(r)
+    out = {}
+    for t, lst in by.items():
+        lst = sorted(lst, key=lambda r: str(r.get("entry_date")))
+        for a, b in zip(lst, lst[1:]):
+            try:
+                if a.get("status") != "not_triggered" or not a.get("buy_stop") or not b.get("buy_stop") or not a.get("valid_through"):
+                    continue
+                if abs(b["buy_stop"] / a["buy_stop"] - 1) * 100 > RENEWAL_LEVEL_TOL_PCT:
+                    continue
+                d, end = sessions.next_session(dt.date.fromisoformat(str(a["valid_through"])[:10])), dt.date.fromisoformat(str(b["entry_date"])[:10])
+                gap = 0
+                while d < end and gap <= RENEWAL_MAX_GAP_SESSIONS:
+                    d, gap = sessions.next_session(d), gap + 1
+                if gap <= RENEWAL_MAX_GAP_SESSIONS:
+                    out[(t, str(b["entry_date"])[:10])] = (t, str(a["entry_date"])[:10])
+            except (TypeError, ValueError, ZeroDivisionError):
+                continue
+    return out
+
+
+def stamp_renewals(tracker: dict) -> int:
+    """10.12.2026 (Б2): "renewal_of" ("ТИКЪР ДАТА" на предишния запис) върху подновените buy-stop записи. Идемпотентно. → броят нови."""
+    recs = [r for r in (tracker or {}).values() if isinstance(r, dict) and record_category(r) == CATEGORY_BUYSTOP]
+    n = 0
+    for (t, d), (_, pd_) in renewal_links(recs).items():
+        for r in recs:
+            if r.get("ticker") == t and str(r.get("entry_date"))[:10] == d and r.get("renewal_of") != f"{t} {pd_}":
+                r["renewal_of"] = f"{t} {pd_}"
+                n += 1
+    return n
+
+
+def renewal_summary(records: list[dict]) -> dict:
+    """
+    10.12.2026 (Б2): „не се задействаха“ по СЕТЪП — прозорецът, подновен на същото ниво, не е отделен неуспех: веригата се брои веднъж, по последния запис.
+    → {"not_triggered_setups", "chains": [{ticker, dates, level, last_status}]}. Чиста функция.
+    """
+    links = renewal_links(records)
+    prev_of_next = {v: k for k, v in links.items()}
+    key = lambda r: (r.get("ticker"), str(r.get("entry_date"))[:10])
+    by_key = {key(r): r for r in records}
+    nt_setups = sum(1 for r in records if r.get("status") == "not_triggered" and key(r) not in prev_of_next)
+    chains = []
+    for r in sorted(records, key=lambda r: str(r.get("entry_date"))):
+        k = key(r)
+        if k in links or k not in prev_of_next:
+            continue                                                                  # само началата на веригите
+        seq = [k]
+        while seq[-1] in prev_of_next:
+            seq.append(prev_of_next[seq[-1]])
+        last = by_key.get(seq[-1]) or {}
+        chains.append({"ticker": k[0], "dates": [f"{d[8:10]}.{d[5:7]}" for _, d in seq], "level": r.get("buy_stop"), "last_status": last.get("status")})
+    return {"not_triggered_setups": nt_setups, "chains": chains}
+
+
 def get_buystop_summary() -> dict:
     """
     Пакет 1б: обобщение на ОТДЕЛНАТА книга "buystop" (Watchlist buy-stop кандидати) — не е препоръка и не е позиция. Чисто локално четене
@@ -2274,6 +2344,7 @@ def get_buystop_summary() -> dict:
                 "max_chase": r.get("max_chase"), "stop_loss": r.get("stop_loss"), "target_1": r.get("target_1"),
                 "valid_through": r.get("valid_through"), "fill_date": r.get("fill_date"), "fill_price": r.get("fill_price"),
                 "current_r": r.get("current_r"), "regime": r.get("regime"), "fill_regime": r.get("fill_regime"), "also_action": _also_action(r), "spinoff_note": r.get("spinoff_note"),
+                "renewal_of": r.get("renewal_of"),                                                                                    # 10.12.2026 (Б2)
                 "fill_risk_pct": r.get("fill_risk_pct"), "fill_target_r": r.get("fill_target_r"),          # 06.11.2026 (т. 1): реалният риск при входа
                 "pre_reaction": r.get("pre_reaction"), "market_gap": r.get("market_gap"),                                                     # 06.11.2026 (т. 4)
                 "entry_volume_ratio": r.get("entry_volume_ratio"), "entry_volume_half": half_session(r.get("fill_date")), "deal": r.get("deal"),
@@ -2288,6 +2359,7 @@ def get_buystop_summary() -> dict:
         "pending": by_status.get("pending", 0), "open": by_status.get("open", 0) + by_status.get("trailing", 0),
         "closed": len(closed), "triggered": len(triggered), "not_triggered": not_triggered, "skipped": skipped,
         "other": other_statuses(records, {"pending", "open", "trailing", "not_triggered", "skipped_extended", "invalid_risk"}),     # 10.12.2026 (Б1): сборът = „Записани“
+        "renewals": renewal_summary(records),                                                     # 10.12.2026 (Б2): подновените на същото ниво — по сетъп
         "also_action": sum(1 for r in records if _also_action(r)),
         "not_triggered_pct": round(100 * not_triggered / window_done, 1) if window_done else None,
         "avg_realized_r": round(sum(rs) / len(rs), 2) if rs else None,
