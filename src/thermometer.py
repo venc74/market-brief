@@ -359,12 +359,7 @@ def vix_term_structure() -> dict:
             raise ValueError("insufficient VIX9D/VIX3M data")
         ratio = vix9d / vix3m
 
-        if ratio < config.VIX_TERM_WARNING_THRESHOLD:
-            status, note = "green", "contango, нормално"
-        elif ratio < config.VIX_TERM_BACKWARDATION_THRESHOLD:
-            status, note = "yellow", "леко изравняване"
-        else:
-            status, note = "red", "backwardation — остър стрес ⚠"
+        status, note = vix_term_note(ratio)
 
         return {
             "name": "VIX Term Structure", "value": round(ratio, 3), "status": status,
@@ -375,6 +370,24 @@ def vix_term_structure() -> dict:
         print(f"[thermo] VIX term structure failed: {e}")
         return {"name": "VIX Term Structure", "value": None, "status": "yellow",
                 "hide": True, "label": ""}
+
+
+VIX_TERM_FLAT_BAND = 0.02          # 10.12.2026 (пакет 10.12, В3): до 2% над 1.00 — „изравнена“; над това — краят на кривата е обърнат
+
+
+def vix_term_note(ratio: float) -> tuple[str, str]:
+    """
+    10.12.2026 (пакет 10.12, В3): цветът и думата на VIX9D / VIX3M. Цветът — както досега (праговете в config; уредът се брои); думата — по-точна: до 10.12 всичко между 1.00
+    и 1.10 беше „леко изравняване“, а при 1.07 (08.12) VIX9D е 7% над VIX3M — кривата е обърната в късия край. Сега: < 1.00 — contango; 1.00–1.02 — изравнена;
+    1.02–1.10 — „обърната в късия край: VIX9D с N% над VIX3M“; ≥ 1.10 — backwardation, остър стрес. Чиста функция.
+    """
+    if ratio < config.VIX_TERM_WARNING_THRESHOLD:
+        return "green", "contango, нормално"
+    if ratio < config.VIX_TERM_BACKWARDATION_THRESHOLD:
+        if ratio < config.VIX_TERM_WARNING_THRESHOLD + VIX_TERM_FLAT_BAND:
+            return "yellow", "изравнена — VIX9D ≈ VIX3M, contango-то изчезна"
+        return "yellow", f"обърната в късия край — VIX9D с {(ratio - 1) * 100:.0f}% над VIX3M: защитата за дните напред е по-скъпа от тримесечната"
+    return "red", "backwardation — остър стрес ⚠"
 
 
 def _pct_ord(p: float, ref: float | None = None, near: float = 2.0) -> str:

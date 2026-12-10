@@ -1,0 +1,55 @@
+{
+ "_note": "РЕАЛНО: плочката VIX Term Structure от брифовете 23.11, 03.12, 07.12, 08.12, 09.12 (стойност, цвят, публикуван етикет) и HY / IG OAS от брифа на 10.12 (hy, ig, публикуван етикет; FRED). Пакет 10.12, В3–В4.",
+ "vix": {
+  "2026-12-03": {
+   "value": 0.877,
+   "status": "green",
+   "label": "VIX9D 17.8 / VIX 18.4 / VIX3M 20.2 → ratio 0.88 (contango, нормално)"
+  },
+  "2026-12-07": {
+   "value": 1.0,
+   "status": "yellow",
+   "label": "VIX9D 22.5 / VIX 21.7 / VIX3M 22.5 → ratio 1.00 (леко изравняване)"
+  },
+  "2026-12-08": {
+   "value": 1.066,
+   "status": "yellow",
+   "label": "VIX9D 25.4 / VIX 23.3 / VIX3M 23.8 → ratio 1.07 (леко изравняване)"
+  },
+  "2026-12-09": {
+   "value": 1.024,
+   "status": "yellow",
+   "label": "VIX9D 23.4 / VIX 21.8 / VIX3M 22.8 → ratio 1.02 (леко изравняване)"
+  },
+  "2026-11-23": {
+   "value": 1.316,
+   "status": "red",
+   "label": "VIX9D 40.7 / VIX 35.9 / VIX3M 30.9 → ratio 1.32 (backwardation — остър стрес ⚠)"
+  }
+ },
+ "oas_2026-12-10": {
+  "hy": {
+   "value": 3.6,
+   "as_of": "2026-12-08",
+   "chg_bp": 30,
+   "percentile": 94.9,
+   "chg_pct": 88.0,
+   "n_history": 784,
+   "history_from": "2023-12-11",
+   "hide": false,
+   "series": "BAMLH0A0HYM2"
+  },
+  "ig": {
+   "value": 0.95,
+   "as_of": "2026-12-08",
+   "chg_bp": 5,
+   "percentile": 80.8,
+   "chg_pct": 83.6,
+   "n_history": 783,
+   "history_from": "2023-12-11",
+   "hide": false,
+   "series": "BAMLC0A0CM"
+  },
+  "label": "HY 3.60% (+30 б.п. за 20 дни — 88. percentile на промяната; нивото — 95. percentile) · IG 0.95% (+5 б.п. за 20 дни — 84. percentile на промяната; нивото — 81. percentile) · към 08.12, перцентил спрямо историята от 11.12.2023 (FRED дава ~3 г.) · OAS се разширява умерено (HY 88., IG 84. percentile на промяната), IEI/HYG още не · само информативен, не влиза в режима"
+ }
+}
