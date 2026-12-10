@@ -696,8 +696,13 @@ def breadth_relative(ind: dict, hist: list[tuple[str, float]]) -> dict:
         d = v - prev
         dirw = (f" · за {k} сесии {prev:.1f}% → {v:.1f}% — " + ("стеснява се" if d <= -config.BREADTH_DIR_DEADZONE_PP else "разширява се" if d >= config.BREADTH_DIR_DEADZONE_PP
                                                              else f"без ясна посока (под ±{config.BREADTH_DIR_DEADZONE_PP:g} п.п.)"))
+    # 10.12.2026 (пакет 10.12, В8): и дневната промяна — от предишния записан бриф, с датата му (пропуснат бриф → датата го казва)
+    p1d, p1 = hist[-1]
+    day = f" · от предишния бриф ({p1d[8:10]}.{p1d[5:7]}) {p1:.1f}% → {v:.1f}%, {v - p1:+.1f} п.п."
+    dirw = day + dirw
     since = hist[0][0]
-    ind["relative"] = {"n": len(vals), "since": since, "pct": pct, "low": round(lo, 1), "high": round(hi, 1), "prev": prev, "word": word}
+    ind["relative"] = {"n": len(vals), "since": since, "pct": pct, "low": round(lo, 1), "high": round(hi, 1), "prev": prev, "word": word,
+                       "prev_day": {"date": p1d, "value": p1, "chg_pp": round(v - p1, 1)}}
     ind["label"] = (f"{v:.1f}% над 40dMA — {word}: {pct}-и перцентил от {len(vals)} брифа (от {since[8:10]}.{since[5:7]}; праг: под {config.BREADTH_REL_LOW_PCT:g}-и = {lo:.1f}% — слаба, "
                     f"над {config.BREADTH_REL_HIGH_PCT:g}-и = {hi:.1f}% — силна){dirw}" + (f" · {old_note}" if extreme and old_note else ""))
     return ind
