@@ -1,5 +1,5 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "rows": [
   {
    "ticker": "ACP",
@@ -8,8 +8,8 @@
    "ratio": "1:4",
    "split_type": "reverse",
    "date_human": "Dec 07, 2026",
-   "price": 16.4,
-   "market_cap": 514429776.0341835
+   "price": 16.31,
+   "market_cap": 511606680.9478569
   },
   {
    "ticker": "SITM",
@@ -18,8 +18,18 @@
    "ratio": "3:1",
    "split_type": "normal",
    "date_human": "Dec 07, 2026",
-   "price": 141.69,
-   "market_cap": 12841250577.432678
+   "price": 135.91,
+   "market_cap": 12317413952.524017
+  },
+  {
+   "ticker": "CYPH",
+   "company": "Cypherpunk Technologies Inc.",
+   "date": "2026-12-11",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 11, 2026",
+   "price": 11.8,
+   "market_cap": 1758690825.8274279
   }
  ],
  "horizon": [
@@ -537,7 +547,6 @@
    "AIFC",
    "BLNK",
    "CETX",
-   "CYPH",
    "HPAI",
    "JDZG",
    "MYSZ"
@@ -569,7 +578,7 @@
    "FPSX",
    "SNDG"
   ],
-  "passed": 2,
+  "passed": 3,
   "state": "ok"
  }
 }

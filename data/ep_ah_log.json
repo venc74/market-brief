@@ -32,7 +32,16 @@
    "open_gap_pct": 12.17,
    "close_pct": 9.55,
    "high_pct": 15.34,
-   "resolved_on": "2026-10-22"
+   "resolved_on": "2026-10-22",
+   "r_open": {
+    "entry": 36.42,
+    "stop": 34.3698,
+    "adr": 5.63,
+    "r1": -0.41,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "MANH",
@@ -49,7 +58,16 @@
    "open_gap_pct": 7.06,
    "close_pct": 2.46,
    "high_pct": 8.56,
-   "resolved_on": "2026-10-29"
+   "resolved_on": "2026-10-29",
+   "r_open": {
+    "entry": 250.5,
+    "stop": 243.0956,
+    "adr": 2.96,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "FN",
@@ -66,7 +84,16 @@
    "open_gap_pct": 4.86,
    "close_pct": 15.45,
    "high_pct": 18.14,
-   "resolved_on": "2026-11-04"
+   "resolved_on": "2026-11-04",
+   "r_open": {
+    "entry": 329.99,
+    "stop": 307.9866,
+    "adr": 6.67,
+    "r1": 1.52,
+    "r5": -1.0,
+    "r5_day": 3,
+    "stopped": true
+   }
   },
   {
    "ticker": "DUOL",
@@ -86,7 +113,16 @@
    "resolved_on": "2026-11-05",
    "pm_price": 155.59,
    "pm_gap_pct": 21.55,
-   "pm_last_ny": "09:05"
+   "pm_last_ny": "09:05",
+   "r_open": {
+    "entry": 159.995,
+    "stop": 152.1462,
+    "adr": 4.91,
+    "r1": 0.16,
+    "r5": -0.42,
+    "r5_day": 5,
+    "stopped": false
+   }
   },
   {
    "ticker": "APP",
@@ -106,7 +142,16 @@
    "resolved_on": "2026-11-06",
    "pm_price": 336.0,
    "pm_gap_pct": 23.64,
-   "pm_last_ny": "09:05"
+   "pm_last_ny": "09:05",
+   "r_open": {
+    "entry": 349.83,
+    "stop": 333.8572,
+    "adr": 4.57,
+    "r1": 0.39,
+    "r5": 3.44,
+    "r5_day": 5,
+    "stopped": false
+   }
   },
   {
    "ticker": "ABNB",
@@ -126,7 +171,16 @@
    "resolved_on": "2026-11-09",
    "pm_price": 193.1881,
    "pm_gap_pct": 13.55,
-   "pm_last_ny": "09:05"
+   "pm_last_ny": "09:05",
+   "r_open": {
+    "entry": 191.145,
+    "stop": 185.8259,
+    "adr": 2.78,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "SANM",
@@ -143,7 +197,16 @@
    "open_gap_pct": 11.2,
    "close_pct": 3.87,
    "high_pct": 12.25,
-   "resolved_on": "2026-11-11"
+   "resolved_on": "2026-11-11",
+   "r_open": {
+    "entry": 166.4,
+    "stop": 155.306,
+    "adr": 6.67,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "AAON",
@@ -163,7 +226,16 @@
    "resolved_on": "2026-11-11",
    "pm_price": 72.0,
    "pm_gap_pct": 14.52,
-   "pm_last_ny": "09:07"
+   "pm_last_ny": "09:07",
+   "r_open": {
+    "entry": 71.64,
+    "stop": 66.6239,
+    "adr": 7.0,
+    "r1": 0.67,
+    "r5": 1.31,
+    "r5_day": 5,
+    "stopped": false
+   }
   },
   {
    "ticker": "BRKR",
@@ -184,7 +256,16 @@
    "open_gap_pct": 15.73,
    "close_pct": 12.9,
    "high_pct": 22.09,
-   "resolved_on": "2026-11-13"
+   "resolved_on": "2026-11-13",
+   "r_open": {
+    "entry": 65.39,
+    "stop": 62.1006,
+    "adr": 5.03,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "KD",
@@ -205,7 +286,16 @@
    "open_gap_pct": 15.22,
    "close_pct": 30.14,
    "high_pct": 39.26,
-   "resolved_on": "2026-11-13"
+   "resolved_on": "2026-11-13",
+   "r_open": {
+    "entry": 14.91,
+    "stop": 14.189,
+    "adr": 4.84,
+    "r1": 2.68,
+    "r5": 3.27,
+    "r5_day": 5,
+    "stopped": false
+   }
   },
   {
    "ticker": "LIVN",
@@ -226,7 +316,16 @@
    "open_gap_pct": 12.23,
    "close_pct": 17.88,
    "high_pct": 24.38,
-   "resolved_on": "2026-11-13"
+   "resolved_on": "2026-11-13",
+   "r_open": {
+    "entry": 89.675,
+    "stop": 87.1493,
+    "adr": 2.82,
+    "r1": 1.79,
+    "r5": 0.58,
+    "r5_day": 5,
+    "stopped": false
+   }
   },
   {
    "ticker": "TPR",
@@ -247,7 +346,16 @@
    "open_gap_pct": 11.72,
    "close_pct": 7.07,
    "high_pct": 15.1,
-   "resolved_on": "2026-11-13"
+   "resolved_on": "2026-11-13",
+   "r_open": {
+    "entry": 140.0,
+    "stop": 136.2034,
+    "adr": 2.71,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "VNT",
@@ -268,7 +376,16 @@
    "open_gap_pct": 11.79,
    "close_pct": 6.17,
    "high_pct": 13.52,
-   "resolved_on": "2026-11-13"
+   "resolved_on": "2026-11-13",
+   "r_open": {
+    "entry": 42.01,
+    "stop": 41.0073,
+    "adr": 2.39,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "LRCX",
@@ -289,7 +406,16 @@
    "open_gap_pct": 12.66,
    "close_pct": 8.23,
    "high_pct": 12.96,
-   "resolved_on": "2026-11-13"
+   "resolved_on": "2026-11-13",
+   "r_open": {
+    "entry": 208.65,
+    "stop": 198.1776,
+    "adr": 5.02,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "SITM",
@@ -310,7 +436,16 @@
    "open_gap_pct": 14.32,
    "close_pct": 17.44,
    "high_pct": 19.04,
-   "resolved_on": "2026-11-13"
+   "resolved_on": "2026-11-13",
+   "r_open": {
+    "entry": 135.2817,
+    "stop": 124.9599,
+    "adr": 7.63,
+    "r1": 0.36,
+    "r5": 2.09,
+    "r5_day": 5,
+    "stopped": false
+   }
   },
   {
    "ticker": "MKSI",
@@ -331,7 +466,16 @@
    "open_gap_pct": 10.66,
    "close_pct": 8.74,
    "high_pct": 10.99,
-   "resolved_on": "2026-11-13"
+   "resolved_on": "2026-11-13",
+   "r_open": {
+    "entry": 195.67,
+    "stop": 185.079,
+    "adr": 5.41,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "COHR",
@@ -352,7 +496,16 @@
    "open_gap_pct": 11.66,
    "close_pct": 13.58,
    "high_pct": 15.26,
-   "resolved_on": "2026-11-13"
+   "resolved_on": "2026-11-13",
+   "r_open": {
+    "entry": 189.55,
+    "stop": 174.2879,
+    "adr": 8.05,
+    "r1": 0.21,
+    "r5": 2.79,
+    "r5_day": 5,
+    "stopped": false
+   }
   },
   {
    "ticker": "CRWV",
@@ -373,7 +526,16 @@
    "open_gap_pct": 14.85,
    "close_pct": 24.71,
    "high_pct": 27.28,
-   "resolved_on": "2026-11-13"
+   "resolved_on": "2026-11-13",
+   "r_open": {
+    "entry": 55.965,
+    "stop": 50.0976,
+    "adr": 10.48,
+    "r1": 0.82,
+    "r5": -1.0,
+    "r5_day": 3,
+    "stopped": true
+   }
   },
   {
    "ticker": "NBIS",
@@ -394,7 +556,16 @@
    "open_gap_pct": 11.73,
    "close_pct": 15.44,
    "high_pct": 19.56,
-   "resolved_on": "2026-11-13"
+   "resolved_on": "2026-11-13",
+   "r_open": {
+    "entry": 149.72,
+    "stop": 135.2582,
+    "adr": 9.66,
+    "r1": 0.34,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "TTEK",
@@ -415,7 +586,16 @@
    "open_gap_pct": 10.02,
    "close_pct": 4.84,
    "high_pct": 11.06,
-   "resolved_on": "2026-11-13"
+   "resolved_on": "2026-11-13",
+   "r_open": {
+    "entry": 41.38,
+    "stop": 40.1182,
+    "adr": 3.05,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "NBIS",
@@ -432,7 +612,16 @@
    "open_gap_pct": 3.58,
    "close_pct": 0.87,
    "high_pct": 3.95,
-   "resolved_on": "2026-11-19"
+   "resolved_on": "2026-11-19",
+   "r_open": {
+    "entry": 109.83,
+    "stop": 99.2926,
+    "adr": 9.59,
+    "r1": -0.27,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "CRWV",
@@ -453,7 +642,16 @@
    "open_gap_pct": 29.01,
    "close_pct": 22.32,
    "high_pct": 31.36,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 50.97,
+    "stop": 45.3407,
+    "adr": 11.04,
+    "r1": -0.47,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "NVDA",
@@ -474,7 +672,16 @@
    "open_gap_pct": 33.07,
    "close_pct": 31.48,
    "high_pct": 36.62,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 167.04,
+    "stop": 157.8385,
+    "adr": 5.51,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "NBIS",
@@ -495,7 +702,16 @@
    "open_gap_pct": 35.28,
    "close_pct": 20.28,
    "high_pct": 35.35,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 110.0,
+    "stop": 98.1242,
+    "adr": 10.8,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "DELL",
@@ -516,7 +732,16 @@
    "open_gap_pct": 35.66,
    "close_pct": 20.46,
    "high_pct": 36.33,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 377.15,
+    "stop": 347.4066,
+    "adr": 7.89,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "MTSI",
@@ -537,7 +762,16 @@
    "open_gap_pct": 17.42,
    "close_pct": 18.67,
    "high_pct": 19.14,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 228.87,
+    "stop": 210.378,
+    "adr": 8.08,
+    "r1": 0.13,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "SMCI",
@@ -558,7 +792,16 @@
    "open_gap_pct": 21.34,
    "close_pct": 13.3,
    "high_pct": 21.8,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 26.27,
+    "stop": 24.3556,
+    "adr": 7.29,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "BE",
@@ -579,7 +822,16 @@
    "open_gap_pct": 23.63,
    "close_pct": 18.09,
    "high_pct": 24.31,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 176.04,
+    "stop": 158.7711,
+    "adr": 9.81,
+    "r1": -0.46,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "VRT",
@@ -600,7 +852,16 @@
    "open_gap_pct": 19.92,
    "close_pct": 12.1,
    "high_pct": 19.92,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 199.35,
+    "stop": 184.636,
+    "adr": 7.38,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "ALAB",
@@ -621,7 +882,16 @@
    "open_gap_pct": 20.12,
    "close_pct": 23.16,
    "high_pct": 23.82,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 216.63,
+    "stop": 194.6845,
+    "adr": 10.13,
+    "r1": 0.25,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "LRCX",
@@ -642,7 +912,16 @@
    "open_gap_pct": 18.5,
    "close_pct": 14.45,
    "high_pct": 18.51,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 217.17,
+    "stop": 203.5862,
+    "adr": 6.25,
+    "r1": -0.55,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "LITE",
@@ -663,7 +942,16 @@
    "open_gap_pct": 22.2,
    "close_pct": 18.09,
    "high_pct": 24.66,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 563.31,
+    "stop": 508.3457,
+    "adr": 9.76,
+    "r1": -0.34,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "SITM",
@@ -684,7 +972,16 @@
    "open_gap_pct": 19.37,
    "close_pct": 21.54,
    "high_pct": 22.63,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 143.6633,
+    "stop": 130.898,
+    "adr": 8.89,
+    "r1": 0.2,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "ENTG",
@@ -705,7 +1002,16 @@
    "open_gap_pct": 16.0,
    "close_pct": 14.15,
    "high_pct": 16.33,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 144.36,
+    "stop": 132.9984,
+    "adr": 7.87,
+    "r1": -0.2,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "MPWR",
@@ -726,7 +1032,16 @@
    "open_gap_pct": 14.64,
    "close_pct": 16.66,
    "high_pct": 17.37,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 1310.73,
+    "stop": 1221.4169,
+    "adr": 6.81,
+    "r1": 0.26,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "SMTC",
@@ -747,7 +1062,16 @@
    "open_gap_pct": 19.21,
    "close_pct": 18.79,
    "high_pct": 20.92,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 104.5,
+    "stop": 94.9578,
+    "adr": 9.13,
+    "r1": -0.04,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "DOCN",
@@ -768,7 +1092,16 @@
    "open_gap_pct": 19.87,
    "close_pct": 18.32,
    "high_pct": 22.71,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 80.01,
+    "stop": 72.4135,
+    "adr": 9.49,
+    "r1": -0.14,
+    "r5": -1.0,
+    "r5_day": 3,
+    "stopped": true
+   }
   },
   {
    "ticker": "MRVL",
@@ -789,7 +1122,16 @@
    "open_gap_pct": 19.4,
    "close_pct": 18.4,
    "high_pct": 22.68,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 145.97,
+    "stop": 134.0266,
+    "adr": 8.18,
+    "r1": -0.1,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "TER",
@@ -810,7 +1152,16 @@
    "open_gap_pct": 17.15,
    "close_pct": 13.99,
    "high_pct": 18.84,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 240.0,
+    "stop": 221.5342,
+    "adr": 7.69,
+    "r1": -0.35,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "MCHP",
@@ -831,7 +1182,16 @@
    "open_gap_pct": 9.16,
    "close_pct": 10.43,
    "high_pct": 12.03,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 60.52,
+    "stop": 56.6611,
+    "adr": 6.38,
+    "r1": 0.18,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "FORM",
@@ -852,7 +1212,16 @@
    "open_gap_pct": 20.17,
    "close_pct": 11.76,
    "high_pct": 20.32,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 87.71,
+    "stop": 80.948,
+    "adr": 7.71,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "ARM",
@@ -873,7 +1242,16 @@
    "open_gap_pct": 20.09,
    "close_pct": 15.93,
    "high_pct": 20.46,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 183.02,
+    "stop": 170.5845,
+    "adr": 6.79,
+    "r1": -0.51,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "ONTO",
@@ -894,7 +1272,16 @@
    "open_gap_pct": 17.55,
    "close_pct": 12.25,
    "high_pct": 18.38,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 200.01,
+    "stop": 184.3996,
+    "adr": 7.8,
+    "r1": -0.58,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "COHR",
@@ -915,7 +1302,16 @@
    "open_gap_pct": 23.92,
    "close_pct": 15.26,
    "high_pct": 25.42,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 232.02,
+    "stop": 208.3095,
+    "adr": 10.22,
+    "r1": -0.68,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "ALGM",
@@ -936,7 +1332,16 @@
    "open_gap_pct": 13.86,
    "close_pct": 14.54,
    "high_pct": 15.83,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 29.125,
+    "stop": 26.9661,
+    "adr": 7.41,
+    "r1": 0.08,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "KLAC",
@@ -957,7 +1362,16 @@
    "open_gap_pct": 18.13,
    "close_pct": 14.79,
    "high_pct": 18.73,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 150.1,
+    "stop": 141.465,
+    "adr": 5.75,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "NXPI",
@@ -978,7 +1392,16 @@
    "open_gap_pct": 10.14,
    "close_pct": 8.84,
    "high_pct": 10.71,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 259.09,
+    "stop": 245.1931,
+    "adr": 5.36,
+    "r1": -0.22,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "P",
@@ -999,7 +1422,16 @@
    "open_gap_pct": 20.71,
    "close_pct": 9.81,
    "high_pct": 20.97,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 111.04,
+    "stop": 101.9282,
+    "adr": 8.21,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "AMAT",
@@ -1020,7 +1452,16 @@
    "open_gap_pct": 16.47,
    "close_pct": 14.8,
    "high_pct": 16.8,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 351.92,
+    "stop": 330.7263,
+    "adr": 6.02,
+    "r1": -0.24,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "MU",
@@ -1041,7 +1482,16 @@
    "open_gap_pct": 16.21,
    "close_pct": 19.06,
    "high_pct": 21.25,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 690.72,
+    "stop": 642.5272,
+    "adr": 6.98,
+    "r1": 0.35,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "AMKR",
@@ -1062,7 +1512,16 @@
    "open_gap_pct": 16.79,
    "close_pct": 15.17,
    "high_pct": 17.52,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 35.3,
+    "stop": 32.8207,
+    "adr": 7.02,
+    "r1": -0.2,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "HPE",
@@ -1083,7 +1542,16 @@
    "open_gap_pct": 24.79,
    "close_pct": 17.49,
    "high_pct": 24.79,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 51.0,
+    "stop": 47.8473,
+    "adr": 6.18,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "STX",
@@ -1104,7 +1572,16 @@
    "open_gap_pct": 20.87,
    "close_pct": 13.68,
    "high_pct": 21.18,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 553.0,
+    "stop": 508.1827,
+    "adr": 8.1,
+    "r1": -0.73,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "SNDK",
@@ -1125,7 +1602,16 @@
    "open_gap_pct": 24.32,
    "close_pct": 10.61,
    "high_pct": 24.93,
-   "resolved_on": "2026-12-07"
+   "resolved_on": "2026-12-07",
+   "r_open": {
+    "entry": 98.585,
+    "stop": 89.3922,
+    "adr": 9.32,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "MSTR",
@@ -1146,7 +1632,16 @@
    "open_gap_pct": 17.03,
    "close_pct": 8.41,
    "high_pct": 17.38,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 91.11,
+    "stop": 85.2333,
+    "adr": 6.45,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "ADI",
@@ -1167,7 +1662,16 @@
    "open_gap_pct": 11.54,
    "close_pct": 9.47,
    "high_pct": 12.36,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 385.92,
+    "stop": 366.6688,
+    "adr": 4.99,
+    "r1": -0.37,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "MKSI",
@@ -1188,7 +1692,16 @@
    "open_gap_pct": 17.01,
    "close_pct": 11.36,
    "high_pct": 17.01,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 215.75,
+    "stop": 202.8073,
+    "adr": 6.0,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
+   }
   },
   {
    "ticker": "WDC",
@@ -1209,7 +1722,16 @@
    "open_gap_pct": 16.24,
    "close_pct": 13.81,
    "high_pct": 18.04,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 303.58,
+    "stop": 280.1857,
+    "adr": 7.71,
+    "r1": -0.27,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "CIEN",
@@ -1230,7 +1752,16 @@
    "open_gap_pct": 16.29,
    "close_pct": 12.87,
    "high_pct": 17.05,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 272.75,
+    "stop": 250.5033,
+    "adr": 8.16,
+    "r1": -0.36,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "LSCC",
@@ -1251,7 +1782,16 @@
    "open_gap_pct": 14.9,
    "close_pct": 14.88,
    "high_pct": 17.21,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 112.97,
+    "stop": 105.4248,
+    "adr": 6.68,
+    "r1": -0.0,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "ORCL",
@@ -1272,7 +1812,16 @@
    "open_gap_pct": 15.08,
    "close_pct": 12.35,
    "high_pct": 17.32,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 116.44,
+    "stop": 108.926,
+    "adr": 6.45,
+    "r1": -0.37,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "TTMI",
@@ -1293,7 +1842,16 @@
    "open_gap_pct": 18.92,
    "close_pct": 16.68,
    "high_pct": 20.47,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 69.89,
+    "stop": 62.9211,
+    "adr": 9.97,
+    "r1": -0.19,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "RMBS",
@@ -1314,7 +1872,16 @@
    "open_gap_pct": 17.08,
    "close_pct": 14.01,
    "high_pct": 17.69,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 77.72,
+    "stop": 72.123,
+    "adr": 7.2,
+    "r1": -0.36,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "FLEX",
@@ -1335,7 +1902,16 @@
    "open_gap_pct": 14.01,
    "close_pct": 11.66,
    "high_pct": 15.89,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 75.5,
+    "stop": 68.9305,
+    "adr": 8.7,
+    "r1": -0.24,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "ON",
@@ -1356,7 +1932,16 @@
    "open_gap_pct": 9.34,
    "close_pct": 9.75,
    "high_pct": 10.14,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 66.52,
+    "stop": 62.4543,
+    "adr": 6.11,
+    "r1": 0.06,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "VICR",
@@ -1377,7 +1962,16 @@
    "open_gap_pct": 17.74,
    "close_pct": 13.59,
    "high_pct": 21.48,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 147.23,
+    "stop": 134.033,
+    "adr": 8.96,
+    "r1": -0.39,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "GLW",
@@ -1398,7 +1992,16 @@
    "open_gap_pct": 13.36,
    "close_pct": 14.75,
    "high_pct": 18.66,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 107.0,
+    "stop": 100.2356,
+    "adr": 6.32,
+    "r1": 0.19,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "RKLB",
@@ -1419,7 +2022,16 @@
    "open_gap_pct": 14.74,
    "close_pct": 9.17,
    "high_pct": 14.87,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 52.16,
+    "stop": 47.3262,
+    "adr": 9.27,
+    "r1": -0.52,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "INTC",
@@ -1440,7 +2052,16 @@
    "open_gap_pct": 14.99,
    "close_pct": 16.14,
    "high_pct": 16.35,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 59.07,
+    "stop": 55.3254,
+    "adr": 6.34,
+    "r1": 0.16,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "FIX",
@@ -1461,7 +2082,16 @@
    "open_gap_pct": 13.1,
    "close_pct": 11.14,
    "high_pct": 15.35,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 1179.04,
+    "stop": 1109.3056,
+    "adr": 5.91,
+    "r1": -0.29,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "SNPS",
@@ -1482,7 +2112,16 @@
    "open_gap_pct": 8.02,
    "close_pct": 7.65,
    "high_pct": 9.77,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 428.47,
+    "stop": 410.7757,
+    "adr": 4.13,
+    "r1": -0.08,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "FN",
@@ -1503,7 +2142,16 @@
    "open_gap_pct": 15.82,
    "close_pct": 15.36,
    "high_pct": 17.65,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 330.54,
+    "stop": 302.1799,
+    "adr": 8.58,
+    "r1": -0.05,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "ASML",
@@ -1524,7 +2172,16 @@
    "open_gap_pct": 10.78,
    "close_pct": 9.11,
    "high_pct": 11.55,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 1404.9301,
+    "stop": 1353.4922,
+    "adr": 3.66,
+    "r1": -0.41,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "TXN",
@@ -1545,7 +2202,16 @@
    "open_gap_pct": 10.17,
    "close_pct": 10.4,
    "high_pct": 13.07,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 290.57,
+    "stop": 276.9893,
+    "adr": 4.67,
+    "r1": 0.05,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "VIAV",
@@ -1566,7 +2232,16 @@
    "open_gap_pct": 14.15,
    "close_pct": 11.0,
    "high_pct": 15.08,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 30.5,
+    "stop": 27.9523,
+    "adr": 8.35,
+    "r1": -0.33,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "STRL",
@@ -1587,7 +2262,16 @@
    "open_gap_pct": 15.81,
    "close_pct": 12.4,
    "high_pct": 17.64,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 287.22,
+    "stop": 260.7928,
+    "adr": 9.2,
+    "r1": -0.32,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "QCOM",
@@ -1608,7 +2292,16 @@
    "open_gap_pct": 9.95,
    "close_pct": 10.25,
    "high_pct": 10.45,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 164.93,
+    "stop": 156.1177,
+    "adr": 5.34,
+    "r1": 0.05,
+    "r5": -1.0,
+    "r5_day": 3,
+    "stopped": true
+   }
   },
   {
    "ticker": "CDE",
@@ -1629,7 +2322,16 @@
    "open_gap_pct": 11.66,
    "close_pct": 7.26,
    "high_pct": 12.04,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 11.92,
+    "stop": 11.2763,
+    "adr": 5.4,
+    "r1": -0.73,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "IESC",
@@ -1650,7 +2352,16 @@
    "open_gap_pct": 13.35,
    "close_pct": 9.37,
    "high_pct": 13.82,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 177.14,
+    "stop": 162.9668,
+    "adr": 8.0,
+    "r1": -0.44,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "HOOD",
@@ -1671,7 +2382,16 @@
    "open_gap_pct": 12.92,
    "close_pct": 8.36,
    "high_pct": 12.98,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 70.2,
+    "stop": 66.2831,
+    "adr": 5.58,
+    "r1": -0.72,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "FTI",
@@ -1692,7 +2412,16 @@
    "open_gap_pct": 3.3,
    "close_pct": 1.45,
    "high_pct": 3.59,
-   "resolved_on": "2026-11-24"
+   "resolved_on": "2026-11-24",
+   "r_open": {
+    "entry": 60.67,
+    "stop": 58.3372,
+    "adr": 3.85,
+    "r1": -0.47,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "DKS",
@@ -1713,7 +2442,16 @@
    "open_gap_pct": 11.28,
    "close_pct": 14.59,
    "high_pct": 18.12,
-   "resolved_on": "2026-11-25"
+   "resolved_on": "2026-11-25",
+   "r_open": {
+    "entry": 148.75,
+    "stop": 142.588,
+    "adr": 4.14,
+    "r1": 0.72,
+    "r5": 0.21,
+    "r5_day": 5,
+    "stopped": false
+   }
   },
   {
    "ticker": "ANF",
@@ -1734,7 +2472,16 @@
    "open_gap_pct": 13.13,
    "close_pct": 19.69,
    "high_pct": 27.01,
-   "resolved_on": "2026-11-25"
+   "resolved_on": "2026-11-25",
+   "r_open": {
+    "entry": 158.89,
+    "stop": 151.2614,
+    "adr": 4.8,
+    "r1": 1.21,
+    "r5": 4.26,
+    "r5_day": 5,
+    "stopped": false
+   }
   },
   {
    "ticker": "RVTY",
@@ -1755,6 +2502,15 @@
    "phantom": {
     "why": "2 бара след затварянето (14:10, 14:15 Ню Йорк) с една цена $181.2635 и нулев обем; отвори +0.79%",
     "marked": "2026-12-04"
+   },
+   "r_open": {
+    "entry": 152.47,
+    "stop": 145.444,
+    "adr": 4.61,
+    "r1": 0.2,
+    "r5": 0.72,
+    "r5_day": 5,
+    "stopped": false
    }
   },
   {
@@ -1776,7 +2532,16 @@
    "open_gap_pct": 11.48,
    "close_pct": 5.93,
    "high_pct": 16.49,
-   "resolved_on": "2026-12-02"
+   "resolved_on": "2026-12-02",
+   "r_open": {
+    "entry": 154.23,
+    "stop": 139.6755,
+    "adr": 9.44,
+    "r1": -0.53,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "LSCC",
@@ -1797,7 +2562,16 @@
    "open_gap_pct": 13.87,
    "close_pct": 18.09,
    "high_pct": 27.74,
-   "resolved_on": "2026-12-04"
+   "resolved_on": "2026-12-04",
+   "r_open": {
+    "entry": 138.83,
+    "stop": 128.5422,
+    "adr": 7.41,
+    "r1": 0.5,
+    "r5": 0.06,
+    "r5_day": 5,
+    "stopped": false
+   }
   },
   {
    "ticker": "RMBS",
@@ -1818,7 +2592,16 @@
    "open_gap_pct": 9.73,
    "close_pct": 7.36,
    "high_pct": 15.57,
-   "resolved_on": "2026-12-04"
+   "resolved_on": "2026-12-04",
+   "r_open": {
+    "entry": 85.93,
+    "stop": 79.8249,
+    "adr": 7.1,
+    "r1": -0.3,
+    "r5": -1.0,
+    "r5_day": 2,
+    "stopped": true
+   }
   },
   {
    "ticker": "SITM",
@@ -1835,7 +2618,20 @@
    "open_gap_pct": -4.28,
    "close_pct": -8.01,
    "high_pct": -2.84,
-   "resolved_on": "2026-12-08"
+   "resolved_on": "2026-12-08",
+   "split_artifact": {
+    "why": "сплит 3:1 на 07.12 — after-hours цената $415.00 е преди сплита, затварянето $141.42 — след; в една основа $138.33, −2.2% (не е гап)",
+    "marked": "2026-12-10"
+   },
+   "r_open": {
+    "entry": 135.37,
+    "stop": 123.6783,
+    "adr": 8.64,
+    "r1": -0.45,
+    "r5": null,
+    "r5_day": null,
+    "stopped": null
+   }
   },
   {
    "ticker": "AVAV",
@@ -1855,7 +2651,16 @@
    "resolved_on": "2026-12-10",
    "pm_price": 122.8,
    "pm_gap_pct": 17.35,
-   "pm_last_ny": "09:00"
+   "pm_last_ny": "09:00",
+   "r_open": {
+    "entry": 123.72,
+    "stop": 115.9308,
+    "adr": 6.3,
+    "r1": 2.1,
+    "r5": null,
+    "r5_day": null,
+    "stopped": null
+   }
   },
   {
    "ticker": "CHWY",
@@ -1876,7 +2681,16 @@
    "open_gap_pct": 20.08,
    "close_pct": 28.25,
    "high_pct": 32.47,
-   "resolved_on": "2026-12-10"
+   "resolved_on": "2026-12-10",
+   "r_open": {
+    "entry": 24.7,
+    "stop": 23.7388,
+    "adr": 3.89,
+    "r1": 1.75,
+    "r5": null,
+    "r5_day": null,
+    "stopped": null
+   }
   }
  ]
 }

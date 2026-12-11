@@ -1,6 +1,6 @@
 {
- "date": "2026-12-10",
- "built_at_utc": "2026-12-10T06:31:15Z",
+ "date": "2026-12-11",
+ "built_at_utc": "2026-12-11T06:31:21Z",
  "n": 918,
  "tickers": [
   "A",
@@ -3395,7 +3395,7 @@
   "PAG": "Penske Automotive Group",
   "PANW": "Palo Alto Networks",
   "PATH": "UiPath",
-  "PAYC": "Paycom Software, Inc.",
+  "PAYC": "Paycom",
   "PAYX": "Paychex",
   "PB": "Prosperity Bancshares",
   "PBF": "PBF Energy",
@@ -3458,7 +3458,7 @@
   "RGEN": "Repligen",
   "RGLD": "Royal Gold",
   "RH": "RH",
-  "RIG": "Transocean Ltd.",
+  "RIG": "Transocean",
   "RJF": "Raymond James Financial",
   "RKLB": "Rocket Lab",
   "RKT": "Rocket Companies",
