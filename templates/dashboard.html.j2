@@ -539,6 +539,8 @@
   {% if preopen.missing and preopen.missing.text %}<div class="small" style="font-size:11.5px;color:var(--muted);margin-bottom:6px">{{ preopen.missing.text }}
     <details style="display:inline"><summary style="display:inline;cursor:pointer">▸ всички {{ preopen.missing.n }}</summary> <span style="font-family:'IBM Plex Mono',monospace">{{ preopen.missing.tickers|join(", ") }}</span></details></div>{% endif %}
   {# 04.12.2026 (пакет 30.11–04.12, А6): ключовите имена — второ теглене и котировката; „няма сделки“ ≠ „грешка при тегленето“ #}
+  {# 11.12.2026 (пакет 11.12, А4): ключовите с премаркет цена без събитие в карето — KLAR 11.12 ($14.99, +1.6%) не беше никъде, а и не в „без премаркет“ #}
+  {% if preopen.quiet and preopen.quiet.text %}<div class="small" style="font-size:11.5px;color:var(--muted);margin-bottom:6px">{{ preopen.quiet.text }}</div>{% endif %}
   {% if preopen.recheck and preopen.recheck.text %}<div class="small" style="font-size:11.5px;color:{{ 'var(--yellow)' if preopen.recheck.unknown or preopen.recheck.refetch_error else 'var(--muted)' }};margin-bottom:6px">{{ preopen.recheck.text }}</div>{% endif %}
   {% if preopen.sofr_update and preopen.sofr_update.text %}<div class="small" style="font-size:11.5px;color:var(--muted);margin-bottom:6px">{{ preopen.sofr_update.text }} — плочката в термометъра е обновена.</div>{% endif %}
   {# 12.11.2026 (т. 1): фючърсите ES / NQ и компаниите с тегло > 2% в S&P 500 с гап ≥ ±3% — текстът е от кода (preopen.market_text) #}

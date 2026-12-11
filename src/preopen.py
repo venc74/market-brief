@@ -358,6 +358,39 @@ def watch_gaps(pts: dict, watched: list[str], closes: dict | None = None) -> lis
     return sorted(out, key=lambda x: -abs(x["gap_pct"]))
 
 
+def quiet_block(pts: dict, watched: list[str], important: list[str], shown: set | None = None, closes: dict | None = None, ex=()) -> dict:
+    """
+    11.12.2026 (пакет 11.12, А4): ключовите имена С премаркет цена, които карето не показва никъде (гап / ниво / наблюдаван гап / сутрешен EP). На 11.12 KLAR
+    беше $14.99 (+1.6%) в премаркета — под прага ±PREOPEN_WATCH_GAP_PCT, затова никъде, а и не в „без премаркет“ (има цена); като него — 21 от 38 ключови имена.
+    → {"watch": [{ticker, gap_pct, pm_price}] — наблюдаваните под прага (база — както watch_gaps), "others": [тикъри] — картите и книгите без пресичане,
+    "n": общо}. Чиста функция.
+    """
+    shown, ex, wset = set(shown or ()), set(ex or ()), list(dict.fromkeys(t for t in watched or [] if t))
+    wq = []
+    for t in wset:
+        p = pts.get(t)
+        if not p or t in shown:
+            continue
+        c = (closes or {}).get(t) or {}
+        base = c["close"] if c.get("date") == p["session"] and c.get("close") else p["prev_close"]
+        if base:
+            wq.append({"ticker": t, "gap_pct": _pct(p["pm_price"], base), "pm_price": round(p["pm_price"], 2)})
+    others = [t for t in dict.fromkeys(t for t in important or [] if t) if t not in wset and t not in shown and t not in ex and t in pts]
+    return {"watch": sorted(wq, key=lambda x: -abs(x["gap_pct"])), "others": sorted(others), "n": len(wq) + len(others)}
+
+
+def quiet_text(q: dict | None) -> str | None:
+    """„С премаркет цена, без събитие в карето: 21 — наблюдаваните (под ±3%): KLAR +1.6% ($14.99), …; картите и книгите (без пресичане на нивото / стопа): MA, LLY, …“."""
+    if not q or not q.get("n"):
+        return None
+    parts = []
+    if q.get("watch"):
+        parts.append(f"наблюдаваните (под ±{config.PREOPEN_WATCH_GAP_PCT:g}%): " + ", ".join(f"{x['ticker']} {x['gap_pct']:+.1f}% (${x['pm_price']:.2f})" for x in q["watch"]))
+    if q.get("others"):
+        parts.append("картите и книгите (без пресичане на нивото / стопа): " + ", ".join(q["others"]))
+    return f"С премаркет цена, без събитие в карето: {q['n']} — " + "; ".join(parts) + "."
+
+
 def filing_line(f: dict) -> str:
     """03.11.2026 (прегледа на т. 10, 2; разходката, т. 0б): „8-K (SEC), 02.11 16:27 ET: 2.02 — финансови резултати“ — същият ред като в сутрешната EP карта (qm_ep.filing_headline)."""
     from src import qm_ep
@@ -1028,6 +1061,8 @@ def email_html(res: dict) -> str:
         parts.append("<div><b>Наблюдаваните (гап ≥ ±%g%%)</b></div>" % config.PREOPEN_WATCH_GAP_PCT)
         parts.append(li([f"<b>{e(x['ticker'])}</b> {x['gap_pct']:+.1f}% (${x['pm_price']:.2f}; затваряне ${x['prev_close']:.2f}"
                          + (" — последният 5-мин. бар, няма го в сутрешния бриф" if x.get("close_src") == "5m" else "") + ")" for x in res["watch"]]))
+    if (res.get("quiet") or {}).get("text"):                                        # 11.12.2026 (пакет 11.12, А4): не е повод за имейл сам
+        parts.append(f"<div style='margin:6px 0;color:#6b7280;font-size:12px'>{e(res['quiet']['text'])}</div>")
     return "".join(parts) + "</div>"
 
 
@@ -1248,6 +1283,7 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
     now = _ny(now_utc or dt.datetime.now(dt.timezone.utc))
     res = {"date": now.date().isoformat(), "time_ny": now.strftime("%H:%M"), "time_berlin": now.tz_convert("Europe/Berlin").strftime("%H:%M"),
            "ok": False, "diag": {}, "gaps": [], "levels": [], "watch": [], "notes": []}
+    _pts_all = _important = _ex = None                                             # 11.12.2026 (А4): за quiet_block
     try:
         brief = brief or {}
         try:
@@ -1281,6 +1317,7 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
         if frames5 is None:
             frames5 = (fetch5 or fetch_5m)(tickers)
         pts, gaps, diag = scan(frames5, now)
+        _pts_all, _important, _ex = pts, [t for t in extra if t], ex                  # 11.12.2026 (А4): за quiet_block (pts се допълва и от второто теглене)
         gaps = [g for g in gaps if g["ticker"] not in ex and g["ticker"] not in added]      # 04.12.2026 (А1а): добавените само за груповото движение — не са EP (универсът не се разширява)
         res["diag"] = {**diag, "requested": len(tickers)}
         res["coverage"] = coverage(res["diag"], dict(LAST_FETCH), universe_note)          # 04.11.2026 (С3): „премаркет за N от M“ и „частично“
@@ -1385,6 +1422,13 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
             print(f"[preopen] {res['market_gap']['text']} — пазарен ход: {res['market_moves']} гапа без собствена новина")
     except Exception as e:
         print(f"[preopen] денят на пазарен гап: {type(e).__name__}: {e}")
+    try:                                                                               # 11.12.2026 (пакет 11.12, А4): ключовите с цена, които карето иначе не показва (KLAR)
+        if res.get("ok") and _pts_all is not None:
+            shown = {x.get("ticker") for k in ("gaps", "levels", "watch", "ep_morning") for x in res.get(k) or []}
+            res["quiet"] = quiet_block(_pts_all, watched or [], _important, shown, watch_closes(brief), ex=_ex)
+            res["quiet"]["text"] = quiet_text(res["quiet"])
+    except Exception as e:
+        print(f"[preopen] ключовите без събитие: {type(e).__name__}: {e}")
     res["seconds"] = round(time.monotonic() - t0, 1)
     if (res.get("coverage") or {}).get("partial"):
         print(f"::warning::[preopen] частично: {res['coverage']['reason']}")
