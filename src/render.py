@@ -1440,8 +1440,8 @@ def _qm_email_block(brief: dict) -> str:
                 rows += (f'<tr><td style="{td};font-family:monospace;font-weight:bold">{_e(c["ticker"])}{badge if c["ticker"] in ours else ""}'
                          f'{f"<br><span style=font-weight:normal;font-family:Arial;color:#6b7280>{_e(name)}</span>" if name else ""}</td>'
                          f'<td style="{td};font-family:monospace;white-space:nowrap">{"новото ниво (не е вход)" if qm_position(c) else "вход над"} ${c["trigger"]:.2f}{f" · до нивото {c['dist_adr']:.2f} ADR" if c.get("dist_adr") is not None else ""}<br><span style="color:#6b7280">стоп (макс. {config.QM_MAX_STOP_ADR:g}×ADR) ${(lv or {}).get("stop", c["max_stop"]):.2f} '
-                         f'(−{(lv or {}).get("stop_pct", c["max_risk_pct"]):.1f}%)</span></td>'
-                         f'<td style="{td}">ADR {c["adr"]:.1f}% · очакван стоп ({config.QM_EXPECTED_STOP_ADR:g}×ADR) ≈ ${c["expected_stop"]:.2f}<br>'
+                         f'(−{(lv or {}).get("stop_pct", c["max_risk_pct"]):.1f}% от нивото)</span></td>'                     # 11.12.2026 (пакет 11.12, А3): от нивото, не от цената
+                         f'<td style="{td}">ADR {c["adr"]:.1f}%{f" (до {c['signal_date'][8:10]}.{c['signal_date'][5:7]})" if c.get("signal_date") else ""} · очакван стоп ({config.QM_EXPECTED_STOP_ADR:g}×ADR) ≈ ${c["expected_stop"]:.2f}<br>'
                          f'<span style="color:#6b7280">ръст +{c["runup_pct"]:.0f}% преди базата · консолидация {c["base_days"]} дни</span>{_qm_open_html(c)}{_ew_html(c)}{_corp_html(c)}{_spinoff_html(c)}{_merger_html(c)}</td></tr>')
             body += f'<table width="100%" cellpadding="0" cellspacing="0">{rows}</table>'
         else:

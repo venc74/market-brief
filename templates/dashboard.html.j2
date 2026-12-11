@@ -1140,8 +1140,10 @@
 <div class="lv"{% if lv.earnings_block or cash_block %} data-blocked="1" data-blocked-reason="{{ 'earnings' if lv.earnings_block else 'cash' }}" data-blocked-text="{{ blk_text }}"{% endif %} data-strategy="{{ lv.strategy }}" data-entry="{{ lv.entry }}" data-stop="{{ lv.stop }}" data-adr="{{ lv.adr_pct if lv.adr_pct is not none else '' }}" data-factor="{{ lv.regime_factor }}" data-regime-label="{{ 'защитен режим' if lv.regime_factor < 1 else '' }}" data-regime-note="{{ lv.regime_note or '' }}">
   <div class="lv-info">
     {% if show_entry %}<div class="lv-row"><span>{{ lv.entry_label }}</span><b>${{ "%.2f"|format(lv.entry) }}</b></div>{% endif %}
-    <div class="lv-row"><span>{{ "Стоп" if lv.strategy == "canslim" else (lv.stop_source_text[0:1]|upper ~ lv.stop_source_text[1:]) }}</span><b>${{ "%.2f"|format(lv.stop) }} <i>(−{{ "%.1f"|format(lv.stop_pct) }}%)</i></b></div>
-    {% if lv.expected_stop is defined %}<div class="lv-row"><span>{{ lv.expected_stop_label[0:1]|upper ~ lv.expected_stop_label[1:] }}</span><b>≈ ${{ "%.2f"|format(lv.expected_stop) }} <i>(−{{ "%.1f"|format(lv.expected_stop_pct) }}%)</i></b></div>{% endif %}
+    {# 11.12.2026 (пакет 11.12, А3): при Kullamägi процентът е от нивото (входа), не от днешната цена — казва го; без реда за входа — и самото ниво (BMRN 11.12: $66.27 (−3.8%) при цена $66.62) #}
+    {% set pb = "" %}{% if lv.strategy == "kullamagi" %}{% set pb = " от " ~ ("нивото" if lv.entry_label == "ниво на пробива" else ("after-hours цената" if lv.entry_label == "after-hours цена" else "входа")) ~ ("" if show_entry else " $" ~ "%.2f"|format(lv.entry)) %}{% endif %}
+    <div class="lv-row"><span>{{ "Стоп" if lv.strategy == "canslim" else (lv.stop_source_text[0:1]|upper ~ lv.stop_source_text[1:]) }}</span><b>${{ "%.2f"|format(lv.stop) }} <i>(−{{ "%.1f"|format(lv.stop_pct) }}%{{ pb }})</i></b></div>
+    {% if lv.expected_stop is defined %}<div class="lv-row"><span>{{ lv.expected_stop_label[0:1]|upper ~ lv.expected_stop_label[1:] }}</span><b>≈ ${{ "%.2f"|format(lv.expected_stop) }} <i>(−{{ "%.1f"|format(lv.expected_stop_pct) }}%{{ pb }})</i></b></div>{% endif %}
     {% if show_adr %}<div class="lv-row"><span>ADR (20 бара)</span><b>{{ ("%.1f"|format(lv.adr_pct) ~ "%") if lv.adr_pct is not none else "н/д" }}</b></div>{% endif %}
   </div>
   {# 06.11.2026 (т. 1): новият текст е цял („стоп: $X или 8% под цената на влизане — по-високото“); стар бриф — с етикета #}
@@ -1693,7 +1695,7 @@
       {# 22.10.2026 (етап 4): жив запис в книгата qm_breakout — новото ниво не е нов вход (RVTY 22.10) #}
       {# 20.11.2026 (пакет 20.11, т. 4): „OPEN“ — само при реален вход; без вход — „в книгата · чака пробив“; преместено ниво — „ниво от ДД.ММ X → днес Y“ #}
       {% if c.get("book_open") %}{% set bo = c.book_open %}{% set bo_filled = bo.filled if bo.filled is defined else (bo.status not in ('pending', none)) %}{% if bo_filled %}<div class="si-flag" title="Книгата не прави втори запис, докато този е отворен.">📈 OPEN — вход в книгата qm_breakout от {{ bo.since[8:10] }}.{{ bo.since[5:7] }}{% if bo.price %} @ ${{ "%.2f"|format(bo.price) }}{% endif %} — новото ниво не е нов вход</div>{% else %}{% set bo_d = bo.level0_date or bo.since %}<div class="si-flag" style="color:var(--muted)" title="Записът е в книгата, входът още не е задействан.">в книгата · чака пробив (от {{ bo_d[8:10] }}.{{ bo_d[5:7] }})</div>{% endif %}
-      {% if bo.level0 and c.trigger and (bo.level0 - c.trigger)|abs > 0.005 %}<div class="qm-sm" style="font-family:inherit">ниво от {{ bo.level0_date[8:10] }}.{{ bo.level0_date[5:7] }} ${{ "%.2f"|format(bo.level0) }} → днес ${{ "%.2f"|format(c.trigger) }}</div>{% endif %}{% endif %}
+      {% if bo.level0 and c.trigger and (bo.level0 - c.trigger)|abs > 0.005 %}<div class="qm-sm" style="font-family:inherit">ниво от {{ bo.level0_date[8:10] }}.{{ bo.level0_date[5:7] }} ${{ "%.2f"|format(bo.level0) }} → днес ${{ "%.2f"|format(c.trigger) }} · стоповете и процентите — от днешното ниво</div>{% endif %}{% endif %}{# 11.12.2026 (А3): BMRN — стопът $66.97 → $66.27 е от нивото (−$0.72), не от ADR (+$0.02) #}
       {# 04.12.2026 (пакет 30.11–04.12, Б6): в позиция (реален вход в книгата) — новото ниво НЕ е вход: без „Вход над“, без указанието за входа и без размер (LIVN 01–02.12) #}
       {% set qpos = qm_position(c) %}
       {% if qpos %}<div class="qm-stat">В позиция от {{ qpos.date }}{% if qpos.price %} @ ${{ "%.2f"|format(qpos.price) }}{% endif %}{% if qpos.pnl_pct is not none %} <span class="qm-sm">({{ "%+.1f"|format(qpos.pnl_pct) }}% от входа)</span>{% endif %}</div>
@@ -1707,7 +1709,7 @@
       {% if c.corp_action %}<div class="corp-warn">{{ c.corp_action.text }}</div>{% endif %}
       {% if c.get("spinoff_warning") %}<div class="corp-warn">{{ c.spinoff_warning.text }}</div>{% endif %}{% if c.get("merger_target") %}<div class="corp-warn">{{ c.merger_target.text }}</div>{% endif %}{% if c.get("offering_warning") %}<div class="corp-warn">{{ c.offering_warning }}</div>{% endif %}{% if c.get("deal_buyer") %}<div class="small" style="color:var(--muted)">{{ c.deal_buyer }}</div>{% endif %}
       <div class="qm-kv">
-        <span>ADR</span><b>{{ "%.1f"|format(c.adr) }}%</b>
+        <span>ADR</span><b>{{ "%.1f"|format(c.adr) }}%{% if c.signal_date %} <span class="qm-sm" title="ADR — средният дневен диапазон за 20 сесии до последния завършен бар; смята се наново всяка сутрин, както и нивото">(20 сесии до {{ c.signal_date[8:10] }}.{{ c.signal_date[5:7] }})</span>{% endif %}</b>{# 11.12.2026 (пакет 11.12, А3) #}
         <span>Предходен ръст</span><b>+{{ "%.0f"|format(c.runup_pct) }}%</b>
         <span>Консолидация</span><b title="дълбочина {{ "%.1f"|format(c.depth_pct) }}% · стягане {{ "%.2f"|format(c.tight) }}× ADR · обем {{ "%.2f"|format(c.vol_ratio) }}× от 50-дневния · цена {{ "%+.1f"|format(c.vs_sma10_pct) }}% от 10 MA, {{ "%+.1f"|format(c.vs_sma20_pct) }}% от 20 MA">{{ c.base_days }} дни</b>
       </div>

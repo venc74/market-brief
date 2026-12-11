@@ -124,7 +124,8 @@ doc = txt_of(cards_html[0])
 L = d["levels"]
 for frag in ("DOCN", f"${d['close']:.2f}", f"Вход над ${d['trigger']:.2f} (+{d['pct_to_trigger']:.1f}%)", f"ADR {d['adr']:.1f}%", f"Предходен ръст +{d['runup_pct']:.0f}%", f"Консолидация {d['base_days']} дни",
              # 07.10 (стоп и размер): стоп за оразмеряване (1×ADR) е главният, очакваният (0.55×ADR) — втори ред; без брой акции
-             f"Стоп за оразмеряване (макс. 1×ADR) ${L['stop']:.2f} (−{L['stop_pct']:.1f}%)", f"Очакван стоп (0.55×ADR) ≈ ${L['expected_stop']:.2f} (−{L['expected_stop_pct']:.1f}%)",
+             # 11.12.2026 (пакет 11.12, А3): процентът е от нивото — и картата го казва
+             f"Стоп за оразмеряване (макс. 1×ADR) ${L['stop']:.2f} (−{L['stop_pct']:.1f}% от нивото ${d['trigger']:.2f})", f"Очакван стоп (0.55×ADR) ≈ ${L['expected_stop']:.2f} (−{L['expected_stop_pct']:.1f}% от нивото ${d['trigger']:.2f})",
              "ориентировъчен — реалният стоп е дъното на деня на влизане", "въведи баланса в настройките, за да видиш размера на позицията", "коригирай"):
     assert frag in doc, (frag, doc)
 assert (L["entry"], L["stop"], L["expected_stop"]) == (d["trigger"], d["max_stop"], d["expected_stop"])
@@ -159,7 +160,7 @@ assert head_row == "Тикър AH гап Новина Ръст 3 м. Стоп л
 body_row = txt_of(re.search(r"<tbody>.*?</tbody>", esec, re.S).group(0))
 for frag in ("SYNA", "Synaptics", f"+{r['gap_pct']:.1f}%", f"${r['prev_close']:.2f} → ${r['ah_price']:.2f}", HL[0]["title"], "Придобиване (оферта)", "изненада", SUMMARY, "⚠ обем в AH: няма данни за обема",
              f"{r['ret63_pct']:+.0f}%", f"${r['max_stop']:.2f} (−{r['max_stop_pct']:.1f}%)",
-             f"After-hours цена ${r['ah_price']:.2f}" if False else f"after-hours цена ${r['ah_price']:.2f}", f"Стоп за оразмеряване (макс. 1×ADR) ${r['max_stop']:.2f} (−{r['max_stop_pct']:.1f}%)", "въведи баланса в настройките"):
+             f"After-hours цена ${r['ah_price']:.2f}" if False else f"after-hours цена ${r['ah_price']:.2f}", f"Стоп за оразмеряване (макс. 1×ADR) ${r['max_stop']:.2f} (−{r['max_stop_pct']:.1f}% от after-hours цената)", "въведи баланса в настройките"):   # 11.12.2026 (А3)
     assert frag in body_row, (frag, body_row)
 assert not any(k in r for k in ("shares", "risk_usd", "total_investment", "pct_of_portfolio")) and "акции при" not in body_row           # 07.10: размерът е в браузъра
 assert (r["levels"]["entry"], r["levels"]["stop"], r["levels"]["strategy"]) == (round(r["ah_price"], 2), r["max_stop"], "kullamagi")    # вход = after-hours цената, стоп = 1×ADR под нея
@@ -241,7 +242,7 @@ assert "досегашният среден R (+1.51) беше раздут от
 assert SURV in emt and "Пробиви по Kullamägi (Breakout)" in emt and "Епизодични пивоти (EP) · гапове след новина" in emt
 assert "Входът е по opening range high в сесията, стопът — low of day; брифът дава нивата, не самия вход." in emt
 for c in CARDS:
-    assert c["ticker"] in emt and f"вход над ${c['trigger']:.2f}" in emt and f"стоп (макс. 1×ADR) ${c['levels']['stop']:.2f} (−{c['levels']['stop_pct']:.1f}%)" in emt
+    assert c["ticker"] in emt and f"вход над ${c['trigger']:.2f}" in emt and f"стоп (макс. 1×ADR) ${c['levels']['stop']:.2f} (−{c['levels']['stop_pct']:.1f}% от нивото)" in emt
     assert f"очакван стоп (0.55×ADR) ≈ ${c['expected_stop']:.2f}" in emt and "акции при" not in emt
     assert f"ръст +{c['runup_pct']:.0f}% преди базата · консолидация {c['base_days']} дни" in emt and f"ADR {c['adr']:.1f}%" in emt
 assert HL[0]["title"] in emt and "AH +15.0%" in emt and "3 м. -11%" in emt and "стоп $116.56 (−4.5%)" in emt and "91 акции" not in emt and SUMMARY in emt
