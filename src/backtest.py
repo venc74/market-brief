@@ -59,6 +59,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import statistics
 
 import pandas as pd
 import yfinance as yf
@@ -2806,6 +2807,15 @@ def get_glb_wish_summary(category: str = CATEGORY_GLB_WISH) -> dict:
             ab = [a for a in (beta_alpha((r.get("horizons") or {}).get(str(h)), r.get("beta")) for r in group) if a is not None]     # 10.12.2026 (Б4): алфа с бета
             bs_ = [r["beta"] for r in group if r.get("beta") is not None and beta_alpha((r.get("horizons") or {}).get(str(h)), r.get("beta")) is not None]
             out[str(h)].update(n_beta=len(ab), avg_alpha_beta_exec=avg(ab), avg_beta=avg(bs_))
+            # 11.12.2026 (пакет 11.12, Б4): методът до числото — β по срок (медиана, мин., макс.) и разлагането „доходност − β × SPY = алфа“ върху СЪЩИТЕ записи
+            # (тези с бета); β × SPY се показва като разликата на закръглените — числата на реда се събират точно (отклонението от истинското средно ≤ 0.01 п.п.)
+            xb = [((r.get("horizons") or {}).get(str(h)), r["beta"]) for r in group
+                  if r.get("beta") is not None and beta_alpha((r.get("horizons") or {}).get(str(h)), r.get("beta")) is not None]
+            if xb:
+                bsorted = sorted(b for _, b in xb)
+                ret_b = avg([x["ret_exec"] for x, _ in xb])
+                out[str(h)].update(beta_med=round(statistics.median(bsorted), 2), beta_min=bsorted[0], beta_max=bsorted[-1],
+                                   avg_ret_beta_exec=ret_b, avg_beta_spy_exec=round(ret_b - avg(ab), 2))
         return out
 
     # 23.11.2026 (пакет 23.11, т. 9): срокове и сравнението по тип / режим — без записите от сделки (цел на придобиване: цената следва офертата — CART на 23.11 беше единственият с 20 сесии)
@@ -2868,6 +2878,7 @@ def get_glb_wish_summary(category: str = CATEGORY_GLB_WISH) -> dict:
         "also_action": sum(1 for r in records if overlaps(r, act)), "also_buystop": sum(1 for r in records if overlaps(r, bst)), "also_qm": sum(1 for r in records if overlaps(r, qmb)),
         "all": stats(with_result), "closed_group": stats(closed_res), "line_exit_group": stats(line_exit), "expired_group": stats(expired), "open_group": stats(open_res),
         "horizons": hz, "compare_horizon": int(H), "horizons_visible": visible_h,                  # 26.10.2026 (етап 4б, т. 3)
+        "beta_method": {"sessions": config.GW_BETA_SESSIONS, "min_returns": config.GW_BETA_MIN_RETURNS},          # 11.12.2026 (пакет 11.12, Б4): методът — на страницата
         "horizon_min_n": config.GLB_WISH_HORIZON_MIN_N, "horizon_deals_excluded": deals_out,        # 23.11.2026 (т. 9): „малко данни (N)“; без записите от сделки
         "pre_reaction": pre_reaction_block(with_result, "return_pct_exec"), "market_gap": market_gap_block(with_result, "return_pct_exec"),                          # 06.11.2026 (т. 4)
         # 04.12.2026 (А10): пробивите с гап от отчета — всички записи (и чакащите първата цена, SAIC 04.12), средното — по записите с резултат

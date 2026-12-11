@@ -51,4 +51,18 @@ with contextlib.redirect_stdout(io.StringIO()):
     page = flat(render.render_dashboard(b, publish=False))
 assert re.search(r"алфа \+3\.13% ?; с бета \(средно β 0\.22\): алфа \+0\.30%", page), [m.start() for m in re.finditer("с бета", page)]
 print("  ✓ «… алфа +3.13%; с бета (средно β 0.22): алфа +0.30%) …»")
+
+print("── 4. Б4 (11.12): методът до числото — формулата и β по срок (РЕАЛНО — книгата към 10.12) ──")
+assert gw["beta_method"] == {"sessions": 60, "min_returns": 40}
+for h, x in gw["horizons"].items():                                                               # числата на реда се събират точно
+    assert round(x["avg_ret_beta_exec"] - x["avg_beta_spy_exec"], 2) == x["avg_alpha_beta_exec"], (h, x)
+assert (h20["beta_med"], h20["beta_min"], h20["beta_max"], h20["avg_ret_beta_exec"], h20["avg_beta_spy_exec"]) == (0.04, -0.61, 1.42, -0.64, -0.94), h20
+assert (h5["n_beta"], h5["avg_beta"], h5["beta_med"]) == (41, 0.22, 0.12) and gw["horizons"]["10"]["avg_beta"] == 0.21
+assert "Алфа с бета — как се смята: за всеки запис доходност (exec) − β × SPY за същите дати, после средно; β = cov / var на дневните доходности (Close) на акцията и SPY за 60 сесии преди сигнала (поне 40 общи — иначе записът е без бета)." in page
+m = re.search(r"20 сесии — β средно 0\.22, медиана 0\.04 \(от -0\.61 до 1\.42\), 22 записа: -0\.64% − β × SPY \(-0\.94%\) = \+0\.30%\.", page)
+assert m, page[page.find("Алфа с бета — как"):page.find("Алфа с бета — как") + 900]
+old_b = copy.deepcopy(b); old_b["backtest"]["glb_wish_high"].pop("beta_method"); old_b["glb_wish_high_book"] = old_b["backtest"]["glb_wish_high"]
+with contextlib.redirect_stdout(io.StringIO()):
+    assert "Алфа с бета — как се смята" not in flat(render.render_dashboard(old_b, publish=False))           # стар бриф — без реда
+print(f"  ✓ «{m.group(0)}»")
 print("\n✅ test_glb_beta: всичко мина")
