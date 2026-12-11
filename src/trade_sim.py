@@ -207,6 +207,8 @@ def simulate(plan: dict, bars: pd.DataFrame, today=None) -> dict:
                resolution_date=idx[exit_j].date().isoformat(), R=weighted_r(exit_px))
     out["realized_r"] = round(out["R"], 2)
     out["return_pct"] = round(weighted_ret(exit_px), 2)
+    # 11.12.2026 (пакет 11.12, А1): бара на изхода — отварянето и Low (по стопа: отвори над него и Low го докосна; гап: отвори под него → по отварянето)
+    out.update(exit_open=round(float(o[exit_j]), 4), exit_low=round(float(l[exit_j]), 4))
     return out
 
 

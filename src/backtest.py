@@ -1083,7 +1083,29 @@ def _resolve_position(rec: dict, h: "pd.Series", l: "pd.Series", c: "pd.Series",
 
 _V2_RESULT_KEYS = ("status", "fill_date", "fill_price", "risk_per_share", "fill_risk_pct", "fill_target_r", "target1_hit_date",
                    "partial_price", "partial_fraction", "exit_date", "exit_price", "realized_r",
-                   "current_r", "return_pct", "last_close", "last_close_date")
+                   "current_r", "return_pct", "last_close", "last_close_date",
+                   "exit_open", "exit_low")                                  # 11.12.2026 (пакет 11.12, А1): барът на изхода
+
+
+def exit_info(r: dict) -> dict | None:
+    """
+    11.12.2026 (пакет 11.12, А1): цената и причината на изхода за затворен запис от Action / buy-stop (trade_sim.simulate). RGA и CSX 10.12 се четяха „стоп · R=-1.0“
+    без цена. Правилото на симулацията (20.11): отвори под стопа → изход по отварянето (R под −1); иначе Low ≤ стоп → по стопа. Причината — от цената спрямо стопа
+    (вярна и за записите отпреди полетата exit_open / exit_low); отварянето и Low — когато ги има. → {"date", "price", "how", "open", "low", "stop"} или None. Чиста функция.
+    """
+    px, st, status = r.get("exit_price"), r.get("stop_loss"), r.get("status")
+    if not isinstance(px, (int, float)) or not r.get("exit_date"):
+        return None
+    if status == "stopped":
+        how = "gap_open" if isinstance(st, (int, float)) and px < st - 1e-6 else "stop"
+    elif status == "trailing_stop_exit":
+        how = "sma_close"
+    elif status in ("expired", "expired_in_trail"):
+        how = "expiry_close"
+    else:
+        how = None
+    return {"date": r["exit_date"], "price": px, "how": how, "open": r.get("exit_open"), "low": r.get("exit_low"), "stop": st,
+            "trail_ma": config.TRAIL_SMA_DAYS, "hold_weeks": config.BACKTEST_MAX_HOLD_WEEKS}
 
 
 # 20.10.2026 (етап 3, т. 1): buy-stop поръчката се изпълнява при ДОКОСВАНЕ — обемът на деня се знае чак при затварянето. Всеки Action / buy-stop запис с вход
@@ -1927,9 +1949,13 @@ def _resolve_open_positions(tracker: dict, today: dt.date | None = None) -> None
                    and config.QM_INTRADAY_MAX_DAYS > 0 and qm_intraday_retry(r)]                  # 04.11.2026 (Н3): окончателен неуспех → затвореният запис не се пресимулира
     # 03.11.2026 (разходката, т. 15, 5–6): книгите тип Уиш — обемът на пробива и exec доходността на срок в записите отпреди 03.11 (веднъж, от същото теглене)
     gw_backfill = [(k, r) for k, r in tracker.items() if _gw_needs_backfill(r)]
-    tickers = sorted(set(tickers) | {r["ticker"] for _, r in vol_backfill} | {r["ticker"] for _, r in qm_backfill} | {r["ticker"] for _, r in gw_backfill})
+    # 11.12.2026 (пакет 11.12, А1): затворените записи на Action / buy-stop без бара на изхода (отпреди полетата) — веднъж: отварянето и Low в деня на изхода
+    exit_backfill = [(k, r) for k, r in tracker.items() if r.get("method") == "v2" and record_category(r) in (CATEGORY_ACTION, CATEGORY_BUYSTOP)
+                     and r.get("exit_date") and "exit_open" not in r and r.get("status") not in _RESOLVABLE_STATUSES and (k, r) not in live_items]
+    tickers = sorted(set(tickers) | {r["ticker"] for _, r in vol_backfill} | {r["ticker"] for _, r in qm_backfill} | {r["ticker"] for _, r in gw_backfill}
+                     | {r["ticker"] for _, r in exit_backfill})
     earliest = (dt.date.fromisoformat(min([rec["entry_date"] for _, rec in live_items] + [r["fill_date"] for _, r in vol_backfill] + [r["entry_date"] for _, r in qm_backfill]
-                                          + [r["signal_date"] for _, r in gw_backfill]))
+                                          + [r["signal_date"] for _, r in gw_backfill] + [r["exit_date"] for _, r in exit_backfill]))
                 - dt.timedelta(days=max(30, ENTRY_VOLUME_LOOKBACK_DAYS))).isoformat()
     beta_due = [r["signal_date"] for _, r in gw_backfill if "beta" not in r]                       # 10.12.2026 (Б4): 60 сесии преди сигнала за бетата
     if beta_due:
@@ -2026,6 +2052,14 @@ def _resolve_open_positions(tracker: dict, today: dt.date | None = None) -> None
         except Exception as e:
             print(f"[backtest] {ticker}: резолюция неуспешна, остава {rec['status']}: {e}")
             continue
+    for _, rec in exit_backfill:                                                   # 11.12.2026 (А1): барът на изхода; без бар за деня — None (проверено, не се тегли пак)
+        t, d = rec["ticker"], rec["exit_date"]
+        if opens is None or lows is None or t not in getattr(opens, "columns", []):
+            continue
+        o_s, l_s = opens[t].dropna(), lows[t].dropna()
+        o_s.index, l_s.index = [pd.Timestamp(i).date().isoformat() for i in o_s.index], [pd.Timestamp(i).date().isoformat() for i in l_s.index]
+        rec["exit_open"] = round(float(o_s[d]), 4) if d in o_s.index else None
+        rec["exit_low"] = round(float(l_s[d]), 4) if d in l_s.index else None
     # 20.10.2026 (етап 3, т. 1): еднократно — записите с вход отпреди отметката (вкл. затворените) получават обема на деня на входа от същото теглене
     for _, rec in vol_backfill:
         t = rec["ticker"]
@@ -2466,7 +2500,7 @@ def get_buystop_summary() -> dict:
 
     live = sorted((_row(r) for r in records if r.get("status") in _RESOLVABLE_STATUSES), key=lambda x: (x["entry_date"], x["ticker"]))
     recent = sorted(({**_row(r), "resolution_date": r.get("resolution_date"), "resolution": r.get("status"),
-                      "realized_r": r.get("realized_r")} for r in closed),
+                      "realized_r": r.get("realized_r"), "exit": exit_info(r)} for r in closed),          # 11.12.2026 (А1): цената и причината на изхода
                     key=lambda x: (x["resolution_date"] or "", x["ticker"]), reverse=True)[:10]
     return {
         "enabled": True, "records": len(records),
@@ -2880,6 +2914,7 @@ def get_backtest_summary() -> dict:
     recent_pool.sort(key=_effective_date, reverse=True)
     recent = [{"ticker": r["ticker"], "entry_date": r["entry_date"], "resolution": r["status"],
               "resolution_date": r["resolution_date"], "realized_r": r.get("realized_r"),
+              "exit": exit_info(r),                                                                  # 11.12.2026 (А1): цената и причината на изхода
               # закъсняла резолюция (ingest-ната седмици след реалната пазарна дата) —
               # dashboard-ът може да го отбележи, вместо да изглежда като "прескочен" брояч.
               "late_discovery": _is_late_discovery(r)}

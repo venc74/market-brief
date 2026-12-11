@@ -1071,6 +1071,8 @@
 {# 13.10.2026: бележка "предстои отделяне на ДД.ММ (запис ДД.ММ)" под тикъра в таблиците на книгите (backtest.apply_spinoff_notes) — само бележка; ръчният преглед е от деня на отделянето #}
 {# 20.10.2026 (етап 3, т. 1): buy-stop се изпълнява при докосване — обемът на деня на входа се вижда при затварянето; групите са за отделни резултати #}
 {# 10.12.2026 (пакет 10.12, А3): режимът в деня на картата и — ако е друг — в деня на входа (backtest.stamp_fill_regime) #}
+{# 11.12.2026 (пакет 11.12, А1): цената и причината на изхода — backtest.exit_info. RGA / CSX 10.12 бяха само „стоп · R=-1.0“ #}
+{% macro exit_text(x) %}{% if x %} · изход ${{ "%.2f"|format(x.price) }} на {{ x.date[8:10] }}.{{ x.date[5:7] }} — {% if x.how == "stop" %}по стопа{% if x.open is not none %} (отвори ${{ "%.2f"|format(x.open) }} над стопа, Low ${{ "%.2f"|format(x.low) }}){% else %} (отвори над него — Low го докосна){% endif %}{% elif x.how == "gap_open" %}<span style="color:var(--red)">гап под стопа ${{ "%.2f"|format(x.stop) }} — по отварянето</span>{% elif x.how == "sma_close" %}затваряне под SMA{{ x.trail_ma }}{% elif x.how == "expiry_close" %}{{ x.hold_weeks }} седм. от входа — по затварянето{% endif %}{% endif %}{% endmacro %}
 {% macro regime_cell(p) %}{{ p.regime or "н/д" }}{% if p.fill_regime and p.fill_regime != p.regime %} <span style="color:var(--yellow)" title="Режимът по сутрешния бриф в деня на входа е друг от този в деня на картата">→ {{ p.fill_regime }} при входа{% if p.fill_date %} ({{ p.fill_date[8:10] }}.{{ p.fill_date[5:7] }}){% endif %}</span>{% endif %}{% endmacro %}
 {# 06.11.2026 (пакет 05–06.11, т. 1): реалният риск при входа (стопът спрямо цената на изпълнение) — backtest.fill_risk_block #}
 {# 09.11.2026 (спешна поправка, ROKU): записите с приключила сделка — извън статистиката (backtest.close_deal_records) #}
@@ -1519,7 +1521,7 @@
     {% for r in backtest.recent %}
     <div class="watch-card">
       <span class="ticker" style="color: {{ 'var(--green)' if r.realized_r and r.realized_r > 0 else 'var(--red)' if r.realized_r and r.realized_r <= 0 else 'var(--muted)' }}">{{ r.ticker }}</span>
-      <p>{{ r.entry_date }} → {{ r.resolution_date }} · {{ r.resolution }}
+      <p>{{ r.entry_date }} → {{ r.resolution_date }} · {{ r.resolution }}{{ exit_text(r.get("exit")) }}{# 11.12.2026 (А1) #}
       {% if r.realized_r is not none %} · R={{ r.realized_r }}{% endif %}
       {% if r.late_discovery %} · <span style="color:var(--muted)">открито със закъснение</span>{% endif %}</p>
     </div>
@@ -1643,7 +1645,7 @@
     {% for r in bs.recent %}
     <div class="watch-card">
       <span class="ticker" style="color: {{ 'var(--green)' if r.realized_r and r.realized_r > 0 else 'var(--red)' }}">{{ r.ticker }}</span>{% if r.also_action %}{{ markers_html([{"tag": "и Action", "title": "Тикърът е и в Action книгата в застъпващ се период."}]) }}{% endif %}
-      <p>{{ r.entry_date }} → {{ r.resolution_date }} · {{ bs_res.get(r.resolution, r.resolution) }} · R={{ r.realized_r }} · {{ r.regime or "н/д" }}</p>
+      <p>{{ r.entry_date }} → {{ r.resolution_date }} · {{ bs_res.get(r.resolution, r.resolution) }}{{ exit_text(r.get("exit")) }} · R={{ r.realized_r }} · {{ r.regime or "н/д" }}</p>{# 11.12.2026 (А1) #}
     </div>
     {% endfor %}
   </div>

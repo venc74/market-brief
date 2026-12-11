@@ -1,0 +1,1138 @@
+{
+ "_note": "РЕАЛНО: всичките 9 затворени записа на книгата buy-stop (data/backtest_tracker.json в origin/main 4a749aa, след брифа и карето на 11.12.2026) и дневните им барове (Yahoo, auto_adjust=False, изтеглени на 11.12.2026; канарчето NVDA 07.06.2024 = 120.888) от входа до изхода. И деветте — R = −1.0, изход по стопа: в деня на изхода отварянето е над стопа (CSX 10.12: $48.72 при стоп $48.67), Low го минава; по-ранно докосване — няма. Пакет 11.12, А1.",
+ "records": {
+  "ANET_2026-10-09_buystop": {
+   "method": "v2",
+   "ticker": "ANET",
+   "entry_date": "2026-10-09",
+   "status": "stopped",
+   "signal_price": 214.89,
+   "entry_price": 215.38,
+   "buy_stop": 214.89,
+   "max_chase": 225.63,
+   "stop_loss": 197.7,
+   "target_1": 249.27,
+   "window_sessions": 5,
+   "valid_through": "2026-10-15",
+   "fill_date": "2026-10-09",
+   "fill_price": 215.38,
+   "risk_per_share": 17.68,
+   "target1_hit_date": null,
+   "partial_price": null,
+   "partial_fraction": 0.0,
+   "exit_date": "2026-10-13",
+   "exit_price": 197.7,
+   "resolution_date": "2026-10-13",
+   "discovered_date": "2026-10-14",
+   "realized_r": -1.0,
+   "current_r": -0.61,
+   "return_pct": -8.21,
+   "spy_return_pct": 0.23,
+   "alpha_pct": -8.44,
+   "category": "buystop",
+   "regime": "Defensive",
+   "pct_from_pivot": -1.82,
+   "last_close": 204.52,
+   "last_close_date": "2026-10-13",
+   "entry_volume_ratio": 0.73,
+   "entry_volume_ok": false,
+   "event_checked": "2026-10-27",
+   "fill_risk_pct": 8.21,
+   "fill_target_r": 1.92,
+   "pre_reaction_checked": "2026-11-09",
+   "fill_regime": "Defensive",
+   "event_day": {
+    "events": [],
+    "calendar": false
+   },
+   "fill_event_day": {
+    "events": [],
+    "calendar": false
+   }
+  },
+  "AMG_2026-10-20_buystop": {
+   "method": "v2",
+   "ticker": "AMG",
+   "entry_date": "2026-10-20",
+   "status": "stopped",
+   "signal_price": 395.0,
+   "entry_price": 395.0,
+   "buy_stop": 395.0,
+   "max_chase": 414.75,
+   "stop_loss": 363.4,
+   "target_1": 458.2,
+   "window_sessions": 5,
+   "valid_through": "2026-10-26",
+   "fill_date": "2026-10-21",
+   "fill_price": 395.0,
+   "risk_per_share": 31.6,
+   "target1_hit_date": null,
+   "partial_price": null,
+   "partial_fraction": 0.0,
+   "exit_date": "2026-11-04",
+   "exit_price": 363.4,
+   "resolution_date": "2026-11-04",
+   "discovered_date": "2026-11-05",
+   "realized_r": -1.0,
+   "current_r": -0.97,
+   "return_pct": -8.0,
+   "spy_return_pct": -0.57,
+   "alpha_pct": -7.43,
+   "category": "buystop",
+   "regime": "Defensive",
+   "pct_from_pivot": -2.51,
+   "last_close": 364.49,
+   "last_close_date": "2026-11-04",
+   "entry_volume_ratio": 0.93,
+   "entry_volume_ok": false,
+   "event_checked": "2026-10-27",
+   "fill_risk_pct": 8.0,
+   "fill_target_r": 2.0,
+   "pre_reaction_checked": "2026-11-09",
+   "fill_regime": "Defensive",
+   "event_day": {
+    "events": [],
+    "calendar": false
+   },
+   "fill_event_day": {
+    "events": [],
+    "calendar": false
+   }
+  },
+  "ZBRA_2026-10-21_buystop": {
+   "method": "v2",
+   "ticker": "ZBRA",
+   "entry_date": "2026-10-21",
+   "status": "stopped",
+   "signal_price": 390.8,
+   "entry_price": 390.8,
+   "buy_stop": 390.8,
+   "max_chase": 410.34,
+   "stop_loss": 362.1,
+   "target_1": 448.2,
+   "window_sessions": 5,
+   "valid_through": "2026-10-27",
+   "fill_date": "2026-10-21",
+   "fill_price": 390.8,
+   "risk_per_share": 28.7,
+   "target1_hit_date": null,
+   "partial_price": null,
+   "partial_fraction": 0.0,
+   "exit_date": "2026-10-30",
+   "exit_price": 362.1,
+   "resolution_date": "2026-10-30",
+   "discovered_date": "2026-11-02",
+   "realized_r": -1.0,
+   "current_r": -1.03,
+   "return_pct": -7.34,
+   "spy_return_pct": -2.0,
+   "alpha_pct": -5.34,
+   "category": "buystop",
+   "regime": "Defensive",
+   "pct_from_pivot": -1.72,
+   "last_close": 361.26,
+   "last_close_date": "2026-10-30",
+   "entry_volume_ratio": 0.56,
+   "entry_volume_ok": false,
+   "event_checked": "2026-10-27",
+   "fill_risk_pct": 7.34,
+   "fill_target_r": 2.0,
+   "pre_reaction_checked": "2026-11-09",
+   "fill_regime": "Defensive",
+   "renewal_of": "ZBRA 2026-10-14",
+   "event_day": {
+    "events": [],
+    "calendar": false
+   },
+   "fill_event_day": {
+    "events": [],
+    "calendar": false
+   }
+  },
+  "RS_2026-10-23_buystop": {
+   "method": "v2",
+   "ticker": "RS",
+   "entry_date": "2026-10-23",
+   "status": "stopped",
+   "signal_price": 433.02,
+   "entry_price": 433.02,
+   "buy_stop": 433.02,
+   "max_chase": 454.67,
+   "stop_loss": 398.38,
+   "target_1": 502.3,
+   "window_sessions": 5,
+   "valid_through": "2026-10-29",
+   "fill_date": "2026-10-27",
+   "fill_price": 433.02,
+   "risk_per_share": 34.64,
+   "target1_hit_date": null,
+   "partial_price": null,
+   "partial_fraction": 0.0,
+   "exit_date": "2026-11-20",
+   "exit_price": 398.38,
+   "resolution_date": "2026-11-20",
+   "discovered_date": "2026-11-23",
+   "realized_r": -1.0,
+   "current_r": -1.0,
+   "return_pct": -8.0,
+   "spy_return_pct": -10.1,
+   "alpha_pct": 2.1,
+   "category": "buystop",
+   "regime": "Defensive",
+   "pct_from_pivot": -3.49,
+   "last_close": 398.46,
+   "last_close_date": "2026-11-20",
+   "entry_volume_ratio": 1.22,
+   "entry_volume_ok": false,
+   "event_checked": "2026-10-28",
+   "fill_risk_pct": 8.0,
+   "fill_target_r": 2.0,
+   "pre_reaction_checked": "2026-11-09",
+   "fill_regime": "Defensive",
+   "event_day": {
+    "events": [],
+    "calendar": false
+   },
+   "fill_event_day": {
+    "events": [],
+    "calendar": false
+   }
+  },
+  "WSM_2026-10-27_buystop": {
+   "method": "v2",
+   "ticker": "WSM",
+   "entry_date": "2026-10-27",
+   "status": "stopped",
+   "signal_price": 255.33,
+   "entry_price": 255.33,
+   "buy_stop": 255.33,
+   "max_chase": 268.1,
+   "stop_loss": 234.9,
+   "target_1": 296.19,
+   "window_sessions": 5,
+   "valid_through": "2026-11-02",
+   "fill_date": "2026-10-29",
+   "fill_price": 255.33,
+   "risk_per_share": 20.43,
+   "target1_hit_date": null,
+   "partial_price": null,
+   "partial_fraction": 0.0,
+   "exit_date": "2026-11-19",
+   "exit_price": 234.9,
+   "resolution_date": "2026-11-19",
+   "discovered_date": "2026-11-20",
+   "realized_r": -1.0,
+   "current_r": -1.7,
+   "return_pct": -8.0,
+   "spy_return_pct": -6.88,
+   "alpha_pct": -1.12,
+   "category": "buystop",
+   "regime": "Defensive",
+   "pct_from_pivot": -2.1,
+   "last_close": 220.66,
+   "last_close_date": "2026-11-19",
+   "entry_volume_ratio": 0.93,
+   "entry_volume_ok": false,
+   "event_checked": "2026-10-30",
+   "fill_risk_pct": 8.0,
+   "fill_target_r": 2.0,
+   "pre_reaction_checked": "2026-11-09",
+   "fill_regime": "Offensive",
+   "event_day": {
+    "events": [],
+    "calendar": false
+   },
+   "fill_event_day": {
+    "events": [],
+    "calendar": false
+   }
+  },
+  "RGA_2026-11-09_buystop": {
+   "method": "v2",
+   "ticker": "RGA",
+   "entry_date": "2026-11-09",
+   "status": "stopped",
+   "signal_price": 272.44,
+   "entry_price": 272.44,
+   "buy_stop": 272.44,
+   "max_chase": 286.06,
+   "stop_loss": 255.73,
+   "target_1": 305.86,
+   "stop_rule": "fill",
+   "struct_stop": 255.73,
+   "plan_stop_loss": 255.73,
+   "plan_target_1": 305.86,
+   "window_sessions": 5,
+   "valid_through": "2026-11-13",
+   "fill_date": "2026-11-10",
+   "fill_price": 272.44,
+   "risk_per_share": 16.71,
+   "target1_hit_date": null,
+   "partial_price": null,
+   "partial_fraction": 0.0,
+   "exit_date": "2026-12-10",
+   "exit_price": 255.73,
+   "resolution_date": "2026-12-10",
+   "discovered_date": "2026-12-11",
+   "realized_r": -1.0,
+   "current_r": -1.33,
+   "return_pct": -6.13,
+   "spy_return_pct": -5.94,
+   "alpha_pct": -0.19,
+   "category": "buystop",
+   "regime": "Defensive",
+   "pct_from_pivot": -3.87,
+   "hy_oas": {
+    "value": 3.48,
+    "as_of": "2026-11-05",
+    "chg_bp": 33,
+    "percentile": 89.3,
+    "chg_pct": 90.7
+   },
+   "pre_reaction_checked": "2026-11-09",
+   "fill_risk_pct": 6.13,
+   "fill_target_r": 2.0,
+   "last_close": 250.28,
+   "last_close_date": "2026-12-10",
+   "entry_volume_ratio": 1.0,
+   "entry_volume_ok": false,
+   "event_checked": "2026-11-11",
+   "fill_regime": "Defensive",
+   "event_day": {
+    "events": [],
+    "calendar": false
+   },
+   "fill_event_day": {
+    "events": [],
+    "calendar": false
+   }
+  },
+  "KDP_2026-11-10_buystop": {
+   "method": "v2",
+   "ticker": "KDP",
+   "entry_date": "2026-11-10",
+   "status": "stopped",
+   "signal_price": 36.95,
+   "entry_price": 37.38,
+   "buy_stop": 36.95,
+   "max_chase": 38.8,
+   "stop_loss": 34.39,
+   "target_1": 43.36,
+   "stop_rule": "fill",
+   "struct_stop": 33.91,
+   "plan_stop_loss": 33.99,
+   "plan_target_1": 42.87,
+   "window_sessions": 5,
+   "valid_through": "2026-11-16",
+   "fill_date": "2026-11-10",
+   "fill_price": 37.38,
+   "risk_per_share": 2.99,
+   "target1_hit_date": null,
+   "partial_price": null,
+   "partial_fraction": 0.0,
+   "exit_date": "2026-11-19",
+   "exit_price": 34.39,
+   "resolution_date": "2026-11-19",
+   "discovered_date": "2026-11-20",
+   "realized_r": -1.0,
+   "current_r": -0.99,
+   "return_pct": -8.0,
+   "spy_return_pct": -4.29,
+   "alpha_pct": -3.71,
+   "category": "buystop",
+   "regime": "Defensive",
+   "pct_from_pivot": -0.03,
+   "hy_oas": {
+    "value": 3.42,
+    "as_of": "2026-11-06",
+    "chg_bp": 31,
+    "percentile": 87.6,
+    "chg_pct": 89.4
+   },
+   "pre_reaction_checked": "2026-11-10",
+   "fill_risk_pct": 8.0,
+   "fill_target_r": 2.0,
+   "last_close": 34.41,
+   "last_close_date": "2026-11-19",
+   "entry_volume_ratio": 1.23,
+   "entry_volume_ok": false,
+   "event_checked": "2026-11-11",
+   "fill_regime": "Defensive",
+   "event_day": {
+    "events": [],
+    "calendar": false
+   },
+   "fill_event_day": {
+    "events": [],
+    "calendar": false
+   }
+  },
+  "MET_2026-11-12_buystop": {
+   "method": "v2",
+   "ticker": "MET",
+   "entry_date": "2026-11-12",
+   "status": "stopped",
+   "signal_price": 103.65,
+   "entry_price": 103.65,
+   "buy_stop": 103.65,
+   "max_chase": 108.83,
+   "stop_loss": 96.68,
+   "target_1": 117.59,
+   "stop_rule": "fill",
+   "struct_stop": 96.68,
+   "plan_stop_loss": 96.68,
+   "plan_target_1": 117.59,
+   "window_sessions": 5,
+   "valid_through": "2026-11-18",
+   "fill_date": "2026-11-12",
+   "fill_price": 103.65,
+   "risk_per_share": 6.97,
+   "target1_hit_date": null,
+   "partial_price": null,
+   "partial_fraction": 0.0,
+   "exit_date": "2026-11-20",
+   "exit_price": 96.68,
+   "resolution_date": "2026-11-20",
+   "discovered_date": "2026-11-23",
+   "realized_r": -1.0,
+   "current_r": -1.14,
+   "return_pct": -6.72,
+   "spy_return_pct": -8.51,
+   "alpha_pct": 1.79,
+   "category": "buystop",
+   "regime": "Defensive",
+   "pct_from_pivot": -0.68,
+   "hy_oas": {
+    "value": 3.34,
+    "as_of": "2026-11-09",
+    "chg_bp": 23,
+    "percentile": 83.7,
+    "chg_pct": 85.1
+   },
+   "pre_reaction_checked": "2026-11-12",
+   "fill_risk_pct": 6.72,
+   "fill_target_r": 2.0,
+   "last_close": 95.67,
+   "last_close_date": "2026-11-20",
+   "entry_volume_ratio": 0.64,
+   "entry_volume_ok": false,
+   "event_checked": "2026-11-13",
+   "fill_regime": "Defensive",
+   "event_day": {
+    "events": [],
+    "calendar": false
+   },
+   "fill_event_day": {
+    "events": [],
+    "calendar": false
+   }
+  },
+  "CSX_2026-11-27_buystop": {
+   "method": "v2",
+   "ticker": "CSX",
+   "entry_date": "2026-11-27",
+   "status": "stopped",
+   "signal_price": 52.9,
+   "entry_price": 52.9,
+   "buy_stop": 52.9,
+   "max_chase": 55.55,
+   "stop_loss": 48.67,
+   "target_1": 61.36,
+   "stop_rule": "fill",
+   "struct_stop": 48.5,
+   "plan_stop_loss": 48.67,
+   "plan_target_1": 61.36,
+   "window_sessions": 5,
+   "valid_through": "2026-12-03",
+   "fill_date": "2026-12-02",
+   "fill_price": 52.9,
+   "risk_per_share": 4.23,
+   "target1_hit_date": null,
+   "partial_price": null,
+   "partial_fraction": 0.0,
+   "exit_date": "2026-12-10",
+   "exit_price": 48.67,
+   "resolution_date": "2026-12-10",
+   "discovered_date": "2026-12-11",
+   "realized_r": -1.0,
+   "current_r": -1.11,
+   "return_pct": -8.0,
+   "spy_return_pct": -4.67,
+   "alpha_pct": -3.33,
+   "category": "buystop",
+   "regime": "Cash",
+   "pct_from_pivot": -3.29,
+   "regime_rule": "2026-11-18",
+   "tier": "canslim",
+   "hy_oas": {
+    "value": 3.72,
+    "as_of": "2026-11-24",
+    "chg_bp": 54,
+    "percentile": 95.7,
+    "chg_pct": 96.2
+   },
+   "pre_reaction_checked": "2026-11-27",
+   "fill_risk_pct": 8.0,
+   "fill_target_r": 2.0,
+   "last_close": 48.21,
+   "last_close_date": "2026-12-10",
+   "entry_volume_ratio": 1.04,
+   "entry_volume_ok": false,
+   "event_checked": "2026-12-03",
+   "fill_regime": "Defensive",
+   "renewal_of": "CSX 2026-11-17",
+   "event_day": {
+    "events": [],
+    "calendar": true
+   },
+   "fill_event_day": {
+    "events": [],
+    "calendar": true
+   }
+  }
+ },
+ "bars": {
+  "ANET_2026-10-09_buystop": {
+   "bars": {
+    "2026-10-09": [
+     215.38,
+     217.41,
+     213.651,
+     216.74
+    ],
+    "2026-10-12": [
+     214.8,
+     216.485,
+     210.18,
+     210.88
+    ],
+    "2026-10-13": [
+     204.98,
+     205.2,
+     197.6,
+     204.52
+    ]
+   }
+  },
+  "AMG_2026-10-20_buystop": {
+   "bars": {
+    "2026-10-21": [
+     392.62,
+     396.08,
+     388.24,
+     393.66
+    ],
+    "2026-10-22": [
+     388.91,
+     397.06,
+     383.01,
+     395.53
+    ],
+    "2026-10-23": [
+     391.18,
+     399.0,
+     382.03,
+     383.42
+    ],
+    "2026-10-26": [
+     387.04,
+     397.73,
+     383.92,
+     390.97
+    ],
+    "2026-10-27": [
+     394.21,
+     395.6,
+     389.61,
+     391.99
+    ],
+    "2026-10-28": [
+     394.35,
+     394.48,
+     386.5,
+     393.24
+    ],
+    "2026-10-29": [
+     397.29,
+     400.13,
+     392.14,
+     399.02
+    ],
+    "2026-10-30": [
+     394.8,
+     394.8,
+     378.08,
+     381.57
+    ],
+    "2026-11-02": [
+     389.76,
+     392.1,
+     368.73,
+     370.39
+    ],
+    "2026-11-03": [
+     370.81,
+     376.07,
+     365.0,
+     369.46
+    ],
+    "2026-11-04": [
+     374.44,
+     378.53,
+     350.93,
+     364.49
+    ]
+   }
+  },
+  "ZBRA_2026-10-21_buystop": {
+   "bars": {
+    "2026-10-21": [
+     386.14,
+     392.78,
+     384.08,
+     391.0
+    ],
+    "2026-10-22": [
+     385.3,
+     387.94,
+     373.9,
+     384.16
+    ],
+    "2026-10-23": [
+     381.33,
+     388.25,
+     375.62,
+     386.45
+    ],
+    "2026-10-26": [
+     388.38,
+     391.07,
+     383.23,
+     384.15
+    ],
+    "2026-10-27": [
+     389.06,
+     389.06,
+     377.75,
+     381.67
+    ],
+    "2026-10-28": [
+     386.46,
+     387.03,
+     378.42,
+     384.7
+    ],
+    "2026-10-29": [
+     384.93,
+     389.23,
+     374.55,
+     377.38
+    ],
+    "2026-10-30": [
+     369.3,
+     370.32,
+     340.31,
+     361.26
+    ]
+   }
+  },
+  "RS_2026-10-23_buystop": {
+   "bars": {
+    "2026-10-27": [
+     425.62,
+     433.53,
+     421.43,
+     432.79
+    ],
+    "2026-10-28": [
+     430.17,
+     438.99,
+     424.7,
+     437.18
+    ],
+    "2026-10-29": [
+     440.93,
+     440.95,
+     433.96,
+     439.71
+    ],
+    "2026-10-30": [
+     438.19,
+     442.94,
+     431.51,
+     436.91
+    ],
+    "2026-11-02": [
+     443.16,
+     454.93,
+     438.63,
+     448.08
+    ],
+    "2026-11-03": [
+     446.23,
+     450.59,
+     442.44,
+     443.84
+    ],
+    "2026-11-04": [
+     450.93,
+     450.93,
+     427.53,
+     441.95
+    ],
+    "2026-11-05": [
+     443.9,
+     452.55,
+     412.59,
+     414.04
+    ],
+    "2026-11-06": [
+     421.12,
+     424.52,
+     413.74,
+     417.0
+    ],
+    "2026-11-09": [
+     423.62,
+     427.69,
+     414.95,
+     421.07
+    ],
+    "2026-11-10": [
+     418.43,
+     431.38,
+     418.43,
+     427.15
+    ],
+    "2026-11-11": [
+     430.78,
+     431.8,
+     423.82,
+     429.88
+    ],
+    "2026-11-12": [
+     435.72,
+     444.58,
+     431.29,
+     433.69
+    ],
+    "2026-11-13": [
+     437.1,
+     440.25,
+     425.96,
+     427.33
+    ],
+    "2026-11-16": [
+     426.43,
+     432.17,
+     419.95,
+     421.07
+    ],
+    "2026-11-17": [
+     422.09,
+     431.06,
+     419.24,
+     420.32
+    ],
+    "2026-11-18": [
+     419.29,
+     427.35,
+     416.0,
+     419.74
+    ],
+    "2026-11-19": [
+     421.96,
+     425.99,
+     413.78,
+     414.81
+    ],
+    "2026-11-20": [
+     409.6,
+     414.44,
+     396.87,
+     398.46
+    ]
+   }
+  },
+  "WSM_2026-10-27_buystop": {
+   "bars": {
+    "2026-10-29": [
+     252.45,
+     261.04,
+     252.45,
+     259.86
+    ],
+    "2026-10-30": [
+     263.65,
+     263.65,
+     250.76,
+     252.72
+    ],
+    "2026-11-02": [
+     256.64,
+     263.16,
+     256.64,
+     259.45
+    ],
+    "2026-11-03": [
+     257.33,
+     259.75,
+     250.73,
+     253.7
+    ],
+    "2026-11-04": [
+     261.72,
+     271.89,
+     260.86,
+     270.08
+    ],
+    "2026-11-05": [
+     270.92,
+     274.45,
+     256.65,
+     258.61
+    ],
+    "2026-11-06": [
+     255.02,
+     259.54,
+     251.2,
+     254.06
+    ],
+    "2026-11-09": [
+     257.95,
+     263.54,
+     256.55,
+     261.68
+    ],
+    "2026-11-10": [
+     258.39,
+     261.83,
+     255.59,
+     261.55
+    ],
+    "2026-11-11": [
+     261.54,
+     264.85,
+     261.11,
+     262.09
+    ],
+    "2026-11-12": [
+     258.72,
+     260.31,
+     250.08,
+     250.38
+    ],
+    "2026-11-13": [
+     245.0,
+     254.3,
+     242.81,
+     254.05
+    ],
+    "2026-11-16": [
+     253.45,
+     255.11,
+     251.26,
+     252.05
+    ],
+    "2026-11-17": [
+     250.52,
+     256.81,
+     248.19,
+     250.05
+    ],
+    "2026-11-18": [
+     249.93,
+     263.24,
+     248.4,
+     260.09
+    ],
+    "2026-11-19": [
+     243.19,
+     247.22,
+     217.11,
+     220.66
+    ]
+   }
+  },
+  "RGA_2026-11-09_buystop": {
+   "bars": {
+    "2026-11-10": [
+     269.32,
+     275.7,
+     267.47,
+     274.06
+    ],
+    "2026-11-11": [
+     273.73,
+     274.71,
+     269.99,
+     273.3
+    ],
+    "2026-11-12": [
+     276.63,
+     277.15,
+     273.49,
+     273.74
+    ],
+    "2026-11-13": [
+     275.52,
+     275.52,
+     273.26,
+     275.15
+    ],
+    "2026-11-16": [
+     276.32,
+     276.65,
+     270.66,
+     271.86
+    ],
+    "2026-11-17": [
+     268.58,
+     270.37,
+     266.78,
+     268.29
+    ],
+    "2026-11-18": [
+     267.22,
+     268.58,
+     264.16,
+     265.55
+    ],
+    "2026-11-19": [
+     271.04,
+     271.44,
+     266.02,
+     268.03
+    ],
+    "2026-11-20": [
+     268.83,
+     271.69,
+     265.29,
+     266.78
+    ],
+    "2026-11-23": [
+     269.05,
+     273.17,
+     267.49,
+     272.97
+    ],
+    "2026-11-24": [
+     273.0,
+     276.98,
+     271.5,
+     274.47
+    ],
+    "2026-11-25": [
+     272.52,
+     280.54,
+     272.37,
+     278.29
+    ],
+    "2026-11-27": [
+     278.64,
+     279.6,
+     276.17,
+     279.48
+    ],
+    "2026-11-30": [
+     280.87,
+     280.87,
+     275.45,
+     275.79
+    ],
+    "2026-12-01": [
+     277.64,
+     277.64,
+     272.77,
+     272.97
+    ],
+    "2026-12-02": [
+     273.73,
+     276.08,
+     270.53,
+     270.63
+    ],
+    "2026-12-03": [
+     267.17,
+     270.69,
+     266.97,
+     268.11
+    ],
+    "2026-12-04": [
+     271.0,
+     272.28,
+     268.66,
+     270.48
+    ],
+    "2026-12-07": [
+     273.36,
+     273.97,
+     269.06,
+     269.74
+    ],
+    "2026-12-08": [
+     269.75,
+     271.18,
+     268.28,
+     269.02
+    ],
+    "2026-12-09": [
+     267.72,
+     269.49,
+     264.7,
+     267.41
+    ],
+    "2026-12-10": [
+     265.14,
+     266.74,
+     247.56,
+     250.28
+    ]
+   }
+  },
+  "KDP_2026-11-10_buystop": {
+   "bars": {
+    "2026-11-10": [
+     37.38,
+     37.84,
+     36.68,
+     37.59
+    ],
+    "2026-11-11": [
+     37.11,
+     38.29,
+     36.99,
+     38.25
+    ],
+    "2026-11-12": [
+     36.49,
+     36.78,
+     35.31,
+     35.42
+    ],
+    "2026-11-13": [
+     35.73,
+     36.87,
+     35.57,
+     36.34
+    ],
+    "2026-11-16": [
+     36.71,
+     36.92,
+     35.54,
+     35.58
+    ],
+    "2026-11-17": [
+     35.32,
+     35.96,
+     34.62,
+     34.79
+    ],
+    "2026-11-18": [
+     34.66,
+     35.3,
+     34.53,
+     35.01
+    ],
+    "2026-11-19": [
+     34.67,
+     34.8,
+     34.09,
+     34.41
+    ]
+   }
+  },
+  "MET_2026-11-12_buystop": {
+   "bars": {
+    "2026-11-12": [
+     103.42,
+     104.08,
+     101.72,
+     101.87
+    ],
+    "2026-11-13": [
+     102.83,
+     103.46,
+     101.52,
+     102.65
+    ],
+    "2026-11-16": [
+     102.87,
+     103.41,
+     100.79,
+     101.45
+    ],
+    "2026-11-17": [
+     100.85,
+     101.7,
+     99.95,
+     101.5
+    ],
+    "2026-11-18": [
+     100.76,
+     101.44,
+     99.46,
+     99.79
+    ],
+    "2026-11-19": [
+     100.05,
+     100.24,
+     96.77,
+     97.6
+    ],
+    "2026-11-20": [
+     97.88,
+     99.39,
+     95.22,
+     95.67
+    ]
+   }
+  },
+  "CSX_2026-11-27_buystop": {
+   "bars": {
+    "2026-12-02": [
+     52.04,
+     52.98,
+     52.04,
+     52.58
+    ],
+    "2026-12-03": [
+     52.11,
+     52.96,
+     51.93,
+     52.68
+    ],
+    "2026-12-04": [
+     53.2,
+     53.31,
+     52.34,
+     52.36
+    ],
+    "2026-12-07": [
+     52.55,
+     52.55,
+     51.61,
+     51.68
+    ],
+    "2026-12-08": [
+     51.69,
+     51.69,
+     50.1,
+     50.78
+    ],
+    "2026-12-09": [
+     50.58,
+     50.91,
+     49.61,
+     49.7
+    ],
+    "2026-12-10": [
+     48.72,
+     49.38,
+     48.15,
+     48.21
+    ]
+   }
+  }
+ }
+}
