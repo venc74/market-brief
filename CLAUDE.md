@@ -124,11 +124,12 @@ src/preopen.py         — обновяването преди отваряне�
                          от 04.12 — новините и топ темите обновени в 15:05 без AI (news_refresh), второ теглене за ключовите без цена (recheck_important), фантомен AH гап —
                          една и съща котировка (QM_EP_AH_MIN_PRICES), числата на данните (econ_today — src/econ_actuals.py), „Движение на деня“ от премаркета
                          от 10.12 (А7) — причината до „Премаркет за N от M“ спрямо последните COVERAGE_HISTORY_BOXES карета (coverage_note)
+                         от 11.12 (А4) — ключовите имена с премаркет цена и без събитие в карето (под ±3%, без пресичане на нивото / стопа) — поименно (quiet_block / quiet_text; KLAR 11.12)
 src/steps.py           — обвивката на стъпките в main.run (20.10): step() → ok / частично / провал / пропусната, brief["run_steps"], банер за провал без собствен банер
 src/sessions.py        — NYSE сесии и празници — ЕДНО място (20.10); cut_today / complete_bars — без частичния днешен бар; от 23.11 is_holiday / holiday_name / early_close /
                          closed_days — календарът и „Нощта“ четат празниците само оттук (test_sessions); от 27.11 close_minute (13:00 в съкратена сесия) и intraday_range — 5-мин.
                          бари с ЯВНИ дати (с period="2d" след празник Yahoo не дава днешния премаркет — 27.11: 0 от 918)
-src/macro_layer.py     — FRED, DXY/VIX/gold/oil/MOVE, thesis_monitor()
+src/macro_layer.py     — FRED, DXY/VIX/gold/oil/MOVE, thesis_monitor(); от 11.12 (Б5) pce_pair — базовият PCE до Trimmed Mean: един месец ли са и разликата (на плочката)
 src/thermometer.py     — 9 индикатора + Offensive/Defensive/Cash; Net Liquidity и SOFR − IORB — САМО информативни; до 18.11 Offensive искаше ≥ 6 видими от 8 броени;
                          от 18.11 (пакет 3) — ЕДНОТО пазарно правило (apply_market_rule): Offensive само при SPY над растяща 50DMA, без override (VIX, MOVE, IEI/HYG само при кредитен
                          натиск — credit_pressure) и без червени distribution days; към Defensive — веднага, към Offensive — след 2 дни; 2Y/10Y и Put/Call — информативни
@@ -145,6 +146,7 @@ src/sector_layer.py    — RS ротация на 16 секторни ETF-а vs 
 src/series_utils.py    — last_and_week_ago(): седмица назад по ДАТА + NaN guard
 src/bar_freshness.py   — предпазител за застоял дневен бар (изчакване до 25 мин; дял на универса със стар бар)
 src/data_warnings.py   — банерите за данни (brief["data_warnings"]); src/health_monitor.py — "Здравна проверка" в края на run-а; src/data_canary.py — канарче за split корекцията
+                         от 11.12 (Б3) — fundamentals_outage_text: нито една нова заявка към Yahoo .info не мина → „прекъсване на източника в това пускане, не на тези тикъри“
 src/screener.py        — Weinstein Stage 2 + Minervini trend template + RS rating + CANSLIM; pivot = най-високият High на базата БЕЗ последните 5 бара;
                          кеш на фундаментите по тикър до следващия отчет (10.11; data/fundamentals_cache.json) — таванът 60 е за новите заявки;
                          от 11.11 day_universe() — един универс за деня (data/universe.json; термометър, скрийнинг, GLB, QM, EP, опциите, 15:05) и scan_universe() — без висящите сделки (QM, GLB, EP, 15:05)
@@ -152,6 +154,7 @@ src/screener.py        — Weinstein Stage 2 + Minervini trend template + RS rat
 src/setup_rules.py     — (19.11) earnings_gate — ЕДНО правило за отчета: до 5 работни дни (вкл. днес) → „⚠ отчет на ДД.ММ — вход след отчета“, без размер, книгите без нов вход;
                          код-класификация на сетъпа, canslim_tier (17.11: „CANSLIM“ при EPS от отчета ≥ 25%, иначе „Тренд без ръст“ / „EPS: няма данни“), buy-stop ниво, "валиден до", stop_levels() — общата стоп математика
                          от 10.12 (Б6) — след съкратена сесия: „половин сесия — обемът не е сравним (0.45× …)“ (half_session)
+                         от 11.12 (В1) — stop_text с входа: „структурен $227.15 · 8% под входа $230.96 → стоп $230.96 (по-високото; при вход над $251.04 — 8% под реалния вход)“
 src/enrich.py          — earnings, short interest, маркери; src/earnings_move.py — отчет в ~20 сесии + очаквано движение от опциите
 src/ai_brief.py        — Claude API на batch-ове: macro brief, ticker narratives, наблюдаваните, проверки на прозата; src/news_aggregator.py — дословни заглавия
                          (от 23.11 подборът с три пътя — AI (лимит 3000), повторен опит с половината пул при отрязан отговор, резервен подбор от кода: теми + нашите тикъри; банерът казва пътя)
@@ -178,9 +181,11 @@ src/watchlist_exits.py — "Излязоха от вчера" (от 04.12, Б6 �
 src/volume_alarm.py    — алармата на „Чака пробив“ (17.11): нужният обем до 10:30 / 12:00 / 14:00 Ню Йорк за ден с 1.5× — по собствения 5-мин. профил, иначе по общия (с етикет)
 src/sizing.py          — position_plan_v2() (вход, стоп, цел, sizing_factor) — БЕЗ брой акции / сума; src/trade_levels.py — нивата + ADR (формулата е само тук)
 templates/sizing_core.js, sizing_ui.js — оразмеряване в браузъра (localStorage на читателя)
-src/trade_sim.py       — ЧИСТА симулация на изпълнението (Action / buy-stop, QM, GLB по Уиш); без I/O — ползва се и от реплея
+src/trade_sim.py       — ЧИСТА симулация на изпълнението (Action / buy-stop, QM, GLB по Уиш); без I/O — ползва се и от реплея; от 11.12 simulate връща и бара на изхода (exit_open / exit_low)
 src/backtest.py        — книгите: Action (v2), buystop, qm_breakout, glb_wish — запис, резолюция, обобщения; book_records / latest_by_ticker / book_intervals — ЕДИНСТВЕНИЯТ слой за четене
                          от 10.12 — fill_regime (режимът при входа, А3), other_statuses (Б1), renewal_of — подновен buy-stop на същото ниво (Б2), event_day / fill_event_day (FOMC / CPI / NFP / PPI, Б3 — само данни), бета и алфа с бета в GLB по Уиш (Б4), qm_fill_level — нивото на деня на входа в Kullamägi (В10)
+                         от 11.12 — exit_info: цената, денят и причината на всеки изход (А1; бара на изхода — exit_open / exit_low, старите — exit_backfill), fill_regime_groups (А2),
+                         входовете в Cash — is_cash_fill / cash_fills_block, извън основната статистика (Б1), renewal_counts — „подновен N пъти“ (Б2), методът на алфата с бета по срок (Б4)
 src/tracker_switch.py  — еднократно превключване v1→v2 (архив), revert_to_v1()
 src/render.py          — dashboard (Jinja2) + имейл; templates/dashboard.html.j2 — единственият source за docs/index.html; short_name — „R · Ryder“ след тикъра (16.11)
                          от 10.12 — „Нови днес“: „ТИКЪР · Име · раздел“ (В1); „Защо е тук“ — двете числа за EPS: от отчета (по него е нивото CANSLIM) и тримесечната печалба на Yahoo (В6)
@@ -189,7 +194,7 @@ src/watchlist_expiry.py — изтичането на regime_gate кандида
                          (от 10.11 Form 4 по човек и ден, CLUSTER с броя хора, „продава ≥25% от дела си“ от кода; от 16.11 — само новото от предишния бриф, старото — „вече показано“;
                          от 23.11 без AI — заглавията с превод, фактите от Form 4 от кода — insider_summary; ENABLE_WATCH_AI=0;
                          от 04.12 — „ново“ = след часа на предишния бриф (brief["generated_utc"], since_previous), часовете на страницата; заглавията от пазарния пул за компанията
-                         (WATCH_POOL_NEWS_MAX); CLUSTER — само по новите Form 4)
+                         (WATCH_POOL_NEWS_MAX); CLUSTER — само по новите Form 4; от 11.12 (В2) — „за 4 седм. · за 12 седм. води / изостава“ до „в крак с пазара“ (rs_word_12w))
 src/magic_formula.py   — Magic Formula cross-check (MF✓); src/correlation_check.py — информационен флаг за корелация между Action кандидатите
 src/splits_calendar.py — предстоящи сплитове за текущата седмица (Nasdaq); src/net_utils.py — fetch_with_timeout около бавни Yahoo заявки
 run_tests.py, test_*.py — всички тестове (python run_tests.py [име ...]); без мрежа, без секрети, без запис в docs/ и data/ (иначе провал); същото пуска tests.yml при push
@@ -222,6 +227,12 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
 
 От 16.11 навсякъде с тикър (Kullamägi, CANSLIM радарът, GLB, EP, книгите, карето) — „ТИКЪР · Име“; на картите / в книгите / при наблюдаваните — „⚠ емисия на акции“ (EDGAR) и „купувач в сделка“.
 
+От 11.12 (пакет 11.12): в книгите — изходът с цена, ден и причина („по стопа (отвори $O над стопа, Low $L)“ / червено „гап под стопа — по отварянето“), режимът при входа и в buy-stop
+книгата (колона + ред „По режим при входа“), входовете в Cash — белег „Cash“ и жълт ред „Вход в режим Cash — отделна статистика, извън основната“ (заглавията: „+ N с вход в режим Cash — отделно“),
+„подновен N пъти (от ДД.ММ)“; в карето в 15:05 — „С премаркет цена, без събитие в карето: …“; „Фундаменти: …“ / банерът — „прекъсване на източника“; GLB по Уиш — ред „Алфа с бета —
+как се смята“; плочката „Базов PCE“ — „Срещу основната инфлация: и двете — г/г за …“; Kullamägi — „(−X% от нивото)“ и „ADR (20 сесии до ДД.ММ)“; CANSLIM — „Стоп: структурен $X ·
+8% под входа $Y → стоп $Z“; наблюдаваните — „в крак с пазара за 4 седм. · за 12 седм. води“.
+
 ## Основни прагове (config.py — единственият източник)
 
 - `VIX_DEFENSIVE_THRESHOLD = 30` — VIX>30 форсира Defensive
@@ -250,6 +261,7 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
   "твърде разтегнато"). От 06.11 книгите смятат стопа и целта от реалния вход (`trade_sim.fill_stop`): стоп = по-високото от структурния и 8% под цената на влизане, цел = 2R от входа; записите отпреди правилото пазят своите
 - Цел/изтичане: `TARGET_PARTIAL_FRACTION = 0.5` (на 2R = `MIN_REWARD_RISK`),
   `TRAIL_SMA_DAYS = 10`, `BACKTEST_MAX_HOLD_WEEKS = 16` (от ВХОДА, mark-to-market)
+- Пакет 11.12: нови прагове няма (ползва PREOPEN_WATCH_GAP_PCT, GW_BETA_SESSIONS / MIN_RETURNS, STOP_MAX_PCT, RS_WORD_DEAD_ZONE)
 - Пакет 10.12: `MAX_PCT_BELOW_PIVOT_STAY = 7.0`, `RS_RATING_STAY = 68` (хистерезисът на скрийнинга, под `TT_BASE_HYSTERESIS`), `VIX_TERM_FLAT_BAND = 0.02`,
   `GW_BETA_SESSIONS / MIN_RETURNS / FETCH_DAYS = 60 / 40 / 100`, `RENEWAL_LEVEL_TOL_PCT = 0.5`, `RENEWAL_MAX_GAP_SESSIONS = 10`, `EP_R_OPEN_SESSIONS = 5`, `EP_R_OPEN_MAX_AGE_DAYS = 60`,
   `COVERAGE_HISTORY_BOXES = 20`; наблюдаваните — без AI, CRBG, SIRI, с KLAR, TYL
