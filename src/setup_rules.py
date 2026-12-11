@@ -103,11 +103,18 @@ def max_chase(pivot: float) -> float:
     return round(pivot * (1 + config.BUYABLE_ZONE_MAX_PCT / 100), 2)
 
 
-def stop_text(struct_stop: float) -> str:
+def stop_text(struct_stop: float, entry_ref: float | None = None, stop: float | None = None) -> str:
     """
+    11.12.2026 (пакет 11.12, В1): с входа — кой е кой: „структурен $227.15 · 8% под входа $230.96 → стоп $230.96 (по-високото; при вход над $251.04 — 8% под реалния вход)“
+    (реално 11.12: вход buy-stop $251.04). „Стоп: $227.15 или 8% под цената на влизане — по-високото“ объркваше — $227.15 не е стопът. Без входа — старият текст.
     06.11.2026 (пакет 05–06.11, т. 1, решение след прегледа): стопът се определя при входа — по-високото от структурния и STOP_MAX_PCT% под реалната цена на влизане (правилото на О'Нийл „7–8% под цената, на която си купил“).
     Това е текстът на картата; реалният стоп на записа в книгите — trade_sim.fill_stop.
     """
+    if isinstance(entry_ref, (int, float)) and entry_ref > 0:
+        floor = round(entry_ref * (1 - config.STOP_MAX_PCT / 100), 2)
+        stop = stop if isinstance(stop, (int, float)) else max(struct_stop, floor)
+        return (f"структурен ${struct_stop:.2f} · {config.STOP_MAX_PCT:g}% под входа ${floor:.2f} → стоп ${stop:.2f} "
+                f"(по-високото; при вход над ${entry_ref:.2f} — {config.STOP_MAX_PCT:g}% под реалния вход)")
     return f"стоп: ${struct_stop:.2f} или {config.STOP_MAX_PCT:g}% под цената на влизане — по-високото"
 
 

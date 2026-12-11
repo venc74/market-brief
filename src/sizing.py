@@ -57,7 +57,7 @@ def position_plan_v2(row: dict, sizing_factor: float = 1.0, today=None) -> dict:
                "4–8 седмици" if risk_pct < 10 else "8–12 седмици")
     buy_stop = round(pivot, 2)
     chase = setup_rules.max_chase(pivot)
-    stop_basis = setup_rules.stop_text(st["struct_stop"])                       # 06.11.2026 (т. 1): „стоп: $X или 8% под цената на влизане — по-високото“
+    stop_basis = setup_rules.stop_text(st["struct_stop"], entry_ref, stop)      # 06.11.2026 (т. 1); 11.12.2026 (пакет 11.12, В1): „структурен $X · 8% под входа $Y → стоп $Z“
 
     return {
         "valid": True,

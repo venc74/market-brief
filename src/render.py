@@ -167,7 +167,9 @@ def _stop_rule_html(plan) -> str:
     """06.11.2026 (пакет 05–06.11, т. 1): „стоп: $X или 8% под цената на влизане — по-високото“ като ред за имейла; стар план — нищо."""
     if not isinstance(plan, dict) or plan.get("stop_rule") != "fill" or not plan.get("stop_basis"):
         return ""
-    return f'<br><span style="color:#6b7280;font-size:12px">{_e(plan["stop_basis"][0:1].upper() + plan["stop_basis"][1:])}</span>'
+    sb = plan["stop_basis"]
+    sb = "Стоп: " + sb if sb.startswith("структурен") else sb[0:1].upper() + sb[1:]                  # 11.12.2026 (пакет 11.12, В1): „Стоп: структурен $X · 8% под входа $Y → стоп $Z“
+    return f'<br><span style="color:#6b7280;font-size:12px">{_e(sb)}</span>'
 
 
 def _lv_warn_html(lv) -> str:

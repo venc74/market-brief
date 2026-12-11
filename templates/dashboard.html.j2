@@ -1156,7 +1156,8 @@
     {% if show_adr %}<div class="lv-row"><span>ADR (20 бара)</span><b>{{ ("%.1f"|format(lv.adr_pct) ~ "%") if lv.adr_pct is not none else "н/д" }}</b></div>{% endif %}
   </div>
   {# 06.11.2026 (т. 1): новият текст е цял („стоп: $X или 8% под цената на влизане — по-високото“); стар бриф — с етикета #}
-  {% if lv.strategy == "canslim" %}<div class="lv-note">{% if lv.stop_source_text.startswith("стоп:") %}{{ lv.stop_source_text[0:1]|upper ~ lv.stop_source_text[1:] }}{% else %}източник на стопа: {{ lv.stop_source_text }}{% endif %}</div>{% endif %}
+  {# 11.12.2026 (пакет 11.12, В1): „Стоп: структурен $227.15 · 8% под входа $230.96 → стоп $230.96 (…)“ — кой е кой #}
+  {% if lv.strategy == "canslim" %}<div class="lv-note">{% if lv.stop_source_text.startswith("структурен") %}Стоп: {{ lv.stop_source_text }}{% elif lv.stop_source_text.startswith("стоп:") %}{{ lv.stop_source_text[0:1]|upper ~ lv.stop_source_text[1:] }}{% else %}източник на стопа: {{ lv.stop_source_text }}{% endif %}</div>{% endif %}
   {% if lv.stop_note %}<div class="lv-note">{{ lv.stop_note }}</div>{% endif %}
   {% for w in lv.warnings %}<div class="lv-warn">⚠ {{ w }}</div>{% endfor %}
   {# 19.11.2026 (пакет 19.11, т. 5): отчет до 5 работни дни — без размер #}
@@ -1332,7 +1333,7 @@
           {% else %}
           <div class="kv"><span>Entry</span><b>${{ p.entry_range[0] }} – ${{ p.entry_range[1] }}</b></div>
           {% endif %}
-          {% if not st.levels %}<div class="kv"><span>{% if p.stop_rule == "fill" %}{{ p.stop_basis[0:1]|upper ~ p.stop_basis[1:] }}{% else %}Stop ({{ p.stop_basis }}){% endif %}</span><b>${{ p.stop_loss }}{% if p.risk_pct %} (−{{ p.risk_pct }}%){% endif %}</b></div>{% endif %}
+          {% if not st.levels %}<div class="kv"><span>{% if p.stop_rule == "fill" %}{{ ("Стоп: " ~ p.stop_basis) if p.stop_basis.startswith("структурен") else (p.stop_basis[0:1]|upper ~ p.stop_basis[1:]) }}{% else %}Stop ({{ p.stop_basis }}){% endif %}</span><b>${{ p.stop_loss }}{% if p.risk_pct %} (−{{ p.risk_pct }}%){% endif %}</b></div>{% endif %}
           <div class="kv"><span>Цел 1 (2:1){% if p.method == 'v2' %} · {{ (p.target_1_fraction * 100)|round|int }}% от позицията{% endif %}</span><b>${{ p.target_1 }}</b></div>
           <div class="kv"><span>Цел 2</span><b style="font-size:11.5px">{{ p.target_2 }}</b></div>
           <div class="kv"><span>Хоризонт</span><b>{{ p.time_horizon }}</b></div>

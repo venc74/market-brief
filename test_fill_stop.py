@@ -31,13 +31,13 @@ s = setup_rules.classify_setup(wst, dt.date(2026, 11, 4))
 p = sizing.position_plan_v2(wst, 1.0, dt.date(2026, 11, 4))
 assert p["max_chase"] == s["max_chase"] == 418.60 == FX["wst_plan"]["max_chase"] and "купува се до $418.60" in s["trigger_text"]
 assert (p["stop_loss"], p["target_1"], p["struct_stop"], p["stop_rule"]) == (374.43, 472.11, 368.49, "fill")          # нивата при референтния вход — както досега
-assert p["stop_basis"] == "стоп: $368.49 или 8% под цената на влизане — по-високото"
+assert p["stop_basis"] == "структурен $368.49 · 8% под входа $374.43 → стоп $374.43 (по-високото; при вход над $406.99 — 8% под реалния вход)"
 lv = trade_levels.for_candidate(p, wst, 1.0, "Вход")
 assert lv["stop_source_text"] == p["stop_basis"]
 mn = FX["mnst_card"]
 sm = setup_rules.classify_setup(mn, dt.date(2026, 11, 6))
 pv = sizing.buy_stop_preview({**mn, "setup": sm}, 1.0, dt.date(2026, 11, 6))
-assert sm["max_chase"] == pv["max_chase"] == 51.70 and pv["struct_stop"] == 44.47 and pv["stop_basis"] == "стоп: $44.47 или 8% под цената на влизане — по-високото"
+assert sm["max_chase"] == pv["max_chase"] == 51.70 and pv["struct_stop"] == 44.47 and pv["stop_basis"] == "структурен $44.47 · 8% под входа $45.30 → стоп $45.30 (по-високото; при вход над $49.24 — 8% под реалния вход)"
 print(f"  ✓ WST: таван $418.60; „{p['stop_basis']}“; MNST: таван $51.70")
 
 print("── 2. стопът при входа (сметнато на ръка; СИНТЕТИЧНИ цени) ──")
@@ -110,7 +110,7 @@ card = {**copy.deepcopy(c), "ticker": "MNST", "setup": {**sm}, "plan_preview": p
 b = copy.deepcopy(B19); b["watchlist"] = [card]; b["action"] = []
 with q():
     page, mail = render.render_dashboard(b, publish=False), render.render_email(b)
-T = "Стоп: $44.47 или 8% под цената на влизане — по-високото"
+T = "Стоп: структурен $44.47 · 8% под входа $45.30 → стоп $45.30 (по-високото; при вход над $49.24 — 8% под реалния вход)"
 assert T in page and T in mail and "таван за вход $51.70" in page and "таван $51.70" in mail and "източник на стопа: стоп:" not in page
 assert "max_chase_by_risk" not in (ROOT / "templates" / "dashboard.html.j2").read_text(encoding="utf-8")
 print(f"  ✓ „{T}“ на картата и в имейла; таванът — $51.70")

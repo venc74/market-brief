@@ -1,0 +1,77 @@
+{
+ "_note": "РЕАЛНО: картата MORN от „Чака пробив“ в сутрешния бриф на 11.12.2026 (data/2026-12-11.json, watchlist[6]) — полетата ticker / price / pivot / struct_low / setup / plan_preview / levels дословно. Стопът тогава: „стоп: $227.15 или 8% под цената на влизане — по-високото“, а стопът на картата е $230.96. Пакет 11.12, В1.",
+ "card": {
+  "ticker": "MORN",
+  "price": 236.28,
+  "pivot": 251.04,
+  "struct_low": 229.44,
+  "setup": {
+   "kind": "below_pivot",
+   "eligible": false,
+   "gate": "below_pivot",
+   "pct_from_pivot": -5.88,
+   "volume_ok": false,
+   "buy_stop": 251.04,
+   "max_chase": 263.59,
+   "valid_through": "2026-12-14",
+   "struct_stop": 227.15,
+   "struct_risk_pct": 9.52,
+   "stop": 230.96,
+   "risk_pct": 8.0,
+   "trigger_text": "Чака пробив: buy-stop $251.04 (валиден до 14.12, от 08.12 — 5 сесии от първия ден); сега 5.9% под pivot. Buy-stop поръчката се изпълнява при докосване (High ≥ $251.04), до $263.59; обемът се вижда едва при затварянето — книгата отбелязва дали денят на входа затвори с ≥ 1.5× среден обем.",
+   "valid_from": "2026-12-08",
+   "valid_label": "до 14.12, от 08.12",
+   "book_status": "pending",
+   "book_plan": {
+    "from": "2026-12-08",
+    "level": 251.04,
+    "stop": 230.96,
+    "target": 291.2
+   }
+  },
+  "plan_preview": {
+   "valid": true,
+   "method": "v2",
+   "entry_range": [
+    251.04,
+    263.59
+   ],
+   "entry_mid": 251.04,
+   "buy_stop": 251.04,
+   "max_chase": 263.59,
+   "stop_rule": "fill",
+   "valid_through": "2026-12-14",
+   "window_sessions": 5,
+   "stop_loss": 230.96,
+   "stop_basis": "стоп: $227.15 или 8% под цената на влизане — по-високото",
+   "stop_capped": true,
+   "struct_stop": 227.15,
+   "struct_risk_pct": 9.52,
+   "risk_pct": 8.0,
+   "risk_per_share": 20.08,
+   "sizing_factor": 0.5,
+   "target_1": 291.2,
+   "target_1_fraction": 0.5,
+   "target_2": "остатъкът (50%): trailing под 10DMA след цел 1; стопът остава активен",
+   "reward_risk": 2.0,
+   "time_horizon": "4–8 седмици",
+   "preview": true
+  },
+  "levels": {
+   "strategy": "canslim",
+   "entry": 251.04,
+   "entry_label": "вход при задействане (buy-stop)",
+   "stop": 230.96,
+   "stop_source": "cap",
+   "stop_source_text": "стоп: $227.15 или 8% под цената на влизане — по-високото",
+   "stop_pct": 8.0,
+   "adr_pct": 2.74,
+   "regime_factor": 0.5,
+   "warnings": []
+  },
+  "tier": {
+   "tier": "canslim",
+   "label": "EPS от отчета +36% г/г"
+  }
+ }
+}
