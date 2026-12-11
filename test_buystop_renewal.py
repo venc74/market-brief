@@ -46,6 +46,26 @@ b["backtest"] = {**(b.get("backtest") or {}), "buystop": bs}
 with contextlib.redirect_stdout(io.StringIO()):
     page = flat(render.render_dashboard(b, publish=False))
 assert "— по сетъп 3 (на същото ниво отново: ZBRA 14.10 → 21.10 — с вход — стоп; NDAQ 13.11 → 25.11 — с вход (отворена);" in page
-assert "LLY 03.12 → 10.12 — чака)" in page and "· подновен (от 03.12)" in page
-print("  ✓ «— по сетъп 3 (на същото ниво отново: ZBRA 14.10 → 21.10 — с вход — стоп; …)» и «· подновен (от 03.12)»")
+assert "LLY 03.12 → 10.12 — чака)" in page and "· подновен 1 път (от 03.12)" in page                 # 11.12.2026 (пакет 11.12, Б2): „подновен N пъти“
+print("  ✓ «— по сетъп 3 (на същото ниво отново: ZBRA 14.10 → 21.10 — с вход — стоп; …)» и «· подновен 1 път (от 03.12)»")
+
+print("── 4. Б2 (11.12): „подновен N пъти“, без таван — renewal_counts ──")
+cnt = backtest.renewal_counts(list(tr.values()))
+assert cnt[("LLY", "2026-12-10")] == {"n": 1, "first": "2026-12-03"} and cnt[("AJG", "2026-12-08")] == {"n": 1, "first": "2026-11-27"} and len(cnt) == 5    # РЕАЛНО
+lly = [p for p in bs["live"] if p["ticker"] == "LLY"][0]
+assert (lly["renewals"], lly["renewal_first"]) == (1, "2026-12-03")
+# СИНТЕТИЧНО: LLY подновен още два пъти на същото ниво (17.12, 29.12) — веригата брои 3, първият — 03.12; таван няма
+syn = copy.deepcopy(tr)
+syn["LLY_2026-12-10_buystop"].update(status="not_triggered")
+for d, v in (("2026-12-17", "2026-12-23"), ("2026-12-29", "2027-01-05")):
+    syn[f"LLY_{d}_buystop"] = {**syn["LLY_2026-12-10_buystop"], "entry_date": d, "valid_through": v, "status": "not_triggered" if d < "2026-12-29" else "pending", "renewal_of": None}
+assert backtest.stamp_renewals(syn) == 2                                                          # 17.12 и 29.12 — както в пускането
+cnt = backtest.renewal_counts([r for r in syn.values()])
+assert cnt[("LLY", "2026-12-17")] == {"n": 2, "first": "2026-12-03"} and cnt[("LLY", "2026-12-29")] == {"n": 3, "first": "2026-12-03"}
+path.write_text(json.dumps(syn, ensure_ascii=False), encoding="utf-8")
+b["backtest"]["buystop"] = backtest.get_buystop_summary()
+with contextlib.redirect_stdout(io.StringIO()):
+    page = flat(render.render_dashboard(b, publish=False))
+assert "· подновен 3 пъти (от 03.12)" in page
+print("  ✓ РЕАЛНО LLY 10.12 — 1 път (от 03.12); СИНТЕТИЧНО 03.12 → 10.12 → 17.12 → 29.12 — «· подновен 3 пъти (от 03.12)»")
 print("\n✅ test_buystop_renewal: всичко мина")

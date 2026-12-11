@@ -2409,6 +2409,22 @@ def stamp_renewals(tracker: dict) -> int:
     return n
 
 
+def renewal_counts(records: list[dict]) -> dict:
+    """
+    11.12.2026 (пакет 11.12, Б2 — решение от 10.12, въпрос 8: без таван, но „подновен N пъти“): за всеки подновен запис — колко пъти е подновен сетъпът до него
+    и денят на първия запис във веригата (по renewal_links). LLY 10.12 → {"n": 1, "first": "2026-12-03"}; верига A → B → C → C: {"n": 2, "first": A}.
+    → {(тикър, ден): {"n", "first"}}. Чиста функция.
+    """
+    links = renewal_links(records)
+    out = {}
+    for k in links:
+        n, cur = 0, k
+        while cur in links and n <= len(links):                                    # n ≤ броя връзки — пазач срещу цикъл
+            cur, n = links[cur], n + 1
+        out[k] = {"n": n, "first": cur[1]}
+    return out
+
+
 def renewal_summary(records: list[dict]) -> dict:
     """
     10.12.2026 (Б2): „не се задействаха“ по СЕТЪП — прозорецът, подновен на същото ниво, не е отделен неуспех: веригата се брои веднъж, по последния запис.
@@ -2453,6 +2469,8 @@ def get_buystop_summary() -> dict:
     def _also_action(r: dict) -> bool:
         return overlaps(r, action_by_ticker)
 
+    rn_counts = renewal_counts(records_all)                                     # 11.12.2026 (пакет 11.12, Б2): „подновен N пъти“
+
     by_status: dict = {}
     for r in records:
         by_status[r.get("status")] = by_status.get(r.get("status"), 0) + 1
@@ -2494,6 +2512,7 @@ def get_buystop_summary() -> dict:
                 "valid_through": r.get("valid_through"), "fill_date": r.get("fill_date"), "fill_price": r.get("fill_price"),
                 "current_r": r.get("current_r"), "regime": r.get("regime"), "fill_regime": r.get("fill_regime"), "also_action": _also_action(r), "spinoff_note": r.get("spinoff_note"),
                 "renewal_of": r.get("renewal_of"),                                                                                    # 10.12.2026 (Б2)
+                **({"renewals": x["n"], "renewal_first": x["first"]} if (x := rn_counts.get((r.get("ticker"), str(r.get("entry_date"))[:10]))) else {}),   # 11.12.2026 (Б2)
                 "fill_risk_pct": r.get("fill_risk_pct"), "fill_target_r": r.get("fill_target_r"),          # 06.11.2026 (т. 1): реалният риск при входа
                 "pre_reaction": r.get("pre_reaction"), "market_gap": r.get("market_gap"),                                                     # 06.11.2026 (т. 4)
                 "entry_volume_ratio": r.get("entry_volume_ratio"), "entry_volume_half": half_session(r.get("fill_date")), "deal": r.get("deal"),
