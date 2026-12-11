@@ -415,6 +415,23 @@ def pce_core_signal(obs: list[tuple[str, float]], today: dt.date | None = None) 
             "prev_value": prev, "prev_month": _MONTHS_BG[prev_d.month - 1], "direction": direction, "series": config.PCE_CORE_SERIES}
 
 
+def pce_pair(ci: dict | None, pc: dict | None) -> dict | None:
+    """
+    11.12.2026 (пакет 11.12, Б5): основната инфлация (Dallas Fed Trimmed Mean PCE, г/г) до базовия PCE (PCEPILFE, г/г, сметнат от индекса) — един и същ месец ли са и
+    колко е разликата. Реално 11.12: и двете — октомври 2026, 3.26% срещу 2.37% (+0.89 п.п.); сверено с FRED (PCEPILFE 131.312 / 127.165; PCETRIM12M159SFRBDAL 2.37).
+    Разликата не е грешка: базовият маха само храните и енергията, Trimmed Mean — крайните ценови промени във всички категории (от 1991 медианата на |разликата| е
+    0.26 п.п.; 0.89 е най-голямата от май 2022). Различни месеци → same_month False и без разлика. Липсва някоя → None. Чиста функция.
+    """
+    if not ci or not pc or ci.get("value") is None or pc.get("value") is None or not ci.get("date") or not pc.get("date"):
+        return None
+    same = str(ci["date"])[:7] == str(pc["date"])[:7]
+    out = {"same_month": same, "core": round(float(pc["value"]), 2), "trimmed": round(float(ci["value"]), 2),
+           "core_month": f'{pc.get("month")} {str(pc["date"])[:4]}', "trimmed_month": f'{ci.get("month")} {str(ci["date"])[:4]}'}
+    if same:
+        out["gap_pp"] = round(out["core"] - out["trimmed"], 2)
+    return out
+
+
 def pce_core() -> dict:
     """30.10.2026: базовият PCE от FRED (PCEPILFE, ~16 месеца) → pce_core_signal. Graceful: провал → {"value": None}."""
     try:

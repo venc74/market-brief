@@ -720,6 +720,10 @@
       <div class="t-val">—</div>
       <div class="t-label">{% if pc.stale %}застояли данни — последно за {{ pc.last_month }} ({{ pc.age_days }} дни){% else %}няма данни{% endif %} · информативно, не влиза в режима</div>
       {% endif %}
+      {# 11.12.2026 (пакет 11.12, Б5): до основната инфлация — един и същ месец ли са и защо се разминават #}
+      {% if pce_pair %}
+      <div class="t-label" style="margin-top:3px">{% if pce_pair.same_month %}Срещу основната инфлация: и двете — г/г за {{ pce_pair.core_month }}; {{ "%.2f"|format(pce_pair.core) }}% срещу {{ "%.2f"|format(pce_pair.trimmed) }}% = {{ "%+.2f"|format(pce_pair.gap_pp) }} п.п. Не е разминаване в данните: базовият PCE маха само храните и енергията, Trimmed Mean на Dallas Fed — най-крайните ценови промени във всички категории.{% else %}<span style="color:var(--yellow)">⚠ Срещу основната инфлация: различни месеци — базов PCE за {{ pce_pair.core_month }}, Trimmed Mean за {{ pce_pair.trimmed_month }}; не се сравняват направо.</span>{% endif %}</div>
+      {% endif %}
     </div>
     {% endif %}
   </div>

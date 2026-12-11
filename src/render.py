@@ -1131,6 +1131,15 @@ def excluded_deals(rows) -> list[dict]:
     return out
 
 
+def _pce_pair(ci: dict | None, pc: dict | None) -> dict | None:
+    """11.12.2026 (пакет 11.12, Б5): macro_layer.pce_pair без да чупи страницата (macro_layer тегли FRED само при извикване на fetch функциите)."""
+    try:
+        from src import macro_layer
+        return macro_layer.pce_pair(ci, pc)
+    except Exception:
+        return None
+
+
 def fundamentals_all_checked(status: dict | None) -> str | None:
     """
     12.11.2026 (т. 4): при 0 непроверени — „Фундаменти: проверени всички 79 (21 от кеша).“ (реално 12.11: 58 нови заявки + 21 от кеша), вместо редът да изчезне; кандидатите,
@@ -1374,6 +1383,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         distribution_days_status=brief.get("distribution_days_status"),
         core_inflation=(brief.get("macro") or {}).get("core_inflation"), core_inflation_series=config.CORE_PCE_SERIES,      # 10.12.2026 (В5): серията — на плочката
         pce_core=(brief.get("macro") or {}).get("pce_core"),                  # 30.10.2026 (поправки от брифа, т. 6): базов PCE — в „Информативни“
+        pce_pair=_pce_pair((brief.get("macro") or {}).get("core_inflation"), (brief.get("macro") or {}).get("pce_core")),     # 11.12.2026 (пакет 11.12, Б5)
         pio_next=next_pio_release(brief.get("date") or today),               # 27.11.2026 (т. 7): следващото публикуване (BEA)
         backtest=brief.get("backtest", {}),
     )
