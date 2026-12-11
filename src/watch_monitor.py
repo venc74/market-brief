@@ -206,6 +206,10 @@ def price_facts(closes, spy=None) -> dict:
     w = rs_word(out.get(f"rs_{config.WATCH_RS_SESSIONS[0]}"), out.get(f"rs_{config.WATCH_RS_SESSIONS[1]}"))
     if w:
         out["rs_word"] = w
+        from src import sector_layer                                       # 11.12.2026 (пакет 11.12, В2 — решение от 10.12, въпрос 11): както при секторите (В11)
+        w12 = sector_layer.word_12w(out.get(f"rs_{config.WATCH_RS_SESSIONS[0]}"), out.get(f"rs_{config.WATCH_RS_SESSIONS[1]}"))
+        if w12:                                                            # „в крак с пазара“ за 4 седм., а за 12 — не: DOCU 19.11 −0.5 / +31.2 → „за 12 седм. води“
+            out["rs_word_12w"] = w12
     return out
 
 
