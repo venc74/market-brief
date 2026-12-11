@@ -2444,7 +2444,8 @@ def get_buystop_summary() -> dict:
     if not config.TRACK_BUYSTOP:
         return {}
     tracker = _load_tracker()
-    records = book_records(CATEGORY_BUYSTOP, tracker=tracker)
+    records_all = book_records(CATEGORY_BUYSTOP, tracker=tracker)
+    records = [r for r in records_all if not is_cash_fill(r)]                  # 11.12.2026 (пакет 11.12, Б1): входовете в Cash — отделна статистика; в списъците остават
     # "и Action": същият тикър е и в Action книгата — интервалите [entry_date, resolution_date | ∞) на двата записа се застъпват. Action записи,
     # които никога не са станали позиция (не се задействаха / над тавана), не се броят. Книгите са независими — отметката НЕ слива статистиките.
     action_by_ticker = book_intervals(CATEGORY_ACTION, tracker, trade_sim.NOT_A_POSITION)
@@ -2496,11 +2497,12 @@ def get_buystop_summary() -> dict:
                 "fill_risk_pct": r.get("fill_risk_pct"), "fill_target_r": r.get("fill_target_r"),          # 06.11.2026 (т. 1): реалният риск при входа
                 "pre_reaction": r.get("pre_reaction"), "market_gap": r.get("market_gap"),                                                     # 06.11.2026 (т. 4)
                 "entry_volume_ratio": r.get("entry_volume_ratio"), "entry_volume_half": half_session(r.get("fill_date")), "deal": r.get("deal"),
-                "tier": r.get("tier")}                                                                     # 19.11.2026 (т. 7): нивото на картата („CANSLIM“ / „Тренд без ръст“)
+                "tier": r.get("tier"),                                                                     # 19.11.2026 (т. 7): нивото на картата („CANSLIM“ / „Тренд без ръст“)
+                "cash_fill": is_cash_fill(r)}                                                              # 11.12.2026 (Б1): етикет „Cash“
 
-    live = sorted((_row(r) for r in records if r.get("status") in _RESOLVABLE_STATUSES), key=lambda x: (x["entry_date"], x["ticker"]))
+    live = sorted((_row(r) for r in records_all if r.get("status") in _RESOLVABLE_STATUSES), key=lambda x: (x["entry_date"], x["ticker"]))     # 11.12.2026 (Б1): и входовете в Cash
     recent = sorted(({**_row(r), "resolution_date": r.get("resolution_date"), "resolution": r.get("status"),
-                      "realized_r": r.get("realized_r"), "exit": exit_info(r)} for r in closed),          # 11.12.2026 (А1): цената и причината на изхода
+                      "realized_r": r.get("realized_r"), "exit": exit_info(r)} for r in records_all if r.get("realized_r") is not None),          # 11.12.2026 (А1): цената и причината на изхода
                     key=lambda x: (x["resolution_date"] or "", x["ticker"]), reverse=True)[:10]
     return {
         "enabled": True, "records": len(records),
@@ -2524,6 +2526,7 @@ def get_buystop_summary() -> dict:
         "entry_volume": entry_volume_groups(records, visible),            # 20.10.2026 (етап 3, т. 1): денят на входа затвори с обем ≥ 1.5× / не
         "pre_reaction": pre_reaction_block(records, "realized_r"), "market_gap": market_gap_block(records, "realized_r"),        # 06.11.2026 (т. 4)
         "events": events_block(records, "realized_r"),                    # 26.10.2026 (етап 4б, т. 2): с и без "deal" / "event"
+        "cash_fills": cash_fills_block(records_all, "realized_r"),        # 11.12.2026 (пакет 11.12, Б1): входовете в Cash — отделно
     }
 
 
@@ -2611,7 +2614,8 @@ def get_qm_summary() -> dict:
     all_records = book_records(CATEGORY_QM, tracker=tracker)
     before_rule = [(r, qm_before_rule(r)) for r in all_records]
     dups = [r for r in all_records if r.get("duplicate_of")]                 # 19.11.2026 (т. 6): отбелязаните дубликати — извън статистиката (пазят се в tracker-а)
-    records = [r for r, d in before_rule if d is None and not r.get("duplicate_of")]   # записите "преди правилото за 1×ADR" са извън статистиката (пазят се в tracker-а)
+    records_all = [r for r, d in before_rule if d is None and not r.get("duplicate_of")]   # записите "преди правилото за 1×ADR" са извън статистиката (пазят се в tracker-а)
+    records = [r for r in records_all if not is_cash_fill(r)]                  # 11.12.2026 (пакет 11.12, Б1): входовете в Cash (GKOS 23.11) — отделна статистика; в списъците остават
     act = book_intervals(CATEGORY_ACTION, tracker, trade_sim.NOT_A_POSITION)
     bst = book_intervals(CATEGORY_BUYSTOP, tracker, trade_sim.NOT_A_POSITION)
 
@@ -2672,10 +2676,11 @@ def get_qm_summary() -> dict:
                 **qm_fill_level(r),                                                                          # 10.12.2026 (пакет 10.12, В10): нивото на деня на входа
                 "window": [d.get("date") for d in r.get("window_days") or []] if len(r.get("window_days") or []) > 1 else None,     # 19.11.2026 (т. 6): прозорецът
                 "levels": [d.get("buy_stop") for d in r.get("window_days") or []] if len(r.get("window_days") or []) > 1 else None,
-                "also_action": overlaps(r, act), "also_buystop": overlaps(r, bst)}
-    live = sorted((_row(r) for r in records if r.get("status") in _RESOLVABLE_STATUSES), key=lambda x: (x["entry_date"], x["ticker"]))
+                "also_action": overlaps(r, act), "also_buystop": overlaps(r, bst), "cash_fill": is_cash_fill(r)}          # 11.12.2026 (Б1): етикет „Cash“
+    live = sorted((_row(r) for r in records_all if r.get("status") in _RESOLVABLE_STATUSES), key=lambda x: (x["entry_date"], x["ticker"]))     # 11.12.2026 (Б1): и входовете в Cash
     recent = sorted(({**_row(r), "resolution_date": r.get("resolution_date"), "resolution": r.get("status"), "realized_r": r.get("realized_r"),
-                      "realized_r_pess": r.get("realized_r_pess")} for r in closed), key=lambda x: (x["resolution_date"] or "", x["ticker"]), reverse=True)[:10]
+                      "realized_r_pess": r.get("realized_r_pess")} for r in records_all if r.get("status") in trade_sim.QM_TERMINAL and r.get("realized_r") is not None),
+                    key=lambda x: (x["resolution_date"] or "", x["ticker"]), reverse=True)[:10]
     return {
         "enabled": True, "track_from": config.QM_TRACK_FROM or None, "records": len(records), "pending": by_status.get("pending", 0), "open": by_status.get("open", 0) + by_status.get("trailing", 0),
         "closed": len(closed), "triggered": len(triggered), "not_triggered": not_trig, "skipped": skipped,
@@ -2696,6 +2701,7 @@ def get_qm_summary() -> dict:
         "needs_review": sum(1 for r in records if r.get("needs_manual_review")),
         "pre_reaction": pre_reaction_block(records, "realized_r"), "market_gap": market_gap_block(records, "realized_r"),        # 06.11.2026 (т. 4)
         "events": events_block(records, "realized_r"),                                                 # 26.10.2026 (етап 4б, т. 2)
+        "cash_fills": cash_fills_block(records_all, "realized_r", lambda r: r.get("status") in trade_sim.QM_TERMINAL),    # 11.12.2026 (пакет 11.12, Б1)
         "before_rule": sum(1 for _, d in before_rule if d is not None), "max_dist_adr": config.QM_MAX_DIST_ADR, "rule_from": config.QM_MAX_DIST_RULE_FROM or None,
         "entry_rule_split": qm_entry_rule_split(records, visible), "entry_rule_from": config.QM_FIRST_BAR_RULE_FROM,          # 17.11.2026 (пакет 2, т. 3)
         "before_rule_rows": sorted(({"ticker": r["ticker"], "entry_date": r["entry_date"], "status": r.get("status"), "dist_adr": d} for r, d in before_rule if d is not None), key=lambda x: (x["entry_date"], x["ticker"])),
@@ -2734,9 +2740,10 @@ def get_glb_wish_summary(category: str = CATEGORY_GLB_WISH) -> dict:
     if not (config.TRACK_GLB_WISH_HIGH if high else config.TRACK_GLB_WISH):
         return {}
     tracker = _load_tracker()
-    records = book_records(category, tracker=tracker)
+    records_all = book_records(category, tracker=tracker)
+    records = [r for r in records_all if not is_cash_fill(r)]                  # 11.12.2026 (пакет 11.12, Б1): входовете в Cash (12 в „GLB по Уиш“) — отделна статистика; в списъците остават
     stop = config.GLB_WISH_HIGH_TRACK_FROM if (config.TRACK_GLB_WISH_HIGH and not high) else ""
-    reps = repeat_marks(records)                                                  # 04.12.2026 (Б4)
+    reps = repeat_marks(records_all)                                              # 04.12.2026 (Б4)
     act = book_intervals(CATEGORY_ACTION, tracker, trade_sim.NOT_A_POSITION)
     bst = book_intervals(CATEGORY_BUYSTOP, tracker, trade_sim.NOT_A_POSITION)
     qmb = book_intervals(CATEGORY_QM, tracker, trade_sim.QM_NOT_A_POSITION)
@@ -2822,13 +2829,14 @@ def get_glb_wish_summary(category: str = CATEGORY_GLB_WISH) -> dict:
                 "breakout_half": half_session(r.get("signal_date")),                                         # 04.12.2026 (Б2): пробив в съкратена сесия
                 "fill_exec_date": r.get("fill_exec_date"), "fill_exec_price": r.get("fill_exec_price"), "return_pct": r.get("return_pct"), "return_pct_exec": r.get("return_pct_exec"),
                 "resolution_date": r.get("resolution_date"), "exec_note": gw_exec_note(r, today_iso) if r.get("status") in trade_sim.GW_TERMINAL else None,
-                "needs_review": bool(r.get("needs_manual_review"))}
+                "needs_review": bool(r.get("needs_manual_review")), "cash_fill": is_cash_fill(r)}          # 11.12.2026 (Б1): етикет „Cash“
     today_iso = dt.date.today().isoformat()
-    live_all = sorted((r for r in records if r.get("status") in ("open", "pending")), key=lambda r: (r["entry_date"], r["ticker"]), reverse=True)
+    live_all = sorted((r for r in records_all if r.get("status") in ("open", "pending")), key=lambda r: (r["entry_date"], r["ticker"]), reverse=True)     # 11.12.2026 (Б1): и входовете в Cash
     live = [_row(r) for r in live_all[:15]]
     recent = sorted(({**_row(r), "resolution_date": r.get("resolution_date"), "resolution": r.get("status"), "return_pct": r.get("return_pct"), "return_pct_exec": r.get("return_pct_exec"),
                       "alpha_pct": r.get("alpha_pct"), "exec_note": gw_exec_note(r, today_iso)}
-                     for r in with_result if r["status"] in trade_sim.GW_TERMINAL), key=lambda x: (x["resolution_date"] or "", x["ticker"]), reverse=True)[:10]
+                     for r in records_all if r.get("status") in trade_sim.GW_TERMINAL and r.get("return_pct") is not None),
+                    key=lambda x: (x["resolution_date"] or "", x["ticker"]), reverse=True)[:10]
     return {
         "enabled": True, "category": category, "track_from": (config.GLB_WISH_HIGH_TRACK_FROM if high else config.GLB_WISH_TRACK_FROM) or None, "archived_from": stop or None,
         "max_hold_sessions": config.GLB_WISH_MAX_HOLD_SESSIONS or None, "records": len(records),
@@ -2852,10 +2860,43 @@ def get_glb_wish_summary(category: str = CATEGORY_GLB_WISH) -> dict:
         "live": live, "live_total": len(live_all), "recent": recent, "needs_review": sum(1 for r in records if r.get("needs_manual_review")),
         # 03.11.2026 (разходката, т. 13–15): всички записи — една компактна таблица (живите първи, после затворените по дата на изхода); отворените и чакащите — по тип,
         # под своя списък карти (Classic / Momentum)
-        "rows": [_row(r) for r in live_all] + [_row(r) for r in sorted((r for r in records if r.get("status") not in ("open", "pending")),
+        "cash_fills": cash_fills_block(records_all, "return_pct_exec", lambda r: r.get("status") in ("open",) + trade_sim.GW_TERMINAL),    # 11.12.2026 (пакет 11.12, Б1)
+        "rows": [_row(r) for r in live_all] + [_row(r) for r in sorted((r for r in records_all if r.get("status") not in ("open", "pending")),
                                                                        key=lambda r: (r.get("resolution_date") or "", r["ticker"]), reverse=True)],
         "open_by_type": {t: [_row(r) for r in live_all if (r.get("glb_type") or "н/д") == t] for t in sorted({(r.get("glb_type") or "н/д") for r in live_all})},
     }
+
+
+def is_cash_fill(r: dict) -> bool:
+    """
+    11.12.2026 (пакет 11.12, Б1 — решение от 10.12, отворен въпрос 4): вход в ден с режим Cash (fill_regime — по сутрешния бриф на деня на входа). От 23.11 в Cash
+    картите са „Cash — без нови входове“, но чакащ buy-stop / ниво от по-ранна карта може да се изпълни в такъв ден (CROX: картата 20.11 в Defensive, вход 27.11
+    в Cash). Записът остава в книгата с етикет „Cash“; статистиката му е отделна (cash_fills_block), извън основната.
+    """
+    return bool(r.get("fill_date")) and r.get("fill_regime") == "Cash"
+
+
+def cash_fills_block(records: list[dict], value_key: str, closed_fn=None) -> dict | None:
+    """
+    11.12.2026 (пакет 11.12, Б1): входовете в режим Cash — редовете (тикър, вход, статус, стойност: резултатът или текущата) и ОТДЕЛНАТА статистика: затворени,
+    средно value_key, печеливши. value_key — "realized_r" (Action / buy-stop / QM) или "return_pct_exec" (GLB по Уиш — отворените по текуща цена, както основната).
+    closed_fn(rec) → дали записът е с резултат (по подразбиране — value_key не е None). Без такива входове → None. Чиста функция.
+    """
+    lab = sorted((r for r in records or [] if is_cash_fill(r)), key=lambda r: (r.get("fill_date") or "", r.get("ticker") or ""))
+    if not lab:
+        return None
+    done = closed_fn or (lambda r: r.get(value_key) is not None)
+    res = [r for r in lab if done(r) and r.get(value_key) is not None]
+    rows = []
+    for r in lab:
+        v = r.get(value_key)
+        if v is None:
+            v = r.get("current_r") if value_key == "realized_r" else r.get("current_return_pct")
+        rows.append({"ticker": r.get("ticker"), "fill_date": r.get("fill_date"), "fill_price": r.get("fill_price"), "status": r.get("status"),
+                     "regime": r.get("regime"), "value": v, "closed": r in res})
+    vals = [r[value_key] for r in res]
+    return {"n": len(lab), "rows": rows, "value": value_key, "n_result": len(vals),
+            "avg": round(sum(vals) / len(vals), 2) if vals else None, "wins": sum(1 for x in vals if x > 0)}
 
 
 def trend_excluded_rows(recs: list[dict]) -> list[dict]:
@@ -2900,6 +2941,8 @@ def get_backtest_summary() -> dict:
     # но са ИЗВЪН статистиката на Action (и извън отворените позиции); редът „Извън статистиката“ ги показва с нивото
     trend_recs = [r for r in records if r.get("tier") == "trend"]
     records = [r for r in records if r.get("tier") != "trend"]
+    records_all = records                                                     # 11.12.2026 (пакет 11.12, Б1): входовете в Cash — отделна статистика; в списъците остават
+    records = [r for r in records_all if not is_cash_fill(r)]
 
     resolved = [r for r in records if r.get("realized_r") is not None]
     total_resolved = len(resolved)
@@ -2930,20 +2973,21 @@ def get_backtest_summary() -> dict:
     def _effective_date(r: dict) -> str:
         return r.get("discovered_date") or r["resolution_date"]
 
-    recent_pool = [r for r in records
+    recent_pool = [r for r in records_all
                   if r.get("status") not in _LIVE_STATUSES and r.get("resolution_date")
                   and _effective_date(r) >= monday_this_week]
     recent_pool.sort(key=_effective_date, reverse=True)
     recent = [{"ticker": r["ticker"], "entry_date": r["entry_date"], "resolution": r["status"],
               "resolution_date": r["resolution_date"], "realized_r": r.get("realized_r"),
               "exit": exit_info(r),                                                                  # 11.12.2026 (А1): цената и причината на изхода
+              "cash_fill": is_cash_fill(r),                                                          # 11.12.2026 (Б1)
               # закъсняла резолюция (ingest-ната седмици след реалната пазарна дата) —
               # dashboard-ът може да го отбележи, вместо да изглежда като "прескочен" брояч.
               "late_discovery": _is_late_discovery(r)}
              for r in recent_pool[:20]]  # горен таван само като edge-case защита, не нормално поведение
 
     # Живи позиции + текуща цена (batch fetch) за unrealized % изгледа в dashboard-а.
-    live_records = [r for r in records if r.get("status") in _LIVE_STATUSES]
+    live_records = [r for r in records_all if r.get("status") in _LIVE_STATUSES]                  # 11.12.2026 (Б1): и входовете в Cash
     open_positions = []
     if live_records:
         tickers = sorted({r["ticker"] for r in live_records})
@@ -2979,7 +3023,7 @@ def get_backtest_summary() -> dict:
                 except (TypeError, ValueError):
                     pass
             open_positions.append({
-                "ticker": r["ticker"],
+                "ticker": r["ticker"], "cash_fill": is_cash_fill(r),               # 11.12.2026 (Б1): етикет „Cash“
                 # v2: показваме РЕАЛНИЯ вход (fill_date); entry_date е датата на препоръката
                 "entry_date": r.get("fill_date") or r["entry_date"],
                 "signal_date": r["entry_date"],
@@ -3023,6 +3067,7 @@ def get_backtest_summary() -> dict:
 
     return {
         "trend_excluded": trend_excluded_rows(trend_recs),          # 04.12.2026 (А2)
+        "cash_fills": cash_fills_block(records_all, "realized_r"),  # 11.12.2026 (пакет 11.12, Б1): входовете в Cash — отделно
         "total_resolved": total_resolved,
         # 08.10: колко Action сигнала са записани във v2 книгата от старта (всички статуси: чакащи, отворени, затворени, незадействани, прескочени) — за заглавието на секцията
         "action_signals": sum(1 for r in records if r.get("status") != DEAL_CLOSED),      # 10.11.2026: без „приключила сделка“ — ROKU 09.11 (фантомът след приключването) не е сигнал

@@ -1081,6 +1081,9 @@
 {# 11.11.2026 (т. 1): висяща сделка — извън скенерите по Kullamägi, GLB и EP (цената следва офертата; CART на 11.11 беше в QM и в Momentum GLB) #}
 {% macro deals_pending_line(rows) %}{% if rows %}<div class="small" style="font-size:12.5px;color:var(--muted);margin:0 0 10px"><b>M&A сделки в процес — извън скенерите</b> (Kullamägi, GLB, EP и карето в 15:05; цената следва офертата): {% for x in rows %}{{ x.ticker }}{% if x.buyer %} ({{ x.buyer }}{% if x.announced %}, обявена {{ x.announced[8:10] }}.{{ x.announced[5:7] }}{% endif %}){% endif %}{{ "; " if not loop.last else "" }}{% endfor %}.</div>{% endif %}{% endmacro %}
 {% macro deal_closed_line(rows) %}{% if rows %}<div class="small" style="font-size:12.5px;color:var(--muted);margin-top:6px">Приключила сделка — извън статистиката: {% for x in rows %}<b>{{ x.ticker }}</b> ({% if x.buyer %}{{ x.buyer }}, {% endif %}{{ x.date[8:10] }}.{{ x.date[5:7] }}{% if x.had_position and x.price is not none %}; вход {{ x.fill_date[8:10] }}.{{ x.fill_date[5:7] }} по ${{ "%.2f"|format(x.fill_price) }}, последна цена ${{ "%.2f"|format(x.price) }}{% if x.r is not none %}, {{ "%+.2f"|format(x.r) }}R{% endif %}{% else %}; без вход{% endif %}){{ ", " if not loop.last else "" }}{% endfor %}.</div>{% endif %}{% endmacro %}
+{# 11.12.2026 (пакет 11.12, Б1 — решение от 10.12): входовете в ден с режим Cash — етикет „Cash“ в редовете и отделна статистика под основната (backtest.cash_fills_block) #}
+{% macro cash_tag(p) %}{% if p.get("cash_fill") %}{{ markers_html([{"tag": "Cash", "title": "Вход в ден с режим Cash (по сутрешния бриф) — извън основната статистика; отделен ред под нея"}]) }}{% endif %}{% endmacro %}
+{% macro cash_fills_line(cf, unit) %}{% if cf %}<div class="small" style="font-size:12.5px;color:var(--yellow);margin-top:6px">Вход в режим Cash — отделна статистика, извън основната ({{ cf.n }}): {% for x in cf.rows %}<b>{{ x.ticker }}</b> {{ x.fill_date[8:10] }}.{{ x.fill_date[5:7] }}{% if x.value is not none %} ({{ ("%+.2f"|format(x.value)) if unit == "R" else ("%+.1f"|format(x.value)) }}{{ unit }}{% if x.status in ("open", "trailing", "pending") %}, отворен{% endif %}){% elif x.status in ("open", "trailing", "pending") %} (отворен){% endif %}{{ ", " if not loop.last else "" }}{% endfor %}{% if cf.n_result %}. {{ "Затворени" if unit == "R" else "С резултат (отворените — по текущата цена)" }} {{ cf.n_result }}: средно {{ ("%+.2f"|format(cf.avg)) if unit == "R" else ("%+.2f"|format(cf.avg)) }}{{ unit }}, печеливши {{ cf.wins }}{% else %}. Затворени — още няма{% endif %}.</div>{% endif %}{% endmacro %}
 {% macro fill_risk_line(fr) %}{% if fr %}<div class="small" style="font-size:12.5px;color:var(--muted);margin-top:6px">Реален риск при входа: средно {{ "%.1f"|format(fr.avg) }}% ({{ fr.n }} {{ "вход" if fr.n == 1 else "входа" }}){% if fr.over %} · над {{ "%g"|format(fr.limit) }}%: {% for x in fr.over %}<b>{{ x.ticker }}</b> {{ "%.1f"|format(x.pct) }}%{% if x.target_r is not none %} (цел {{ "%.1f"|format(x.target_r) }}R){% endif %}{{ ", " if not loop.last else "" }}{% endfor %}{% endif %}.</div>{% endif %}{% endmacro %}
 {# 17.11.2026 (пакет 2, т. 2 — А4): етикетът на всеки запис — „обемът потвърди“ (≥ BREAKOUT_VOLUME_MULT при затварянето на деня на входа) / „не потвърди“; статистиката по двата #}
 {% macro vol_label(r, mult) %}{% if r.entry_volume_ratio is defined and r.entry_volume_ratio is not none %}{% if r.entry_volume_half %}половин сесия (до {{ r.entry_volume_half }}) — обемът не се сравнява{% elif r.entry_volume_ratio >= mult %}обемът потвърди{% else %}обемът не потвърди{% endif %} ({{ "%.2f"|format(r.entry_volume_ratio) }}×){% endif %}{% endmacro %}{# 04.12.2026 (Б2): вход в съкратена сесия #}
@@ -1464,7 +1467,7 @@
   <details class="canslim-book">
   <summary>
   {# 08.10: заглавието казва колко Action сигнала са записани от старта — "0 резолвирани" без това изглежда като празна система, а сигнали може да чакат buy-stop или да не са се задействали #}
-  <h2>Track Record v2 · {% if backtest.action_signals is defined %}{{ backtest.action_signals }} Action {{ "сигнал" if backtest.action_signals == 1 else "сигнала" }}{% if backtest.methodology and backtest.methodology.switched_on %} от {{ backtest.methodology.switched_on[8:10] }}.{{ backtest.methodology.switched_on[5:7] }}{% endif %} · {% endif %}{{ backtest.total_resolved }} резолвирани</h2>
+  <h2>Track Record v2 · {% if backtest.action_signals is defined %}{{ backtest.action_signals }} Action {{ "сигнал" if backtest.action_signals == 1 else "сигнала" }}{% if backtest.methodology and backtest.methodology.switched_on %} от {{ backtest.methodology.switched_on[8:10] }}.{{ backtest.methodology.switched_on[5:7] }}{% endif %} · {% endif %}{{ backtest.total_resolved }} резолвирани{% if backtest.cash_fills %} (+ {{ backtest.cash_fills.n }} с вход в режим Cash — отделно){% endif %}</h2>
   <span class="book-hint">книга Action · измерване — разгъни</span>
   </summary>
   {# 04.12.2026 (пакет 30.11–04.12, А2): „Тренд без ръст“ не е Action — записите отпреди правилото (OMC 01.12) остават, извън статистиката #}
@@ -1524,7 +1527,7 @@
   <div class="watch-grid" style="margin-top:6px">
     {% for r in backtest.recent %}
     <div class="watch-card">
-      <span class="ticker" style="color: {{ 'var(--green)' if r.realized_r and r.realized_r > 0 else 'var(--red)' if r.realized_r and r.realized_r <= 0 else 'var(--muted)' }}">{{ r.ticker }}</span>
+      <span class="ticker" style="color: {{ 'var(--green)' if r.realized_r and r.realized_r > 0 else 'var(--red)' if r.realized_r and r.realized_r <= 0 else 'var(--muted)' }}">{{ r.ticker }}</span>{{ cash_tag(r) }}
       <p>{{ r.entry_date }} → {{ r.resolution_date }} · {{ r.resolution }}{{ exit_text(r.get("exit")) }}{# 11.12.2026 (А1) #}
       {% if r.realized_r is not none %} · R={{ r.realized_r }}{% endif %}
       {% if r.late_discovery %} · <span style="color:var(--muted)">открито със закъснение</span>{% endif %}</p>
@@ -1533,6 +1536,7 @@
   </div>
   {% endif %}
   {{ fill_risk_line(backtest.fill_risk) }}
+  {{ cash_fills_line(backtest.cash_fills, "R") }}
   {{ deal_closed_line(backtest.deal_closed) }}
   {{ pre_reaction_line(backtest.pre_reaction, "R") }}
   {{ market_gap_line(backtest.market_gap, "R") }}
@@ -1548,7 +1552,7 @@
         {% for p in backtest.open_positions[:100] %}
         {% set track_modal_id = "earn-modal-track-" ~ p.ticker ~ "-" ~ p.entry_date %}
         <tr class="{{ 'pos-row-up' if p.unrealized_pct and p.unrealized_pct >= 0 else 'pos-row-down' if p.unrealized_pct and p.unrealized_pct < 0 else '' }}">
-          <td class="sym">{{ p.ticker }}{{ tn(p.ticker, p.company) }}{{ earnings_icon(track_modal_id, p.earnings_recap) }}{{ markers_html(p.markers) }}{{ spinoff_note_html(p) }}</td>
+          <td class="sym">{{ p.ticker }}{{ tn(p.ticker, p.company) }}{{ cash_tag(p) }}{{ earnings_icon(track_modal_id, p.earnings_recap) }}{{ markers_html(p.markers) }}{{ spinoff_note_html(p) }}</td>
           <td>{{ p.entry_date }}{% if p.entry_volume_ratio is defined and p.entry_volume_ratio is not none %} <span style="color:var(--muted);font-size:11.5px" title="Обемът на деня на входа спрямо средния за 50 бара — buy-stop се изпълнява при докосване, обемът се вижда при затварянето">· {{ vol_label(p, backtest.entry_volume.mult if backtest.entry_volume else 1.5) }}</span>{% endif %}</td>
           <td class="n">${{ p.entry_price }}{% if p.fill_risk_pct is defined and p.fill_risk_pct is not none %}<div style="color:{{ 'var(--yellow)' if p.fill_risk_pct > 8.05 else 'var(--muted)' }};font-size:11.5px" title="Стопът спрямо цената на изпълнение">риск {{ "%.1f"|format(p.fill_risk_pct) }}%{% if p.fill_target_r is not none %} · цел {{ "%.1f"|format(p.fill_target_r) }}R{% endif %}</div>{% endif %}</td>
           <td class="n">{{ "$" + p.current_price|string if p.current_price is not none else "н/д" }}</td>
@@ -1599,7 +1603,7 @@
     {% if not bs.records %}
     <b>Още няма записани кандидати</b> — записват се Watchlist карти с buy-stop и валиден план.<br>
     {% else %}
-    <b>Записани: {{ bs.records }}</b> · чакат buy-stop {{ bs.pending }} · отворени {{ bs.open }} · затворени {{ bs.closed }}
+    <b>Записани: {{ bs.records }}</b>{% if bs.cash_fills %} (+ {{ bs.cash_fills.n }} с вход в режим Cash — отделно){% endif %} · чакат buy-stop {{ bs.pending }} · отворени {{ bs.open }} · затворени {{ bs.closed }}
     · не се задействаха {{ bs.not_triggered }}{% if bs.not_triggered_pct is not none %} ({{ bs.not_triggered_pct }}% от приключилите прозорци){% endif %}{% set rn = bs.renewals %}{% if rn and rn.chains %} — по сетъп {{ rn.not_triggered_setups }}<span style="color:var(--muted)" title="Подновен buy-stop: нов запис на същото ниво (±0.5%) до 10 сесии след изтеклия прозорец — същият сетъп, брои се веднъж (по последния запис)"> (на същото ниво отново: {% for c in rn.chains %}{{ c.ticker }} {{ c.dates|join(" → ") }} — {{ {"pending": "чака", "open": "с вход (отворена)", "trailing": "с вход (trailing)", "stopped": "с вход — стоп", "not_triggered": "без вход"}.get(c.last_status, c.last_status) }}{{ "; " if not loop.last else "" }}{% endfor %})</span>{% endif %}{% if bs.skipped %}
     · над тавана за вход {{ bs.skipped }}{% endif %}{% for o in bs.other or [] %} · {{ o.label }} {{ o.n }} ({{ o.tickers|join(", ") }}){% endfor %}{% if bs.also_action %} · и в Action: {{ bs.also_action }}{% endif %}<br>
     {% if bs.needs_review %}<span style="color:var(--yellow)">⚠ {{ bs.needs_review }} запис(а) с отделяне след входа — не се коригират като сплит, нужен е ръчен преглед.</span><br>{% endif %}
@@ -1622,6 +1626,7 @@
     {% endif %}
   </div>
   {{ fill_risk_line(bs.fill_risk) }}
+  {{ cash_fills_line(bs.cash_fills, "R") }}
   {{ deal_closed_line(bs.deal_closed) }}
   {{ pre_reaction_line(bs.pre_reaction, "R") }}
   {{ market_gap_line(bs.market_gap, "R") }}
@@ -1635,7 +1640,7 @@
         <th>Валиден до</th><th>Режим (картата → входа)</th></tr></thead>
       <tbody>
         {% for p in bs.live %}
-        <tr><td class="sym">{{ p.ticker }}{{ tn(p.ticker, p.company) }}{% if p.also_action %}{{ markers_html([{"tag": "и Action", "title": "Тикърът е и в Action книгата в застъпващ се период — две независими книги, статистиките не се сумират."}]) }}{% endif %}{{ markers_html(p.markers) }}{{ spinoff_note_html(p) }}</td>
+        <tr><td class="sym">{{ p.ticker }}{{ tn(p.ticker, p.company) }}{{ cash_tag(p) }}{% if p.also_action %}{{ markers_html([{"tag": "и Action", "title": "Тикърът е и в Action книгата в застъпващ се период — две независими книги, статистиките не се сумират."}]) }}{% endif %}{{ markers_html(p.markers) }}{{ spinoff_note_html(p) }}</td>
           <td>{{ p.entry_date }}{% if p.renewal_of %} <span style="color:var(--muted);font-size:11.5px" title="10.12.2026: нов запис на същото ниво след изтеклия прозорец — същият сетъп">· подновен (от {{ p.renewal_of[-2:] }}.{{ p.renewal_of[-5:-3] }})</span>{% endif %}{% if p.tier %} <span style="color:{{ 'var(--yellow)' if p.tier == 'trend' else 'var(--muted)' }};font-size:11.5px">· {{ 'Тренд без ръст' if p.tier == 'trend' else 'CANSLIM' }}</span>{% elif p.tier is defined and p.entry_date >= '2026-11-17' %} <span style="color:var(--muted);font-size:11.5px">· ниво: няма (записът е отпреди нивата)</span>{% endif %}</td>
           <td>{{ bs_st.get(p.status, p.status) }}{% if p.fill_date %} от {{ p.fill_date }}{% endif %}{% if p.current_r is not none %} · {{ "%+.1f"|format(p.current_r) }}R{% endif %}{% if p.entry_volume_ratio is defined and p.entry_volume_ratio is not none %} · {{ vol_label(p, (bs.entry_volume or {}).get("mult", 1.5)) }}{% endif %}
             {% if p.screener_exit %}<div style="font-size:11.5px;color:var(--yellow)">излезе от скрийнъра: {{ p.screener_exit }}</div>{% endif %}</td>
@@ -1651,7 +1656,7 @@
   <div class="watch-grid" style="margin-top:6px">
     {% for r in bs.recent %}
     <div class="watch-card">
-      <span class="ticker" style="color: {{ 'var(--green)' if r.realized_r and r.realized_r > 0 else 'var(--red)' }}">{{ r.ticker }}</span>{% if r.also_action %}{{ markers_html([{"tag": "и Action", "title": "Тикърът е и в Action книгата в застъпващ се период."}]) }}{% endif %}
+      <span class="ticker" style="color: {{ 'var(--green)' if r.realized_r and r.realized_r > 0 else 'var(--red)' }}">{{ r.ticker }}</span>{{ cash_tag(r) }}{% if r.also_action %}{{ markers_html([{"tag": "и Action", "title": "Тикърът е и в Action книгата в застъпващ се период."}]) }}{% endif %}
       <p>{{ r.entry_date }} → {{ r.resolution_date }} · {{ bs_res.get(r.resolution, r.resolution) }}{{ exit_text(r.get("exit")) }} · R={{ r.realized_r }} · {{ regime_cell(r) }}</p>{# 11.12.2026 (А1; А2 — режимът при входа, както в таблицата на живите) #}
     </div>
     {% endfor %}
@@ -1757,11 +1762,12 @@
     <b>Още няма записани кандидати</b> — записват се показаните breakout карти{% if qb.track_from %}, от {{ qb.track_from }} нататък (чист старт){% endif %}.<br>
     {% else %}
     {% set ers = qb.get("entry_rule_split") or {} %}{% if ers %}<div>{% for lab, g in ers.items() %}<b>{{ lab|capitalize }}</b>: {{ g.records }} записа, {{ g.closed }} затворени{% if g.avg_r is not none %}, среден R {{ "%+.2f"|format(g.avg_r) }}{% endif %}{% if g.no_entry %}, без вход по правилото {{ g.no_entry }}{% endif %}{{ " · " if not loop.last else "" }}{% endfor %}</div>{% endif %}
-    <b>Записани: {{ qb.records }}</b> · чакат вход {{ qb.pending }} · отворени {{ qb.open }} · затворени {{ qb.closed }}
+    <b>Записани: {{ qb.records }}</b>{% if qb.cash_fills %} (+ {{ qb.cash_fills.n }} с вход в режим Cash — отделно){% endif %} · чакат вход {{ qb.pending }} · отворени {{ qb.open }} · затворени {{ qb.closed }}
     · не се задействаха {{ qb.not_triggered }}{% if qb.not_triggered_pct is not none %} ({{ qb.not_triggered_pct }}% от приключилите прозорци){% endif %}{% if qb.skipped %}
     · пропуснати (гап/стоп над границите) {{ qb.skipped }}{% endif %}{% if qb.also_action %} · и в Action: {{ qb.also_action }}{% endif %}{% if qb.also_buystop %} · и в buy-stop: {{ qb.also_buystop }}{% endif %}{% if qb.tight_risk %} · <span style="color:var(--yellow)">с риск на входа под {{ qb.tight_risk_adr }}×ADR: {{ qb.tight_risk }} (R от пода)</span>{% endif %}<br>
     {% if qb.closed %}Затворени: {{ qb.closed }} · среден R: {% if not qb.get("closed_bounds") and qb.get("closed_5m") %}<b>{{ "%+.2f"|format(qb.avg_realized_r) }}</b> (5-минутни бари){% else %}<b>{{ "%+.2f"|format(qb.avg_realized_r) }}</b> (opt) / <b>{{ "%+.2f"|format(qb.avg_realized_r_pess) }}</b> (pess){% if qb.get("closed_5m") %} — {{ qb.closed_5m }} от {{ qb.closed }} с 5-минутни бари (там opt = pess), {{ qb.closed_bounds }} с двете граници{% endif %}{% endif %}{% if qb.avg_return_pct is not none %} · средна доходност на сделка {{ "%+.2f"|format(qb.avg_return_pct) }}% / {{ "%+.2f"|format(qb.avg_return_pct_pess) }}%{% endif %}<br>{% endif %}
     {{ pre_reaction_line(qb.pre_reaction, "R") }}
+    {{ cash_fills_line(qb.cash_fills, "R") }}
     {{ market_gap_line(qb.market_gap, "R") }}
     {{ events_line(qb.events, "R (opt)") }}
     {% if qb.stats_visible %}
@@ -1788,7 +1794,7 @@
       <thead><tr><th>Тикър</th><th>Карта от</th><th>Статус</th><th class="n">Ниво</th><th class="n">Вход</th><th class="n">Стоп (дъното до пробива / low на деня)</th><th>Режим (картата → входа)</th></tr></thead>
       <tbody>
         {% for p in qb.live %}
-        <tr><td class="sym">{{ p.ticker }}{{ tn(p.ticker, p.company) }}{% if p.also_action %}{{ markers_html([{"tag": "и Action", "title": "Тикърът е и в Action книгата в застъпващ се период — две независими книги, статистиките не се сумират."}]) }}{% endif %}{% if p.also_buystop %}{{ markers_html([{"tag": "и buy-stop", "title": "Тикърът е и в buy-stop книгата в застъпващ се период — независими книги."}]) }}{% endif %}{{ spinoff_note_html(p) }}{% if p.earnings_next %}<div style="font-size:11.5px;color:var(--yellow);font-weight:400">📅 отчет {{ p.earnings_next.date[8:10] }}.{{ p.earnings_next.date[5:7] }} ({% if p.earnings_next.sessions == 0 %}днес{% else %}след {{ p.earnings_next.sessions }} {{ "сесия" if p.earnings_next.sessions == 1 else "сесии" }}{% endif %}) — позицията държи през отчета; стопът не пази от гап</div>{% endif %}</td>
+        <tr><td class="sym">{{ p.ticker }}{{ tn(p.ticker, p.company) }}{{ cash_tag(p) }}{% if p.also_action %}{{ markers_html([{"tag": "и Action", "title": "Тикърът е и в Action книгата в застъпващ се период — две независими книги, статистиките не се сумират."}]) }}{% endif %}{% if p.also_buystop %}{{ markers_html([{"tag": "и buy-stop", "title": "Тикърът е и в buy-stop книгата в застъпващ се период — независими книги."}]) }}{% endif %}{{ spinoff_note_html(p) }}{% if p.earnings_next %}<div style="font-size:11.5px;color:var(--yellow);font-weight:400">📅 отчет {{ p.earnings_next.date[8:10] }}.{{ p.earnings_next.date[5:7] }} ({% if p.earnings_next.sessions == 0 %}днес{% else %}след {{ p.earnings_next.sessions }} {{ "сесия" if p.earnings_next.sessions == 1 else "сесии" }}{% endif %}) — позицията държи през отчета; стопът не пази от гап</div>{% endif %}</td>
           <td>{{ p.entry_date }}{% if p.window %} <span style="color:var(--muted);font-size:11.5px" title="Един запис, докато прозорецът е отворен (от 20.11): новият ден обновява нивото">· прозорец {{ p.window[0][8:10] }}.{{ p.window[0][5:7] }}–{{ p.window[-1][8:10] }}.{{ p.window[-1][5:7] }}, нивото {% for l in p.levels %}${{ l }}{{ " → " if not loop.last else "" }}{% endfor %}</span>{% endif %}</td>
           <td>{{ qb_st.get(p.status, p.status) }}{% if p.fill_date %} от {{ p.fill_date }}{% endif %}{% if p.current_r is not none %} · {{ "%+.1f"|format(p.current_r) }}R{% if p.get("return_pct") is not none %} ({{ "%+.1f"|format(p.return_pct) }}%){% endif %}{% endif %}{% if p.trail_ma %} · SMA{{ p.trail_ma }}{% endif %}{% if p.tight_risk %} {{ qm_tight(p, qb) }}{% endif %}</td>
           {# 10.12.2026 (пакет 10.12, В10): нивото на деня на входа (LUV 04.12: $47.29, не първото $47.59); пробив в първия 5-мин. бар → вход над върха му, не гап #}
@@ -1805,7 +1811,7 @@
   <div class="watch-grid" style="margin-top:6px">
     {% for r in qb.recent %}
     <div class="watch-card">
-      <span class="ticker" style="color: {{ 'var(--green)' if r.realized_r and r.realized_r > 0 else 'var(--red)' }}">{{ r.ticker }}</span>{% if r.also_action %}{{ markers_html([{"tag": "и Action", "title": "Тикърът е и в Action книгата в застъпващ се период."}]) }}{% endif %}{% if r.also_buystop %}{{ markers_html([{"tag": "и buy-stop", "title": "Тикърът е и в buy-stop книгата в застъпващ се период."}]) }}{% endif %}
+      <span class="ticker" style="color: {{ 'var(--green)' if r.realized_r and r.realized_r > 0 else 'var(--red)' }}">{{ r.ticker }}</span>{{ cash_tag(r) }}{% if r.also_action %}{{ markers_html([{"tag": "и Action", "title": "Тикърът е и в Action книгата в застъпващ се период."}]) }}{% endif %}{% if r.also_buystop %}{{ markers_html([{"tag": "и buy-stop", "title": "Тикърът е и в buy-stop книгата в застъпващ се период."}]) }}{% endif %}
       {{ backdated_note(r) }}<p>{{ r.entry_date }} → {{ r.resolution_date }} · {{ qb_res.get(r.resolution, r.resolution) }} · {% if r.fill_price is not none and r.get("fill_level") is not none %}вход ${{ r.fill_price }} при ниво ${{ r.fill_level }}{% if r.fill_date %} ({{ r.fill_date[8:10] }}.{{ r.fill_date[5:7] }}){% endif %}{% if r.get("first_bar_high") is not none and r.fill_price == r.first_bar_high %} — над 1-вия 5-мин. бар{% endif %} · {% endif %}{% if r.r_basis == "5m" %}R={{ r.realized_r }} (5-минутни бари{% if r.stopped_intraday %}, стоп в деня на входа{% endif %}){% if r.return_pct is not none %} ({{ "%+.1f"|format(r.return_pct) }}%){% endif %}{% else %}R={{ r.realized_r }} opt / {{ r.realized_r_pess }} pess{% if r.return_pct is not none %} ({{ "%+.1f"|format(r.return_pct) }}% / {{ "%+.1f"|format(r.return_pct_pess if r.return_pct_pess is not none else r.return_pct) }}%){% endif %} <span style="color:var(--muted)">· дневни бари{% if r.intraday_status == "expired" %} (5-минутните са изтекли){% elif r.intraday_status %} ({{ r.intraday_status }}){% endif %}</span>{% endif %} · {{ regime_cell(r) }}{% if r.tight_risk %} {{ qm_tight(r, qb) }}{% endif %}</p>
     </div>
     {% endfor %}
@@ -1928,7 +1934,7 @@
   <div class="cs-radar-wrap"><table class="ctx-table gw-table">
     <tr><th>Тикър</th><th>Пробив</th><th>Тип</th><th class="num" title="Обем на деня на пробива ÷ средния на предишните {{ glb_vol_bars }} бара">Обем на пробива</th><th class="num">Линия</th><th class="num" title="Отварянето на сесията след пробива — първото изпълнимо">Вход (отваряне)</th><th class="num" title="От отварянето на сесията след пробива; отворените — по последното затваряне">Доходност</th><th>Състояние</th><th class="num">Сесии</th><th>Режим (картата → входа)</th></tr>
     {% for p in rows %}
-    <tr><td class="mono">{{ p.ticker }}{{ tn(p.ticker, p.company) }}{% if p.also_action %}{{ markers_html([{"tag": "и Action", "title": "Тикърът е и в Action книгата в застъпващ се период — две независими книги, статистиките не се сумират."}]) }}{% endif %}{% if p.also_buystop %}{{ markers_html([{"tag": "и buy-stop", "title": "Тикърът е и в buy-stop книгата в застъпващ се период — две независими книги, статистиките не се сумират."}]) }}{% endif %}{% if p.also_qm %}{{ markers_html([{"tag": "и QM", "title": "Тикърът е и в книгата qm_breakout в застъпващ се период — две независими книги, статистиките не се сумират."}]) }}{% endif %}{{ spinoff_note_html(p) }}</td>
+    <tr><td class="mono">{{ p.ticker }}{{ tn(p.ticker, p.company) }}{{ cash_tag(p) }}{% if p.also_action %}{{ markers_html([{"tag": "и Action", "title": "Тикърът е и в Action книгата в застъпващ се период — две независими книги, статистиките не се сумират."}]) }}{% endif %}{% if p.also_buystop %}{{ markers_html([{"tag": "и buy-stop", "title": "Тикърът е и в buy-stop книгата в застъпващ се период — две независими книги, статистиките не се сумират."}]) }}{% endif %}{% if p.also_qm %}{{ markers_html([{"tag": "и QM", "title": "Тикърът е и в книгата qm_breakout в застъпващ се период — две независими книги, статистиките не се сумират."}]) }}{% endif %}{{ spinoff_note_html(p) }}</td>
       {% set sd = p.signal_date or p.entry_date %}<td>{{ sd[8:10] }}.{{ sd[5:7] }}{% if p.repeat %}<div class="cs-mu" style="font-size:11px" title="Повторен пробив на същия тикър в книгата — в статистиката „първи пробив на тикър“ е отделно">№ {{ p.repeat.n }} (първият {{ p.repeat.first[8:10] }}.{{ p.repeat.first[5:7] }})</div>{% endif %}</td>
       <td>{{ {"classic": "Classic", "momentum": "Momentum", "insufficient_history": "без тип"}.get(p.glb_type, p.glb_type or "н/д") }}</td>
       <td class="num">{% if p.breakout_volume_ratio is number %}{{ "%.1f"|format(p.breakout_volume_ratio) }}×{% if p.breakout_half %}<div class="cs-mu" style="font-size:11px" title="Пробивът е в съкратена сесия (до {{ p.breakout_half }} Ню Йорк) — обемът на половин ден не се сравнява със средния за пълен">½ сесия</div>{% endif %}{% else %}—{% endif %}</td>
@@ -2015,7 +2021,7 @@
 {# ── Книгите по правилото на Eric Wish: "GLB по Уиш" (glb_wish_high) — НЕГОВАТА линия (месечен High); "GLB — наш вариант (close)" (glb_wish) — архив от 26.10. Измерване, не препоръка.
    03.11.2026 (разходката, т. 15): един видим ред (записи · затворени (exec) · отворени (exec) · кога статистика); методът, реплеят и сравненията — сгънато „▸ Как се мери“; записите — една
    компактна таблица (без „Отворени и чакащи“ и „Последно затворени“); доходността — само exec. Старата книга (по close) — един ред + сгънати записи, докато има отворени. ── #}
-{% macro gw_head(gw) %}{{ gw.records }} записа{% if gw.tickers is defined and gw.tickers != gw.records %} / {{ gw.tickers }} тикъра{% endif %}{% if gw.days is defined and gw.days %} · {{ gw.days }} {{ "ден" if gw.days == 1 else "дни" }}{% endif %}
+{% macro gw_head(gw) %}{{ gw.records }} записа{% if gw.tickers is defined and gw.tickers != gw.records %} / {{ gw.tickers }} тикъра{% endif %}{% if gw.cash_fills %} (+ {{ gw.cash_fills.n }} с вход в режим Cash — отделно){% endif %}{% if gw.days is defined and gw.days %} · {{ gw.days }} {{ "ден" if gw.days == 1 else "дни" }}{% endif %}
   · затворени {{ gw.line_exit + gw.expired }}{% if gw.closed_group and gw.closed_group.avg_return_pct_exec is not none %} ({{ "%+.1f"|format(gw.closed_group.avg_return_pct_exec) }}%{% if gw.closed_group.n_exec < gw.closed_group.n %}, {{ gw.closed_group.n - gw.closed_group.n_exec }} чака изхода на отварянето{% endif %}){% endif %}
   · отворени {{ gw.open }}{% if gw.open_group and gw.open_group.avg_return_pct_exec is not none %} ({{ "%+.1f"|format(gw.open_group.avg_return_pct_exec) }}%){% endif %}{% if gw.pending %} · чакат първата цена {{ gw.pending }}{% endif %}{% endmacro %}
 {% macro gw_section(gw, title, rep, book_key) %}
@@ -2041,6 +2047,7 @@
     {% for h, x in gw.horizons.items() %}<b>{{ h }} сесии</b> — {% if x.n_exec and x.n_exec >= hmin %}{{ "%+.2f"|format(x.avg_ret_exec) }}%{% if x.avg_spy_exec is not none %} (SPY {{ "%+.2f"|format(x.avg_spy_exec) }}%, алфа {{ "%+.2f"|format(x.avg_alpha_exec) }}%{% if x.n_beta and x.avg_alpha_beta_exec is not none %}<span title="10.12.2026: доходност − β × SPY; β — дневните доходности 60 сесии преди сигнала спрямо SPY">; с бета (средно β {{ "%.2f"|format(x.avg_beta) }}{% if x.n_beta != x.n_exec %}, {{ x.n_beta }} записа{% endif %}): алфа {{ "%+.2f"|format(x.avg_alpha_beta_exec) }}%</span>{% endif %}){% endif %}, {{ x.n_exec }} записа{% elif x.n_exec %}малко данни ({{ x.n_exec }}){% elif x.n %}{{ x.n }} записа без exec данни{% else %}още няма записи с толкова сесии{% endif %}{{ " · " if not loop.last else "" }}{% endfor %}.
     {{ pre_reaction_line(gw.pre_reaction, "%") }}
     {{ market_gap_line(gw.market_gap, "%") }}
+    {{ cash_fills_line(gw.cash_fills, "%") }}
     {{ events_line(gw.events, "доходност % (exec)" if gw.events and gw.events.value == "return_pct_exec" else "доходност %") }}
     <br>По наш етикет (записани / с {{ gw.compare_horizon }} сесии след входа{% if gw.horizons_visible %}, средна доходност exec за {{ gw.compare_horizon }} сесии{% endif %}):
     {% for name, g in gw.by_type.items() %}{{ name }} {{ g.records }} / {{ g.n }}{% if gw.horizons_visible and g.avg_ret_exec is not none %} ({{ "%+.2f"|format(g.avg_ret_exec) }}%){% endif %}{{ " · " if not loop.last else "" }}{% endfor %}
