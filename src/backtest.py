@@ -2516,7 +2516,9 @@ def get_buystop_summary() -> dict:
         "win_rate_pct": round(100 * wins / len(rs), 1) if visible else None,
         "win_ci_pct": _wilson_ci_pct(wins, len(rs)) if visible else None,
         "median_realized_r": round((rs[len(rs) // 2] if len(rs) % 2 else (rs[len(rs) // 2 - 1] + rs[len(rs) // 2]) / 2), 2) if visible else None,
-        "spy_compare": spy_compare, "by_regime": by_regime, "by_tier": by_tier, "live": live, "recent": recent, "needs_review": sum(1 for r in records if r.get("needs_manual_review")),          # 13.10: отделяне след входа
+        "spy_compare": spy_compare, "by_regime": by_regime, "by_tier": by_tier, "live": live, "recent": recent,
+        "needs_review": sum(1 for r in records if r.get("needs_manual_review")),          # 13.10: отделяне след входа
+        "by_fill_regime": fill_regime_groups(records, visible),                                   # 11.12.2026 (А2): по режима при входа
         "fill_risk": fill_risk_block(records),                            # 06.11.2026 (т. 1)
         "deal_closed": deal_closed_block(records),                        # 09.11.2026 (ROKU)
         "entry_volume": entry_volume_groups(records, visible),            # 20.10.2026 (етап 3, т. 1): денят на входа затвори с обем ≥ 1.5× / не
@@ -2526,6 +2528,26 @@ def get_buystop_summary() -> dict:
 
 
 TIER_LABELS = {"canslim": "CANSLIM", "trend": "Тренд без ръст", "no_eps": "EPS: няма данни", None: "без ниво (записи отпреди 17.11)"}
+
+
+def fill_regime_groups(records: list[dict], visible: bool = True) -> dict:
+    """
+    11.12.2026 (пакет 11.12, А2): записите С ВХОД по режима в деня на входа (fill_regime; без него — „н/д“) → {режим: {filled, closed, avg_r}}. „По режим на деня
+    на картата“ брои CSX (картата 27.11 в Cash, вход 02.12 в Defensive) към Cash; тук — към Defensive. avg_r — само при visible. Чиста функция.
+    """
+    out: dict = {}
+    for r in records:
+        if not r.get("fill_date"):
+            continue
+        g = out.setdefault(r.get("fill_regime") or "н/д", {"filled": 0, "closed": 0, "_rs": []})
+        g["filled"] += 1
+        if r.get("realized_r") is not None:
+            g["closed"] += 1
+            g["_rs"].append(r["realized_r"])
+    for g in out.values():
+        rs_g = g.pop("_rs")
+        g["avg_r"] = round(sum(rs_g) / len(rs_g), 2) if (visible and rs_g) else None
+    return out
 
 
 def tier_groups(records: list[dict]) -> dict:

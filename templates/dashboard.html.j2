@@ -1610,6 +1610,9 @@
     {% endif %}
     По режим на деня на картата (записани / затворени{% if bs.stats_visible %}, среден R{% endif %}):
     {% for name, g in bs.by_regime.items() %}{{ name }} {{ g.records }} / {{ g.closed }}{% if bs.stats_visible and g.avg_r is not none %} ({{ "%+.2f"|format(g.avg_r) }}R){% endif %}{{ " · " if not loop.last else "" }}{% endfor %}
+    {# 11.12.2026 (пакет 11.12, А2): и по режима в деня на входа — CSX (картата в Cash, входът в Defensive) #}
+    {% if bs.by_fill_regime %}<br>По режим при входа (с вход / затворени{% if bs.stats_visible %}, среден R{% endif %}):
+    {% for name, g in bs.by_fill_regime.items() %}{{ name }} {{ g.filled }} / {{ g.closed }}{% if bs.stats_visible and g.avg_r is not none %} ({{ "%+.2f"|format(g.avg_r) }}R){% endif %}{{ " · " if not loop.last else "" }}{% endfor %}{% endif %}
     {# 27.11.2026 (уикенд пакет, т. 14): по нивото на картата при записа #}
     {% if bs.by_tier %}<br>По ниво (записи / с вход / затворени, среден R на затворените): {% for name, g in bs.by_tier.items() %}{{ name }} {{ g.records }} / {{ g.triggered }} / {{ g.closed }}{% if g.avg_r is not none %} ({{ "%+.2f"|format(g.avg_r) }}R, печеливши {{ g.wins }}){% endif %}{{ " · " if not loop.last else "" }}{% endfor %}.{% endif %}
     {% endif %}
@@ -1645,7 +1648,7 @@
     {% for r in bs.recent %}
     <div class="watch-card">
       <span class="ticker" style="color: {{ 'var(--green)' if r.realized_r and r.realized_r > 0 else 'var(--red)' }}">{{ r.ticker }}</span>{% if r.also_action %}{{ markers_html([{"tag": "и Action", "title": "Тикърът е и в Action книгата в застъпващ се период."}]) }}{% endif %}
-      <p>{{ r.entry_date }} → {{ r.resolution_date }} · {{ bs_res.get(r.resolution, r.resolution) }}{{ exit_text(r.get("exit")) }} · R={{ r.realized_r }} · {{ r.regime or "н/д" }}</p>{# 11.12.2026 (А1) #}
+      <p>{{ r.entry_date }} → {{ r.resolution_date }} · {{ bs_res.get(r.resolution, r.resolution) }}{{ exit_text(r.get("exit")) }} · R={{ r.realized_r }} · {{ regime_cell(r) }}</p>{# 11.12.2026 (А1; А2 — режимът при входа, както в таблицата на живите) #}
     </div>
     {% endfor %}
   </div>
@@ -1799,7 +1802,7 @@
     {% for r in qb.recent %}
     <div class="watch-card">
       <span class="ticker" style="color: {{ 'var(--green)' if r.realized_r and r.realized_r > 0 else 'var(--red)' }}">{{ r.ticker }}</span>{% if r.also_action %}{{ markers_html([{"tag": "и Action", "title": "Тикърът е и в Action книгата в застъпващ се период."}]) }}{% endif %}{% if r.also_buystop %}{{ markers_html([{"tag": "и buy-stop", "title": "Тикърът е и в buy-stop книгата в застъпващ се период."}]) }}{% endif %}
-      {{ backdated_note(r) }}<p>{{ r.entry_date }} → {{ r.resolution_date }} · {{ qb_res.get(r.resolution, r.resolution) }} · {% if r.fill_price is not none and r.get("fill_level") is not none %}вход ${{ r.fill_price }} при ниво ${{ r.fill_level }}{% if r.fill_date %} ({{ r.fill_date[8:10] }}.{{ r.fill_date[5:7] }}){% endif %}{% if r.get("first_bar_high") is not none and r.fill_price == r.first_bar_high %} — над 1-вия 5-мин. бар{% endif %} · {% endif %}{% if r.r_basis == "5m" %}R={{ r.realized_r }} (5-минутни бари{% if r.stopped_intraday %}, стоп в деня на входа{% endif %}){% if r.return_pct is not none %} ({{ "%+.1f"|format(r.return_pct) }}%){% endif %}{% else %}R={{ r.realized_r }} opt / {{ r.realized_r_pess }} pess{% if r.return_pct is not none %} ({{ "%+.1f"|format(r.return_pct) }}% / {{ "%+.1f"|format(r.return_pct_pess if r.return_pct_pess is not none else r.return_pct) }}%){% endif %} <span style="color:var(--muted)">· дневни бари{% if r.intraday_status == "expired" %} (5-минутните са изтекли){% elif r.intraday_status %} ({{ r.intraday_status }}){% endif %}</span>{% endif %} · {{ r.regime or "н/д" }}{% if r.tight_risk %} {{ qm_tight(r, qb) }}{% endif %}</p>
+      {{ backdated_note(r) }}<p>{{ r.entry_date }} → {{ r.resolution_date }} · {{ qb_res.get(r.resolution, r.resolution) }} · {% if r.fill_price is not none and r.get("fill_level") is not none %}вход ${{ r.fill_price }} при ниво ${{ r.fill_level }}{% if r.fill_date %} ({{ r.fill_date[8:10] }}.{{ r.fill_date[5:7] }}){% endif %}{% if r.get("first_bar_high") is not none and r.fill_price == r.first_bar_high %} — над 1-вия 5-мин. бар{% endif %} · {% endif %}{% if r.r_basis == "5m" %}R={{ r.realized_r }} (5-минутни бари{% if r.stopped_intraday %}, стоп в деня на входа{% endif %}){% if r.return_pct is not none %} ({{ "%+.1f"|format(r.return_pct) }}%){% endif %}{% else %}R={{ r.realized_r }} opt / {{ r.realized_r_pess }} pess{% if r.return_pct is not none %} ({{ "%+.1f"|format(r.return_pct) }}% / {{ "%+.1f"|format(r.return_pct_pess if r.return_pct_pess is not none else r.return_pct) }}%){% endif %} <span style="color:var(--muted)">· дневни бари{% if r.intraday_status == "expired" %} (5-минутните са изтекли){% elif r.intraday_status %} ({{ r.intraday_status }}){% endif %}</span>{% endif %} · {{ regime_cell(r) }}{% if r.tight_risk %} {{ qm_tight(r, qb) }}{% endif %}</p>
     </div>
     {% endfor %}
   </div>
