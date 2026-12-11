@@ -1150,6 +1150,9 @@ def fundamentals_all_checked(status: dict | None) -> str | None:
         parts.append(f"без данни {len(un)}" + (f" ({', '.join(un)})" if un else ""))                    # 04.12.2026 (А5): пълният списък
         if fc.get("retried"):
             parts.append(f"повторен опит {fc['retried']} → върнати {fc.get('recovered', 0)}")
+        from src import data_warnings as _dw                                        # 11.12.2026 (пакет 11.12, Б3)
+        if (ot := _dw.fundamentals_outage_text(st)):
+            parts.append(ot)
         tail = f"; от тях с отворена позиция — остават с „данни липсват“: {fc['missing_kept']}" if fc.get("missing_kept") else ""
         return "Фундаменти: " + " · ".join(parts) + tail + "."
     cache = f' ({fc["hits"]} от кеша)' if isinstance(fc.get("hits"), int) else ""

@@ -54,7 +54,9 @@ print("── 3. заглавният ред — истината ──")
 st = {"fundamentals_checked": 42, "fundamentals_not_checked": {"n": 0, "max": 60, "top": []}, "fundamentals_unavailable": ["A", "TGT"],
       "fundamentals_cache": {"hits": 9, "requests": 33, "stored": 0, "stale": 31, "missing_kept": 1}}          # СИНТЕТИЧНО: 24.11 по новото правило
 line = render.fundamentals_note(st)
-assert line == "Фундаменти: проверени 42 · днес от Yahoo 0 · от кеша 9 · последните известни (стар кеш) 31 · без данни 2 (A, TGT); от тях с отворена позиция — остават с „данни липсват“: 1.", line
+assert line == ("Фундаменти: проверени 42 · днес от Yahoo 0 · от кеша 9 · последните известни (стар кеш) 31 · без данни 2 (A, TGT) · "
+                "нито една нова заявка към Yahoo .info не върна данни (33 от 33): прекъсване на източника в това пускане, не на тези тикъри"     # 11.12.2026 (пакет 11.12, Б3)
+                "; от тях с отворена позиция — остават с „данни липсват“: 1."), line
 row = render.radar_reason({**out2[0], "setup": {}})
 assert "⚠ данни липсват" in row
 print(f"  ✓ «{line}»")

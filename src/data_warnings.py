@@ -181,11 +181,12 @@ def _partial_warnings(sector_status: dict | None, screener_status: dict | None, 
                                 f"Скринингът е върху {sc.get('with_history')} тикъра — RS rating перцентилът и кандидатите може да са непълни; липсващите НЕ са оценени.")})
     fu = sc.get("fundamentals_unavailable") or []
     if fu:                                                       # 20.10.2026 (етап 3б): LLY в пробното пускане — таймаут на .info, отпадна с общия текст и без банер
+        outage = fundamentals_outage_text(sc)                     # 11.12.2026 (пакет 11.12, Б3): прекъсване на източника, не на тикърите
         out.append({"source": "screener", "level": "warn",
                     "message": (f"CANSLIM: фундаментите (Yahoo .info) на {len(fu)} от {sc.get('fundamentals_checked') or '?'} проверени кандидата не се изтеглиха днес "
                                 f"({', '.join(fu)}) — те НЕ са оценени и липсват в Action/Watchlist; това не значи, че не минават CANSLIM"          # 04.12.2026 (А5): пълният списък
                                 + (f"; повторният опит върна {(sc.get('fundamentals_cache') or {}).get('recovered', 0)} от {(sc.get('fundamentals_cache') or {})['retried']}"
-                                   if (sc.get("fundamentals_cache") or {}).get("retried") else "") + ".")})
+                                   if (sc.get("fundamentals_cache") or {}).get("retried") else "") + (f" — {outage}" if outage else "") + ".")})
     g = glb_status or {}
     if g.get("ok") and g.get("universe") and not g.get("batches_failed") and (g.get("with_history") or 0) < 0.99 * g["universe"]:
         out.append({"source": "glb", "level": "warn",
@@ -276,3 +277,19 @@ def collect(sector_status: dict | None, screener_status: dict | None, *, rotatio
     for h in health or []:              # здравен монитор (10.10): очаквани артефакти, които липсват (src/health_monitor.py)
         out.append({"source": f"health:{h.get('check')}", "level": "warn", "message": "Здравна проверка: " + h.get("message", "")})
     return out
+
+
+def fundamentals_outage_text(sc: dict | None) -> str | None:
+    """
+    11.12.2026 (пакет 11.12, Б3): нито една НОВА заявка за фундаментите не мина (всички нови заявки — „без данни“, и повторният опит — 0) → текстът, че е
+    прекъсване на Yahoo .info за цялото пускане, не на конкретните тикъри. Реално: 24.11 (33 от 33), 02.12 (5 от 5), 03.12 (10 от 10 — 9 без данни, 1 от стария кеш),
+    11.12 (5 от 5; повторен опит 5 → 0); в същите дни и Magic Formula (пак .info) не се обнови, а по-късно същите тикъри връщат пълни данни. „Мина“ = нова заявка с
+    данни: requests − без данни − от стария кеш. Иначе / стар бриф → None. Чиста функция.
+    """
+    st = sc or {}
+    fc = st.get("fundamentals_cache") or {}
+    un = st.get("fundamentals_unavailable") or []
+    req = fc.get("requests")
+    if not isinstance(req, int) or req <= 0 or not un or req - len(un) - (fc.get("stale") or 0) > 0 or (fc.get("recovered") or 0) > 0:
+        return None
+    return f"нито една нова заявка към Yahoo .info не върна данни ({req} от {req}): прекъсване на източника в това пускане, не на тези тикъри"

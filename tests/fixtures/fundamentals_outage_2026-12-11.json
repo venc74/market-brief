@@ -1,0 +1,186 @@
+{
+ "_note": "РЕАЛНО: screener_status (полетата fundamentals_*) и health от сутрешните брифове data/2026-11-24, 2026-12-02, 2026-12-03, 2026-12-10, 2026-12-11.json. 24.11, 02.12, 03.12 и 11.12 — нито една нова заявка към Yahoo .info не мина (и Magic Formula не се обнови — health „cache“); 10.12 — нормален ден. Пакет 11.12, Б3.",
+ "briefs": {
+  "2026-11-24": {
+   "screener_status": {
+    "fundamentals_checked": 42,
+    "fundamentals_cache": {
+     "hits": 9,
+     "requests": 33,
+     "stored": 0
+    },
+    "fundamentals_not_checked": {
+     "n": 0,
+     "max": 60,
+     "top": []
+    },
+    "fundamentals_unavailable": [
+     "A",
+     "AIZ",
+     "ALLE",
+     "BAX",
+     "BDX",
+     "BIIB",
+     "CCEP",
+     "CHE",
+     "CHH",
+     "COLM",
+     "CROX",
+     "DGX",
+     "EG",
+     "EW",
+     "HLT",
+     "HOG",
+     "J",
+     "KO",
+     "LH",
+     "LNTH",
+     "LYV",
+     "MAR",
+     "MAS",
+     "PAG",
+     "R",
+     "RGA",
+     "SJM",
+     "SN",
+     "TECH",
+     "TGT",
+     "USFD",
+     "VLTO",
+     "VRSN"
+    ]
+   },
+   "health": [
+    {
+     "check": "cache",
+     "message": "кешът за Magic Formula (MF✓) е от 23.11 — модулът не се е обновил днес (вероятно паднало теглене)."
+    }
+   ]
+  },
+  "2026-12-02": {
+   "screener_status": {
+    "fundamentals_checked": 60,
+    "fundamentals_cache": {
+     "hits": 55,
+     "requests": 5,
+     "stored": 0,
+     "stale": 0,
+     "missing_kept": 0
+    },
+    "fundamentals_not_checked": {
+     "n": 0,
+     "max": 60,
+     "top": []
+    },
+    "fundamentals_unavailable": [
+     "AXTA",
+     "CHYM",
+     "EMR",
+     "IEX",
+     "PK"
+    ]
+   },
+   "health": [
+    {
+     "check": "cache",
+     "message": "кешът за Magic Formula (MF✓) е от 01.12 — модулът не се е обновил днес (вероятно паднало теглене)."
+    }
+   ]
+  },
+  "2026-12-03": {
+   "screener_status": {
+    "fundamentals_checked": 63,
+    "fundamentals_cache": {
+     "hits": 53,
+     "requests": 10,
+     "stored": 0,
+     "stale": 1,
+     "missing_kept": 0
+    },
+    "fundamentals_not_checked": {
+     "n": 0,
+     "max": 60,
+     "top": []
+    },
+    "fundamentals_unavailable": [
+     "AMG",
+     "CHYM",
+     "CR",
+     "CRL",
+     "EMR",
+     "EXPO",
+     "IEX",
+     "PK",
+     "TRGP"
+    ]
+   },
+   "health": [
+    {
+     "check": "cache",
+     "message": "кешът за Magic Formula (MF✓) е от 01.12 — модулът не се е обновил днес (вероятно паднало теглене)."
+    }
+   ]
+  },
+  "2026-12-10": {
+   "screener_status": {
+    "fundamentals_checked": 90,
+    "fundamentals_cache": {
+     "hits": 87,
+     "requests": 3,
+     "stored": 3,
+     "stale": 0,
+     "missing_kept": 0,
+     "retried": 0,
+     "recovered": 0
+    },
+    "fundamentals_errors": {},
+    "fundamentals_not_checked": {
+     "n": 0,
+     "max": 60,
+     "top": []
+    },
+    "fundamentals_unavailable": []
+   },
+   "health": []
+  },
+  "2026-12-11": {
+   "screener_status": {
+    "fundamentals_checked": 75,
+    "fundamentals_cache": {
+     "hits": 70,
+     "requests": 5,
+     "stored": 0,
+     "stale": 0,
+     "missing_kept": 0,
+     "retried": 5,
+     "recovered": 0
+    },
+    "fundamentals_errors": {
+     "H": "празен отговор",
+     "MCK": "празен отговор",
+     "PFGC": "празен отговор",
+     "PTC": "празен отговор",
+     "SLAB": "празен отговор"
+    },
+    "fundamentals_not_checked": {
+     "n": 0,
+     "max": 60,
+     "top": []
+    },
+    "fundamentals_unavailable": [
+     "H",
+     "MCK",
+     "PFGC",
+     "PTC",
+     "SLAB"
+    ]
+   },
+   "health": [
+    {
+     "check": "cache",
+     "message": "кешът за Magic Formula (MF✓) е от 10.12 — модулът не се е обновил днес (вероятно паднало теглене)."
+    }
+   ]
+  }
+ }
+}
