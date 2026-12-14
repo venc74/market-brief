@@ -1,4 +1,12 @@
 {
  "version": 1,
- "docs": {}
+ "docs": {
+  "0001628280-26-078684": {
+   "ticker": "WELL",
+   "date": "2026-12-11",
+   "kind": "акции",
+   "title": null,
+   "preliminary": false
+  }
+ }
 }

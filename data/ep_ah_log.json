@@ -2628,9 +2628,9 @@
     "stop": 123.6783,
     "adr": 8.64,
     "r1": -0.45,
-    "r5": null,
-    "r5_day": null,
-    "stopped": null
+    "r5": 1.06,
+    "r5_day": 5,
+    "stopped": false
    }
   },
   {
@@ -2687,6 +2687,36 @@
     "stop": 23.7388,
     "adr": 3.89,
     "r1": 1.75,
+    "r5": null,
+    "r5_day": null,
+    "stopped": null
+   }
+  },
+  {
+   "ticker": "CORT",
+   "session": "2026-12-10",
+   "brief_date": "2026-12-14",
+   "source": "preopen",
+   "gap_session": "2026-12-11",
+   "prev_close": 69.05,
+   "pm_price": 77.835,
+   "pm_gap_pct": 12.72,
+   "pm_last_ny": "09:00",
+   "ah_price": null,
+   "ah_gap_pct": null,
+   "ah_bars": null,
+   "ah_volume": null,
+   "neglect": true,
+   "ret63_pct": -38.8,
+   "open_gap_pct": 10.88,
+   "close_pct": 7.97,
+   "high_pct": 15.13,
+   "resolved_on": "2026-12-14",
+   "r_open": {
+    "entry": 76.56,
+    "stop": 72.5448,
+    "adr": 5.24,
+    "r1": -0.5,
     "r5": null,
     "r5_day": null,
     "stopped": null

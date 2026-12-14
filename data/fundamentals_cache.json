@@ -1,6 +1,6 @@
 {
  "version": 1,
- "saved": "2026-12-11",
+ "saved": "2026-12-14",
  "tickers": {
   "A": {
    "fetched": "2026-12-01",
@@ -2187,6 +2187,36 @@
     "isEarningsDateEstimate": false
    }
   },
+  "H": {
+   "fetched": "2026-12-14",
+   "next_report": "2027-02-11",
+   "info": {
+    "marketCap": 17909417984,
+    "sharesOutstanding": 40754281,
+    "currentPrice": 191.77,
+    "regularMarketPrice": 191.77,
+    "revenueGrowth": -0.153,
+    "returnOnEquity": 0.05252,
+    "longName": "Hyatt Hotels Corporation",
+    "sector": "Consumer Cyclical",
+    "industry": "Lodging",
+    "longBusinessSummary": "Hyatt Hotels Corporation operates as a hospitality company in the United States and internationally. It operates through Management and Franchising, Owned and Leased, and Distribution segments. The company develops, owns, operates, manages, franchises, leases, and licenses a portfolio of properties, consisting of full-service hotels and resorts, select service hotels, and other properties, including timeshare, fractional, and other forms of residential and vacation units. It operates its properties under the Park Hyatt, Alila, Miraval, Impression by Secrets, The Unbound Collection by Hyatt, Andaz, Thompson Hotels, The Standard, Dream Hotels, The StandardX, Breathless Resorts & Spas, JdV by Hyatt, Bunkhouse Hotels, Me and All Hotels, Zoëtry Wellness & Spa Resorts, Hyatt Ziva, Hyatt Zilara, Secrets Resorts & Spas, Dreams Resorts & Spas, Hyatt Vivid Hotels & Resorts, Bahia Principe Hotels & Resorts, Alua Hotels & Resorts, Sunscape Resorts & Spas, Grand Hyatt, Hyatt Regency, Destination by Hyatt, Hyatt Centric, Hyatt Vacation Club, Hyatt, Caption by Hyatt, Unscripted by Hyatt, Hyatt Place, Hyatt House, Hyatt Studios, Hyatt Select, and UrCove brands. The company also offers Homes & Hideaways by World of Hyatt, a short-term vacation rental platform that features direct booking for short-term private home rentals in the United States, as well as distribution and destination management services; and World of Hyatt loyalty program, which allows rewards points to be redeemed for hotel nights and other rewards. It serves corporations; national, state, and regional associations; specialty market accounts, including social, government, military, educational, religious, and fraternal organizations; travel agency and luxury organizations; and a group of individual consumers. It has a long-term strategic loyalty collaboration with Delta Air Lines to add highly sought after benefits for members. Hyatt Hotels Corporation was founded in 1957 and is headquartered in Chicago, Illinois.",
+    "trailingPE": 99.88021,
+    "forwardPE": 38.43379,
+    "trailingEps": 1.92,
+    "forwardEps": 4.98962,
+    "debtToEquity": 132.686,
+    "heldPercentInstitutions": 1.24447,
+    "targetMeanPrice": 204.56,
+    "shortPercentOfFloat": 0.3229,
+    "sharesShort": 5009486,
+    "shortRatio": 7.36,
+    "earningsTimestamp": 1793277000,
+    "earningsTimestampStart": 1802352600,
+    "earningsTimestampEnd": 1802352600,
+    "isEarningsDateEstimate": true
+   }
+  },
   "HAE": {
    "fetched": "2026-12-07",
    "next_report": "2027-02-04",
@@ -2706,6 +2736,35 @@
     "isEarningsDateEstimate": true
    }
   },
+  "MCK": {
+   "fetched": "2026-12-14",
+   "next_report": "2027-02-03",
+   "info": {
+    "marketCap": 123654086656,
+    "sharesOutstanding": 115456664,
+    "currentPrice": 1071.0,
+    "regularMarketPrice": 1071.0,
+    "earningsQuarterlyGrowth": 0.097,
+    "revenueGrowth": 0.076,
+    "longName": "McKesson Corporation",
+    "sector": "Healthcare",
+    "industry": "Medical Distribution",
+    "longBusinessSummary": "McKesson Corporation provides healthcare services in the United States and internationally. It operates through four segments: North American Pharmaceutical, Oncology & Multispecialty, Prescription Technology Solutions, and Medical-Surgical Solutions. The company distributes branded, generic, specialty, biosimilar and over-the-counter pharmaceutical drugs, and other healthcare-related products; delivers products to retail pharmacies, hospitals, long-term care centers, clinics, and institutions; and provides logistics and distribution services for manufacturers. It also provides consulting, outsourcing, technological, and other services, as well as sells financial, operational, and clinical solutions to pharmacies; gene therapy with InspiroGene, practice consulting, and vaccine distribution services; and technology solutions, as well as research, insights, technologies, and services to improve cancer and specialty care. In addition, the company helps in solving medication access, affordability, and adherence challenges for patients by working across healthcare to connect patients, pharmacies, providers, pharmacy benefit managers, health plans, and biopharma companies. Further, it offers technology services, which includes electronic prior authorization, prescription price transparency, benefit insight, dispensing support services, patient enrollment, third-party logistics, and wholesale distribution support; medical-surgical supplies, laboratory equipment, pharmaceutical distribution, logistics, and other services to healthcare providers, including physician offices, surgery centers, hospital reference labs, nursing homes, hospice and home health care agencies, government facilities, and online marketplaces and retailers. McKesson Corporation was founded in 1833 and is headquartered in Irving, Texas.",
+    "trailingPE": 27.517986,
+    "forwardPE": 20.37984,
+    "trailingEps": 38.92,
+    "forwardEps": 52.55193,
+    "heldPercentInstitutions": 0.91519,
+    "targetMeanPrice": 1174.2858,
+    "shortPercentOfFloat": 0.0164,
+    "sharesShort": 1892155,
+    "shortRatio": 2.61,
+    "earningsTimestamp": 1793826000,
+    "earningsTimestampStart": 1801688400,
+    "earningsTimestampEnd": 1801688400,
+    "isEarningsDateEstimate": true
+   }
+  },
   "MMM": {
    "fetched": "2026-12-09",
    "next_report": "2027-01-19",
@@ -3197,6 +3256,37 @@
     "isEarningsDateEstimate": true
    }
   },
+  "PFGC": {
+   "fetched": "2026-12-14",
+   "next_report": "2027-02-03",
+   "info": {
+    "marketCap": 17856475136,
+    "sharesOutstanding": 157784532,
+    "currentPrice": 113.17,
+    "regularMarketPrice": 113.17,
+    "earningsQuarterlyGrowth": 0.384,
+    "revenueGrowth": 0.055,
+    "returnOnEquity": 0.082100004,
+    "longName": "Performance Food Group Company",
+    "sector": "Consumer Defensive",
+    "industry": "Food Distribution",
+    "longBusinessSummary": "Performance Food Group Company, through its subsidiaries, markets and distributes food and food-related products in North America. It operates through three segments: Foodservice, Convenience, and Specialty. The company offers beef, pork, poultry, seafood, frozen food, refrigerated products, and dry groceries to disposables, cleaning and kitchen supplies, and related products, as well as value-added services, such as product selection and procurement, menu development, and operational strategies to independent restaurants, chain restaurants, and other institutional food-away-from-home locations. It also provides wholesale consumer products, including cigarettes and alternative nicotine products, candy, snacks, fresh products, groceries, dairy, bread, beverages, general merchandise, and health and beauty care products to traditional convenience stores, drug stores, mass merchants, grocery stores, liquor stores, and other specialty and small format stores. In addition, the company distributes candy, snacks, beverages, fresh and frozen perishable food, and other non-food items. Performance Food Group Company was founded in 1885 and is headquartered in Richmond, Virginia.",
+    "trailingPE": 45.08765,
+    "forwardPE": 17.089384,
+    "trailingEps": 2.51,
+    "forwardEps": 6.62224,
+    "debtToEquity": 156.57,
+    "heldPercentInstitutions": 1.02669,
+    "targetMeanPrice": 129.0,
+    "shortPercentOfFloat": 0.032,
+    "sharesShort": 4204414,
+    "shortRatio": 2.07,
+    "earningsTimestamp": 1793799000,
+    "earningsTimestampStart": 1801661400,
+    "earningsTimestampEnd": 1801661400,
+    "isEarningsDateEstimate": true
+   }
+  },
   "PK": {
    "fetched": "2026-12-04",
    "next_report": "2027-02-25",
@@ -3254,6 +3344,37 @@
     "earningsTimestamp": 1793044800,
     "earningsTimestampStart": 1802379600,
     "earningsTimestampEnd": 1802379600,
+    "isEarningsDateEstimate": true
+   }
+  },
+  "PTC": {
+   "fetched": "2026-12-14",
+   "next_report": "2027-02-09",
+   "info": {
+    "marketCap": 21390839808,
+    "sharesOutstanding": 109025686,
+    "currentPrice": 196.2,
+    "regularMarketPrice": 196.2,
+    "earningsQuarterlyGrowth": -0.548,
+    "revenueGrowth": -0.247,
+    "returnOnEquity": 0.2855,
+    "longName": "PTC Inc.",
+    "sector": "Technology",
+    "industry": "Software - Application",
+    "longBusinessSummary": "PTC Inc. operates as software company in the Americas, Europe, and the Asia Pacific. The company provides Windchill, a suite that manages all aspects of the product development lifecycle(PLM) that provides real-time information sharing, dynamic data visualization, collaborate across geographically distributed teams, and enabling manufacturers to elevate product development, manufacturing, field service, and end-of-life processes; ServiceMax, a service lifecycle management solutions enable companies to asset uptime with optimized in-person and remote service and technician productivity with mobile tools, and deliver metrics; and Arena, a SaaS PLM solution enables product teams to collaborate virtually to share product and quality information with internal teams and supply chain partners and deliver products to customers. It offers Codebeamer, an application lifecycle management for products and software development; Servigistics, a service parts management solution; and FlexPLM, a platform for merchandising and line planning, materials management, sampling, and others. In addition, it offers Creo, a 3D CAD technology enables the digital design, testing, and modification of product models; and Onshape, a SaaS product development platform that delivers computer-aided design with data management, collaboration tools, and real-time analytics. Further, it offers Vuforia, an augmented reality (AR) software; and Arbortext, a dynamic publishing solution streamlines how organizations create, manage, and publish technical documentation. Additionally, the company provides PTC Products; PTC Mathcad; and augmented reality product. PTC Inc. was incorporated in 1985 and is headquartered in Boston, Massachusetts.",
+    "trailingPE": 21.970884,
+    "forwardPE": 19.613958,
+    "trailingEps": 8.93,
+    "forwardEps": 10.00308,
+    "debtToEquity": 52.659,
+    "heldPercentInstitutions": 1.0457,
+    "targetMeanPrice": 201.7143,
+    "shortPercentOfFloat": 0.040900003,
+    "sharesShort": 3414889,
+    "shortRatio": 1.96,
+    "earningsTimestamp": 1793826000,
+    "earningsTimestampStart": 1802206800,
+    "earningsTimestampEnd": 1802206800,
     "isEarningsDateEstimate": true
    }
   },
@@ -3560,6 +3681,34 @@
     "earningsTimestamp": 1793277000,
     "earningsTimestampStart": 1801747800,
     "earningsTimestampEnd": 1801747800,
+    "isEarningsDateEstimate": true
+   }
+  },
+  "SLAB": {
+   "fetched": "2026-12-14",
+   "next_report": "2027-02-03",
+   "info": {
+    "marketCap": 7503443968,
+    "sharesOutstanding": 33384250,
+    "currentPrice": 224.76,
+    "regularMarketPrice": 224.76,
+    "revenueGrowth": 0.218,
+    "returnOnEquity": -0.018509999,
+    "longName": "Silicon Laboratories Inc.",
+    "sector": "Technology",
+    "industry": "Semiconductors",
+    "longBusinessSummary": "Silicon Laboratories Inc., a fabless semiconductor company, provides mixed-signal analog intensive products in the United States, China, Taiwan, and internationally. Its products are used in various electronic products in a range of applications for the industrial Internet of Things (IoT), including connected home and security, industrial automation and control, smart metering and agriculture, smart street lighting, renewable energy, electric vehicle supply equipment, industrial wearables and equipment, commercial building automation, consumer electronics, asset tracking, and medical instrumentation; and commercial IoT applications, including smart buildings and lighting, access controls, asset tracking, electronic shelf labels, theft protection, power tools, and enterprise access points. The company's smart home applications comprise smart home cameras, locks, gateways, residential lighting, window shades/blinds, heating, ventilation, air conditioning, switches, smoke/CO detectors, sensors, and home security panels; and connected health applications, including diabetes management, consumer health and fitness, elderly care, patient monitoring, and activity tracking, as well as provides wireless microcontrollers products. It sells its products through its direct sales force, as well as a network of independent sales representatives and distributors. The company was founded in 1996 and is headquartered in Austin, Texas.",
+    "forwardPE": 48.80294,
+    "trailingEps": -0.6,
+    "forwardEps": 4.60546,
+    "heldPercentInstitutions": 0.95365995,
+    "targetMeanPrice": 222.85715,
+    "shortPercentOfFloat": 0.1251,
+    "sharesShort": 2522726,
+    "shortRatio": 4.84,
+    "earningsTimestamp": 1794344400,
+    "earningsTimestampStart": 1801688400,
+    "earningsTimestampEnd": 1801688400,
     "isEarningsDateEstimate": true
    }
   },
