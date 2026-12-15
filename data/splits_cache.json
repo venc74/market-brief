@@ -1,7 +1,15 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "rows": [],
  "horizon": [
+  {
+   "ticker": "AVRX",
+   "company": "Avere Therapeutics, Inc.",
+   "date": "2026-12-14",
+   "ratio": "1:3",
+   "split_type": "reverse",
+   "date_human": "Dec 14, 2026"
+  },
   {
    "ticker": "CENN",
    "company": "Cenntro Inc.",
@@ -15,6 +23,14 @@
    "company": "Diginex Limited",
    "date": "2026-12-14",
    "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 14, 2026"
+  },
+  {
+   "ticker": "FMND",
+   "company": "Formind Group Inc.",
+   "date": "2026-12-14",
+   "ratio": "1:30",
    "split_type": "reverse",
    "date_human": "Dec 14, 2026"
   },
@@ -43,20 +59,20 @@
    "date_human": "Dec 14, 2026"
   },
   {
-   "ticker": "RYET",
-   "company": "Ruanyun Edai Technology Inc.",
-   "date": "2026-12-14",
-   "ratio": "1:30",
-   "split_type": "reverse",
-   "date_human": "Dec 14, 2026"
-  },
-  {
    "ticker": "ZCMD",
    "company": "ZHONGCHAO INC.",
    "date": "2026-12-14",
    "ratio": "1:83",
    "split_type": "reverse",
    "date_human": "Dec 14, 2026"
+  },
+  {
+   "ticker": "BGL",
+   "company": "Blue Gold Limited",
+   "date": "2026-12-15",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 15, 2026"
   },
   {
    "ticker": "IGC",
@@ -103,6 +119,14 @@
    "company": "Investment Managers Series Trust II Tradr 2X Long WULF Daily E",
    "date": "2026-12-15",
    "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 15, 2026"
+  },
+  {
+   "ticker": "FULC",
+   "company": "Slate Medicines, Inc.",
+   "date": "2026-12-15",
+   "ratio": "1:30",
    "split_type": "reverse",
    "date_human": "Dec 15, 2026"
   },
@@ -182,23 +206,26 @@
  "diag": {
   "source": "nasdaq",
   "errors": [],
-  "source_rows": 22,
+  "source_rows": 25,
   "horizon_from": "2026-12-14",
   "horizon_to": "2026-12-21",
-  "in_week": 20,
+  "in_week": 23,
   "dropped_price": [
    "CENN",
+   "DGNX",
    "GMHS",
    "OPTT",
-   "PCSA",
-   "RYET",
    "ZCMD",
-   "IGC"
+   "BGL",
+   "IGC",
+   "FULC"
   ],
   "dropped_cap": [
-   "DGNX"
+   "PCSA"
   ],
   "dropped_no_data": [
+   "AVRX",
+   "FMND",
    "COHX",
    "ONDU",
    "PATX",

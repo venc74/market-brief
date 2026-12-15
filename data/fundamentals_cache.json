@@ -1,6 +1,6 @@
 {
  "version": 1,
- "saved": "2026-12-14",
+ "saved": "2026-12-15",
  "tickers": {
   "A": {
    "fetched": "2026-12-01",
@@ -2400,6 +2400,36 @@
     "isEarningsDateEstimate": false
    }
   },
+  "INCY": {
+   "fetched": "2026-12-15",
+   "next_report": "2027-02-09",
+   "info": {
+    "marketCap": 25165160448,
+    "sharesOutstanding": 203832492,
+    "currentPrice": 123.46,
+    "regularMarketPrice": 123.46,
+    "revenueGrowth": 0.14,
+    "returnOnEquity": 0.078379996,
+    "longName": "Incyte Corporation",
+    "sector": "Healthcare",
+    "industry": "Biotechnology",
+    "longBusinessSummary": "Incyte Corporation, a biopharmaceutical company, engages in the discovery, development, and commercialization of therapeutics in the United States, Europe, Canada, and Japan. The company offers JAKAFI for the treatment of myelofibrosis (MF), polycythemia vera, and steroid-refractory acute graft-versus-host disease; ICLUSIG, a kinase inhibitor to treat chronic myeloid leukemia and Philadelphia-chromosome positive acute lymphoblastic leukemia; MONJUVI/MINJUVI for the treatment of diffuse large B-cell lymphoma and Follicular Lymphoma; NIKTIMVO for the treatment of chronic graft-versus-host disease. It also provides INCA033989 for the treatment of essential thrombocythemia and MF; INCA035784 for the treatment of anti-mutant calreticulin and myeloproliferative neoplasms (MPNs); INCB160058 for the treatment of MPNs; PEMAZYRE, a selective fibroblast growth factor receptor kinase inhibitor for the treatment of unresectable biliary tract cancer, metastatic cholangiocarcinoma, and myeloid/lymphoid neoplasms; ZYNYZ to treat adults with metastatic or recurrent locally advanced Merkel cell carcinoma. The company's clinical stage products include INCB123667 for ovarian cancer; INCB161734 for solid tumors; INCA33890 for cancers; Ruxolitinib cream for atopic dermatitis, hidradenitis suppurativa (HS), and prurigo nodularis; Povorcitinib for HS, nonsegmental vitiligo, prurigo nodularis, and asthma; and INCB00928 for the treatment of fibrodysplasia ossificans progressive. It has collaboration and license agreement with Novartis, Lilly, and Syndax. The company sells its products to specialty and retail pharmacies, hospital pharmacies, and distributors. Incyte Corporation has a clinical trial collaboration with Genmab A/S to evaluate petosemtamab. The company was formerly known as Incyte Genomics Inc and changed its name to Incyte Corporation in March 2003. Incyte Corporation was incorporated in 1991 and is headquartered in Wilmington, Delaware.",
+    "trailingPE": 62.0402,
+    "forwardPE": 14.253174,
+    "trailingEps": 1.99,
+    "forwardEps": 8.66193,
+    "debtToEquity": 0.663,
+    "heldPercentInstitutions": 1.02539,
+    "targetMeanPrice": 134.88,
+    "shortPercentOfFloat": 0.073699996,
+    "sharesShort": 8849020,
+    "shortRatio": 5.59,
+    "earningsTimestamp": 1793277000,
+    "earningsTimestampStart": 1802179800,
+    "earningsTimestampEnd": 1802179800,
+    "isEarningsDateEstimate": true
+   }
+  },
   "ITT": {
    "fetched": "2026-12-04",
    "next_report": "2027-02-04",
@@ -3894,6 +3924,37 @@
     "earningsTimestamp": 1795008600,
     "earningsTimestampStart": 1804080600,
     "earningsTimestampEnd": 1804080600,
+    "isEarningsDateEstimate": true
+   }
+  },
+  "THC": {
+   "fetched": "2026-12-15",
+   "next_report": "2027-02-10",
+   "info": {
+    "marketCap": 22832205824,
+    "sharesOutstanding": 79588000,
+    "currentPrice": 286.88,
+    "regularMarketPrice": 286.88,
+    "earningsQuarterlyGrowth": 1.924,
+    "revenueGrowth": 0.065,
+    "returnOnEquity": 0.41696998,
+    "longName": "Tenet Healthcare Corporation",
+    "sector": "Healthcare",
+    "industry": "Medical Care Facilities",
+    "longBusinessSummary": "Tenet Healthcare Corporation operates as a diversified healthcare services company in the United States. The company operates through two segments: Hospital Operations and Services, and Ambulatory Care. Its general hospitals offer acute care services, operating and recovery rooms, radiology and respiratory therapy services, clinical laboratories, and pharmacies. The company also provides intensive and critical care, and/or coronary care units; cardiovascular, digestive disease, neurosciences, musculoskeletal, and obstetrics services; outpatient services, including physical therapy; tertiary care services, such as cardiothoracic surgery, complex spinal surgery, neonatal intensive care, and neurosurgery services; pediatric quaternary care services through heart, liver, and kidney transplants programs; and limb salvaging vascular procedure, acute level 1 trauma, intravascular stroke care, minimally invasive cardiac valve replacement, imaging technology, surgical robotic, and telemedicine access services. In addition, it offers a range of procedures and services comprising orthopedics, total joint replacement, and spinal and other musculoskeletal procedures; gastroenterology; pain management; otolaryngology; ophthalmology; and urology. Further, the company operates acute care and specialty hospitals, off-campus emergency departments, imaging centers, urgent care centers, and micro-hospitals, as well as ambulatory surgery centers and surgical hospitals. Tenet Healthcare Corporation was founded in 1967 and is headquartered in Dallas, Texas.",
+    "trailingPE": 8.533016,
+    "forwardPE": 14.130203,
+    "trailingEps": 33.62,
+    "forwardEps": 20.30261,
+    "debtToEquity": 138.034,
+    "heldPercentInstitutions": 0.98582,
+    "targetMeanPrice": 310.54544,
+    "shortPercentOfFloat": 0.0257,
+    "sharesShort": 1740783,
+    "shortRatio": 1.89,
+    "earningsTimestamp": 1793277000,
+    "earningsTimestampStart": 1802266200,
+    "earningsTimestampEnd": 1802266200,
     "isEarningsDateEstimate": true
    }
   },

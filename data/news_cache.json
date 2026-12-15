@@ -1,287 +1,265 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "news": [
   {
-   "headline": "Senate passes stopgap bill to keep government open, sends to Trump’s desk for signature - AP News",
-   "source": "AP Business",
+   "headline": "EXCLUSIVE: Nvidia halts China shipments of AI chips that comply with US export rules, sources say - Reuters",
+   "source": "Reuters World",
    "why": "",
-   "source_text": "Senate passes stopgap bill to keep government open, sends to Trump’s desk for signature - AP News Senate passes stopgap bill to keep government open, sends to Trump’s desk for signature AP News US Senate passes stopgap bill to avert weekend government shutdown - Reuters US Senate passes stopgap bill to avert weekend government shutdown Reuters Trump signs bill that keeps the government open and averts shutdown. The next deadline is in March - AP News Trump signs bill that keeps the government open and averts shutdown. The next deadline is in March AP News US Senate passes funding bill that also gives Trump control over Copyright Office - Reuters US Senate passes funding bill that also gives Trump control over Copyright Office Reuters",
-   "published": "2026-12-11T17:15Z",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOYkZKTUlJOXFIdDNneG9RaXkwbVRYWUlnV0h3NkpJaWZ1VTF5WFlMcVM2R1JOY29BMFZUMUI3SnZScVJVaGJLY2Q2dmxUM3Z0Sk1TWTdyVDhqWU5KQzUxREVVdDhKclFGUkVpM3kyRlZoTy1lLXNFQkVuU1FkQTBSYUowM0JlQW5Ebklwb1dfTS1jS0hyUHhmbkxjVV9Pa1hxVFZEVlJsQW02bVk?oc=5",
+   "source_text": "EXCLUSIVE: Nvidia halts China shipments of AI chips that comply with US export rules, sources say - Reuters EXCLUSIVE: Nvidia halts China shipments of AI chips that comply with US export rules, sources say Reuters Nvidia halts China shipments of AI chips that comply with U.S. export rules, sources say Nvidia has told Chinese customers it is suspending shipments of several AI chips that comply with US export controls, two people familiar with the matter said.",
+   "published": "2026-12-15T05:17Z",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNmRoMWVWS1JkVGpidHRvV2FVclBnbktER1FTdUJkMXZGNlI0bDdFWExqRkZoSmUxR3RkNEJwaTEzUkNKenZzbEk4eTA1LTNFbUZSYTlLcHZkS2ZoLWhDbG1WSzE2QnVEeXNTb1ltXzdhOEZxRUNJRENkMTZnbGJiZ01icjZlR0dDdmhXeTgwRDUzWmwxc1I0ZjJsTmtZMVhHTm1WWDEzUkRSaTUwcThrME5aSEh1MVFfQlhwVTF0dmNPb3lr?oc=5",
    "also": [
-    {
-     "source": "Reuters Business",
-     "headline": "US Senate passes stopgap bill to avert weekend government shutdown - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQWh4d0o0LTkxU3g2dkNDdXdHcWZCUzR2R3JOR1ZfcUdRaHd0ZVgyYlV1NGRnS0dmTzZrTklEUThndWR1b3BzSHBrYXFySUZMNWk5UDdmbkJIYmFKN044LThFUVc4ZTA2X3hoN2NyenFES1BEOU5vT0pBWm5ORlIyRVdtdE9pcGFJZmo2UjJuTldvNnIzMDZYUXBQQy1sTExvQ3FGemFOTjE?oc=5"
-    },
-    {
-     "source": "Reuters Business",
-     "headline": "US Senate passes funding bill that also gives Trump control over Copyright Office - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOUjFyaTR1aE51WjMzc2lvVU5FUGt5dmRadTVsSVMxM2RLeDk3d1NLTUtqY3BoblNmLW4yQ3VVckZtUFJzdkpDYWlQeGJkaEFkWEVwVVNkSHlVWHJkSHJKb0hmeHlfTGI2Q2RERkVTVUlUSXpTUnJrMk9vZkRfZjM3alAxLWUtSmhaRFNzYk1ZSGlfU2V5Z1VEdEYxLU9OM042aGZ1b3k5dmZkMnZ3WnJOVTY4eEFyY1ltdGhtYXNHTWlsUGdiYWJWdEpucmc?oc=5"
-    },
-    {
-     "source": "AP Business",
-     "headline": "Trump signs bill that keeps the government open and averts shutdown. The next deadline is in March - AP News",
-     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQYzBMTEh4MXFfMDVWODdHWDZkcnRQZGlZclU2VG9BV0RzNnFCMkUyNGV6TDVYeGtkWHZ3aE1GYmxMZlRfMERHbW9abFFpZ1RYZHUtWXlDNjJVNjlxUV9rZlZWLTJtVHNuX0VoaUltREFDZVkxNDhJUnlUdzZJSkZ3bmdPM2Q5eXRqSkVIZ2lxdkI4bF9PTUQzQ20xNExaZDFIRnFUYlFPLUQ2TFky?oc=5"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Сенатът прие временен бюджетен закон за предотвратяване на правителствено затваряне и го изпрати на подпис на Trump"
-  },
-  {
-   "headline": "Trump to sign trade deal with Vietnam during G20 summit, White House says - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Trump to sign trade deal with Vietnam during G20 summit, White House says - Reuters Trump to sign trade deal with Vietnam during G20 summit, White House says Reuters Vietnam to cut tariffs on US industrial goods to zero, US trade chief says - Reuters Vietnam to cut tariffs on US industrial goods to zero, US trade chief says Reuters Trump expected to sign Vietnam trade deal and meet China's Xi at G20 summit President Donald Trump is expected to sign a trade deal with Vietnam on Monday at the G20 summit in Florida. At G20, Trump is expected to dine with Xi, meet with Erdogan and sign a trade deal with Vietnam - AP News At G20, Trump is expected to dine with Xi, meet with Erdogan and sign a trade deal with Vietnam AP News",
-   "published": "2026-12-12T20:00Z",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOWDdNMFZERGx5dlZmcXltem10cUVrWW5lbUNrNzRFbk5SOVRsaU9HZU01MTFEbFpfTWRGQTd5YXl1THA2VHE3WVBUOFIxR0RKNjBBX00ta2FpZkFqT18zTEhfS0VXSGJybk9jUHg0c0hESjBTLTNwejdRN1Iwa0hlckstQ3ZOYnpjWm44UV9RLXVPRU1qTWt4QzBDVnBNbU5aRmNwWFNQakZwNGpfX2tGa1dRaS1YVEVN?oc=5",
-   "also": [
-    {
-     "source": "Reuters Business",
-     "headline": "Vietnam to cut tariffs on US industrial goods to zero, US trade chief says - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNY3Fra2lfZkx4YU5Ub3JwNUIwSDhMXzhFR1dTYkc5cC1tWnBQWUkzcHFxclcyVUt5azhTTXdOdGpJQkpPMXBTLTFiak5HYmlTM1lmanZkSGhaMkxuZHJEaFBHZEUxMTB2bG1PdGJha3YtZ0FVQ2NjSnFYQVdxclFXSG9yMTN3M19UNTdncFV6RzVwUVhEOWZaWnl4WXBqbEZ6MmRHODlsNmFhblFoaUVudDk3WGExd1lrdGRR?oc=5"
-    },
-    {
-     "source": "AP Business",
-     "headline": "At G20, Trump is expected to dine with Xi, meet with Erdogan and sign a trade deal with Vietnam - AP News",
-     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQmtVYmdubzRUc0dudDM4bDNCRHZObmJQckxHeUV0SUhhWk1PUndmNWpYcDdlVzYxMkpTSW5rTC1MdGlEd2ZaM0kyQi1WQmE3bm5uN3k1MmloTTVaSHRQZWQydTRnQlI3NXRfdmxiZ1VvUzlwcnI3R2lmaEYwVVdkWFhaMnRxSEhVa1hjQXFMNUt3bl91MTctYU01cmR3RmRJTEh3?oc=5"
-    },
     {
      "source": "CNBC",
-     "headline": "Trump expected to sign Vietnam trade deal and meet China's Xi at G20 summit",
-     "link": "https://www.cnbc.com/2026/12/12/trump-expected-to-sign-vietnam-trade-deal-meet-xi-at-g20-summit.html"
+     "headline": "Nvidia halts China shipments of AI chips that comply with U.S. export rules, sources say",
+     "link": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
     }
    ],
    "ours": [],
-   "translation_note": "преводът е пропуснат — несъответствие (липсва: HOUSE)",
-   "translation_rejected": "Trump ще подпише търговска сделка с Vietnam по време на срещата на върха на G20, съобщава Белият дом"
+   "headline_bg": "EXCLUSIVE: Nvidia спира доставките на AI чипове за Китай, отговарящи на американските експортни правила, според източници"
   },
   {
-   "headline": "Canada, India clinch trade deal with farm tariff concessions, investment pledges - Reuters",
+   "headline": "US and India sign trade deal - Reuters",
    "source": "Reuters Business",
    "why": "",
-   "source_text": "Canada, India clinch trade deal with farm tariff concessions, investment pledges - Reuters Canada, India clinch trade deal with farm tariff concessions, investment pledges Reuters Canada and India reach free trade deal as Modi echoes Carney’s Davos message - AP News Canada and India reach free trade deal as Modi echoes Carney’s Davos message AP News India’s Modi arrives in Canada with a trade deal in sight 2 years after diplomatic expulsions - AP News India’s Modi arrives in Canada with a trade deal in sight 2 years after diplomatic expulsions AP News",
-   "published": "2026-12-12T22:12Z",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdVhaWl9oQkpiVzB5VUJlUGtkRzktaV9DdXFYNm5jNXVhX3MtQk5JdXc2Z2ZsblBNaC1nbS0yVFM2Wm5RQUdsLTZXTnFxWktLbWNwRzBDaWxSMEdLZGJ6TlRzek16ald3Q3R1X1lMSjNuVDF1V0VTUGpILVBkcEVrdVZRWmlyT0MzcFY5Q2pOODd6cDN4YThYRHRQQjdsR0gxNTNtbjNCeUlwSTg?oc=5",
+   "source_text": "US and India sign trade deal - Reuters US and India sign trade deal Reuters Trump touts $500 billion India trade deal as 'one of the biggest ever.' Here are 3 big takeaways Despite the enthusiastic announcements from both sides, details around the deal are scant.",
+   "published": "2026-12-14T22:44Z",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFB3dWdrb3dxQzBHLTlvNlh5MW1DbFRURS0xRTVCWlRsTWRaNDhkb0ZnOWZZQU5KMHdiTEZOVk1LSHBQSWFnTS1NSHlENVNtcHpKWmJlX2piSWVtWTFCaDdTWnB1WmxtMks1UTF5Ul8wdjJhbUJxQ2RJa3ZIamU?oc=5",
    "also": [
-    {
-     "source": "AP Business",
-     "headline": "Canada and India reach free trade deal as Modi echoes Carney’s Davos message - AP News",
-     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNb1dzRnY5elkxRTdZTGswU0N2S3dvbE50dTNkTktZZGhhQkpObDl3UVFZUE1iaXF5VlFDaThyQ0hWRWhnLVdnaUZPRUFoMU5mZkRrNGtrRW9MUUNJbDJwMEtsY2JtbHF0bFZibnNCMldwQm5KRy12ZUxhRTdmQWpsQzJJMnhiQlRPSUNZ?oc=5"
-    },
-    {
-     "source": "AP Business",
-     "headline": "India’s Modi arrives in Canada with a trade deal in sight 2 years after diplomatic expulsions - AP News",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNRHJNS0VWQ3NSY1BBYS10NHp2NER2UjVueEVUWTU3dDlZdkNIV0o4T3BKT2hBY0I5UGFYdTBoN1F5cDdCd1VUOXVlTEFqQXVVY3pfLWFXUjdJRkJoTGhCREFocEZjYV9ZdEZabUZPeHpvVHo5dm1QZjdnVWFROWNXQUNLMVlYVmpWWEg1a2VTdXM5a1BY?oc=5"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Канада и Индия сключиха търговска сделка с тарифни отстъпки за земеделие и инвестиционни ангажименти"
-  },
-  {
-   "headline": "Trump says Putin agreed to 2 holiday ceasefires with Ukraine and finalized a prisoner exchange - AP News",
-   "source": "AP Business",
-   "why": "",
-   "source_text": "Trump says Putin agreed to 2 holiday ceasefires with Ukraine and finalized a prisoner exchange - AP News Trump says Putin agreed to 2 holiday ceasefires with Ukraine and finalized a prisoner exchange AP News Russia's Putin agrees to a holiday ceasefire in Ukraine - Reuters Russia's Putin agrees to a holiday ceasefire in Ukraine Reuters Zelenskyy renews invitation for Trump to visit Ukraine as holiday ceasefires are set - AP News Zelenskyy renews invitation for Trump to visit Ukraine as holiday ceasefires are set AP News",
-   "published": "2026-12-11T17:38Z",
-   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNZXhRZjd3U29KTHlxVnpLVXpTXzFwT1JhN1pDQlJjTmdLRWlKd1JKQnREaDZVWTNBN21mcHZBYUpreDdsYlVjeXp3RTNzeWZnMTZJVWtsZnBtS0haMWFrNE1paGNDTUsyc0lKVmRtVEU5TWE0bHM1a3JscHBlcUhKRk5HNHdqNHFtdXFZU3ZoLTdZUQ?oc=5",
-   "also": [
-    {
-     "source": "Reuters Business",
-     "headline": "Russia's Putin agrees to a holiday ceasefire in Ukraine - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQTlhTQXZtbFdmcWV3R3EzbzV6ZjBxWFNxbVpzd29aUTRBSU9wcGJ5ZmFjSzkwSEgxOGR0QWFlX2xXR01sektvVjEtVmJaVWl4SWtYcEpPXzNtdTRURS16Nng4akNHWEM1UXJ5YjV3bWJtRkZzRXR0dmhhRjZKcDNMdWdDMWotVGlkN2ZWQ25ES3lrWnNGemhqZVM0UURDOVNTQjZtSw?oc=5"
-    },
-    {
-     "source": "AP Business",
-     "headline": "Zelenskyy renews invitation for Trump to visit Ukraine as holiday ceasefires are set - AP News",
-     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPN0wxY1BnN093ZURtSGhqY2RKZEFMRVlyWFhmS3JOa3VJcXZLU3hTRE0tOXpPbnZERWNONnk0d01CLVVzaFpZYW5pN29PRE9Zczc1NTQ0a3VqOElpeWp4NGlDZi1VVDBHSkVKdFhiODBWcGN4TG1YTGFnRXItNklwbzV5MUt3RVduYlIxNkxnZnAyNlYxVi1zME4zZ3IzZ2RUUHc?oc=5"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Trump заяви, че Putin се е съгласил на 2 празнични примирия с Украйна и е финализирал размяна на затворници"
-  },
-  {
-   "headline": "Yemen's Houthis claim attacks on Jeddah port, Saudi oil pipeline - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Yemen's Houthis claim attacks on Jeddah port, Saudi oil pipeline - Reuters Yemen's Houthis claim attacks on Jeddah port, Saudi oil pipeline Reuters Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port - Reuters Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port Reuters Oil rebounds from four-month lows on fear of more Houthi attacks - Reuters Oil rebounds from four-month lows on fear of more Houthi attacks Reuters The Saudi crown prince is missing the G20 in Florida as Houthi attacks hurt the kingdom's economy - AP News The Saudi crown prince is missing the G20 in Florida as Houthi attacks hurt the kingdom's economy AP News",
-   "published": "2026-12-12T20:54Z",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZEg1YVNyOFJfMjJSbEZFaHZtb2JLV0txOFUxVFFHOGNKR1cwemt4ZjBCWWt5d1hTaEtkcHlUZUxzQTZMc3FzOWE1b0FGaTBSS1RHSXplSzU0VGhCTkxmd1lFTzBmZGpEanlVbXlFQkhxRWZTWjNRdEJSY0t0QndnMUNtckY5d0haUGptVnV3cWdCYTBWQ2FZb0E0M3Myb2NOaXFiTFdobC01Mm1nNThQeFBQNA?oc=5",
-   "also": [
-    {
-     "source": "Reuters Business",
-     "headline": "Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeVlSc1VxNUZod1FSNVZtY2F0SkhSbU1yRWpfLTRTSjBaWS1Sd0R5VHN6ZjFaaEx0SEJZako2ODdVeU1UaWF4OHNmT2h1MEJsV2FHcTZyTE1oYXUyUUNseEVFZV9QbW5odU56LXI2eF9naEg3WUxmcHYzUExLaTlxTEljNkl6YXNMT2dGOG80V2xxMlYzQmRvd1V0UHVzUjNYUTFQTmFPOERVcFpjdFRIeg?oc=5"
-    },
-    {
-     "source": "Reuters Business",
-     "headline": "Oil rebounds from four-month lows on fear of more Houthi attacks - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcFlmTG1pZkViOENRS1BubGd1S1d2RkRFNm5sbFdYRTdhSVI1Q0RwbHJ1SkZVUGJ4T1luZnFVbkdoWUMtdXdIR3kxbndIM1dPMjd3MjFQOFR2LXpBUFRMekFqckxGNUNydGZtRkFrVW1DNHplbHJvOHZGU2VWREtwZDBzY2ZQT2pSdnBmY3JUTWcwQThIZTE4Z0l1WXAyWnBDMkRlZzlrZ3A?oc=5"
-    },
-    {
-     "source": "AP Business",
-     "headline": "The Saudi crown prince is missing the G20 in Florida as Houthi attacks hurt the kingdom's economy - AP News",
-     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQX3hFaUNtaGV6OExnZVh2bWZVMzItMDYtSU5OWHdrRW4tSFd4V3BsMFh4UDd5SVRkcVFBRnJwWGs0MThSaXVoWDZIWEZKYzR1Rlg5RzN2ODMtNnZjYzlZVVd1c2pLRFNVMEpjclhIS3NNa0hWU0I0TE1uQll0c3lMUnV6VURZN0JTcHlSSTB1cklBSHNzbHZJMG9jUm5FOWtHZ0E?oc=5"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Хутите от Yemen твърдят за атаки срещу пристанището в Jeddah и саудитски нефтопровод"
-  },
-  {
-   "headline": "Iran says mines hit five tankers in Strait of Hormuz, US denies any ships hit - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Iran says mines hit five tankers in Strait of Hormuz, US denies any ships hit - Reuters Iran says mines hit five tankers in Strait of Hormuz, US denies any ships hit Reuters U.S. disputes Iran's claim that five oil tankers hit mines and caught fire in the Strait of Hormuz Iran's Islamic Revolutionary Guard Corps Navy said the incidents happened despite U.S. military escorts of tankers through the economically crucial strait. Iran's IRGC says it targeted US drone communication centre in Kuwait - Reuters Iran's IRGC says it targeted US drone communication centre in Kuwait Reuters",
-   "published": "2026-12-14T01:27Z",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNLVVUTDR5ckRsMlczQTJzTlY4RGItVEo5Zm5CeUdfUVViN2hzU2xjbEgxbUN6U2RmbDlUMW5FS0ZrQ2VLZ1lWTFVDeTRhUlNteF9tQmdzZ1hKZTc4b1FNM1JtQTRlTkVUUkVxaDRpTWQwV2pFdTBES3YzbGFiSS1GZ2ZfV01pOWJOMHpMZnpDYkZ1M1U1ejZ1a0VRN2EyTWdKSVFINngzc0pNdw?oc=5",
-   "also": [
-    {
-     "source": "Reuters Business",
-     "headline": "Iran's IRGC says it targeted US drone communication centre in Kuwait - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPanNGdkxxV3laZkpBZDRXalhJNFJwRHdkRnlNZlJlTUdKdVNMbjg3WGh6VmJmTWpKSTRpU3BneU1mWHVxV1JsMjBPTjllNGVlX2hYWjFXZDdJUmU4NHZsSXh2ZnFHbUZrYW1DVE1PTm53LUs0eEVtMjQ3RGtKeVVlWWR1Q0U1ZjU1X0ZtU2pldFZiUVY0a0tMT2Vma2FhZWU5bUNNbWx3Q1Y2V0N0SFQ3M2otaW1Kb2lVZVE?oc=5"
-    },
     {
      "source": "CNBC",
-     "headline": "U.S. disputes Iran's claim that five oil tankers hit mines and caught fire in the Strait of Hormuz",
-     "link": "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html"
+     "headline": "Trump touts $500 billion India trade deal as 'one of the biggest ever.' Here are 3 big takeaways",
+     "link": "https://www.cnbc.com/2026/12/15/india-us-trade-g20-trump-modi.html"
     }
    ],
    "ours": [],
-   "headline_bg": "Иран съобщава, че мини са ударили пет танкера в Ормузкия проток; САЩ отричат кораби да са поразени"
+   "headline_bg": "САЩ и Индия подписват търговско споразумение"
   },
   {
-   "headline": "Wall Street regulator rolls out changes to post-GameStop short-selling disclosure rules - Reuters",
-   "source": "Reuters Business",
+   "headline": "Putin tells the G20 that Russia is open to peace with Ukraine, but European leaders hit back hard - AP News",
+   "source": "AP Business",
    "why": "",
-   "source_text": "Wall Street regulator rolls out changes to post-GameStop short-selling disclosure rules - Reuters Wall Street regulator rolls out changes to post-GameStop short-selling disclosure rules Reuters",
-   "published": "2026-12-11T22:21Z",
-   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPX1RpZGtoVHlLaGVHbG5vcDRiSVJwNlpoLUFxR2NDd0duNHctUkIzN1ltQ1ZQbzhfbmN2eXpCYUpWejdyQzBpRjZUV1N3TGNabm8wRTNCYVdsWDBhemRmbFZ1ZjFSdGRTQzFQM05jekROTGxHNmQxUVhDOE5qazRhMEhHRzJESHFSb3MxS2dzbWV0QkR6dUNkSUhEQnlYUjFHS1dWTlZhM2pDWDZuZng4QTV5cDRSODYwa0xFa2lfTE1ZdmlNUUkwZXhlTQ?oc=5",
-   "ours": [],
-   "headline_bg": "Регулаторът на Wall Street въвежда промени в правилата за оповестяване на къси продажби след GameStop"
-  },
-  {
-   "headline": "Japan business mood hits 35-year high, cementing case for higher BOJ rates - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Japan business mood hits 35-year high, cementing case for higher BOJ rates - Reuters Japan business mood hits 35-year high, cementing case for higher BOJ rates Reuters Japan Inc reports most bullish sentiment in three decades Bank of Japan’s quarterly business confidence survey notches longest streak of optimism in 25 years",
-   "published": "2026-12-14T02:12Z",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbFFCbVZOd1dwWS1scUtzNVJYSkh1SFlzOE4tcVJWbzRrbWM3SUo1TmV5SGJqZHRURmlqdThNRE45Tk02T3QyRDhzdjZaMnRTbHVkYlVjczUyTnM0dGtCc1FudnpYTkRZS3VCdjZvSlh6azJrNWZyVWhtZ25BeFpEM2NVcEoyUzIwcGFETjN1UGI0bmVOYmFiVGlMRmw?oc=5",
+   "source_text": "Putin tells the G20 that Russia is open to peace with Ukraine, but European leaders hit back hard - AP News Putin tells the G20 that Russia is open to peace with Ukraine, but European leaders hit back hard AP News A defiant Putin at the G20 Russia’s president addressed the summit for the first time since 2021 Putin says Russia is ready to work with Ukraine, US and Europe on peace settlement - Reuters Putin says Russia is ready to work with Ukraine, US and Europe on peace settlement Reuters Gold, golf and a grilling for Putin: Takeaways from Trump's G20 summit in Florida - Reuters Gold, golf and a grilling for Putin: Takeaways from Trump's G20 summit in Florida Reuters Four takeaways from Trump’s G20 summit US president hosts world leaders in Florida with Russia’s Putin appearing via video link G20 summit opens with leaders split on AI governance, trade and Ukraine - AP News G20 summit opens with leaders split on AI governance, trade and Ukraine AP News",
+   "published": "2026-12-14T22:27Z",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVGxBdkxDbTFSaGg5OE5aQndlY3NBbjRlTkhnT1A3U0N0R184MXlmUWVqaXZnQWwzcEhZa0haVDkwcFF4ZFNiZHZVVmo3Qm8xdExKNS1Udl9Zd3I4d0VabTYyVldmZmZ6aHFlbk0yYU9MYVpuSDVwODY1TEJ5R1N2X0ZrTDhWc0xwZ3Bfa18zdm42QTI3cWxTRlVGVHpuV25oUTBB?oc=5",
    "also": [
+    {
+     "source": "AP Business",
+     "headline": "G20 summit opens with leaders split on AI governance, trade and Ukraine - AP News",
+     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQUkV6QVI0N1hVaVhGeGE3dlFtTjF1TVZUZjNobDNSWGsxVm5DeUNyWC0wMGJhOXhHZ3ZzcFI0TEZYTXVFY0k1QmFrYUoxWTd0dFRiczM1ekVjQld4eUFfNUs3YTZZUE5Db0pFUmdQRzh2SHBmMjdHZ2Vaa3FrSEg1S2paZExkbnBoR3FOZnBfbm1nMGFGbFBBbFNrQjdFNkw0bUE?oc=5"
+    },
     {
      "source": "Financial Times",
-     "headline": "Japan Inc reports most bullish sentiment in three decades",
-     "link": "https://www.ft.com/content/2b3bebcf-c6f1-499e-a272-aef47725c4e0?syn-25a6b1a6=1"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Бизнес настроенията в Япония достигнаха 35-годишен връх, затвърждавайки основанието за по-високи лихви на BOJ"
-  },
-  {
-   "headline": "Man City held in 3-3 thriller by Chelsea, Liverpool draw with Leeds - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "published": "2026-12-12T20:43Z",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYTZjOU5VTjdXUFJMejRTU3ZuRnFuSGw1QUtyUnpkR1dOaG1TYV9kRVNzRFVlSzA4THJ2TUJZSnRRVVVGZ3A3ZUR0SGRqdGJVR2dDb250SFdkSlZkTTd4QUJrclRSR1hhUlhUbUdkbWxBREpTYXVXVWdzTnM0ZEZKTUdOMlM1dzFXLWxsOGZpRXdHdGdvLWozOXhwWXZ2dlY2RkxZOUVVcFZzekxMQmpQbWtUcXI?oc=5",
-   "also": [
-    {
-     "source": "AP Business",
-     "headline": "Hip-hop infuses every class at one of New York City’s newest public high schools - AP News",
-     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbmM4SVFNaEY1bnN4X0FpWFptM3FuQUlQdU1uZWtJMktkQWlIRzdONG5uZ3Rsd1I4aDFlS3p2ZnNEbEpwY0RsZHpKY0J5TGpLVUFwcml2MFl3em1KSEdQUElEM0NiQlVubThxbG5tZ1F2WkpOUkN3RUZzZlcxYzc0dHZEb1c1b1pwNElWVlM2OG41Q21YWGE0eVNn?oc=5"
+     "headline": "Four takeaways from Trump’s G20 summit",
+     "link": "https://www.ft.com/content/9af440e4-dd3f-4926-b934-1978ac7f4a6c"
     },
     {
      "source": "FT World",
-     "headline": "Burnham says he probably met Man United more than Man City",
-     "link": "https://www.ft.com/content/18ce94e7-ed1c-4550-b8d3-af830fd692e3?syn-25a6b1a6=1"
+     "headline": "A defiant Putin at the G20",
+     "link": "https://www.ft.com/content/3df5e0d2-81d3-478e-aeb1-39a2697661de?syn-25a6b1a6=1"
     },
     {
-     "source": "AP Business",
-     "headline": "Catholic faithful converge on Mexico City to honor the Virgin of Guadalupe - AP News",
-     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPczVhRDVMekJWVGc0bEhlY1UtYURnb1pGWHl2SDh2YUpRUk8yMWpYekhKeUZRdWMzMjlRa2UzQmZBRGlJdlJxczZhc1c5WVZiWnZRX3d5MXJXb3dWVENCWmlQT0trY3dlZG5IdHN2VVJBVVZ1NXh2bmQyaHhxRXN3YTB2d24xeVoxM1NvZ1duTElQUlhYXzRGaFpMVnE0YzFf?oc=5"
+     "source": "Reuters World",
+     "headline": "Putin says Russia is ready to work with Ukraine, US and Europe on peace settlement - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPc080ZlZYX0doMkVCTGtBZU5pV1h2bWpEZHpOOWR2dzhseEY2OTZTSTNRRmpNWGpSQjRzazVsQ1dPZXRzY2hveURhNDlCXzBVTm03TUVzY0lteW04bTRvdGNIdm5JZGx3S0NKMFlWVHpIaHVKWjBwVGhIT0Vma0hMVHd3TlY1WkNQMU5ORGFRMzVYM2dlOFdselNOcHJDUjAwUHhyYmVVclBsWG93MnJETFI4RlVjNFBDYlNVQg?oc=5"
+    },
+    {
+     "source": "Reuters World",
+     "headline": "Gold, golf and a grilling for Putin: Takeaways from Trump's G20 summit in Florida - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOdWg0UGhMN2RHTVFfbGlYVDlXTkhRaFRYTUMwYUNyUnJYdzFNQTJpQm1JRFhxSkk2Q3F6bHR2dW1jX1F0MFdQalpYbTBwYmZlNExQQmFDZV9NemRaN2t0bVlrUmQ4eU1aU0hkSWdMN1NIaGM5bkVIUHBHTnBlNDktVDkzOEZMZnB4SGhzejl0ZDFYYkVXZlVRUkViY3phMm1Wd05CMFZRVlBBWjdn?oc=5"
     }
    ],
-   "forced_theme": "Man",
-   "forced": "theme",
    "ours": [],
-   "headline_bg": "Man City завършиха 3:3 в зрелищен мач с Chelsea, Liverpool завършиха наравно с Leeds"
+   "headline_bg": "Putin казва на G20, че Русия е отворена за мир с Украйна, но европейските лидери реагират остро"
   },
   {
-   "headline": "US FDA approves Lilly's Foundayo pill for adults with type 2 diabetes - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "published": "2026-12-11T23:23Z",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUmNJbEVDSW1mbDY2V0xsdEpIM2VHN0xJNC1jQzJmcGhvVXJuYmdYQWJPbGplWFljdVMxOVp6Q0lrNzFCRk9oTW5qa3lCT3FqZG1BQW8xVFRwbzFxRHRfcngzMzI1aEpXUzBuVkIxQllKN2RVcXE0d0V6X3JhUzVoMm9SdDNRbE44VVZyckh6c050bTU3N09tdC1GcGlHUjJ6b3hnTlRjclp2Nk01ZGdOeFZLWlhnNVFl?oc=5",
-   "forced": "ours",
-   "ours": [
-    "LLY"
-   ],
-   "headline_bg": "US FDA одобри таблетката Foundayo на Lilly за възрастни с диабет тип 2"
-  },
-  {
-   "headline": "Warner Music Group Corp. (WA4.MU) | Stock Price & Latest News - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "published": "2026-12-13T01:03Z",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1sbUdNRDNDVWw2Y094aGRNd1hPVDdSRHhhX2I4Z3FqNllBUWo5dUxjaGI2bEpnbjlVN0w3d2lKMjhsZ0FEUjlJci1tdHB1NzFDYzlycXBNeUs0NVpJMlgyUGxTUmdaRzQ?oc=5",
-   "forced": "ours",
-   "ours": [
-    "WMG"
-   ],
-   "headline_bg": "Warner Music Group Corp. (WA4.MU) | Цена на акцията и последни новини"
-  },
-  {
-   "headline": "Anthropic CEO Amodei says AI technology is 'unpredictable' and industry leaders need to be deeply concerned",
+   "headline": "G20 meeting tests a U.S.-China relationship that looks likely to deteriorate further",
    "source": "CNBC",
    "why": "",
-   "published": "2026-12-13T15:46Z",
-   "link": "https://www.cnbc.com/2026/12/13/anthropic-dario-amodei-ai-safety.html",
+   "source_text": "G20 meeting tests a U.S.-China relationship that looks likely to deteriorate further The countries have a trade \"truce\" that had been extended through Jan. 10, though that date is fast approaching.",
+   "published": "2026-12-15T05:34Z",
+   "link": "https://www.cnbc.com/2026/12/15/trump-xi-g20-miami-us-china-trade-truce.html",
+   "ours": [],
+   "headline_bg": "Срещата на G20 изпитва американско-китайските отношения, които изглежда ще се влошат допълнително"
+  },
+  {
+   "headline": "China’s economic activity falters in November",
+   "source": "Financial Times",
+   "why": "",
+   "source_text": "China’s economic activity falters in November Slowing industrial growth and worsening investment slump point to signs of strain in export-led model China's economy limps towards year-end as trade risks mount - Reuters China's economy limps towards year-end as trade risks mount Reuters China's economy shows continued weakness in November as key economic indicators disappoint China's investment slump continued in November, with key economic indicators faring worse than expected in the world's second largest economy. Chinese borrowing costs sink to record lows as investors bet on deflation Ten-year yields have hit 1.5% as China defies global bond sell-off",
+   "published": "2026-12-15T04:15Z",
+   "link": "https://www.ft.com/content/a3722faf-93b0-4776-8f44-1104a675df3d?syn-25a6b1a6=1",
    "also": [
     {
      "source": "Reuters Business",
-     "headline": "Anthropic to join ​tech heavyweights in Nasdaq 100 on December 21 - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNd05pdGF0ajNBM1RackVyYnR1cHFGSDZTaGRfdlBqWjQ1NGtVSWlYWlcwanpHY2xVYm1IRTVuNnFXb2EwbGlPdmtWeEVMbkp6SFF4UXE5QVd2NV9BSXBWSnl6b3pyOTZCMEJjOGRhUFdpREZtSW16bWt5WlV1a2NRODRyWTBmaGRVc05IRmcxYkpqTmFBUzRkbHpGRkRTT2JIU1NaT3RteFNqUHBEUlBNbGY4UGhkbDVLX3V6NV9R?oc=5"
+     "headline": "China's economy limps towards year-end as trade risks mount - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOSDdwVFN3WnZXeTc2ajUtbFZ6RE95LVpCQzVLZDRiUUdJMEp3N2h2dnpiNGQxRVNjQ0w1dG5mNlkxSEw5dDRVY0tWeUFuUEp2U1NYdTIzeXdIclZmVWlTaXZiYVRocklScWNRSUdQajRVXzZob3lCaDd5aXUzTFA2YWp2UlVFRnhPei14SmR3bTRyTjRKTlRTNFRzaWVhS0tBaHM3YTFvcnByTk55?oc=5"
+    },
+    {
+     "source": "Financial Times",
+     "headline": "Chinese borrowing costs sink to record lows as investors bet on deflation",
+     "link": "https://www.ft.com/content/9ec23ddf-39b0-4ed0-ae4c-31348ee693df?syn-25a6b1a6=1"
+    },
+    {
+     "source": "CNBC",
+     "headline": "China's economy shows continued weakness in November as key economic indicators disappoint",
+     "link": "https://www.cnbc.com/2026/12/15/china-economy-retail-sales-november.html"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Икономическата активност на Китай отслабва през ноември"
+  },
+  {
+   "headline": "Oil slips on surplus concerns, even as Saudi Arabia cuts output - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "Oil slips on surplus concerns, even as Saudi Arabia cuts output - Reuters Oil slips on surplus concerns, even as Saudi Arabia cuts output Reuters",
+   "published": "2026-12-15T04:20Z",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQQThWa2w2VEJsZ1RtUHE5SzY1cGdTMlJvZXJXUDJUVlltYWg0RV9wajJNTG1LV2NUWXUwQ0hXRk80blJucko4bUNaVUdxZ3d1ckd3RUR2Ty1QUjN1TE1QbkFEWGNtcnppcnVOMVZ6dnBBSlhvaHhNSDYtTWFnRWhPOU1aMlNFcWpCaEVfSFNNSW04SmtMQ25MQm9BaU41RGJWMU9BSEp4b2ZITkli?oc=5",
+   "ours": [],
+   "headline_bg": "Петролът пада заради опасения за излишък, дори докато Саудитска Арабия намалява добива"
+  },
+  {
+   "headline": "Dollar at one-year high; pressure ahead from central bank rate moves - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "Dollar at one-year high; pressure ahead from central bank rate moves - Reuters Dollar at one-year high; pressure ahead from central bank rate moves Reuters",
+   "published": "2026-12-15T01:24Z",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOdEVqRnFqNDk3VHdQdGV4a2xwbTRLUmR2YzZxdzBTV2JyMkV5ZVpady1BdjRoZTVlZ3JDMjlWd2F1bkZ0RGRHblZKRHFod1MyY01zMnIwWVh5MWc0U0Z6alJWUGpxeHc4QjRuXzYxNUVSOTRMN0NPS2ZDai1Wdkl6LXZOM3NKWWI3cFRuRGNzOW5aZTEwblVUbkVzMUs5UmNneEVqOWFhQXV4SDdG?oc=5",
+   "ours": [],
+   "headline_bg": "Доларът на едногодишен връх; предстои натиск от движенията на лихвените проценти на централните банки"
+  },
+  {
+   "headline": "US states sue to block new federal rule governing prediction markets - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "US states sue to block new federal rule governing prediction markets - Reuters US states sue to block new federal rule governing prediction markets Reuters",
+   "published": "2026-12-14T23:41Z",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPX1JGOHRkcEZnSVhITGJlQnp0elFWcHdZdzF1NEZVWVdjcHl3NDRicU42YVh6QXhaREhnYXgwRWtCbXozeXM3Z1JUcDllLXplc0VpdW1qUzRZZ2gweEJsdWg5bmQwUnpkelppaFJZZjNjYVVTZzdKSTJkVWk4a0JqSmNubzRCcmg1MnE3YzFBdUZtWTg0WkJRTEd2WDVNbnA5bnJyRHRKN05KV28?oc=5",
+   "ours": [],
+   "translation_note": "преводът е пропуснат — несъответствие (липсва: US)",
+   "translation_rejected": "Щатски федерации съдят за блокиране на ново федерално правило, регулиращо пазарите за прогнози"
+  },
+  {
+   "headline": "Oracle says it completed OpenAI project early, boosting investor outlook",
+   "source": "FT World",
+   "why": "",
+   "published": "2026-12-14T23:34Z",
+   "link": "https://www.ft.com/content/238c82c1-9208-474f-af95-f498b064698d?syn-25a6b1a6=1",
+   "also": [
+    {
+     "source": "Reuters Business",
+     "headline": "Asia stocks hit 3-week low, Oracle fails to soothe AI worries - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQWnVEZ2YwcUxkRXYyYks4U09MWFNxMnhObWtHSk9rNUtlLU5lbjFJRVdYSTcyMkpOOG1pX1hFYXlHekhNeXZFQ3UxMG80akNFRWFSMTNTZ3AtdDhLNUpBaVFMZF8xM1h3dGxsQi04aE1SU0ozQjhlT1hyRzlGcGN1UnlRSQ?oc=5"
+    },
+    {
+     "source": "CNBC",
+     "headline": "Oracle beats on earnings and guidance as cloud revenue jumps 80%",
+     "link": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html"
     },
     {
      "source": "Reuters Business",
-     "headline": "OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ0l3WVFGajh6ZTVmYzdkd19Mcy1jVDg3ZXJVMUtuSjNBRm9YM01Pd0tOaW85YXkxNTlIaGtELVZ3c1dJVTlqZ296Q1NHWEFGTXhjV0E3SEFqTENiQm5nM2VVZ1VFV3J0U1daZEhVWS1xMkgyWGpEX1AtNXdnZjdqNEFtTHJvRjI5LXJ3QndKYzh2Rk80NXNfMUExd0hDUEtHd1U5azBTeFlJdw?oc=5"
+     "headline": "Oracle's contracted backlog falls despite $42 billion in new deals - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMzJCNlR6ZHQyckxfOVZLMWEzUjBBR0pVaVpjSERMTGg1WjJVU2I2b3J6ZGtIS3hrV0NRcmd2NklLREQwWXJKUWozZUx4YmUta3o1MV9ZREZGME1KalB5aU1CMDIzckVaeDJyOUdVdEtRcmRMb1c0clgzT3ZfTTU1Z29XUHhlNWphRzREVlJvUi1mWWx2RmJVODdoeUpwVE1FRVZ6TE0zN180cDFqa1hsQ2J4cG1kZw?oc=5"
+    }
+   ],
+   "forced_theme": "Oracle",
+   "forced": "theme",
+   "ours": [
+    "ORCL"
+   ],
+   "headline_bg": "Oracle заявява, че е завършила проекта с OpenAI предсрочно, засилвайки очакванията на инвеститорите"
+  },
+  {
+   "headline": "Apple delays AI listening features for Apple Watch to 'address feedback'",
+   "source": "CNBC",
+   "why": "",
+   "published": "2026-12-14T22:27Z",
+   "link": "https://www.cnbc.com/2026/12/14/apple-delays-siri-recap-live-rewind-apple-watch.html",
+   "also": [
+    {
+     "source": "Reuters Business",
+     "headline": "Apple delays some AI smartwatch features over privacy concerns, Bloomberg News reports - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPMWhlUHBaZk5DT01YazlLR0pCWkMzbUxNX0FMaXNxdjltdGZtcGNDT1NSSFVtR3h1NWNuTlFsUHQ5bGNna2xtVXNRcG5ldTAwdmxZRnM1WGdUN1BMeURPMG1XRDdDOEM0ci1oQ2tLU25hZWUzQWlfZEZ6NmdySXdSdWxRbVlwRlFDLVNySDNuSmU5bnFhdWp6bm9SY0JpZWRaMEhvanllckhtNFhYUjRDNmFFWUYtVEozQ3FWV3hZVnk2ZTlza2toSXh6aHg1WHJXTFNUNG5B?oc=5"
     },
     {
      "source": "Reuters Business",
-     "headline": "Anthropic raises catastrophic AI risk assessment, CEO criticizes tech leaders - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdzA2Q2pEX0ZhQVV6Q1hUenV2cDRUd3lmZXhxV0VkY2xMd2luZURqQS10RnhJYWFVUFY3NGtJX3llSVBLMkhTaHRLeDdieldWdjhQbUwyRU5iOXJZV3QxblJINzVIVnh3U3hCT2NhdkQwXzRPRTdGZmdlZmxyTjJ2Y3FJeUpwQm04ZFB1d19kdWFtY2taSXJHTmd3ajg0bUs4eTZ3dllfQjdQQjNWMzFyRzIwd2d5M2hH?oc=5"
+     "headline": "US Supreme Court turns down Apple Watch import ban case - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPWEJwTGsyNTBjb241eTdlS2p6anY3ck8talJtTmlKaTk4QjkxdUU0YlFtcDlFNU5wQ25GbXRNaDlmUTlvWkZtV0dTS1RYTFFtRUJWX1o0Nl9GQlJfS2x3aFNBaWxsZUZ2XzdXd1ZOZ0V1Q3NUS2ZrRllxMU9CM2tyY0s5VzZoOG5MamJXMU1OYTV4OWNTdko4N0tFTGNSQQ?oc=5"
+    },
+    {
+     "source": "Reuters World",
+     "headline": "US Supreme Court turns down Apple Watch import ban case - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPWEJwTGsyNTBjb241eTdlS2p6anY3ck8talJtTmlKaTk4QjkxdUU0YlFtcDlFNU5wQ25GbXRNaDlmUTlvWkZtV0dTS1RYTFFtRUJWX1o0Nl9GQlJfS2x3aFNBaWxsZUZ2XzdXd1ZOZ0V1Q3NUS2ZrRllxMU9CM2tyY0s5VzZoOG5MamJXMU1OYTV4OWNTdko4N0tFTGNSQQ?oc=5"
+    }
+   ],
+   "forced": "ours",
+   "ours": [
+    "AAPL"
+   ],
+   "headline_bg": "Apple отлага AI функциите за слушане за Apple Watch, за да „отговори на обратната връзка“"
+  },
+  {
+   "headline": "Warren Buffett leaves money for family, longtime Berkshire employees at HQ, AP reports - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "published": "2026-12-14T22:35Z",
+   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxONG9XTTZOc3FYZFZkcnd1N1VsRU1GaV9DdlpsRWtza2hMcHloQ3ZNNXFUUWlUZUZuWkNZSVRvd0NMejVvN3FkRHpmZFJURjM2U0FBaHBHQ24tYW1zTmpSckd4NzhwdTkwUFMycFZkbkk4alhYUlk2VWJDT1NLbzQ2NkRrbEpHWG9zREpHc0c5QnNKbE90NW5PZ19kbkwtazRJU2xnd1NVcHZrTDRydlhvWFFqLVNxNDVxZGFxYk0wS2Z4clpIWHNrWGVVWU1PSkhfNmtYVA?oc=5",
+   "forced": "ours",
+   "ours": [
+    "BRK-B"
+   ],
+   "headline_bg": "Warren Buffett оставя пари на семейството и дългогодишни служители на Berkshire в централата, съобщава AP"
+  },
+  {
+   "headline": "Anthropic signs 15-year lease for another Australian data centre - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "published": "2026-12-15T04:00Z",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQdldvVlo0WDlINFNmZWc1bzhXSmlNUndCNW9DNFEwTC1mU2phd2wtMkR4cE9Ba2JRYUZZWE43UmdCMGRDSGw0dmx1TEJCY1pfaUNrTThjVGpydDBHVGplemtqSmVITXNLTm0yMnp2anM3SVp5U19YTzBKdmpQa2tSc0R0TEtzWFNRa25fTFJnOFZkaXdabGpXQ2Y1ODRNa2VnMlJIWm85aXlBaFgtb2hiejgxNmpQSFdpQm9UUXE1YUp3Y21BRTBnRkF0NDk1UQ?oc=5",
+   "also": [
+    {
+     "source": "Reuters World",
+     "headline": "Anthropic signs 15-year lease for another Australian data centre - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQdldvVlo0WDlINFNmZWc1bzhXSmlNUndCNW9DNFEwTC1mU2phd2wtMkR4cE9Ba2JRYUZZWE43UmdCMGRDSGw0dmx1TEJCY1pfaUNrTThjVGpydDBHVGplemtqSmVITXNLTm0yMnp2anM3SVp5U19YTzBKdmpQa2tSc0R0TEtzWFNRa25fTFJnOFZkaXdabGpXQ2Y1ODRNa2VnMlJIWm85aXlBaFgtb2hiejgxNmpQSFdpQm9UUXE1YUp3Y21BRTBnRkF0NDk1UQ?oc=5"
+    },
+    {
+     "source": "Reuters Business",
+     "headline": "Anthropic rises as bullish Wall St calls help offset lockup expiry concerns - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNjlVQzZtV19yNURCWkFyU0NNbnBrTWk2UlQyWmkzMmc2a0hzSmhxY05HUVFVMUN5U1RvTzdHc0xfbVZDTnNIRWk4OVFtWUpXMlpxdWlQUkNMVmU4MFdHX1ZsSXFPblloTmlpaW9TMFN1ZzZCMUtfUU9Da3UyWi16RUZCbndDRDR6Vm1nVlBKcHdnWVFRQW9IVjUxbzVZZGxMekVMUFFIZEJiWVdoMUhpdA?oc=5"
     }
    ],
    "forced": "ours",
    "ours": [
     "ANT"
    ],
-   "headline_bg": "Главният изпълнителен директор на Anthropic Amodei заяви, че AI технологията е „непредсказуема“ и лидерите в бранша трябва да бъдат дълбоко обезпокоени"
+   "headline_bg": "Anthropic подписва 15-годишен наем за още един австралийски център за данни"
   }
  ],
  "window": {
-  "since": "2026-12-11T06:30:00+00:00",
-  "hours": 72.07,
-  "day_queries": 6,
+  "since": "2026-12-14T06:30:00+00:00",
+  "hours": 24.06,
+  "day_queries": 0,
   "sources": {
    "Reuters Business": {
-    "count": 149,
-    "oldest": "2026-12-11T08:02Z"
+    "count": 52,
+    "oldest": "2026-12-14T15:21Z"
    },
    "CNBC": {
     "count": 29,
-    "oldest": "2026-12-11T07:02Z"
+    "oldest": "2026-12-14T06:49Z"
    },
    "Financial Times": {
     "count": 10,
-    "oldest": "2026-12-13T14:00Z"
+    "oldest": "2026-12-15T04:15Z"
    },
    "AP Business": {
-    "count": 149,
-    "oldest": "2026-12-11T10:47Z"
+    "count": 50,
+    "oldest": "2026-12-14T09:59Z"
    }
   },
   "fetched": {
-   "Reuters Business": 50,
+   "Reuters Business": 52,
    "CNBC": 29,
    "Financial Times": 10,
    "AP Business": 50
@@ -292,42 +270,41 @@
    "Reuters World": 50
   },
   "front_dead": [],
-  "pool_total": 337,
-  "pool_used": 300,
+  "pool_total": 141,
+  "pool_used": 100,
   "to_model": {
-   "Reuters World": 1,
-   "AP Business": 127,
+   "Reuters World": 5,
+   "CNBC": 27,
    "FT World": 3,
-   "Reuters Business": 130,
-   "CNBC": 29,
-   "Financial Times": 10
+   "Reuters Business": 28,
+   "AP Business": 28,
+   "Financial Times": 9
   },
   "themes_in_pool": 12,
   "priority": {
-   "names": 43,
-   "hits": 6,
-   "in_pool": 6,
-   "beyond_limit": 1,
+   "names": 41,
+   "hits": 10,
+   "in_pool": 7,
+   "beyond_limit": 2,
    "tickers": [
+    "AAPL",
     "ANT",
-    "LLY",
-    "WMG"
+    "BRK-B",
+    "ORCL"
    ]
   }
  },
  "themes": [
   {
-   "key": "Putin–Ukraine–Burnham",
+   "key": "Nvidia",
    "names": [
-    "PUTIN",
-    "UKRAINE",
-    "BURNHAM"
+    "NVIDIA"
    ],
-   "headline": "UK's Burnham vows to call out Putin over Ukraine at G20 - Reuters",
-   "source": "Reuters Business",
-   "published": "2026-12-14T06:00Z",
+   "headline": "Nvidia invests $24 million in AI infrastructure unit of India's L&T - Reuters",
+   "source": "Reuters World",
+   "published": "2026-12-15T05:37Z",
    "publishers": [
-    "AP",
+    "CNBC",
     "FT",
     "Reuters"
    ],
@@ -336,50 +313,95 @@
    "front": true,
    "items": [
     {
-     "title": "Russia's Putin agrees to a holiday ceasefire in Ukraine - Reuters",
+     "title": "EXCLUSIVE: Nvidia halts China shipments of AI chips that comply with US export rules, sources say - Reuters",
      "source": "Reuters Business",
-     "published": "2026-12-11T17:13Z"
+     "published": "2026-12-15T05:17Z"
     },
     {
-     "title": "UK's Burnham vows to call out Putin over Ukraine at G20 - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-14T04:21Z"
+     "title": "Nvidia shares erase all gains since Jensen Huang returned as CEO",
+     "source": "CNBC",
+     "published": "2026-12-15T05:37Z"
     },
     {
-     "title": "Trump says Putin agreed to 2 holiday ceasefires with Ukraine and finalized a prisoner exchange - AP News",
-     "source": "AP Business",
-     "published": "2026-12-11T17:38Z"
+     "title": "Nvidia halts China shipments of AI chips that comply with U.S. export rules, sources say",
+     "source": "CNBC",
+     "published": "2026-12-15T05:26Z"
     },
     {
-     "title": "Putin’s virtual return to the G20 poses dilemmas for Europe",
-     "source": "FT World",
-     "published": "2026-12-14T06:00Z"
+     "title": "Nvidia tells Amazon it can delay chip payments for up to a year",
+     "source": "Financial Times",
+     "published": "2026-12-15T05:00Z"
     },
     {
-     "title": "Putin ‘highly likely’ to intensify Ukraine attacks, says UK military chief",
-     "source": "FT World",
-     "published": "2026-12-14T00:01Z"
+     "title": "Nvidia should do the chip sector a favor and cut its guidance, analyst says as peers slash earnings estimates",
+     "source": "CNBC",
+     "published": "2026-12-14T06:49Z"
     },
     {
-     "title": "Burnham and von der Leyen will not boycott Putin’s G20 summit video call",
-     "source": "FT World",
-     "published": "2026-12-13T20:30Z"
-    },
-    {
-     "title": "UK's Burnham arrives at G20 with AI aims, challenge to Putin - Reuters",
+     "title": "Nvidia invests $24 million in AI infrastructure unit of India's L&T - Reuters",
      "source": "Reuters World",
-     "published": "2026-12-13T20:00Z"
+     "published": "2026-12-14T16:02Z"
+    },
+    {
+     "title": "Explainer: Five questions US lawmakers are likely to ask Lutnick involving Nvidia - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-14T21:20Z"
     }
    ]
   },
   {
-   "key": "City",
+   "key": "Oracle",
    "names": [
-    "CITY"
+    "ORACLE"
    ],
-   "headline": "Man City held in 3-3 thriller by Chelsea, Liverpool draw with Leeds - Reuters",
-   "source": "Reuters Business",
-   "published": "2026-12-13T21:00Z",
+   "headline": "Oracle says it completed OpenAI project early, boosting investor outlook",
+   "source": "FT World",
+   "published": "2026-12-15T04:17Z",
+   "publishers": [
+    "CNBC",
+    "FT",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 5,
+   "front": true,
+   "items": [
+    {
+     "title": "Asia stocks hit 3-week low, Oracle fails to soothe AI worries - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-15T04:17Z"
+    },
+    {
+     "title": "Oracle beats on earnings and guidance as cloud revenue jumps 80%",
+     "source": "CNBC",
+     "published": "2026-12-14T23:51Z"
+    },
+    {
+     "title": "Oracle's contracted backlog falls despite $42 billion in new deals - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-15T00:40Z"
+    },
+    {
+     "title": "Options traders see big moves for Oracle's earnings. Here are the trades",
+     "source": "CNBC",
+     "published": "2026-12-14T19:34Z"
+    },
+    {
+     "title": "Oracle says it completed OpenAI project early, boosting investor outlook",
+     "source": "FT World",
+     "published": "2026-12-14T23:34Z"
+    }
+   ]
+  },
+  {
+   "key": "Putin–G20",
+   "names": [
+    "PUTIN",
+    "G20"
+   ],
+   "headline": "A defiant Putin at the G20",
+   "source": "FT World",
+   "published": "2026-12-15T05:00Z",
    "publishers": [
     "AP",
     "FT",
@@ -390,73 +412,29 @@
    "front": true,
    "items": [
     {
-     "title": "Hip-hop infuses every class at one of New York City’s newest public high schools - AP News",
-     "source": "AP Business",
-     "published": "2026-12-12T16:21Z"
-    },
-    {
-     "title": "Catholic faithful converge on Mexico City to honor the Virgin of Guadalupe - AP News",
-     "source": "AP Business",
-     "published": "2026-12-12T19:55Z"
-    },
-    {
-     "title": "Tunnel vision: Life on New York City’s subways in photos - AP News",
-     "source": "AP Business",
-     "published": "2026-12-12T16:59Z"
-    },
-    {
-     "title": "Man City held in 3-3 thriller by Chelsea, Liverpool draw with Leeds - Reuters",
+     "title": "Gold, golf and a grilling for Putin: Takeaways from Trump's G20 summit in Florida - Reuters",
      "source": "Reuters Business",
-     "published": "2026-12-12T20:43Z"
+     "published": "2026-12-15T02:01Z"
     },
     {
-     "title": "Burnham says he probably met Man United more than Man City",
+     "title": "Putin says Russia is ready to work with Ukraine, US and Europe on peace settlement - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-14T19:26Z"
+    },
+    {
+     "title": "Putin tells the G20 that Russia is open to peace with Ukraine, but European leaders hit back hard - AP News",
+     "source": "AP Business",
+     "published": "2026-12-14T22:27Z"
+    },
+    {
+     "title": "A defiant Putin at the G20",
      "source": "FT World",
-     "published": "2026-12-13T21:00Z"
-    }
-   ]
-  },
-  {
-   "key": "Man",
-   "names": [
-    "MAN"
-   ],
-   "headline": "Man City held in 3-3 thriller by Chelsea, Liverpool draw with Leeds - Reuters",
-   "source": "Reuters Business",
-   "published": "2026-12-14T00:54Z",
-   "publishers": [
-    "AP",
-    "FT",
-    "Reuters"
-   ],
-   "n_publishers": 3,
-   "n_headlines": 5,
-   "front": true,
-   "items": [
-    {
-     "title": "Lee Majors, star of ‘The Six Million Dollar Man’ and ‘The Fall Guy,’ dies at 87 - AP News",
-     "source": "AP Business",
-     "published": "2026-12-13T19:37Z"
+     "published": "2026-12-15T05:00Z"
     },
     {
-     "title": "Man killed, suspect flees after shooting at Indiana shopping mall prompts university lockdown - AP News",
-     "source": "AP Business",
-     "published": "2026-12-14T00:54Z"
-    },
-    {
-     "title": "Lee Majors, star of TV's 'Six Million Dollar Man' and 'Fall Guy,' dies at 87 - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-13T17:48Z"
-    },
-    {
-     "title": "Man City held in 3-3 thriller by Chelsea, Liverpool draw with Leeds - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-12T20:43Z"
-    },
-    {
-     "title": "Burnham says he probably met Man United more than Man City",
+     "title": "Putin’s appearance at G20 overshadows Trump’s Miami summit",
      "source": "FT World",
-     "published": "2026-12-13T21:00Z"
+     "published": "2026-12-15T03:20Z"
     }
    ]
   }
@@ -464,7 +442,7 @@
  "path": "ai",
  "attempts": [
   {
-   "pool": 300,
+   "pool": 100,
    "max_tokens": 3000,
    "result": "ok",
    "kept": 8
