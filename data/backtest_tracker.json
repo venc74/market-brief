@@ -12394,8 +12394,8 @@
   "base_days": 24,
   "runup_pct": 32.798654441065445,
   "tight": 0.902805801792028,
-  "window_sessions": 1,
-  "valid_through": "2026-12-15",
+  "window_sessions": 2,
+  "valid_through": "2026-12-16",
   "resolution_date": null,
   "discovered_date": null,
   "spy_return_pct": null,
@@ -12427,6 +12427,10 @@
    {
     "date": "2026-12-15",
     "buy_stop": 191.56
+   },
+   {
+    "date": "2026-12-16",
+    "buy_stop": 191.56
    }
   ],
   "hy_oas": {
@@ -12442,7 +12446,9 @@
    ],
    "calendar": true
   },
-  "pre_reaction_checked": "2026-12-15"
+  "pre_reaction_checked": "2026-12-15",
+  "r_method": "floor_adr",
+  "buy_stop_today": 191.56
  },
  "YUM_2026-12-15_gwh": {
   "method": "v2",
@@ -12450,7 +12456,7 @@
   "ticker": "YUM",
   "entry_date": "2026-12-15",
   "signal_date": "2026-12-14",
-  "status": "pending",
+  "status": "open",
   "regime": "Defensive",
   "regime_rule": "2026-11-18",
   "glb_type": "momentum",
@@ -12461,28 +12467,28 @@
   "band_hold_pct": 71.4,
   "resolution_date": null,
   "discovered_date": null,
-  "spy_return_pct": null,
+  "spy_return_pct": 0.0,
   "spy_return_pct_exec": null,
-  "alpha_pct": null,
+  "alpha_pct": 0.0,
   "alpha_pct_exec": null,
   "breakout_volume_ratio": 1.17,
-  "fill_date": null,
-  "fill_price": null,
+  "fill_date": "2026-12-14",
+  "fill_price": 170.5,
   "fill_exec_date": null,
   "fill_exec_price": null,
-  "line_used": null,
+  "line_used": 170.14,
   "split_scale": null,
   "exit_date": null,
   "exit_price": null,
   "exit_exec_date": null,
   "exit_exec_price": null,
-  "return_pct": null,
+  "return_pct": 0.0,
   "return_pct_exec": null,
-  "current_return_pct": null,
-  "last_close": null,
-  "last_close_date": null,
-  "dist_to_line_pct": null,
-  "hold_sessions": null,
+  "current_return_pct": 0.0,
+  "last_close": 170.5,
+  "last_close_date": "2026-12-14",
+  "dist_to_line_pct": 0.21,
+  "hold_sessions": 0,
   "how": null,
   "hy_oas": {
    "value": 3.8,
@@ -12499,6 +12505,13 @@
   },
   "event_checked": "2026-12-15",
   "pre_reaction_checked": "2026-12-15",
-  "earnings_gap_checked": "2026-12-15"
+  "earnings_gap_checked": "2026-12-15",
+  "entry_price": 170.5,
+  "beta": 0.2,
+  "fill_regime": "Defensive",
+  "fill_event_day": {
+   "events": [],
+   "calendar": true
+  }
  }
 }
