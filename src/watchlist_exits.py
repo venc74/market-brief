@@ -59,12 +59,20 @@ def prior_watchlist(today_iso: str, data_dir=None) -> tuple[str | None, list[dic
     return None, []
 
 
-def radar_days(tickers: list[str], today_iso: str, data_dir=None, max_back: int = 120) -> dict[str, int]:
+def radar_days(tickers: list[str], today_iso: str, data_dir=None, max_back: int = 120, today_session: str | None = None) -> dict[str, int]:
     """
     30.10.2026 (разходката, т. 9–10): „от колко дни е на радара“ — за всеки тикър поредните брифове (днешният е 1), в които е бил в Action или Watchlist
     (картите, buy-stop и компактните редове — целият CANSLIM раздел). Брифовете са по сесии (уикенд / празник няма бриф), затова „дни“ = поредни брифове.
     Брои назад от най-новия записан бриф преди today_iso, докато тикърът липсва; нечетим бриф се прескача (не прекъсва поредицата). Провал → {} (graceful).
     """
+    # 17.12.2026 (пакет 17.12, А4): „Дни“ = различните СЕСИИ на данните в поредицата (thermometer.brief_data_date), не брифовете: на 16.12 Yahoo не обнови бара за 15.12 —
+    # брифът е от същата сесия (14.12) като брифа от 15.12 и броячът не мърда. today_session — сесията на днешните данни (bar_freshness при застоял бар), иначе последната преди днес.
+    from src import thermometer as _th, sessions as _ss
+    try:
+        t_sess = today_session or _ss.prev_session(today_iso).isoformat()
+    except Exception:
+        t_sess = today_iso
+    seen = {t: {t_sess} for t in tickers or [] if t}
     out = {t: 1 for t in tickers or [] if t}
     try:
         alive = set(out)
@@ -80,9 +88,11 @@ def radar_days(tickers: list[str], today_iso: str, data_dir=None, max_back: int 
             if not isinstance(snap, dict):
                 continue
             there = {c.get("ticker") for c in (snap.get("action") or []) + (snap.get("watchlist") or []) if isinstance(c, dict)}
+            s_sess = _th.brief_data_date(snap, None, p.stem) or p.stem
             for t in list(alive):
                 if t in there:
-                    out[t] += 1
+                    seen[t].add(s_sess)
+                    out[t] = len(seen[t])
                 else:
                     alive.discard(t)
     except Exception as e:

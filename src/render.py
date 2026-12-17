@@ -866,7 +866,7 @@ def novelty_tile(screener: str, c: dict, name_map: dict | None = None) -> dict:
     return t
 
 
-def novelty_row(screener: str, c: dict, today: str, name_map: dict | None = None) -> dict:
+def novelty_row(screener: str, c: dict, today: str, name_map: dict | None = None, data_session: str | None = None) -> dict:
     """Компактният ред „Още валидни“: тикър · име · предложен ДД.ММ · валиден до · разстояние до входа."""
     from src import sessions
     nv = c.get("novelty") or {}
@@ -879,6 +879,8 @@ def novelty_row(screener: str, c: dict, today: str, name_map: dict | None = None
         vt = today                                                               # входът е за една сесия; новият ден е нов ден в прозореца
     elif screener.startswith("glb") and c.get("sessions") and c.get("max_sessions"):
         d = __import__("datetime").date.fromisoformat(today)
+        if data_session:                                                         # 17.12.2026 (пакет 17.12, А4): броенето „sessions“ е до последния бар — котвата е сесията СЛЕД него
+            d = sessions.next_session(data_session)                              # (обикновен ден — днес; 16.12 със застоял бар 14.12 — 15.12, „валиден до“ не мърда)
         for _ in range(max(0, int(c["max_sessions"]) - int(c["sessions"]))):
             d = sessions.next_session(d)
         vt = d.isoformat()
@@ -1003,6 +1005,11 @@ def novelty_ctx(brief: dict) -> dict | None:
         return None
     from src import novelty
     today = str(brief.get("date") or "")[:10]
+    try:
+        from src import thermometer as _th
+        data_session = _th.brief_data_date(brief, None, today) if today else None   # 17.12.2026 (А4): сесията на данните (застоял бар → bar_freshness.data_from)
+    except Exception:
+        data_session = None
     cards = {"canslim": list(brief.get("action") or []) + list(brief.get("watchlist") or []), "qm": brief.get("qm_breakout") or [],
              "glb_classic": [c for c in brief.get("glb_candidates") or [] if not (c.get("glb_type") or "").lower().startswith("mom")],
              "glb_momentum": [c for c in brief.get("glb_candidates") or [] if (c.get("glb_type") or "").lower().startswith("mom")],
@@ -1014,7 +1021,7 @@ def novelty_ctx(brief: dict) -> dict | None:
         nm = brief.get("names") or {}                                                                # 10.12.2026 (В1): името и за картите без company
         out[s] = {"label": novelty.LABELS[s], "tiles": [{**novelty_tile(s, by[t], nm), "cash": cash_block(brief)} for t in n.get("new") or [] if t in by],
                   "market_gap": (market_gap_day(brief) or {}).get("text"),                       # 23.11.2026 (т. 4): новите сигнали от ден на пазарен гап
-                  "old": [novelty_row(s, by[t], today, nm) for t in n.get("old") or [] if t in by], "dropped": n.get("dropped") or [],
+                  "old": [novelty_row(s, by[t], today, nm, data_session) for t in n.get("old") or [] if t in by], "dropped": n.get("dropped") or [],
                   "dropped_why": dropped_reasons(s, n.get("dropped") or [], brief)}                # 04.12.2026 (А5): с причината
     return out
 

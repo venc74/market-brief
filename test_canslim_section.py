@@ -77,7 +77,7 @@ assert days == {"ZBRA": 4, "HUM": 4, "WSM": 2, "EXPD": 4, "NEW": 1}, days
 (config.DATA_DIR / "2026-10-15.json").write_text("{не е json", encoding="utf-8")                                    # СИНТЕТИЧНО: нечетим бриф — прескача се
 with q():
     assert watchlist_exits.radar_days(["ZBRA"], "2026-10-19") == {"ZBRA": 3}
-assert "watchlist_exits.radar_days([c[\"ticker\"] for c in action + watchlist], today)" in src and 'c["radar_days"] = _days[c["ticker"]]' in src
+assert "watchlist_exits.radar_days([c[\"ticker\"] for c in action + watchlist], today," in src and "today_session=" in src and 'c["radar_days"] = _days[c["ticker"]]' in src
 print("  ✓ ZBRA, HUM, EXPD — 4 (14, 15, 16 и днес), WSM — 2 (от 16.10), нов — 1; нечетим бриф се прескача; main записва radar_days на картите")
 
 print()

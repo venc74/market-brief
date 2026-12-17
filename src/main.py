@@ -702,7 +702,9 @@ def run() -> dict:
         watchlist_exits.mark_positions(wl_exits, backtest.book_records(backtest.CATEGORY_BUYSTOP) + backtest.book_records(backtest.CATEGORY_ACTION), today)
     print(f"      Излязоха от Watchlist ({wl_exits.get('from', 'няма предишен бриф')}): {[r['ticker'] for r in wl_exits.get('rows', [])]}")
     # 30.10.2026 (разходката, т. 9–10): „от колко дни е на радара“ — поредните брифове в Action / Watchlist (за реда в „На радара“; само показване)
-    _days = watchlist_exits.radar_days([c["ticker"] for c in action + watchlist], today)
+    _bf = dict(bar_freshness.LAST_DIAG) if config.ENABLE_BAR_FRESHNESS else {}          # 17.12.2026 (пакет 17.12, А4): застоял бар → сесията на данните
+    _days = watchlist_exits.radar_days([c["ticker"] for c in action + watchlist], today,
+                                       today_session=(_bf.get("data_from") if _bf.get("ok") is False else None))
     for c in action + watchlist:
         if c["ticker"] in _days:
             c["radar_days"] = _days[c["ticker"]]
@@ -1078,7 +1080,12 @@ def run() -> dict:
     # Здравен монитор (втори преглед, 10.10.2026): очакваните артефакти — OI снимка, предишен бриф, книги, GLB състояние, дневни кешове
     def _health():
         if config.ENABLE_BAR_FRESHNESS and screener.LAST_BAR_DATES:       # 16.10.2026: делът на универса със стар бар + засегнатите карти
-            bar_freshness.universe(screener.LAST_BAR_DATES, [c.get("ticker") for grp in (action, watchlist, qm_cards, glb_candidates) for c in (grp or [])], dt.date.fromisoformat(today))
+            bar_freshness.universe(screener.LAST_BAR_DATES, {                    # 17.12.2026 (пакет 17.12, А4): засегнатите карти по секции — всички
+                "CANSLIM": [c.get("ticker") for c in (action or []) + (watchlist or [])], "Kullamägi": [c.get("ticker") for c in qm_cards or []],
+                "GLB": [c.get("ticker") for c in glb_candidates or []], "EP": [r.get("ticker") for r in (qm_ep_out or {}).get("rows") or []],
+                "наблюдаваните": [r.get("ticker") for r in watch_rows or []],
+                "книгите (отворени)": [r.get("ticker") for r in (backtest.book_records(None, statuses=("open", "trailing", "pending")) if config.ENABLE_BACKTEST else [])]},
+                dt.date.fromisoformat(today))
         health = health_monitor.check(today, resolution=backtest.LAST_RESOLUTION, glb_status=glb_screener.LAST_STATUS if config.ENABLE_GLB_SCREENER else None,
                                       freshness=dict(bar_freshness.LAST_DIAG) if config.ENABLE_BAR_FRESHNESS else None)
         print(f"[health] {len(health)} проблема" + (": " + " | ".join(h["check"] for h in health) if health else " — всичко очаквано е налице"))

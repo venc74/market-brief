@@ -110,9 +110,19 @@ def universe(last_dates: dict[str, str | None], card_tickers=(), today=None) -> 
     exp = LAST_DIAG.get("expected") or expected_session(today or dt.date.today())
     have = {t: d for t, d in (last_dates or {}).items() if d}
     stale = {t: d for t, d in have.items() if d < exp}
-    cards = [t for t in dict.fromkeys(card_tickers or ()) if t in stale]
+    # 17.12.2026 (пакет 17.12, А4): card_tickers — и {секция: [тикъри]} (всички засегнати секции: CANSLIM, Kullamägi, GLB, EP, наблюдаваните, книгите); списък — както досега
+    by_sec = {}
+    if isinstance(card_tickers, dict):
+        for sec, ts in card_tickers.items():
+            hit = [t for t in dict.fromkeys(ts or ()) if t in stale]
+            if hit:
+                by_sec[sec] = hit
+        flat = [t for ts in card_tickers.values() for t in (ts or ())]
+    else:
+        flat = list(card_tickers or ())
+    cards = [t for t in dict.fromkeys(flat) if t in stale]
     out = {"expected": exp, "n": len(have), "stale": len(stale), "share": round(len(stale) / len(have), 4) if have else 0.0,
-           "by_date": dict(collections.Counter(stale.values()).most_common(3)), "stale_cards": cards}
+           "by_date": dict(collections.Counter(stale.values()).most_common(3)), "stale_cards": cards, **({"stale_by_section": by_sec} if by_sec else {})}
     LAST_DIAG["universe"] = out
     return out
 
@@ -124,6 +134,8 @@ def message(diag: dict | None) -> str | None:
         return None
     u = d.get("universe") or {}
     cards = f" Засегнати карти: {', '.join(u['stale_cards'])}." if u.get("stale_cards") else ""
+    if u.get("stale_by_section"):                                               # 17.12.2026 (А4): по секции
+        cards = " Засегнати карти: " + "; ".join(f"{sec} — {', '.join(ts)}" for sec, ts in u["stale_by_section"].items()) + "."
     if d.get("ok") is False:
         waited = f"; изчакано {d.get('waited_sec', 0) // 60} мин" if d.get("attempts", 1) > 1 else ""
         return (f"дневните данни са от {_dm(d.get('data_from'))} (Yahoo не е обновил сесията {_dm(d.get('expected'))}{waited}) — скрийнърът, картите и термометърът са с данните "
