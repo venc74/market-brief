@@ -2032,7 +2032,7 @@
    компактна таблица (без „Отворени и чакащи“ и „Последно затворени“); доходността — само exec. Старата книга (по close) — един ред + сгънати записи, докато има отворени. ── #}
 {% macro gw_head(gw) %}{{ gw.records }} записа{% if gw.tickers is defined and gw.tickers != gw.records %} / {{ gw.tickers }} тикъра{% endif %}{% if gw.cash_fills %} (+ {{ gw.cash_fills.n }} с вход в режим Cash — отделно){% endif %}{% if gw.days is defined and gw.days %} · {{ gw.days }} {{ "ден" if gw.days == 1 else "дни" }}{% endif %}
   · затворени {{ gw.line_exit + gw.expired }}{% if gw.closed_group and gw.closed_group.avg_return_pct_exec is not none %} ({{ "%+.1f"|format(gw.closed_group.avg_return_pct_exec) }}%{% if gw.closed_group.n_exec < gw.closed_group.n %}, {{ gw.closed_group.n - gw.closed_group.n_exec }} чака изхода на отварянето{% endif %}){% endif %}
-  · отворени {{ gw.open }}{% if gw.open_group and gw.open_group.avg_return_pct_exec is not none %} ({{ "%+.1f"|format(gw.open_group.avg_return_pct_exec) }}%){% endif %}{% if gw.pending %} · чакат първата цена {{ gw.pending }}{% endif %}{% endmacro %}
+  · отворени {{ gw.open }}{% if gw.open_group and gw.open_group.avg_return_pct_exec is not none %} ({{ "%+.1f"|format(gw.open_group.avg_return_pct_exec) }}%){% endif %}{% if gw.pending %} · чакат първата цена {{ gw.pending }}{% endif %}{% if gw.awaiting %} · {% for a in gw.awaiting %}{{ a.ticker }} — вход {{ a.entry_date[8:10] }}.{{ a.entry_date[5:7] }}, чака данни{{ ", " if not loop.last else "" }}{% endfor %} (извън броя){% endif %}{% endmacro %}
 {% macro gw_section(gw, title, rep, book_key) %}
 <section>
   <h2>{{ title }} · книга (измерване, не препоръка)</h2>

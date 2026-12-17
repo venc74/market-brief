@@ -105,6 +105,27 @@ def wait_for_fresh(today, fetch=None, sleep=time.sleep, clock=time.monotonic) ->
     return dict(LAST_DIAG)
 
 
+def missed_sessions(prev_brief: dict | None, today_iso: str, today_session: str | None = None) -> list[str]:
+    """
+    17.12.2026 (пакет 17.12, А6): сесиите, които предишният бриф НЯМАШЕ (застоял бар) и днешният вижда за пръв път — строго между сесията на данните на предишния бриф
+    (thermometer.brief_data_date) и днешната (today_session, иначе последната сесия преди днес). 17.12: предишният (16.12) — 14.12, днешната — 16.12 → ["2026-12-15"];
+    обикновен ден → []. Чиста функция; грешка → [].
+    """
+    try:
+        from src import thermometer as _th, sessions as _ss
+        if not prev_brief:
+            return []
+        pd_ = _th.brief_data_date(prev_brief, None, str(prev_brief.get("date") or "")[:10])
+        td = today_session or _ss.prev_session(today_iso).isoformat()
+        out, d = [], _ss.next_session(pd_)
+        while d.isoformat() < td:
+            out.append(d.isoformat())
+            d = _ss.next_session(d)
+        return out
+    except Exception:
+        return []
+
+
 def universe(last_dates: dict[str, str | None], card_tickers=(), today=None) -> dict:
     """След скрийнъра: {n, stale, share, by_date, stale_cards} — тикърите от универса с последен бар отпреди очакваната сесия; записва се в LAST_DIAG["universe"]."""
     exp = LAST_DIAG.get("expected") or expected_session(today or dt.date.today())

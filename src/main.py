@@ -518,6 +518,13 @@ def run() -> dict:
     steps.step("bar_freshness", lambda: bar_freshness.wait_for_fresh(dt.date.fromisoformat(today)), enabled=config.ENABLE_BAR_FRESHNESS,
                label="Проверката за свеж дневен бар", consequence="ако Yahoo не е обновил последната сесия, картите може да са върху стария бар без предупреждение")
 
+    # 17.12.2026 (пакет 17.12, А6): сесиите, които предишният бриф нямаше (застоял бар) — distribution days, макрото и книгите по Уиш ги описват / наваксват
+    _bf_m = dict(bar_freshness.LAST_DIAG) if config.ENABLE_BAR_FRESHNESS else {}
+    missed_sessions = bar_freshness.missed_sessions(data_rhythm.previous_brief(today) or {}, today, _bf_m.get("data_from") if _bf_m.get("ok") is False else None)
+    entry_timing.MISSED_SESSIONS = list(missed_sessions)
+    if missed_sessions:
+        print(f"      Пропуснати сесии (предишният бриф нямаше бара): {missed_sessions}")
+
     print("[1/7] Слой 1: макро контекст…")
     macro = collect_macro_layer()
 
@@ -661,7 +668,7 @@ def run() -> dict:
                         enabled=config.ENABLE_CRYPTO_SECTION, label="Крипто секцията", consequence="крипто новините и цените на COIN / HOOD липсват днес",
                         failed_if=lambda v: (v.get("reason") or "не се изпълни") if not v.get("ok") else None)
     # 06.11.2026 (пакет 05–06.11, т. 8): дневната промяна на 11-те сектора, SPY, RSP, Russell и Nasdaq и спадът от 52-седмичния връх — за разказа и проверката на думите му
-    market_day = steps.step("market_day", lambda: sector_layer.market_day(sector_board), fallback={}, label="Денят на пазара за макро разказа",
+    market_day = steps.step("market_day", lambda: sector_layer.market_day(sector_board, missed=missed_sessions), fallback={}, label="Денят на пазара за макро разказа",
                             consequence="разказът е без дневните промени и спада от върха; думите „корекция“ и „мечи пазар“ се проверяват само срещу процента в изречението")
     news_terms_fixed = ai_brief.check_news_why_terms(news, market_day)         # 06.11.2026 (т. 8): „защо“ на новините — преди разказа, който ги чете
     # 20.11.2026 (пакет 20.11, т. 1): AI текстът излиза — макрото е шаблон от кода (SPY / QQQ, секторите, VIX, 10Y); ENABLE_AI_MACRO=1 връща AI разказа
@@ -736,6 +743,9 @@ def run() -> dict:
         glb_screener.LAST_STATUS = {"ok": False, "error": f"{type(e).__name__}: {e}"}      # С3: банер + ред в секцията вместо тишина
         return [], [], []
     _gs = lambda: glb_screener.LAST_STATUS or {}
+    glb_screener.CATCHUP_SESSIONS = list(missed_sessions)                    # 17.12.2026 (пакет 17.12, А6): пропуснатите сесии — пробивите им влизат в книгите
+    if glb_screener.CATCHUP_SESSIONS:
+        print(f"      GLB по Уиш — наваксване на пропуснатите сесии: {glb_screener.CATCHUP_SESSIONS}")
     glb_candidates, glb_wish_signals, glb_wish_high_signals = steps.step(
         "glb", lambda: (glb_screener.screen(), list(glb_screener.LAST_WISH_SIGNALS), list(glb_screener.LAST_WISH_HIGH_SIGNALS)), fallback=([], glb_wish_signals, glb_wish_high_signals),
                                                   enabled=config.ENABLE_GLB_SCREENER, on_fail=_glb_failed, label="GLB скрийнърът",

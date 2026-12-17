@@ -89,6 +89,13 @@ def lines(day: dict | None, board: dict | None, macro: dict | None, today: str |
                                                                                      + (f" · съкратена сесия до {ec} Ню Йорк" if ec else ""), False]])
         except ValueError:
             pass
+    for m in (day or {}).get("missed") or []:                                  # 17.12.2026 (пакет 17.12, А6): пропуснатата сесия — 17.12 казваше само „Вчера (16.12)“
+        try:
+            md = dt.date.fromisoformat(m["date"])
+            ix = " · ".join(f"{k} {_n(v, '+.2f')}%" for k, v in (m.get("indexes") or {}).items() if k in ("SPY", "QQQ"))
+            out.append([["Пропусната сесия", True], [f" ({_dm(m['date'])}, {_WD[md.weekday()]} — предишният бриф нямаше бара)" + (f": {ix}" if ix else ""), False]])
+        except Exception:
+            pass
     idx = (day or {}).get("indexes") or {}
     for name in ("SPY", "QQQ"):
         x = idx.get(name) or {}

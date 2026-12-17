@@ -400,7 +400,7 @@ def sector_board(download=None, universe_sector: dict | None = None, trend: dict
             "top_sub": subsectors[:config.SECTOR_BOARD_SUB_TOP], "bottom_sub": subsectors[-config.SECTOR_BOARD_SUB_BOTTOM:][::-1] if len(subsectors) > config.SECTOR_BOARD_SUB_TOP else []}
 
 
-def market_day(board: dict | None, download=None) -> dict:
+def market_day(board: dict | None, download=None, missed: list | None = None) -> dict:
     """
     06.11.2026 (пакет 05–06.11, т. 8): денят на пазара от кода — за макро разказа и за проверката на думите му: {"as_of", "indexes": {SPY, RSP, IWM, QQQ: {"chg_1d_pct", "from_high_pct"}}, "sectors": [{etf, sector,
     chg_1d_pct}], "down", "total", "selloff"}. Секторите — от картата (без второ теглене); индексите — 1 година затваряния (спад от 52-седмичния връх). Реално, 05.11: SPY −4.41%, RSP −2.89%, IWM −4.59%, 11 от 11 сектора
@@ -419,6 +419,13 @@ def market_day(board: dict | None, download=None) -> dict:
             if c is None or len(c) < 2:
                 continue
             out["indexes"][s] = {"chg_1d_pct": round((float(c.iloc[-1]) / float(c.iloc[-2]) - 1) * 100, 2), "from_high_pct": round((float(c.iloc[-1]) / float(c.max()) - 1) * 100, 2)}
+            for m in missed or []:                                              # 17.12.2026 (пакет 17.12, А6): пропуснатата сесия (брифът след нея нямаше бара)
+                ix = [i for i, x in enumerate(c.index) if x.date().isoformat() == m]
+                if ix and ix[0] >= 1:
+                    row = next((x for x in out.setdefault("missed", []) if x["date"] == m), None) or {"date": m, "indexes": {}}
+                    if row not in out["missed"]:
+                        out["missed"].append(row)
+                    row["indexes"][s] = round((float(c.iloc[ix[0]]) / float(c.iloc[ix[0] - 1]) - 1) * 100, 2)
         out["as_of"] = out["as_of"] or data.index[-1].date().isoformat()
     except Exception as e:
         print(f"[sector] денят на пазара: индексите не се изтеглиха: {type(e).__name__}: {e}")

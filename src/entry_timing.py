@@ -145,7 +145,7 @@ def _count_distribution_days(sym: str, lookback: int) -> int | None:
     pct_chg = close.pct_change() * 100
     is_dd = (pct_chg <= -config.DISTRIBUTION_DAYS_MIN_DECLINE_PCT) & (volume > volume.shift(1))
     try:
-        LAST_DD[sym] = dd_window(close, volume, lookback)                       # 10.12.2026 (пакет 10.12, В2): кои дни влязоха / излязоха
+        LAST_DD[sym] = dd_window(close, volume, lookback, missed=MISSED_SESSIONS)     # 10.12.2026 (пакет 10.12, В2): кои дни влязоха / излязоха; 17.12 (А6): и пропуснатите
     except Exception:
         LAST_DD.pop(sym, None)
     return int(is_dd.iloc[-lookback:].sum())
@@ -154,7 +154,10 @@ def _count_distribution_days(sym: str, lookback: int) -> int | None:
 LAST_DD: dict[str, dict] = {}
 
 
-def dd_window(close, volume, lookback: int) -> dict:
+MISSED_SESSIONS: list[str] = []       # 17.12.2026 (пакет 17.12, А6): сесиите, които предишният бриф нямаше (застоял бар) — main ги задава (bar_freshness.missed_sessions)
+
+
+def dd_window(close, volume, lookback: int, missed: list | None = None) -> dict:
     """
     10.12.2026 (пакет 10.12, В2): distribution days в прозореца и промяната с последната сесия — {"count", "dates", "last": {"date", "pct", "vol_up", "dd"}, "dropped": дата | None}.
     04.12: SPY −1.50% при обем 54.1 млн. > 36.8 млн. — distribution day, но същия ден 29.10 (също такъв) излезе от 25-те сесии → броят остана 9. Чиста функция.
@@ -165,9 +168,15 @@ def dd_window(close, volume, lookback: int) -> dict:
     win = dd.iloc[-lookback:]
     d = lambda ts: ts.date().isoformat() if hasattr(ts, "date") else str(ts)[:10]
     out_ts = dd.index[-lookback - 1] if len(dd) > lookback else None
-    return {"count": int(win.sum()), "dates": [d(x) for x in win[win].index],
-            "last": {"date": d(dd.index[-1]), "pct": round(float(pct.iloc[-1]), 2), "vol_up": bool(up.iloc[-1]), "dd": bool(dd.iloc[-1])},
-            "dropped": d(out_ts) if out_ts is not None and bool(dd.loc[out_ts]) else None}
+    out = {"count": int(win.sum()), "dates": [d(x) for x in win[win].index],
+           "last": {"date": d(dd.index[-1]), "pct": round(float(pct.iloc[-1]), 2), "vol_up": bool(up.iloc[-1]), "dd": bool(dd.iloc[-1])},
+           "dropped": d(out_ts) if out_ts is not None and bool(dd.loc[out_ts]) else None}
+    # 17.12.2026 (пакет 17.12, А6): пропуснатите сесии (17.12: 15.12 — брифът от 16.12 нямаше бара) — и техният +1 / −1; без тях 9/9 на 17.12 нямаше ред кой ден го добави
+    ms = [i for i, x in enumerate(dd.index) if d(x) in set(missed or ())]
+    if ms:
+        out["missed"] = [{"date": d(dd.index[i]), "pct": round(float(pct.iloc[i]), 2), "vol_up": bool(up.iloc[i]), "dd": bool(dd.iloc[i]),
+                          "dropped": (d(dd.index[i - lookback]) if i - lookback >= 0 and bool(dd.iloc[i - lookback]) else None)} for i in ms]
+    return out
 
 
 def dd_change_text(changes: dict) -> str:
@@ -188,10 +197,19 @@ def dd_change_text(changes: dict) -> str:
             bits.append(f"{last['pct']:+.2f}%, но обемът е под предходния — не е distribution day")
         if gone:
             bits.append(f"−1 ({_dm(gone)} излезе от {config.DISTRIBUTION_DAYS_LOOKBACK}-те сесии)")
-        if not bits:
+        pre = ""
+        for m in w.get("missed") or []:                                        # 17.12.2026 (А6): пропуснатата сесия — преди последната
+            mb = ([f"+1 ({m['pct']:+.2f}% при по-висок обем)"] if m["dd"] else
+                  [f"{m['pct']:+.2f}%, но обемът е под предходния — не е distribution day"] if m["pct"] <= -config.DISTRIBUTION_DAYS_MIN_DECLINE_PCT else ["няма distribution day"])
+            if m.get("dropped"):
+                mb.append(f"−1 ({_dm(m['dropped'])} излезе от {config.DISTRIBUTION_DAYS_LOOKBACK}-те сесии)")
+            pre += f"{_dm(m['date'])} (пропусната сесия — брифът след нея нямаше бара): " + " и ".join(mb) + "; "
+        if not bits and not pre:
             continue
+        if not bits:
+            bits.append("без промяна")
         net = int(last["dd"]) - int(bool(gone))
-        txt = f"{_dm(last['date'])}: " + " и ".join(bits) + (" — броят не се мени" if last["dd"] and gone else "")
+        txt = pre + f"{_dm(last['date'])}: " + " и ".join(bits) + (" — броят не се мени" if last["dd"] and gone else "")
         lines.setdefault((txt, net), []).append(sym)
     return " · ".join(f"{' и '.join(syms)} {txt}" for (txt, _), syms in lines.items())
 

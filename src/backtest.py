@@ -802,19 +802,73 @@ def _ingest_glb_wish_list(tracker: dict, entry_date: str, signals: list[dict], r
         num = lambda k: isinstance(c.get(k), (int, float)) and not isinstance(c.get(k), bool) and c[k] > 0
         if not (ticker and c.get("signal_date") and num("line") and num("close") and c["close"] > c["line"]):
             continue
-        key = f"{ticker}_{entry_date}{suffix}"
-        if key in tracker or _is_continuation(tracker, ticker, entry_date, category) or _spinoff_skip(ticker, entry_date, category):
+        ed = c.get("catchup_entry_date") or entry_date                            # 17.12.2026 (А6): пробив на пропусната сесия — входът е на следващата сесия след него
+        key = f"{ticker}_{ed}{suffix}"
+        if key in tracker or _is_continuation(tracker, ticker, ed, category) or _spinoff_skip(ticker, ed, category):
             continue
-        if _earnings_skip(c, ticker, entry_date, category):                          # 19.11.2026 (пакет 19.11, т. 5): отчет до 5 работни дни — без нов вход
+        if same_signal_record(tracker, ticker, c["signal_date"], category):          # 17.12.2026 (пакет 17.12, А6): застоял ден повтаря вчерашния сигнал — не е нов пробив
             continue
-        rec = {"method": "v2", "category": category, "ticker": ticker, "entry_date": entry_date, "signal_date": c["signal_date"], "status": "pending", "regime": regime, **regime_rule_tag(entry_date),
+        if _earnings_skip(c, ticker, ed, category):                          # 19.11.2026 (пакет 19.11, т. 5): отчет до 5 работни дни — без нов вход
+            continue
+        rec = {"method": "v2", "category": category, "ticker": ticker, "entry_date": ed, "signal_date": c["signal_date"], "status": "pending", "regime": regime, **regime_rule_tag(ed),
                "glb_type": c.get("glb_type"), "line": round(float(c["line"]), 4), "signal_close": round(float(c["close"]), 4), "prior_high_month": c.get("prior_high_month"),
                "months_unpenetrated": c.get("months_unpenetrated"), "band_hold_pct": c.get("band_hold_pct"), "resolution_date": None, "discovered_date": None,
                "spy_return_pct": None, "spy_return_pct_exec": None, "alpha_pct": None, "alpha_pct_exec": None}
         if c.get("breakout_volume_ratio") is not None:                            # 03.11.2026 (т. 15, 5): обемът на пробива; без него (стар snapshot) — попълва се от резолюцията
             rec["breakout_volume_ratio"] = c["breakout_volume_ratio"]
         rec.update({k: None for k in _GW_RESULT_KEYS if k != "status"})
+        if c.get("catchup_entry_date"):
+            rec["catchup"] = {"recorded": entry_date, "note": f"пробив на {c['signal_date'][8:10]}.{c['signal_date'][5:7]} — бар, който брифът от {ed[8:10]}.{ed[5:7]} нямаше (наваксан)"}
         tracker[key] = rec
+
+
+def same_signal_record(tracker: dict, ticker: str, signal_date: str, category: str) -> str | None:
+    """
+    17.12.2026 (пакет 17.12, А6): ключът на вече записан запис за СЪЩИЯ сигнал (тикър, книга, ден на сигнала) или None. На 16.12 (застоял бар — последният 14.12) брифът
+    повтори пробива на YUM от 14.12; в пускането на 17.12 записът от 15.12 вече беше затворен (line_exit 15.12) и снимката от 16.12 стана „YUM · 14.12 · № 2 (първият 14.12) ·
+    чака първата цена“ — брои се в заглавието и в „повторни“. Чиста функция.
+    """
+    sd = str(signal_date or "")[:10]
+    for k, rec in tracker.items():
+        if isinstance(rec, dict) and rec.get("ticker") == ticker and record_category(rec) == category and str(rec.get("signal_date") or "")[:10] == sd and sd:
+            return k
+    return None
+
+
+def drop_same_signal_phantoms(tracker: dict) -> list[str]:
+    """
+    17.12.2026 (пакет 17.12, А6): маха записите в книгите по Уиш, които повтарят по-ранен запис със същия сигнал и още нямат цена (pending, без fill) — фантомите от застоял ден
+    (YUM_2026-12-16_gwh). Запис с цена не се пипа. → махнатите ключове (ред в лога). Мени tracker на място.
+    """
+    out = []
+    groups: dict = {}
+    for k, rec in tracker.items():
+        if isinstance(rec, dict) and record_category(rec) in GW_CATEGORIES and rec.get("signal_date"):
+            groups.setdefault((record_category(rec), rec.get("ticker"), str(rec["signal_date"])[:10]), []).append(k)
+    for keys in groups.values():
+        if len(keys) < 2:
+            continue
+        keys.sort(key=lambda k: (tracker[k].get("entry_date") or "", k))
+        for k in keys[1:]:
+            r = tracker[k]
+            if r.get("status") == "pending" and r.get("fill_date") is None and r.get("fill_exec_price") is None:
+                out.append(k)
+                del tracker[k]
+                print(f"[backtest] махнат фантом: {k} — същият сигнал ({r.get('signal_date')}) като {keys[0]} (застоял ден), без цена")
+    return out
+
+
+def awaiting_data(r: dict, today_iso: str | None = None) -> bool:
+    """
+    17.12.2026 (пакет 17.12, А6): запис по Уиш с вход след последния наличен бар — „вход ДД.ММ — чака данни“, извън броя на отворените и статистиката. На 16.12 (застоял бар)
+    YUM с вход 15.12 беше „отворен“ без цена на входа (бар за 15.12 нямаше). Входът ДНЕС (по отварянето след брифа) — не: това е обичайното „чака първата цена“. Чиста функция.
+    """
+    if record_category(r) not in GW_CATEGORIES:
+        return False
+    if today_iso is None:                                                       # обобщението — белегът от резолюцията (денят на пускането е известен там)
+        return bool(r.get("awaiting_data"))
+    return (str(r.get("entry_date") or "")[:10] < today_iso and r.get("status") == "open" and r.get("fill_exec_price") is None and bool(r.get("entry_date"))
+            and bool(r.get("last_close_date")) and str(r["last_close_date"])[:10] < str(r["entry_date"])[:10])      # без последна цена (стар запис) — не
 
 
 def entry_hy_oas(thermo: dict | None) -> dict | None:
@@ -970,6 +1024,7 @@ def _ingest_new_positions(tracker: dict, today_action: list[dict] | None = None,
         _ingest_glb_wish_list(tracker, today_date, today_glb_wish, today_regime)
     if today_glb_wish_high and today_date:
         _ingest_glb_wish_list(tracker, today_date, today_glb_wish_high, today_regime, CATEGORY_GLB_WISH_HIGH)
+    drop_same_signal_phantoms(tracker)                                  # 17.12.2026 (пакет 17.12, А6): повторен сигнал от застоял ден, без цена — вън
     _stamp_entry_context(tracker, keys_before, today_regime, ctx.get("hy_oas"))       # 03.11.2026 (т. 5): режимът (и за Action) и HY OAS в деня на входа
     for k, day in QM_BACKDATED_KNOWN.items():                     # 04.11.2026 (прегледът): роденият преди самия етикет
         if isinstance(tracker.get(k), dict) and "backdated" not in tracker[k]:
@@ -1281,6 +1336,8 @@ def repeat_marks(records: list[dict]) -> dict:
     out, seen = {}, {}
     for r in sorted((r for r in records if r.get("status") != "invalid_signal" and r.get("ticker")), key=lambda r: (_sig(r), r.get("ticker") or "")):
         t = r["ticker"]
+        if seen.get(t) and seen[t][-1] == _sig(r):                               # 17.12.2026 (А6): същият сигнал (застоял ден) — не е пореден пробив
+            continue
         seen.setdefault(t, []).append(_sig(r))
         if len(seen[t]) > 1:
             out[id(r)] = {"n": len(seen[t]), "first": seen[t][0]}
@@ -1846,6 +1903,10 @@ def _resolve_glb_wish_record(rec: dict, opens, closes, spy_bars, today: dt.date)
         rec["resolution_date"] = res.get("resolution_date")
         if not rec.get("discovered_date"):
             rec["discovered_date"] = today.isoformat()
+    if awaiting_data(rec, today.isoformat()):                                    # 17.12.2026 (пакет 17.12, А6): вход в сесия без бар (застоял ден) — „чака данни“
+        rec["awaiting_data"] = True
+    else:
+        rec.pop("awaiting_data", None)
 
 
 def _gw_needs_horizons(rec: dict, today: dt.date) -> bool:
@@ -2761,6 +2822,8 @@ def get_glb_wish_summary(category: str = CATEGORY_GLB_WISH) -> dict:
         return {}
     tracker = _load_tracker()
     records_all = book_records(category, tracker=tracker)
+    awaiting = [r for r in records_all if awaiting_data(r)]                     # 17.12.2026 (пакет 17.12, А6): вход след последния бар — „чака данни“, извън броя
+    records_all = [r for r in records_all if not awaiting_data(r)]
     records = [r for r in records_all if not is_cash_fill(r)]                  # 11.12.2026 (пакет 11.12, Б1): входовете в Cash (12 в „GLB по Уиш“) — отделна статистика; в списъците остават
     stop = config.GLB_WISH_HIGH_TRACK_FROM if (config.TRACK_GLB_WISH_HIGH and not high) else ""
     reps = repeat_marks(records_all)                                              # 04.12.2026 (Б4)
@@ -2874,6 +2937,7 @@ def get_glb_wish_summary(category: str = CATEGORY_GLB_WISH) -> dict:
         "tickers": len({r.get("ticker") for r in records if r.get("ticker")}),           # 22.10.2026: „N записа / M тикъра“ — повторните входове (MSFT ×2) се виждат до прага за статистика
         "result_tickers": len({r.get("ticker") for r in with_result if r.get("ticker")}),
         "pending": by_status.get("pending", 0), "open": by_status.get("open", 0), "line_exit": by_status.get("line_exit", 0), "expired": by_status.get("expired", 0), "invalid": by_status.get("invalid_signal", 0),
+        "awaiting": [{"ticker": r["ticker"], "entry_date": r["entry_date"]} for r in sorted(awaiting, key=lambda r: (r["entry_date"], r["ticker"]))],     # 17.12.2026 (А6)
         "with_result": len(with_result), "closed_result": len(closed_res), "open_result": len(open_res), "min_entries": min_n, "stats_visible": visible,
         "also_action": sum(1 for r in records if overlaps(r, act)), "also_buystop": sum(1 for r in records if overlaps(r, bst)), "also_qm": sum(1 for r in records if overlaps(r, qmb)),
         "all": stats(with_result), "closed_group": stats(closed_res), "line_exit_group": stats(line_exit), "expired_group": stats(expired), "open_group": stats(open_res),

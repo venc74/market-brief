@@ -152,6 +152,24 @@ def x_from_low52(close: float, low52) -> float | None:
 # ──────────────────────────────────────────────────────────────────────────
 LAST_WISH_SIGNALS: list[dict] = []          # свежите пробиви от последния screen() (main ги подава на книгата); [] при провал
 LAST_WISH_HIGH_SIGNALS: list[dict] = []     # 21.10.2026: същото за книгата "GLB по Уиш" (линия по месечния High)
+# 17.12.2026 (пакет 17.12, А6): пропуснатите сесии — бар, който предишният бриф нямаше (застоял ден); main ги задава преди screen(). Пробив на такава сесия влиза в книгите
+# със своя ден на входа (следващата сесия), иначе се губи: LSCC пробива на 15.12, брифът на 16.12 нямаше бара, а на 17.12 последният цял бар е 16.12.
+CATCHUP_SESSIONS: list[str] = []
+
+
+def catchup_signals(hist, sessions_: list[str], kind: str = "close") -> list[dict]:
+    """17.12.2026 (А6): wish_signal към всяка пропусната сесия d (баровете до d включително) → [{…, "catchup_entry_date": следващата сесия}]. Чиста функция; грешка → []."""
+    from src import sessions as _ss
+    out = []
+    for d in sessions_ or []:
+        try:
+            nxt = _ss.next_session(d).isoformat()
+            w = wish_signal(hist, nxt, kind=kind)
+            if w and w["signal_date"] == str(d)[:10]:
+                out.append({**w, "catchup_entry_date": nxt})
+        except Exception as e:
+            print(f"[glb_screener] наваксване {d}: {type(e).__name__}: {e}")
+    return out
 LAST_STATUS: dict = {}                      # С3 (10.10): {"ok", "error", "universe", "batches", "batches_failed", "with_history", "candidates", "wish_signals"}
 
 
@@ -619,10 +637,12 @@ def screen(universe: list[str] | None = None, batch_size: int = 50, state_path=N
                     w = wish_signal(df, today)                       # книгата "GLB по Уиш": сигналът върху същите цени като картите
                     if w:
                         wish_signals.append({"ticker": sym, **w})
+                    wish_signals.extend({"ticker": sym, **x} for x in catchup_signals(df, CATCHUP_SESSIONS))          # 17.12.2026 (А6)
                 if config.TRACK_GLB_WISH_HIGH:
                     wh = wish_signal(df, today, kind="high")                 # 21.10.2026: книгата "GLB по Уиш" — неговата линия (месечен High), същите цени
                     if wh:
                         wish_high_signals.append({"ticker": sym, **wh})
+                    wish_high_signals.extend({"ticker": sym, **x} for x in catchup_signals(df, CATCHUP_SESSIONS, kind="high"))     # 17.12.2026 (А6)
                 if wish_cards:
                     card = wish_card(sym, df, today)
                     if card:
