@@ -284,7 +284,93 @@ def _berlin(day: dt.date, hm: str) -> str:
     return t.astimezone(ZoneInfo("Europe/Berlin")).strftime("%H:%M")
 
 
-def build(day: dt.date, now_hm: str, rows: list[dict] | None, bls: dict | None = None, bls_error: str | None = None, rows_source: str = "Nasdaq") -> dict:
+def dedupe(rows: list[dict] | None) -> list[dict]:
+    """
+    17.12.2026 (пакет 17.12, Б8): едно събитие — един ред. Nasdaq дава „Retail Sales“ и „Industrial Production“ по два пъти с едно име (16.12: предишно 0.2% с консенсус
+    0.0% и предишно 6.82% без консенсус — второто е г/г). Остава редът с консенсус (иначе първият); предишното на другия — "previous_other" (с другата мярка). Чиста функция.
+    """
+    out, idx = [], {}
+    for r in rows or []:
+        k = (r.get("event"), r.get("time_ny"))
+        if r.get("event") in SPECS:                                                # BLS различава м/м и г/г по реда (AHE ×2) — не се сливат
+            out.append(dict(r))
+            continue
+        if k not in idx:
+            idx[k] = len(out)
+            out.append(dict(r))
+            continue
+        cur = out[idx[k]]
+        keep, other = (cur, r) if (cur.get("consensus") or not r.get("consensus")) else (dict(r), cur)
+        if other.get("previous") and other.get("previous") != keep.get("previous"):
+            keep["previous_other"] = other["previous"]
+        out[idx[k]] = keep
+    return out
+
+
+def period_of(event: str) -> str | None:
+    """Мярката на консенсуса / предишното в календара (config.ECON_EVENT_PERIOD) или None."""
+    return (getattr(config, "ECON_EVENT_PERIOD", {}) or {}).get(event)
+
+
+def fetch_fred(series: list[str], day: dt.date, get=None) -> dict:
+    """{серия: [(дата, стойност)]} от fredgraph.csv (мрежа; всяка серия в try). Провал на серия → липсва в отговора."""
+    import urllib.request
+    out = {}
+    start = (day - dt.timedelta(days=150)).isoformat()
+    for s in dict.fromkeys(series):
+        try:
+            url = config.ECON_FRED_URL.format(series=s, start=start)
+            txt = get(url) if get else urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "market-brief/1.0"}), timeout=20).read().decode()
+            rows = []
+            for ln in txt.strip().splitlines()[1:]:
+                d, _, v = ln.partition(",")
+                try:
+                    rows.append((d.strip(), float(v)))
+                except ValueError:
+                    continue
+            out[s] = rows
+        except Exception as e:
+            print(f"[econ] FRED {s}: {type(e).__name__}: {e}")
+    return out
+
+
+def _expected_obs(period: str, day: dt.date) -> str:
+    if period == "week":
+        return (day - dt.timedelta(days=(day.weekday() - 5) % 7)).isoformat()      # съботата преди изданието (четвъртък 17.12 → 12.12)
+    if period == "this_month":
+        return day.replace(day=1).isoformat()
+    y, m = _prev((day.year, day.month))
+    return dt.date(y, m, 1).isoformat()
+
+
+def fred_value(event: str, fred: dict | None, day: dt.date) -> dict:
+    """FRED → {"actual", "num", "period", "source"} или {"stale": причина}. Наблюдението трябва да е за очаквания период (иначе FRED още не е обновил)."""
+    spec = (config.ECON_FRED_SERIES or {}).get(event)
+    if not spec:
+        return {}
+    sid, per, kind = spec
+    rows = (fred or {}).get(sid)
+    if not rows:
+        return {"stale": f"FRED {sid}: не се изтегли"}
+    exp = _expected_obs(per, day)
+    last_d, last_v = rows[-1]
+    if last_d != exp:
+        return {"stale": f"FRED {sid} още няма {exp[8:10]}.{exp[5:7]} (последно — {last_d[8:10]}.{last_d[5:7]}) — виж заглавията"}
+    plabel = f"седмицата до {exp[8:10]}.{exp[5:7]}" if per == "week" else month_label((int(exp[:4]), int(exp[5:7])))
+    if kind == "k":
+        return {"actual": f"{last_v / 1000:.0f}K", "num": last_v / 1000, "period": plabel, "source": f"FRED {sid}"}
+    if kind == "m_saar":
+        return {"actual": f"{last_v / 1000:.3f}M", "num": last_v / 1000, "period": plabel, "source": f"FRED {sid}"}
+    if kind == "mom":
+        if len(rows) < 2 or not rows[-2][1]:
+            return {"stale": f"FRED {sid}: няма предишния месец"}
+        ch = (last_v / rows[-2][1] - 1) * 100
+        return {"actual": _fmt_pct(ch) + " м/м", "num": ch, "period": plabel, "source": f"FRED {sid} (м/м от нивото)"}
+    return {"actual": f"{last_v:g}", "num": last_v, "period": plabel, "source": f"FRED {sid}"}
+
+
+def build(day: dt.date, now_hm: str, rows: list[dict] | None, bls: dict | None = None, bls_error: str | None = None, rows_source: str = "Nasdaq",
+          fred: dict | None = None) -> dict:
     """
     rows — днешните събития от календара (само основните — econ_calendar.key_kind); now_hm — часът в Ню Йорк („09:05“); bls — parse_bls(...) или None; bls_error — защо BLS не се изтегли.
     → {"released": [{time_ny, time_berlin, event, actual, consensus, previous, revised_prev, period, vs, source, note}], "upcoming": [{time_ny, time_berlin, event, consensus, previous}],
@@ -292,11 +378,12 @@ def build(day: dt.date, now_hm: str, rows: list[dict] | None, bls: dict | None =
     """
     from src import econ_calendar
     rel, up = [], []
-    for r in rows or []:
+    for r in dedupe(rows):                                                         # 17.12.2026 (Б8): едно събитие — един ред
         ev, hm = str(r.get("event") or ""), str(r.get("time_ny") or "")
         if not ev or not econ_calendar.key_kind(ev) or not re.fullmatch(r"\d\d:\d\d", hm):
             continue
-        base = {"time_ny": hm, "time_berlin": _berlin(day, hm), "event": ev, "consensus": r.get("consensus") or "", "previous": r.get("previous") or ""}
+        base = {"time_ny": hm, "time_berlin": _berlin(day, hm), "event": ev, "consensus": r.get("consensus") or "", "previous": r.get("previous") or "",
+                **({"unit": period_of(ev)} if period_of(ev) else {}), **({"previous_other": r["previous_other"]} if r.get("previous_other") else {})}
         if hm > now_hm:
             up.append(base)
             continue
@@ -318,8 +405,12 @@ def build(day: dt.date, now_hm: str, rows: list[dict] | None, bls: dict | None =
             x.update(actual=r["actual"], source=rows_source, vs=versus(_num(r["actual"]), r.get("consensus")),
                      note=DOL_NOTE if ev == "Initial Jobless Claims" else None)
         else:
-            x["note"] = ("DoL: изданието не е достъпно за скрипт, а календарът още няма факта — виж заглавията" if ev == "Initial Jobless Claims"
-                         else "числото не се чете от първоизточника, а календарът още няма факта — виж заглавията")
+            fv = fred_value(ev, fred, day) if fred is not None else {}                 # 17.12.2026 (Б8): третият източник — FRED
+            if fv.get("actual"):
+                x.update(actual=fv["actual"], period=fv["period"], source=fv["source"], vs=versus(fv["num"], r.get("consensus")))
+            else:
+                x["note"] = fv.get("stale") or ("DoL: изданието не е достъпно за скрипт, а календарът още няма факта — виж заглавията" if ev == "Initial Jobless Claims"
+                                                else "числото не се чете от първоизточника, а календарът още няма факта — виж заглавията")
         rel.append(x)
     return {"released": rel, "upcoming": up, "bls_error": bls_error, "rows_source": rows_source}
 
@@ -328,10 +419,12 @@ def line(x: dict) -> str:
     """„08:30 · Nonfarm Payrolls (ноември 2026): −6K · консенсус 92K · предишно 165K (ревизирано +144K) — под консенсуса · BLS CES0000000001“ — страницата и имейлът."""
     head = f"{x['time_ny']} · {x['event']}" + (f" ({x['period']})" if x.get("period") else "") + ": "
     body = (x["actual"] if x.get("actual") else "няма число")
-    rest = [f"консенсус {x['consensus']}" if x.get("consensus") else "консенсус: няма данни"]
+    u = f" {x['unit']}" if x.get("unit") else ""                                     # 17.12.2026 (Б8): мярката на консенсуса и предишното
+    rest = [f"консенсус {x['consensus']}{u}" if x.get("consensus") else "консенсус: няма данни"]
     if x.get("previous"):
         same = x.get("revised_prev") and _num(x["revised_prev"]) == _num(x["previous"])                  # календарът вече е с ревизираното — без повторение
-        rest.append(f"предишно {x['previous']}" + (f" (ревизирано {x['revised_prev']})" if x.get("revised_prev") and not same else ""))
+        rest.append(f"предишно {x['previous']}{u}" + (f" (ревизирано {x['revised_prev']})" if x.get("revised_prev") and not same else "")
+                    + (f" (г/г {x['previous_other']})" if x.get("previous_other") and x.get("unit") == "м/м" else ""))
     tail = (f" — {x['vs']}" if x.get("vs") else "") + (f" · {x['source']}" if x.get("source") else "") + (f" · {x['note']}" if x.get("note") else "")
     return head + body + " · " + " · ".join(rest) + tail
 
@@ -412,7 +505,7 @@ def fed_past_line(items: list[dict] | None) -> str | None:
     return "Fed днес, вече минало: " + "; ".join(f"{x['time_ny']} Ню Йорк — {x['event']}" for x in items) + " (думите не се четат — виж заглавията)"
 
 
-def collect(day: dt.date, now_hm: str, morning_rows: list[dict] | None, calendar_fn=None, bls_fn=None, morning_fed: list[dict] | None = None) -> dict:
+def collect(day: dt.date, now_hm: str, morning_rows: list[dict] | None, calendar_fn=None, bls_fn=None, morning_fed: list[dict] | None = None, fred_fn=None) -> dict:
     """
     Карето в 15:05: календарът сега (calendar_fn — econ_calendar.fetch_econ; мрежа) + сутрешният → редовете; BLS (bls_fn — fetch_bls; мрежа) — само ако днес е излязло нещо от SPECS.
     Всеки провал — в "calendar_error" / "bls_error", не изключение.
@@ -437,7 +530,16 @@ def collect(day: dt.date, now_hm: str, morning_rows: list[dict] | None, calendar
             except Exception as e:
                 err = redact(f"{type(e).__name__}: {e}")[:140]                     # 07.12.2026: без ключа
                 key_state = getattr(e, "key_state", None)
-    out = build(day, now_hm, rows, bls, err)
+    fred = None                                                                      # 17.12.2026 (пакет 17.12, Б8): FRED за излезлите без факт и извън BLS
+    need = [config.ECON_FRED_SERIES[r["event"]][0] for r in rows if r.get("event") in (config.ECON_FRED_SERIES or {}) and r.get("event") not in SPECS
+            and not r.get("actual") and str(r.get("time_ny") or "99") <= now_hm]
+    if need and fred_fn is not None:
+        try:
+            fred = fred_fn(need, day)
+        except Exception as e:
+            print(f"[econ] FRED: {type(e).__name__}: {e}")
+            fred = {}
+    out = build(day, now_hm, rows, bls, err, fred=fred)
     out.update(calendar_error=cal_err, calendar_source="Nasdaq в " + now_hm if fresh is not None else "сутрешният бриф")
     fe = fed_events(day, now_hm, morning_fed, fresh)                                  # 10.12.2026 (пакет 10.12, А4): и Fed — решение, пресконференция, протоколи, речи
     out["upcoming"] = sorted(out["upcoming"] + fe["fed_upcoming"], key=lambda x: x.get("time_ny") or "99")   # без час — накрая

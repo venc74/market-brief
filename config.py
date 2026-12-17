@@ -464,6 +464,19 @@ PREOPEN_FUTURES = {"ES=F": "ES (S&P 500)", "NQ=F": "NQ (Nasdaq-100)"}
 # 14.12: ES=F +1.26% беше мартенски срещу декемврийското затваряне, мартенски срещу мартенски — +0.32%.
 FUTURES_ROLL_FIX = os.getenv("FUTURES_ROLL_FIX", "1") == "1"
 FUTURES_ROLL_WINDOW_DAYS = int(os.getenv("FUTURES_ROLL_WINDOW_DAYS", 10))
+# 17.12.2026 (пакет 17.12, Б8): трети източник за числата в 15:05 — FRED (публичният fredgraph.csv, без ключ), когато календарът няма факта и BLS не го покрива.
+# 16–17.12: Nasdaq не върна факта (Retail Sales, Philly Fed, Permits, Starts, Claims), ForexFactory е без факта; FRED ги има. Наблюдението трябва да е за
+# очаквания период (молбите — седмицата до съботата преди изданието; Philly Fed — текущият месец; останалите — предишният), иначе „FRED още няма …“.
+# {събитие: (серия, период, вид)}: вид — k (хил.), m_saar (млн. годишно от хил.), mom (м/м % от нивото), level.
+ENABLE_ECON_FRED = os.getenv("ENABLE_ECON_FRED", "1") == "1"
+ECON_FRED_URL = os.getenv("ECON_FRED_URL", "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}")
+ECON_FRED_SERIES = {"Initial Jobless Claims": ("ICSA", "week", "k"), "Housing Starts": ("HOUST", "prev_month", "m_saar"),
+                    "Building Permits": ("PERMIT", "prev_month", "m_saar"), "Retail Sales": ("RSAFS", "prev_month", "mom"),
+                    "Industrial Production": ("INDPRO", "prev_month", "mom"), "Philadelphia Fed Manufacturing Index": ("GACDFSA066MSFRBPHI", "this_month", "level")}
+# Мярката на „консенсус“ / „предишно“ в календара (Nasdaq дава Retail Sales и Industrial Production по два пъти с едно име — м/м с консенсус и г/г без).
+ECON_EVENT_PERIOD = {"Retail Sales": "м/м", "Core Retail Sales": "м/м", "Industrial Production": "м/м", "Durable Goods Orders": "м/м", "Core Durable Goods Orders": "м/м",
+                     "Pending Home Sales": "м/м", "Housing Starts": "млн. годишно", "Building Permits": "млн. годишно", "Existing Home Sales": "млн. годишно",
+                     "New Home Sales": "млн. годишно"}
 PREOPEN_MEGA_WEIGHT_PCT = float(os.getenv("PREOPEN_MEGA_WEIGHT_PCT", 2.0))
 PREOPEN_MEGA_GAP_PCT = float(os.getenv("PREOPEN_MEGA_GAP_PCT", 3.0))
 SPY_HOLDINGS_URL = "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx"

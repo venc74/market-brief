@@ -28,7 +28,7 @@ old = FX["box_0912_econ_today"]
 assert ea.upcoming_line(old["upcoming"]) == "Предстоят днес: 10:00 Ню Йорк (16:00 Берлин) — Existing Home Sales (консенсус 3.65M), Existing Home Sales"
 r = ea.collect(dt.date(2026, 12, 9), "09:05", D("2026-12-09")["econ"], morning_fed=D("2026-12-09")["fed"])
 up = ea.upcoming_line(r["upcoming"])
-assert up == ("Предстоят днес: 10:00 Ню Йорк (16:00 Берлин) — Existing Home Sales (консенсус 3.65M), Existing Home Sales; "
+assert up == ("Предстоят днес: 10:00 Ню Йорк (16:00 Берлин) — Existing Home Sales (консенсус 3.65M); "                                              # 17.12.2026 (Б8): едно събитие — един ред
               "14:00 Ню Йорк (20:00 Берлин) — FOMC Economic Projections, FOMC Statement, Fed Interest Rate Decision (консенсус 4.25%, предишно 4.00%); "
               "14:30 Ню Йорк (20:30 Берлин) — FOMC Press Conference"), up
 assert "решение за лихвите (заседанието" not in up and r["fed_past"] == []                    # графикът не повтаря реда на Nasdaq

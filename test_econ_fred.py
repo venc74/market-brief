@@ -1,0 +1,44 @@
+"""
+17.12.2026 (пакет 17.12, Б8): числата в 15:05 при празен календар — трети източник FRED; едно събитие — един ред; „предишно“ с мярката (м/м).
+РЕАЛНО: tests/fixtures/econ_fred_2026-12-16_17.json — календарът за 16.12 (Nasdaq: Retail Sales ×2, Industrial Production ×2) и 17.12 (ForexFactory, без факта)
+и fredgraph.csv на FRED (ICSA, HOUST, PERMIT, RSAFS, INDPRO, Philly Fed; свалени на 17.12).
+СИНТЕТИЧНО (означено): т. 3 — FRED без новото наблюдение (махнат последният ред).
+Пускане: python test_econ_fred.py
+"""
+import sys as _nsys, pathlib as _npl; _nsys.path.insert(0, str(_npl.Path(__file__).resolve().parent / "tests" / "_nonet")); import nonet_guard  # noqa: E402,F401 — 23.11.2026: без мрежа и без тайни и при „python test_x.py“
+import sys, json, copy, pathlib, datetime as dt
+ROOT = pathlib.Path(__file__).parent
+sys.path.insert(0, str(ROOT))
+from src import econ_actuals as ea
+FX = json.loads((ROOT / "tests" / "fixtures" / "econ_fred_2026-12-16_17.json").read_text(encoding="utf-8"))
+get = lambda url: FX["fred_csv"][url.split("id=")[1].split("&")[0]]
+D16, D17 = dt.date(2026, 12, 16), dt.date(2026, 12, 17)
+
+print("── 1. РЕАЛНО 17.12: Philly Fed, Permits, Starts, Claims — от FRED ──")
+calls = []
+fred_fn = lambda ids, day: (calls.append(list(ids)), ea.fetch_fred(ids, day, get=get))[1]
+r = ea.collect(D17, "09:05", FX["cal17"], None, None, fred_fn=fred_fn)
+L = [ea.line(x) for x in r["released"]]
+assert calls == [["GACDFSA066MSFRBPHI", "PERMIT", "HOUST", "ICSA"]], calls
+assert L[0] == "08:30 · Philadelphia Fed Manufacturing Index (декември 2026): 2.3 · консенсус 12.3 · предишно 6.3 — под консенсуса · FRED GACDFSA066MSFRBPHI", L[0]
+assert L[1] == "08:30 · Building Permits (ноември 2026): 1.191M · консенсус 1.31M млн. годишно · предишно 1.30M млн. годишно — под консенсуса · FRED PERMIT", L[1]
+assert L[2].startswith("08:30 · Housing Starts (ноември 2026): 1.191M · консенсус 1.26M млн. годишно") and "под консенсуса" in L[2]
+assert L[3] == "08:30 · Initial Jobless Claims (седмицата до 12.12): 181K · консенсус 195K · предишно 193K — под консенсуса · FRED ICSA", L[3]
+for l in L:
+    print("   ", l)
+
+print("── 2. РЕАЛНО 16.12: Retail Sales и Industrial Production — по един ред, „предишно“ с м/м (и г/г) ──")
+r = ea.collect(D16, "09:05", FX["cal16"], None, None, fred_fn=lambda ids, day: ea.fetch_fred(ids, day, get=get))
+ev = [x["event"] for x in r["released"]] + [x["event"] for x in r["upcoming"]]
+assert ev.count("Retail Sales") == 1 and ev.count("Industrial Production") == 1, ev
+rs = [x for x in r["released"] if x["event"] == "Retail Sales"][0]
+assert ea.line(rs) == "08:30 · Retail Sales (ноември 2026): +0.0% м/м · консенсус 0.0% м/м · предишно 0.2% м/м (г/г 6.82%) — колкото консенсуса · FRED RSAFS (м/м от нивото)", ea.line(rs)
+print("   ", ea.line(rs))
+
+print("── 3. СИНТЕТИЧНО: FRED още без новото наблюдение ──")
+fx = copy.deepcopy(FX["fred_csv"]); fx["ICSA"] = "\n".join(fx["ICSA"].strip().splitlines()[:-1])
+r = ea.collect(D17, "09:05", FX["cal17"], None, None, fred_fn=lambda ids, day: ea.fetch_fred(ids, day, get=lambda u: fx[u.split("id=")[1].split("&")[0]]))
+c = [x for x in r["released"] if x["event"] == "Initial Jobless Claims"][0]
+assert c["actual"] is None and c["note"] == "FRED ICSA още няма 12.12 (последно — 05.12) — виж заглавията", c
+assert ea.collect(D17, "09:05", FX["cal17"], None, None)["released"][0]["actual"] is None      # без fred_fn — както досега
+print("ВСИЧКО МИНА")
