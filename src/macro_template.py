@@ -121,12 +121,18 @@ def lines(day: dict | None, board: dict | None, macro: dict | None, today: str |
         elif ups:
             ln.append([f" · най-силен за деня {ups[0]['etf']} {_n(ups[0]['chg_1d_pct'], '+.1f')}%", False])
         out.append(ln)
-        rs = [r for r in rows if isinstance(r.get("rs_4w"), (int, float))]
+        # 17.12.2026 (пакет 17.12, Б4): по RS за 4 седм. (до 17.12 — редът на картата, т.е. средното 4/12: XLC +8.8 липсваше във „Водят“, а XLP +0.9 беше там,
+        # докато XLK със същите +0.9 беше в „Изостават“). „Изостават“ — само сектори с думата „изостава“ на картата; без такива — „Най-слаби (RS 4 седм.)“.
+        rs = sorted((r for r in rows if isinstance(r.get("rs_4w"), (int, float))), key=lambda r: -r["rs_4w"])
         f = lambda r: f"{r['etf']} {_n(r['rs_4w'], '+.1f')} (днес {_n(r['chg_1d_pct'], '+.1f')}%)"
         if rs[:2]:
             out.append([["Водят (RS 4 седм.): ", False], [" · ".join(f(r) for r in rs[:2]), False]])
         if len(rs) > 3:
-            out.append([["Изостават: ", False], [" · ".join(f(r) for r in rs[-2:][::-1]), False]])
+            lag = [r for r in rs[2:] if r.get("word") == "изостава"][::-1][:2]
+            if lag:
+                out.append([["Изостават (RS 4 седм.): ", False], [" · ".join(f(r) for r in lag), False]])
+            else:
+                out.append([["Най-слаби (RS 4 седм.): ", False], [" · ".join(f(r) for r in rs[-2:][::-1]), False]])
     g = (macro or {}).get("global_signals") or {}
     vix, y10 = g.get("VIX") or {}, g.get("US10Y") or {}
     ln = []
