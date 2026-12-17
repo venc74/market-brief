@@ -124,8 +124,11 @@ print("── main.run (структурно) ──")
 src = (ROOT / "src" / "main.py").read_text(encoding="utf-8")
 tree = ast.parse(src)
 run = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == "run")
-calls = [n for n in ast.walk(run) if isinstance(n, ast.Call) and ast.unparse(n.func) == "setup_rules.annotate"]
+_f3 = next(n for n in ast.walk(run) if isinstance(n, ast.FunctionDef) and n.name == "_fund_third")      # 17.12.2026 (В6): върнатите от третия опит — отделно
+_in_f3 = {id(n) for n in ast.walk(_f3)}
+calls = [n for n in ast.walk(run) if isinstance(n, ast.Call) and ast.unparse(n.func) == "setup_rules.annotate" and id(n) not in _in_f3]
 assert len(calls) == 1 and [ast.unparse(a) for a in calls[0].args] == ["candidates", "today", "backtest.live_buystop_by_ticker()"]
+assert [[ast.unparse(a) for a in n.args] for n in ast.walk(_f3) if isinstance(n, ast.Call) and ast.unparse(n.func) == "setup_rules.annotate"] == [["new", "today", "backtest.live_buystop_by_ticker()"]]
 assert src.index("setup_rules.annotate(candidates") < src.index("action, watchlist = apply_hard_rules(candidates")          # 17.11.2026: AI синтезът на картите — махнат
 print("  ✓ run(): annotate получава чакащите записи на книгата ПРЕДИ класификацията")
 print()

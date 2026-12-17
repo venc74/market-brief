@@ -189,8 +189,13 @@ print("── main (структурно) ──")
 src = (ROOT / "src" / "main.py").read_text(encoding="utf-8")
 tree = ast.parse(src)
 run = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == "run")
-ann = [n for n in ast.walk(run) if isinstance(n, ast.Call) and ast.unparse(n.func) == "setup_rules.annotate"]
+# 17.12.2026 (пакет 17.12, В6): второто извикване — само в _fund_third (върнатите от третия опит за фундаментите), със същия прочит на книгата
+_f3 = next(n for n in ast.walk(run) if isinstance(n, ast.FunctionDef) and n.name == "_fund_third")
+_in_f3 = {id(n) for n in ast.walk(_f3)}
+ann = [n for n in ast.walk(run) if isinstance(n, ast.Call) and ast.unparse(n.func) == "setup_rules.annotate" and id(n) not in _in_f3]
+ann3 = [n for n in ast.walk(_f3) if isinstance(n, ast.Call) and ast.unparse(n.func) == "setup_rules.annotate"]
 assert len(ann) == 1 and ast.unparse(ann[0].args[2]) == "backtest.live_buystop_by_ticker()"
+assert len(ann3) == 1 and ast.unparse(ann3[0].args[2]) == "backtest.live_buystop_by_ticker()"
 ex = [n for n in ast.walk(run) if isinstance(n, ast.Call) and ast.unparse(n.func) == "_annotate_screener_exits"]
 assert len(ex) == 1 and ast.unparse(ex[0].args[0]) == "backtest_summary['buystop']"
 assert src.index('backtest_summary["buystop"] = backtest.get_buystop_summary()') < src.index("_annotate_screener_exits(backtest_summary")
