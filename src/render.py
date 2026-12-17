@@ -946,6 +946,24 @@ def cash_block(brief: dict | None) -> str | None:
     return config.CASH_BLOCK_TEXT if ((brief or {}).get("thermometer") or {}).get("regime") == "Cash" else None
 
 
+def _book_drop_reason(screener: str, r: dict | None, brief: dict) -> str | None:
+    """17.12.2026 (пакет 17.12, Д2): причината от записа в книгата (novelty.dropped_books) — изтекъл прозорец, изход под линията, позиция. Чиста функция."""
+    if not r:
+        return None
+    dm = lambda iso: f"{str(iso)[8:10]}.{str(iso)[5:7]}"
+    st = r.get("status")
+    if screener.startswith("glb") and st == "line_exit":
+        return f"затвори под линията на {dm(r.get('resolution_date'))}" + (f" ({r['dist_to_line_pct']:+.1f}% от линията)" if isinstance(r.get("dist_to_line_pct"), (int, float)) else "")
+    if r.get("fill_date"):
+        return watchlist_exits.position_text({"book": "qm_breakout" if screener == "qm" else "glb_wish_high", "fill_date": r["fill_date"], "fill_price": r.get("fill_price"),
+                                              "status": st, "resolution_date": r.get("resolution_date")}) + " — не е ново предложение"
+    if screener == "qm" and st == "not_triggered" and r.get("resolution_date"):
+        lvl = f" над ${r['buy_stop']:.2f}" if isinstance(r.get("buy_stop"), (int, float)) else ""
+        n = r.get("window_sessions")
+        return (f"прозорецът за вход{f' ({n} сес.)' if n else ''} изтече на {dm(r.get('valid_through') or r['resolution_date'])} без пробив{lvl} — не се задейства")
+    return None
+
+
 def dropped_reasons(screener: str, tickers: list[str] | None, brief: dict | None) -> list[dict]:
     """
     04.12.2026 (пакет 30.11–04.12, А5): „Отпаднаха от вчера“ — с причината на всеки тикър, никога гол списък. На 03.12 CSX (buy-stop до 03.12) изчезна от „Нови днес“ в
@@ -962,6 +980,8 @@ def dropped_reasons(screener: str, tickers: list[str] | None, brief: dict | None
         recs = [r for bk in books for k in ("live", "recent", "rows") for r in (bt.get(bk) or {}).get(k) or [] if isinstance(r, dict) and r.get("ticker") == t]
         return max(recs, key=lambda r: (r.get("entry_date") or "", r.get("resolution_date") or "")) if recs else None
     canslim = {c.get("ticker"): c for c in list(b.get("action") or []) + list(b.get("watchlist") or [])}
+    books = ((b.get("novelty") or {}).get(screener) or {}).get("dropped_books") or {}            # 17.12.2026 (Д2)
+    qd = b.get("qm_diag") or {}
     out = []
     for t in tickers or []:
         why = None
@@ -996,6 +1016,14 @@ def dropped_reasons(screener: str, tickers: list[str] | None, brief: dict | None
                     why = f"пробивът е от {dm(r.get('signal_date'))} — над {config.GLB_CARD_MAX_SESSIONS} сесии (картата е само за свеж пробив); в книгата — отворен"
             elif screener == "ep":
                 why = "EP е само за сутринта след гапа"
+            if why is None and screener == "qm":                               # 17.12.2026 (Д2): днешният скенер — правилото за лидер / над 1×ADR от нивото
+                lr = {x.get("ticker"): x.get("why") for x in qd.get("leader_rejects") or [] if isinstance(x, dict)}
+                if lr.get(t):
+                    why = f"не е лидер: {lr[t]}"
+                elif t in (qd.get("beyond_adr_tickers") or []):
+                    why = f"цената е над {qd.get('max_dist_adr', 1):g}×ADR от нивото — твърде далеч за вход"
+            if why is None and screener != "canslim":                          # 17.12.2026 (Д2): записът в книгата (бриф без запис в обобщението — ABNB, YUM, NUE, FERG)
+                why = _book_drop_reason(screener, books.get(t), b)
         except Exception as e:                                                 # причината не бива да чупи страницата
             why = f"причината не се определи ({type(e).__name__})"
         out.append({"ticker": t, "why": why or "няма данни — причината не е записана в брифа"})

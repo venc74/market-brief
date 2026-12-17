@@ -114,7 +114,7 @@ def classify(today: str, current: dict[str, dict], hist: list[tuple[str, dict]])
     return out
 
 
-def annotate(brief_parts: dict, today: str, hist: list[tuple[str, dict]] | None = None) -> dict:
+def annotate(brief_parts: dict, today: str, hist: list[tuple[str, dict]] | None = None, tracker: dict | None = None) -> dict:
     """
     brief_parts — {"action", "watchlist", "qm_breakout", "glb_candidates", "qm_ep"} (днешните карти); слага card["novelty"] на картите и връща classify(...) за brief["novelty"].
     """
@@ -141,6 +141,44 @@ def annotate(brief_parts: dict, today: str, hist: list[tuple[str, dict]] | None 
     for r in ((brief_parts.get("qm_ep") or {}).get("rows")) or []:
         if ("ep", r.get("ticker")) in by:
             r["novelty"] = by[("ep", r["ticker"])]
-    return {s: {"new": sorted(t for t, v in res[s]["items"].items() if v["new"] or v["changed"]),
-                "old": sorted(t for t, v in res[s]["items"].items() if not (v["new"] or v["changed"])), "dropped": res[s]["dropped"],
-                "prev_date": hist[0][0] if hist else None} for s in SCREENERS}          # 17.12.2026 (пакет 17.12, Д1): „от вчера“ само при вчерашен бриф
+    out = {s: {"new": sorted(t for t, v in res[s]["items"].items() if v["new"] or v["changed"]),
+               "old": sorted(t for t, v in res[s]["items"].items() if not (v["new"] or v["changed"])), "dropped": res[s]["dropped"],
+               "prev_date": hist[0][0] if hist else None} for s in SCREENERS}           # 17.12.2026 (пакет 17.12, Д1): „от вчера“ само при вчерашен бриф
+    try:                                                                                 # 17.12.2026 (пакет 17.12, Д2): причината на отпадналите — от книгите
+        books = dropped_books({s: out[s]["dropped"] for s in SCREENERS}, tracker, today)
+        for s, d in books.items():
+            if d:
+                out[s]["dropped_books"] = d
+    except Exception as e:
+        print(f"[novelty] книгите за отпадналите — пропуснати: {type(e).__name__}: {e}")
+    return out
+
+
+_BOOK_OF = {"qm": ("qm_breakout",), "glb_classic": ("glb_wish_high", "glb_wish"), "glb_momentum": ("glb_wish_high", "glb_wish")}
+_DROP_FIELDS = ("category", "status", "signal_date", "entry_date", "valid_through", "resolution_date", "fill_date", "fill_price", "buy_stop", "dist_to_line_pct",
+                "window_sessions", "exit_date", "hold_sessions")
+
+
+def dropped_books(dropped: dict, tracker: dict | None = None, today: str | None = None) -> dict:
+    """
+    17.12.2026 (пакет 17.12, Д2): {скрийнър: {тикър: записът от книгата (само полетата за причината)}} за отпадналите от Kullamägi и GLB. До 17.12 „Отпаднаха“ казваше
+    „няма данни — причината не е записана в брифа“ за ABNB (17.12; прозорецът за вход изтече на 16.12 без пробив), YUM (17.12; затвори под линията на 15.12), NUE (11.12),
+    FERG (04.12, 10.12): обобщението на книгата в брифа пази само живите записи. Записът — последният по (сигнал, вход), без дубликатите (duplicate_of); при един и същи
+    сигнал разрешеният (изход / изтекъл) пред чакащия без цена (фантомният втори запис на YUM от 15.12, пакет 17.12, А6). tracker — тестовете; иначе — файлът на книгите.
+    """
+    from src import backtest
+    want = {s: set(ts or []) for s, ts in (dropped or {}).items() if s in _BOOK_OF and ts}
+    if not want:
+        return {}
+    tr = backtest._load_tracker() if tracker is None else tracker
+    out = {}
+    for s, ts in want.items():
+        recs = [r for cat in _BOOK_OF[s] for r in backtest.book_records(cat, tracker=tr) if r.get("ticker") in ts and not r.get("duplicate_of")
+                and (not today or (r.get("signal_date") or "") < str(today)[:10])]
+        best = {}
+        for r in recs:
+            key = (r.get("signal_date") or "", r.get("status") != "pending" or bool(r.get("fill_date")), r.get("entry_date") or "")
+            if r["ticker"] not in best or key > best[r["ticker"]][0]:
+                best[r["ticker"]] = (key, r)
+        out[s] = {t: {k: v[1].get(k) for k in _DROP_FIELDS if v[1].get(k) is not None} for t, v in best.items()}
+    return out
