@@ -1002,6 +1002,20 @@ def dropped_reasons(screener: str, tickers: list[str] | None, brief: dict | None
     return out
 
 
+def _wx_label(info: dict, today_iso: str) -> str:
+    from src import watchlist_exits as _wx
+    return _wx.label(info, today_iso)
+
+
+def _session_word(session_iso: str | None, today_iso: str | None) -> str:
+    """17.12.2026 (пакет 17.12, Д1): „Вчера“ само когато сесията е вчерашният календарен ден; иначе „Последната сесия (11.12)“ (понеделник, след празник). Чиста функция."""
+    try:
+        d, t = dt.date.fromisoformat(str(session_iso)[:10]), dt.date.fromisoformat(str(today_iso)[:10])
+        return "Вчера" if d == t - dt.timedelta(days=1) else f"Последната сесия ({d.day:02d}.{d.month:02d})"
+    except (TypeError, ValueError):
+        return "Последната сесия"
+
+
 def novelty_ctx(brief: dict) -> dict | None:
     """{скрийнър: {"label", "tiles", "old", "dropped"}} за шаблона; стар бриф без brief["novelty"] → None (страницата — както досега). Чиста функция."""
     nov = brief.get("novelty")
@@ -1026,7 +1040,9 @@ def novelty_ctx(brief: dict) -> dict | None:
         out[s] = {"label": novelty.LABELS[s], "tiles": [{**novelty_tile(s, by[t], nm), "cash": cash_block(brief)} for t in n.get("new") or [] if t in by],
                   "market_gap": (market_gap_day(brief) or {}).get("text"),                       # 23.11.2026 (т. 4): новите сигнали от ден на пазарен гап
                   "old": [novelty_row(s, by[t], today, nm, data_session) for t in n.get("old") or [] if t in by], "dropped": n.get("dropped") or [],
-                  "dropped_why": dropped_reasons(s, n.get("dropped") or [], brief)}                # 04.12.2026 (А5): с причината
+                  "dropped_why": dropped_reasons(s, n.get("dropped") or [], brief),                # 04.12.2026 (А5): с причината
+                  # 17.12.2026 (пакет 17.12, Д1): „Отпаднаха от вчера“ — само при вчерашен бриф; в понеделник „от предишния бриф (11.12)“
+                  "prev_label": _wx_label({"from": n.get("prev_date")}, today) if n.get("prev_date") else "предишния бриф"}
     return out
 
 
@@ -1377,6 +1393,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         waiting=split_canslim([c for c in brief["watchlist"] if not is_trend(c)])[0],                         # 30.10.2026 (т. 9–10): „Чака пробив“ — карти с buy-stop
         radar=split_canslim([c for c in brief["watchlist"] if not is_trend(c)])[1],                           # „На радара (N)“ — сгъната таблица, причината от кода
         watchlist_exits=brief.get("watchlist_exits") or {}, watchlist_exits_label=watchlist_exits.label(brief.get("watchlist_exits") or {}, brief.get("date") or ""),
+        watchlist_exits_short=watchlist_exits.label(brief.get("watchlist_exits") or {}, brief.get("date") or "", short=True),       # 17.12.2026 (Д1)
         # v2 нови блокове
         watch=brief.get("watch", []),
         watch_earnings=brief.get("watch_earnings") or [],                       # 17.12.2026 (пакет 17.12, Б6)
@@ -1548,11 +1565,11 @@ def _qm_email_block(brief: dict) -> str:
             yd = (ep.get("log") or {}).get("yesterday") or []
             line = f"<b>Проверката е отварянето</b> ({setup_rules.ny_time_in_berlin(dt.date.today(), 9, 30)}): гапът се доказва едва тогава."     # 16.10.2026: от часовите зони
             if yd:
-                line += " Вчера, AH срещу отваряне: " + "; ".join(
+                line += f" {_session_word((yd[0] or {}).get('gap_session'), brief.get('date'))}, AH срещу отваряне: " + "; ".join(
                     f'{_e(y["ticker"])} {y["ah_gap_pct"]:+.1f}% → {y["open_gap_pct"]:+.1f}% ({"издържа" if y.get("held") else "не издържа"})' for y in yd) + "."
             ypm = (ep.get("log") or {}).get("yesterday_pm") or []                    # 12.11.2026 (т. 2): гаповете от карето в 09:05 Ню Йорк
             if ypm:
-                line += " Вчера, премаркет в 09:05 Ню Йорк: " + "; ".join(
+                line += f" {_session_word((ypm[0] or {}).get('gap_session'), brief.get('date'))}, премаркет в 09:05 Ню Йорк: " + "; ".join(
                     f'{_e(y["ticker"])} {y["pm_gap_pct"]:+.1f}% → отваряне {y["open_gap_pct"]:+.1f}% ({"издържа" if y.get("held") else "не издържа"})'
                     + (f' → затваряне {y["close_pct"]:+.1f}%' if y.get("close_pct") is not None else "") for y in ypm) + "."
             body += f'<div style="margin-top:6px;font-size:12px;color:#374151">{line}</div>'
@@ -1633,7 +1650,8 @@ def render_email(brief: dict) -> str:
     wx = brief.get("watchlist_exits") or {}
     watch_exits = ("" if not wx.get("from") else
                    f'<br><b>Излязоха от {_e(watchlist_exits.label(wx, brief.get("date") or ""))}:</b> '
-                   + ("; ".join(f'{_e(r["ticker"])}: {_e(r["reason"])}' + (f' (вчера: {_e(r["yesterday"])})' if r.get("yesterday") else "") for r in wx.get("rows", [])) or "няма"))
+                   + ("; ".join(f'{_e(r["ticker"])}: {_e(r["reason"])}' + (f' ({_e(watchlist_exits.label(wx, brief.get("date") or "", short=True))}: {_e(r["yesterday"])})'
+                                                                              if r.get("yesterday") else "") for r in wx.get("rows", [])) or "няма"))          # 17.12.2026 (Д1)
     fund_note = fundamentals_note(brief.get("screener_status"))                   # 06.11.2026 (т. 2)
     if fund_note:
         watch_exits += f'<br><span style="color:#6b7280">{_e(fund_note)}</span>'

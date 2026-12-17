@@ -142,4 +142,5 @@ def annotate(brief_parts: dict, today: str, hist: list[tuple[str, dict]] | None 
         if ("ep", r.get("ticker")) in by:
             r["novelty"] = by[("ep", r["ticker"])]
     return {s: {"new": sorted(t for t, v in res[s]["items"].items() if v["new"] or v["changed"]),
-                "old": sorted(t for t, v in res[s]["items"].items() if not (v["new"] or v["changed"])), "dropped": res[s]["dropped"]} for s in SCREENERS}
+                "old": sorted(t for t, v in res[s]["items"].items() if not (v["new"] or v["changed"])), "dropped": res[s]["dropped"],
+                "prev_date": hist[0][0] if hist else None} for s in SCREENERS}          # 17.12.2026 (пакет 17.12, Д1): „от вчера“ само при вчерашен бриф

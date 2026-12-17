@@ -108,7 +108,7 @@ br["backtest"] = {**(br.get("backtest") or {}), **b3["backtest"]}
 with contextlib.redirect_stdout(io.StringIO()):
     page = render.render_dashboard(br, publish=False)
 txt = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", page)))
-assert "Отпаднаха от вчера: CSX — задейства се на 02.12 по $52.90 — в позиция (buy-stop книгата), не е ново предложение" in txt, txt[txt.find("Отпаднаха"):][:200]
-assert "Отпаднаха от вчера: CHH — в позиция от 02.12 @ $125.50 (книгата qm_breakout)" in txt
+assert "Отпаднаха от предишния бриф: CSX — задейства се на 02.12 по $52.90 — в позиция (buy-stop книгата), не е ново предложение" in txt, txt[txt.find("Отпаднаха"):][:200]
+assert "Отпаднаха от предишния бриф: CHH — в позиция от 02.12 @ $125.50 (книгата qm_breakout)" in txt
 print("  ✓ „Отпаднаха от вчера: CSX — задейства се на 02.12 по $52.90 — в позиция (buy-stop книгата) …“")
 print("\n✅ test_fundamentals_retry: всичко мина")

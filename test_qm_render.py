@@ -246,7 +246,7 @@ for c in CARDS:
     assert f"очакван стоп (0.55×ADR) ≈ ${c['expected_stop']:.2f}" in emt and "акции при" not in emt
     assert f"ръст +{c['runup_pct']:.0f}% преди базата · консолидация {c['base_days']} дни" in emt and f"ADR {c['adr']:.1f}%" in emt
 assert HL[0]["title"] in emt and "AH +15.0%" in emt and "3 м. -11%" in emt and "стоп $116.56 (−4.5%)" in emt and "91 акции" not in emt and SUMMARY in emt
-assert f"Проверката е отварянето ({OPEN_BER}): гапът се доказва едва тогава. Вчера, AH срещу отваряне: SYNA +15.0% → +14.7% (издържа)." in emt
+assert f"Проверката е отварянето ({OPEN_BER}): гапът се доказва едва тогава. Последната сесия (02.10), AH срещу отваряне: SYNA +15.0% → +14.7% (издържа)." in emt
 assert "Измерване: 3 записа · затворени 0 · win rate след 20 затворени" in emt
 assert emt.index("Чака пробив ·") < emt.index("Пробиви по Kullamägi (Breakout)") < emt.index("Епизодични пивоти (EP)") < emt.index("Отвори пълния dashboard")
 assert "Qullamaggie сетъпи" not in emt

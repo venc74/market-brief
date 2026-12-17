@@ -24,10 +24,10 @@ C, H = FX["cards"], [tuple(x) for x in FX["history"]]
 print("── 1. РЕАЛНО: 20.11 — кои са нови, кои стари, кои отпаднаха ──")
 cards = copy.deepcopy(C)
 res = nv.annotate(cards, "2026-11-20", H)
-assert res["canslim"] == {"new": ["CROX"], "old": [], "dropped": ["CSX", "LLY"]}, res["canslim"]
-assert res["qm"] == {"new": ["GKOS", "R"], "old": ["CSL", "DLTR", "IDXX"], "dropped": ["BAX", "J"]}, res["qm"]
+assert res["canslim"] == {"new": ["CROX"], "old": [], "dropped": ["CSX", "LLY"], "prev_date": "2026-11-19"}, res["canslim"]     # 17.12.2026 (Д1): и датата на предишния бриф
+assert res["qm"] == {"new": ["GKOS", "R"], "old": ["CSL", "DLTR", "IDXX"], "dropped": ["BAX", "J"], "prev_date": "2026-11-19"}, res["qm"]
 assert res["glb_classic"]["new"] == [] and len(res["glb_classic"]["old"]) == 9 and res["glb_classic"]["dropped"] == ["GHC", "NDAQ"]
-assert res["glb_momentum"] == {"new": [], "old": ["ALLE", "MAR"], "dropped": ["COST"]} and res["ep"] == {"new": [], "old": [], "dropped": []}
+assert res["glb_momentum"] == {"new": [], "old": ["ALLE", "MAR"], "dropped": ["COST"], "prev_date": "2026-11-19"} and res["ep"] == {"new": [], "old": [], "dropped": [], "prev_date": "2026-11-19"}
 fs = {c["ticker"]: c["novelty"]["first_seen"] for c in cards["qm_breakout"] + cards["glb_candidates"]}
 assert fs["IDXX"] == "2026-11-17" and fs["AFG"] == "2026-10-30" and fs["GKOS"] == "2026-11-20"
 print("  ✓ CANSLIM: CROX нов; Kullamägi: GKOS, R нови, IDXX (от 17.11), DLTR, CSL — стари; GLB: 11 стари, отпаднали GHC, NDAQ, COST")
@@ -57,11 +57,11 @@ assert "Още валидни от предишни дни (9)" in txt and "AFG 
 assert "Още валидни от предишни дни (3)" in txt and re.search(r"DLTR · Dollar Tree · предложен 19\.11 · валиден до 20\.11 · \+[\d.]+% до нивото · ⚠ отчет на 24\.11 — вход след отчета", txt)
 assert "Пълните карти (" in txt and "Пълните таблици (11)" in txt
 # 04.12.2026 (А5): с причината — реалният ред от 20.11, ако „Нови днес“ беше на живо тогава (изведен с кода на А5 върху data/2026-11-20.json, 04.12)
-assert "Отпаднаха от вчера: CSX — цената е 5.5% под pivot $52.90 (над допустимите 5%); LLY — цената е 7.5% под pivot $1460.00 (над допустимите 5%)" in txt
-assert "Отпаднаха от вчера: BAX — няма данни — причината не е записана в брифа; J — няма данни — причината не е записана в брифа" in txt
-assert ("Отпаднаха от вчера: GHC — затвори под линията на 19.11 — изход по отварянето на 20.11 — днес; "
-        "NDAQ — няма данни — причината не е записана в брифа") in txt, txt[txt.find("Отпаднаха от вчера: GHC"):][:200]
-assert "Отпаднаха от вчера: COST — затвори под линията на 19.11 — изход по отварянето на 20.11 — днес" in txt
+assert "Отпаднаха от вчера (19.11): CSX — цената е 5.5% под pivot $52.90 (над допустимите 5%); LLY — цената е 7.5% под pivot $1460.00 (над допустимите 5%)" in txt
+assert "Отпаднаха от вчера (19.11): BAX — няма данни — причината не е записана в брифа; J — няма данни — причината не е записана в брифа" in txt
+assert ("Отпаднаха от вчера (19.11): GHC — затвори под линията на 19.11 — изход по отварянето на 20.11 — днес; "
+        "NDAQ — няма данни — причината не е записана в брифа") in txt, txt[txt.find("Отпаднаха от вчера (19.11): GHC"):][:200]
+assert "Отпаднаха от вчера (19.11): COST — затвори под линията на 19.11 — изход по отварянето на 20.11 — днес" in txt
 old = copy.deepcopy(B)
 with contextlib.redirect_stdout(io.StringIO()):
     assert "Нови днес" not in render.render_dashboard(old, publish=False)
