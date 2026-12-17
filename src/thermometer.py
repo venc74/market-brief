@@ -100,6 +100,7 @@ def vix_level() -> dict:
     spike_note = " ⚠ рязък скок" if spike else ""
     return {
         "name": "VIX", "value": round(vix, 2), "chg_5d": round(vix - week_ago, 2),
+        "as_of": hist.index[-1].date().isoformat(),                         # 17.12.2026 (пакет 17.12, А2): датата на стойността
         "pct_5d": round(pct_5d, 1) if pct_5d is not None else None,
         "spike": spike, "status": status,
         "label": f"VIX {vix:.1f} ({'risk-on' if status == 'green' else 'risk-off' if status == 'red' else 'неутрално'})"
@@ -363,6 +364,7 @@ def vix_term_structure() -> dict:
 
         return {
             "name": "VIX Term Structure", "value": round(ratio, 3), "status": status,
+            "as_of": min(h.index[-1].date() for h in (hist9d, hist_mid, hist3m)).isoformat(),     # 17.12.2026 (А2): най-старата от трите
             "label": f"VIX9D {vix9d:.1f} / VIX {vix_mid:.1f} / VIX3M {vix3m:.1f} "
                      f"→ ratio {ratio:.2f} ({note})",
         }
@@ -584,6 +586,7 @@ def market_breadth() -> dict:
             raise ValueError("празен universe")
 
         above, total = 0, 0
+        last_days: dict = {}                                         # 17.12.2026 (пакет 17.12, А2): датата на последния бар по тикър → най-честата
         batches = batches_failed = 0                                 # 20.10.2026 (етап 3б): частичен провал → банер (data_warnings), не тих по-малък универс
         for i in range(0, len(universe), config.BREADTH_BATCH_SIZE):
             batch = universe[i:i + config.BREADTH_BATCH_SIZE]
@@ -606,6 +609,11 @@ def market_breadth() -> dict:
                     if math.isnan(sma40):
                         continue
                     total += 1
+                    try:
+                        _d = df.index[-1].date().isoformat()
+                        last_days[_d] = last_days.get(_d, 0) + 1
+                    except Exception:
+                        pass
                     if last > sma40:
                         above += 1
                 except Exception:
@@ -637,7 +645,8 @@ def market_breadth() -> dict:
     return {
         "name": "Market Breadth (% над 40dMA)", "value": round(pct, 1),
         "universe_size": total, "status": status,
-        "universe_total": len(universe), "missing_n": len(universe) - total, "batches": batches, "batches_failed": batches_failed,     # 20.10.2026: фон 0–3 от 903 (48 брифа)
+        "universe_total": len(universe), "missing_n": len(universe) - total, "batches": batches, "batches_failed": batches_failed,
+        "as_of": max(last_days, key=last_days.get) if last_days else None,                 # 17.12.2026 (А2): най-честата дата на последния бар     # 20.10.2026: фон 0–3 от 903 (48 брифа)
         "label": f"{pct:.1f}% над 40dMA ({note})",
         "methodology_note": ("Inspired by T2108 методология (Worden/TC2000), но изчислено "
                              "върху собствен universe (S&P500+Nasdaq100+MidCap400) — "
@@ -1671,6 +1680,31 @@ def credit_pressure(credit_ind: dict | None, oas_ind: dict | None) -> dict:
 
 
 _COLOR_M = {"green": "зелен", "yellow": "жълт", "red": "червен"}
+
+
+def as_of_notes(indicators: list[dict], brief_date: str | None) -> list[dict]:
+    """
+    17.12.2026 (пакет 17.12, А2): датата на стойността на всяка карта — ind["as_of_note"] = {"text", "stale"}. Дневните уреди от бари на Yahoo (config.THERMO_DAILY_BAR_NAMES)
+    трябва да са от последната сесия преди брифа (sessions.prev_session); по-стара → жълто „⚠ стойността е от 14.12 — последната сесия е 15.12 (дневният бар не е обновен)“.
+    На 16.12 VIX, MOVE, VIX TS, breadth и RSP бяха от 14.12 без етикет, а P/C, 2Y/10Y, SOFR, OAS — пресни. Останалите (FRED, SOFR, Net Liquidity) — „към ДД.ММ“ (обичайното
+    им закъснение). Без as_of — без бележка. → нов списък (копия), входът не се мени. Чиста функция.
+    """
+    out = []
+    try:
+        exp = _sessions.prev_session(brief_date).isoformat() if brief_date else None
+    except Exception:
+        exp = None
+    for ind in indicators or []:
+        i = dict(ind)
+        d = str(i.get("as_of") or "")[:10]
+        if len(d) == 10 and not i.get("hide"):
+            dd = f"{d[8:10]}.{d[5:7]}"
+            if exp and i.get("name") in config.THERMO_DAILY_BAR_NAMES and d < exp:
+                i["as_of_note"] = {"text": f"⚠ стойността е от {dd} — последната сесия е {exp[8:10]}.{exp[5:7]} (дневният бар не е обновен)", "stale": True}
+            else:
+                i["as_of_note"] = {"text": f"към {dd}", "stale": False}
+        out.append(i)
+    return out
 
 
 def carry_last_known(indicators: list[dict], prev_thermo: dict | None, prev_date: str | None = None) -> list[str]:

@@ -734,6 +734,18 @@ def themes_now(brief: dict | None) -> tuple[list | None, str | None]:
     return (brief or {}).get("top_themes"), None
 
 
+def _thermo_dates(brief: dict) -> dict | None:
+    """17.12.2026 (пакет 17.12, А2): термометърът за шаблона — с датата на стойността на всяка карта (thermometer.as_of_notes); грешка → непроменен."""
+    t = (brief or {}).get("thermometer")
+    if not isinstance(t, dict) or not t.get("indicators"):
+        return t
+    try:
+        from src import thermometer as _th
+        return {**t, "indicators": _th.as_of_notes(t["indicators"], brief.get("date"))}
+    except Exception:
+        return t
+
+
 def themes_more_now(brief: dict | None) -> list | None:
     """17.12.2026 (пакет 17.12, Б1): „Още теми“ — от същото място като темите (карето в 15:05, иначе сутрешните). Стар бриф → None. Чиста функция."""
     p = (brief or {}).get("preopen") or {}
@@ -1303,7 +1315,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         regime=brief["thermometer"]["regime"],
         regime_reason=brief["thermometer"]["regime_reason"],
         regime_confirm_days=config.REGIME_OFFENSIVE_CONFIRM_DAYS,                # 17.11.2026 (пакет 3)
-        thermometer=brief["thermometer"],
+        thermometer=_thermo_dates(brief),                                       # 17.12.2026 (пакет 17.12, А2): датата на стойността на всяка карта
         macro_brief=brief["ai_macro"]["macro_brief"],
         futures_line=_futures_line(brief),                                  # 19.10.2026: договорът и часът на цената на фючърсите (WTI …) — от кода
         put_call_line=_put_call_line(brief),                                # 16.11.2026 (т. 2): Put/Call — от кода, не от AI

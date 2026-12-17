@@ -1012,6 +1012,9 @@ REGIME_MARGIN_TERM_NEAR = float(os.getenv("REGIME_MARGIN_TERM_NEAR", 0.95))
 # ПОРЕДНИ дни без данни override-ът се ОСВОБОЖДАВА (10-ият пореден скрит ден е първият без override): ред в лога и текст в брифа.
 # Ако данните се върнат със спайк, override-ът се вдига наново; ако не — режимът е по броенето.
 HYSTERESIS_HIDDEN_RELEASE_DAYS = int(os.getenv("HYSTERESIS_HIDDEN_RELEASE_DAYS", 10))
+# 17.12.2026 (пакет 17.12, А2): уредите от дневни бари на Yahoo — стойността им трябва да е от последната сесия преди брифа; по-стара → жълт етикет на картата
+# (16.12: VIX, MOVE, VIX TS, breadth, RSP — от 14.12 без етикет). FRED / SOFR / Net Liquidity имат обичайно закъснение — само „към ДД.ММ“.
+THERMO_DAILY_BAR_NAMES = ("SPY тренд", "VIX", "MOVE (Bond Vol)", "VIX Term Structure", "IEI/HYG (Credit Spread)", "Market Breadth (% над 40dMA)", "RSP спрямо SPY (широчина)")
 # Low-liquidity yfinance тикъри (^MOVE, ^VIX9D, ^VIX3M) понякога спират да
 # публикуват нови данни за дни наред — над този праг стойността се третира
 # като stale и индикаторът се крие (hide), вместо да показва остаряло число.
