@@ -665,6 +665,16 @@ def breadth_history(today: str | None = None, n: int | None = None) -> list[tupl
     return out[-(n or config.BREADTH_HIST_BRIEFS):]
 
 
+def breadth_color_note() -> str:
+    """
+    17.12.2026 (пакет 17.12, Б2): цветът на плочката е по АБСОЛЮТНИЯ праг (market_breadth), думата („слаба / в средата / силна“) — по перцентила сред брифовете. До 17.12
+    вторият праг не се виждаше: „слаба“ (под 25-и перцентил) при жълто, а червено — само под 10% (от 14.08 нито веднъж; най-ниско 17.6% на 01.10). Червеното се брои за Cash
+    като другите броени уреди. Чиста функция.
+    """
+    return (f"цвят по абсолютния праг: червено под {config.BREADTH_CAPITULATION_THRESHOLD:g}% (брои се за Cash), жълто {config.BREADTH_CAPITULATION_THRESHOLD:g}–"
+            f"{config.BREADTH_WEAK_THRESHOLD:g}% и над {config.BREADTH_OVERBOUGHT_THRESHOLD:g}%, зелено {config.BREADTH_WEAK_THRESHOLD:g}–{config.BREADTH_OVERBOUGHT_THRESHOLD:g}%")
+
+
 def breadth_relative(ind: dict, hist: list[tuple[str, float]]) -> dict:
     """
     18.11.2026 (спешно, т. 5): етикетът на ширината спрямо собствената история — перцентил сред `hist` (записаните брифове преди днес), праговете с техните стойности и посоката
@@ -681,7 +691,7 @@ def breadth_relative(ind: dict, hist: list[tuple[str, float]]) -> dict:
     if len(vals) < config.BREADTH_HIST_MIN:
         ind["relative"] = {"n": len(vals)}
         ind["label"] = (f"{v:.1f}% над 40dMA ({old_note}; по абсолютния праг — историята е {len(vals)} брифа, под {config.BREADTH_HIST_MIN}: "
-                        f"{config.BREADTH_WEAK_THRESHOLD:.0f}–{config.BREADTH_OVERBOUGHT_THRESHOLD:.0f}% — здравословна)")
+                        f"{config.BREADTH_WEAK_THRESHOLD:.0f}–{config.BREADTH_OVERBOUGHT_THRESHOLD:.0f}% — здравословна) · {breadth_color_note()}")
         return ind
     import numpy as np
     pct = round(sum(1 for x in vals if x <= v) / len(vals) * 100)
@@ -703,7 +713,8 @@ def breadth_relative(ind: dict, hist: list[tuple[str, float]]) -> dict:
     ind["relative"] = {"n": len(vals), "since": since, "pct": pct, "low": round(lo, 1), "high": round(hi, 1), "prev": prev, "word": word,
                        "prev_day": {"date": p1d, "value": p1, "chg_pp": round(v - p1, 1)}}
     ind["label"] = (f"{v:.1f}% над 40dMA — {word}: {pct}-и перцентил от {len(vals)} брифа (от {since[8:10]}.{since[5:7]}; праг: под {config.BREADTH_REL_LOW_PCT:g}-и = {lo:.1f}% — слаба, "
-                    f"над {config.BREADTH_REL_HIGH_PCT:g}-и = {hi:.1f}% — силна){dirw}" + (f" · {old_note}" if extreme and old_note else ""))
+                    f"над {config.BREADTH_REL_HIGH_PCT:g}-и = {hi:.1f}% — силна){dirw}" + (f" · {old_note}" if extreme and old_note else "")
+                    + f" · {breadth_color_note()}")                              # 17.12.2026 (Б2): и прагът за цвета
     return ind
 
 
