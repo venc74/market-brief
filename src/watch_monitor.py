@@ -119,15 +119,39 @@ def about_company(ticker: str, keys: set[str], title: str, summary: str = "") ->
     29.10.2026 (т. 6, решение 4): за компанията ли е новината — "symbol" (тикърът в скоби, след "NYSE:" / "Nasdaq:", или с "$"), "ticker" (тикър от 3+ букви, с главни, като дума),
     "name" (името — с главните му букви, като дума) или None. Тикър от 1–2 букви ("AI", "SN") се приема само като символ: "AI" като дума е изкуственият интелект. Чиста функция.
     """
-    text = f"{title or ''} {summary or ''}"
+    # 17.12.2026 (пакет 17.12, Г2): заглавието — изцяло; резюмето — само началото му (config.WATCH_SUMMARY_LEAD_CHARS): компания, спомената по-нататък в
+    # резюмето, не е темата (ACN 11.12: IBM на 143-ия знак, Datavations — пресрелийз). Името — и с друг регистър след първата буква („Docusign“ / „DocuSign“)
+    # и без интервалите („SiriusXM“ / „Sirius XM“). По 471 новини на наблюдаваните 16.11–17.12: 63 само в резюмето → остават 17 (името — в началото / регистърът).
     t = re.escape(ticker)
-    if re.search(rf"\({t}\)|\b(?:NYSE|NASDAQ|Nasdaq|NYSEAMERICAN)\s*:\s*{t}\b|\${t}\b", text):
-        return "symbol"
-    if len(ticker) >= 3 and re.search(rf"(?<![\w$]){t}(?![\w])", text):
-        return "ticker"
-    if any(re.search(rf"(?<![\w.]){re.escape(k)}(?![\w])", text) for k in keys or ()):
-        return "name"
-    return None
+
+    def _kind(text: str) -> str | None:
+        if re.search(rf"\({t}\)|\b(?:NYSE|NASDAQ|Nasdaq|NYSEAMERICAN)\s*:\s*{t}\b|\${t}\b", text):
+            return "symbol"
+        if len(ticker) >= 3 and re.search(rf"(?<![\w$]){t}(?![\w])", text):
+            return "ticker"
+        for k in keys or ():
+            for v in {k, k.replace(" ", "")} if " " in k else {k}:
+                head = re.escape(v[0]) if v[0].isupper() else f"(?i:{re.escape(v[0])})"
+                if len(v) >= 4 and re.search(rf"(?<![\w.]){head}(?i:{re.escape(v[1:])})(?![\w])", text):
+                    return "name"
+                if re.search(rf"(?<![\w.]){re.escape(v)}(?![\w])", text):
+                    return "name"
+        return None
+
+    k = _kind(title or "")
+    if k:
+        return k
+    s = summary or ""
+    dl = re.match(r"^.{0,90}?\b(?:19|20)\d\d\b[^-—]{0,40}?(?:--|—|–)\s*", s)          # пресрелийзът започва с дата („NEEDHAM, Mass., October 26, 2026--SharkNinja …“)
+    s = s[dl.end():] if dl else s
+    lead = config.WATCH_SUMMARY_LEAD_CHARS
+    k = _kind(s[:lead + 40]) if s else None
+    if not k:
+        return None
+    first = min((m.start() for rx in ([rf"\({t}\)", rf"\b(?:NYSE|NASDAQ|Nasdaq|NYSEAMERICAN)\s*:\s*{t}\b", rf"\${t}\b"] + ([rf"(?<![\w$]){t}(?![\w])"] if len(ticker) >= 3 else [])
+                                          + [rf"(?<![\w.])(?i:{re.escape(v)})(?![\w])" for kk in keys or () for v in {kk, kk.replace(" ", "")}])
+                 for m in re.finditer(rx, s)), default=None)
+    return k if first is not None and first <= lead else None
 
 
 def _rss_news(ticker: str, hours: int, keys: set[str], fetch=None) -> list[dict] | None:

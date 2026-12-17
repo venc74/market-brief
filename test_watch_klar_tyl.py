@@ -41,7 +41,7 @@ assert H.iloc[-252:].idxmax().date().isoformat() == "2026-01-12" and len(KB) >= 
 print(f"  ✓ върхът $33.10 (12.01.2026), {r['off_high_pct']}% под него; върхът от листването $47.22 — извън 252-те сесии")
 
 print("── 2. РЕАЛНО: новините по име — фийдовете на Yahoo за KLAR и TYL ──")
-want = {"KLAR": 10, "TYL": 16}
+want = {"KLAR": 10, "TYL": 15}       # 17.12.2026 (Г2): 16 → 15 — пресрелийзът на CHAMP („… working in partnership with Tyler Technologies“) е чужд
 for t in ("KLAR", "TYL"):
     keys = wm.company_keys(NEW[t], [v for k, v in NEW.items() if k != t])
     assert keys == {"Klarna"} if t == "KLAR" else keys == {"Tyler"}, keys

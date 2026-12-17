@@ -241,9 +241,17 @@ def priority_matchers(entries: list[dict] | None) -> list[tuple[str, re.Pattern]
         alts = []
         if len(name) >= 3 and name.casefold() not in _GENERIC:                # „Nasdaq“ (NDAQ) — общо име, само тикърът
             alts.append(r"\b" + re.escape(name) + r"\b" if not name.isupper() or len(name) <= 3 else r"(?i:\b" + re.escape(name) + r"\b)")
-        for w in re.findall(r"[A-Za-z][A-Za-z0-9&-]{3,}", name):
-            if w.casefold() not in _GENERIC and w != name:
-                alts.append(r"(?i:\b" + re.escape(w) + r"\b)" if w.isupper() else r"\b" + re.escape(w) + r"(?:'s|’s)?\b")
+        # 17.12.2026 (пакет 17.12, Г2): частично име — само ПЪРВАТА дума на името (с продължението от името по желание: „Palo Alto“), и в priority_hits —
+        # без чужда дума с главна буква до нея. До 17.12 всяка дума от 4+ букви: „One Nation“ → LYV (Live Nation), „Trump Tower“ → AMT, „LeBron James“ → RJF / JHX,
+        # „Tom Cruise“ → NCLH, „Social Security“ → KTOS. По 3131 заглавия 19.11–17.12 с 920 имена: 51 частични → 32, фалшивите ~29 → ~4 (Fortune, Tyson …); губи „Disney“ (Walt Disney).
+        ws = name.split()
+        w = ws[0] if ws else ""
+        if len(ws) > 1 and re.fullmatch(r"[A-Za-z][A-Za-z0-9&-]{3,}", w):
+            if w.casefold() not in _GENERIC:
+                cont = "".join(r"(?:\s+" + re.escape(x) + ")?" for x in ws[1:3])
+                alts.append(r"(?P<part>" + (r"(?i:\b" + re.escape(w) + r"\b)" if w.isupper() else r"\b" + re.escape(w)) + cont + r")(?:'s|’s)?\b")
+            elif len(ws) > 2 and ws[1].casefold() not in _GENERIC:          # обща първа дума („Live Nation Entertainment“) — първите две думи заедно
+                alts.append(r"(?P<part>\b" + re.escape(w) + r"\s+" + re.escape(ws[1]) + r")(?:'s|’s)?\b")
         if len(t) >= 3 and t.isalpha():
             alts.append(r"\b" + re.escape(t) + r"\b")
         if alts:
@@ -251,9 +259,27 @@ def priority_matchers(entries: list[dict] | None) -> list[tuple[str, re.Pattern]
     return out
 
 
+_CAPW = re.compile(r"[A-Z][\w.&'’-]*")
+
+
+def _foreign_neighbor(title: str, a: int, b: int) -> bool:
+    """17.12.2026 (Г2): частичното име е част от ДРУГО име — до него е дума с главна буква („One Nation“, „Trump Tower“, „Tom Cruise“); след „'s“ — следващата не се гледа."""
+    before = re.search(r"([A-Z][\w.&'’-]*)\s+$", title[:a])
+    poss = re.match(r"(?:'s|’s)", title[b:])
+    after = None if poss else re.match(r"\s+([A-Z][\w.&'’-]*)", title[b:])
+    return bool(before) or bool(after)
+
+
 def priority_hits(title: str, matchers: list) -> list[str]:
-    """Тикърите, чиито имена / тикъри са в заглавието."""
-    return [t for t, rx in matchers or [] if rx.search(title or "")]
+    """Тикърите, чиито имена / тикъри са в заглавието (частичното име — без чужда съседна дума с главна буква, 17.12)."""
+    out = []
+    for t, rx in matchers or []:
+        for m in rx.finditer(title or ""):
+            if m.groupdict().get("part") and _foreign_neighbor(title, m.start("part"), m.end("part")):
+                continue
+            out.append(t)
+            break
+    return out
 
 
 def prioritize(items: list[dict], matchers: list) -> tuple[list[dict], int]:

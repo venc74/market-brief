@@ -40,7 +40,7 @@ for t in T:
     for e in feedparser.parse(rss(t)).entries:
         total += 1
         kept += bool(wm.about_company(t, keys, e.title, e.get("summary") or ""))
-assert (kept, total) == (171, 262), (kept, total)
+assert (kept, total) == (159, 262), (kept, total)     # 17.12.2026 (Г2): 171 → 159 — компанията само по-нататък в резюмето (PairSoft, Bright Uro, „Salesforce Hunter“ …)
 config.WATCH_MAX_NEWS_PER_TICKER = 50
 ai = wm._rss_news("AI", 24 * 3650, wm.company_keys(FX["info"]["AI"]["longName"]), fetch=lambda url: rss("AI"))                  # СИНТЕТИЧНО: широк прозорец
 titles = [n["title"] for n in ai]
