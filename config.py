@@ -460,6 +460,10 @@ PREOPEN_NEWS_FALLBACK_HOURS = float(os.getenv("PREOPEN_NEWS_FALLBACK_HOURS", 9))
 # в S&P 500 (дневните позиции на SPY от SSGA; класовете на една компания — заедно, по емитента в CUSIP: GOOGL + GOOG) с гап ≥ ±PREOPEN_MEGA_GAP_PCT в двете посоки.
 # Реално 12.11, 09:05 Ню Йорк: NVDA −10.8% ($155.09; затваряне $173.85), ES −0.66%, NQ −1.34%. Отделно теглене от универса — покритието не се пипа.
 PREOPEN_FUTURES = {"ES=F": "ES (S&P 500)", "NQ=F": "NQ (Nasdaq-100)"}
+# 17.12.2026 (пакет 17.12, Б7): тримесечното ролване — в прозореца преди падежа (третият петък) промяната се смята по следващия договор (src/futures_roll.py);
+# 14.12: ES=F +1.26% беше мартенски срещу декемврийското затваряне, мартенски срещу мартенски — +0.32%.
+FUTURES_ROLL_FIX = os.getenv("FUTURES_ROLL_FIX", "1") == "1"
+FUTURES_ROLL_WINDOW_DAYS = int(os.getenv("FUTURES_ROLL_WINDOW_DAYS", 10))
 PREOPEN_MEGA_WEIGHT_PCT = float(os.getenv("PREOPEN_MEGA_WEIGHT_PCT", 2.0))
 PREOPEN_MEGA_GAP_PCT = float(os.getenv("PREOPEN_MEGA_GAP_PCT", 3.0))
 SPY_HOLDINGS_URL = "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx"

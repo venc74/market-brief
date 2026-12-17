@@ -172,12 +172,18 @@ def market_rows(frames: dict | None, now_utc, session: str, quotes: dict | None 
     frames = frames or {}
     out = []
     cm = sessions.close_minute(session)
+    from src import futures_roll
+    roll = futures_roll.contracts(preopen._ny(now_utc).date())                       # 17.12.2026 (пакет 17.12, Б7): седмицата на смяна на договора
     for sym, label in (("ES=F", "ES (S&P 500 фючърс)"), ("NQ=F", "NQ (Nasdaq-100 фючърс)"), ("DX-Y.NYB", "долар (DXY)")):
-        p = preopen.futures_point(frames.get(sym), (quotes or {}).get(sym), now_utc)
+        rc = roll.get(sym)
+        rp = preopen.premarket_point(frames.get(rc), now_utc) if rc else None
+        rok = bool(rp and rp["prev_close"])
+        p = rp if rok else preopen.futures_point(frames.get(sym), (quotes or {}).get(sym), now_utc)
         if p and p["prev_close"]:
             ch = (p["pm_price"] / p["prev_close"] - 1) * 100
             px = f"{p['pm_price']:,.2f}".replace(",", " ")
-            txt = (f"{label} {ch:+.2f}% ({px} в {p['pm_last_ny']} Ню Йорк спрямо {cm // 60:02d}:{cm % 60:02d} на {session[8:10]}.{session[5:7]}; Yahoo)" if p.get("source") == "bars" else
+            rn = f"; {futures_roll.note(preopen._ny(now_utc).date(), rc)}" if rok else ""
+            txt = (f"{label} {ch:+.2f}% ({px} в {p['pm_last_ny']} Ню Йорк спрямо {cm // 60:02d}:{cm % 60:02d} на {session[8:10]}.{session[5:7]}{rn}; Yahoo)" if p.get("source", "bars") == "bars" else
                    f"{label} {ch:+.2f}% ({px} — котировка Yahoo, без 5-мин. бари; спрямо {p.get('base_label')})")
             out.append({"label": label, "ok": True, "chg_pct": round(ch, 2), "price": round(p["pm_price"], 2), "source": p.get("source"), "text": txt})
         else:
@@ -300,7 +306,8 @@ def run_for_brief(today: str, prev_brief: dict, *, ours: dict | None = None, poo
     extra = [r for r in extra if yahoo_when(qs.get(r["ticker"]), session.isoformat()) != "преди отварянето"]
     tickers = [r.get("ticker") for r in cal_rows + extra if r.get("ticker")]
     try:
-        frames = _po.fetch_market(["ES=F", "NQ=F", "DX-Y.NYB", "ZN=F", "^TNX"] + tickers)
+        from src import futures_roll
+        frames = _po.fetch_market(["ES=F", "NQ=F", "DX-Y.NYB", "ZN=F", "^TNX"] + list(futures_roll.contracts(_po._ny(now_utc).date()).values()) + tickers)   # 17.12.2026 (Б7)
     except Exception as e:
         frames = {}
         errors.append(f"цените от Yahoo не се изтеглиха: {type(e).__name__}")

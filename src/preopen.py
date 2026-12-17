@@ -886,15 +886,21 @@ def market_block(frames: dict, weights: dict | None, now_utc, fetch_error: str |
     """
     now = _ny(now_utc)
     out = {"futures": [], "futures_missing": [], "mega": [], "mega_quiet": [], "mega_missing": [], "weights": weights or {}, "session": None}
+    from src import futures_roll
+    roll = futures_roll.contracts(now.date())                                          # 17.12.2026 (пакет 17.12, Б7): седмицата на смяна на договора
     for sym, label in config.PREOPEN_FUTURES.items():
-        p = futures_point((frames or {}).get(sym), (quotes or {}).get(sym), now)          # 27.11.2026 (т. 3): без бари — котировката
+        rc, rp = roll.get(sym), None
+        if rc:
+            rp = premarket_point((frames or {}).get(rc), now)                          # следващият договор — цената и затварянето от един договор
+        p = rp if (rp and rp["prev_close"]) else futures_point((frames or {}).get(sym), (quotes or {}).get(sym), now)          # 27.11.2026 (т. 3): без бари — котировката
         if not p or not p["prev_close"]:
             out["futures_missing"].append(label)
             continue
         out["session"] = out["session"] or p["session"]
         out["futures"].append({"symbol": sym, "label": label, "price": round(p["pm_price"], 2), "prev_close": round(p["prev_close"], 2),
                                "chg_pct": _pct(p["pm_price"], p["prev_close"]), "last_ny": p["pm_last_ny"], "source": p.get("source", "bars"),
-                               **({"base_label": p["base_label"]} if p.get("base_label") else {})})
+                               **({"base_label": p["base_label"]} if p.get("base_label") else {}),
+                               **({"contract": rc, "roll_note": futures_roll.note(now.date(), rc)} if rp and rp["prev_close"] else {})})
     for c in (weights or {}).get("companies") or []:
         p = premarket_point((frames or {}).get(c["ticker"]), now)
         if not p or not p["prev_close"]:
@@ -915,7 +921,7 @@ def market_text(m: dict, fetch_error: str | None = None) -> list[str]:
     when = f" на {s[8:10]}.{s[5:7]}" if s else ""
     lines = []
     from src import sessions
-    fut = [f"{f['label']} {f['chg_pct']:+.2f}% ({_num(f['price'])} в {f['last_ny']})" if f.get("source", "bars") == "bars" else
+    fut = [f"{f['label']} {f['chg_pct']:+.2f}% ({_num(f['price'])} в {f['last_ny']}" + (f"; {f['roll_note']}" if f.get("roll_note") else "") + ")" if f.get("source", "bars") == "bars" else
            f"{f['label']} {f['chg_pct']:+.2f}% ({_num(f['price'])} — котировка Yahoo, без 5-мин. бари; спрямо {f.get('base_label') or 'предишното затваряне'})"     # 27.11.2026 (т. 3)
            for f in m.get("futures") or []]
     cm = sessions.close_minute(s) if s else 16 * 60
@@ -948,7 +954,8 @@ def market_text(m: dict, fetch_error: str | None = None) -> list[str]:
 def market_section(market_fn, weights_fn, now_utc, day: str, quote_fn=None) -> dict:
     """Теглата → символите (фючърсите + компаниите) → бари → market_block. Провал на тегленето на бари → редът казва „без цена“, не изчезва."""
     weights = weights_fn(day) if weights_fn else None
-    syms = list(config.PREOPEN_FUTURES) + [c["ticker"] for c in (weights or {}).get("companies") or []]
+    from src import futures_roll
+    syms = list(config.PREOPEN_FUTURES) + list(futures_roll.contracts(_ny(now_utc).date()).values()) + [c["ticker"] for c in (weights or {}).get("companies") or []]   # 17.12.2026 (Б7)
     frames, err = {}, None
     try:
         frames = market_fn(syms) if market_fn else {}
