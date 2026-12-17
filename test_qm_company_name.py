@@ -95,7 +95,9 @@ b["qm_diag"] = {"universe": 903, "with_history": 892, "leaders": 167, "candidate
 b.setdefault("backtest", {})["qm_breakout"] = backtest.get_qm_summary()                                  # празна книга във временна папка
 raw = render.render_dashboard(b)
 sec = raw[raw.index('<section id="qm">'):raw.index("</section>", raw.index('<section id="qm">'))]
-shown = [htmllib.unescape(m) for m in re.findall(r'<div class="qm-company">(.*?)</div>', sec)]
+# 17.12.2026 (пакет 17.12, Д4): името — веднъж, до тикъра („DOCN · DigitalOcean“); отделният ред qm-company — само когато там го няма
+assert 'class="qm-company"' not in sec
+shown = [htmllib.unescape(m) for _t, m in re.findall(r'class="qm-sym">(\w+)<span class="tk-name"[^>]*> · ([^<]*)</span>', sec)]
 assert [c["company"] for c in CARDS] == ["DigitalOcean Holdings, Inc.", "Corcept Therapeutics Incorporated", "Charles River Laboratories International, Inc."]      # пълните РЕАЛНИ имена (longName) са в данните
 assert shown == ["DigitalOcean", "Corcept Therapeutics", "Charles River Laboratories…"], shown          # за показване: без правни окончания, рязане по дума със «…» (34 знака)
 em = htmllib.unescape(render._qm_email_block(b))
@@ -114,6 +116,7 @@ for mode in ("fail", "empty"):
     r2 = render.render_dashboard(bb)
     s2 = r2[r2.index('<section id="qm">'):r2.index("</section>", r2.index('<section id="qm">'))]
     assert 'class="qm-company"' not in s2 and all(f'class="qm-sym">{t}' in s2 for t in by), mode        # картите са, редът с компания го няма
+    assert 'class="tk-name"' not in s2 or all(f'class="qm-sym">{t}<span class="tk-name"' not in s2 for t in by), mode        # и до тикъра — без име
     assert render._qm_email_block(bb)
 print("  ✓ при отказ на Yahoo / тикър без име: компанията е тикърът, картите се рендират без ред с компания, без изключение")
 MODE.update({"fail": False, "empty": False})

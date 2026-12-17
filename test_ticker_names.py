@@ -59,7 +59,7 @@ for t in named:
     assert f'{t}<span class="tk-name" style="font-family:\'IBM Plex Sans\',sans-serif;font-weight:400;font-size:.85em;color:var(--muted)"> · {S(t)}</span>' in page, t
 print(f"  ✓ РЕАЛНИЯТ радар от 19.10: " + ", ".join(f"{t} · {S(t)}" for t in named))
 tpl = (ROOT / "templates" / "dashboard.html.j2").read_text(encoding="utf-8")
-for spot in ('{{ r.ticker }}{{ tn(r.ticker, r.company) }}', '<span class="qm-sym">{{ c.ticker }}{{ tn(c.ticker, c.company) }}', '<span class="glb-sym">{{ g.ticker }}</span>{{ tn(g.ticker, g.company) }}',
+for spot in ('{{ r.ticker }}{{ tn(r.ticker, r.company) }}', '<span class="qm-sym">{{ c.ticker }}{{ tn(c.ticker, c.company) }}', '<span class="wt-t">{{ g.ticker }}',     # 17.12.2026 (Д4): GLB — името е в реда на таблицата (wt-name), картата под него — без повторение
              '{{ p.ticker }}{{ tn(p.ticker, p.company) }}{{ markers_html(p.markers) }}{{ spinoff_note_html(p) }}</td><td>{{ p.entry_date }}', '{{ x.ticker }}</b>{{ tn(x.ticker) }}'):
     assert spot in tpl, spot
 src = (ROOT / "src" / "main.py").read_text(encoding="utf-8")
