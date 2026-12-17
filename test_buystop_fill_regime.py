@@ -26,6 +26,11 @@ assert backtest.fill_regime_groups(recs, visible=False)["Defensive"]["avg_r"] is
 assert backtest.fill_regime_groups([{"fill_date": None, "fill_regime": "Cash"}]) == {}
 assert backtest.fill_regime_groups([{"fill_date": "2026-12-01"}]) == {"н/д": {"filled": 1, "closed": 0, "avg_r": None}}
 print("  ✓ Defensive 8 / 8, Offensive 1 / 1 (WSM); CSX — към Defensive, не към Cash")
+# 17.12.2026 (пакет 17.12, В2): РЕАЛНО — записът на ROKU в buy-stop книгата към 17.12 (сделка с Fox, приключила по 8-K) — извън реда, както „обемът потвърди“ (16 → 15)
+ROKU = {"ticker": "ROKU", "category": "buystop", "status": "deal_closed", "entry_date": "2026-10-20", "fill_date": "2026-10-22", "fill_price": 159.89, "fill_regime": "Defensive", "deal": {"buyer": "Fox Corporation", "announced": "2026-06-14", "filing_date": "2026-06-15", "seen": "2026-10-27"}, "realized_r": None}
+assert backtest.fill_regime_groups(recs + [ROKU], visible=True) == g
+assert backtest.entry_volume_groups(recs + [ROKU], True)["excluded"] == 1
+print("  ✓ ROKU (сделка) — извън „По режим при входа“, както в „обемът потвърди“")
 
 print("── 2. Страницата (СИНТЕТИЧНО: рамката от 19.10 с реалните записи) ──")
 path = config.DATA_DIR / "backtest_tracker.json"

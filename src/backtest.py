@@ -2626,8 +2626,8 @@ def fill_regime_groups(records: list[dict], visible: bool = True) -> dict:
     """
     out: dict = {}
     for r in records:
-        if not r.get("fill_date"):
-            continue
+        if not r.get("fill_date") or label_of(r):                              # 17.12.2026 (пакет 17.12, В2): сделка / събитие — извън, както „обемът потвърди“
+            continue                                                           # (17.12: ROKU — 16 тук срещу 15 във всички други редове)
         g = out.setdefault(r.get("fill_regime") or "н/д", {"filled": 0, "closed": 0, "_rs": []})
         g["filled"] += 1
         if r.get("realized_r") is not None:
