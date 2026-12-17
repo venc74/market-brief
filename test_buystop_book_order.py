@@ -132,7 +132,7 @@ b["watchlist"] = [new["EXPD"], new["ANET"]]
 page = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", render.render_dashboard(b))))
 assert "✅ задействан в buy-stop книгата на 09.10 по $194.59" in page and "Чака пробив: buy-stop $194.59" not in page        # 26.10.2026 (етап 4б, т. 10): ред, не карта
 row = page[page.index("На радара (2)"):][:900]
-assert "ANET" in row and "✅ задействан в buy-stop книгата на 09.10 по $215.38, стоп $197.70 (8.2% под входа), текущо +0.1R; днес: над pivot без обем ≥ 1.5×" in row and "стоп 9.2%" not in row
+assert "ANET" in row and "✅ задействан в buy-stop книгата на 09.10 по $215.38, стоп $197.70 (8.2% под входа), текущо +0.1R; в позиция от 09.10; днес: над pivot без обем ≥ 1.5×" in row and "стоп 9.2%" not in row
 waiting, radar = render.split_canslim([new["ANET"]])
 assert not waiting and radar[0]["reason"].startswith("✅ задействан в buy-stop книгата на 09.10 по $215.38")
 waiting, radar = render.split_canslim([old["ANET"]])

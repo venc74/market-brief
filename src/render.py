@@ -1077,7 +1077,21 @@ def _radar_reason(c: dict) -> str:
     if bk and isinstance(bk.get("fill_price"), (int, float)) and isinstance(bk.get("stop_loss"), (int, float)) and bk["fill_price"] > 0:
         # същият текст като досегашния компактен ред (12.10 / 27.10): стопът е на книгата, днешният сетъп — допълнение
         r, fd = bk.get("current_r"), _dm(bk.get("fill_date"))
-        today_txt = f"в позиция от {fd}; днес под pivot" if kind == "below_pivot" else f"днес: {watchlist_exits.setup_text(setup) or kind}"
+        # 17.12.2026 (пакет 17.12, В3): „в позиция от ДД.ММ“ — при ВСЕКИ сетъп (до 17.12 само при „под pivot“, затова CBOE / NDAQ изглеждаха разменени: 14.12 NDAQ
+        # „широк стоп 10.6%“, CBOE „в позиция; под pivot“, 15.12 — обратно; реално: pivot на CBOE $379.76 → $383.80 (стопът $343.22 → 9.6% → 10.6%), структурният стоп
+        # на NDAQ $101.58 → $103.45 (10.6% → 9.0%)). Широкият стоп — с числата и „за нов вход“: позицията държи стопа от книгата.
+        if kind == "below_pivot":
+            today_txt = f"в позиция от {fd}; днес под pivot"
+        elif kind == "too_wide" and isinstance(setup.get("struct_risk_pct"), (int, float)) and isinstance(setup.get("struct_stop"), (int, float)):
+            piv = setup.get("buy_stop") or c.get("pivot")
+            try:
+                piv_txt = f" pivot ${float(piv):.2f}"
+            except (TypeError, ValueError):
+                piv_txt = " pivot"
+            today_txt = (f"в позиция от {fd}; днес: структурният стоп ${setup['struct_stop']:.2f} е {setup['struct_risk_pct']:.1f}% под{piv_txt} "
+                         f"(> {config.STOP_REJECT_STRUCT_RISK_PCT:g}%) — за нов вход; позицията държи стопа от книгата")
+        else:
+            today_txt = f"в позиция от {fd}; днес: {watchlist_exits.setup_text(setup) or kind}"
         return (f"✅ задействан в buy-stop книгата на {fd} по ${bk['fill_price']:.2f}, стоп ${bk['stop_loss']:.2f} "
                 f"({(bk['fill_price'] - bk['stop_loss']) / bk['fill_price'] * 100:.1f}% под входа)" + (f", текущо {r:+.1f}R" if isinstance(r, (int, float)) else "") + f"; {today_txt}")
     if kind == "deal":
