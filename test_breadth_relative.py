@@ -53,6 +53,6 @@ print("── 3. СИНТЕТИЧНО: историята от записани�
 for d, v in (("2026-11-16", 67.7), ("2026-11-17", 63.7), ("2026-11-18", 55.6)):
     (config.DATA_DIR / f"{d}.json").write_text(json.dumps({"thermometer": {"indicators": [{"name": "Market Breadth (% над 40dMA)", "value": v}]}}), encoding="utf-8")
 (config.DATA_DIR / "2026-11-15.json").write_text("{не е json", encoding="utf-8")
-assert th.breadth_history("2026-11-18") == [("2026-11-16", 67.7), ("2026-11-17", 63.7)]
+assert th.breadth_history("2026-11-18") == [("2026-11-16", 67.7, "2026-11-13"), ("2026-11-17", 63.7, "2026-11-16")]      # 17.12.2026 (А3): и сесията на стойността
 print("  ✓ днешният и нечетимият — вън")
 print("\n✅ test_breadth_relative: всичко мина")

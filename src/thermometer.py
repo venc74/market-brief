@@ -670,8 +670,27 @@ def breadth_history(today: str | None = None, n: int | None = None) -> list[tupl
             continue
         v = (ind or {}).get("value")
         if isinstance(v, (int, float)) and not (ind or {}).get("hide"):
-            out.append((f.stem, float(v)))
+            dd = brief_data_date(b, ind, f.stem)
+            if out and dd and out[-1][2] == dd:                                 # 17.12.2026 (пакет 17.12, А3): същата сесия като предишния бриф — не е нова точка
+                continue
+            out.append((f.stem, float(v), dd))
     return out[-(n or config.BREADTH_HIST_BRIEFS):]
+
+
+def brief_data_date(b: dict, ind: dict | None, stem: str) -> str | None:
+    """
+    17.12.2026 (пакет 17.12, А3): сесията, от която е стойността в записан бриф — as_of на уреда (от 17.12), иначе bar_freshness при застоял бар (data_from — 16.12: 14.12),
+    иначе последната сесия преди брифа (sessions.prev_session). Чиста функция; грешка → None.
+    """
+    try:
+        if (ind or {}).get("as_of"):
+            return str(ind["as_of"])[:10]
+        bf = (b or {}).get("bar_freshness") or {}
+        if bf.get("ok") is False and bf.get("data_from"):
+            return str(bf["data_from"])[:10]
+        return _sessions.prev_session(stem).isoformat()
+    except Exception:
+        return None
 
 
 def breadth_color_note() -> str:
@@ -694,6 +713,13 @@ def breadth_relative(ind: dict, hist: list[tuple[str, float]]) -> dict:
     v = ind.get("value")
     if ind.get("hide") or not isinstance(v, (int, float)):
         return ind
+    # 17.12.2026 (пакет 17.12, А3): днешната стойност е от същата сесия като последната точка в историята (застоял бар — 16.12: 14.12, като в брифа от 15.12) → тази точка
+    # е самата днешна стойност: вън от перцентила и от „от предишния бриф“, с изрична бележка. hist — (дата, стойност[, сесия]).
+    same = None
+    if hist and len(hist[-1]) >= 3 and ind.get("as_of") and hist[-1][2] == str(ind["as_of"])[:10]:
+        same = hist[-1]
+        hist = hist[:-1]
+    hist = [tuple(h[:2]) for h in hist or []]
     vals = [x for _, x in hist or []]
     extreme = v < config.BREADTH_CAPITULATION_THRESHOLD or v > config.BREADTH_OVERBOUGHT_THRESHOLD
     old_note = ind.get("label", "").split(" (", 1)[1].rsplit(")", 1)[0] if " (" in ind.get("label", "") else ""
@@ -717,10 +743,15 @@ def breadth_relative(ind: dict, hist: list[tuple[str, float]]) -> dict:
     # 10.12.2026 (пакет 10.12, В8): и дневната промяна — от предишния записан бриф, с датата му (пропуснат бриф → датата го казва)
     p1d, p1 = hist[-1]
     day = f" · от предишния бриф ({p1d[8:10]}.{p1d[5:7]}) {p1:.1f}% → {v:.1f}%, {v - p1:+.1f} п.п."
+    if same:                                                                    # 17.12.2026 (А3): вместо „28.1% → 28.1%, +0.0 п.п.“ (16.12)
+        sd = same[2]
+        day = f" · стойността е от {sd[8:10]}.{sd[5:7]}, като в брифа от {same[0][8:10]}.{same[0][5:7]} — дневният бар не е обновен, не е нова точка"
     dirw = day + dirw
     since = hist[0][0]
     ind["relative"] = {"n": len(vals), "since": since, "pct": pct, "low": round(lo, 1), "high": round(hi, 1), "prev": prev, "word": word,
                        "prev_day": {"date": p1d, "value": p1, "chg_pp": round(v - p1, 1)}}
+    if same:
+        ind["relative"]["same_session_as"] = same[0]
     ind["label"] = (f"{v:.1f}% над 40dMA — {word}: {pct}-и перцентил от {len(vals)} брифа (от {since[8:10]}.{since[5:7]}; праг: под {config.BREADTH_REL_LOW_PCT:g}-и = {lo:.1f}% — слаба, "
                     f"над {config.BREADTH_REL_HIGH_PCT:g}-и = {hi:.1f}% — силна){dirw}" + (f" · {old_note}" if extreme and old_note else "")
                     + f" · {breadth_color_note()}")                              # 17.12.2026 (Б2): и прагът за цвета
