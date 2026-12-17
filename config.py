@@ -847,6 +847,7 @@ NEWS_FRONT_FEEDS = {
 THEME_MIN_PUBLISHERS = int(os.getenv("THEME_MIN_PUBLISHERS", 3))      # издатели (FT, Reuters, AP, CNBC) — или
 THEME_MIN_HEADLINES = int(os.getenv("THEME_MIN_HEADLINES", 6))        # заглавия
 THEME_SINGLE_MAX_SHARE = float(os.getenv("THEME_SINGLE_MAX_SHARE", 0.08))   # едно име е тема само ако е в до толкова от заглавията („Trump“, „China“ — твърде общи)
+THEME_MORE_MAX = int(os.getenv("THEME_MORE_MAX", 8))                  # 17.12.2026 (пакет 17.12, Б1): „Още теми“ — темите след първите THEME_MAX (Bank of England в 15:05 на 17.12 — 8-а)
 THEME_MAX = int(os.getenv("THEME_MAX", 3))
 THEME_POOL_PER_THEME = int(os.getenv("THEME_POOL_PER_THEME", 4))      # колко заглавия от темата влизат първи в пула към подбора
 # 04.12.2026 (пакет 30.11–04.12, А1а): груповото движение на деня — от цените (src/group_moves.py). Нашата карта — темите, които GICS разпръсква (киберсигурността е в 4 подиндустрии;

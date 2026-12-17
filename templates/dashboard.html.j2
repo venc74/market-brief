@@ -521,7 +521,9 @@
 <section class="themes" style="border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0">
   <h2 style="margin:0 0 6px">Топ теми{% if top_themes_at %} <span class="small" style="font-weight:400;color:var(--muted)">· обновени в {{ top_themes_at }} Берлин (с новите заглавия след сутрешния бриф)</span>{% endif %}</h2>
   {% for t in top_themes %}<div class="small" style="font-size:12.5px;margin:4px 0">„{{ t.headline }}“ <span style="color:var(--muted)">({{ t.source }} · {{ t.n_publishers }} източника: {{ t.publishers }} · {{ t.n_headlines }} заглавия{% if t.when %} · последно {{ t.when }}{% endif %}{% if t.front %} · първа страница{% endif %}{% if t.new_theme %} · нова от сутринта{% elif t.n_new %} · +{{ t.n_new }} след сутринта{% endif %})</span></div>{% endfor %}
-  <div class="small" style="font-size:11px;color:var(--muted);margin-top:4px">От кода, без AI: заглавията от всички източници (и първата страница — FT World, Reuters World) за прозореца, групирани по общи имена; тема е група от ≥ {{ theme_min_pub }} издателя или ≥ {{ theme_min_n }} заглавия. Заглавията ѝ влизат първи в подбора на новините.</div>
+  {# 17.12.2026 (пакет 17.12, Б1): темите след първите три — един ред (решението на Bank of England на 17.12 беше пета) #}
+  {% if top_themes_more %}<div class="small" style="font-size:12px;margin:4px 0">Още теми: {% for t in top_themes_more %}<b>{{ t.key }}</b> <span style="color:var(--muted)">(„{{ t.headline }}“ · {{ t.n_publishers }} изд. · {{ t.n_headlines }} загл.{% if t.front %} · първа страница{% endif %})</span>{{ "; " if not loop.last else "" }}{% endfor %}</div>{% endif %}
+  <div class="small" style="font-size:11px;color:var(--muted);margin-top:4px">От кода, без AI: заглавията от всички източници (и първата страница — FT World, Reuters World) за прозореца, групирани по общи имена; тема е група от ≥ {{ theme_min_pub }} издателя или ≥ {{ theme_min_n }} заглавия; съставно име („Bank of England“, „House of Lords“) е едно име, съкращението му (BoE) — същото. Заглавията ѝ влизат първи в подбора на новините.</div>
 </section>
 {% endif %}
 

@@ -58,7 +58,22 @@ def _norm(tok: str) -> str:
     return {"U.S": "US", "U.S.": "US", "U.K": "UK"}.get(t, t).upper()
 
 
-def tokens(title: str, later_caps: set | None = None, known: set | None = None) -> set[str]:
+# 17.12.2026 (пакет 17.12, Б1): съставно име „X of Y“ (Bank of England, House of Lords) — ЕДНО име, не „ENGLAND“; съкращението му (BoE) — същото име (aliases в themes)
+_COMPOUND = re.compile(r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\s+of\s+(?:the\s+)?([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b")
+
+
+def compounds(title: str) -> list[tuple[str, int, int]]:
+    """17.12.2026 (Б1): съставните имена в заглавието → [(ИМЕ, начало, край)]; „Bank of England holds …“ → [("BANK OF ENGLAND", 0, 15)]. Чиста функция."""
+    t = _SUFFIX.sub("", title or "")
+    return [(f"{m.group(1)} OF {m.group(2)}".upper(), m.start(), m.end()) for m in _COMPOUND.finditer(t)]
+
+
+def acronym(name: str) -> str:
+    """17.12.2026 (Б1): „BANK OF ENGLAND“ → „BOE“ (първите букви на думите, вкл. OF)."""
+    return "".join(w[0] for w in name.split())
+
+
+def tokens(title: str, later_caps: set | None = None, known: set | None = None, aliases: dict | None = None) -> set[str]:
     """
     Ключовите имена в заглавието (нормализирани, главни). Първата дума — само ако е съкращение, притежателна („Nvidia's“), е име и по-нататък в друго заглавие, или (04.12.2026,
     пакет 30.11–04.12, А1б) е известно име (known — translate.KNOWN_NAMES): на 03.12 „Anthropic, others support US post-quantum encryption guidance“ (Reuters) и „Anthropic gives the
@@ -66,9 +81,16 @@ def tokens(title: str, later_caps: set | None = None, known: set | None = None) 
     """
     t = _SUFFIX.sub("", title or "")
     out = set()
+    spans = []
+    for name, a, b in compounds(t):                                          # 17.12.2026 (Б1): съставното име е ключ; думите в него — не поотделно
+        out.add(name); spans.append((a, b))
     for k, m in enumerate(_TOKEN.finditer(t)):
         raw = m.group(0)
+        if any(a <= m.start() < b for a, b in spans):
+            continue
         n = _norm(raw)
+        if aliases and n in aliases:                                          # BOE → BANK OF ENGLAND, когато съставното име е в пула
+            out.add(aliases[n]); continue
         if not n or n in _STOP or len(n) < 2:
             continue
         if m.start() == 0 and not (raw.isupper() or re.search(r"['’]s$", raw) or (later_caps is not None and n in later_caps) or (known is not None and n in known)):
@@ -111,7 +133,14 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
         for m in _TOKEN.finditer(_SUFFIX.sub("", r["title"])):
             disp.setdefault(_norm(m.group(0)), re.sub(r"['’]s$", "", m.group(0)).strip(".-'’"))
     known = _known()
-    toks = [tokens(r["title"], caps, known) for r in uniq]
+    aliases = {}                                                                 # 17.12.2026 (Б1): съкращението на съставно име от пула → името (BoE → Bank of England)
+    for r in uniq:
+        for name, a, b in compounds(r["title"]):
+            ac = acronym(name)
+            if len(ac) >= 3:
+                aliases.setdefault(ac, name)
+                disp.setdefault(name, _SUFFIX.sub("", r["title"])[a:b])
+    toks = [tokens(r["title"], caps, known, aliases) for r in uniq]
     n = len(uniq)
     freq: dict = {}
     for ts in toks:
@@ -163,6 +192,11 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
                     "items": [{"title": r["title"], "source": r["source"], "published": r.get("published")} for r in its]})
     out.sort(key=lambda t: (not t["front"], -t["n_publishers"], -t["n_headlines"]))
     return out[:max_n or config.THEME_MAX]
+
+
+def more_summary(themes_: list[dict]) -> list[dict]:
+    """17.12.2026 (пакет 17.12, Б1): темите след първите THEME_MAX — за реда „Още теми“ (без заглавията им). Чиста функция."""
+    return [{k: t.get(k) for k in ("key", "headline", "source", "published", "publishers", "n_publishers", "n_headlines", "front")} for t in themes_ or []]
 
 
 def pool_items(themes_: list[dict], per_theme: int | None = None) -> list[dict]:

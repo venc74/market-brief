@@ -1163,7 +1163,8 @@ def run() -> dict:
         "week_calendar": week_calendar if config.ENABLE_WEEK_CALENDAR else None,     # 16.11.2026 (т. 8)
         "bls_key": bls_key,                                              # 07.12.2026: {"state": valid / invalid / missing / unchecked} — без самия ключ
         "overnight": overnight_block if config.ENABLE_OVERNIGHT else None,          # 18.11.2026 (спешно, т. 2): „Нощта“
-        "top_themes": [{**t, "items": (t.get("items") or [])[:8]} for t in news_aggregator.LAST_THEMES] if config.ENABLE_NEWS else None,     # 19.11.2026 (пакет 19.11, т. 2)
+        "top_themes": [{**t, "items": (t.get("items") or [])[:8]} for t in news_aggregator.LAST_THEMES] if config.ENABLE_NEWS else None,
+        "top_themes_more": list(news_aggregator.LAST_THEMES_MORE) if config.ENABLE_NEWS else None,        # 17.12.2026 (пакет 17.12, Б1): „Още теми“     # 19.11.2026 (пакет 19.11, т. 2)
         "novelty": novelty_out,                                          # 20.11.2026 (пакет 20.11, т. 2): „Нови днес“ във всеки скрийнър
         "books_earnings_skips": [x for x in backtest.LAST_EARNINGS_SKIPS if x.get("date") == today],     # 19.11.2026 (пакет 19.11, т. 5): без нов вход заради отчет
         "offering_warnings": {t: h["text"] for t, h in (offering_found or {}).items()},   # 16.11.2026 (т. 13): емисии на акции — по тикър (книгите и наблюдаваните на страницата)

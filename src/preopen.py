@@ -1225,7 +1225,9 @@ def news_refresh(brief: dict | None, now_utc, *, records: list | None = None, wa
         out["dead"] = [d.get("source") for d in (w.get("dead") or []) + (w.get("front_dead") or []) if d.get("source")]
         # (1) темите: сутрешният пул (news_diag["raw"], иначе пулът към модела) + новите
         before = [set(t.get("names") or []) for t in (brief or {}).get("top_themes") or []]     # „нова“ — без общо име със сутрешна тема (ключът се мени при сливане)
-        for t in top_themes.themes(morning_pool(brief) + new):
+        all_th = top_themes.themes(morning_pool(brief) + new, max_n=config.THEME_MAX + config.THEME_MORE_MAX)     # 17.12.2026 (пакет 17.12, Б1): и „Още теми“
+        out["themes_more"] = top_themes.more_summary(all_th[config.THEME_MAX:])
+        for t in all_th[:config.THEME_MAX]:
             n_after = sum(1 for x in t.get("items") or [] if (x.get("published") or "") > out["since"])
             out["themes"].append({**{k: v for k, v in t.items() if k != "items"}, "n_new": n_after, "new_theme": not any(set(t.get("names") or []) & b for b in before),
                                   "newest": max((x for x in t.get("items") or [] if (x.get("published") or "") > out["since"]), key=lambda x: x["published"], default=None)})

@@ -188,6 +188,7 @@ LAST_WINDOW: dict = {}
 LAST_RAW: list = []
 LAST_FRONT: list = []          # 19.11.2026 (т. 2): заглавията от първата страница (config.NEWS_FRONT_FEEDS)
 LAST_THEMES: list = []         # 19.11.2026 (т. 2): топ темите на деня (top_themes.themes)
+LAST_THEMES_MORE: list = []    # 17.12.2026 (пакет 17.12, Б1): темите след първите THEME_MAX — редът „Още теми“
 
 # ══════════════════════════════════════════════════════════════════════════
 # 18.11.2026 (поправка към спешния пакет): приоритет в пула преди тавана. Пулът е config.NEWS_MAX_TO_FILTER на 24 ч (18.11: 100 от 139) и се режеше по реда на фийдовете
@@ -909,6 +910,7 @@ def significant_news(max_items: int = 8, since: dt.datetime | None = None, prior
                 LAST_STATUS.update(ok=bool(cached.get("news")), reason="" if cached.get("news") else "кешът за деня е празен", count=len(cached.get("news") or []))
                 LAST_WINDOW.clear(); LAST_WINDOW.update(cached.get("window") or {})
                 LAST_THEMES.clear(); LAST_THEMES.extend(cached.get("themes") or [])           # 19.11.2026 (т. 2)
+                LAST_THEMES_MORE.clear(); LAST_THEMES_MORE.extend(cached.get("themes_more") or [])    # 17.12.2026 (Б1)
                 if cached.get("path"):                                                          # 23.11.2026 (т. 1): пътят на подбора
                     LAST_DIAG.clear(); LAST_DIAG.update(path=cached["path"], attempts=cached.get("attempts") or [])
                     LAST_STATUS["path"] = cached["path"]
@@ -927,10 +929,11 @@ def significant_news(max_items: int = 8, since: dt.datetime | None = None, prior
     days = max(1, round((dt.datetime.now(dt.timezone.utc) - since).total_seconds() / 86400)) if since else 1     # 02.11.2026: на 24 ч от прозореца
     ordered, n_hit = prioritize(raw, matchers)
     # 19.11.2026 (пакет 19.11, т. 2): топ темите — техните заглавия влизат ПЪРВИ и задължително (независимо от тикърите), после приоритетът, после останалите
-    LAST_THEMES.clear()
+    LAST_THEMES.clear(); LAST_THEMES_MORE.clear()
     try:
         from src import top_themes
-        LAST_THEMES.extend(top_themes.themes(list(raw) + list(LAST_FRONT)))
+        all_th = top_themes.themes(list(raw) + list(LAST_FRONT), max_n=config.THEME_MAX + config.THEME_MORE_MAX)     # 17.12.2026 (Б1): и „Още теми“
+        LAST_THEMES.extend(all_th[:config.THEME_MAX]); LAST_THEMES_MORE.extend(top_themes.more_summary(all_th[config.THEME_MAX:]))
         first = top_themes.pool_items(LAST_THEMES)
         keys = {it["title"].lower()[:90] for it in first}
         full = {r["title"].lower()[:90]: r for r in list(raw) + list(LAST_FRONT)}
@@ -953,7 +956,7 @@ def significant_news(max_items: int = 8, since: dt.datetime | None = None, prior
         return []
     try:
         config.DATA_DIR.mkdir(exist_ok=True)
-        _CACHE.write_text(json.dumps({"date": today, "news": news, "window": dict(LAST_WINDOW), "themes": list(LAST_THEMES),
+        _CACHE.write_text(json.dumps({"date": today, "news": news, "window": dict(LAST_WINDOW), "themes": list(LAST_THEMES), "themes_more": list(LAST_THEMES_MORE),
                                      "path": LAST_DIAG.get("path"), "attempts": LAST_DIAG.get("attempts")},
                                      ensure_ascii=False, indent=1, default=str))
     except Exception as ex:

@@ -734,6 +734,15 @@ def themes_now(brief: dict | None) -> tuple[list | None, str | None]:
     return (brief or {}).get("top_themes"), None
 
 
+def themes_more_now(brief: dict | None) -> list | None:
+    """17.12.2026 (пакет 17.12, Б1): „Още теми“ — от същото място като темите (карето в 15:05, иначе сутрешните). Стар бриф → None. Чиста функция."""
+    p = (brief or {}).get("preopen") or {}
+    pn = p.get("news") or {}
+    if pn.get("themes") and not pn.get("error"):
+        return pn.get("themes_more")
+    return (brief or {}).get("top_themes_more")
+
+
 def news_meta(n: dict) -> dict | None:
     """
     20.11.2026 (пакет 20.11, т. 1): под заглавието — преводът (или „преводът е пропуснат — несъответствие“), източникът, часът (UTC) и кои наши тикъри засяга. Само за новите
@@ -1301,7 +1310,8 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         week_calendar=_week_calendar_ctx(brief.get("week_calendar")),       # 16.11.2026 (т. 8): календарът на седмицата
         group_moves=group_moves_ctx(brief),                                   # 04.12.2026 (А1а): „Движение на деня“ — най-горе
         overnight=overnight_ctx(brief.get("overnight")),                    # 18.11.2026 (спешно, т. 2): „Нощта“ — в началото
-        top_themes=themes_ctx(themes_now(brief)[0]), top_themes_at=themes_now(brief)[1],     # 04.12.2026 (А1в): в 15:05 — обновени                       # 19.11.2026 (пакет 19.11, т. 2): „Топ теми“ — под „Нощта“
+        top_themes=themes_ctx(themes_now(brief)[0]), top_themes_at=themes_now(brief)[1], top_themes_more=themes_more_now(brief),     # 17.12.2026 (Б1): „Още теми“
+            # 04.12.2026 (А1в): в 15:05 — обновени                       # 19.11.2026 (пакет 19.11, т. 2): „Топ теми“ — под „Нощта“
         theme_min_pub=config.THEME_MIN_PUBLISHERS, theme_min_n=config.THEME_MIN_HEADLINES,
         offering_warnings=brief.get("offering_warnings") or {},             # 16.11.2026 (т. 13): емисии на акции по тикър
         deal_buyers=brief.get("deal_buyers") or {},                         # 16.11.2026 (т. 15): купувач във висяща сделка
