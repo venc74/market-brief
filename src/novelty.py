@@ -67,7 +67,10 @@ def statuses(brief: dict | None) -> dict[str, dict[str, dict]]:
         if not t:
             continue
         key = "glb_momentum" if (c.get("glb_type") or "").lower().startswith("mom") else "glb_classic"
-        out[key][t] = {"status": "пробив днес" if c.get("sessions") == 1 else "над линията", "dist": c.get("pct_vs_line")}
+        # 17.12.2026 (пакет 17.12, Д3): пробивът е при затварянето на сесията „since“, входът — днес; до 17.12 „пробив днес“ (YUM 15.12: пробивът е от 14.12)
+        sn = str(c.get("since_bar") or c.get("since") or "")
+        brk = f"пробив {sn[8:10]}.{sn[5:7]}, вход днес" if len(sn) >= 10 else "пробив при последното затваряне, вход днес"
+        out[key][t] = {"status": brk if c.get("sessions") == 1 else "над линията", "dist": c.get("pct_vs_line")}
     for r in ((b.get("qm_ep") or {}).get("rows")) or []:
         if r.get("ticker"):
             out["ep"][r["ticker"]] = {"status": "гап след затварянето", "dist": r.get("gap_pct")}
