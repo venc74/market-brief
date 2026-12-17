@@ -985,7 +985,10 @@ def significant_news(max_items: int = 8, since: dt.datetime | None = None, prior
         print(f"[news] топ темите пропуснати: {type(e).__name__}: {e}")
     pool = ordered[:config.NEWS_MAX_TO_FILTER * days]
     # 18.11.2026 (спешно, т. 1): таванът реже след редуването — колко от всеки източник стигнаха до подбора (18.11: 100 от 139 — Reuters 31 от 50, AP 30 от 50)
-    LAST_WINDOW.update(pool_total=len(raw), pool_used=len(pool), to_model={k: v["count"] for k, v in source_reach(pool).items()},
+    # 17.12.2026 (пакет 17.12, Г5): една основа — всички заглавия без дубликати, И първата страница (темите влизат в пула и от нея); до 17.12 знаменателят
+    # беше само основните фийдове → „96 от 94“ (16.12: 2 + 3 заглавия от FT World / Reuters World в пула)
+    union = {r["title"].lower()[:90] for r in raw} | {r["title"].lower()[:90] for r in LAST_FRONT}
+    LAST_WINDOW.update(pool_total=len(union), pool_used=len(pool), to_model={k: v["count"] for k, v in source_reach(pool).items()},
                        themes_in_pool=sum(1 for r in pool if r.get("theme")))
     if matchers:                                                         # 18.11.2026 (поправка): колко заглавия минаха напред и за кои тикъри
         LAST_WINDOW["priority"] = {"names": len(matchers), "hits": n_hit, "in_pool": sum(1 for r in pool if r.get("priority")),

@@ -589,7 +589,11 @@ def news_pool_note(nw: dict | None, diag: dict | None) -> str | None:
     reach = {k: (v or {}).get("count") for k, v in (nw.get("sources") or {}).items()}
     fetched = {k: max(reach.get(k) or 0, fetched.get(k) or 0, to.get(k) or 0) for k in set(fetched) | set(reach) | set(to)} if (fetched or reach) else fetched
     parts = [f"{k} {v}" + (f" от {fetched[k]}" if fetched.get(k) and fetched[k] != v else "") for k, v in to.items()]
-    out = f"Към подбора: {nw.get('pool_used', sum(to.values()))} от {nw.get('pool_total', sum(to.values()))} заглавия ({', '.join(parts)})"
+    total = nw.get('pool_total', sum(to.values()))
+    out = f"Към подбора: {nw.get('pool_used', sum(to.values()))} от {total} заглавия без дубликати ({', '.join(parts)})"
+    by_src = sum(max(fetched.get(k) or 0, v) for k, v in to.items())                # 17.12.2026 (пакет 17.12, Г5): „300 от 337“ при сбор 341 — повторените между източниците
+    if isinstance(total, int) and by_src > total:
+        out += f"; по източници {by_src} — {by_src - total} са едно и също заглавие в два фийда"
     pr = nw.get("priority") or {}
     if pr.get("in_pool"):                                                       # 18.11.2026 (поправка): заглавията за нашите тикъри — първи
         tk = pr.get("tickers") or []

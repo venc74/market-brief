@@ -49,7 +49,7 @@ assert a == "⚠ Източници без заглавия днес: Reuters Bu
 nw2 = dict(NW, fetched={"Reuters Business": 50, "CNBC": 29, "Financial Times": 10, "AP Business": 50}, dead=[], pool_total=139, pool_used=100,
            to_model={"Reuters Business": 31, "CNBC": 29, "Financial Times": 10, "AP Business": 30})
 note = render.news_pool_note(nw2, FX["news_diag_2026_11_18"])
-assert note == ("Към подбора: 100 от 139 заглавия (Reuters Business 31 от 50, CNBC 29, Financial Times 10, AP Business 30 от 50); подборът избра 8, показани 6 — "
+assert note == ("Към подбора: 100 от 139 заглавия без дубликати (Reuters Business 31 от 50, CNBC 29, Financial Times 10, AP Business 30 от 50); подборът избра 8, показани 6 — "
                 "2 паднаха при проверката на кода (индексът не съвпада със заглавието)."), note
 print(f"  ✓ «{a[:70]}…»\n  ✓ «{note[:90]}…»")
 
