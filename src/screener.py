@@ -32,6 +32,7 @@ LAST_STATUS: dict = {}
 # 20.10.2026 (етап 3б): тикър → {"result": passed | criteria | small | unavailable | not_checked, "text"} от последния fundamental_screen — причината за изхода (explain_exits)
 # и банерът за неизтеглени фундаменти. Пробното пускане на 20.10: LLY (технически преминат) — "fundamentals LLY failed: curl: (28) … 935065 ms" → отпадна с общия текст.
 LAST_FUNDAMENTALS: dict[str, dict] = {}
+LAST_FUND_INPUT: dict[str, dict] = {}   # 17.12.2026 (пакет 17.12, В6): входните редове на fundamental_screen (копие) — за третия опит
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -782,7 +783,8 @@ def _yf_fresh_crumb() -> None:
         print(f"[screener] нов crumb: {type(e).__name__}: {e}")
 
 
-def fundamental_screen(candidates: list[dict], max_checks: int = 60, today: dt.date | None = None, cache: dict | None = None, live: set | None = None) -> list[dict]:
+def fundamental_screen(candidates: list[dict], max_checks: int = 60, today: dt.date | None = None, cache: dict | None = None, live: set | None = None,
+                       info_retry: bool | None = None) -> list[dict]:
     """
     CANSLIM фундаментите (Yahoo .info) за кандидатите по реда им (RS — setup_rules.fundamentals_priority).
     10.11.2026 (т. 7): с кеша (config.FUNDAMENTALS_CACHE) тикър с валиден запис се оценява без заявка, където и да е в списъка; max_checks (60) е таванът
@@ -793,6 +795,7 @@ def fundamental_screen(candidates: list[dict], max_checks: int = 60, today: dt.d
     """
     passed = []
     LAST_FUNDAMENTALS.clear()
+    LAST_FUND_INPUT.clear(); LAST_FUND_INPUT.update({r["ticker"]: dict(r) for r in candidates if r.get("ticker")})     # 17.12.2026 (В6)
     today = today or dt.date.today()
     use_cache = config.FUNDAMENTALS_CACHE
     from_file = cache is None
@@ -802,7 +805,7 @@ def fundamental_screen(candidates: list[dict], max_checks: int = 60, today: dt.d
     order = {r["ticker"]: i for i, r in enumerate(candidates)}
     retry: list[dict] = []                                           # 04.12.2026 (А5): празен .info / грешка на първия опит — за втория
     errors: dict[str, str] = {}
-    retry_on = config.FUNDAMENTALS_INFO_RETRY
+    retry_on = config.FUNDAMENTALS_INFO_RETRY if info_retry is None else info_retry       # 17.12.2026 (В6): третият опит — без вътрешния втори
 
     def process(row: dict, final: bool) -> None:
         nonlocal hits, requests_n, stored, stale_n, missing_kept
@@ -928,6 +931,7 @@ def fundamental_screen(candidates: list[dict], max_checks: int = 60, today: dt.d
     LAST_STATUS["fundamentals_cache"] = {"hits": hits, "requests": requests_n, "stored": stored, "stale": stale_n, "missing_kept": missing_kept,   # 10.11.2026 (т. 7); 27.11.2026 (т. 6)
                                          "retried": retried, "recovered": recovered}                                                              # 04.12.2026 (А5)
     LAST_STATUS["fundamentals_errors"] = {t: errors[t] for t in sorted(errors)}                     # 04.12.2026 (А5): причината — за диагнозата на следващия ден
+    LAST_STATUS["fundamentals_done_ts"] = time.time()                                                # 17.12.2026 (В6): кога свърши (третият опит — поне N с по-късно)
     LAST_FUND_CACHE.clear(); LAST_FUND_CACHE.update(hits=hits, requests=requests_n, stored=stored, entries=len(cache))
     if use_cache and from_file and (stored or hits):
         save_fund_cache(cache, today)
@@ -941,6 +945,43 @@ def fundamental_screen(candidates: list[dict], max_checks: int = 60, today: dt.d
     print(f"[screener] CANSLIM филтър: {len(passed)} финалисти"
           + (f"; фундаментите не се изтеглиха за {LAST_STATUS['fundamentals_unavailable']}" if LAST_STATUS["fundamentals_unavailable"] else ""))
     return passed
+
+
+def third_attempt(today: dt.date | None = None, sleep=time.sleep, fresh_crumb=None) -> dict:
+    """
+    17.12.2026 (пакет 17.12, В6; решение от 11.12): ТРЕТИ опит за фундаментите на тикърите без данни и след втория — по-късно в пускането (main го вика след новините
+    и макрото, поне config.FUNDAMENTALS_THIRD_TRY_MIN_SEC след втория). Дневната статистика (LAST_FUNDAMENTALS / LAST_STATUS) се пази; върнатите се отбелязват
+    („третият опит в HH:MM UTC“), а fundamentals_cache["third"] = {tried, recovered, passed, time_utc}. → {"tried", "recovered", "passed": [редове, минали CANSLIM]}.
+    Отворените позиции, които пак са без данни, не се връщат (вече са в кандидатите с „данни липсват“).
+    """
+    import copy as _copy
+    un = list(LAST_STATUS.get("fundamentals_unavailable") or [])
+    rows = [dict(LAST_FUND_INPUT[t]) for t in un if t in LAST_FUND_INPUT]
+    if not config.FUNDAMENTALS_THIRD_TRY or not rows:
+        return {"tried": 0, "recovered": 0, "passed": []}
+    gap = time.time() - float(LAST_STATUS.get("fundamentals_done_ts") or 0)
+    if gap < config.FUNDAMENTALS_THIRD_TRY_MIN_SEC:
+        sleep(config.FUNDAMENTALS_THIRD_TRY_MIN_SEC - gap)
+    snap_lf, snap_st, snap_in = dict(LAST_FUNDAMENTALS), _copy.deepcopy(LAST_STATUS), dict(LAST_FUND_INPUT)
+    (fresh_crumb or _yf_fresh_crumb)()
+    passed = fundamental_screen(rows, max_checks=len(rows), today=today, info_retry=False)
+    new_lf = dict(LAST_FUNDAMENTALS)
+    hm = dt.datetime.now(dt.timezone.utc).strftime("%H:%M")
+    LAST_FUNDAMENTALS.clear(); LAST_FUNDAMENTALS.update(snap_lf)
+    LAST_STATUS.clear(); LAST_STATUS.update(snap_st)
+    LAST_FUND_INPUT.clear(); LAST_FUND_INPUT.update(snap_in)
+    rec = [r["ticker"] for r in rows if (new_lf.get(r["ticker"]) or {}).get("result") in ("passed", "small", "criteria")]
+    for t in rec:
+        v = dict(new_lf[t]); v["third_try"] = hm
+        if v.get("text"):
+            v["text"] = f"{v['text']} (третият опит в {hm} UTC)"
+        LAST_FUNDAMENTALS[t] = v
+        (LAST_STATUS.get("fundamentals_errors") or {}).pop(t, None)
+    good = [r for r in passed if r["ticker"] in rec and not r.get("data_missing")]
+    LAST_STATUS["fundamentals_unavailable"] = sorted(t for t in un if t not in rec)
+    LAST_STATUS.setdefault("fundamentals_cache", {})["third"] = {"tried": len(rows), "recovered": len(rec), "passed": [r["ticker"] for r in good], "time_utc": hm}
+    print(f"[screener] фундаменти — третият опит ({hm} UTC): {len(rec)} от {len(rows)} върнаха данни; минаха CANSLIM: {[r['ticker'] for r in good]}")
+    return {"tried": len(rows), "recovered": len(rec), "passed": good, "time_utc": hm}
 
 
 def run_screen(leading_sector_names: list[str] | None = None, leaders: list[dict] | None = None) -> list[dict]:

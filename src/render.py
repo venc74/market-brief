@@ -1203,6 +1203,9 @@ def fundamentals_all_checked(status: dict | None) -> str | None:
         parts.append(f"без данни {len(un)}" + (f" ({', '.join(un)})" if un else ""))                    # 04.12.2026 (А5): пълният списък
         if fc.get("retried"):
             parts.append(f"повторен опит {fc['retried']} → върнати {fc.get('recovered', 0)}")
+        if (th := fc.get("third")):                                                  # 17.12.2026 (пакет 17.12, В6)
+            parts.append(f"трети опит ({th.get('time_utc')} UTC) {th.get('tried')} → върнати {th.get('recovered', 0)}"
+                         + (f", в картите днес: {', '.join(th['passed'])}" if th.get("passed") else ""))
         from src import data_warnings as _dw                                        # 11.12.2026 (пакет 11.12, Б3)
         if (ot := _dw.fundamentals_outage_text(st)):
             parts.append(ot)

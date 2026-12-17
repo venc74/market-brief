@@ -696,6 +696,27 @@ def run() -> dict:
     steps.step("inorganic", lambda: inorganic.annotate(candidates, edgar_subs, today, get=spinoff_watch._http_get), fallback=0,
                enabled=bool(config.ENABLE_INORGANIC and config.ENABLE_SPINOFF_WATCH and candidates), label="Ръстът от придобиване (EDGAR 8-K т. 2.01)",
                consequence="картите днес не казват дали ръстът е от придобиване; ниво CANSLIM може да е от купена, не органична, печалба")
+    def _fund_third():
+        # 17.12.2026 (пакет 17.12, В6; решение от 11.12): третият опит за фундаментите — тук, минути след втория (новините и макрото са между тях);
+        # върнатите минават през същото обогатяване, корпоративните действия, EDGAR сделките и сетъпа и влизат в картите днес
+        res = screener.third_attempt(dt.date.fromisoformat(today))
+        new = res.get("passed") or []
+        if not new:
+            return res
+        new = enrich(new)
+        new, _ex3 = corp_actions.exclude(new, "screener", today)
+        ts3 = [c["ticker"] for c in new]
+        if config.ENABLE_SPINOFF_WATCH and config.ENABLE_MERGER_MARKER and ts3:
+            spinoff_watch.check(ts3, today, budget_sec=config.SPINOFF_BUDGET_SEC, merger_tickers=ts3, subs=edgar_subs)
+            spinoff_watch.annotate_mergers([new])
+        new = [c for c in new if c.get("ticker") not in spinoff_watch.closed_tickers()]
+        new = setup_rules.annotate(new, today, backtest.live_buystop_by_ticker())
+        added = {c["ticker"] for c in new}
+        candidates[:] = [c for c in candidates if c.get("ticker") not in added] + new
+        res["added"] = sorted(added)
+        return res
+    steps.step("fundamentals_third", _fund_third, fallback={}, enabled=bool(config.FUNDAMENTALS_THIRD_TRY and screener.LAST_STATUS.get("fundamentals_unavailable")),
+               label="Третият опит за фундаментите (Yahoo .info)", consequence="тикърите без фундаменти остават извън CANSLIM картите днес")
     for c in candidates:
         c["ai"] = {}
         c["tier"] = setup_rules.canslim_tier(c)                     # 17.11.2026 (пакет 2, т. 1 — А5): „CANSLIM“ (C: EPS от отчета ≥ 25%) / „Тренд без ръст“

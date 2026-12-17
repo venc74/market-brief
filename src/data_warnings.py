@@ -186,7 +186,9 @@ def _partial_warnings(sector_status: dict | None, screener_status: dict | None, 
                     "message": (f"CANSLIM: фундаментите (Yahoo .info) на {len(fu)} от {sc.get('fundamentals_checked') or '?'} проверени кандидата не се изтеглиха днес "
                                 f"({', '.join(fu)}) — те НЕ са оценени и липсват в Action/Watchlist; това не значи, че не минават CANSLIM"          # 04.12.2026 (А5): пълният списък
                                 + (f"; повторният опит върна {(sc.get('fundamentals_cache') or {}).get('recovered', 0)} от {(sc.get('fundamentals_cache') or {})['retried']}"
-                                   if (sc.get("fundamentals_cache") or {}).get("retried") else "") + (f" — {outage}" if outage else "") + ".")})
+                                   if (sc.get("fundamentals_cache") or {}).get("retried") else "")
+                                + (f"; третият опит ({th['time_utc']} UTC) върна {th['recovered']} от {th['tried']}" if (th := (sc.get("fundamentals_cache") or {}).get("third")) else "")   # 17.12.2026 (В6)
+                                + (f" — {outage}" if outage else "") + ".")})
     g = glb_status or {}
     if g.get("ok") and g.get("universe") and not g.get("batches_failed") and (g.get("with_history") or 0) < 0.99 * g["universe"]:
         out.append({"source": "glb", "level": "warn",
@@ -290,6 +292,7 @@ def fundamentals_outage_text(sc: dict | None) -> str | None:
     fc = st.get("fundamentals_cache") or {}
     un = st.get("fundamentals_unavailable") or []
     req = fc.get("requests")
-    if not isinstance(req, int) or req <= 0 or not un or req - len(un) - (fc.get("stale") or 0) > 0 or (fc.get("recovered") or 0) > 0:
+    if not isinstance(req, int) or req <= 0 or not un or req - len(un) - (fc.get("stale") or 0) > 0 or (fc.get("recovered") or 0) > 0 \
+            or ((fc.get("third") or {}).get("recovered") or 0) > 0:                       # 17.12.2026 (В6): третият опит върна данни — не е прекъсване за цялото пускане
         return None
     return f"нито една нова заявка към Yahoo .info не върна данни ({req} от {req}): прекъсване на източника в това пускане, не на тези тикъри"

@@ -842,6 +842,11 @@ FUNDAMENTALS_STALE_MAX_DAYS = int(os.getenv("FUNDAMENTALS_STALE_MAX_DAYS", 365))
 # (02.12: 0 от 5 нови заявки, 03.12: 0 от 10; yfinance сам опитва веднъж с другата cookie стратегия)
 FUNDAMENTALS_INFO_RETRY = int(os.getenv("FUNDAMENTALS_INFO_RETRY", 1))
 FUNDAMENTALS_RETRY_WAIT_SEC = float(os.getenv("FUNDAMENTALS_RETRY_WAIT_SEC", 20))
+# 17.12.2026 (пакет 17.12, В6; решение от 11.12): ТРЕТИ опит за фундаментите — по-късно в пускането (след новините и макрото, преди правилата за картите), за тикърите
+# без данни и след втория опит; при прекъсване на Yahoo .info (24.11, 02.12, 03.12, 11.12) вторият опит след 20 с връщаше 0. Върнатите минават през същото
+# обогатяване и сетъп и влизат в картите днес. FUNDAMENTALS_THIRD_TRY_MIN_SEC — най-малко толкова секунди след втория опит (иначе се изчаква разликата).
+FUNDAMENTALS_THIRD_TRY = int(os.getenv("FUNDAMENTALS_THIRD_TRY", 1))
+FUNDAMENTALS_THIRD_TRY_MIN_SEC = float(os.getenv("FUNDAMENTALS_THIRD_TRY_MIN_SEC", 90))
 # 27.11.2026 (уикенд пакет, т. 11): проверката на превода иска САМО числата (и мащаба), тикърите от универса и собствените имена от известен списък (translate.KNOWN_NAMES, имената
 # на компаниите от универса, местата) + дните от седмицата и месеците (в двете посоки). За седмицата 23–27.11: 12 от 71 превода отхвърлени — и 12-те фалшиво (KONG, CEO, TECH, GDP,
 # SOUTHEAST, HERE / WHAT / WHY, „ANTHROPIC,“, думи от Title Case); приет беше „… Holdings on Tuesday“ → „… в събота“. 0 връща проверката на всяка дума с главна.
