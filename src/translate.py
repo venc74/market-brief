@@ -20,7 +20,8 @@ RULES = ("Преведи всяко заглавие на български. П
          "(3) държави и градове — на български (China → Китай, US → САЩ); (4) без коментар, без оценка, без добавени факти; само преводът; "
          "(5) кавичките в превода — само българските „ и “, никога \" (ASCII кавичката чупи JSON-а); "      # 04.12.2026 (Б3)
          "(6) условностите остават: temporarily → временно, partially → частично, reportedly / sources say → според източници, may / could / might → може, "
-         "plans to → планира, considers / weighs / mulls → обмисля, talks → преговори, denies → отрича. "      # 10.12.2026 (пакет 10.12, А6)
+         "plans to → планира, considers / weighs / mulls → обмисля, talks → преговори, denies → отрича; "      # 10.12.2026 (пакет 10.12, А6)
+         "(7) термините: " + "; ".join(g[2] for g in config.TRANSLATE_GLOSSARY) + ". "                         # 17.12.2026 (пакет 17.12, Г7)
          'Върни JSON: {"bg": ["превод на заглавие 0", "превод на заглавие 1", ...]} — в същия ред и същия брой.')
 
 _SUFFIX = re.compile(r"\s+-\s+(?:Reuters|AP News|AP|CNBC|Financial Times|FT|Bloomberg)\s*$")
@@ -35,7 +36,7 @@ _SCALE = [(re.compile(r"\b(?:billion|bn)\b", re.I), re.compile(r"млрд|мил
           (re.compile(r"\b(?:million|mln)\b", re.I), re.compile(r"млн|милион", re.I), "million")]
 # собствени имена, които в превода може да са на български (държави, градове, институции, групи); стойността — regex за българската форма
 _PLACES = {
-    "US": r"САЩ|американ|Америк", "U.S": r"САЩ|американ|Америк", "USA": r"САЩ", "AMERICA": r"Америк|САЩ", "AMERICAN": r"американ|САЩ", "AMERICANS": r"американ",
+    "US": r"САЩ|американ|Америк|щат", "U.S": r"САЩ|американ|Америк|щат", "USA": r"САЩ", "AMERICA": r"Америк|САЩ", "AMERICAN": r"американ|САЩ", "AMERICANS": r"американ",
     "UK": r"Великобритани|Обединеното кралство|британ", "BRITAIN": r"Великобритани|Британи|британ", "BRITISH": r"британ|Великобритани", "EU": r"ЕС|Европейския съюз|Европейск",
     "CHINA": r"Кита|китайск", "CHINESE": r"китайск|Кита", "RUSSIA": r"Руси|руск", "RUSSIAN": r"руск|Руси", "UKRAINE": r"Украйн|украинск", "IRAN": r"Иран|ирански", "ISRAEL": r"Израел",
     "JAPAN": r"Япони|японск", "JAPANESE": r"японск|Япони", "INDIA": r"Инди|индийск", "EUROPE": r"Европ|европейск", "EUROPEAN": r"европейск|Европ", "GERMANY": r"Германи|германск",
@@ -45,7 +46,7 @@ _PLACES = {
     "GULF": r"Залив", "MIDDLE": r"Близкия|Близкия изток|Близък", "EAST": r"изток|Изток|източн", "WEST": r"запад|Запад|западн", "RED": r"Червено", "SEA": r"море",
     "HORMUZ": r"Хормуз|Ормуз", "CALIFORNIA": r"Калифорни", "TEXAS": r"Тексас", "NEW": r"Ню|нов", "YORK": r"Йорк", "WASHINGTON": r"Вашингтон", "BEIJING": r"Пекин",
     "MOSCOW": r"Москв", "LONDON": r"Лондон", "TOKYO": r"Токио", "PARIS": r"Париж", "BERLIN": r"Берлин", "RIYADH": r"Рияд", "KUWAIT": r"Кувейт", "YEMEN": r"Йемен",
-    "WALL": r"Уолстрийт|Уол Стрийт|Wall", "STREET": r"Уолстрийт|Стрийт|Street", "SENATE": r"Сенат", "HOUSE": r"Камара|Конгрес|Белия дом", "CONGRESS": r"Конгрес",
+    "WALL": r"Уолстрийт|Уол Стрийт|Wall", "STREET": r"Уолстрийт|Стрийт|Street", "SENATE": r"Сенат", "HOUSE": r"Камара|Конгрес|Бели(?:я|ят) дом", "CONGRESS": r"Конгрес",
     "WHITE": r"Белия", "TREASURY": r"Министерство на финансите|финанс|Treasury|ДЦК", "PENTAGON": r"Пентагон", "KREMLIN": r"Кремъл", "HOUTHI": r"хусит", "HOUTHIS": r"хусит",
     "DEMOCRATS": r"демократ", "DEMOCRAT": r"демократ", "DEMOCRATIC": r"демократ", "REPUBLICANS": r"републикан", "REPUBLICAN": r"републикан", "SUPREME": r"Върховн",
     "COURT": r"съд", "APEC": r"APEC|АТИС", "NATO": r"НАТО|NATO", "UN": r"ООН|UN", "IMF": r"МВФ|IMF", "ECB": r"ЕЦБ|ECB",
@@ -114,7 +115,7 @@ def when_problems(orig: str, bg: str) -> list[str]:
         if en in ("May", "March"):
             if any((m.group(1) or m.group(2)) == en for m in _WHEN_CTX.finditer(o)):              # само с главна (месецът), предлогът — без значение на регистъра
                 found.append(en)
-        elif re.search(rf"\b{en}s?\b", o):
+        elif re.search(rf"\b{en}s?\b", o) or re.search(rf"\b{en[:3]}{'t' if en == 'September' else ''}?\.(?=\s*\d)", o):   # 17.12.2026 (Г7): „Dec. 21“, „Sept. 30“
             found.append(en)
     miss = [en for en in found if not re.search(_WHEN[en], b, re.I)]
     extra = [rx for en, rx in _WHEN.items() if en not in found and re.search(rf"(?<![а-яА-Я])(?:{rx})", b, re.I) and not (en == "May" and re.search(r"(?<![а-яА-Я])май(?![а-яА-Я])", b) is None)]
@@ -277,6 +278,15 @@ QUALIFIERS = [
 _QUAL = [(lab, re.compile(en, re.I), re.compile(bgx, re.I)) for lab, en, bgx in QUALIFIERS]
 
 
+def glossary_problems(orig: str, bg: str) -> list[str]:
+    """17.12.2026 (пакет 17.12, Г7): термините от config.TRANSLATE_GLOSSARY — в оригинала → задължителната форма е в превода, забранената — не. Чиста функция."""
+    o, out = _SUFFIX.sub("", orig or ""), []
+    for lab, en, _hint, need, bad in config.TRANSLATE_GLOSSARY:
+        if re.search(en, o, re.I) and (not re.search(need, bg or "", re.I) or (bad and re.search(bad, bg or "", re.I))):
+            out.append(f"термин „{lab}“")
+    return out
+
+
 def qualifier_problems(orig: str, bg: str) -> list[str]:
     """
     10.12.2026 (пакет 10.12, А6): условностите (временно, частично, според източници, може, планира, обмисля, преговори, отрича), които са в оригинала, а не в превода → [„temporarily“, …].
@@ -319,6 +329,8 @@ def problems(orig: str, bg: str | None, caps: set | None = None, must: list | No
         for raw in toks:
             n = re.sub(r"['’]s$", "", raw).strip(".").upper()
             is_ticker = raw.isupper() and 2 <= len(raw) <= 5 and n in tick
+            if raw == "Us":                                                  # 17.12.2026 (Г7): „… Can Tell Us“ (Title Case) — местоимение, не САЩ
+                continue
             if not (is_ticker or (n in kn and raw[0].isupper())) or n in miss:              # „bitcoin“ с малка — съществително, не име
                 continue
             if n.lower() in low.replace("'", "").replace("’", "") or (n in _PLACES and re.search(_PLACES[n], bg, re.I)) or translit_found(n, bg):   # 04.12.2026 (Б3)
@@ -327,7 +339,7 @@ def problems(orig: str, bg: str | None, caps: set | None = None, must: list | No
         for w in must or []:
             if w and w.lower() in (orig or "").lower() and w.lower() not in low and w.upper() not in miss:
                 miss.append(w.upper())
-        return miss + when_problems(orig, bg) + qualifier_problems(orig, bg)          # 10.12.2026 (А6): и условностите
+        return miss + when_problems(orig, bg) + qualifier_problems(orig, bg) + glossary_problems(orig, bg)          # 10.12.2026 (А6): и условностите; 17.12 (Г7): термините
     for n in names(o, caps):
         plain = n.replace("'", "").lower()
         if plain and plain in low.replace("'", "").replace("’", ""):
@@ -342,7 +354,7 @@ def problems(orig: str, bg: str | None, caps: set | None = None, must: list | No
     for w in must or []:
         if w and w.lower() in (orig or "").lower() and w.lower() not in low and w.upper() not in miss:
             miss.append(w.upper())
-    return miss + qualifier_problems(orig, bg)                                      # 10.12.2026 (А6)
+    return miss + qualifier_problems(orig, bg) + glossary_problems(orig, bg)       # 10.12.2026 (А6); 17.12.2026 (Г7)
 
 
 def translation_call(system: str, user: str) -> str:

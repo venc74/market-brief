@@ -699,7 +699,7 @@ def _fix_double_vowels(s: str) -> str:
     def repl(m):
         w = m.group(0)
         low = w.lower()
-        if cyr.get(low, 0) >= 2:
+        if cyr.get(low, 0) >= 2 or (w.isupper() and len(w) <= 6):     # 17.12.2026 (пакет 17.12, Г7): съкращение (ООН) — не е удвоена гласна; 17.12 „ООН“ → „Он“
             return w
         alts = {low[:i] + low[i + 1:] for i in range(len(low) - 1) if low[i] == low[i + 1] and low[i] in "аеиоуъюя"
                 and not (low[i] == "и" and re.fullmatch(r"(?:те|я|ят|ята)?", low[i + 2:]))}     # „полиции“, „компаниите“ — окончание за множествено число, не грешка
