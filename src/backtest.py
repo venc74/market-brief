@@ -1367,8 +1367,13 @@ def first_breakout_block(records: list[dict], value_key: str, results: list[dict
 
 
 def market_gap_dates(r: dict) -> list[str]:
-    """Датите, по които записът е засегнат от пазарния гап: входът (fill_date, fill_exec_date) и сигналът / предложението (entry_date, signal_date). Чиста функция."""
-    return sorted({str(r[k])[:10] for k in ("fill_date", "fill_exec_date", "entry_date", "signal_date") if r.get(k)})
+    """
+    17.12.2026 (пакет 17.12, В1): ЕДНО определение във всички книги — денят на ИЗПЪЛНЕНИЕТО (fill_exec_date — отварянето в книгите по Уиш; иначе fill_date —
+    денят, в който buy-stop / пробивът се изпълни). До 17.12 — и сигналът, и предложението, и входът → етикетът стоеше по различни дни: NDAQ / USFD (вход 01.12 / 27.11
+    при гап 25.11), LIVN (вход 30.11 при гап 23.11), MAR (вход 24.11). По tracker-а на 17.12: 15 етикета → 7 (входът в деня на гапа); без вход — без етикет. Чиста функция.
+    """
+    d = str(r.get("fill_exec_date") or r.get("fill_date") or "")[:10]
+    return [d] if d else []
 
 
 def apply_market_gap_labels(today: str | None = None, gaps: dict | None = None, fetch=None) -> dict:
@@ -1398,7 +1403,7 @@ def apply_market_gap_labels(today: str | None = None, gaps: dict | None = None, 
                 labelled += 0 if old else 1
                 changed += 1 if old else 0
                 r["market_gap"] = new
-            elif not new and old and known:                                  # ден с бари, който не е гап — етикетът по фючърсите пада
+            elif not new and old and (known or not market_gap_dates(r)):     # ден с бари, който не е гап — етикетът пада; 17.12 (В1): и без вход
                 r.pop("market_gap", None)
                 removed += 1
         if labelled or removed or changed:

@@ -65,7 +65,7 @@ assert (GAPS["2026-11-23"]["qqq"], GAPS["2026-11-23"]["spy"]) == (7.81, 5.0) and
 assert not GAPS["2026-11-24"]["gap"] and not GAPS["2026-11-20"]["gap"]                                  # 20.11: QQQ −0.96% на отварянето (затваряне −5.67%) — не
 REC = copy.deepcopy(json.loads((ROOT / "tests" / "fixtures" / "gw_book_2026-11-23.json").read_text(encoding="utf-8"))["records"])
 keys = sorted(k for k, v in REC.items() if v.get("return_pct_exec") is not None and not v.get("deal"))[:2]
-real = sorted(k for k, v in REC.items() if "2026-11-23" in backtest.market_gap_dates(v))                  # РЕАЛНО: записът със сигнал на 23.11 (вход — на 24.11)
+real = sorted(k for k, v in REC.items() if "2026-11-23" in backtest.market_gap_dates(v))                  # 17.12.2026 (В1): само денят на изпълнението — записът със сигнал на 23.11 (вход 24.11) вече не е тук
 for k in keys:
     REC[k]["fill_exec_date"] = "2026-11-23"
 backtest._TRACKER_PATH.write_text(json.dumps(REC), encoding="utf-8")
@@ -75,12 +75,12 @@ backtest._TRACKER_PATH.write_text(json.dumps(REC), encoding="utf-8")
 with contextlib.redirect_stdout(io.StringIO()):
     st = backtest.apply_market_gap_labels("2026-11-30", gaps=GAPS)
     st_none = backtest.apply_market_gap_labels("2026-11-30", gaps={})                                    # без дневни бари — нищо не се пипа
-assert len(real) == 1 and st["ok"] and st["labelled"] == 2 + len(real) and st["removed"] == 1 and st["gap_days"] == ["2026-11-23", "2026-11-25"], (real, st)
+assert len(real) == 0 and st["ok"] and st["labelled"] == 2 + len(real) and st["removed"] == 1 and st["gap_days"] == ["2026-11-23", "2026-11-25"], (real, st)
 assert st_none["ok"] is False
 tr = json.loads(backtest._TRACKER_PATH.read_text(encoding="utf-8"))
 assert all(tr[k]["market_gap"] == {"date": "2026-11-23", "qqq": 7.81, "spy": 5.0, "rule": "open"} for k in keys)
 assert "market_gap" not in tr["SYN_2026-11-24_gwh"]
-assert sum(1 for v in tr.values() if v.get("market_gap")) == 3 and tr[real[0]]["market_gap"]["date"] == "2026-11-23"
+assert sum(1 for v in tr.values() if v.get("market_gap")) == 2                                            # 17.12.2026 (В1): записът с вход 24.11 — без етикет
 with contextlib.redirect_stdout(io.StringIO()):
     s = backtest.get_glb_wish_summary(backtest.CATEGORY_GLB_WISH_HIGH)
 blk = s["market_gap"]
@@ -89,7 +89,7 @@ b2 = copy.deepcopy(B); b2.setdefault("backtest", {})["glb_wish_high"] = s
 with contextlib.redirect_stdout(io.StringIO()):
     t2 = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", render.render_dashboard(b2, publish=False)))
 assert "Ден на пазарен гап (2):" in t2 and "(QQQ +7.8% на отварянето)" in t2 and "Среден резултат: с тях" in t2 and "ден на пазарен гап (23.11, QQQ +7.8% на отварянето)" in t2
-print(f"  ✓ 3 етикета ({real[0]} — реален, сигнал на 23.11, чака; два — синтетични, с резултат); средно с тях {blk['avg_all']:+.2f}% ({blk['n_all']}) · без тях {blk['avg_rest']:+.2f}% ({blk['n_rest']})")
+print(f"  ✓ 2 етикета (синтетични, вход 23.11, с резултат; реалният със сигнал 23.11 и вход 24.11 — без етикет от 17.12, В1); средно с тях {blk['avg_all']:+.2f}% ({blk['n_all']}) · без тях {blk['avg_rest']:+.2f}% ({blk['n_rest']})")
 
 print("── 5. main: стъпката ──")
 src = (ROOT / "src" / "main.py").read_text(encoding="utf-8")
