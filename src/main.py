@@ -1061,6 +1061,10 @@ def run() -> dict:
         out["estimates_captured"] = overnight.capture_safe(out, today)
         return out
     _cal_sets: dict = {}
+    from src import econ_yesterday as _ey, econ_actuals as _ea, econ_calendar as _ecy
+    econ_yesterday = steps.step("econ_yesterday", lambda: _ey.collect(today, calendar_fn=_ecy.fetch_econ if config.ENABLE_WEEK_CALENDAR else None,
+                                                                      fred_fn=_ea.fetch_fred if config.ENABLE_ECON_FRED else None),
+                                fallback={}, label="„Данни вчера“ (числата и решението на Fed)", consequence="редът „Данни вчера“ липсва днес")
     week_calendar = steps.step("week_calendar", _week_calendar, fallback={"ok": False, "errors": ["стъпката пропадна"], "days": []}, enabled=config.ENABLE_WEEK_CALENDAR,
                                label="Календарът на седмицата (Nasdaq)", consequence="календарът на седмицата липсва днес — червен ред на страницата")
     _reconcile_earnings_dates(week_calendar, action + watchlist + (qm_cards or []))      # 17.11.2026 (пакет 1, т. 8): една дата на отчета за страницата
@@ -1194,6 +1198,7 @@ def run() -> dict:
         "watchlist_exits": wl_exits,
         "splits": splits_month,
         "week_calendar": week_calendar if config.ENABLE_WEEK_CALENDAR else None,     # 16.11.2026 (т. 8)
+        "econ_yesterday": econ_yesterday,                                        # 17.12.2026 (пакет 17.12, Б9): „Данни вчера“ — числата и решението на Fed
         "watch_earnings": watch_earnings.brief_rows(week_calendar, today) if config.ENABLE_WATCH_MONITOR else [],     # 17.12.2026 (пакет 17.12, Б6): отчет днес на наблюдаван
         "bls_key": bls_key,                                              # 07.12.2026: {"state": valid / invalid / missing / unchecked} — без самия ключ
         "overnight": overnight_block if config.ENABLE_OVERNIGHT else None,          # 18.11.2026 (спешно, т. 2): „Нощта“
