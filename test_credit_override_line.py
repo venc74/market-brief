@@ -22,7 +22,7 @@ T = FX["thermometer"]
 
 print("── 1. РЕАЛНО: 19.11 — натиск има, скок няма ──")
 co = th.credit_override_status(T)
-assert co["text"] == ("Кредитен override: скок IEI/HYG (10д RoC ≥ 90-и перц.) — 84-и ✗ И кредитен натиск (HYG 10д ≤ -1% — -1.1% ✓ ИЛИ HY OAS 20д ≥ 75-и перц. — 73-и ✗) "
+assert co["text"] == ("Кредитен override: скок IEI/HYG (10д RoC ≥ 90-и перц.) — 84-и ✗ [+0.5% = IEI −0.7% (лихви) и HYG −1.1% (кредит) — главно от кредита] И кредитен натиск (HYG 10д ≤ -1% — -1.1% ✓ ИЛИ HY OAS 20д ≥ 75-и перц. — 73-и ✗) "
                       "→ няма override (натиск без скок)"), co["text"]
 assert co["spike"]["ok"] is False and co["hyg"]["ok"] is True and co["oas"]["ok"] is False and co["pressure"] is True and not co["active"]
 print(f"  ✓ «{co['text']}»")
@@ -35,7 +35,7 @@ assert m["parts"][0] == ("до Offensive: SPY 730 под 50DMA (762) — нуж�
 assert m["parts"][1] == "до Cash: още 2 червени броени уреда (сега 1: VIX; distribution days не са сред тях — те са отделното условие)"     # 10.12.2026 (В2)
 assert not any("по броенето до Offensive" in p or "≥ 90 → червен и override Defensive" in p for p in m["parts"])
 assert "distribution days SPY 8/9, QQQ 8/9 — под прага, но блокът на Offensive се държи по хистерезис" in m["parts"]
-assert any(p.startswith("IEI/HYG: скок IEI/HYG (10д RoC ≥ 90-и перц.) — 84-и ✗; override само при кредитен натиск — сега има") for p in m["parts"])
+assert any(p.startswith("IEI/HYG: скок IEI/HYG (10д RoC ≥ 90-и перц.) — 84-и ✗ [+0.5% = IEI −0.7% (лихви) и HYG −1.1% (кредит) — главно от кредита]; override само при кредитен натиск — сега има") for p in m["parts"])
 old = copy.deepcopy(T); old.pop("rule")
 assert any("по броенето до Offensive" in p for p in rc.margin(old, FX["distribution_days"])["parts"])          # стар бриф без правилото — както преди
 print("  ✓ " + " · ".join(m["parts"][:2]))
@@ -49,7 +49,7 @@ def with_(p_roc, hyg, oas, overrides=()):
     return th.credit_override_status(x)
 ov = [{"trigger": "IEI/HYG", "text": "…"}]
 a = with_(93, -1.4, 40, ov)
-assert a["active"] and a["verdict"] == "→ override: Defensive" and a["spike"]["text"].endswith("93-и ✓")
+assert a["active"] and a["verdict"] == "→ override: Defensive" and "93-и ✓" in a["spike"]["text"]
 b = with_(95, -0.3, 50)
 assert not b["active"] and b["verdict"] == "→ няма override (скок без натиск)"
 c = with_(86, -1.5, 60, ov)
@@ -64,6 +64,6 @@ bb = copy.deepcopy(B); bb["thermometer"] = t
 with contextlib.redirect_stdout(io.StringIO()):
     page = render.render_dashboard(bb, publish=False)
 txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))
-assert "Кредитен override: скок IEI/HYG (10д RoC ≥ 90-и перц.) — 84-и ✗ И кредитен натиск ( HYG 10д ≤ -1% — -1.1% ✓ ИЛИ HY OAS 20д ≥ 75-и перц. — 73-и ✗ ) → няма override" in txt, txt[txt.find("Кредитен override"):][:300]
+assert "Кредитен override: скок IEI/HYG (10д RoC ≥ 90-и перц.) — 84-и ✗ [+0.5% = IEI −0.7% (лихви) и HYG −1.1% (кредит) — главно от кредита] И кредитен натиск ( HYG 10д ≤ -1% — -1.1% ✓ ИЛИ HY OAS 20д ≥ 75-и перц. — 73-и ✗ ) → няма override" in txt, txt[txt.find("Кредитен override"):][:300]
 print("  ✓ редът на плочката с ✓ / ✗")
 print("\n✅ test_credit_override_line: всичко мина")

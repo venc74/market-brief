@@ -1879,6 +1879,11 @@ def apply_market_rule(thermo: dict, distribution_days: dict | None = None, prev_
         return thermo
 
 
+def _sgn(x: float) -> str:
+    """+1.4 / −0.3 (типографски минус)."""
+    return f"{x:+.1f}".replace("-", "−")
+
+
 def credit_override_status(thermo: dict | None) -> dict | None:
     """
     19.11.2026 (пакет 19.11, т. 3): кредитният override по едното правило — СКОК на IEI/HYG (10д RoC ≥ config.IEI_HYG_ROC_SPIKE_PERCENTILE перцентил) И КРЕДИТЕН НАТИСК (HYG за 10 дни
@@ -1899,6 +1904,13 @@ def credit_override_status(thermo: dict | None) -> dict | None:
         sp = {"ok": None, "text": f"скок IEI/HYG (10д RoC ≥ {thr:g}-и перц.): няма данни" + (" — override-ът се държи по хистерезис" if held else "")}
     else:
         sp = {"ok": spike_now, "text": f"скок IEI/HYG (10д RoC ≥ {thr:g}-и перц.) — {p:.0f}-и " + ("✓" if spike_now else "✗") + (" (override-ът се държи по хистерезис — 2 дни под прага)" if held and not spike_now else "")}
+        # 17.12.2026 (пакет 17.12, Б5): дяловете в скока — само показване, правилото не се пипа. ln(IEI/HYG) = ln IEI − ln HYG → RoC ≈ IEI − HYG.
+        # Реално 17.12: +1.4% = IEI +1.1% (лихви) и HYG −0.3% (кредит) — скокът идва главно от лихвите.
+        r, ie, hg = ind.get("roc_10d_pct"), ind.get("iei_10d_pct"), ind.get("hyg_10d_pct")
+        if all(isinstance(x, (int, float)) for x in (r, ie, hg)):
+            main_leg = "лихвите" if abs(ie) > abs(hg) else "кредита"
+            sp["legs"] = {"roc": r, "iei": ie, "hyg": hg, "main": main_leg}
+            sp["text"] += f" [{_sgn(r)}% = IEI {_sgn(ie)}% (лихви) и HYG {_sgn(hg)}% (кредит) — главно от {main_leg}]"
     hyg, oas = cp.get("hyg_10d_pct"), cp.get("oas_chg_pct")
     hx, ox = config.CREDIT_PRESSURE_HYG_10D_PCT, config.CREDIT_PRESSURE_OAS_CHG_PCT
     hy = {"ok": None, "text": f"HYG 10д ≤ {hx:g}%: няма данни"} if hyg is None else {"ok": hyg <= hx, "text": f"HYG 10д ≤ {hx:g}% — {hyg:+.1f}% " + ("✓" if hyg <= hx else "✗")}
