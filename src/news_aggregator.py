@@ -45,6 +45,18 @@ _CACHE = config.DATA_DIR / "news_cache.json"
 # ──────────────────────────────────────────────────────────────────────────
 # RSS
 # ──────────────────────────────────────────────────────────────────────────
+# 17.12.2026 (пакет 17.12, Г3): страницата на Reuters с котировката на компанията идва през Google News като „заглавие“ —
+# „Warner Music Group Corp. (WA4.MU) | Stock Price & Latest News - Reuters“ (14.12, сред значимите новини). Филтър по формата на заглавието.
+_QUOTE_PAGE_RE = re.compile(r"\|\s*Stock Price(?:\s*&\s*Latest News|\s*,?\s*(?:Quote|News|Chart))|Stock Price\s*&\s*Latest News|\bStock Quote\s*(?:&|and|\|)|"
+                            r"^\S[^|]{0,80}\([A-Z0-9.^-]{1,12}\)\s*\|\s*(?:Stock|Share) Price", re.I)
+LAST_QUOTE_PAGES: list[dict] = []
+
+
+def is_quote_page(title: str | None) -> bool:
+    """Заглавие на страница с котировка (не новина). Чиста функция."""
+    return bool(_QUOTE_PAGE_RE.search(title or ""))
+
+
 def _fetch_rss(url: str, source: str, hours: float, limit: int = 15, since_ts: float | None = None, keep=None, keep_max: int = 0) -> list[dict]:
     """
     Заглавията на фийда в прозореца — последните `hours` часа или (02.11.2026) от since_ts (UTC epoch — началото на прозореца, sessions.news_window_start).
@@ -71,6 +83,9 @@ def _fetch_rss(url: str, source: str, hours: float, limit: int = 15, since_ts: f
                 continue  # по-стара от прозореца
             title = (e.get("title") or "").strip()
             if not title:
+                continue
+            if is_quote_page(title):                                         # 17.12.2026 (пакет 17.12, Г3): страница с котировка — не е новина
+                LAST_QUOTE_PAGES.append({"source": source, "title": title})
                 continue
             summary = (e.get("summary") or e.get("description") or "").strip()
             summary = _strip_html(summary)[:300]
@@ -362,6 +377,7 @@ def gather_raw(hours: float = 24, since: dt.datetime | None = None, keep=None) -
     dead: list[str] = []
     day_queries = 0
     LAST_FETCH_ERRORS.clear()
+    LAST_QUOTE_PAGES.clear()
     fetched: dict = {}
     for src, url in config.NEWS_RSS_FEEDS.items():
         got = _fetch_rss(url, src, hours, limit=config.NEWS_PER_SOURCE_LIMIT, since_ts=since_ts, keep=keep, keep_max=config.NEWS_PRIORITY_EXTRA_PER_SOURCE if keep else 0)
@@ -412,7 +428,7 @@ def gather_raw(hours: float = 24, since: dt.datetime | None = None, keep=None) -
                         "day_queries": day_queries, "sources": source_reach(dedup),
                         # 18.11.2026 (спешно, т. 1): колко върна всеки фийд и кои са празни / паднали (с грешката) — за видимия ред под новините
                         "fetched": fetched, "dead": [{"source": d, **({"error": LAST_FETCH_ERRORS[d]} if LAST_FETCH_ERRORS.get(d) else {})} for d in dead],
-                        "front": front_n, "front_dead": front_dead})
+                        "front": front_n, "front_dead": front_dead, "quote_pages": len(LAST_QUOTE_PAGES)})         # 17.12.2026 (Г3): махнатите страници с котировка
     if since:
         print(f"[news] прозорец: от {since:%d.%m %H:%M} UTC ({LAST_WINDOW['hours']:g} ч), заявки по дни: {day_queries}; обхват — "
               + " · ".join(f"{k} {v['count']} (до {v['oldest'][8:10]}.{v['oldest'][5:7]} {v['oldest'][11:16]})" if v.get("oldest") else f"{k} {v['count']}"
