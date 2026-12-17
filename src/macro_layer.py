@@ -380,6 +380,8 @@ def core_inflation() -> dict:
                               else "down" if chg < -config.CORE_PCE_FLAT_PP else "flat"),
                 "flat_threshold_pp": config.CORE_PCE_FLAT_PP,
             })
+        if len(obs) >= 2:                                                  # 17.12.2026 (пакет 17.12, Д7): и последният месец — като число, както на базовия PCE
+            out.update({"mom_pp": round(val - obs[-2][1], 2), "prev_month": _MONTHS_BG[dt.date.fromisoformat(obs[-2][0]).month - 1]})
         return out
     except Exception as e:
         print(f"[macro] core PCE failed: {e}")
@@ -411,8 +413,28 @@ def pce_core_signal(obs: list[tuple[str, float]], today: dt.date | None = None) 
     if cur is None:
         return {"value": None}
     direction = None if prev is None else ("up" if round(cur, 1) > round(prev, 1) else "down" if round(cur, 1) < round(prev, 1) else "flat")
-    return {"value": cur, "date": last_d.isoformat(), "month": _MONTHS_BG[last_d.month - 1], "year": last_d.year, "age_days": age,
-            "prev_value": prev, "prev_month": _MONTHS_BG[prev_d.month - 1], "direction": direction, "series": config.PCE_CORE_SERIES}
+    out = {"value": cur, "date": last_d.isoformat(), "month": _MONTHS_BG[last_d.month - 1], "year": last_d.year, "age_days": age,
+           "prev_value": prev, "prev_month": _MONTHS_BG[prev_d.month - 1], "direction": direction, "series": config.PCE_CORE_SERIES}
+    if prev is not None:
+        out["mom_pp"] = round(cur - prev, 2)
+    # 17.12.2026 (пакет 17.12, Д7): посоката — по същото правило като основната инфлация (Dallas): средното на последните CORE_PCE_AVG_MONTHS месеца г/г срещу
+    # предходните, под ±CORE_PCE_FLAT_PP — „стабилна“. До 17.12 базовият PCE казваше „↑ ускорява“ (октомври срещу септември), а Dallas — „→ стабилна“ (3м средно):
+    # две различни сравнения една до друга. Реално (FRED, 11.12): базов 3.15% срещу 3.07% (+0.08) — стабилна; Trimmed 2.28% срещу 2.34% (−0.06) — стабилна.
+    n, months = config.CORE_PCE_AVG_MONTHS, []
+    d = last_d
+    for _ in range(2 * n):
+        months.append(d)
+        d = (d.replace(day=1) - dt.timedelta(days=1)).replace(day=1)
+    ys = [yoy(m) for m in months]
+    if all(y is not None for y in ys):
+        rec, pri = ys[:n], ys[n:]
+        a, b = sum(rec) / n, sum(pri) / n
+        out.update({"avg_recent": round(a, 2), "avg_prior": round(b, 2), "change_pp": round(a - b, 2),
+                    "recent_span": f"{_MONTHS_BG[months[n - 1].month - 1]}–{_MONTHS_BG[months[0].month - 1]}",
+                    "prior_span": f"{_MONTHS_BG[months[2 * n - 1].month - 1]}–{_MONTHS_BG[months[n].month - 1]}",
+                    "avg_direction": "up" if a - b > config.CORE_PCE_FLAT_PP else "down" if a - b < -config.CORE_PCE_FLAT_PP else "flat",
+                    "flat_threshold_pp": config.CORE_PCE_FLAT_PP})
+    return out
 
 
 def pce_pair(ci: dict | None, pc: dict | None) -> dict | None:
@@ -438,7 +460,7 @@ def pce_pair(ci: dict | None, pc: dict | None) -> dict | None:
 def pce_core() -> dict:
     """30.10.2026: базовият PCE от FRED (PCEPILFE, ~16 месеца) → pce_core_signal. Graceful: провал → {"value": None}."""
     try:
-        return pce_core_signal(_fred_series(config.PCE_CORE_SERIES, days=500))
+        return pce_core_signal(_fred_series(config.PCE_CORE_SERIES, days=640))          # 17.12.2026 (Д7): ~21 месеца — за 6 месеца г/г (3м средно срещу предходните 3м)
     except Exception as e:
         print(f"[macro] базов PCE: {type(e).__name__}: {e}")
         return {"value": None}
