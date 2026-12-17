@@ -159,6 +159,12 @@ def message(diag: dict | None) -> str | None:
         cards = " Засегнати карти: " + "; ".join(f"{sec} — {', '.join(ts)}" for sec, ts in u["stale_by_section"].items()) + "."
     if d.get("ok") is False:
         waited = f"; изчакано {d.get('waited_sec', 0) // 60} мин" if d.get("attempts", 1) > 1 else ""
+        asm = d.get("assembled") or {}                                          # 17.12.2026 (А5): сглобеното от 5-мин.
+        if asm:
+            days = sorted({x for v in asm.values() for x in v})
+            return (f"дневните данни са от {_dm(d.get('data_from'))} (Yahoo не е обновил сесията {_dm(d.get('expected'))}{waited}) — за {' и '.join(sorted(asm))} "
+                    f"дневният бар за {', '.join(_dm(x) for x in days)} е сглобен от 5-мин. (режимът, distribution days, макрото); скрийнърът, картите, книгите и "
+                    f"останалите уреди в термометъра са с данните от предишната сесия.{cards}")
         return (f"дневните данни са от {_dm(d.get('data_from'))} (Yahoo не е обновил сесията {_dm(d.get('expected'))}{waited}) — скрийнърът, картите и термометърът са с данните "
                 f"от предишната сесия.{cards}")
     if u.get("n") and (u.get("share", 0) > config.BAR_FRESHNESS_UNIVERSE_WARN_SHARE or u.get("stale_cards")):

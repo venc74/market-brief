@@ -138,6 +138,10 @@ def _count_distribution_days(sym: str, lookback: int) -> int | None:
     """
     hist = net_utils.fetch_with_timeout(
         lambda: _sessions.cut_today(yf.Ticker(sym).history(period=f"{lookback + 15}d")))      # 20.10.2026: без частичния днешен бар
+    from src import bar_assembly as _ba
+    hist = _ba.patch(hist, sym)                                                  # 17.12.2026 (А5): + сглобеният от 5-мин. бар (обемът — на основата на 5-мин.)
+    if hist is not None and hist.attrs.get("assembled"):
+        LAST_ASSEMBLED[sym] = list(hist.attrs["assembled"])
     if hist is None or hist.empty or len(hist) < lookback + 1:
         return None
     LAST_BAR[sym] = hist.index[-1].date().isoformat()
@@ -154,6 +158,7 @@ def _count_distribution_days(sym: str, lookback: int) -> int | None:
 LAST_DD: dict[str, dict] = {}
 
 
+LAST_ASSEMBLED: dict[str, list[str]] = {}     # 17.12.2026 (А5): {sym: [дати]} — сглобените от 5-мин. бари в distribution days
 MISSED_SESSIONS: list[str] = []       # 17.12.2026 (пакет 17.12, А6): сесиите, които предишният бриф нямаше (застоял бар) — main ги задава (bar_freshness.missed_sessions)
 
 
@@ -276,7 +281,7 @@ def evaluate_distribution_days() -> dict | None:
     Graceful: провал на fetch за ДВАТА индекса → None (dashboard-ът скрива
     целия елемент). Провал само на единия → продължава с наличния.
     """
-    LAST_BAR.clear(); LAST_STATUS.clear(); LAST_DD.clear()
+    LAST_BAR.clear(); LAST_STATUS.clear(); LAST_DD.clear(); LAST_ASSEMBLED.clear()
     spy_count, qqq_count = None, None
     errors = {}
     for sym in ("SPY", "QQQ"):
@@ -314,6 +319,10 @@ def evaluate_distribution_days() -> dict | None:
 
     if missing:
         label += f" · {missing[0]} не се изтегли днес — само по {'QQQ' if missing[0] == 'SPY' else 'SPY'}"
+    if LAST_ASSEMBLED:                                                           # 17.12.2026 (А5)
+        days = sorted({d for v in LAST_ASSEMBLED.values() for d in v})
+        label += (f" · {' и '.join(sorted(LAST_ASSEMBLED))}: бар {', '.join(d[8:10] + '.' + d[5:7] for d in days)} — сглобен от 5-мин. "
+                  f"(обемът — 5-мин. срещу 5-мин. на предишната сесия)")
     changes = {s: LAST_DD[s] for s in ("SPY", "QQQ") if s in LAST_DD}                 # 10.12.2026 (В2): +1 / −1 с последната сесия
     change_text = dd_change_text(changes)
     return {"count": gate_count, "spy_count": spy_count, "qqq_count": qqq_count, "changes": changes, "change_text": change_text,

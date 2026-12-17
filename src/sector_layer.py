@@ -416,6 +416,13 @@ def market_day(board: dict | None, download=None, missed: list | None = None) ->
         data = _sessions.cut_today(dl(syms))
         for s in syms:
             c = data[s].dropna() if s in data.columns else None
+            if c is not None:
+                from src import bar_assembly as _ba
+                c = _ba.patch_close(c, s)                                       # 17.12.2026 (А5): + сглобеният от 5-мин. бар
+                if c.attrs.get("assembled"):
+                    out.setdefault("assembled", {})[s] = list(c.attrs["assembled"])
+                    out["sectors_as_of"] = out.get("sectors_as_of") or out.get("as_of")
+                    out["as_of"] = max(out.get("as_of") or "", c.attrs["assembled"][-1])
             if c is None or len(c) < 2:
                 continue
             out["indexes"][s] = {"chg_1d_pct": round((float(c.iloc[-1]) / float(c.iloc[-2]) - 1) * 100, 2), "from_high_pct": round((float(c.iloc[-1]) / float(c.max()) - 1) * 100, 2)}

@@ -522,6 +522,20 @@ def run() -> dict:
     _bf_m = dict(bar_freshness.LAST_DIAG) if config.ENABLE_BAR_FRESHNESS else {}
     missed_sessions = bar_freshness.missed_sessions(data_rhythm.previous_brief(today) or {}, today, _bf_m.get("data_from") if _bf_m.get("ok") is False else None)
     entry_timing.MISSED_SESSIONS = list(missed_sessions)
+    # 17.12.2026 (пакет 17.12, А5): застоял бар и след изчакването → липсващите сесии от 5-мин. за режима, distribution days и макрото (bar_assembly)
+    assembled_bars = {}
+    if _bf_m.get("ok") is False and _bf_m.get("data_from") and _bf_m.get("expected"):
+        from src import bar_assembly
+        _miss, _d = [], dt.date.fromisoformat(_bf_m["data_from"])
+        while True:
+            _d = sessions.next_session(_d)
+            if _d.isoformat() > _bf_m["expected"]:
+                break
+            _miss.append(_d.isoformat())
+        assembled_bars = steps.step("bar_assembly", lambda: bar_assembly.prepare(_miss), fallback={}, enabled=config.ENABLE_BAR_ASSEMBLY,
+                                    label="Сглобяването на дневния бар от 5-мин.", consequence="режимът и distribution days остават по последния дневен бар на Yahoo")
+        if assembled_bars:
+            bar_freshness.LAST_DIAG["assembled"] = assembled_bars                 # банерът и brief["bar_freshness"] го казват
     if missed_sessions:
         print(f"      Пропуснати сесии (предишният бриф нямаше бара): {missed_sessions}")
 

@@ -26,7 +26,8 @@ def spy_trend() -> dict:
     липсващи/NaN данни → hide=True (unknown), НЕ фалшив сигнал в нито посока.
     """
     try:
-        hist = _sessions.cut_today(yf.Ticker("SPY").history(period="1y"))
+        from src import bar_assembly as _ba
+        hist = _ba.patch(_sessions.cut_today(yf.Ticker("SPY").history(period="1y")), "SPY")       # 17.12.2026 (А5): + сглобеният от 5-мин. бар при застоял ден
         if hist.empty or len(hist) < 200:
             raise ValueError("insufficient SPY history")
         close = hist["Close"]
@@ -50,6 +51,7 @@ def spy_trend() -> dict:
             "ma50": round(ma50, 2), "ma200": round(ma200, 2),
             "above_50dma": above50, "above_200dma": above200, "status": status,
             "ma50_prev": round(ma50_prev, 2), "ma50_rising": bool(ma50_rising), "trend_ok": bool(above50 and ma50_rising),     # 17.11.2026 (пакет 3)
+            **({"assembled": list(hist.attrs["assembled"])} if hist.attrs.get("assembled") else {}),                          # 17.12.2026 (А5)
             "label": f"SPY {price:.0f} | {'над' if above50 else 'под'} 50DMA, "
                      f"{'над' if above200 else 'под'} 200DMA",
         }
@@ -1730,7 +1732,9 @@ def as_of_notes(indicators: list[dict], brief_date: str | None) -> list[dict]:
         d = str(i.get("as_of") or "")[:10]
         if len(d) == 10 and not i.get("hide"):
             dd = f"{d[8:10]}.{d[5:7]}"
-            if exp and i.get("name") in config.THERMO_DAILY_BAR_NAMES and d < exp:
+            if i.get("assembled"):                                                # 17.12.2026 (А5): сглобеният от 5-мин. бар — с етикет, не е застоял
+                i["as_of_note"] = {"text": f"към {dd} — дневният бар е сглобен от 5-мин.", "stale": False, "assembled": True}
+            elif exp and i.get("name") in config.THERMO_DAILY_BAR_NAMES and d < exp:
                 i["as_of_note"] = {"text": f"⚠ стойността е от {dd} — последната сесия е {exp[8:10]}.{exp[5:7]} (дневният бар не е обновен)", "stale": True}
             else:
                 i["as_of_note"] = {"text": f"към {dd}", "stale": False}

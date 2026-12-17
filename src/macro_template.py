@@ -85,8 +85,11 @@ def lines(day: dict | None, board: dict | None, macro: dict | None, today: str |
                 ec = sessions.early_close(d)                                    # 27.11 — съкратена сесия (Б2): обемите за деня са непълни
             except Exception:
                 pass
+            asm = (day or {}).get("assembled") or {}
             out.append([["Вчера" if y or not today else "Последната сесия", True], [f" ({_dm(as_of)}" + ("" if y or not today else f", {_WD[d.weekday()]}") + ")"
-                                                                                     + (f" · съкратена сесия до {ec} Ню Йорк" if ec else ""), False]])
+                                                                                     + (f" · съкратена сесия до {ec} Ню Йорк" if ec else "")
+                                                                                     + (f" · {' и '.join(sorted(asm))} — дневният бар е сглобен от 5-мин." if asm else "")
+                                                                                     + (f"; секторите — към {_dm(day['sectors_as_of'])}" if asm and day.get("sectors_as_of") and day["sectors_as_of"] < as_of else ""), False]])
         except ValueError:
             pass
     for m in (day or {}).get("missed") or []:                                  # 17.12.2026 (пакет 17.12, А6): пропуснатата сесия — 17.12 казваше само „Вчера (16.12)“
