@@ -27,7 +27,8 @@ tm_d, tm_v = FX["PCETRIM12M159SFRBDAL"][-1]
 assert (tm_d, tm_v) == ("2026-10-01", 2.37)
 ci = {"value": tm_v, "date": tm_d, "month": "октомври"}                                   # както core_inflation() го връща — РЕАЛНО: брифът от 11.12
 pair = macro_layer.pce_pair(ci, pc)
-assert pair == {"same_month": True, "core": 3.26, "trimmed": 2.37, "core_month": "октомври 2026", "trimmed_month": "октомври 2026", "gap_pp": 0.89}, pair
+assert pair == {"same_month": True, "core": 3.26, "trimmed": 2.37, "core_month": "октомври 2026", "trimmed_month": "октомври 2026", "gap_pp": 0.89,
+                "show": True, "gap_limit": 0.72}, pair                                     # 17.12.2026 (В7): 0.89 ≥ 0.72 (90-ият перцентил от 1991) — редът се показва
 idx = dict((d, v) for d, v in FX["PCEPILFE"]); tm = dict((d, v) for d, v in FX["PCETRIM12M159SFRBDAL"])
 gap = lambda d: round((idx[d] / idx[f"{int(d[:4]) - 1}{d[4:]}"] - 1) * 100 - tm[d], 2)
 assert (gap("2025-12-01"), gap("2026-10-01")) == (0.40, 0.89)                              # разликата расте от декември 2025
@@ -38,7 +39,7 @@ b = copy.deepcopy(json.loads((ROOT / "tests" / "fixtures" / "brief_2026-10-19.js
 b["macro"]["core_inflation"] = ci; b["macro"]["pce_core"] = pc
 with contextlib.redirect_stdout(io.StringIO()):
     page = flat(render.render_dashboard(b, publish=False))
-want = ("Срещу основната инфлация: и двете — г/г за октомври 2026; 3.26% срещу 2.37% = +0.89 п.п. Не е разминаване в данните: базовият PCE маха само храните и енергията, "
+want = ("Срещу основната инфлация: и двете — г/г за октомври 2026; 3.26% срещу 2.37% = +0.89 п.п. — необичайно голяма (≥ 0.72 п.п., 90-ият перцентил от 1991). Не е разминаване в данните: базовият PCE маха само храните и енергията, "
         "Trimmed Mean на Dallas Fed — най-крайните ценови промени във всички категории.")
 assert want in page, page[page.find("Базов PCE"):page.find("Базов PCE") + 700]
 print("  ✓ «" + want[:110] + "…»")
@@ -53,4 +54,16 @@ with contextlib.redirect_stdout(io.StringIO()):
 assert "⚠ Срещу основната инфлация: различни месеци — базов PCE за октомври 2026, Trimmed Mean за септември 2026; не се сравняват направо." in page
 assert macro_layer.pce_pair({"value": None}, pc) is None and macro_layer.pce_pair(None, pc) is None and macro_layer.pce_pair(ci, {"value": None}) is None
 print("  ✓ различни месеци — жълт ред без разлика; без данни — без ред")
+
+print("── 4. 17.12.2026 (В7) РЕАЛНО: декември 2025 (+0.40 п.п. — под 90-ия перцентил) → без ред ──")
+pc_d = macro_layer.pce_core_signal([tuple(x) for x in FX["PCEPILFE"] if x[0] <= "2025-12-01"], today=dt.date(2026, 2, 20))
+ci_d = {"value": tm["2025-12-01"], "date": "2025-12-01", "month": "декември"}
+p4 = macro_layer.pce_pair(ci_d, pc_d)
+assert p4["same_month"] and p4["gap_pp"] == 0.40 and p4["show"] is False, p4
+b["macro"]["core_inflation"] = ci_d; b["macro"]["pce_core"] = pc_d
+with contextlib.redirect_stdout(io.StringIO()):
+    page = flat(render.render_dashboard(b, publish=False))
+assert "Срещу основната инфлация" not in page
+assert p2["show"] is True                                                                       # различни месеци — винаги
+print("  ✓ +0.40 п.п. в един месец — без ред; различни месеци — винаги")
 print("\n✅ test_pce_pair: всичко мина")

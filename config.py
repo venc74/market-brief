@@ -847,6 +847,10 @@ FUNDAMENTALS_RETRY_WAIT_SEC = float(os.getenv("FUNDAMENTALS_RETRY_WAIT_SEC", 20)
 # обогатяване и сетъп и влизат в картите днес. FUNDAMENTALS_THIRD_TRY_MIN_SEC — най-малко толкова секунди след втория опит (иначе се изчаква разликата).
 FUNDAMENTALS_THIRD_TRY = int(os.getenv("FUNDAMENTALS_THIRD_TRY", 1))
 FUNDAMENTALS_THIRD_TRY_MIN_SEC = float(os.getenv("FUNDAMENTALS_THIRD_TRY_MIN_SEC", 90))
+# 17.12.2026 (пакет 17.12, В7; решение от 11.12): редът „Срещу основната инфлация“ на плочката „Базов PCE“ — само при различни месеци или необичайна разлика.
+# Прагът — 90-ият перцентил на |базов PCE г/г − Trimmed Mean г/г| от 1991 (FRED PCEPILFE / PCETRIM12M159SFRBDAL, 430 месеца, свалени на 17.12.2026):
+# медиана 0.26, p75 0.45, p90 0.72, p95 1.02 п.п.; октомври 2026 — +0.89 (над прага; от май 2026 — 0.72…0.89).
+PCE_PAIR_GAP_SHOW_PP = float(os.getenv("PCE_PAIR_GAP_SHOW_PP", 0.72))
 # 27.11.2026 (уикенд пакет, т. 11): проверката на превода иска САМО числата (и мащаба), тикърите от универса и собствените имена от известен списък (translate.KNOWN_NAMES, имената
 # на компаниите от универса, местата) + дните от седмицата и месеците (в двете посоки). За седмицата 23–27.11: 12 от 71 превода отхвърлени — и 12-те фалшиво (KONG, CEO, TECH, GDP,
 # SOUTHEAST, HERE / WHAT / WHY, „ANTHROPIC,“, думи от Title Case); приет беше „… Holdings on Tuesday“ → „… в събота“. 0 връща проверката на всяка дума с главна.

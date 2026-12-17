@@ -429,6 +429,9 @@ def pce_pair(ci: dict | None, pc: dict | None) -> dict | None:
            "core_month": f'{pc.get("month")} {str(pc["date"])[:4]}', "trimmed_month": f'{ci.get("month")} {str(ci["date"])[:4]}'}
     if same:
         out["gap_pp"] = round(out["core"] - out["trimmed"], 2)
+    # 17.12.2026 (пакет 17.12, В7): редът — само при различни месеци или |разлика| ≥ config.PCE_PAIR_GAP_SHOW_PP (90-ият перцентил от 1991)
+    out["show"] = (not same) or abs(out["gap_pp"]) >= config.PCE_PAIR_GAP_SHOW_PP
+    out["gap_limit"] = config.PCE_PAIR_GAP_SHOW_PP
     return out
 
 
