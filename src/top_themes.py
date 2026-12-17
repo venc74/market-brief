@@ -146,11 +146,14 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
     for ts in toks:
         for t in ts:
             freq[t] = freq.get(t, 0) + 1
+    # 17.12.2026 (пакет 17.12, Г1): обща дума с главна буква („Man City“, „Man killed …“, „Mexico City“) — сама не е тема: думата се среща в пула и с малка буква
+    # („man“, „city“, „house“). 14.12: „Man“ и „City“ (футбол + несвързани) → вън; по всички пулове 19.11–17.12 падат само City, Man (14.12) и House (08.12, 14.12).
+    lower = {w.upper() for r in uniq for w in re.findall(r"\b[a-z][a-z'’-]+\b", _SUFFIX.sub("", r["title"]))}
     cand: dict = {}
     for i, ts in enumerate(toks):
         lst = sorted(ts)
         for t in lst:
-            if freq[t] / n <= config.THEME_SINGLE_MAX_SHARE and t not in _PLACES:
+            if freq[t] / n <= config.THEME_SINGLE_MAX_SHARE and t not in _PLACES and t not in lower:
                 cand.setdefault((t,), set()).add(i)
         for a in range(len(lst)):
             for b in range(a + 1, len(lst)):
