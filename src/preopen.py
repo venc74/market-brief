@@ -1231,7 +1231,10 @@ def news_refresh(brief: dict | None, now_utc, *, records: list | None = None, wa
         for r in new:
             out["by_source"][r["source"]] = out["by_source"].get(r["source"], 0) + 1
         w = got.get("window") or {}
-        out["dead"] = [d.get("source") for d in (w.get("dead") or []) + (w.get("front_dead") or []) if d.get("source")]
+        dd = [d for d in (w.get("dead") or []) + (w.get("front_dead") or []) if d.get("source")]
+        # 17.12.2026 (пакет 17.12, Г6): празен фийд (0 нови заглавия, без грешка) ≠ фийд, който не се изтегли (грешка / HTTP) — както сутринта
+        out["dead"] = [d["source"] for d in dd if not d.get("error")]
+        out["failed"] = [{"source": d["source"], "error": d["error"]} for d in dd if d.get("error")]
         # (1) темите: сутрешният пул (news_diag["raw"], иначе пулът към модела) + новите
         before = [set(t.get("names") or []) for t in (brief or {}).get("top_themes") or []]     # „нова“ — без общо име със сутрешна тема (ключът се мени при сливане)
         all_th = top_themes.themes(morning_pool(brief) + new, max_n=config.THEME_MAX + config.THEME_MORE_MAX)     # 17.12.2026 (пакет 17.12, Б1): и „Още теми“
@@ -1276,8 +1279,10 @@ def news_refresh_lines(nr: dict | None) -> list[str]:
     if nr.get("error"):
         return [f"Новините след сутрешния бриф не се провериха ({nr['error']}) — празното НЕ значи, че няма."]
     src = ", ".join(f"{k} {v}" for k, v in sorted((nr.get("by_source") or {}).items(), key=lambda x: -x[1]))
+    failed = ", ".join("{} ({})".format(x.get("source"), x.get("error")) for x in nr.get("failed") or [])      # 17.12.2026 (Г6)
     lines = [f"Новините след сутрешния бриф (от {when}): {nr.get('n_new', 0)} нови заглавия" + (f" ({src})" if src else "")
-             + (f"; празни фийдове: {', '.join(nr['dead'])}" if nr.get("dead") else "") + ". Дословно, без превод — обновяването в 15:05 е без AI."]
+             + (f"; без нови заглавия (фийдът отговори): {', '.join(nr['dead'])}" if nr.get("dead") else "")
+             + (f"; не се изтеглиха: {failed} — празното при тях НЕ значи, че няма новини" if failed else "") + ". Дословно, без превод — обновяването в 15:05 е без AI."]
     return lines
 
 
