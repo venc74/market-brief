@@ -1,18 +1,16 @@
 {
  "move_spike": {
-  "streak_below": 19,
-  "last_date": "2026-12-14"
+  "streak_below": 20,
+  "last_date": "2026-12-16"
  },
  "credit_spike": {
-  "streak_below": 10,
-  "last_date": "2026-12-14",
-  "frozen_days": 1,
-  "last_frozen_date": "2026-12-16"
+  "streak_below": 0,
+  "last_date": "2026-12-16"
  },
  "distribution_block": {
-  "blocked": false,
+  "blocked": true,
   "streak_nonred": 0,
-  "last_date": "2026-12-15",
+  "last_date": "2026-12-16",
   "seed": {
    "version": 1,
    "sessions": 15,

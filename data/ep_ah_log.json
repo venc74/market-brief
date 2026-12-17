@@ -2657,9 +2657,9 @@
     "stop": 115.9308,
     "adr": 6.3,
     "r1": 2.1,
-    "r5": null,
-    "r5_day": null,
-    "stopped": null
+    "r5": 0.49,
+    "r5_day": 5,
+    "stopped": false
    }
   },
   {
@@ -2687,9 +2687,9 @@
     "stop": 23.7388,
     "adr": 3.89,
     "r1": 1.75,
-    "r5": null,
-    "r5_day": null,
-    "stopped": null
+    "r5": 1.46,
+    "r5_day": 5,
+    "stopped": false
    }
   },
   {
@@ -2720,6 +2720,36 @@
     "r5": null,
     "r5_day": null,
     "stopped": null
+   }
+  },
+  {
+   "ticker": "JBL",
+   "session": "2026-12-15",
+   "brief_date": "2026-12-17",
+   "source": "preopen",
+   "gap_session": "2026-12-16",
+   "prev_close": 237.56,
+   "pm_price": 287.0,
+   "pm_gap_pct": 20.81,
+   "pm_last_ny": "09:00",
+   "ah_price": null,
+   "ah_gap_pct": null,
+   "ah_bars": null,
+   "ah_volume": null,
+   "neglect": true,
+   "ret63_pct": -20.1,
+   "open_gap_pct": 20.85,
+   "close_pct": 20.99,
+   "high_pct": 23.55,
+   "resolved_on": "2026-12-17",
+   "r_open": {
+    "entry": 287.08,
+    "stop": 275.1297,
+    "adr": 4.16,
+    "r1": -1.0,
+    "r5": -1.0,
+    "r5_day": 1,
+    "stopped": true
    }
   }
  ]

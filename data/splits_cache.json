@@ -1,6 +1,17 @@
 {
- "date": "2026-12-16",
- "rows": [],
+ "date": "2026-12-17",
+ "rows": [
+  {
+   "ticker": "MEGL",
+   "company": "Magic Empire Global Limited",
+   "date": "2026-12-17",
+   "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Dec 17, 2026",
+   "price": 14.38,
+   "market_cap": 1152738513.533884
+  }
+ ],
  "horizon": [
   {
    "ticker": "AVRX",
@@ -123,6 +134,14 @@
    "date_human": "Dec 15, 2026"
   },
   {
+   "ticker": "SLTE",
+   "company": "Slate Medicines, Inc.",
+   "date": "2026-12-15",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Dec 15, 2026"
+  },
+  {
    "ticker": "ARCX",
    "company": "Tradr 2X Long ACHR Daily ETF",
    "date": "2026-12-15",
@@ -179,6 +198,38 @@
    "date_human": "Dec 15, 2026"
   },
   {
+   "ticker": "MEGL",
+   "company": "Magic Empire Global Limited",
+   "date": "2026-12-17",
+   "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Dec 17, 2026"
+  },
+  {
+   "ticker": "DPU",
+   "company": "Nexpu Ltd.",
+   "date": "2026-12-17",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Dec 17, 2026"
+  },
+  {
+   "ticker": "PMAX",
+   "company": "Powell Max Limited",
+   "date": "2026-12-17",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 17, 2026"
+  },
+  {
+   "ticker": "FBYDP",
+   "company": "Falcon's Beyond Global, Inc.",
+   "date": "2026-12-18",
+   "ratio": "2%",
+   "split_type": null,
+   "date_human": "Dec 18, 2026"
+  },
+  {
    "ticker": "GLTR",
    "company": "abrdn Physical Precious Metals Basket Shares ETF",
    "date": "2026-12-21",
@@ -206,10 +257,10 @@
  "diag": {
   "source": "nasdaq",
   "errors": [],
-  "source_rows": 25,
+  "source_rows": 30,
   "horizon_from": "2026-12-14",
   "horizon_to": "2026-12-22",
-  "in_week": 22,
+  "in_week": 27,
   "dropped_price": [
    "CENN",
    "DGNX",
@@ -218,7 +269,8 @@
    "OPTT",
    "ZCMD",
    "BGL",
-   "IGC"
+   "IGC",
+   "PMAX"
   ],
   "dropped_cap": [
    "PCSA"
@@ -230,15 +282,18 @@
    "PATX",
    "WDCX",
    "WULX",
+   "SLTE",
    "ARCX",
    "LWLX",
    "RMBX",
    "NEBX",
    "NVTX",
    "QBTX",
-   "UPSX"
+   "UPSX",
+   "DPU",
+   "FBYDP"
   ],
-  "passed": 0,
-  "state": "empty"
+  "passed": 1,
+  "state": "ok"
  }
 }
