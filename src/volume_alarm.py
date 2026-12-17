@@ -45,6 +45,7 @@ def profile(volume, days: int | None = None, min_bars: int = 70) -> dict | None:
 
 def fetch_profiles(tickers: list[str], download=None) -> dict[str, dict | None]:
     """{тикър: профил | None} — едно теглене на 5-минутните бари (1 месец). Провал → {} (картите — по общия профил)."""
+    import pandas as pd
     tickers = sorted({t for t in tickers if t})
     if not tickers:
         return {}
@@ -53,10 +54,14 @@ def fetch_profiles(tickers: list[str], download=None) -> dict[str, dict | None]:
         dl = download or (lambda ts: yf.download(ts, period="1mo", interval="5m", prepost=False, group_by="ticker", auto_adjust=False, progress=False, threads=True))
         df = dl(tickers)
         out = {}
+        multi = isinstance(getattr(df, "columns", None), pd.MultiIndex)
         for t in tickers:
             try:
-                out[t] = profile(df[t]["Volume"] if len(tickers) > 1 else df["Volume"])
-            except Exception:
+                # 17.12.2026 (пакет 17.12, В4): yfinance 1.x връща MultiIndex (тикър, поле) и за ЕДИН тикър — df["Volume"] даваше KeyError → общият профил
+                # (AJG 14.12; и CSX 18.11, CROX 20.11, WMG 23.11, CSX 02.12, LLY 03.12 — всеки ден с една аларма). Колоните решават, не броят тикъри.
+                out[t] = profile(df[t]["Volume"] if multi else df["Volume"])
+            except Exception as e:
+                print(f"[volume_alarm] {t}: профилът не се прочете ({type(e).__name__}: {e}) — общият профил")
                 out[t] = None
         return out
     except Exception as e:
