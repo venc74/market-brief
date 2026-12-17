@@ -1,0 +1,1906 @@
+{
+ "date": "2026-12-17",
+ "time_ny": "09:05",
+ "time_berlin": "15:05",
+ "ok": true,
+ "diag": {
+  "tickers": 917,
+  "with_pm": 566,
+  "gappers": 1,
+  "zero_volume_share": 1.0,
+  "requested": 917
+ },
+ "gaps": [
+  {
+   "ticker": "MRNA",
+   "session": "2026-12-16",
+   "prev_close": 220.8300018310547,
+   "pm_price": 272.1376,
+   "pm_bars": 47,
+   "pm_volume": null,
+   "pm_last_ny": "09:00",
+   "gap_pct": 23.23,
+   "ret63_pct": 39.70392332437132,
+   "neglect": false,
+   "liquid": true,
+   "adr": 6.967364968043821,
+   "company": "Moderna",
+   "filings_8k": [],
+   "filings_error": null,
+   "headline": {
+    "title": "Moderna stock surges on early cancer vaccine results",
+    "source": null,
+    "published": "2026-12-17 13:54",
+    "link": null
+   },
+   "headlines_error": null,
+   "no_catalyst": null
+  }
+ ],
+ "levels": [],
+ "watch": [],
+ "notes": [],
+ "excluded_deals": [
+  "CART",
+  "CRBG",
+  "EQH"
+ ],
+ "universe_n": 915,
+ "coverage": {
+  "with_pm": 566,
+  "requested": 917,
+  "batches": 10,
+  "batches_failed": 0,
+  "partial": false,
+  "reason": null,
+  "universe": 915,
+  "extra": 2,
+  "note": "62% — колкото обикновено (последните 20 карета: 50–81%, медиана 63%); всички 10 партиди изтеглени — 351 от 351 без нито една сделка в премаркета (Yahoo дава бар само при сделка)",
+  "universe_source": "cache"
+ },
+ "recheck": {
+  "asked": [
+   "EXPD",
+   "USFD",
+   "WELL",
+   "LIVN",
+   "LYV",
+   "YUM"
+  ],
+  "recovered": [],
+  "by_quote": [],
+  "no_trades": [
+   "EXPD",
+   "USFD",
+   "WELL",
+   "LIVN",
+   "LYV",
+   "YUM"
+  ],
+  "unknown": [],
+  "why": {
+   "EXPD": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)",
+   "USFD": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)",
+   "WELL": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)",
+   "LIVN": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)",
+   "LYV": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)",
+   "YUM": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+  },
+  "text": "Ключовите имена без премаркет на първото теглене: 6. Без сделки в премаркета (котировката — без премаркет цена): EXPD, USFD, WELL, LIVN, LYV, YUM."
+ },
+ "missing": {
+  "n": 351,
+  "requested": 917,
+  "by_reason": [
+   {
+    "reason": "няма премаркет бари днес до 09:05 Ню Йорк",
+    "n": 345,
+    "tickers": [
+     "ACGL",
+     "ACM",
+     "ADC",
+     "AEE",
+     "AEIS",
+     "AFG",
+     "AHR",
+     "AIG",
+     "AIZ",
+     "AJG",
+     "ALGN",
+     "ALL",
+     "ALLE",
+     "ALLY",
+     "ALSN",
+     "AME",
+     "AMG",
+     "AMH",
+     "AMP",
+     "AN",
+     "AON",
+     "AOS",
+     "APG",
+     "APPF",
+     "ARMK",
+     "ASH",
+     "ATO",
+     "ATR",
+     "AVNT",
+     "AYI",
+     "BAX",
+     "BC",
+     "BCO",
+     "BDC",
+     "BDX",
+     "BEN",
+     "BIIB",
+     "BILL",
+     "BIO",
+     "BMRN",
+     "BR",
+     "BRKR",
+     "BRX",
+     "BSY",
+     "BURL",
+     "BWA",
+     "BXP",
+     "BYD",
+     "CACI",
+     "CAH",
+     "CAR",
+     "CASY",
+     "CBRE",
+     "CBT",
+     "CDP",
+     "CDW",
+     "CFR",
+     "CG",
+     "CHD",
+     "CHDN",
+     "CHH",
+     "CHRD",
+     "CHRW",
+     "CINF",
+     "CLH",
+     "CMC",
+     "CNO",
+     "COLM",
+     "CPAY",
+     "CPT",
+     "CR",
+     "CROX",
+     "CSL",
+     "CSX",
+     "CUBE",
+     "CUZ",
+     "CVLT",
+     "CW",
+     "DBX",
+     "DCI",
+     "DD",
+     "DGX",
+     "DLB",
+     "DLR",
+     "DLTR",
+     "DOV",
+     "DPZ",
+     "DRI",
+     "DTM",
+     "EEFT",
+     "EGP",
+     "EHC",
+     "ELAN",
+     "ELS",
+     "ENSG",
+     "ENTG",
+     "ERIE",
+     "ESAB",
+     "ESNT",
+     "ETR",
+     "EVRG",
+     "EWBC",
+     "EXLS",
+     "EXP",
+     "EXPE",
+     "EXPO",
+     "EXR",
+     "FAF",
+     "FAST",
+     "FCFS",
+     "FCN",
+     "FE",
+     "FERG",
+     "FHI",
+     "FIVE",
+     "FLS",
+     "FNF",
+     "FOX",
+     "FRT",
+     "FTI",
+     "FTV",
+     "GATX",
+     "GDDY",
+     "GEHC",
+     "GGG",
+     "GL",
+     "GMED",
+     "GPC",
+     "GPK",
+     "GPN",
+     "GWW",
+     "GXO",
+     "H",
+     "HALO",
+     "HAS",
+     "HIG",
+     "HII",
+     "HLI",
+     "HLNE",
+     "HON",
+     "HQY",
+     "HR",
+     "HSIC",
+     "HST",
+     "HUBB",
+     "HWC",
+     "HXL",
+     "HZN",
+     "IBOC",
+     "IDA",
+     "IDCC",
+     "IDXX",
+     "IEX",
+     "IFF",
+     "INCY",
+     "INGR",
+     "IPGP",
+     "IR",
+     "IRT",
+     "ITT",
+     "ITW",
+     "J",
+     "JAZZ",
+     "JBHT",
+     "JKHY",
+     "KBR",
+     "KEX",
+     "KNF",
+     "KNSL",
+     "KR",
+     "KRG",
+     "KRYS",
+     "L",
+     "LAD",
+     "LAMR",
+     "LEA",
+     "LECO",
+     "LFUS",
+     "LII",
+     "LNT",
+     "LNTH",
+     "LOPE",
+     "LPX",
+     "LSTR",
+     "MAA",
+     "MANH",
+     "MAS",
+     "MCO",
+     "MEDP",
+     "MIDD",
+     "MLM",
+     "MOG-A",
+     "MOH",
+     "MRSH",
+     "MSA",
+     "MTD",
+     "MTG",
+     "MUSA",
+     "NBIX",
+     "NDSN",
+     "NEU",
+     "NFG",
+     "NJR",
+     "NNN",
+     "NOVT",
+     "NSC",
+     "NTRS",
+     "NVST",
+     "NWS",
+     "NWSA",
+     "NXST",
+     "OC",
+     "ODFL",
+     "OGE",
+     "OGS",
+     "OHI",
+     "OLED",
+     "OMC",
+     "OPCH",
+     "OSK",
+     "PAG",
+     "PAYC",
+     "PAYX",
+     "PCTY",
+     "PEG",
+     "PEGA",
+     "PEN",
+     "PFGC",
+     "PGR",
+     "PH",
+     "PII",
+     "PK",
+     "PKG",
+     "PNC",
+     "PNW",
+     "PODD",
+     "POST",
+     "PPC",
+     "PRI",
+     "PSA",
+     "PSN",
+     "R",
+     "RBA",
+     "REG",
+     "REGN",
+     "REXR",
+     "RGA",
+     "RGEN",
+     "RJF",
+     "RL",
+     "RLI",
+     "RMD",
+     "RNR",
+     "ROIV",
+     "ROP",
+     "ROST",
+     "RPM",
+     "RRC",
+     "RRX",
+     "RS",
+     "RSG",
+     "RVTY",
+     "RYAN",
+     "SAIA",
+     "SAIC",
+     "SBAC",
+     "SBRA",
+     "SCI",
+     "SEIC",
+     "SF",
+     "SGI",
+     "SHC",
+     "SIGI",
+     "SLAB",
+     "SLGN",
+     "SNA",
+     "SNX",
+     "SOLV",
+     "SON",
+     "SPG",
+     "SR",
+     "SSD",
+     "STE",
+     "STT",
+     "SUI",
+     "SWK",
+     "SWKS",
+     "SWX",
+     "SYF",
+     "SYNA",
+     "SYY",
+     "TDY",
+     "TEL",
+     "TEX",
+     "TGT",
+     "THG",
+     "THO",
+     "TKR",
+     "TNL",
+     "TRI",
+     "TRU",
+     "TSCO",
+     "TT",
+     "TTC",
+     "TTEK",
+     "TXCP",
+     "TXNM",
+     "TXRH",
+     "TXT",
+     "UDR",
+     "UFPI",
+     "UHS",
+     "ULS",
+     "ULTA",
+     "UMBF",
+     "UNM",
+     "UTHR",
+     "VC",
+     "VLTO",
+     "VLY",
+     "VMC",
+     "VMI",
+     "VNOM",
+     "VNT",
+     "VOYA",
+     "VRSK",
+     "VRSN",
+     "VTR",
+     "VTRS",
+     "WAL",
+     "WAT",
+     "WDAY",
+     "WEC",
+     "WEX",
+     "WFRD",
+     "WLK",
+     "WRB",
+     "WSM",
+     "WST",
+     "WTFC",
+     "WTS",
+     "WTW",
+     "WWD",
+     "XPO",
+     "ZBRA"
+    ]
+   },
+   {
+    "reason": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)",
+    "n": 6,
+    "tickers": [
+     "EXPD",
+     "LIVN",
+     "LYV",
+     "USFD",
+     "WELL",
+     "YUM"
+    ]
+   }
+  ],
+  "important": [
+   {
+    "ticker": "EXPD",
+    "reason": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+   },
+   {
+    "ticker": "USFD",
+    "reason": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+   },
+   {
+    "ticker": "WELL",
+    "reason": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+   },
+   {
+    "ticker": "LIVN",
+    "reason": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+   },
+   {
+    "ticker": "LYV",
+    "reason": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+   },
+   {
+    "ticker": "YUM",
+    "reason": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+   }
+  ],
+  "tickers": [
+   "ACGL",
+   "ACM",
+   "ADC",
+   "AEE",
+   "AEIS",
+   "AFG",
+   "AHR",
+   "AIG",
+   "AIZ",
+   "AJG",
+   "ALGN",
+   "ALL",
+   "ALLE",
+   "ALLY",
+   "ALSN",
+   "AME",
+   "AMG",
+   "AMH",
+   "AMP",
+   "AN",
+   "AON",
+   "AOS",
+   "APG",
+   "APPF",
+   "ARMK",
+   "ASH",
+   "ATO",
+   "ATR",
+   "AVNT",
+   "AYI",
+   "BAX",
+   "BC",
+   "BCO",
+   "BDC",
+   "BDX",
+   "BEN",
+   "BIIB",
+   "BILL",
+   "BIO",
+   "BMRN",
+   "BR",
+   "BRKR",
+   "BRX",
+   "BSY",
+   "BURL",
+   "BWA",
+   "BXP",
+   "BYD",
+   "CACI",
+   "CAH",
+   "CAR",
+   "CASY",
+   "CBRE",
+   "CBT",
+   "CDP",
+   "CDW",
+   "CFR",
+   "CG",
+   "CHD",
+   "CHDN",
+   "CHH",
+   "CHRD",
+   "CHRW",
+   "CINF",
+   "CLH",
+   "CMC",
+   "CNO",
+   "COLM",
+   "CPAY",
+   "CPT",
+   "CR",
+   "CROX",
+   "CSL",
+   "CSX",
+   "CUBE",
+   "CUZ",
+   "CVLT",
+   "CW",
+   "DBX",
+   "DCI",
+   "DD",
+   "DGX",
+   "DLB",
+   "DLR",
+   "DLTR",
+   "DOV",
+   "DPZ",
+   "DRI",
+   "DTM",
+   "EEFT",
+   "EGP",
+   "EHC",
+   "ELAN",
+   "ELS",
+   "ENSG",
+   "ENTG",
+   "ERIE",
+   "ESAB",
+   "ESNT",
+   "ETR",
+   "EVRG",
+   "EWBC",
+   "EXLS",
+   "EXP",
+   "EXPD",
+   "EXPE",
+   "EXPO",
+   "EXR",
+   "FAF",
+   "FAST",
+   "FCFS",
+   "FCN",
+   "FE",
+   "FERG",
+   "FHI",
+   "FIVE",
+   "FLS",
+   "FNF",
+   "FOX",
+   "FRT",
+   "FTI",
+   "FTV",
+   "GATX",
+   "GDDY",
+   "GEHC",
+   "GGG",
+   "GL",
+   "GMED",
+   "GPC",
+   "GPK",
+   "GPN",
+   "GWW",
+   "GXO",
+   "H",
+   "HALO",
+   "HAS",
+   "HIG",
+   "HII",
+   "HLI",
+   "HLNE",
+   "HON",
+   "HQY",
+   "HR",
+   "HSIC",
+   "HST",
+   "HUBB",
+   "HWC",
+   "HXL",
+   "HZN",
+   "IBOC",
+   "IDA",
+   "IDCC",
+   "IDXX",
+   "IEX",
+   "IFF",
+   "INCY",
+   "INGR",
+   "IPGP",
+   "IR",
+   "IRT",
+   "ITT",
+   "ITW",
+   "J",
+   "JAZZ",
+   "JBHT",
+   "JKHY",
+   "KBR",
+   "KEX",
+   "KNF",
+   "KNSL",
+   "KR",
+   "KRG",
+   "KRYS",
+   "L",
+   "LAD",
+   "LAMR",
+   "LEA",
+   "LECO",
+   "LFUS",
+   "LII",
+   "LIVN",
+   "LNT",
+   "LNTH",
+   "LOPE",
+   "LPX",
+   "LSTR",
+   "LYV",
+   "MAA",
+   "MANH",
+   "MAS",
+   "MCO",
+   "MEDP",
+   "MIDD",
+   "MLM",
+   "MOG-A",
+   "MOH",
+   "MRSH",
+   "MSA",
+   "MTD",
+   "MTG",
+   "MUSA",
+   "NBIX",
+   "NDSN",
+   "NEU",
+   "NFG",
+   "NJR",
+   "NNN",
+   "NOVT",
+   "NSC",
+   "NTRS",
+   "NVST",
+   "NWS",
+   "NWSA",
+   "NXST",
+   "OC",
+   "ODFL",
+   "OGE",
+   "OGS",
+   "OHI",
+   "OLED",
+   "OMC",
+   "OPCH",
+   "OSK",
+   "PAG",
+   "PAYC",
+   "PAYX",
+   "PCTY",
+   "PEG",
+   "PEGA",
+   "PEN",
+   "PFGC",
+   "PGR",
+   "PH",
+   "PII",
+   "PK",
+   "PKG",
+   "PNC",
+   "PNW",
+   "PODD",
+   "POST",
+   "PPC",
+   "PRI",
+   "PSA",
+   "PSN",
+   "R",
+   "RBA",
+   "REG",
+   "REGN",
+   "REXR",
+   "RGA",
+   "RGEN",
+   "RJF",
+   "RL",
+   "RLI",
+   "RMD",
+   "RNR",
+   "ROIV",
+   "ROP",
+   "ROST",
+   "RPM",
+   "RRC",
+   "RRX",
+   "RS",
+   "RSG",
+   "RVTY",
+   "RYAN",
+   "SAIA",
+   "SAIC",
+   "SBAC",
+   "SBRA",
+   "SCI",
+   "SEIC",
+   "SF",
+   "SGI",
+   "SHC",
+   "SIGI",
+   "SLAB",
+   "SLGN",
+   "SNA",
+   "SNX",
+   "SOLV",
+   "SON",
+   "SPG",
+   "SR",
+   "SSD",
+   "STE",
+   "STT",
+   "SUI",
+   "SWK",
+   "SWKS",
+   "SWX",
+   "SYF",
+   "SYNA",
+   "SYY",
+   "TDY",
+   "TEL",
+   "TEX",
+   "TGT",
+   "THG",
+   "THO",
+   "TKR",
+   "TNL",
+   "TRI",
+   "TRU",
+   "TSCO",
+   "TT",
+   "TTC",
+   "TTEK",
+   "TXCP",
+   "TXNM",
+   "TXRH",
+   "TXT",
+   "UDR",
+   "UFPI",
+   "UHS",
+   "ULS",
+   "ULTA",
+   "UMBF",
+   "UNM",
+   "USFD",
+   "UTHR",
+   "VC",
+   "VLTO",
+   "VLY",
+   "VMC",
+   "VMI",
+   "VNOM",
+   "VNT",
+   "VOYA",
+   "VRSK",
+   "VRSN",
+   "VTR",
+   "VTRS",
+   "WAL",
+   "WAT",
+   "WDAY",
+   "WEC",
+   "WELL",
+   "WEX",
+   "WFRD",
+   "WLK",
+   "WRB",
+   "WSM",
+   "WST",
+   "WTFC",
+   "WTS",
+   "WTW",
+   "WWD",
+   "XPO",
+   "YUM",
+   "ZBRA"
+  ],
+  "text": "Без премаркет цена: 351 от 917 (38%) — няма премаркет бари днес до 09:05 Ню Йорк (Yahoo дава бар само при сделка): 345; няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена): 6. От картите, книгите и наблюдаваните: EXPD, USFD, WELL, LIVN, LYV, YUM."
+ },
+ "session": "2026-12-16",
+ "sector_bounce": [],
+ "gaps_all": [
+  {
+   "ticker": "MRNA",
+   "session": "2026-12-16",
+   "prev_close": 220.83,
+   "pm_price": 272.1376,
+   "gap_pct": 23.23,
+   "pm_bars": 47,
+   "pm_last_ny": "09:00",
+   "neglect": false,
+   "ret63_pct": 39.70392332437132
+  }
+ ],
+ "ep_morning": [],
+ "news": {
+  "since": "2026-12-17T06:35Z",
+  "themes": [
+   {
+    "key": "Nvidia–Lutnick–Senate–Huang",
+    "names": [
+     "NVIDIA",
+     "LUTNICK",
+     "SENATE",
+     "HUANG"
+    ],
+    "headline": "Cantor Fitzgerald defends Nvidia trades ahead of Lutnick hearing in US Senate - Reuters",
+    "source": "Reuters Business",
+    "published": "2026-12-17T13:57Z",
+    "publishers": [
+     "AP",
+     "CNBC",
+     "FT",
+     "Reuters"
+    ],
+    "n_publishers": 4,
+    "n_headlines": 17,
+    "front": true,
+    "n_new": 10,
+    "new_theme": false,
+    "newest": {
+     "title": "Wall St set to rise at open as chip rally rolls on; Lutnick Nvidia testimony awaited - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-17T13:57Z"
+    }
+   },
+   {
+    "key": "Senate–Duterte",
+    "names": [
+     "SENATE",
+     "DUTERTE"
+    ],
+    "headline": "Philippine Senate convicts VP Duterte, disqualifies her from future office - Reuters",
+    "source": "Reuters Business",
+    "published": "2026-12-17T14:05Z",
+    "publishers": [
+     "AP",
+     "CNBC",
+     "FT",
+     "Reuters"
+    ],
+    "n_publishers": 4,
+    "n_headlines": 11,
+    "front": true,
+    "n_new": 7,
+    "new_theme": true,
+    "newest": {
+     "title": "Lutnick testimony live updates: Commerce secretary's Senate grilling begins",
+     "source": "CNBC",
+     "published": "2026-12-17T14:05Z"
+    }
+   },
+   {
+    "key": "Epstein–Trump",
+    "names": [
+     "EPSTEIN",
+     "TRUMP"
+    ],
+    "headline": "Trump vetoes bill to release more Epstein files",
+    "source": "FT World",
+    "published": "2026-12-17T13:59Z",
+    "publishers": [
+     "AP",
+     "CNBC",
+     "FT",
+     "Reuters"
+    ],
+    "n_publishers": 4,
+    "n_headlines": 8,
+    "front": true,
+    "n_new": 4,
+    "new_theme": true,
+    "newest": {
+     "title": "Trump vetoes bill to release more Epstein files",
+     "source": "FT World",
+     "published": "2026-12-17T13:59Z"
+    }
+   }
+  ],
+  "ours": [],
+  "n_new": 126,
+  "by_source": {
+   "CNBC": 22,
+   "FT World": 16,
+   "Reuters Business": 50,
+   "Financial Times": 7,
+   "AP Business": 17,
+   "Reuters World": 14
+  },
+  "items": [
+   [
+    "CNBC",
+    "2026-12-17T14:05Z",
+    "Lutnick testimony live updates: Commerce secretary's Senate grilling begins"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T14:04Z",
+    "European Central Bank follows Fed with rate hike after surprise UK hold"
+   ],
+   [
+    "FT World",
+    "2026-12-17T14:00Z",
+    "Alleged conman inserts himself into US-Iran talks"
+   ],
+   [
+    "FT World",
+    "2026-12-17T13:59Z",
+    "Trump vetoes bill to release more Epstein files"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T13:57Z",
+    "Wall St set to rise at open as chip rally rolls on; Lutnick Nvidia testimony awaited - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T13:53Z",
+    "Peterson: The financial system’s biggest cyber risk is the Fed’s $5 trillion-a-day Venmo on steroids"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T13:51Z",
+    "Up-and-coming cybersecurity companies may get edge in battle against AI-driven cyberattacks. Here's why"
+   ],
+   [
+    "Financial Times",
+    "2026-12-17T13:49Z",
+    "ECB raises interest rates a quarter point to 2.75%"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T13:43Z",
+    "Stocks making the biggest moves premarket: Moderna, Broadcom, Lennar & more"
+   ],
+   [
+    "Financial Times",
+    "2026-12-17T13:42Z",
+    "Lutnick to be grilled by US lawmakers about Nvidia chip scandal"
+   ],
+   [
+    "FT World",
+    "2026-12-17T13:32Z",
+    "The ECB raises rates again and forecasts higher inflation next year"
+   ],
+   [
+    "FT World",
+    "2026-12-17T13:31Z",
+    "Global inflation and interest rates tracker"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T13:28Z",
+    "Here are Thursday's biggest analyst calls: Nvidia, SpaceX, Wells Fargo, Microsoft, Oracle, Cava, & more"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T13:28Z",
+    "Oil prices extend gains as Middle East tanker attacks fan supply concerns - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T13:27Z",
+    "Trump vetoes Epstein files bill ahead of midnight deadline, House plans override vote"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T13:22Z",
+    "Poland's Orlen halts gas trading after cyberattack - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T13:22Z",
+    "Senate passes bill banning Chinese automakers in U.S. until at least 2042"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T13:12Z",
+    "UK PM Burnham sets out plan to abolish House of Lords - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T13:12Z",
+    "Commerce Secretary Lutnick is testifying to a hostile Senate seeking answers on Nvidia - AP News"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T13:11Z",
+    "Dr. Oz missed ethics deadline, sold hospital bonds on day of federal funding announcement"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T13:11Z",
+    "ECB readies hike after pound downed by BoE rate hold - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T13:09Z",
+    "Andy Burnham says UK will abolish Parliament’s unelected House of Lords before 2030 - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T13:06Z",
+    "Bank of England wrong-foots investors by holding rates but could move in February - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T13:04Z",
+    "Israel advances approval for more settler homes in the West Bank, and other Mideast news - AP News"
+   ],
+   [
+    "Financial Times",
+    "2026-12-17T13:01Z",
+    "Bank of England holds rates steady at 4%"
+   ],
+   [
+    "FT World",
+    "2026-12-17T13:00Z",
+    "RBC aims to elbow in to Wall Street’s lucrative hedge fund servicing business"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T12:57Z",
+    "JPMorgan says Wells Fargo is the best bank to buy at a tough time for the sector"
+   ],
+   [
+    "FT World",
+    "2026-12-17T12:57Z",
+    "EU prosecutors raid headquarters of Spain’s far-right Vox in fraud probe"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T12:55Z",
+    "'Dunesday' pits Disney against Warner Bros. on Hollywood's highly anticipated opening weekend"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T12:55Z",
+    "France's Macron revives plan to ban social media for under-15s - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T12:54Z",
+    "New York City Council votes on delivery bill Amazon has fought for months"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T12:52Z",
+    "PM Burnham unveils 10-year plan to reshape Britain, revive state - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T12:49Z",
+    "Moderna, Merck say individualized cancer vaccine showed promising early signs in bladder cancer trial"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T12:48Z",
+    "U.S. lawmakers overwhelmingly pass aviation safety bill prompted by fatal collision"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T12:47Z",
+    "TikTok fined record $2 billion by EU over harmful addictive designs - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T12:41Z",
+    "Philippine senators remove Vice President Sara Duterte from office over unexplained wealth - AP News"
+   ],
+   [
+    "FT World",
+    "2026-12-17T12:37Z",
+    "Wall Street builds an assembly line for injury lawsuits"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T12:36Z",
+    "Deadly Israeli strike on UN peacekeepers in Syria prompts mounting calls for probe - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T12:30Z",
+    "Anthrax-infected hippo meat kills 5 people and sends 23 others to hospital in Kenya - AP News"
+   ],
+   [
+    "FT World",
+    "2026-12-17T12:25Z",
+    "Bank of England holds rates at 4%"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T12:24Z",
+    "EXCLUSIVE: US Senate panel to seek testimony from Nvidia board chair, directors, aide says - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-17T12:23Z",
+    "What's in Andy Burnham's 10-year plan for Britain, and is it achievable? - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T12:18Z",
+    "IKEA to roll out more than 200 city-centre stores in two years - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T12:17Z",
+    "TikTok fined $2 billion by EU over ‘harmful’ addictive app design"
+   ],
+   [
+    "Financial Times",
+    "2026-12-17T12:12Z",
+    "Burnham’s 10-year plan: the key points"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T12:09Z",
+    "EXCLUSIVE: Volkswagen investors challenge Porsche-Piech dynasty over succession - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-17T12:08Z",
+    "Bank of England set to raise rates even as slowdown signs gather - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-17T12:08Z",
+    "South African rand steady near yearly low as markets assess producer inflation - Reuters"
+   ],
+   [
+    "FT World",
+    "2026-12-17T12:07Z",
+    "Ikea to open up to 300 smaller stores across Europe"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T12:05Z",
+    "COMMENTARY: Has the oil industry cracked the Hormuz chokepoint? - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T12:04Z",
+    "Moderna and Merck say mid-stage bladder cancer vaccine trial results encouraging, shares jump - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T12:02Z",
+    "Chinese companies hunt for access to AI chips in cat-and-mouse game with US - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T12:00Z",
+    "Airport terminals are more beautiful than ever, but delays and congestion continue to plague air travel"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T11:53Z",
+    "Lukashenko tells US: ask Putin if you want Ukraine to export grain via Belarus - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T11:53Z",
+    "Djibouti says 19 rescued, 7 missing after oil tanker catches fire - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T11:49Z",
+    "Foxconn cooperating with police after reported Nvidia chip theft in Taiwan - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T11:48Z",
+    "TikTok fined $2 billion as EU targets features that keep users scrolling - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T11:47Z",
+    "Music labels seek to overturn OpenAI's landmark court win in India - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T11:44Z",
+    "Dollar retreats from 21-month peak ahead of central bank decisions - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T11:42Z",
+    "Venezuela's Maduro due in court to argue for immunity from US charges - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T11:40Z",
+    "Stellantis hits fresh low as China competition bites, investors question turnaround plan"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T11:37Z",
+    "Senators to press Commerce Secretary over Nvidia chip smuggling - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T11:36Z",
+    "Death toll in coal mine explosion in India rises to 33 as rescuers search for more survivors - AP News"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T11:32Z",
+    "Europe is speed-building an alternative to US-made Patriot batteries. Here’s why - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T11:24Z",
+    "EXCLUSIVE: Trump envoy Witkoff stalls wrongful detention designations for Americans in Russia, sources say - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T11:24Z",
+    "Gold gains as dollar weakens; Fed rate concerns linger - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-17T11:24Z",
+    "Lutnick's close friendship with Trump raises stakes of Senate hearing - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T11:19Z",
+    "The world’s oldest gunmaker marks 500 years under the same family - AP News"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T11:17Z",
+    "These bank accounts pay up to 10% APY on smaller balances. Here’s how they work"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T11:08Z",
+    "Principal CEO: Signs ‘AI was involved’ in cyberattack"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T11:03Z",
+    "Japanese police arrest 5 men over alleged assault of army lieutenant who later died - AP News"
+   ],
+   [
+    "Financial Times",
+    "2026-12-17T11:00Z",
+    "EU fines TikTok almost €2bn for being too addictive"
+   ],
+   [
+    "FT World",
+    "2026-12-17T11:00Z",
+    "Chinese non-exceptionalism"
+   ],
+   [
+    "FT World",
+    "2026-12-17T11:00Z",
+    "‘It was an apocalypse’: how a Serbian arms factory exploded"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T10:59Z",
+    "Character.AI gets court approval to sell its business for $25 million - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T10:58Z",
+    "Tame Impala and Jennie are shocked by how huge 'Dracula' became. Now, it's headed to the Grammys - AP News"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T10:57Z",
+    "Global shares advance and US futures gain after Wall Street rallies to its best day in weeks - AP News"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T10:55Z",
+    "One of Germany’s Christmas markets is playing AI music to skirt licensing fees this year - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T10:52Z",
+    "Top Democrat probes whether DOJ, FBI shielded Nvidia CEO in chip-smuggling case - Reuters"
+   ],
+   [
+    "FT World",
+    "2026-12-17T10:51Z",
+    "FirstFT: Trump vetoes bill to release more Epstein files"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T10:50Z",
+    "Trump vetoes Epstein bill requiring release of more files - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T10:48Z",
+    "Oklahoma man who had 3 ‘last meals’ on death row is back in court and hopes to stay free - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T10:46Z",
+    "Ex-Marine accused of training Chinese pilots extradited to US from Australia - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T10:43Z",
+    "US set to ban Chinese cars despite fears it will backfire - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-17T10:42Z",
+    "US sanctions 17 people, six firms, alleging ties to Bahamas drug ring - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T10:41Z",
+    "What next for Le Pen's legal woes ahead of French presidential election - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T10:39Z",
+    "EU adopts 22nd package of sanctions against Russia - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T10:36Z",
+    "Trump gambles on Saudi nuclear deal to win Israel recognition, Riyadh holds firm - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T10:30Z",
+    "Government involvement in picking CEOs meets overwhelming opposition, CNBC survey finds"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T10:28Z",
+    "Middle East conflict to drive global coal demand to new record high this year, IEA says - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T10:22Z",
+    "Philippines' Duterte barred from running for president after impeachment trial conviction - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-17T10:22Z",
+    "Indian shares end flat as higher crude, Fed rate hike worries weigh - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T10:15Z",
+    "Israeli PM Eisenkot to meet Trump on December 22, his office says - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T10:09Z",
+    "California police chase uncovers more than $200M worth of stolen Nvidia chips - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T10:09Z",
+    "Eight killed, dozens wounded in Russian strikes on Ukraine's Zaporizhzhia, Kharkiv - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-17T10:07Z",
+    "Indian rupee edges down, volatility expectations dampen - Reuters"
+   ],
+   [
+    "FT World",
+    "2026-12-17T10:04Z",
+    "China signals extension of US trade war truce"
+   ],
+   [
+    "Financial Times",
+    "2026-12-17T09:45Z",
+    "Democrats probe Trump DoJ’s ‘failure’ to investigate Jensen Huang case"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T09:43Z",
+    "China and US will work to extend trade truce, Chinese ministry says - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T09:40Z",
+    "Nvidia's H200 is most advanced chip US will sell to China but limit will rise, Bessent says - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T09:40Z",
+    "Peacemakers turned preppers, Nordics unite air power to deter Russia - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T09:39Z",
+    "One Tech Tip: 'Tis the season to stop scrolling. Ideas for cutting screen time over the holidays - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T09:35Z",
+    "Philippine Senate convicts VP Duterte, disqualifies her from future office - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-17T09:33Z",
+    "Emerging markets lose their shine as Fed tests two-year rally - Reuters"
+   ],
+   [
+    "FT World",
+    "2026-12-17T09:32Z",
+    "Philippines’ Sara Duterte removed from vice-presidency after Senate trial"
+   ],
+   [
+    "FT World",
+    "2026-12-17T09:30Z",
+    "BBC funding row is a product of Starmer’s wasted years"
+   ],
+   [
+    "Reuters World",
+    "2026-12-17T09:29Z",
+    "Nvidia CEO Huang acknowledged more affairs with foreigners, sources say - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-17T09:16Z",
+    "India's bank cash deficit hits near 2-year high on advance tax outflows - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T09:03Z",
+    "Philippine VP Duterte set to be convicted in impeachment trial - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T09:03Z",
+    "China hints at potential foreign subsidy probes against EU firms - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T08:56Z",
+    "Modi’s mega trade deals could turn India into a $2 trillion export powerhouse"
+   ],
+   [
+    "Reuters World",
+    "2026-12-17T08:50Z",
+    "Ukraine and Russia swap 1,000 more prisoners under gaze of Witkoff and Kushner - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T08:48Z",
+    "Amazon Pay's India CEO resigns - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T08:47Z",
+    "India coal mine rescue grows grimmer; 33 dead, many missing - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-17T08:44Z",
+    "China jails South Korean chip engineer for 8 years on espionage charges, daughter says - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T08:37Z",
+    "Taiwan says it reached agreement with China on new airport to ensure flight safety - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-17T08:36Z",
+    "Israeli strike kills at least four Nepalese peacekeepers at UN facility in Syria - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T08:22Z",
+    "UK's Burnham to unveil sweeping 10-year plan to reshape Britain - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-17T08:20Z",
+    "A Saudi-linked oil tanker sank off Djibouti and 7 people are missing - AP News"
+   ],
+   [
+    "FT World",
+    "2026-12-17T08:09Z",
+    "Imperial Brands rejects £28.8bn bid from rivals"
+   ],
+   [
+    "CNBC",
+    "2026-12-17T08:01Z",
+    "ExxonMobil invests $14.5 billion in Papua New Guinea as the country eyes Asian energy market"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T07:44Z",
+    "ECB to hike interest rates again as investors look ahead to 2027 - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T07:33Z",
+    "SpaceX says Musk can gift shares to children after lock-up waiver - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-17T07:23Z",
+    "Trump tells Reuters he is open to AI safeguards if China agrees; trade truce uncertain - Reuters"
+   ],
+   [
+    "Financial Times",
+    "2026-12-17T07:06Z",
+    "Burnham vows to replace House of Lords"
+   ],
+   [
+    "Reuters World",
+    "2026-12-17T07:00Z",
+    "London police to scan faces in tourist hotspot in search of wanted criminals - Reuters"
+   ]
+  ],
+  "dead": []
+ },
+ "group_moves": {
+  "kind": "pm",
+  "day": "2026-12-17",
+  "rule": "≥ 5 имена на ≥ 5% в една посока — и абсолютно, и спрямо SPY; SPY +1.15%",
+  "rows": [],
+  "n_moves": 407,
+  "closest": {
+   "group": "Movies & Entertainment",
+   "sign": -1,
+   "n": 1,
+   "of": 4
+  }
+ },
+ "volume_note": "Обемът в премаркета не е наличен (Yahoo) — провери го в първите минути",
+ "econ_expected": [
+  "Philadelphia Fed Manufacturing Index (08:30)",
+  "Building Permits (08:30)",
+  "Housing Starts (08:30)",
+  "Initial Jobless Claims (08:30)",
+  "Pending Home Sales (10:00)"
+ ],
+ "econ_today": {
+  "released": [
+   {
+    "time_ny": "08:30",
+    "time_berlin": "14:30",
+    "event": "Philadelphia Fed Manufacturing Index",
+    "consensus": "12.3",
+    "previous": "6.3",
+    "actual": null,
+    "source": null,
+    "note": "числото не се чете от първоизточника, а календарът още няма факта — виж заглавията"
+   },
+   {
+    "time_ny": "08:30",
+    "time_berlin": "14:30",
+    "event": "Building Permits",
+    "consensus": "1.310M",
+    "previous": "1.30M",
+    "actual": null,
+    "source": null,
+    "note": "числото не се чете от първоизточника, а календарът още няма факта — виж заглавията"
+   },
+   {
+    "time_ny": "08:30",
+    "time_berlin": "14:30",
+    "event": "Housing Starts",
+    "consensus": "1.26M",
+    "previous": "1.31M",
+    "actual": null,
+    "source": null,
+    "note": "числото не се чете от първоизточника, а календарът още няма факта — виж заглавията"
+   },
+   {
+    "time_ny": "08:30",
+    "time_berlin": "14:30",
+    "event": "Initial Jobless Claims",
+    "consensus": "195K",
+    "previous": "193K",
+    "actual": null,
+    "source": null,
+    "note": "DoL: изданието не е достъпно за скрипт, а календарът още няма факта — виж заглавията"
+   }
+  ],
+  "upcoming": [
+   {
+    "time_ny": "10:00",
+    "time_berlin": "16:00",
+    "event": "Pending Home Sales",
+    "consensus": "0.2%",
+    "previous": "-4.7%"
+   }
+  ],
+  "bls_error": null,
+  "rows_source": "Nasdaq",
+  "calendar_error": null,
+  "calendar_source": "Nasdaq в 09:05",
+  "fed_past": []
+ },
+ "econ": [],
+ "market": {
+  "futures": [
+   {
+    "symbol": "ES=F",
+    "label": "ES (S&P 500)",
+    "price": 7108.5,
+    "prev_close": 7031.25,
+    "chg_pct": 1.1,
+    "last_ny": "08:55",
+    "source": "bars"
+   },
+   {
+    "symbol": "NQ=F",
+    "label": "NQ (Nasdaq-100)",
+    "price": 26948.75,
+    "prev_close": 26513.5,
+    "chg_pct": 1.64,
+    "last_ny": "08:55",
+    "source": "bars"
+   }
+  ],
+  "futures_missing": [],
+  "mega": [
+   {
+    "ticker": "NVDA",
+    "tickers": [
+     "NVDA"
+    ],
+    "name": "NVIDIA CORP",
+    "weight": 4.95,
+    "gap_pct": 5.28,
+    "pm_price": 129.56,
+    "prev_close": 123.06,
+    "pm_last_ny": "09:05"
+   }
+  ],
+  "mega_quiet": [
+   {
+    "ticker": "AAPL",
+    "tickers": [
+     "AAPL"
+    ],
+    "name": "APPLE INC",
+    "weight": 7.9,
+    "gap_pct": 0.29,
+    "pm_price": 327.45,
+    "prev_close": 326.49,
+    "pm_last_ny": "09:05"
+   },
+   {
+    "ticker": "MSFT",
+    "tickers": [
+     "MSFT"
+    ],
+    "name": "MICROSOFT CORP",
+    "weight": 5.2,
+    "gap_pct": 1.51,
+    "pm_price": 428.23,
+    "prev_close": 421.87,
+    "pm_last_ny": "09:05"
+   },
+   {
+    "ticker": "GOOGL",
+    "tickers": [
+     "GOOGL",
+     "GOOG"
+    ],
+    "name": "ALPHABET INC CL A",
+    "weight": 4.65,
+    "gap_pct": 1.93,
+    "pm_price": 271.02,
+    "prev_close": 265.89,
+    "pm_last_ny": "09:05"
+   },
+   {
+    "ticker": "AMZN",
+    "tickers": [
+     "AMZN"
+    ],
+    "name": "AMAZON.COM INC",
+    "weight": 4.07,
+    "gap_pct": 1.66,
+    "pm_price": 254.25,
+    "prev_close": 250.09,
+    "pm_last_ny": "09:05"
+   },
+   {
+    "ticker": "AVGO",
+    "tickers": [
+     "AVGO"
+    ],
+    "name": "BROADCOM INC",
+    "weight": 2.85,
+    "gap_pct": 2.13,
+    "pm_price": 367.39,
+    "prev_close": 359.73,
+    "pm_last_ny": "09:05"
+   },
+   {
+    "ticker": "META",
+    "tickers": [
+     "META"
+    ],
+    "name": "META PLATFORMS INC CLASS A",
+    "weight": 2.48,
+    "gap_pct": 1.72,
+    "pm_price": 689.97,
+    "prev_close": 678.3,
+    "pm_last_ny": "09:05"
+   }
+  ],
+  "mega_missing": [],
+  "weights": {
+   "as_of": "2026-12-16",
+   "source": "позициите на SPY от SSGA",
+   "companies": [
+    {
+     "ticker": "AAPL",
+     "tickers": [
+      "AAPL"
+     ],
+     "name": "APPLE INC",
+     "weight": 7.9
+    },
+    {
+     "ticker": "MSFT",
+     "tickers": [
+      "MSFT"
+     ],
+     "name": "MICROSOFT CORP",
+     "weight": 5.2
+    },
+    {
+     "ticker": "NVDA",
+     "tickers": [
+      "NVDA"
+     ],
+     "name": "NVIDIA CORP",
+     "weight": 4.95
+    },
+    {
+     "ticker": "GOOGL",
+     "tickers": [
+      "GOOGL",
+      "GOOG"
+     ],
+     "name": "ALPHABET INC CL A",
+     "weight": 4.65
+    },
+    {
+     "ticker": "AMZN",
+     "tickers": [
+      "AMZN"
+     ],
+     "name": "AMAZON.COM INC",
+     "weight": 4.07
+    },
+    {
+     "ticker": "AVGO",
+     "tickers": [
+      "AVGO"
+     ],
+     "name": "BROADCOM INC",
+     "weight": 2.85
+    },
+    {
+     "ticker": "META",
+     "tickers": [
+      "META"
+     ],
+     "name": "META PLATFORMS INC CLASS A",
+     "weight": 2.48
+    }
+   ]
+  },
+  "session": "2026-12-16",
+  "text": [
+   "Фючърси: ES (S&P 500) +1.10% (7 108.50 в 08:55), NQ (Nasdaq-100) +1.64% (26 948.75 в 08:55) — спрямо 16:00 Ню Йорк на 16.12.",
+   "С тегло > 2% в S&P 500 (по позициите на SPY от SSGA, към 16.12) и гап ≥ ±3%: NVDA +5.3% ($129.56; затваряне $123.06; тегло 5.0%).",
+   "Под ±3%: AAPL, MSFT, GOOGL (с GOOG), AMZN, AVGO, META."
+  ]
+ },
+ "market_gap": {
+  "gap": false,
+  "nq": 1.64,
+  "es": 1.1,
+  "time_ny": "08:55",
+  "text": "NQ +1.64%, ES +1.10% в 08:55 Ню Йорк (спрямо затварянето на предишната сесия; етикетът в книгите и дневника — по отварянето на SPY / QQQ)"
+ },
+ "market_moves": 0,
+ "quiet": {
+  "watch": [
+   {
+    "ticker": "ANT",
+    "gap_pct": 2.33,
+    "pm_price": 134.46
+   },
+   {
+    "ticker": "KLAR",
+    "gap_pct": 1.88,
+    "pm_price": 15.21
+   },
+   {
+    "ticker": "ACN",
+    "gap_pct": 1.87,
+    "pm_price": 225.03
+   },
+   {
+    "ticker": "DOCU",
+    "gap_pct": 0.37,
+    "pm_price": 81.2
+   },
+   {
+    "ticker": "TYL",
+    "gap_pct": 0.37,
+    "pm_price": 404.48
+   },
+   {
+    "ticker": "HONA",
+    "gap_pct": -0.29,
+    "pm_price": 166.0
+   }
+  ],
+  "others": [
+   "AAPL",
+   "BRK-B",
+   "CBOE",
+   "MSI",
+   "NDAQ",
+   "SN",
+   "WMG"
+  ],
+  "n": 13,
+  "text": "С премаркет цена, без събитие в карето: 13 — наблюдаваните (под ±3%): ANT +2.3% ($134.46), KLAR +1.9% ($15.21), ACN +1.9% ($225.03), DOCU +0.4% ($81.20), TYL +0.4% ($404.48), HONA -0.3% ($166.00); картите и книгите (без пресичане на нивото / стопа): AAPL, BRK-B, CBOE, MSI, NDAQ, SN, WMG."
+ },
+ "seconds": 60.4,
+ "sofr_update": null,
+ "email": {
+  "sent": true,
+  "subject": "Преди отварянето · 17.12 — 1 гапа",
+  "at_utc": "14:05"
+ }
+}
