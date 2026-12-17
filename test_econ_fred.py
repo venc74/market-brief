@@ -21,8 +21,8 @@ r = ea.collect(D17, "09:05", FX["cal17"], None, None, fred_fn=fred_fn)
 L = [ea.line(x) for x in r["released"]]
 assert calls == [["GACDFSA066MSFRBPHI", "PERMIT", "HOUST", "ICSA"]], calls
 assert L[0] == "08:30 · Philadelphia Fed Manufacturing Index (декември 2026): 2.3 · консенсус 12.3 · предишно 6.3 — под консенсуса · FRED GACDFSA066MSFRBPHI", L[0]
-assert L[1] == "08:30 · Building Permits (ноември 2026): 1.191M · консенсус 1.31M млн. годишно · предишно 1.30M млн. годишно — под консенсуса · FRED PERMIT", L[1]
-assert L[2].startswith("08:30 · Housing Starts (ноември 2026): 1.191M · консенсус 1.26M млн. годишно") and "под консенсуса" in L[2]
+assert L[1] == "08:30 · Building Permits (ноември 2026): 1.191 млн. годишно · консенсус 1.31 млн. годишно · предишно 1.30 млн. годишно — под консенсуса · FRED PERMIT", L[1]   # без „1.31M млн.“ (реплеят)
+assert L[2].startswith("08:30 · Housing Starts (ноември 2026): 1.191 млн. годишно · консенсус 1.26 млн. годишно") and "под консенсуса" in L[2]
 assert L[3] == "08:30 · Initial Jobless Claims (седмицата до 12.12): 181K · консенсус 195K · предишно 193K — под консенсуса · FRED ICSA", L[3]
 for l in L:
     print("   ", l)
@@ -41,4 +41,11 @@ r = ea.collect(D17, "09:05", FX["cal17"], None, None, fred_fn=lambda ids, day: e
 c = [x for x in r["released"] if x["event"] == "Initial Jobless Claims"][0]
 assert c["actual"] is None and c["note"] == "FRED ICSA още няма 12.12 (последно — 05.12) — виж заглавията", c
 assert ea.collect(D17, "09:05", FX["cal17"], None, None)["released"][0]["actual"] is None      # без fred_fn — както досега
+# 17.12.2026 (реплеят): мярката — веднъж; календарът на седмицата — същото (РЕАЛНО: Nasdaq 18.11 — Building Permits консенсус 1.380M, предишно 1.398M)
+from src import econ_actuals as _ea, econ_calendar as _ec
+assert _ea.with_unit("1.380M", "млн. годишно") == "1.380 млн. годишно" and _ea.with_unit("0.2%", "м/м") == "0.2% м/м" and _ea.with_unit("181K", None) == "181K"
+assert _ec.econ_value_text([{"event": "Building Permits", "consensus": "1.380M", "previous": "1.398M"}]) == "консенсус 1.380 млн. годишно (предишно 1.398 млн. годишно)"
+assert _ec.econ_value_text([{"event": "Building Permits", "consensus": "1.295M", "previous": "1.398M"}, {"event": "Building Permits", "consensus": "-7.4%", "previous": "-0.4%"}]) \
+    == "консенсус 1.295 млн. годишно (предишно 1.398 млн. годишно) · консенсус -7.4% (предишно -0.4%)"          # РЕАЛНО: Nasdaq 23.11 — нивото и процентът
+print("  ✓ „консенсус 1.380 млн. годишно (предишно 1.398 млн. годишно)“; процентът — без мярката за ниво")
 print("ВСИЧКО МИНА")

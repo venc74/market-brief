@@ -312,6 +312,22 @@ def period_of(event: str) -> str | None:
     return (getattr(config, "ECON_EVENT_PERIOD", {}) or {}).get(event)
 
 
+def with_unit(value, unit: str | None) -> str:
+    """
+    17.12.2026 (пакет 17.12, Б8 — реплеят): стойността с мярката, без двойната мярка. Nasdaq дава „1.380M“ за Starts / Permits → „1.380 млн. годишно“
+    (до поправката — „1.380M млн. годишно“); „0.2%“ + „м/м“ → „0.2% м/м“; без мярка — стойността както е. Чиста функция.
+    """
+    v = str(value if value is not None else "").strip()
+    if not unit:
+        return v
+    if unit.startswith("млн."):
+        if v[-1:] in ("M", "m"):
+            return f"{v[:-1]} {unit}"
+        if v.endswith("%"):                                                       # Building Permits 23.11: и ред с процент („−7.4%“) — мярката за ниво не е за него
+            return v
+    return f"{v} {unit}"
+
+
 def fetch_fred(series: list[str], day: dt.date, get=None) -> dict:
     """{серия: [(дата, стойност)]} от fredgraph.csv (мрежа; всяка серия в try). Провал на серия → липсва в отговора."""
     import urllib.request
@@ -418,12 +434,12 @@ def build(day: dt.date, now_hm: str, rows: list[dict] | None, bls: dict | None =
 def line(x: dict) -> str:
     """„08:30 · Nonfarm Payrolls (ноември 2026): −6K · консенсус 92K · предишно 165K (ревизирано +144K) — под консенсуса · BLS CES0000000001“ — страницата и имейлът."""
     head = f"{x['time_ny']} · {x['event']}" + (f" ({x['period']})" if x.get("period") else "") + ": "
-    body = (x["actual"] if x.get("actual") else "няма число")
-    u = f" {x['unit']}" if x.get("unit") else ""                                     # 17.12.2026 (Б8): мярката на консенсуса и предишното
-    rest = [f"консенсус {x['consensus']}{u}" if x.get("consensus") else "консенсус: няма данни"]
+    body = ((with_unit(x["actual"], x["unit"]) if str(x.get("unit") or "").startswith("млн.") else x["actual"]) if x.get("actual") else "няма число")   # „1.191 млн. годишно“
+    u = x.get("unit")                                                               # 17.12.2026 (Б8): мярката на консенсуса и предишното (with_unit — без „1.380M млн.“)
+    rest = [f"консенсус {with_unit(x['consensus'], u)}" if x.get("consensus") else "консенсус: няма данни"]
     if x.get("previous"):
         same = x.get("revised_prev") and _num(x["revised_prev"]) == _num(x["previous"])                  # календарът вече е с ревизираното — без повторение
-        rest.append(f"предишно {x['previous']}{u}" + (f" (ревизирано {x['revised_prev']})" if x.get("revised_prev") and not same else "")
+        rest.append(f"предишно {with_unit(x['previous'], u)}" + (f" (ревизирано {x['revised_prev']})" if x.get("revised_prev") and not same else "")
                     + (f" (г/г {x['previous_other']})" if x.get("previous_other") and x.get("unit") == "м/м" else ""))
     tail = (f" — {x['vs']}" if x.get("vs") else "") + (f" · {x['source']}" if x.get("source") else "") + (f" · {x['note']}" if x.get("note") else "")
     return head + body + " · " + " · ".join(rest) + tail

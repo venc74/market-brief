@@ -127,7 +127,7 @@ def collect_global(fixtures: pathlib.Path) -> dict:
                 except Exception:
                     continue
     for f in sorted(fixtures.glob("ohlc_*.csv")):
-        frames[f.stem] = pd.read_csv(f, index_col=0, parse_dates=True)
+        frames[f.stem] = pd.read_csv(f, index_col=0, parse_dates=True, comment="#")      # 17.12.2026: fixture с ред-бележка „# РЕАЛНО: …“ (ohlc_LSCC_2026-12-16.csv)
     adr = {}
     for k, df in frames.items():
         h, l = df["High"], df["Low"]

@@ -534,11 +534,11 @@ def econ_value_text(rows: list[dict]) -> str:
     """
     with_c = [r for r in rows if r.get("consensus")]
     u = (getattr(config, "ECON_EVENT_PERIOD", {}) or {}).get((rows or [{}])[0].get("event"))     # 17.12.2026 (пакет 17.12, Б8): мярката — „0.2% м/м“
-    u = f" {u}" if u else ""
+    from src.econ_actuals import with_unit                                                       # „1.380M“ + „млн. годишно“ → „1.380 млн. годишно“
     if not with_c:
         prev = [r["previous"] for r in rows if r.get("previous")]
         return "очаквания: няма данни" + (f" (предишно {' · '.join(prev)})" if prev else "")
-    return " · ".join((f"факт {r['actual']}, " if r.get("actual") else "") + f"консенсус {r['consensus']}{u}" + (f" (предишно {r['previous']}{u})" if r.get("previous") else "")
+    return " · ".join((f"факт {r['actual']}, " if r.get("actual") else "") + f"консенсус {with_unit(r['consensus'], u)}" + (f" (предишно {with_unit(r['previous'], u)})" if r.get("previous") else "")
                       for r in with_c)
 
 
