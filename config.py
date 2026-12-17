@@ -513,6 +513,11 @@ ECON_FF_CHECK = int(os.getenv("ECON_FF_CHECK", 1))
 WEEK_CAL_CARRY_BRIEFS = int(os.getenv("WEEK_CAL_CARRY_BRIEFS", 5))
 WEEK_CAL_VERIFY_YAHOO = int(os.getenv("WEEK_CAL_VERIFY_YAHOO", 1))
 WEEK_CAL_REPORTED_DAYS = int(os.getenv("WEEK_CAL_REPORTED_DAYS", 45))
+# 17.12.2026 (пакет 17.12, Д6): дата-запълнител на Nasdaq — отчет без прогноза за EPS и без час („неизвестен час“) се сверява с Yahoo; различна следваща дата (над
+# допуска) → вън от календара с ред защо. Реално: BHP — Nasdaq го показваше всеки вторник (24.11, 01.12, 08.12, 15.12, 22.12; 14 пъти в 115 записа 10–12.2026, единственият
+# такъв запис), а по Yahoo (17.12) следващият отчет е на 15.02.2027; „Нощта“ на 16.12 — „EPS: няма данни“ за отчет, който не е бил.
+WEEK_CAL_PLACEHOLDER_CHECK = int(os.getenv("WEEK_CAL_PLACEHOLDER_CHECK", 1))
+WEEK_CAL_PLACEHOLDER_TOL_DAYS = int(os.getenv("WEEK_CAL_PLACEHOLDER_TOL_DAYS", 3))
 WEEK_CAL_SESSIONS = int(os.getenv("WEEK_CAL_SESSIONS", 5))         # днес + следващите сесии — общо толкова
 # 18.11.2026 (спешно, т. 6): отчетите и на големите компании — капитализация ≥ толкова (Nasdaq "marketCap"), не само теглото > 2% в S&P 500; на 18.11 липсваха PANW ($264 млрд)
 # и TGT. В седмицата 16–20.11 (реалните отговори на Nasdaq) — 10 такива: NVDA, HD, BHP, DIS, PANW, TJX, LOW, WMT, BABA, PDD (по 3–4 на ден).

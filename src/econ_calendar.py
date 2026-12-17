@@ -392,7 +392,54 @@ def build_week(today: dt.date, big: dict | None, ours: dict | None, econ_fn=None
     return out
 
 
-def carry_forward(week: dict, prev_week: dict | None, prev_date: str | None, today: dt.date, history: list | None = None, verify_fn=None) -> dict:
+def verify_placeholders(week: dict, today: dt.date, verify_fn=None) -> dict:
+    """
+    17.12.2026 (пакет 17.12, Д6): отчет без прогноза за EPS и без час (дата-запълнител на Nasdaq — BHP всеки вторник) се сверява с Yahoo (verify_fn(тикър) → {"last", "next"}):
+    същата дата (± config.WEEK_CAL_PLACEHOLDER_TOL_DAYS) → остава с „Yahoo — също ДД.ММ“; друга / никаква → вън от календара, ред в week["unconfirmed"]; Yahoo не се провери →
+    остава с „датата не е потвърдена“. Без verify_fn — нищо. Не вдига.
+    """
+    if not isinstance(week, dict) or verify_fn is None or not config.WEEK_CAL_PLACEHOLDER_CHECK:
+        return week
+    dm = lambda iso: f"{iso[8:10]}.{iso[5:7]}" + (f".{iso[:4]}" if iso[:4] != str(today.year) else "")
+    cache, out = {}, []
+    for day in week.get("days") or []:
+        keep = []
+        for e in day.get("earnings") or []:
+            if e.get("eps_forecast") or e.get("when") != "неизвестен час" or not e.get("ticker"):
+                keep.append(e)
+                continue
+            t = e["ticker"]
+            if t not in cache:
+                try:
+                    cache[t] = verify_fn(t) or {}
+                except Exception as ex:
+                    cache[t] = {"error": type(ex).__name__}
+            chk = cache[t]
+            nxt = chk.get("next")
+            if chk.get("error"):
+                keep.append({**e, "date_note": f"датата не е потвърдена — Nasdaq без прогноза и без час; Yahoo не се провери ({chk['error']})"})
+            elif nxt and abs((dt.date.fromisoformat(nxt) - dt.date.fromisoformat(day["date"])).days) <= config.WEEK_CAL_PLACEHOLDER_TOL_DAYS:
+                keep.append({**e, "date_note": f"Nasdaq без прогноза и без час; Yahoo — също {dm(nxt)}"})
+            else:
+                out.append({"ticker": t, "name": e.get("name"), "nasdaq_date": day["date"], "yahoo_next": nxt})
+        day["earnings"] = keep
+    if out:
+        week["unconfirmed"] = out
+        print(f"[calendar] дата-запълнител (Yahoo не я потвърждава): {', '.join(x['ticker'] for x in out)}")
+    return week
+
+
+def unconfirmed_lines(week: dict | None) -> list[str]:
+    """17.12.2026 (Д6): „BHP · BHP Group Limited — Nasdaq сочи 22.12 без прогноза и без час; по Yahoo следващият отчет е на 15.02.2027“. Чиста функция."""
+    def dm(iso, year=None):
+        return f"{iso[8:10]}.{iso[5:7]}" + (f".{iso[:4]}" if year and iso[:4] != year else "")
+    return [f"{x['ticker']}" + (f" · {x['name']}" if x.get("name") else "") + f" — Nasdaq сочи {dm(x['nasdaq_date'])} без прогноза за EPS и без час; "
+            + (f"по Yahoo следващият отчет е на {dm(x['yahoo_next'], x['nasdaq_date'][:4])}" if x.get("yahoo_next") else "Yahoo няма бъдеща дата")
+            for x in (week or {}).get("unconfirmed") or []]
+
+
+def carry_forward(week: dict, prev_week: dict | None, prev_date: str | None, today: dt.date, history: list | None = None, verify_fn=None,
+                  ours: dict | None = None) -> dict:
     """
     27.11.2026 (уикенд пакет, т. 7): ден, който в предишния бриф имаше данни, а днес е празен — червен ред и последните известни събития „от ДД.ММ“; отчетите на следените компании
     не изчезват мълчаливо (ако днес ги няма никъде в седмицата — остават с „от ДД.ММ — днес Nasdaq не го показва“). Реално: в брифа от 23.11 25.11 имаше 11 данни (GDP, Core PCE,
@@ -455,6 +502,12 @@ def carry_forward(week: dict, prev_week: dict | None, prev_date: str | None, tod
                         continue
                     note = (f"{base}; Yahoo — също {dm(nxt)}" if nxt == pday["date"] else f"{base}; ⚠ Yahoo: {dm(nxt)}" if nxt else f"{base}; Yahoo — без бъдеща дата")
                 e2 = {k: v for k, v in e.items() if k != "date_note"}
+                if ours is not None:                                           # 17.12.2026 (пакет 17.12, Д6): етикетът — по днешното състояние (TTC: „карта CANSLIM“ от 10.12
+                    why = str(e2.get("why") or "")                             # до 16.12, без карта от 11.12); капитализацията / теглото — без промяна
+                    if t in ours:
+                        e2["why"] = ours[t]
+                    elif not why.startswith(("капитализация", "тегло")):
+                        e2["why"] = f"беше {why} до {dm(origin)}" if why else None
                 by_date[pday["date"]].setdefault("earnings", []).append({**e2, "carried_from": origin, "date_note": note})
                 today_tickers.add(t)
                 carried.append(t)
