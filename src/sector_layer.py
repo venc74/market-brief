@@ -187,15 +187,18 @@ def board_rows(data, spy, etfs: dict, lag: int | None = None) -> list[dict]:
     return rows
 
 
-def sector_leaders(etf: str, universe_sector: dict, trend: dict, ratings: dict, n: int | None = None) -> list[dict]:
+def sector_leaders(etf: str, universe_sector: dict, trend: dict, ratings: dict, n: int | None = None, exclude=None) -> list[dict]:
     """
+    17.12.2026 (пакет 17.12, Д5): exclude — висящите M&A сделки (spinoff_watch.pending_tickers): целта търгува по цената на сделката, не по сектора — както в скенерите
+    (до 17.12 CART — целта на DoorDash — беше сред лидерите на „Потребителски стоки“).
     Лидерите от нашия универс за секторен ETF: същият GICS сектор, над 50DMA и 200DMA, подредени по RS рейтинга (1–99) — с 1 месец, 50DMA и 200DMA от скрийнинга
     (за таблицата под реда на сектора). Чиста функция.
     """
     n = config.SECTOR_BOARD_LEADERS if n is None else n
     trend = trend or {}
     xs = [(t, ratings[t]) for t, sec in (universe_sector or {}).items()
-          if config.GICS_SECTOR_ETF.get(sec) == etf and trend.get(t, {}).get("above_50") and trend.get(t, {}).get("above_200") and t in (ratings or {})]
+          if config.GICS_SECTOR_ETF.get(sec) == etf and trend.get(t, {}).get("above_50") and trend.get(t, {}).get("above_200") and t in (ratings or {})
+          and t not in (exclude or ())]
     return [{"ticker": t, "rs_rating": min(99, r), "chg_1m_pct": trend[t].get("chg_1m_pct"), "above_50": trend[t]["above_50"], "above_200": trend[t]["above_200"]}
             for t, r in sorted(xs, key=lambda x: (-x[1], x[0]))[:n]]
 
@@ -364,7 +367,7 @@ def board_summary(rows: list[dict], spy_1d: float | None = None, spy_5d: float |
 
 
 def sector_board(download=None, universe_sector: dict | None = None, trend: dict | None = None, ratings: dict | None = None,
-                 earnings_fn=None, today: dt.date | None = None, rotation: list[dict] | None = None) -> dict:
+                 earnings_fn=None, today: dt.date | None = None, rotation: list[dict] | None = None, exclude=None) -> dict:
     """
     30.10.2026 (т. 7): {"sectors": [...редове + leaders], "subsectors": [...], "top_sub": 5, "bottom_sub": 3, "summary", "as_of"} — едно теглене (11-те секторни ETF-а,
     подсекторите и SPY, 6 месеца). Лидерите — от последния скрийнинг (screener.LAST_UNIVERSE_SECTOR / LAST_TREND / rs_ratings), подадени отвън; следващият отчет — next_earnings
@@ -383,7 +386,7 @@ def sector_board(download=None, universe_sector: dict | None = None, trend: dict
         return {}
     today = today or dt.date.today()
     for r in sectors:
-        r["leaders"] = sector_leaders(r["etf"], universe_sector or {}, trend or {}, ratings or {})
+        r["leaders"] = sector_leaders(r["etf"], universe_sector or {}, trend or {}, ratings or {}, exclude=exclude)       # 17.12.2026 (Д5): без висящите сделки
         for l in r["leaders"]:
             l.update((earnings_fn or next_earnings)(l["ticker"], today) or {})
     spy_1d = round((float(spy.iloc[-1]) / float(spy.iloc[-2]) - 1) * 100, 2) if len(spy) > 1 else None      # 06.11.2026 (т. 6)
