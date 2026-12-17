@@ -749,7 +749,7 @@
 {# 29.10.2026 (разходката, т. 3–4): заглавието е линк към статията, когато фийдът дава линк (само http/https) #}
 {% macro news_head(n) %}{% if n.link and (n.link.startswith('https://') or n.link.startswith('http://')) %}<a class="news-head" href="{{ n.link }}" target="_blank" rel="noopener noreferrer">{{ n.headline }}</a>{% else %}<span class="news-head">{{ n.headline }}</span>{% endif %}{% endmacro %}
 {# 29.10.2026 (разходката, т. 3–4, решение 2): една история — една новина; 30.10.2026 (поправки от брифа, т. 5): другите източници — само „+N източника“, без линкове #}
-{% macro news_also(n) %}{% if n.also %} <span class="news-why" style="font-size:12px" title="{% for a in n.also %}{{ a.source }}{{ ', ' if not loop.last else '' }}{% endfor %}">· +{{ n.also|length }} {{ 'източник' if n.also|length == 1 else 'източника' }}</span>{% endif %}{% endmacro %}
+{% macro news_also(n) %}{% if n.also %} <span class="news-why" style="font-size:12px" title="{% for a in n.also %}{{ a.source }}{{ ', ' if not loop.last else '' }}{% endfor %}">· {{ also_text(n) }}</span>{% endif %}{% endmacro %}{# 17.12.2026 (Д8): издателите, не броят заглавия #}
 {% if news or news_sources_alert %}
 <section>
   <h2>Значими новини · последните {{ news_h }}ч</h2>

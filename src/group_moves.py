@@ -97,7 +97,7 @@ def headlines(h: dict, items: list | None, names: dict | None = None, words: lis
 
 
 def build(moves: dict | None, kind: str, *, spy: float | None, industry: dict | None, universe: list | None = None, pool: list | None = None,
-          names: dict | None = None, day: str | None = None) -> dict:
+          names: dict | None = None, day: str | None = None, basis: str | None = None) -> dict:
     """Целият блок: {"kind", "day", "rule", "rows": [{…detect, "text", "headlines"}]}; без данни → rows []. Чиста функция."""
     n, p, sh = ((config.GROUP_MOVE_PM_MIN_NAMES, config.GROUP_MOVE_PM_MIN_PCT, config.GROUP_MOVE_PM_MIN_SHARE) if kind == "pm" else
                 (config.GROUP_MOVE_DAY_MIN_NAMES, config.GROUP_MOVE_DAY_MIN_PCT, config.GROUP_MOVE_DAY_MIN_SHARE))
@@ -109,6 +109,8 @@ def build(moves: dict | None, kind: str, *, spy: float | None, industry: dict | 
     rule = (f"≥ {n} имена на ≥ {p:g}% в една посока — и абсолютно, и спрямо SPY" + (f", ≥ {sh:.0%} от групата" if sh else "")
             + (f"; SPY {spy:+.2f}%" if isinstance(spy, (int, float)) else ""))
     out = {"kind": kind, "day": day, "rule": rule, "rows": rows, "n_moves": len(moves or {})}
+    if basis:                                                                      # 17.12.2026 (Д8): откъде е броят — „925“ до „универсът 915“, „395“ до „Премаркет за 541“
+        out["basis"] = basis
     if not rows and moves:
         out["closest"] = closest(moves, grps, min_pct=p, spy=spy)                 # 10.12.2026 (пакет 10.12, А2): редът „няма група над праговете“ — и коя е най-близо
     return out
@@ -144,7 +146,8 @@ def none_text(block: dict) -> str:
     near = ("" if "closest" not in block else                                     # брифовете 08–10.12 — без полето: само броят
             f"; най-близо: {c['group']} — {c['n']} от {c['of']} имена {'≥ +' if c['sign'] > 0 else '≤ −'}{p:g}%" if c and c["n"] >= 2 else
             f"; най-много по 1 име в група на ≥ ±{p:g}%" if c else f"; нито едно име на ≥ ±{p:g}%")
-    return f"{head}: няма група над праговете (проверени {block['n_moves']} тикъра{near})"
+    basis = f" — {block['basis']}" if block.get("basis") else ""
+    return f"{head}: няма група над праговете (проверени {block['n_moves']} тикъра{basis}{near})"
 
 
 def extra_closes(tickers: list[str], download=None) -> dict[str, dict]:

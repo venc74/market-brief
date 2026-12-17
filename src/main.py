@@ -1171,9 +1171,12 @@ def run() -> dict:
         chg = {t: v["pct"] for t, v in screener.LAST_DAY_CHG.items()}
         spy, day = chg.pop("SPY", None), (screener.LAST_DAY_CHG.get("SPY") or {}).get("date")
         extra = [t for t in group_moves.theme_tickers() if t not in chg]                         # NET, ZS и др. — извън универса
+        n_univ = len(chg)
         chg.update({t: v["pct"] for t, v in group_moves.extra_closes(extra).items() if v.get("date") == day})
+        n_extra = len(chg) - n_univ
+        basis = f"универсът {n_univ}" + (f" + {n_extra} от темите извън него" if n_extra else "")      # 17.12.2026 (Д8): „925“ = 915 + 10
         return group_moves.build(chg, "day", spy=spy, industry=screener.LAST_UNIVERSE_INDUSTRY, universe=list(screener.LAST_UNIVERSE_INDUSTRY),
-                                 pool=list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT), names=_display_names(), day=day)
+                                 pool=list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT), names=_display_names(), day=day, basis=basis)
     group_moves_out = steps.step("group_moves", _group_moves, fallback=None, label="Груповото движение на предишната сесия",
                                  consequence="редът „Движение на предишната сесия“ липсва днес — груповите ходове не са проверени")
     brief = {

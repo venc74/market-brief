@@ -1,0 +1,114 @@
+{
+ "_note": "РЕАЛНО: извадка от брифовете 10–17.12.2026 (data/<дата>.json, data/preopen/<дата>.json), направена на 17.12.2026: VIX9D / VIX3M (стойността на уреда), новините с „also“ от 10.12 (заглавие, източник, другите източници), броят в груповото движение и покритието в карето.",
+ "vix_ts": {
+  "2026-12-10": 0.982,
+  "2026-12-11": 1.097,
+  "2026-12-15": 1.008
+ },
+ "news_10_12": [
+  {
+   "headline": "Fed defies Trump with interest rate rise and ‘hawkish’ projections",
+   "source": "Financial Times",
+   "also": [
+    {
+     "source": "Reuters Business"
+    },
+    {
+     "source": "AP Business"
+    },
+    {
+     "source": "CNBC"
+    },
+    {
+     "source": "CNBC"
+    }
+   ]
+  },
+  {
+   "headline": "US Senate fails to advance its own government funding bill to avert a shutdown - Reuters",
+   "source": "Reuters Business",
+   "also": [
+    {
+     "source": "CNBC"
+    },
+    {
+     "source": "FT World"
+    }
+   ]
+  },
+  {
+   "headline": "Nvidia says it was subpoenaed over Megaspeed in delayed financial filing",
+   "source": "FT World",
+   "also": [
+    {
+     "source": "Reuters Business"
+    },
+    {
+     "source": "Reuters Business"
+    },
+    {
+     "source": "Reuters Business"
+    },
+    {
+     "source": "AP Business"
+    },
+    {
+     "source": "CNBC"
+    },
+    {
+     "source": "CNBC"
+    }
+   ]
+  },
+  {
+   "headline": "US House passes ban on government officials buying stocks - Reuters",
+   "source": "Reuters Business",
+   "also": [
+    {
+     "source": "CNBC"
+    }
+   ]
+  },
+  {
+   "headline": "Broadcom raises fiscal 2027 AI revenue forecast on strong chip demand - Reuters",
+   "source": "Reuters Business",
+   "also": [
+    {
+     "source": "CNBC"
+    }
+   ]
+  },
+  {
+   "headline": "Nscale to temporarily pause work at West Virginia AI campus over financing delays - Reuters",
+   "source": "Reuters Business",
+   "also": [
+    {
+     "source": "Financial Times"
+    }
+   ]
+  }
+ ],
+ "group": {
+  "2026-12-11": {
+   "pm_n_moves": 395,
+   "pm_with_pm": 541,
+   "day_n_moves": 925,
+   "day_closest": {
+    "group": "Communications Equipment",
+    "sign": -1,
+    "n": 1,
+    "of": 8
+   },
+   "day_kind": "day",
+   "day_day": "2026-12-10"
+  },
+  "2026-12-17": {
+   "pm_n_moves": 407,
+   "pm_with_pm": 566,
+   "day_n_moves": 925,
+   "day_closest": null,
+   "day_kind": "day",
+   "day_day": "2026-12-16"
+  }
+ }
+}

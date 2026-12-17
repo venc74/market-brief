@@ -1389,7 +1389,9 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
                 from src import screener as _sc
                 industry = dict(_sc.LAST_UNIVERSE_INDUSTRY)
             res["group_moves"] = _gm.build({t: v for t, v in mv.items() if t != "SPY"}, "pm", spy=mv.get("SPY"), industry=industry, universe=universe,
-                                           pool=morning_pool(brief) + list((res.get("news") or {}).get("items") or []), names=brief.get("names"), day=res["date"])
+                                           pool=morning_pool(brief) + list((res.get("news") or {}).get("items") or []), names=brief.get("names"), day=res["date"],
+                                           basis=(f"с ≥ {config.PREOPEN_MIN_PM_BARS} премаркет бара; цена имат {len(pts_all)}"       # 17.12.2026 (Д8): 395 от 541
+                                                  if len(pts_all) != len(mv) else None))
         except Exception as e:
             print(f"[preopen] груповото движение: {type(e).__name__}: {e}")
         res["levels"] = level_checks(pts, waiting, qm_cards, records or [], res["date"])

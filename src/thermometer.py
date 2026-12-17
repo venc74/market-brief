@@ -368,7 +368,7 @@ def vix_term_structure() -> dict:
             "name": "VIX Term Structure", "value": round(ratio, 3), "status": status,
             "as_of": min(h.index[-1].date() for h in (hist9d, hist_mid, hist3m)).isoformat(),     # 17.12.2026 (А2): най-старата от трите
             "label": f"VIX9D {vix9d:.1f} / VIX {vix_mid:.1f} / VIX3M {vix3m:.1f} "
-                     f"→ ratio {ratio:.2f} ({note})",
+                     f"→ ratio {ratio_text(ratio)} ({note})",
         }
     except Exception as e:
         print(f"[thermo] VIX term structure failed: {e}")
@@ -376,6 +376,15 @@ def vix_term_structure() -> dict:
                 "hide": True, "label": ""}
 
 
+
+
+def ratio_text(ratio: float) -> str:
+    """
+    17.12.2026 (пакет 17.12, Д8): VIX9D / VIX3M — с три знака около праговете (1.00, 1.02, 1.10; ± 0.01), иначе с два. Реално: „ratio 1.10“ при 1.097 — под прага на
+    backwardation (жълто), а на вид — на прага. Чиста функция.
+    """
+    cuts = (config.VIX_TERM_WARNING_THRESHOLD, config.VIX_TERM_WARNING_THRESHOLD + config.VIX_TERM_FLAT_BAND, config.VIX_TERM_BACKWARDATION_THRESHOLD)
+    return f"{ratio:.3f}" if any(abs(ratio - c) < 0.01 for c in cuts) else f"{ratio:.2f}"
 
 
 def vix_term_note(ratio: float) -> tuple[str, str]:

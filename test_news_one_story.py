@@ -12,7 +12,7 @@ tests/fixtures/brief_2026-10-19.json — рамката на страницат�
 Пускане: python test_news_one_story.py
 """
 import sys as _nsys, pathlib as _npl; _nsys.path.insert(0, str(_npl.Path(__file__).resolve().parent / "tests" / "_nonet")); import nonet_guard  # noqa: E402,F401 — 23.11.2026: без мрежа и без тайни и при „python test_x.py“
-import sys, json, copy, pathlib, tempfile, io, contextlib
+import sys, json, copy, pathlib, tempfile, io, contextlib, re
 from html import escape as esc
 ROOT = pathlib.Path(__file__).parent
 sys.path.insert(0, str(ROOT))
@@ -84,8 +84,9 @@ b = copy.deepcopy(B19); b["news"] = news
 with q():
     page = render.render_dashboard(b, publish=False)
     mail = render.render_email(b)
-assert '<span class="news-why" style="font-size:12px" title="Reuters Business, Financial Times">· +2 източника</span>' in page
-assert ' · +2 източника</span>' in mail and d["also"][0]["link"] not in page and d["also"][0]["link"] not in mail
+# 17.12.2026 (Д8): издателите, не броят заглавия — двете „също“ са Reuters и FT, основното — от трети издател
+assert '<span class="news-why" style="font-size:12px" title="Reuters Business, Financial Times">· +2 издателя (Reuters, FT)</span>' in page, re.findall(r'news-why[^<]*>[^<]*', page)[:3]
+assert ' · +2 издателя (Reuters, FT)</span>' in mail and d["also"][0]["link"] not in page and d["also"][0]["link"] not in mail
 assert f'href="{esc(d["link"])}"' in page                                                                                   # основното заглавие остава линк
 print("  ✓ страница и имейл")
 import inspect

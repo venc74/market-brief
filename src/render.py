@@ -305,6 +305,28 @@ def why_here(c: dict | None) -> str:
 
 
 env.globals["why_here"] = why_here
+
+
+def also_text(n: dict | None) -> str | None:
+    """
+    17.12.2026 (пакет 17.12, Д8): „+N издателя (…)“ — другите ИЗДАТЕЛИ на същата история, не броят заглавия. До 17.12 „+4 източника“ за FT + Reuters, AP, CNBC, CNBC
+    (10.12; 26 от 45 реда с „+N“ 10–17.12 броят заглавия или повтарят издателя на основното). Различните фийдове на един издател (FT World / Financial Times) — един. Чиста функция.
+    """
+    al = (n or {}).get("also")
+    if not isinstance(al, list) or not al:
+        return None
+    from src import top_themes
+    main = top_themes.publisher((n or {}).get("source"))
+    pubs = list(dict.fromkeys(top_themes.publisher(a.get("source")) for a in al if isinstance(a, dict)))
+    others = [p for p in pubs if p != main]
+    k = len(al)
+    if not others:
+        return f"+{k} {'заглавие' if k == 1 else 'заглавия'} от {main}"
+    return (f"+{len(others)} {'издател' if len(others) == 1 else 'издателя'} ({', '.join(others)})"
+            + (f" · {k} {'заглавие' if k == 1 else 'заглавия'}" if k != len(others) else ""))
+
+
+env.globals["also_text"] = also_text
 from src import econ_actuals as _econ_actuals                            # 04.12.2026 (Б8): числата на данните в карето в 15:05
 env.globals["econ_today_line"] = _econ_actuals.line
 env.globals["econ_upcoming_line"] = _econ_actuals.upcoming_line
@@ -1735,8 +1757,8 @@ def render_email(brief: dict) -> str:
             f'<li style="margin-bottom:6px">'
             + (f'<a href="{_e(link(n))}" style="color:#111827;font-weight:bold">{_e(n.get("headline",""))}</a>' if link(n)      # 29.10.2026: заглавието е линк към статията
                else f'<b>{_e(n.get("headline",""))}</b>')                                         # 15.10.2026: дословно от източника
-            + (f'<span style="color:#6b7280;font-size:12px"> · +{len(n["also"])} {"източник" if len(n["also"]) == 1 else "източника"}</span>'   # 30.10.2026: само броят, без линкове
-               if isinstance(n.get("also"), list) and n["also"] else "")
+            + (f'<span style="color:#6b7280;font-size:12px"> · {_e(also_text(n))}</span>'   # 30.10.2026: само броят, без линкове; 17.12.2026 (Д8): издателите, не заглавията
+               if also_text(n) else "")
             + (f'<span style="color:#6b7280"> — {_e(n["why"])}</span>' if n.get("why") else "")      # 06.11.2026 (т. 8): „защо“ може да е празно
             + news_meta_email(n) + "</li>" for n in news)
         news_block = (
