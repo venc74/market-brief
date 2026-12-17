@@ -120,7 +120,8 @@ def facts(thermo: dict) -> dict:
     counted = [i for i in inds if not i.get("informational")]
     visible = [i for i in counted if not i.get("hide")]
     groups = {c: [i["name"] for i in visible if i.get("status") == c] for c in ("green", "yellow", "red")}
-    groups["hidden"] = [i["name"] for i in counted if i.get("hide")]
+    groups["hidden"] = [i["name"] + (f" — {i['hide_reason']}" if i.get("last_known") else "") for i in counted if i.get("hide")]     # 17.12.2026 (А1): последният цвят
+    groups["carried_red"] = [i["name"] for i in counted if i.get("hide") and (i.get("last_known") or {}).get("status") == "red"]
     groups["informational"] = [i["name"] for i in inds if i.get("informational")]
     if not visible:
         return {"groups": groups, "counts_text": "броенето не е налично днес (няма видими индикатори)", "rule_text": ""}
@@ -532,6 +533,7 @@ def margin(thermo: dict | None, distribution_days: dict | None = None, dd_status
         f = facts(t)
         g = f["groups"]
         G, R = len(g["green"]), len(g["red"])
+        CR = g.get("carried_red") or []                                         # 17.12.2026 (пакет 17.12, А1): без данни, последно червен — не подобрява запаса до Cash
         V = G + len(g["yellow"]) + R
         mv = config.THERMOMETER_MIN_VISIBLE_FOR_OFFENSIVE
         parts = []
@@ -540,7 +542,10 @@ def margin(thermo: dict | None, distribution_days: dict | None = None, dd_status
             parts.append(f"активен override ({', '.join(trig)}) — режимът е Defensive независимо от броенето")
         reds = f": {', '.join(g['red'])}" if R else ""
         if t.get("rule"):                                                        # 19.11.2026 (пакет 19.11, т. 3): по едното правило (от 18.11), без броенето за Offensive
-            parts.extend(_rule_margin(t, R, reds))
+            if CR:
+                lk = {i["name"]: i.get("hide_reason") for i in inds if i.get("name") in CR}
+                reds = ": " + ", ".join(g["red"] + [f"{n} — {lk.get(n)}" for n in CR])
+            parts.extend(_rule_margin(t, R + len(CR), reds))
         elif R == 0 and G >= 4 and V >= mv:
             parts.append(f"по броенето Offensive: 1 червен → Defensive (сега 0 червени; зелени {G}, минимум 4; видими {V}, минимум {mv})")
         elif R == 0:

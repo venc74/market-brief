@@ -540,7 +540,8 @@ def run() -> dict:
     # 17.11.2026 (пакет 3): ЕДНОТО пазарно правило (SPY над растяща 50DMA, няма override, distribution days не са червени) и несиметричният престой
     prev_for_regime = data_rhythm.previous_brief(today) or {}
     thermo = steps.step("market_rule", lambda: apply_market_rule(thermo, distribution_days, prev_for_regime.get("thermometer"), dt.date.fromisoformat(today),
-                                                                  history=lambda: entry_timing.distribution_history(config.DISTRIBUTION_SEED_SESSIONS)),
+                                                                  history=lambda: entry_timing.distribution_history(config.DISTRIBUTION_SEED_SESSIONS),
+                                                                  prev_date=prev_for_regime.get("date")),                   # 17.12.2026 (А1): последният известен цвят
                         fallback=thermo, label="Пазарното правило за режима", consequence="режимът днес е по правилото без престоя и без реда с условията")
     print(f"      Режим: {thermo['regime']} — {thermo['regime_reason']}")
     # 15.10.2026: "Запас до смяна на режима" от кода (карта на термометъра + макро промпт) — след distribution days, преди макро брифа

@@ -1670,8 +1670,55 @@ def credit_pressure(credit_ind: dict | None, oas_ind: dict | None) -> dict:
     return out
 
 
+_COLOR_M = {"green": "зелен", "yellow": "жълт", "red": "червен"}
+
+
+def carry_last_known(indicators: list[dict], prev_thermo: dict | None, prev_date: str | None = None) -> list[str]:
+    """
+    17.12.2026 (пакет 17.12, А1): броен уред без данни днес носи последния си известен цвят от предишния бриф — ind["last_known"] = {"status", "value", "as_of", "n"} и
+    hide_reason „без данни (последно: червен, ДД.ММ)“. Червеният НЕ подобрява запаса до Cash (броенето за Cash го брои — cash_reds). На 16.12 Yahoo не обнови бара за 15.12:
+    SPY тренд (червен на 15.12) стана „няма данни“ и запасът показа „до Cash: още 3 червени (сега 0)“. Пренос — до config.HYSTERESIS_HIDDEN_RELEASE_DAYS поредни брифа,
+    после уредът е само „без данни от ДД.ММ“ (както хистерезисът на override-ите). Информативните — не. Мени indicators на място; → имената с пренесен червен. Не вдига.
+    """
+    carried_red = []
+    try:
+        prev = {i.get("name"): i for i in (prev_thermo or {}).get("indicators") or []}
+        for ind in indicators or []:
+            if ind.get("informational") or not (ind.get("hide") or ind.get("value") is None):
+                continue
+            p = prev.get(ind.get("name")) or {}
+            if not p:
+                continue
+            if not p.get("hide") and p.get("value") is not None and p.get("status") in _COLOR_M:
+                lk = {"status": p["status"], "value": p.get("value"), "as_of": p.get("as_of") or prev_date, "n": 1}
+            elif isinstance(p.get("last_known"), dict):
+                lk = {**p["last_known"], "n": int(p["last_known"].get("n") or 1) + 1}
+            else:
+                continue
+            d = lk.get("as_of") or ""
+            dd = f"{d[8:10]}.{d[5:7]}" if len(d) >= 10 else "?"
+            if lk["n"] > config.HYSTERESIS_HIDDEN_RELEASE_DAYS:
+                ind["hide_reason"] = f"без данни от {dd} ({lk['n']} брифа) — вече не се брои"
+                continue
+            ind["last_known"] = lk
+            ind["hide_reason"] = f"без данни (последно: {_COLOR_M[lk['status']]}, {dd})"
+            if lk["status"] == "red":
+                carried_red.append(ind["name"])
+    except Exception as e:
+        print(f"[thermo] последният известен цвят: {type(e).__name__}: {e}")
+    return carried_red
+
+
+def cash_reds(indicators: list[dict]) -> tuple[list[str], list[str]]:
+    """17.12.2026 (А1): червените за Cash — (видимите червени броени уреди, скритите с пренесен червен — carry_last_known). Чиста функция."""
+    counted = [i for i in indicators or [] if not i.get("informational")]
+    vis = [i["name"] for i in counted if not i.get("hide") and i.get("status") == "red"]
+    car = [i["name"] for i in counted if i.get("hide") and (i.get("last_known") or {}).get("status") == "red"]
+    return vis, car
+
+
 def apply_market_rule(thermo: dict, distribution_days: dict | None = None, prev_thermo: dict | None = None, today: dt.date | None = None, history=None,
-                      dd_block: dict | None = None) -> dict:
+                      dd_block: dict | None = None, prev_date: str | None = None) -> dict:
     """
     17.11.2026 (пакет 3 — решение след реплея): ЕДНОТО пазарно правило за всички стратегии и несиметричният престой. Условия за Offensive: SPY над растяща 50DMA, няма
     активен override (VIX, MOVE, IEI/HYG при кредитен натиск), distribution days не са червени. Не са изпълнени → Defensive (Cash при 3+ червени броени уреда) — ВЕДНАГА;
@@ -1683,10 +1730,12 @@ def apply_market_rule(thermo: dict, distribution_days: dict | None = None, prev_
         return thermo
     try:
         out = dict(thermo)
+        carry_last_known(thermo["indicators"], prev_thermo, prev_date)        # 17.12.2026 (пакет 17.12, А1): уред без данни — последният известен цвят
         spy = next((i for i in thermo["indicators"] if i.get("name") == "SPY тренд"), {}) or {}
         conds = []
         if spy.get("hide") or spy.get("value") is None:
-            conds.append({"key": "trend", "ok": False, "text": "SPY тренд: няма данни — Offensive не може да се потвърди"})
+            lk = spy.get("last_known") or {}
+            conds.append({"key": "trend", "ok": False, "text": "SPY тренд: " + (spy["hide_reason"] if lk else "няма данни") + " — Offensive не може да се потвърди"})
         elif spy.get("trend_ok"):
             conds.append({"key": "trend", "ok": True, "text": f"SPY {spy['value']:.0f} над растяща 50DMA ({spy.get('ma50'):.0f}) ✓"})
         elif not spy.get("above_50dma"):
@@ -1695,6 +1744,9 @@ def apply_market_rule(thermo: dict, distribution_days: dict | None = None, prev_
             conds.append({"key": "trend", "ok": False, "text": f"SPY над 50DMA, но тя не расте ({spy.get('ma50_prev'):.0f} → {spy.get('ma50'):.0f}) ✗"})
         ov = thermo.get("overrides") or []
         miss = override_data_missing(thermo["indicators"])
+        co0 = credit_override_status(thermo) or {}
+        if co0.get("unknown") and not ov:                                   # 17.12.2026 (А1): кредитният override с липсващ крак — не може да се провери
+            miss = miss + ["IEI/HYG"]
         if miss and not ov:
             conds.append({"key": "override", "ok": False, "text": f"override: няма данни за {', '.join(miss)} — не може да се провери ✗"})
         elif ov:
@@ -1712,7 +1764,8 @@ def apply_market_rule(thermo: dict, distribution_days: dict | None = None, prev_
         else:
             conds.append({"key": "dd", "ok": True, "text": "distribution days не са червени ✓"})
         met = all(c["ok"] for c in conds)
-        cash = thermo.get("regime_by_count") == "Cash"
+        vis_red, car_red = cash_reds(thermo["indicators"])
+        cash = thermo.get("regime_by_count") == "Cash" or len(vis_red) + len(car_red) >= 3      # 17.12.2026 (А1): пренесеният червен се брои за Cash
         prev_rule = (prev_thermo or {}).get("rule") or {}
         prev_regime = (prev_thermo or {}).get("regime")
         need = config.REGIME_OFFENSIVE_CONFIRM_DAYS
@@ -1728,7 +1781,7 @@ def apply_market_rule(thermo: dict, distribution_days: dict | None = None, prev_
             else:
                 regime = "Defensive"
                 pending = f"условията са изпълнени — ден {streak} от {need}: Offensive от утре, ако се задържат"
-        red = [i["name"] for i in thermo["indicators"] if not i.get("informational") and not i.get("hide") and i.get("status") == "red"]
+        red = vis_red + [f"{n} (без данни — последно червен)" for n in car_red]
         line = " · ".join(c["text"] for c in conds)
         if cash:
             line += f" · Cash: {len(red)} червени уреда ({', '.join(red)})"
@@ -1788,10 +1841,15 @@ def credit_override_status(thermo: dict | None) -> dict | None:
         oa = {"ok": oas >= ox, "text": f"HY OAS 20д ≥ {ox:g}-и перц.{(' за ' + sp_) if sp_ else ''} — {oas:.0f}-и " + ("✓" if oas >= ox else "✗")}
     pressure = cp.get("active")
     active = bool(held)
-    verdict = ("→ override: Defensive" if active else "→ няма override" + (" (скок без натиск)" if spike_now and pressure is False else "")
-               + (" (натиск без скок)" if pressure and not spike_now else ""))
+    # 17.12.2026 (пакет 17.12, А1): липсващ крак, който решава → „не може да се провери“ (до 17.12: „скок: няма данни“ + натиск → „няма override (натиск без скок)“, 16.12)
+    unknown = not active and ((sp["ok"] is None and pressure is not False) or (spike_now and pressure is None))
+    if unknown:
+        verdict = "→ не може да се провери (" + ("скок: няма данни" if sp["ok"] is None else "натиск: няма данни") + ")"
+    else:
+        verdict = ("→ override: Defensive" if active else "→ няма override" + (" (скок без натиск)" if spike_now and pressure is False else "")
+                   + (" (натиск без скок)" if pressure and not spike_now else ""))
     text = f"Кредитен override: {sp['text']} И кредитен натиск ({hy['text']} ИЛИ {oa['text']}) {verdict}"
-    return {"spike": sp, "hyg": hy, "oas": oa, "pressure": pressure, "active": active, "verdict": verdict, "text": text}
+    return {"spike": sp, "hyg": hy, "oas": oa, "pressure": pressure, "active": active, "unknown": unknown, "verdict": verdict, "text": text}
 
 
 def thermometer_unavailable(exc: BaseException) -> dict:

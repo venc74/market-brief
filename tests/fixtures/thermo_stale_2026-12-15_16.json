@@ -1,0 +1,425 @@
+{
+"_note": "РЕАЛНО: термометърът от брифовете на 15.12.2026 и 16.12.2026 (data/<дата>.json → thermometer, без rule / regime_margin / regime_change, които правилото смята наново) и distribution_days от 16.12. На 16.12 Yahoo не обнови дневния бар за 15.12 → SPY тренд и IEI/HYG скрити. Извадено на 17.12.2026, пакет 17.12, А1.",
+"t15": {
+"indicators": [
+{
+"name": "SPY тренд",
+"value": 697.43,
+"as_of": "2026-12-14",
+"pct_from_high": 10.48,
+"ma50": 747.47,
+"ma200": 733.32,
+"above_50dma": false,
+"above_200dma": false,
+"status": "red",
+"ma50_prev": 752.89,
+"ma50_rising": false,
+"trend_ok": false,
+"label": "SPY 697 | под 50DMA, под 200DMA"
+},
+{
+"name": "VIX",
+"value": 24.61,
+"chg_5d": 1.35,
+"pct_5d": 5.8,
+"spike": false,
+"status": "yellow",
+"label": "VIX 24.6 (неутрално)"
+},
+{
+"name": "Put/Call (SPY)",
+"value": 1.09,
+"raw": 1.07,
+"avg_days": 3,
+"percentile": 38.9,
+"history_days": 126,
+"status": "yellow",
+"label": "P/C 1.07 днес · 3-дн. средно 1.09 (39. percentile на средното от 126 дни; в нормалния диапазон) — цветът е по средното",
+"informational": true
+},
+{
+"name": "2Y/10Y спред",
+"value": 0.14,
+"status": "green",
+"label": "0.14% (нормален, flattening)",
+"as_of": "2026-12-14",
+"informational": true
+},
+{
+"name": "Fed Net Liquidity",
+"value": 5919.8,
+"status": "yellow",
+"informational": true,
+"change_4w_pct": 1.25,
+"as_of": "2026-12-09",
+"label": "$5,920 млрд към 2026-12-09 · +1.2% за 4 седмици (над +1%) · седмицата е зелена, цветът се сменя след 2 поредни · само информативен, не влиза в режима"
+},
+{
+"name": "SOFR − IORB (финансиране)",
+"value": -2.0,
+"status": "green",
+"informational": true,
+"percentile": 67.3,
+"zscore": 0.21,
+"streak": {
+"dir": "down",
+"n": 2
+},
+"as_of": "2026-12-11",
+"label": "-2.0 б.п. към 11.12 (SOFR 4.13% − IORB 4.15%) · -3.0 б.п. за седмица · пада 2-ри пореден отчет · 67. percentile, z +0.2 спрямо историята от 04.2018 · термометър, не предсказание: в проучването ни ранен сигнал само в 1 от 3 кризи (2007), 47–72% фалшиви сигнали · само информативен, не влиза в режима",
+"sofr_note": "SOFR излиза на следващия работен ден в 08:00 Ню Йорк: последна — 11.12; за 14.12 — днес ~14:00 Берлин"
+},
+{
+"name": "RSP спрямо SPY (широчина)",
+"value": -0.2,
+"status": "yellow",
+"informational": true,
+"as_of": "2026-12-14",
+"diff_5": -0.2,
+"diff_10": 1.4,
+"rsp_5": -3.47,
+"spy_5": -3.29,
+"rsp_10": -3.43,
+"spy_10": -4.84,
+"label": "5 сесии: RSP -3.5% срещу SPY -3.3% (-0.2 п.) · 10 сесии: +1.4 п. — за 5 сесии гигантите дърпат индекса, за 10 — средната акция бие гигантите · само информативен, не влиза в режима"
+},
+{
+"name": "MOVE (Bond Vol)",
+"value": 92.4,
+"as_of": "2026-12-14",
+"delta_1w": -1.9,
+"spike": false,
+"status": "green",
+"label": "MOVE 92 (-2 пункта/седмица)"
+},
+{
+"name": "VIX Term Structure",
+"value": 1.008,
+"status": "yellow",
+"label": "VIX9D 25.3 / VIX 24.6 / VIX3M 25.1 → ratio 1.01 (изравнена — VIX9D ≈ VIX3M, contango-то изчезна)"
+},
+{
+"name": "IEI/HYG (Credit Spread)",
+"value": 1.5148,
+"as_of": "2026-12-14",
+"level_percentile": 48.4,
+"roc_10d_pct": 0.68,
+"roc_percentile": 87.3,
+"spike": false,
+"status": "green",
+"roc_10d_pct_prev": -0.6,
+"roc_trend": "rising",
+"roc_trend_text": "10-дневната RoC е +0.68% срещу -0.60% преди 5 сесии — расте (ускорява се)",
+"iei_10d_pct": 0.52,
+"hyg_10d_pct": -0.16,
+"label": "IEI/HYG 1.515 (48. percentile) · 10д RoC +0.7% (IEI +0.5%, HYG -0.2%) (87. percentile)"
+},
+{
+"name": "HY / IG OAS (кредитни спредове)",
+"value": 3.8,
+"status": "red",
+"informational": true,
+"as_of": "2026-12-11",
+"hy": {
+"value": 3.8,
+"as_of": "2026-12-11",
+"chg_bp": 57,
+"percentile": 98.1,
+"chg_pct": 96.6,
+"n_history": 783,
+"history_from": "2023-12-15",
+"hide": false,
+"series": "BAMLH0A0HYM2"
+},
+"ig": {
+"value": 0.99,
+"as_of": "2026-12-11",
+"chg_bp": 10,
+"percentile": 89.8,
+"chg_pct": 94.0,
+"n_history": 782,
+"history_from": "2023-12-15",
+"hide": false,
+"series": "BAMLC0A0CM"
+},
+"level": "wide",
+"verdict": "OAS се разширява (HY 97., IG 94. percentile на промяната), IEI/HYG още не",
+"label": "HY 3.80% (+57 б.п. за 20 дни — 97-и перцентил за ~3 г. на промяната; нивото — 98-и перцентил за ~3 г.) · IG 0.99% (+10 б.п. за 20 дни — 94-и перцентил за ~3 г. на промяната; нивото — 90-и перцентил за ~3 г.) · към 11.12; историята на FRED — от 15.12.2023 · OAS се разширява (HY 97., IG 94. percentile на промяната), IEI/HYG още не · само информативен, не влиза в режима"
+},
+{
+"name": "Market Breadth (% над 40dMA)",
+"value": 28.1,
+"universe_size": 918,
+"status": "yellow",
+"universe_total": 918,
+"missing_n": 0,
+"batches": 19,
+"batches_failed": 0,
+"label": "28.1% над 40dMA — слаба спрямо собствената история: 19-и перцентил от 86 брифа (от 14.08; праг: под 25-и = 32.9% — слаба, над 75-и = 60.1% — силна) · от предишния бриф (14.12) 35.0% → 28.1%, -6.9 п.п. · за 5 сесии 53.5% → 28.1% — стеснява се",
+"methodology_note": "Inspired by T2108 методология (Worden/TC2000), но изчислено върху собствен universe (S&P500+Nasdaq100+MidCap400) — НЕ буквален NYSE T2108.",
+"relative": {
+"n": 86,
+"since": "2026-08-14",
+"pct": 19,
+"low": 32.9,
+"high": 60.1,
+"prev": 53.5,
+"word": "слаба спрямо собствената история",
+"prev_day": {
+"date": "2026-12-14",
+"value": 35.0,
+"chg_pp": -6.9
+}
+}
+}
+],
+"regime": "Defensive",
+"regime_reason": "SPY 697 под 50DMA (747) ✗ · няма override ✓ · distribution days не са червени ✓",
+"sizing_factor": 0.5,
+"counts": "2 зелени / 3 жълти / 1 червен от 6 видими · не се броят: Put/Call (SPY), 2Y/10Y спред, Fed Net Liquidity, SOFR − IORB (финансиране), RSP спрямо SPY (широчина), HY / IG OAS (кредитни спредове) (информативни)",
+"overrides": [],
+"regime_by_count": "Defensive",
+"regime_by_rule": "Defensive",
+"credit_pressure": {
+"hyg_10d_pct": -0.16,
+"oas_chg_pct": 96.6,
+"oas_as_of": "2026-12-11",
+"oas_missing": false,
+"active": true,
+"text": "HYG за 10 дни -0.2% (праг -1%); HY OAS — 97-и перцентил за ~3 г. на 20-дневната промяна (праг 75-и)",
+"oas_span": "~3 г."
+},
+"credit_gate": null,
+"exit_rule": "Offensive: трите условия (SPY 697 под 50DMA (747) ✗) — 2 поредни дни.",
+"hysteresis_released": []
+},
+"t16": {
+"indicators": [
+{
+"name": "SPY тренд",
+"value": null,
+"status": "yellow",
+"hide": true,
+"label": ""
+},
+{
+"name": "VIX",
+"value": 24.61,
+"chg_5d": 1.35,
+"pct_5d": 5.8,
+"spike": false,
+"status": "yellow",
+"label": "VIX 24.6 (неутрално)"
+},
+{
+"name": "Put/Call (SPY)",
+"value": 1.0,
+"raw": 0.79,
+"avg_days": 3,
+"percentile": 10.2,
+"history_days": 127,
+"status": "yellow",
+"label": "P/C 0.79 днес · 3-дн. средно 1.00 (10. percentile на средното от 127 дни; в нормалния диапазон) — цветът е по средното",
+"informational": true
+},
+{
+"name": "2Y/10Y спред",
+"value": 0.17,
+"status": "green",
+"label": "0.17% (нормален, flattening)",
+"as_of": "2026-12-15",
+"informational": true
+},
+{
+"name": "Fed Net Liquidity",
+"value": 5919.8,
+"status": "yellow",
+"informational": true,
+"change_4w_pct": 1.25,
+"as_of": "2026-12-09",
+"label": "$5,920 млрд към 2026-12-09 · +1.2% за 4 седмици (над +1%) · седмицата е зелена, цветът се сменя след 2 поредни · само информативен, не влиза в режима"
+},
+{
+"name": "SOFR − IORB (финансиране)",
+"value": -1.0,
+"status": "green",
+"informational": true,
+"percentile": 74.3,
+"zscore": 0.31,
+"streak": {
+"dir": "up",
+"n": 1
+},
+"as_of": "2026-12-14",
+"label": "-1.0 б.п. към 14.12 (SOFR 4.14% − IORB 4.15%) · -2.0 б.п. за седмица · 74. percentile, z +0.3 спрямо историята от 04.2018 · термометър, не предсказание: в проучването ни ранен сигнал само в 1 от 3 кризи (2007), 47–72% фалшиви сигнали · само информативен, не влиза в режима",
+"sofr_note": "SOFR излиза на следващия работен ден в 08:00 Ню Йорк: последна — 14.12; за 15.12 — днес ~14:00 Берлин"
+},
+{
+"name": "RSP спрямо SPY (широчина)",
+"value": -0.2,
+"status": "yellow",
+"informational": true,
+"as_of": "2026-12-14",
+"diff_5": -0.2,
+"diff_10": 1.4,
+"rsp_5": -3.47,
+"spy_5": -3.29,
+"rsp_10": -3.43,
+"spy_10": -4.84,
+"label": "5 сесии: RSP -3.5% срещу SPY -3.3% (-0.2 п.) · 10 сесии: +1.4 п. — за 5 сесии гигантите дърпат индекса, за 10 — средната акция бие гигантите · само информативен, не влиза в режима"
+},
+{
+"name": "MOVE (Bond Vol)",
+"value": 92.4,
+"as_of": "2026-12-14",
+"delta_1w": -1.9,
+"spike": false,
+"status": "green",
+"label": "MOVE 92 (-2 пункта/седмица)"
+},
+{
+"name": "VIX Term Structure",
+"value": 1.008,
+"status": "yellow",
+"label": "VIX9D 25.3 / VIX 24.6 / VIX3M 25.1 → ratio 1.01 (изравнена — VIX9D ≈ VIX3M, contango-то изчезна)"
+},
+{
+"name": "IEI/HYG (Credit Spread)",
+"value": null,
+"status": "yellow",
+"hide": true,
+"label": ""
+},
+{
+"name": "HY / IG OAS (кредитни спредове)",
+"value": 3.85,
+"status": "red",
+"informational": true,
+"as_of": "2026-12-14",
+"hy": {
+"value": 3.85,
+"as_of": "2026-12-14",
+"chg_bp": 51,
+"percentile": 98.1,
+"chg_pct": 95.2,
+"n_history": 783,
+"history_from": "2023-12-18",
+"hide": false,
+"series": "BAMLH0A0HYM2"
+},
+"ig": {
+"value": 1.01,
+"as_of": "2026-12-14",
+"chg_bp": 11,
+"percentile": 92.3,
+"chg_pct": 94.9,
+"n_history": 782,
+"history_from": "2023-12-18",
+"hide": false,
+"series": "BAMLC0A0CM"
+},
+"level": "wide",
+"label": "HY 3.85% (+51 б.п. за 20 дни — 95-и перцентил за ~3 г. на промяната; нивото — 98-и перцентил за ~3 г.) · IG 1.01% (+11 б.п. за 20 дни — 95-и перцентил за ~3 г. на промяната; нивото — 92-и перцентил за ~3 г.) · към 14.12; историята на FRED — от 18.12.2023 · само информативен, не влиза в режима"
+},
+{
+"name": "Market Breadth (% над 40dMA)",
+"value": 28.1,
+"universe_size": 918,
+"status": "yellow",
+"universe_total": 918,
+"missing_n": 0,
+"batches": 19,
+"batches_failed": 0,
+"label": "28.1% над 40dMA — слаба спрямо собствената история: 20-и перцентил от 87 брифа (от 14.08; праг: под 25-и = 32.1% — слаба, над 75-и = 60.0% — силна) · от предишния бриф (15.12) 28.1% → 28.1%, +0.0 п.п. · за 5 сесии 51.0% → 28.1% — стеснява се",
+"methodology_note": "Inspired by T2108 методология (Worden/TC2000), но изчислено върху собствен universe (S&P500+Nasdaq100+MidCap400) — НЕ буквален NYSE T2108.",
+"relative": {
+"n": 87,
+"since": "2026-08-14",
+"pct": 20,
+"low": 32.1,
+"high": 60.0,
+"prev": 51.0,
+"word": "слаба спрямо собствената история",
+"prev_day": {
+"date": "2026-12-15",
+"value": 28.1,
+"chg_pp": 0.0
+}
+}
+}
+],
+"regime": "Defensive",
+"regime_reason": "SPY тренд: няма данни — Offensive не може да се потвърди · няма override ✓ · distribution days не са червени ✓",
+"sizing_factor": 0.5,
+"counts": "1 зелен / 3 жълти / 0 червени от 4 видими (2 скрити — невалидни/застояли данни) · не се броят: Put/Call (SPY), 2Y/10Y спред, Fed Net Liquidity, SOFR − IORB (финансиране), RSP спрямо SPY (широчина), HY / IG OAS (кредитни спредове) (информативни)",
+"overrides": [],
+"regime_by_count": "Defensive",
+"regime_by_rule": "Defensive",
+"credit_pressure": {
+"hyg_10d_pct": null,
+"oas_chg_pct": 95.2,
+"oas_as_of": "2026-12-14",
+"oas_missing": false,
+"active": true,
+"text": "HY OAS — 95-и перцентил за ~3 г. на 20-дневната промяна (праг 75-и)",
+"oas_span": "~3 г."
+},
+"credit_gate": null,
+"exit_rule": "Offensive: трите условия (SPY тренд: няма данни — Offensive не може да се потвърди) — 2 поредни дни.",
+"hysteresis_released": []
+},
+"dd16": {
+"count": 8,
+"spy_count": 8,
+"qqq_count": 8,
+"changes": {
+"SPY": {
+"count": 8,
+"dates": [
+"2026-11-13",
+"2026-11-16",
+"2026-11-17",
+"2026-11-19",
+"2026-11-20",
+"2026-11-25",
+"2026-12-04",
+"2026-12-10"
+],
+"last": {
+"date": "2026-12-15",
+"pct": NaN,
+"vol_up": true,
+"dd": false
+},
+"dropped": null
+},
+"QQQ": {
+"count": 8,
+"dates": [
+"2026-11-13",
+"2026-11-16",
+"2026-11-17",
+"2026-11-19",
+"2026-11-20",
+"2026-11-25",
+"2026-12-04",
+"2026-12-10"
+],
+"last": {
+"date": "2026-12-15",
+"pct": NaN,
+"vol_up": true,
+"dd": false
+},
+"dropped": null
+}
+},
+"change_text": "",
+"status": "yellow",
+"label": "SPY 8 / QQQ 8 (последни 25 сесии)",
+"methodology_note": "Подобно на distribution days на IBD: сесия с close надолу с поне 0.2% при обем над предходния, за последните 25 сесии, max(SPY, QQQ). Разлики: обемът е на ETF-ите SPY/QQQ, не на индексите; няма правилото на IBD за изтриване, когато индексът се качи с 5% над деня на разпределение.",
+"as_of": "2026-12-15",
+"fetch_status": "ok",
+"missing": []
+}
+}
