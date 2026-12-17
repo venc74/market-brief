@@ -453,10 +453,13 @@ def is_leader(row: dict) -> bool:
     return bool((row.get("leading") or row.get("rs_at_6m_high") is True) and not row.get("confirmed_laggard"))
 
 
-def leading_sectors(rotation: list[dict], top_n: int = 6) -> list[dict]:
+def leading_sectors(rotation: list[dict], top_n: int | None = None) -> list[dict]:
     """Секторите с положителна RS динамика — входът за скрининга (Слой 3). 21.10.2026: по is_leader (без потвърдено изоставащите)."""
-    leaders = [s for s in rotation if is_leader(s)]
-    return leaders[:top_n] if leaders else rotation[:3]
+    # 17.12.2026 (пакет 17.12, Б3): ВСИЧКИ по is_leader — както секторната карта (mark_leaders). До 17.12 — първите 6 по реда на ротацията (и „първите 3“ без водещ):
+    # етикетът мигаше при смяна на мястото (XLI 6-и → 7-и: GWW / EXPD губят SECT✓ на 15.12; XLY 7-и → 6-и: HAS / ABNB го получават), а картата казваше „водещ“ и за двата.
+    # По 131 брифа: ден без водещ сектор няма (резервата не е сработвала); SECT✓ се мени при 95 от 1304 карти (всички — от „не“ на „да“).
+    leaders = [s for s in rotation or [] if is_leader(s)]
+    return leaders[:top_n] if top_n else leaders
 
 
 def etf_matches(row: dict, etf: str) -> bool:

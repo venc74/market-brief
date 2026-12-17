@@ -259,7 +259,7 @@ def _rs_line(r: dict) -> str:
     return s + (" · RS на 6-месечен връх" if r.get("rs_at_6m_high") is True else "")
 
 
-def sector_card(sector_logic: list[dict] | None, rotation: list[dict] | None, top_n: int = 6) -> dict:
+def sector_card(sector_logic: list[dict] | None, rotation: list[dict] | None, top_n: int | None = None) -> dict:
     """
     {"rows": [{etf, sector, rs_line, chain, horizon}], "omitted": [{etf, sector, rs_line}]} или {} без ротация (старият бриф — шаблонът показва веригите на модела).
     rows — водещите по кода в реда на ротацията; omitted — сектори с верига от модела, които не са водещи.
@@ -268,7 +268,7 @@ def sector_card(sector_logic: list[dict] | None, rotation: list[dict] | None, to
     if not rows:
         return {}
     from src.sector_layer import is_leader                                     # 21.10.2026: едното правило — без потвърдено изоставащите (XLP, XLY на 21.10)
-    leaders = [r for r in rows if is_leader(r)][:top_n]
+    leaders = [r for r in rows if is_leader(r)][:top_n or None]                 # 17.12.2026 (Б3): всички водещи — без таван (едното правило)
     ai = {str(x.get("etf")): x for x in (sector_logic or []) if isinstance(x, dict) and x.get("etf")}
     by_etf = {r["etf"]: r for r in rows}
     out = {"rows": [], "omitted": []}
