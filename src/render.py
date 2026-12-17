@@ -1358,6 +1358,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         watchlist_exits=brief.get("watchlist_exits") or {}, watchlist_exits_label=watchlist_exits.label(brief.get("watchlist_exits") or {}, brief.get("date") or ""),
         # v2 нови блокове
         watch=brief.get("watch", []),
+        watch_earnings=brief.get("watch_earnings") or [],                       # 17.12.2026 (пакет 17.12, Б6)
         watch_enabled=config.ENABLE_WATCH_MONITOR,           # празен списък ≠ изключен модул: секцията остава с ред
         model_info=brief.get("model_info", {}),
         ai_truncations=brief.get("ai_truncations", []),

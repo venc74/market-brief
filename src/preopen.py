@@ -1061,6 +1061,8 @@ def email_html(res: dict) -> str:
         parts.append("<div><b>Наблюдаваните (гап ≥ ±%g%%)</b></div>" % config.PREOPEN_WATCH_GAP_PCT)
         parts.append(li([f"<b>{e(x['ticker'])}</b> {x['gap_pct']:+.1f}% (${x['pm_price']:.2f}; затваряне ${x['prev_close']:.2f}"
                          + (" — последният 5-мин. бар, няма го в сутрешния бриф" if x.get("close_src") == "5m" else "") + ")" for x in res["watch"]]))
+    for r in res.get("watch_earnings") or []:                                       # 17.12.2026 (пакет 17.12, Б6): отчет днес на наблюдаван
+        parts.append(f"<div style='margin:6px 0;padding:4px 8px;border-left:3px solid #ca8a04'><b>📊 {e(r['text'])}</b></div>")
     if (res.get("quiet") or {}).get("text"):                                        # 11.12.2026 (пакет 11.12, А4): не е повод за имейл сам
         parts.append(f"<div style='margin:6px 0;color:#6b7280;font-size:12px'>{e(res['quiet']['text'])}</div>")
     return "".join(parts) + "</div>"
@@ -1431,6 +1433,22 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
             res["quiet"]["text"] = quiet_text(res["quiet"])
     except Exception as e:
         print(f"[preopen] ключовите без събитие: {type(e).__name__}: {e}")
+    try:                                                                               # 17.12.2026 (пакет 17.12, Б6): отчет днес на наблюдаван — отделен ред, не „без събитие“
+        from src import watch_earnings
+        reps = watch_earnings.today_reports((brief or {}).get("week_calendar"), watched or [], res["date"])
+        if reps:
+            nw = res.get("news") or {}
+            items = list(nw.get("items") or []) + list(((brief or {}).get("news_diag") or {}).get("raw") or [])
+            res["watch_earnings"] = watch_earnings.preopen_rows(reps, res["date"], eps_fn=eps_fn, items=items, names=(brief or {}).get("names"),
+                                                                items_checked=bool(nw) and not nw.get("error"))
+            q = res.get("quiet") or {}
+            if q.get("watch"):
+                tk = {r["ticker"] for r in reps}
+                q["watch"] = [x for x in q["watch"] if x["ticker"] not in tk]
+                q["n"] = len(q["watch"]) + len(q.get("others") or [])
+                q["text"] = quiet_text(q)
+    except Exception as e:
+        print(f"[preopen] отчетите на наблюдаваните: {type(e).__name__}: {e}")
     res["seconds"] = round(time.monotonic() - t0, 1)
     if (res.get("coverage") or {}).get("partial"):
         print(f"::warning::[preopen] частично: {res['coverage']['reason']}")

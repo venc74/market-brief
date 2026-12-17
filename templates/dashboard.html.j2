@@ -542,6 +542,7 @@
     <details style="display:inline"><summary style="display:inline;cursor:pointer">▸ всички {{ preopen.missing.n }}</summary> <span style="font-family:'IBM Plex Mono',monospace">{{ preopen.missing.tickers|join(", ") }}</span></details></div>{% endif %}
   {# 04.12.2026 (пакет 30.11–04.12, А6): ключовите имена — второ теглене и котировката; „няма сделки“ ≠ „грешка при тегленето“ #}
   {# 11.12.2026 (пакет 11.12, А4): ключовите с премаркет цена без събитие в карето — KLAR 11.12 ($14.99, +1.6%) не беше никъде, а и не в „без премаркет“ #}
+  {% for r in preopen.watch_earnings or [] %}<div style="margin:4px 0 6px;padding:5px 9px;border-left:3px solid var(--yellow);font-size:12.5px"><b>📊 {{ r.text }}</b></div>{% endfor %}
   {% if preopen.quiet and preopen.quiet.text %}<div class="small" style="font-size:11.5px;color:var(--muted);margin-bottom:6px">{{ preopen.quiet.text }}</div>{% endif %}
   {% if preopen.recheck and preopen.recheck.text %}<div class="small" style="font-size:11.5px;color:{{ 'var(--yellow)' if preopen.recheck.unknown or preopen.recheck.refetch_error else 'var(--muted)' }};margin-bottom:6px">{{ preopen.recheck.text }}</div>{% endif %}
   {% if preopen.sofr_update and preopen.sofr_update.text %}<div class="small" style="font-size:11.5px;color:var(--muted);margin-bottom:6px">{{ preopen.sofr_update.text }} — плочката в термометъра е обновена.</div>{% endif %}
@@ -942,6 +943,8 @@
           {% endfor %}
         </table>
   {% endmacro %}
+  {# 17.12.2026 (пакет 17.12, Б6): отчет днес на наблюдаван тикър — отделен, подчертан ред (ACN на 17.12 — само в календара) #}
+  {% for r in watch_earnings or [] %}<div style="margin:4px 0 8px;padding:6px 10px;border-left:3px solid var(--yellow);background:rgba(234,179,8,.08);font-size:13px"><b>📊 {{ r.text }}</b></div>{% endfor %}
   {% if watch %}
   <div class="wt">
     <div class="wt-row wt-head"><span>Тикър</span><span>Цена · ден</span><span>50 / 200DMA</span><span>RS спрямо S&amp;P 4 / 12 седм.</span><span>Отчет</span><span>ADR · 52-седм. връх</span><span>В брифа · събития</span></div>

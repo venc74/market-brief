@@ -25,6 +25,7 @@ from src import enrich as enrich_mod
 from src.sizing import position_plan_v2, buy_stop_preview
 from src import trade_levels
 from src import data_rhythm
+from src import watch_earnings
 from src import crypto_news
 from src import sessions
 from src import ai_brief
@@ -1193,6 +1194,7 @@ def run() -> dict:
         "watchlist_exits": wl_exits,
         "splits": splits_month,
         "week_calendar": week_calendar if config.ENABLE_WEEK_CALENDAR else None,     # 16.11.2026 (т. 8)
+        "watch_earnings": watch_earnings.brief_rows(week_calendar, today) if config.ENABLE_WATCH_MONITOR else [],     # 17.12.2026 (пакет 17.12, Б6): отчет днес на наблюдаван
         "bls_key": bls_key,                                              # 07.12.2026: {"state": valid / invalid / missing / unchecked} — без самия ключ
         "overnight": overnight_block if config.ENABLE_OVERNIGHT else None,          # 18.11.2026 (спешно, т. 2): „Нощта“
         "top_themes": [{**t, "items": (t.get("items") or [])[:8]} for t in news_aggregator.LAST_THEMES] if config.ENABLE_NEWS else None,
