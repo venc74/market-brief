@@ -187,7 +187,16 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
             t = _SUFFIX.sub("", r["title"])
             ps = [m.start() for m in _TOKEN.finditer(t) if _norm(m.group(0)) in names]
             return min(ps) // 15 if ps else 99
-        rep = sorted(its, key=lambda r: (-len(tokens(r["title"], caps_all, known) & names), _pos(r), r["source"] not in front_sources, order.get(r["source"], 99),
+        # 17.12.2026 (пакет 17.12, Г4): първо — историята с най-много издатели в темата (заглавия със сходни думи у различни издатели), после „EXCLUSIVE“;
+        # до 17.12 решаваха първата страница и часът: 15.12 темата Nvidia — „Nvidia invests $24 million in … L&T“ (Reuters World) вместо
+        # „EXCLUSIVE: Nvidia halts China shipments of AI chips …“ (Reuters + CNBC)
+        words = {id(r): _story_words(r["title"], names) for r in its}
+
+        def _story_pubs(r):
+            w = words[id(r)]
+            return len({publisher(x["source"]) for x in its if x is r or (w and len(w & words[id(x)]) / max(1, min(len(w), len(words[id(x)]))) >= 0.5)})
+        rep = sorted(its, key=lambda r: (-_story_pubs(r), -len(tokens(r["title"], caps_all, known) & names), not re.match(r"\s*EXCLUSIVE\b", r["title"], re.I),
+                                         _pos(r), r["source"] not in front_sources, order.get(r["source"], 99),
                                          "".join(chr(0x10FFFF - ord(ch)) for ch in (r.get("published") or ""))))[0]
         last = max((r.get("published") or "" for r in its), default="")
         out.append({"key": "–".join(disp.get(n, n) for n in c["names"]), "names": c["names"], "headline": rep["title"], "source": rep["source"],
@@ -195,6 +204,16 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
                     "items": [{"title": r["title"], "source": r["source"], "published": r.get("published")} for r in its]})
     out.sort(key=lambda t: (not t["front"], -t["n_publishers"], -t["n_headlines"]))
     return out[:max_n or config.THEME_MAX]
+
+
+_STORY_STOP = {"says", "said", "sources", "source", "reuters", "news", "exclusive", "with", "from", "that", "this", "will", "after", "over", "into", "amid", "about",
+               "their", "they", "have", "more", "than", "what", "when", "which", "while", "could", "would", "report", "reports"}
+
+
+def _story_words(title: str, names: set) -> set:
+    """17.12.2026 (Г4): съдържателните думи на заглавието (4+ букви, без имената на темата и служебните) — за сходството между издателите."""
+    t = _SUFFIX.sub("", title or "").lower()
+    return {w for w in re.findall(r"[a-z][a-z'’-]{3,}", t) if w not in _STORY_STOP and w.upper() not in names}
 
 
 def more_summary(themes_: list[dict]) -> list[dict]:

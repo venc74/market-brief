@@ -26,7 +26,7 @@ print("── 1. РЕАЛНО: 19.11 — Anthropic IPO, срещата Тръм�
 T19 = tt.themes(FX["items19"])
 assert [set(t["names"]) for t in T19][:2] == [{"ANTHROPIC", "IPO"}, {"PUTIN", "TRUMP", "XI", "CHINA"}], [t["names"] for t in T19]
 a, s = T19[0], T19[1]
-assert a["n_publishers"] == 4 and a["n_headlines"] == 13 and a["front"] and a["headline"].startswith("EXCLUSIVE: Anthropic clinches biggest-ever IPO")
+assert a["n_publishers"] == 4 and a["n_headlines"] == 13 and a["front"] and a["headline"].startswith("Anthropic raises record $81 billion in IPO")      # 17.12.2026 (Г4): историята с най-много издатели (Reuters, FT, CNBC), не EXCLUSIVE само при Reuters
 assert s["n_publishers"] == 4 and s["n_headlines"] == 11 and s["front"] and "Putin" in s["headline"] and "Xi" in s["headline"] and s["key"].startswith("Putin–Trump–Xi")
 assert T19[2]["names"] == ["MUSK"] and len(T19) == 3
 assert not any(set(t["names"]) & {"INDIA", "BANK", "UKRAINE"} and len(t["names"]) == 1 for t in tt.themes(FX["items19"], max_n=10))     # държава / „Bank“ сами — не са тема
