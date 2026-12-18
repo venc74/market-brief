@@ -1035,13 +1035,13 @@ def run() -> dict:
                             partial=lambda v: (watch_monitor.status_note(), {}) if watch_monitor.status_note() else None)   # 04.11.2026 (В1): новини / цени / Form 4, които не се провериха
     # 03.11.2026 (поправки след брифа, т. 6): редът „Form 4: … покупки ≥ $100 000“ — и за наблюдаваните (същите правила като за картите и позициите)
     def _ins_watch():
-        groups, st = insider_buying.insider_for([r["ticker"] for r in watch_rows])
+        groups, st = insider_buying.insider_for([r["ticker"] for r in watch_rows if not watch_monitor.is_foreign(r["ticker"])])     # 17.12.2026 (watch-1712): без чуждите
         for r in watch_rows:                                         # INS✓ и на реда на наблюдавания (както на картите)
             if r["ticker"] in groups:
                 r.setdefault("in_brief", []).append("INS✓")
         return {**st, "tickers_found": sorted(groups)}
     ins_watch_status = steps.step("ins_watch", _ins_watch, fallback={},
-                                  enabled=bool(config.ENABLE_INSIDER_BUYING and watch_rows), source="insider",
+                                  enabled=bool(config.ENABLE_INSIDER_BUYING and any(not watch_monitor.is_foreign(r["ticker"]) for r in watch_rows)), source="insider",
                                   on_fail=lambda e: {"kind": "failed", "note": f"проверката не се изпълни ({type(e).__name__})"},
                                   label="Form 4 покупките за наблюдаваните", consequence="редът „Form 4“ днес не казва нищо за наблюдаваните")
 
