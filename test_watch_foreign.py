@@ -11,6 +11,8 @@ Systems, Токио, JPY) и 2049.TW (HIWIN Technologies, Тайван, TWD) —
 
 РЕАЛНО: tests/fixtures/watch_foreign_intraday_2026-12-18.json — дневните бари (2 години) и метаданните на Yahoo за двете (18.12, в хода на сесията в Токио и Тайван);
          tests/fixtures/watch_foreign_nan_close_2026-12-17.json — пробата на 17.12 след затварянето (Close = NaN, цената — в метаданните);
+         tests/fixtures/watch_foreign_tw_closed_2026-12-18.json — 18.12 в 06:00 UTC: Тайван затворил (Yahoo — 13:30:22), Токио в хода на сесията (14:45 при 15:00 местно);
+         tests/fixtures/watch_foreign_both_closed_2026-12-18.json — 18.12 в 06:59 UTC: и двете затворили (Токио — 15:30:00, 5980);
          tests/fixtures/watch_foreign_gnews_hiwin_2026-12-18.xml, watch_foreign_gnews_harmonic_2026-12-18.xml — Google News RSS „"HIWIN" when:7d“ / „"Harmonic Drive" when:7d“ (18.12, 05:2x UTC);
          tests/fixtures/watch_foreign_yrss_6324T_2026-12-18.xml, watch_foreign_yrss_2049TW_2026-12-18.xml — RSS на Yahoo по тикъра (18.12; за 2049.TW — 0 записа).
 СИНТЕТИЧНО (означено на реда): подменените теглене / Form 4 / новини в т. 7, рамката на страницата (брифът от 19.10), американският ред в т. 8.
@@ -85,6 +87,19 @@ for t, px in (("6324.T", 5977.0), ("2049.TW", 320.5)):
     g = wm.foreign_facts(t, b, early, wm.foreign_info(t), late)
     assert g["date"] == "2026-12-16" and "close_src" not in g["foreign"], g
 print("  ✓ 6324.T 5,977 JPY и 2049.TW 320.50 TWD — „Токио, днес“ / „Тайван, днес“ (от метаданните, часът 15:30 / 13:30); часът преди края → сесията от 16.12")
+
+print("── 3б. РЕАЛНО 18.12: часът на затварянето в данните на Yahoo — Тайван в 06:00 UTC, Токио в 06:59 UTC ──")
+def facts_at(name):
+    d = json.loads((FIX / name).read_text(encoding="utf-8"))
+    now = dt.datetime.fromisoformat(d["captured_utc"])
+    return {t: wm.foreign_facts(t, bars_of(x["bars"]), x["meta"], wm.foreign_info(t), now) for t, x in d["tickers"].items()}
+a06 = facts_at("watch_foreign_tw_closed_2026-12-18.json")
+assert (a06["2049.TW"]["date"], a06["2049.TW"]["close"], a06["2049.TW"]["chg_1d_pct"], wm.session_label(a06["2049.TW"]["foreign"])) == ("2026-12-18", 348.0, 8.58, "Тайван, днес"), a06["2049.TW"]
+assert a06["6324.T"]["date"] == "2026-12-17" and a06["6324.T"]["foreign"]["partial_time"] == "14:45" and a06["6324.T"]["close"] == 5977.0
+a07 = facts_at("watch_foreign_both_closed_2026-12-18.json")
+assert (a07["6324.T"]["date"], a07["6324.T"]["close"], a07["6324.T"]["chg_1d_pct"], wm.session_label(a07["6324.T"]["foreign"])) == ("2026-12-18", 5980.0, 0.05, "Токио, днес"), a07["6324.T"]
+assert a07["2049.TW"]["close"] == 348.0 and a07["2049.TW"]["foreign"]["today"] is True
+print("  ✓ 06:00 UTC: «Тайван, днес» 348.00 TWD +8.58%, Токио — 17.12 (последна цена 14:45); 06:59 UTC: «Токио, днес» 5,980 JPY +0.05%")
 
 print("── 4. РЕАЛНО: 52 седмици по дати — равни на fiftyTwoWeekHigh / Low на Yahoo ──")
 for t in ("6324.T", "2049.TW"):
