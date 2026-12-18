@@ -1,37 +1,3778 @@
 {
- "date": "2026-12-17",
- "rows": [
-  {
-   "ticker": "MEGL",
-   "company": "Magic Empire Global Limited",
-   "date": "2026-12-17",
-   "ratio": "1:100",
-   "split_type": "reverse",
-   "date_human": "Dec 17, 2026",
-   "price": 14.38,
-   "market_cap": 1152738513.533884
-  }
- ],
+ "date": "2026-12-18",
+ "rows": [],
  "horizon": [
   {
-   "ticker": "AVRX",
-   "company": "Avere Therapeutics, Inc.",
-   "date": "2026-12-14",
-   "ratio": "1:3",
+   "ticker": "SILO",
+   "company": "Silo Pharma Inc",
+   "date": "2026-06-03",
+   "ratio": "1:15",
    "split_type": "reverse",
-   "date_human": "Dec 14, 2026"
+   "date_human": "Jun 03, 2026"
   },
   {
-   "ticker": "CENN",
-   "company": "Cenntro Inc.",
-   "date": "2026-12-14",
+   "ticker": "WXM",
+   "company": "Wf International Ltd.",
+   "date": "2026-06-04",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jun 04, 2026"
+  },
+  {
+   "ticker": "INIO",
+   "company": "Innio Nv",
+   "date": "2026-06-04",
+   "ratio": "30:000",
+   "split_type": "normal",
+   "date_human": "Jun 04, 2026"
+  },
+  {
+   "ticker": "ICCM",
+   "company": "Icecure Medical Ltd.",
+   "date": "2026-06-04",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Jun 04, 2026"
+  },
+  {
+   "ticker": "SMSI",
+   "company": "Smith Micro Software Inc",
+   "date": "2026-06-05",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Jun 05, 2026"
+  },
+  {
+   "ticker": "CETX",
+   "company": "Cemtrex Inc",
+   "date": "2026-06-05",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jun 05, 2026"
+  },
+  {
+   "ticker": "ZCMD",
+   "company": "Zhongchao Inc",
+   "date": "2026-06-08",
+   "ratio": "1:31",
+   "split_type": "reverse",
+   "date_human": "Jun 08, 2026"
+  },
+  {
+   "ticker": "KIDZ",
+   "company": "Kidz Ai Inc",
+   "date": "2026-06-08",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jun 08, 2026"
+  },
+  {
+   "ticker": "HUBC",
+   "company": "Hub Cyber Security Ltd.",
+   "date": "2026-06-08",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Jun 08, 2026"
+  },
+  {
+   "ticker": "FEMY",
+   "company": "Femasys Inc",
+   "date": "2026-06-08",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Jun 08, 2026"
+  },
+  {
+   "ticker": "CDLX",
+   "company": "Cardlytics Inc",
+   "date": "2026-06-08",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jun 08, 2026"
+  },
+  {
+   "ticker": "OPAD",
+   "company": "Offerpad Solutions Inc",
+   "date": "2026-06-09",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jun 09, 2026"
+  },
+  {
+   "ticker": "SHPH",
+   "company": "Shuttle Pharmaceuticals Holdings Inc",
+   "date": "2026-06-11",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jun 11, 2026"
+  },
+  {
+   "ticker": "GMM",
+   "company": "Global Mofy Ai Ltd.",
+   "date": "2026-06-11",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Jun 11, 2026"
+  },
+  {
+   "ticker": "XXII",
+   "company": "22nd Century Group Inc",
+   "date": "2026-06-12",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Jun 12, 2026"
+  },
+  {
+   "ticker": "KLAC",
+   "company": "Kla Corp",
+   "date": "2026-06-12",
+   "ratio": "10:1",
+   "split_type": "normal",
+   "date_human": "Jun 12, 2026"
+  },
+  {
+   "ticker": "AIFA",
+   "company": "All In Futuretech Alliance Inc",
+   "date": "2026-06-12",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Jun 12, 2026"
+  },
+  {
+   "ticker": "AERT",
+   "company": "Aeries Technology Inc",
+   "date": "2026-06-12",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Jun 12, 2026"
+  },
+  {
+   "ticker": "TDIC",
+   "company": "Dreamland Ltd.",
+   "date": "2026-06-15",
    "ratio": "1:25",
    "split_type": "reverse",
+   "date_human": "Jun 15, 2026"
+  },
+  {
+   "ticker": "AVX",
+   "company": "Avax One Technology Ltd.",
+   "date": "2026-06-15",
+   "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Jun 15, 2026"
+  },
+  {
+   "ticker": "ATRO",
+   "company": "Astronics Corp",
+   "date": "2026-06-15",
+   "ratio": "1.2:1",
+   "split_type": "normal",
+   "date_human": "Jun 15, 2026"
+  },
+  {
+   "ticker": "AMOD",
+   "company": "Alpha Modus Holdings Inc",
+   "date": "2026-06-15",
+   "ratio": "1:40",
+   "split_type": "reverse",
+   "date_human": "Jun 15, 2026"
+  },
+  {
+   "ticker": "CREG",
+   "company": "Smart Powerr Corp",
+   "date": "2026-06-16",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jun 16, 2026"
+  },
+  {
+   "ticker": "AIFU",
+   "company": "Aifu Inc",
+   "date": "2026-06-16",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Jun 16, 2026"
+  },
+  {
+   "ticker": "VMAR",
+   "company": "Vision Marine Technologies Inc",
+   "date": "2026-06-17",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jun 17, 2026"
+  },
+  {
+   "ticker": "UPLD",
+   "company": "Upland Software Inc",
+   "date": "2026-06-17",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jun 17, 2026"
+  },
+  {
+   "ticker": "WOK",
+   "company": "Work Medical Technology Group Ltd.",
+   "date": "2026-06-18",
+   "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Jun 18, 2026"
+  },
+  {
+   "ticker": "WHLR",
+   "company": "Wheeler Real Estate Investment Trust Inc",
+   "date": "2026-06-18",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Jun 18, 2026"
+  },
+  {
+   "ticker": "WLDS",
+   "company": "Wearable Devices Ltd.",
+   "date": "2026-06-22",
+   "ratio": "1:3",
+   "split_type": "reverse",
+   "date_human": "Jun 22, 2026"
+  },
+  {
+   "ticker": "POM",
+   "company": "Pomdoctor Ltd.",
+   "date": "2026-06-22",
+   "ratio": "1:18",
+   "split_type": "reverse",
+   "date_human": "Jun 22, 2026"
+  },
+  {
+   "ticker": "ORISF",
+   "company": "Oriental Rise Holdings Ltd.",
+   "date": "2026-06-22",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Jun 22, 2026"
+  },
+  {
+   "ticker": "LHSW",
+   "company": "Lianhe Sowell International Group Ltd.",
+   "date": "2026-06-22",
+   "ratio": "1:16",
+   "split_type": "reverse",
+   "date_human": "Jun 22, 2026"
+  },
+  {
+   "ticker": "LABT",
+   "company": "Lakewood-amedex Biotherapeutics Inc",
+   "date": "2026-06-22",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jun 22, 2026"
+  },
+  {
+   "ticker": "FXHO",
+   "company": "Utime Ltd.",
+   "date": "2026-06-22",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jun 22, 2026"
+  },
+  {
+   "ticker": "BOXL",
+   "company": "Boxlight Corp",
+   "date": "2026-06-22",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Jun 22, 2026"
+  },
+  {
+   "ticker": "BMGL",
+   "company": "Basel Medical Group Ltd.",
+   "date": "2026-06-22",
+   "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Jun 22, 2026"
+  },
+  {
+   "ticker": "YFOR",
+   "company": "Yyforce Inc",
+   "date": "2026-06-23",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Jun 23, 2026"
+  },
+  {
+   "ticker": "ILLR",
+   "company": "Triller Group Inc",
+   "date": "2026-06-23",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jun 23, 2026"
+  },
+  {
+   "ticker": "FCUV",
+   "company": "Focus Universal Inc",
+   "date": "2026-06-23",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Jun 23, 2026"
+  },
+  {
+   "ticker": "DD",
+   "company": "Dupont De Nemours Inc",
+   "date": "2026-06-24",
+   "ratio": "1:3",
+   "split_type": "reverse",
+   "date_human": "Jun 24, 2026"
+  },
+  {
+   "ticker": "AMIX",
+   "company": "Autonomix Medical Inc",
+   "date": "2026-06-24",
+   "ratio": "1:21",
+   "split_type": "reverse",
+   "date_human": "Jun 24, 2026"
+  },
+  {
+   "ticker": "NAMI",
+   "company": "Jinxin Technology Holding Co.",
+   "date": "2026-06-25",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Jun 25, 2026"
+  },
+  {
+   "ticker": "VRAX",
+   "company": "Virax Biolabs Group Ltd.",
+   "date": "2026-06-26",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Jun 26, 2026"
+  },
+  {
+   "ticker": "RUBI",
+   "company": "Rubico Inc",
+   "date": "2026-06-26",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Jun 26, 2026"
+  },
+  {
+   "ticker": "NUWE",
+   "company": "Nuwellis Inc",
+   "date": "2026-06-26",
+   "ratio": "1:35",
+   "split_type": "reverse",
+   "date_human": "Jun 26, 2026"
+  },
+  {
+   "ticker": "ZCMD",
+   "company": "Zhongchao Inc",
+   "date": "2026-06-29",
+   "ratio": "1:3",
+   "split_type": "reverse",
+   "date_human": "Jun 29, 2026"
+  },
+  {
+   "ticker": "PAVS",
+   "company": "Paranovus Entertainment Technology Ltd.",
+   "date": "2026-06-29",
+   "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Jun 29, 2026"
+  },
+  {
+   "ticker": "MNDR",
+   "company": "Mobile-health Network Solutions",
+   "date": "2026-06-29",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Jun 29, 2026"
+  },
+  {
+   "ticker": "HON",
+   "company": "Honeywell International Inc",
+   "date": "2026-06-29",
+   "ratio": "1:2",
+   "split_type": "reverse",
+   "date_human": "Jun 29, 2026"
+  },
+  {
+   "ticker": "GIBO",
+   "company": "Gibo Holdings Ltd.",
+   "date": "2026-06-29",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Jun 29, 2026"
+  },
+  {
+   "ticker": "GDC",
+   "company": "Gd Culture Group Ltd.",
+   "date": "2026-06-29",
+   "ratio": "1:250",
+   "split_type": "reverse",
+   "date_human": "Jun 29, 2026"
+  },
+  {
+   "ticker": "ZYMX",
+   "company": "Jbdi Holdings Ltd.",
+   "date": "2026-06-30",
+   "ratio": "1:2",
+   "split_type": "reverse",
+   "date_human": "Jun 30, 2026"
+  },
+  {
+   "ticker": "TRNR",
+   "company": "Interactive Strength Inc",
+   "date": "2026-06-30",
+   "ratio": "1:7",
+   "split_type": "reverse",
+   "date_human": "Jun 30, 2026"
+  },
+  {
+   "ticker": "IRLA",
+   "company": "Irulya Therapeutics Inc",
+   "date": "2026-06-30",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Jun 30, 2026"
+  },
+  {
+   "ticker": "HCWB",
+   "company": "Hcw Biologics Inc",
+   "date": "2026-06-30",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Jun 30, 2026"
+  },
+  {
+   "ticker": "RMTI",
+   "company": "Rockwell Medical Inc",
+   "date": "2026-07-01",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jul 01, 2026"
+  },
+  {
+   "ticker": "MQ",
+   "company": "Marqeta Inc",
+   "date": "2026-07-01",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Jul 01, 2026"
+  },
+  {
+   "ticker": "MLI",
+   "company": "Mueller Industries Inc",
+   "date": "2026-07-01",
+   "ratio": "2:1",
+   "split_type": "normal",
+   "date_human": "Jul 01, 2026"
+  },
+  {
+   "ticker": "ALIT",
+   "company": "Alight Inc",
+   "date": "2026-07-01",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Jul 01, 2026"
+  },
+  {
+   "ticker": "GMEX",
+   "company": "Gmex Robotics Corp",
+   "date": "2026-07-02",
+   "ratio": "1:9",
+   "split_type": "reverse",
+   "date_human": "Jul 02, 2026"
+  },
+  {
+   "ticker": "CRWD",
+   "company": "Crowdstrike Holdings Inc",
+   "date": "2026-07-02",
+   "ratio": "4:1",
+   "split_type": "normal",
+   "date_human": "Jul 02, 2026"
+  },
+  {
+   "ticker": "SRXH",
+   "company": "Srx Global Inc",
+   "date": "2026-07-06",
+   "ratio": "1:60",
+   "split_type": "reverse",
+   "date_human": "Jul 06, 2026"
+  },
+  {
+   "ticker": "SNAL",
+   "company": "Snail Inc",
+   "date": "2026-07-06",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Jul 06, 2026"
+  },
+  {
+   "ticker": "SLAI",
+   "company": "Solai Ltd.",
+   "date": "2026-07-06",
+   "ratio": "1:7",
+   "split_type": "reverse",
+   "date_human": "Jul 06, 2026"
+  },
+  {
+   "ticker": "NVVE",
+   "company": "Nuvve Holding Corp",
+   "date": "2026-07-06",
+   "ratio": "1:18",
+   "split_type": "reverse",
+   "date_human": "Jul 06, 2026"
+  },
+  {
+   "ticker": "NTCL",
+   "company": "Netclass Technology Inc",
+   "date": "2026-07-06",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Jul 06, 2026"
+  },
+  {
+   "ticker": "NIVF",
+   "company": "Newgen Global Ltd.",
+   "date": "2026-07-06",
+   "ratio": "1:3",
+   "split_type": "reverse",
+   "date_human": "Jul 06, 2026"
+  },
+  {
+   "ticker": "NIPG",
+   "company": "Nip Group Inc",
+   "date": "2026-07-06",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Jul 06, 2026"
+  },
+  {
+   "ticker": "JZ",
+   "company": "Jianzhi Education Technology Group Co Ltd.",
+   "date": "2026-07-06",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Jul 06, 2026"
+  },
+  {
+   "ticker": "INLF",
+   "company": "Inlif Ltd.",
+   "date": "2026-07-06",
+   "ratio": "1:200",
+   "split_type": "reverse",
+   "date_human": "Jul 06, 2026"
+  },
+  {
+   "ticker": "CRIS",
+   "company": "Curis Inc",
+   "date": "2026-07-06",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Jul 06, 2026"
+  },
+  {
+   "ticker": "BDAI",
+   "company": "Biddance Ai Systems Inc",
+   "date": "2026-07-06",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Jul 06, 2026"
+  },
+  {
+   "ticker": "ABTC",
+   "company": "American Bitcoin Corp",
+   "date": "2026-07-06",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Jul 06, 2026"
+  },
+  {
+   "ticker": "SVC",
+   "company": "Service Properties Trust",
+   "date": "2026-07-07",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Jul 07, 2026"
+  },
+  {
+   "ticker": "PFSA",
+   "company": "Profusa Inc",
+   "date": "2026-07-07",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Jul 07, 2026"
+  },
+  {
+   "ticker": "NCRA",
+   "company": "Nocera Inc",
+   "date": "2026-07-07",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Jul 07, 2026"
+  },
+  {
+   "ticker": "CGTL",
+   "company": "Creative Global Technology Holdings Ltd.",
+   "date": "2026-07-07",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Jul 07, 2026"
+  },
+  {
+   "ticker": "RBNE",
+   "company": "Robin Energy Ltd.",
+   "date": "2026-07-09",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Jul 09, 2026"
+  },
+  {
+   "ticker": "ENLV",
+   "company": "Enlivex Ltd.",
+   "date": "2026-07-09",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Jul 09, 2026"
+  },
+  {
+   "ticker": "YMAT",
+   "company": "J-star Holding Co Ltd.",
+   "date": "2026-07-10",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Jul 10, 2026"
+  },
+  {
+   "ticker": "SNFCA",
+   "company": "Security National Financial Corp",
+   "date": "2026-07-10",
+   "ratio": "1.05:1",
+   "split_type": "normal",
+   "date_human": "Jul 10, 2026"
+  },
+  {
+   "ticker": "GIPR",
+   "company": "Generation Income Properties Inc",
+   "date": "2026-07-10",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jul 10, 2026"
+  },
+  {
+   "ticker": "YHC",
+   "company": "Lqr House Inc",
+   "date": "2026-07-13",
+   "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Jul 13, 2026"
+  },
+  {
+   "ticker": "XAIR",
+   "company": "Beyond Air Inc",
+   "date": "2026-07-13",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Jul 13, 2026"
+  },
+  {
+   "ticker": "PWCM",
+   "company": "Powercompute Inc",
+   "date": "2026-07-13",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Jul 13, 2026"
+  },
+  {
+   "ticker": "PSQH",
+   "company": "Psq Holdings Inc",
+   "date": "2026-07-13",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Jul 13, 2026"
+  },
+  {
+   "ticker": "FTFT",
+   "company": "Future Fintech Group Inc",
+   "date": "2026-07-13",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Jul 13, 2026"
+  },
+  {
+   "ticker": "FDVS",
+   "company": "Foodverse Holding Ltd.",
+   "date": "2026-07-13",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jul 13, 2026"
+  },
+  {
+   "ticker": "EDBL",
+   "company": "Edible Garden Ag Inc",
+   "date": "2026-07-13",
+   "ratio": "1:45",
+   "split_type": "reverse",
+   "date_human": "Jul 13, 2026"
+  },
+  {
+   "ticker": "CPOP",
+   "company": "Pop Culture Group Co Ltd.",
+   "date": "2026-07-13",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jul 13, 2026"
+  },
+  {
+   "ticker": "BIYA",
+   "company": "Baiya International Group Inc",
+   "date": "2026-07-13",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jul 13, 2026"
+  },
+  {
+   "ticker": "YXT",
+   "company": "Yxtcom Group Holding Ltd.",
+   "date": "2026-07-14",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jul 14, 2026"
+  },
+  {
+   "ticker": "LGHL",
+   "company": "Lion Group Holding Ltd.",
+   "date": "2026-07-14",
+   "ratio": "1:9",
+   "split_type": "reverse",
+   "date_human": "Jul 14, 2026"
+  },
+  {
+   "ticker": "JEM",
+   "company": "707 Cayman Holdings Ltd.",
+   "date": "2026-07-14",
+   "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Jul 14, 2026"
+  },
+  {
+   "ticker": "GNPX",
+   "company": "Genprex Inc",
+   "date": "2026-07-16",
+   "ratio": "1:22",
+   "split_type": "reverse",
+   "date_human": "Jul 16, 2026"
+  },
+  {
+   "ticker": "VIVK",
+   "company": "Vivakor Inc",
+   "date": "2026-07-17",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Jul 17, 2026"
+  },
+  {
+   "ticker": "TOMZ",
+   "company": "Tomi Environmental Solutions Inc",
+   "date": "2026-07-20",
+   "ratio": "1:3",
+   "split_type": "reverse",
+   "date_human": "Jul 20, 2026"
+  },
+  {
+   "ticker": "SNEX",
+   "company": "Stonex Group Inc",
+   "date": "2026-07-20",
+   "ratio": "1.5:1",
+   "split_type": "normal",
+   "date_human": "Jul 20, 2026"
+  },
+  {
+   "ticker": "PRPL",
+   "company": "Purple Innovation Inc",
+   "date": "2026-07-20",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Jul 20, 2026"
+  },
+  {
+   "ticker": "NIKI",
+   "company": "Niki Biosolutions Inc",
+   "date": "2026-07-20",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jul 20, 2026"
+  },
+  {
+   "ticker": "DFNS",
+   "company": "T3 Defense Inc",
+   "date": "2026-07-20",
+   "ratio": "1:125",
+   "split_type": "reverse",
+   "date_human": "Jul 20, 2026"
+  },
+  {
+   "ticker": "CIIT",
+   "company": "Tianci International Inc",
+   "date": "2026-07-20",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jul 20, 2026"
+  },
+  {
+   "ticker": "CDT",
+   "company": "Cdt Equity Inc",
+   "date": "2026-07-20",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jul 20, 2026"
+  },
+  {
+   "ticker": "CCG",
+   "company": "Cheche Group Inc",
+   "date": "2026-07-20",
+   "ratio": "1:35",
+   "split_type": "reverse",
+   "date_human": "Jul 20, 2026"
+  },
+  {
+   "ticker": "BANL",
+   "company": "Cbl International Ltd.",
+   "date": "2026-07-20",
+   "ratio": "1:13",
+   "split_type": "reverse",
+   "date_human": "Jul 20, 2026"
+  },
+  {
+   "ticker": "XPON",
+   "company": "Expion Energy Inc",
+   "date": "2026-07-21",
+   "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Jul 21, 2026"
+  },
+  {
+   "ticker": "WLFC",
+   "company": "Willis Lease Finance Corp",
+   "date": "2026-07-21",
+   "ratio": "3:1",
+   "split_type": "normal",
+   "date_human": "Jul 21, 2026"
+  },
+  {
+   "ticker": "CLBK",
+   "company": "Columbia Financial Inc",
+   "date": "2026-07-21",
+   "ratio": "2.2:1",
+   "split_type": "normal",
+   "date_human": "Jul 21, 2026"
+  },
+  {
+   "ticker": "CANG",
+   "company": "Cango Inc",
+   "date": "2026-07-21",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jul 21, 2026"
+  },
+  {
+   "ticker": "MSS",
+   "company": "Maison Solutions Inc",
+   "date": "2026-07-22",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Jul 22, 2026"
+  },
+  {
+   "ticker": "TRIB",
+   "company": "Trinity Biotech PLC",
+   "date": "2026-07-24",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Jul 24, 2026"
+  },
+  {
+   "ticker": "FFAI",
+   "company": "Faraday Future Intelligent Electric Inc",
+   "date": "2026-07-24",
+   "ratio": "1:150",
+   "split_type": "reverse",
+   "date_human": "Jul 24, 2026"
+  },
+  {
+   "ticker": "DBGI",
+   "company": "Digital Brands Group Inc",
+   "date": "2026-07-24",
+   "ratio": "1:40",
+   "split_type": "reverse",
+   "date_human": "Jul 24, 2026"
+  },
+  {
+   "ticker": "APUS",
+   "company": "Apimeds Pharmaceuticals Us Inc",
+   "date": "2026-07-24",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jul 24, 2026"
+  },
+  {
+   "ticker": "ZNB",
+   "company": "Zeta Network Group",
+   "date": "2026-07-27",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Jul 27, 2026"
+  },
+  {
+   "ticker": "YARW",
+   "company": "Yarrow Bioscience Inc",
+   "date": "2026-07-27",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Jul 27, 2026"
+  },
+  {
+   "ticker": "STKH",
+   "company": "Steakholder Foods Ltd.",
+   "date": "2026-07-27",
+   "ratio": "1:3",
+   "split_type": "reverse",
+   "date_human": "Jul 27, 2026"
+  },
+  {
+   "ticker": "SGLY",
+   "company": "Singularity Future Technology Ltd.",
+   "date": "2026-07-27",
+   "ratio": "1:14",
+   "split_type": "reverse",
+   "date_human": "Jul 27, 2026"
+  },
+  {
+   "ticker": "EDVA",
+   "company": "Endovia Health Sciences Inc",
+   "date": "2026-07-27",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Jul 27, 2026"
+  },
+  {
+   "ticker": "AMZE",
+   "company": "Amaze Holdings Inc",
+   "date": "2026-07-27",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Jul 27, 2026"
+  },
+  {
+   "ticker": "WHLR",
+   "company": "Wheeler Real Estate Investment Trust Inc",
+   "date": "2026-07-28",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Jul 28, 2026"
+  },
+  {
+   "ticker": "YAAS",
+   "company": "Youxin Technology Ltd.",
+   "date": "2026-07-30",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Jul 30, 2026"
+  },
+  {
+   "ticker": "OFAL",
+   "company": "Ofa Group",
+   "date": "2026-07-31",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Jul 31, 2026"
+  },
+  {
+   "ticker": "NEXR",
+   "company": "Nexera Technologies Ltd.",
+   "date": "2026-07-31",
+   "ratio": "1:11",
+   "split_type": "reverse",
+   "date_human": "Jul 31, 2026"
+  },
+  {
+   "ticker": "CSAI",
+   "company": "Cloudastructure Inc",
+   "date": "2026-07-31",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Jul 31, 2026"
+  },
+  {
+   "ticker": "CLDI",
+   "company": "Calidi Biotherapeutics Inc",
+   "date": "2026-07-31",
+   "ratio": "1:16",
+   "split_type": "reverse",
+   "date_human": "Jul 31, 2026"
+  },
+  {
+   "ticker": "WETO",
+   "company": "Wetour Robotics Ltd.",
+   "date": "2026-08-03",
+   "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Aug 03, 2026"
+  },
+  {
+   "ticker": "TOP",
+   "company": "Top Financial Group Ltd.",
+   "date": "2026-08-03",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Aug 03, 2026"
+  },
+  {
+   "ticker": "SEGG",
+   "company": "Sports Entertainment Gaming Global Corp",
+   "date": "2026-08-03",
+   "ratio": "1:7",
+   "split_type": "reverse",
+   "date_human": "Aug 03, 2026"
+  },
+  {
+   "ticker": "PMI",
+   "company": "Picard Medical Inc",
+   "date": "2026-08-03",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Aug 03, 2026"
+  },
+  {
+   "ticker": "NXAT",
+   "company": "Nexus Advanced Technologies Inc",
+   "date": "2026-08-03",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Aug 03, 2026"
+  },
+  {
+   "ticker": "MVIS",
+   "company": "Microvision Inc",
+   "date": "2026-08-03",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Aug 03, 2026"
+  },
+  {
+   "ticker": "LEXX",
+   "company": "Lexaria Bioscience Corp",
+   "date": "2026-08-03",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Aug 03, 2026"
+  },
+  {
+   "ticker": "LBGJ",
+   "company": "Li Bang International Corp Inc",
+   "date": "2026-08-03",
+   "ratio": "1:200",
+   "split_type": "reverse",
+   "date_human": "Aug 03, 2026"
+  },
+  {
+   "ticker": "WORX",
+   "company": "Scworx Corp",
+   "date": "2026-08-04",
+   "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Aug 04, 2026"
+  },
+  {
+   "ticker": "AEMD",
+   "company": "Aethlon Medical Inc",
+   "date": "2026-08-04",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Aug 04, 2026"
+  },
+  {
+   "ticker": "SUGP",
+   "company": "Su Group Holdings Ltd.",
+   "date": "2026-08-06",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Aug 06, 2026"
+  },
+  {
+   "ticker": "GRNQ",
+   "company": "Greenpro Capital Corp",
+   "date": "2026-08-06",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Aug 06, 2026"
+  },
+  {
+   "ticker": "BYAH",
+   "company": "Park Ha Biological Technology Co Ltd.",
+   "date": "2026-08-06",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Aug 06, 2026"
+  },
+  {
+   "ticker": "JUNS",
+   "company": "Jupiter Neurosciences Inc",
+   "date": "2026-08-07",
+   "ratio": "1:75",
+   "split_type": "reverse",
+   "date_human": "Aug 07, 2026"
+  },
+  {
+   "ticker": "IPW",
+   "company": "Ipower Inc",
+   "date": "2026-08-07",
+   "ratio": "1:9",
+   "split_type": "reverse",
+   "date_human": "Aug 07, 2026"
+  },
+  {
+   "ticker": "TNON",
+   "company": "Tenon Medical Inc",
+   "date": "2026-08-10",
+   "ratio": "1:35",
+   "split_type": "reverse",
+   "date_human": "Aug 10, 2026"
+  },
+  {
+   "ticker": "THH",
+   "company": "Tryhard Holdings Ltd.",
+   "date": "2026-08-10",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Aug 10, 2026"
+  },
+  {
+   "ticker": "SXTC",
+   "company": "China Sxt Pharmaceuticals Inc",
+   "date": "2026-08-10",
+   "ratio": "1:80",
+   "split_type": "reverse",
+   "date_human": "Aug 10, 2026"
+  },
+  {
+   "ticker": "ONFO",
+   "company": "Onfolio Holdings Inc",
+   "date": "2026-08-10",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Aug 10, 2026"
+  },
+  {
+   "ticker": "NXTT",
+   "company": "Next Technology Holding Inc",
+   "date": "2026-08-10",
+   "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Aug 10, 2026"
+  },
+  {
+   "ticker": "ELPW",
+   "company": "Elong Power Holding Ltd.",
+   "date": "2026-08-10",
+   "ratio": "1:45",
+   "split_type": "reverse",
+   "date_human": "Aug 10, 2026"
+  },
+  {
+   "ticker": "AEHL",
+   "company": "Antelope Enterprise Holdings Ltd.",
+   "date": "2026-08-10",
+   "ratio": "1:16",
+   "split_type": "reverse",
+   "date_human": "Aug 10, 2026"
+  },
+  {
+   "ticker": "MNST",
+   "company": "Monster Beverage Corp",
+   "date": "2026-08-11",
+   "ratio": "2:1",
+   "split_type": "normal",
+   "date_human": "Aug 11, 2026"
+  },
+  {
+   "ticker": "FFTT",
+   "company": "Masonglory Ltd.",
+   "date": "2026-08-11",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Aug 11, 2026"
+  },
+  {
+   "ticker": "SMXT",
+   "company": "Solarmax Technology Inc",
+   "date": "2026-08-13",
+   "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Aug 13, 2026"
+  },
+  {
+   "ticker": "MYSZ",
+   "company": "My Size Inc",
+   "date": "2026-08-13",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Aug 13, 2026"
+  },
+  {
+   "ticker": "MBAI",
+   "company": "Mbody Ai Ltd.",
+   "date": "2026-08-13",
+   "ratio": "1:7",
+   "split_type": "reverse",
+   "date_human": "Aug 13, 2026"
+  },
+  {
+   "ticker": "KIDZ",
+   "company": "Kidz Ai Inc",
+   "date": "2026-08-13",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Aug 13, 2026"
+  },
+  {
+   "ticker": "BRNX",
+   "company": "Brenx Ltd.",
+   "date": "2026-08-13",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Aug 13, 2026"
+  },
+  {
+   "ticker": "HAO",
+   "company": "Haoxi Health Technology Ltd.",
+   "date": "2026-08-14",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Aug 14, 2026"
+  },
+  {
+   "ticker": "BYND",
+   "company": "Beyond Meat Inc",
+   "date": "2026-08-14",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Aug 14, 2026"
+  },
+  {
+   "ticker": "YYAI",
+   "company": "Airwa Inc",
+   "date": "2026-08-17",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Aug 17, 2026"
+  },
+  {
+   "ticker": "PFSA",
+   "company": "Profusa Inc",
+   "date": "2026-08-17",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Aug 17, 2026"
+  },
+  {
+   "ticker": "RCON",
+   "company": "Recon Technology Ltd.",
+   "date": "2026-08-18",
+   "ratio": "1:200",
+   "split_type": "reverse",
+   "date_human": "Aug 18, 2026"
+  },
+  {
+   "ticker": "CXAI",
+   "company": "Cxapp Inc",
+   "date": "2026-08-18",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Aug 18, 2026"
+  },
+  {
+   "ticker": "NRDY",
+   "company": "Nerdy Inc",
+   "date": "2026-08-19",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Aug 19, 2026"
+  },
+  {
+   "ticker": "EOCN",
+   "company": "Eocene Ltd.",
+   "date": "2026-08-19",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Aug 19, 2026"
+  },
+  {
+   "ticker": "CISS",
+   "company": "C3is Inc",
+   "date": "2026-08-19",
+   "ratio": "1:40",
+   "split_type": "reverse",
+   "date_human": "Aug 19, 2026"
+  },
+  {
+   "ticker": "CURX",
+   "company": "Curanex Pharmaceuticals Inc",
+   "date": "2026-08-20",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Aug 20, 2026"
+  },
+  {
+   "ticker": "XCH",
+   "company": "Xchg Ltd.",
+   "date": "2026-08-21",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Aug 21, 2026"
+  },
+  {
+   "ticker": "SMTK",
+   "company": "Smartkem Inc",
+   "date": "2026-08-21",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Aug 21, 2026"
+  },
+  {
+   "ticker": "SGRX",
+   "company": "Sangrix Inc",
+   "date": "2026-08-21",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Aug 21, 2026"
+  },
+  {
+   "ticker": "SFBS",
+   "company": "Servisfirst Bancshares Inc",
+   "date": "2026-08-21",
+   "ratio": "2:1",
+   "split_type": "normal",
+   "date_human": "Aug 21, 2026"
+  },
+  {
+   "ticker": "SCNI",
+   "company": "Scinai Immunotherapeutics Ltd.",
+   "date": "2026-08-21",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Aug 21, 2026"
+  },
+  {
+   "ticker": "LIMN",
+   "company": "Liminatus Pharma Inc",
+   "date": "2026-08-21",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Aug 21, 2026"
+  },
+  {
+   "ticker": "ELAB",
+   "company": "Pmgc Holdings Inc",
+   "date": "2026-08-21",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Aug 21, 2026"
+  },
+  {
+   "ticker": "VCIG",
+   "company": "Vci Global Ltd.",
+   "date": "2026-08-24",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Aug 24, 2026"
+  },
+  {
+   "ticker": "SKYE",
+   "company": "Skye Bioscience Inc",
+   "date": "2026-08-24",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Aug 24, 2026"
+  },
+  {
+   "ticker": "INCR",
+   "company": "Intercure Ltd.",
+   "date": "2026-08-24",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Aug 24, 2026"
+  },
+  {
+   "ticker": "IESC",
+   "company": "Ies Holdings Inc",
+   "date": "2026-08-24",
+   "ratio": "2:1",
+   "split_type": "normal",
+   "date_human": "Aug 24, 2026"
+  },
+  {
+   "ticker": "GRML",
+   "company": "Greenland Mines Ltd.",
+   "date": "2026-08-24",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Aug 24, 2026"
+  },
+  {
+   "ticker": "GPUS",
+   "company": "Hyperscale Data Inc",
+   "date": "2026-08-24",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Aug 24, 2026"
+  },
+  {
+   "ticker": "GAME",
+   "company": "Gamesquare Holdings Inc",
+   "date": "2026-08-24",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Aug 24, 2026"
+  },
+  {
+   "ticker": "BRCC",
+   "company": "Brc Inc",
+   "date": "2026-08-24",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Aug 24, 2026"
+  },
+  {
+   "ticker": "BIAF",
+   "company": "Bioaffinity Technologies Inc",
+   "date": "2026-08-24",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Aug 24, 2026"
+  },
+  {
+   "ticker": "VMAR",
+   "company": "Vision Marine Technologies Inc",
+   "date": "2026-08-26",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Aug 26, 2026"
+  },
+  {
+   "ticker": "YMT",
+   "company": "Yimutian Inc",
+   "date": "2026-08-27",
+   "ratio": "1:16",
+   "split_type": "reverse",
+   "date_human": "Aug 27, 2026"
+  },
+  {
+   "ticker": "WHLR",
+   "company": "Wheeler Real Estate Investment Trust Inc",
+   "date": "2026-08-27",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Aug 27, 2026"
+  },
+  {
+   "ticker": "NVX",
+   "company": "Novonix Ltd.",
+   "date": "2026-08-27",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Aug 27, 2026"
+  },
+  {
+   "ticker": "LGVN",
+   "company": "Longeveron Inc",
+   "date": "2026-08-27",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Aug 27, 2026"
+  },
+  {
+   "ticker": "IMCC",
+   "company": "Im Cannabis Corp",
+   "date": "2026-08-27",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Aug 27, 2026"
+  },
+  {
+   "ticker": "CYCU",
+   "company": "Cycurion Inc",
+   "date": "2026-08-28",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Aug 28, 2026"
+  },
+  {
+   "ticker": "VEEA",
+   "company": "Veea Inc",
+   "date": "2026-08-31",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Aug 31, 2026"
+  },
+  {
+   "ticker": "VBIO",
+   "company": "Valion Bio Inc",
+   "date": "2026-08-31",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Aug 31, 2026"
+  },
+  {
+   "ticker": "TPET",
+   "company": "Trio Petroleum Corp",
+   "date": "2026-08-31",
+   "ratio": "1:9",
+   "split_type": "reverse",
+   "date_human": "Aug 31, 2026"
+  },
+  {
+   "ticker": "OMSW",
+   "company": "Ohmyswift Ltd.",
+   "date": "2026-08-31",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Aug 31, 2026"
+  },
+  {
+   "ticker": "NXL",
+   "company": "Nexalin Technology Inc",
+   "date": "2026-08-31",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Aug 31, 2026"
+  },
+  {
+   "ticker": "HOST",
+   "company": "Host Digital Inc",
+   "date": "2026-08-31",
+   "ratio": "1:35",
+   "split_type": "reverse",
+   "date_human": "Aug 31, 2026"
+  },
+  {
+   "ticker": "GCTK",
+   "company": "Glucotrack Inc",
+   "date": "2026-08-31",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Aug 31, 2026"
+  },
+  {
+   "ticker": "FTFT",
+   "company": "Future Fintech Group Inc",
+   "date": "2026-08-31",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Aug 31, 2026"
+  },
+  {
+   "ticker": "CHGA",
+   "company": "Change Agents Corporation",
+   "date": "2026-08-31",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Aug 31, 2026"
+  },
+  {
+   "ticker": "CALC",
+   "company": "Calcimedica Inc",
+   "date": "2026-08-31",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Aug 31, 2026"
+  },
+  {
+   "ticker": "ARTL",
+   "company": "Artelo Biosciences Inc",
+   "date": "2026-08-31",
+   "ratio": "1:9",
+   "split_type": "reverse",
+   "date_human": "Aug 31, 2026"
+  },
+  {
+   "ticker": "RUSHB",
+   "company": "Rush Enterprises Inc",
+   "date": "2026-09-01",
+   "ratio": "1.5:1",
+   "split_type": "normal",
+   "date_human": "Sep 01, 2026"
+  },
+  {
+   "ticker": "RUSHA",
+   "company": "Rush Enterprises Inc",
+   "date": "2026-09-01",
+   "ratio": "1.5:1",
+   "split_type": "normal",
+   "date_human": "Sep 01, 2026"
+  },
+  {
+   "ticker": "NIVF",
+   "company": "Newgen Global Ltd.",
+   "date": "2026-09-01",
+   "ratio": "1:3",
+   "split_type": "reverse",
+   "date_human": "Sep 01, 2026"
+  },
+  {
+   "ticker": "LGCL",
+   "company": "Lucas Gc Ltd.",
+   "date": "2026-09-01",
+   "ratio": "1:125",
+   "split_type": "reverse",
+   "date_human": "Sep 01, 2026"
+  },
+  {
+   "ticker": "KAPA",
+   "company": "Kairos Pharma Ltd.",
+   "date": "2026-09-01",
+   "ratio": "1:7",
+   "split_type": "reverse",
+   "date_human": "Sep 01, 2026"
+  },
+  {
+   "ticker": "FGL",
+   "company": "Founder Group Ltd.",
+   "date": "2026-09-01",
+   "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Sep 01, 2026"
+  },
+  {
+   "ticker": "FEED",
+   "company": "Envue Medical Inc",
+   "date": "2026-09-01",
+   "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Sep 01, 2026"
+  },
+  {
+   "ticker": "BURU",
+   "company": "Nuburu Inc",
+   "date": "2026-09-02",
+   "ratio": "1:40",
+   "split_type": "reverse",
+   "date_human": "Sep 02, 2026"
+  },
+  {
+   "ticker": "APH",
+   "company": "Amphenol Corp",
+   "date": "2026-09-03",
+   "ratio": "2:1",
+   "split_type": "normal",
+   "date_human": "Sep 03, 2026"
+  },
+  {
+   "ticker": "TANH",
+   "company": "Tantech Holdings Ltd.",
+   "date": "2026-09-04",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Sep 04, 2026"
+  },
+  {
+   "ticker": "OPHI",
+   "company": "Optiphi Computing Ltd.",
+   "date": "2026-09-04",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Sep 04, 2026"
+  },
+  {
+   "ticker": "WCT",
+   "company": "Wellchange Holdings Co Ltd.",
+   "date": "2026-09-08",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Sep 08, 2026"
+  },
+  {
+   "ticker": "TNMG",
+   "company": "Tnl Mediagene",
+   "date": "2026-09-08",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Sep 08, 2026"
+  },
+  {
+   "ticker": "SRTM",
+   "company": "Stratum Holdings Corp",
+   "date": "2026-09-08",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Sep 08, 2026"
+  },
+  {
+   "ticker": "SFWL",
+   "company": "Shengfeng Development Ltd.",
+   "date": "2026-09-08",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Sep 08, 2026"
+  },
+  {
+   "ticker": "GTBP",
+   "company": "Gt Biopharma Inc",
+   "date": "2026-09-08",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Sep 08, 2026"
+  },
+  {
+   "ticker": "CTSO",
+   "company": "Cytosorbents Corp",
+   "date": "2026-09-08",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Sep 08, 2026"
+  },
+  {
+   "ticker": "BRTX",
+   "company": "Biorestorative Therapies Inc",
+   "date": "2026-09-08",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Sep 08, 2026"
+  },
+  {
+   "ticker": "AIXI",
+   "company": "Xiao-i Corp",
+   "date": "2026-09-08",
+   "ratio": "1:7",
+   "split_type": "reverse",
+   "date_human": "Sep 08, 2026"
+  },
+  {
+   "ticker": "UCAR",
+   "company": "U Power Ltd.",
+   "date": "2026-09-09",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Sep 09, 2026"
+  },
+  {
+   "ticker": "KRSA",
+   "company": "Korsana Biosciences Inc",
+   "date": "2026-09-09",
+   "ratio": "1:7",
+   "split_type": "reverse",
+   "date_human": "Sep 09, 2026"
+  },
+  {
+   "ticker": "HLSQ",
+   "company": "Tessera Defense & Homeland Security Inc",
+   "date": "2026-09-09",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Sep 09, 2026"
+  },
+  {
+   "ticker": "ALP",
+   "company": "Alpha Compute Corp",
+   "date": "2026-09-09",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Sep 09, 2026"
+  },
+  {
+   "ticker": "LGHL",
+   "company": "Lion Group Holding Ltd.",
+   "date": "2026-09-10",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Sep 10, 2026"
+  },
+  {
+   "ticker": "LFT",
+   "company": "Lument Finance Trust Inc",
+   "date": "2026-09-10",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Sep 10, 2026"
+  },
+  {
+   "ticker": "GOSS",
+   "company": "Gossamer Bio Inc",
+   "date": "2026-09-11",
+   "ratio": "1:80",
+   "split_type": "reverse",
+   "date_human": "Sep 11, 2026"
+  },
+  {
+   "ticker": "GAUZ",
+   "company": "Gauzy Ltd.",
+   "date": "2026-09-11",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Sep 11, 2026"
+  },
+  {
+   "ticker": "OPTT",
+   "company": "Ocean Power Technologies Inc",
+   "date": "2026-09-14",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Sep 14, 2026"
+  },
+  {
+   "ticker": "NXXT",
+   "company": "Nextnrg Inc",
+   "date": "2026-09-14",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Sep 14, 2026"
+  },
+  {
+   "ticker": "NRSN",
+   "company": "Neurosense Therapeutics Ltd.",
+   "date": "2026-09-14",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Sep 14, 2026"
+  },
+  {
+   "ticker": "NFE",
+   "company": "New Fortress Energy Inc",
+   "date": "2026-09-14",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Sep 14, 2026"
+  },
+  {
+   "ticker": "LCU",
+   "company": "Lion Copper Corp",
+   "date": "2026-09-14",
+   "ratio": "1:27",
+   "split_type": "reverse",
+   "date_human": "Sep 14, 2026"
+  },
+  {
+   "ticker": "IPDN",
+   "company": "Professional Diversity Network Inc",
+   "date": "2026-09-14",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Sep 14, 2026"
+  },
+  {
+   "ticker": "HUBC",
+   "company": "Hub Cyber Security Ltd.",
+   "date": "2026-09-14",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Sep 14, 2026"
+  },
+  {
+   "ticker": "CPOP",
+   "company": "Pop Culture Group Co Ltd.",
+   "date": "2026-09-14",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Sep 14, 2026"
+  },
+  {
+   "ticker": "IZM",
+   "company": "Iczoom Group Inc",
+   "date": "2026-09-15",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Sep 15, 2026"
+  },
+  {
+   "ticker": "MPU",
+   "company": "Mega Matrix Inc",
+   "date": "2026-09-16",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Sep 16, 2026"
+  },
+  {
+   "ticker": "NCT",
+   "company": "Intercont (cayman) Ltd.",
+   "date": "2026-09-17",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Sep 17, 2026"
+  },
+  {
+   "ticker": "MGN",
+   "company": "Megan Holdings Ltd.",
+   "date": "2026-09-17",
+   "ratio": "1:40",
+   "split_type": "reverse",
+   "date_human": "Sep 17, 2026"
+  },
+  {
+   "ticker": "JAGX",
+   "company": "Jaguar Health Inc",
+   "date": "2026-09-17",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Sep 17, 2026"
+  },
+  {
+   "ticker": "EPOW",
+   "company": "E-power Inc",
+   "date": "2026-09-18",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Sep 18, 2026"
+  },
+  {
+   "ticker": "UZX",
+   "company": "Linkage Global Inc",
+   "date": "2026-09-21",
+   "ratio": "1:23",
+   "split_type": "reverse",
+   "date_human": "Sep 21, 2026"
+  },
+  {
+   "ticker": "WHLR",
+   "company": "Wheeler Real Estate Investment Trust Inc",
+   "date": "2026-09-22",
+   "ratio": "1:9",
+   "split_type": "reverse",
+   "date_human": "Sep 22, 2026"
+  },
+  {
+   "ticker": "VWAV",
+   "company": "Visionwave Holdings Inc",
+   "date": "2026-09-22",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Sep 22, 2026"
+  },
+  {
+   "ticker": "IBO",
+   "company": "Impact Biomedical Inc",
+   "date": "2026-09-23",
+   "ratio": "1:12.62",
+   "split_type": "reverse",
+   "date_human": "Sep 23, 2026"
+  },
+  {
+   "ticker": "RPGL",
+   "company": "Republic Power Group Ltd.",
+   "date": "2026-09-25",
+   "ratio": "1:16",
+   "split_type": "reverse",
+   "date_human": "Sep 25, 2026"
+  },
+  {
+   "ticker": "KITT",
+   "company": "Nauticus Robotics Inc",
+   "date": "2026-09-25",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Sep 25, 2026"
+  },
+  {
+   "ticker": "MTNB",
+   "company": "Matinas Biopharma Holdings Inc",
+   "date": "2026-09-28",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Sep 28, 2026"
+  },
+  {
+   "ticker": "IMMP",
+   "company": "Immutep Ltd.",
+   "date": "2026-09-28",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Sep 28, 2026"
+  },
+  {
+   "ticker": "GMEX",
+   "company": "Gmex Robotics Corp",
+   "date": "2026-09-28",
+   "ratio": "1:9",
+   "split_type": "reverse",
+   "date_human": "Sep 28, 2026"
+  },
+  {
+   "ticker": "FBGL",
+   "company": "Fbs Global Ltd.",
+   "date": "2026-09-28",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Sep 28, 2026"
+  },
+  {
+   "ticker": "DLXY",
+   "company": "Delixy Holdings Ltd.",
+   "date": "2026-09-28",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Sep 28, 2026"
+  },
+  {
+   "ticker": "DCX",
+   "company": "Digital Currency X Technology Inc",
+   "date": "2026-09-28",
+   "ratio": "1:160",
+   "split_type": "reverse",
+   "date_human": "Sep 28, 2026"
+  },
+  {
+   "ticker": "CTNT",
+   "company": "Cheetah Net Supply Chain Service Inc",
+   "date": "2026-09-28",
+   "ratio": "1:150",
+   "split_type": "reverse",
+   "date_human": "Sep 28, 2026"
+  },
+  {
+   "ticker": "BTLN",
+   "company": "Brightline Interactive Inc",
+   "date": "2026-09-28",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Sep 28, 2026"
+  },
+  {
+   "ticker": "TRUG",
+   "company": "Trugolf Holdings Inc",
+   "date": "2026-09-29",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Sep 29, 2026"
+  },
+  {
+   "ticker": "OPNW",
+   "company": "Openworld Inc",
+   "date": "2026-09-29",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Sep 29, 2026"
+  },
+  {
+   "ticker": "ONMD",
+   "company": "Onemednet Corp",
+   "date": "2026-09-29",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Sep 29, 2026"
+  },
+  {
+   "ticker": "CDT",
+   "company": "Cdt Equity Inc",
+   "date": "2026-09-29",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Sep 29, 2026"
+  },
+  {
+   "ticker": "AGRZ",
+   "company": "Agroz Inc",
+   "date": "2026-09-29",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Sep 29, 2026"
+  },
+  {
+   "ticker": "SHFS",
+   "company": "Shf Holdings Inc",
+   "date": "2026-09-30",
+   "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Sep 30, 2026"
+  },
+  {
+   "ticker": "MYPS",
+   "company": "Playstudios Inc",
+   "date": "2026-10-01",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Oct 01, 2026"
+  },
+  {
+   "ticker": "KUST",
+   "company": "Kustom Entertainment Inc",
+   "date": "2026-10-01",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Oct 01, 2026"
+  },
+  {
+   "ticker": "BGM",
+   "company": "Bgm Group Ltd.",
+   "date": "2026-10-01",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Oct 01, 2026"
+  },
+  {
+   "ticker": "ZCMD",
+   "company": "Zhongchao Inc",
+   "date": "2026-10-02",
+   "ratio": "1:2",
+   "split_type": "reverse",
+   "date_human": "Oct 02, 2026"
+  },
+  {
+   "ticker": "RETO",
+   "company": "Reto Eco-solutions Inc",
+   "date": "2026-10-02",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Oct 02, 2026"
+  },
+  {
+   "ticker": "WQEY",
+   "company": "Wiseqey Corp",
+   "date": "2026-10-05",
+   "ratio": "1:2",
+   "split_type": "reverse",
+   "date_human": "Oct 05, 2026"
+  },
+  {
+   "ticker": "VJET",
+   "company": "Flyte Aviation Inc",
+   "date": "2026-10-05",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Oct 05, 2026"
+  },
+  {
+   "ticker": "VIVK",
+   "company": "Vivakor Inc",
+   "date": "2026-10-05",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Oct 05, 2026"
+  },
+  {
+   "ticker": "SCNX",
+   "company": "Scienture Holdings Inc",
+   "date": "2026-10-05",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Oct 05, 2026"
+  },
+  {
+   "ticker": "GUTS",
+   "company": "Fractyl Health Inc",
+   "date": "2026-10-05",
+   "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Oct 05, 2026"
+  },
+  {
+   "ticker": "CMND",
+   "company": "Clearmind Medicine Inc",
+   "date": "2026-10-05",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Oct 05, 2026"
+  },
+  {
+   "ticker": "RUBI",
+   "company": "Rubico Inc",
+   "date": "2026-10-06",
+   "ratio": "1.5:1",
+   "split_type": "normal",
+   "date_human": "Oct 06, 2026"
+  },
+  {
+   "ticker": "ITOC",
+   "company": "Itonic Holdings Ltd.",
+   "date": "2026-10-06",
+   "ratio": "1:16",
+   "split_type": "reverse",
+   "date_human": "Oct 06, 2026"
+  },
+  {
+   "ticker": "SUGP",
+   "company": "Su Group Holdings Ltd.",
+   "date": "2026-10-07",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Oct 07, 2026"
+  },
+  {
+   "ticker": "GCDTF",
+   "company": "Green Circle Decarbonize Technology Ltd.",
+   "date": "2026-10-07",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Oct 07, 2026"
+  },
+  {
+   "ticker": "GLE",
+   "company": "Global Engine Group Holding Ltd.",
+   "date": "2026-10-08",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Oct 08, 2026"
+  },
+  {
+   "ticker": "ZBAO",
+   "company": "Zhibao Technology Inc",
+   "date": "2026-10-12",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Oct 12, 2026"
+  },
+  {
+   "ticker": "POAS",
+   "company": "Phaos Technology Holdings (cayman) Ltd.",
+   "date": "2026-10-12",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Oct 12, 2026"
+  },
+  {
+   "ticker": "NXGL",
+   "company": "Nexgel Inc",
+   "date": "2026-10-12",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Oct 12, 2026"
+  },
+  {
+   "ticker": "NIVF",
+   "company": "Newgen Global Ltd.",
+   "date": "2026-10-12",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Oct 12, 2026"
+  },
+  {
+   "ticker": "MDCX",
+   "company": "Medicus Pharma Ltd.",
+   "date": "2026-10-12",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Oct 12, 2026"
+  },
+  {
+   "ticker": "DFLI",
+   "company": "Dragonfly Energy Holdings Corp",
+   "date": "2026-10-12",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Oct 12, 2026"
+  },
+  {
+   "ticker": "FMFC",
+   "company": "Kandal M Venture Ltd.",
+   "date": "2026-10-13",
+   "ratio": "1:40",
+   "split_type": "reverse",
+   "date_human": "Oct 13, 2026"
+  },
+  {
+   "ticker": "SKIN",
+   "company": "Skinhealth Systems Inc",
+   "date": "2026-10-14",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Oct 14, 2026"
+  },
+  {
+   "ticker": "BTOC",
+   "company": "Armlogi Holding Corp",
+   "date": "2026-10-15",
+   "ratio": "1:16",
+   "split_type": "reverse",
+   "date_human": "Oct 15, 2026"
+  },
+  {
+   "ticker": "KNDI",
+   "company": "Kandi Technologies Group Inc",
+   "date": "2026-10-16",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Oct 16, 2026"
+  },
+  {
+   "ticker": "OBAI",
+   "company": "Our Bond Inc",
+   "date": "2026-10-19",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Oct 19, 2026"
+  },
+  {
+   "ticker": "GP",
+   "company": "Greenpower Motor Co Inc",
+   "date": "2026-10-19",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Oct 19, 2026"
+  },
+  {
+   "ticker": "FRGT",
+   "company": "Freight Technologies Inc",
+   "date": "2026-10-19",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Oct 19, 2026"
+  },
+  {
+   "ticker": "CAPS",
+   "company": "Capstone Holding Corp",
+   "date": "2026-10-19",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Oct 19, 2026"
+  },
+  {
+   "ticker": "AMTD",
+   "company": "Amtd Idea Group",
+   "date": "2026-10-19",
+   "ratio": "1:60",
+   "split_type": "reverse",
+   "date_human": "Oct 19, 2026"
+  },
+  {
+   "ticker": "REVB",
+   "company": "Revelation Biosciences Inc",
+   "date": "2026-10-20",
+   "ratio": "1:7",
+   "split_type": "reverse",
+   "date_human": "Oct 20, 2026"
+  },
+  {
+   "ticker": "MBRX",
+   "company": "Moleculin Biotech Inc",
+   "date": "2026-10-20",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Oct 20, 2026"
+  },
+  {
+   "ticker": "POM",
+   "company": "Pomdoctor Ltd.",
+   "date": "2026-10-21",
+   "ratio": "1:3.33",
+   "split_type": "reverse",
+   "date_human": "Oct 21, 2026"
+  },
+  {
+   "ticker": "EHGO",
+   "company": "Eshallgo International Inc",
+   "date": "2026-10-21",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Oct 21, 2026"
+  },
+  {
+   "ticker": "DKI",
+   "company": "Darkiris Inc",
+   "date": "2026-10-22",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Oct 22, 2026"
+  },
+  {
+   "ticker": "AXNX",
+   "company": "Axonex Ai Group Ltd.",
+   "date": "2026-10-22",
+   "ratio": "1:2.5",
+   "split_type": "reverse",
+   "date_human": "Oct 22, 2026"
+  },
+  {
+   "ticker": "PASW",
+   "company": "Ping An Biomedical Co Ltd.",
+   "date": "2026-10-23",
+   "ratio": "1:40",
+   "split_type": "reverse",
+   "date_human": "Oct 23, 2026"
+  },
+  {
+   "ticker": "NIVF",
+   "company": "Newgen Global Ltd.",
+   "date": "2026-10-23",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Oct 23, 2026"
+  },
+  {
+   "ticker": "LU",
+   "company": "Lufax Holding Ltd.",
+   "date": "2026-10-23",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Oct 23, 2026"
+  },
+  {
+   "ticker": "HCAI",
+   "company": "Huachen Ai Parking Management Technology Holding Co Ltd.",
+   "date": "2026-10-23",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Oct 23, 2026"
+  },
+  {
+   "ticker": "TWG",
+   "company": "Top Wealth Group Holding Ltd.",
+   "date": "2026-10-26",
+   "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Oct 26, 2026"
+  },
+  {
+   "ticker": "SXTC",
+   "company": "China Sxt Pharmaceuticals Inc",
+   "date": "2026-10-26",
+   "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Oct 26, 2026"
+  },
+  {
+   "ticker": "SBFM",
+   "company": "Sunshine Biopharma Inc",
+   "date": "2026-10-26",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Oct 26, 2026"
+  },
+  {
+   "ticker": "PPCB",
+   "company": "Propanc Biopharma Inc",
+   "date": "2026-10-26",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Oct 26, 2026"
+  },
+  {
+   "ticker": "LHSW",
+   "company": "Lianhe Sowell International Group Ltd.",
+   "date": "2026-10-26",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Oct 26, 2026"
+  },
+  {
+   "ticker": "IPW",
+   "company": "Ipower Inc",
+   "date": "2026-10-26",
+   "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Oct 26, 2026"
+  },
+  {
+   "ticker": "HKPD",
+   "company": "Cellyan Biotechnology Co Ltd.",
+   "date": "2026-10-26",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Oct 26, 2026"
+  },
+  {
+   "ticker": "HCTI",
+   "company": "Healthcare Triangle Inc",
+   "date": "2026-10-26",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Oct 26, 2026"
+  },
+  {
+   "ticker": "GCTK",
+   "company": "Glucotrack Inc",
+   "date": "2026-10-26",
+   "ratio": "1:2",
+   "split_type": "reverse",
+   "date_human": "Oct 26, 2026"
+  },
+  {
+   "ticker": "COCH",
+   "company": "Envoy Medical Inc",
+   "date": "2026-10-26",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Oct 26, 2026"
+  },
+  {
+   "ticker": "CHOW",
+   "company": "Chowchow Cloud International Holdings Ltd.",
+   "date": "2026-10-26",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Oct 26, 2026"
+  },
+  {
+   "ticker": "BUUU",
+   "company": "Buuu Group Ltd.",
+   "date": "2026-10-26",
+   "ratio": "10:1",
+   "split_type": "normal",
+   "date_human": "Oct 26, 2026"
+  },
+  {
+   "ticker": "BDRX",
+   "company": "Biodexa Pharmaceuticals PLC",
+   "date": "2026-10-26",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Oct 26, 2026"
+  },
+  {
+   "ticker": "AZTR",
+   "company": "Azitra Inc",
+   "date": "2026-10-26",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Oct 26, 2026"
+  },
+  {
+   "ticker": "SCAG",
+   "company": "Scage Future",
+   "date": "2026-10-27",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Oct 27, 2026"
+  },
+  {
+   "ticker": "PARA",
+   "company": "Parabolic Technologies Inc",
+   "date": "2026-10-27",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Oct 27, 2026"
+  },
+  {
+   "ticker": "NUWE",
+   "company": "Nuwellis Inc",
+   "date": "2026-10-27",
+   "ratio": "1:9",
+   "split_type": "reverse",
+   "date_human": "Oct 27, 2026"
+  },
+  {
+   "ticker": "ENLV",
+   "company": "Enlivex Ltd.",
+   "date": "2026-10-27",
+   "ratio": "1:16",
+   "split_type": "reverse",
+   "date_human": "Oct 27, 2026"
+  },
+  {
+   "ticker": "ENHA",
+   "company": "Enhanced Group Inc",
+   "date": "2026-10-29",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Oct 29, 2026"
+  },
+  {
+   "ticker": "AXG",
+   "company": "Solowin Holdings Ltd.",
+   "date": "2026-10-29",
+   "ratio": "1:200",
+   "split_type": "reverse",
+   "date_human": "Oct 29, 2026"
+  },
+  {
+   "ticker": "ATYR",
+   "company": "Atyr Pharma Inc",
+   "date": "2026-10-29",
+   "ratio": "1:40",
+   "split_type": "reverse",
+   "date_human": "Oct 29, 2026"
+  },
+  {
+   "ticker": "AOMC",
+   "company": "Odyssey Marine Exploration Inc",
+   "date": "2026-10-29",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Oct 29, 2026"
+  },
+  {
+   "ticker": "ZONE",
+   "company": "Zone Frontier Inc",
+   "date": "2026-10-30",
+   "ratio": "1:60",
+   "split_type": "reverse",
+   "date_human": "Oct 30, 2026"
+  },
+  {
+   "ticker": "WHLR",
+   "company": "Wheeler Real Estate Investment Trust Inc",
+   "date": "2026-10-30",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Oct 30, 2026"
+  },
+  {
+   "ticker": "WFF",
+   "company": "Wf Holding Ltd.",
+   "date": "2026-10-30",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Oct 30, 2026"
+  },
+  {
+   "ticker": "RUBI",
+   "company": "Rubico Inc",
+   "date": "2026-10-30",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Oct 30, 2026"
+  },
+  {
+   "ticker": "NXXT",
+   "company": "Nextnrg Inc",
+   "date": "2026-10-30",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Oct 30, 2026"
+  },
+  {
+   "ticker": "MASK",
+   "company": "3 E Network Technology Group Ltd.",
+   "date": "2026-10-30",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Oct 30, 2026"
+  },
+  {
+   "ticker": "IVF",
+   "company": "Invo Fertility Inc",
+   "date": "2026-10-30",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Oct 30, 2026"
+  },
+  {
+   "ticker": "VCIG",
+   "company": "Vci Global Ltd.",
+   "date": "2026-11-02",
+   "ratio": "1:18",
+   "split_type": "reverse",
+   "date_human": "Nov 02, 2026"
+  },
+  {
+   "ticker": "RETO",
+   "company": "Reto Eco-solutions Inc",
+   "date": "2026-11-02",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Nov 02, 2026"
+  },
+  {
+   "ticker": "UFG",
+   "company": "Uni-fuels Holdings Ltd.",
+   "date": "2026-11-03",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Nov 03, 2026"
+  },
+  {
+   "ticker": "BJDX",
+   "company": "Bluejay Diagnostics Inc",
+   "date": "2026-11-03",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Nov 03, 2026"
+  },
+  {
+   "ticker": "XXII",
+   "company": "22nd Century Group Inc",
+   "date": "2026-11-05",
+   "ratio": "1:58",
+   "split_type": "reverse",
+   "date_human": "Nov 05, 2026"
+  },
+  {
+   "ticker": "MTRI",
+   "company": "Mentari Therapeutics Inc",
+   "date": "2026-11-05",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Nov 05, 2026"
+  },
+  {
+   "ticker": "EZGO",
+   "company": "Ezgo Technologies Ltd.",
+   "date": "2026-11-05",
+   "ratio": "1:3",
+   "split_type": "reverse",
+   "date_human": "Nov 05, 2026"
+  },
+  {
+   "ticker": "CDLR",
+   "company": "Cadeler A",
+   "date": "2026-11-05",
+   "ratio": "4:1",
+   "split_type": "normal",
+   "date_human": "Nov 05, 2026"
+  },
+  {
+   "ticker": "TOPS",
+   "company": "Top Ships Inc",
+   "date": "2026-11-06",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Nov 06, 2026"
+  },
+  {
+   "ticker": "ONCO",
+   "company": "Onconetix Inc",
+   "date": "2026-11-06",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Nov 06, 2026"
+  },
+  {
+   "ticker": "NWGL",
+   "company": "Cl Workshop Group Ltd.",
+   "date": "2026-11-06",
+   "ratio": "1:80",
+   "split_type": "reverse",
+   "date_human": "Nov 06, 2026"
+  },
+  {
+   "ticker": "NEXR",
+   "company": "Nexera Technologies Ltd.",
+   "date": "2026-11-06",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Nov 06, 2026"
+  },
+  {
+   "ticker": "JSPR",
+   "company": "Jasper Therapeutics Inc",
+   "date": "2026-11-06",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Nov 06, 2026"
+  },
+  {
+   "ticker": "CDT",
+   "company": "Cdt Equity Inc",
+   "date": "2026-11-06",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Nov 06, 2026"
+  },
+  {
+   "ticker": "AIIO",
+   "company": "Roboai Inc",
+   "date": "2026-11-06",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Nov 06, 2026"
+  },
+  {
+   "ticker": "WCT",
+   "company": "Wellchange Holdings Co Ltd.",
+   "date": "2026-11-09",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Nov 09, 2026"
+  },
+  {
+   "ticker": "STKH",
+   "company": "Steakholder Foods Ltd.",
+   "date": "2026-11-09",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Nov 09, 2026"
+  },
+  {
+   "ticker": "SMX",
+   "company": "Smx (security Matters) Public Ltd Co.",
+   "date": "2026-11-09",
+   "ratio": "1:2.8",
+   "split_type": "reverse",
+   "date_human": "Nov 09, 2026"
+  },
+  {
+   "ticker": "NXTS",
+   "company": "Nexentis Technologies Inc",
+   "date": "2026-11-09",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Nov 09, 2026"
+  },
+  {
+   "ticker": "CISS",
+   "company": "C3is Inc",
+   "date": "2026-11-09",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Nov 09, 2026"
+  },
+  {
+   "ticker": "ARAY",
+   "company": "Accuray Inc",
+   "date": "2026-11-09",
+   "ratio": "1:40",
+   "split_type": "reverse",
+   "date_human": "Nov 09, 2026"
+  },
+  {
+   "ticker": "ALPS",
+   "company": "Alps Group Inc",
+   "date": "2026-11-09",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Nov 09, 2026"
+  },
+  {
+   "ticker": "ADGM",
+   "company": "Adagio Medical Holdings Inc",
+   "date": "2026-11-09",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Nov 09, 2026"
+  },
+  {
+   "ticker": "OFAL",
+   "company": "Ofa Group",
+   "date": "2026-11-10",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Nov 10, 2026"
+  },
+  {
+   "ticker": "NCI",
+   "company": "Neo-concept International Group Holdings Ltd.",
+   "date": "2026-11-10",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Nov 10, 2026"
+  },
+  {
+   "ticker": "JOB",
+   "company": "Gee Group Inc",
+   "date": "2026-11-10",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Nov 10, 2026"
+  },
+  {
+   "ticker": "SLXN",
+   "company": "Silexion Therapeutics Corp",
+   "date": "2026-11-11",
+   "ratio": "1:24",
+   "split_type": "reverse",
+   "date_human": "Nov 11, 2026"
+  },
+  {
+   "ticker": "GOVX",
+   "company": "Geovax Labs Inc",
+   "date": "2026-11-11",
+   "ratio": "1:24",
+   "split_type": "reverse",
+   "date_human": "Nov 11, 2026"
+  },
+  {
+   "ticker": "RITR",
+   "company": "Reitar Logtech Holdings Ltd.",
+   "date": "2026-11-12",
+   "ratio": "1:250",
+   "split_type": "reverse",
+   "date_human": "Nov 12, 2026"
+  },
+  {
+   "ticker": "ARAI",
+   "company": "Arrive Ai Inc",
+   "date": "2026-11-12",
+   "ratio": "1:48",
+   "split_type": "reverse",
+   "date_human": "Nov 12, 2026"
+  },
+  {
+   "ticker": "PMCB",
+   "company": "Pharmacyte Biotech Inc",
+   "date": "2026-11-13",
+   "ratio": "1:19",
+   "split_type": "reverse",
+   "date_human": "Nov 13, 2026"
+  },
+  {
+   "ticker": "HUBC",
+   "company": "Hub Cyber Security Ltd.",
+   "date": "2026-11-13",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Nov 13, 2026"
+  },
+  {
+   "ticker": "COSM",
+   "company": "Cosmos Health Inc",
+   "date": "2026-11-13",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Nov 13, 2026"
+  },
+  {
+   "ticker": "YMT",
+   "company": "Yimutian Inc",
+   "date": "2026-11-16",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Nov 16, 2026"
+  },
+  {
+   "ticker": "TSGB",
+   "company": "Treasure Global Inc",
+   "date": "2026-11-16",
+   "ratio": "1:24",
+   "split_type": "reverse",
+   "date_human": "Nov 16, 2026"
+  },
+  {
+   "ticker": "SGRX",
+   "company": "Sangrix Inc",
+   "date": "2026-11-16",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Nov 16, 2026"
+  },
+  {
+   "ticker": "NCT",
+   "company": "Intercont (cayman) Ltd.",
+   "date": "2026-11-16",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Nov 16, 2026"
+  },
+  {
+   "ticker": "KALA",
+   "company": "Kala Bio Inc",
+   "date": "2026-11-16",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Nov 16, 2026"
+  },
+  {
+   "ticker": "EMBJ",
+   "company": "Embraer SA",
+   "date": "2026-11-16",
+   "ratio": "4:1",
+   "split_type": "normal",
+   "date_human": "Nov 16, 2026"
+  },
+  {
+   "ticker": "DFSC",
+   "company": "Defsec Technologies Inc",
+   "date": "2026-11-16",
+   "ratio": "1:9",
+   "split_type": "reverse",
+   "date_human": "Nov 16, 2026"
+  },
+  {
+   "ticker": "SLQT",
+   "company": "Selectquote Inc",
+   "date": "2026-11-17",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Nov 17, 2026"
+  },
+  {
+   "ticker": "SENEB",
+   "company": "Seneca Foods Corp",
+   "date": "2026-11-17",
+   "ratio": "5:1",
+   "split_type": "normal",
+   "date_human": "Nov 17, 2026"
+  },
+  {
+   "ticker": "SENEA",
+   "company": "Seneca Foods Corp",
+   "date": "2026-11-17",
+   "ratio": "5:1",
+   "split_type": "normal",
+   "date_human": "Nov 17, 2026"
+  },
+  {
+   "ticker": "RCT",
+   "company": "Redcloud Holdings PLC",
+   "date": "2026-11-17",
+   "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Nov 17, 2026"
+  },
+  {
+   "ticker": "MOBX",
+   "company": "Mobix Labs Inc",
+   "date": "2026-11-17",
+   "ratio": "1:7",
+   "split_type": "reverse",
+   "date_human": "Nov 17, 2026"
+  },
+  {
+   "ticker": "LOBO",
+   "company": "Lobo Technologies Ltd.",
+   "date": "2026-11-17",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Nov 17, 2026"
+  },
+  {
+   "ticker": "FCDH",
+   "company": "Forcendra Holding Ltd.",
+   "date": "2026-11-17",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Nov 17, 2026"
+  },
+  {
+   "ticker": "EDBL",
+   "company": "Edible Garden Ag Inc",
+   "date": "2026-11-17",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Nov 17, 2026"
+  },
+  {
+   "ticker": "SPWR",
+   "company": "Sunpower Inc",
+   "date": "2026-11-18",
+   "ratio": "1:35",
+   "split_type": "reverse",
+   "date_human": "Nov 18, 2026"
+  },
+  {
+   "ticker": "MKDW",
+   "company": "Mkdwell Tech Inc",
+   "date": "2026-11-18",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Nov 18, 2026"
+  },
+  {
+   "ticker": "YFOR",
+   "company": "Yyforce Inc",
+   "date": "2026-11-19",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Nov 19, 2026"
+  },
+  {
+   "ticker": "SNTI",
+   "company": "Senti Biosciences Holdings Inc",
+   "date": "2026-11-19",
+   "ratio": "1:33",
+   "split_type": "reverse",
+   "date_human": "Nov 19, 2026"
+  },
+  {
+   "ticker": "SCNI",
+   "company": "Scinai Immunotherapeutics Ltd.",
+   "date": "2026-11-19",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Nov 19, 2026"
+  },
+  {
+   "ticker": "VABK",
+   "company": "Virginia National Bankshares Corp",
+   "date": "2026-11-20",
+   "ratio": "1.08:1",
+   "split_type": "normal",
+   "date_human": "Nov 20, 2026"
+  },
+  {
+   "ticker": "SOS",
+   "company": "Sos Ltd.",
+   "date": "2026-11-20",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Nov 20, 2026"
+  },
+  {
+   "ticker": "SNDK",
+   "company": "Sandisk Corp",
+   "date": "2026-11-20",
+   "ratio": "8:1",
+   "split_type": "normal",
+   "date_human": "Nov 20, 2026"
+  },
+  {
+   "ticker": "NTCL",
+   "company": "Netclass Technology Inc",
+   "date": "2026-11-20",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Nov 20, 2026"
+  },
+  {
+   "ticker": "NIXX",
+   "company": "Nixxy Inc",
+   "date": "2026-11-20",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Nov 20, 2026"
+  },
+  {
+   "ticker": "LICN",
+   "company": "Lichen International Ltd.",
+   "date": "2026-11-20",
+   "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Nov 20, 2026"
+  },
+  {
+   "ticker": "GNS",
+   "company": "Genius Group Ltd.",
+   "date": "2026-11-20",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Nov 20, 2026"
+  },
+  {
+   "ticker": "CZZL",
+   "company": "Cizzle Brands Corp",
+   "date": "2026-11-20",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Nov 20, 2026"
+  },
+  {
+   "ticker": "TOPP",
+   "company": "Toppoint Holdings Inc",
+   "date": "2026-11-23",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Nov 23, 2026"
+  },
+  {
+   "ticker": "SRTM",
+   "company": "Stratum Holdings Corp",
+   "date": "2026-11-23",
+   "ratio": "1:9",
+   "split_type": "reverse",
+   "date_human": "Nov 23, 2026"
+  },
+  {
+   "ticker": "SMTK",
+   "company": "Smartkem Inc",
+   "date": "2026-11-23",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Nov 23, 2026"
+  },
+  {
+   "ticker": "RIME",
+   "company": "Algorhythm Holdings Inc",
+   "date": "2026-11-23",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Nov 23, 2026"
+  },
+  {
+   "ticker": "PARA",
+   "company": "Parabolic Technologies Inc",
+   "date": "2026-11-23",
+   "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Nov 23, 2026"
+  },
+  {
+   "ticker": "LSTA",
+   "company": "Lisata Therapeutics Inc",
+   "date": "2026-11-23",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Nov 23, 2026"
+  },
+  {
+   "ticker": "ITP",
+   "company": "It Tech Packaging Inc",
+   "date": "2026-11-23",
+   "ratio": "1:40",
+   "split_type": "reverse",
+   "date_human": "Nov 23, 2026"
+  },
+  {
+   "ticker": "IMCC",
+   "company": "Im Cannabis Corp",
+   "date": "2026-11-23",
+   "ratio": "1:3",
+   "split_type": "reverse",
+   "date_human": "Nov 23, 2026"
+  },
+  {
+   "ticker": "CYAB",
+   "company": "Cyabra Inc",
+   "date": "2026-11-23",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Nov 23, 2026"
+  },
+  {
+   "ticker": "BRNX",
+   "company": "Brenx Ltd.",
+   "date": "2026-11-23",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Nov 23, 2026"
+  },
+  {
+   "ticker": "AVZO",
+   "company": "Avenzo Therapeutics Inc",
+   "date": "2026-11-23",
+   "ratio": "1:2",
+   "split_type": "reverse",
+   "date_human": "Nov 23, 2026"
+  },
+  {
+   "ticker": "AUUD",
+   "company": "Auddia Inc",
+   "date": "2026-11-23",
+   "ratio": "1:13.9",
+   "split_type": "reverse",
+   "date_human": "Nov 23, 2026"
+  },
+  {
+   "ticker": "AEI",
+   "company": "Alset Inc",
+   "date": "2026-11-23",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Nov 23, 2026"
+  },
+  {
+   "ticker": "RBNE",
+   "company": "Robin Energy Ltd.",
+   "date": "2026-11-24",
+   "ratio": "1:75",
+   "split_type": "reverse",
+   "date_human": "Nov 24, 2026"
+  },
+  {
+   "ticker": "JAGX",
+   "company": "Jaguar Health Inc",
+   "date": "2026-11-24",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Nov 24, 2026"
+  },
+  {
+   "ticker": "ISPC",
+   "company": "Ispecimen Inc",
+   "date": "2026-11-24",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Nov 24, 2026"
+  },
+  {
+   "ticker": "GFAI",
+   "company": "Guardforce Ai Co Ltd.",
+   "date": "2026-11-24",
+   "ratio": "1:40",
+   "split_type": "reverse",
+   "date_human": "Nov 24, 2026"
+  },
+  {
+   "ticker": "CODX",
+   "company": "Co-diagnostics Inc",
+   "date": "2026-11-24",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Nov 24, 2026"
+  },
+  {
+   "ticker": "CCTG",
+   "company": "Ccsc Technology International Holdings Ltd.",
+   "date": "2026-11-24",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Nov 24, 2026"
+  },
+  {
+   "ticker": "RMTX",
+   "company": "Remix Therapeutics Inc",
+   "date": "2026-11-25",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Nov 25, 2026"
+  },
+  {
+   "ticker": "FNUC",
+   "company": "Frontier Nuclear & Minerals Inc",
+   "date": "2026-11-25",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Nov 25, 2026"
+  },
+  {
+   "ticker": "YAAS",
+   "company": "Youxin Technology Ltd.",
+   "date": "2026-11-27",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Nov 27, 2026"
+  },
+  {
+   "ticker": "SPRC",
+   "company": "Scisparc Ltd.",
+   "date": "2026-11-27",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Nov 27, 2026"
+  },
+  {
+   "ticker": "SGLY",
+   "company": "Singularity Future Technology Ltd.",
+   "date": "2026-11-27",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Nov 27, 2026"
+  },
+  {
+   "ticker": "PFSA",
+   "company": "Profusa Inc",
+   "date": "2026-11-27",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Nov 27, 2026"
+  },
+  {
+   "ticker": "INLF",
+   "company": "Inlif Ltd.",
+   "date": "2026-11-27",
+   "ratio": "1:16",
+   "split_type": "reverse",
+   "date_human": "Nov 27, 2026"
+  },
+  {
+   "ticker": "INEO",
+   "company": "Inneova Holdings Ltd.",
+   "date": "2026-11-27",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Nov 27, 2026"
+  },
+  {
+   "ticker": "HUDI",
+   "company": "Huadi International Group Co Ltd.",
+   "date": "2026-11-27",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Nov 27, 2026"
+  },
+  {
+   "ticker": "GMEX",
+   "company": "Gmex Robotics Corp",
+   "date": "2026-11-27",
+   "ratio": "1:19",
+   "split_type": "reverse",
+   "date_human": "Nov 27, 2026"
+  },
+  {
+   "ticker": "WHLR",
+   "company": "Wheeler Real Estate Investment Trust Inc",
+   "date": "2026-11-30",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Nov 30, 2026"
+  },
+  {
+   "ticker": "VBIO",
+   "company": "Valion Bio Inc",
+   "date": "2026-11-30",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Nov 30, 2026"
+  },
+  {
+   "ticker": "TRLN",
+   "company": "Treeline Biosciences Inc",
+   "date": "2026-11-30",
+   "ratio": "1:35",
+   "split_type": "reverse",
+   "date_human": "Nov 30, 2026"
+  },
+  {
+   "ticker": "POWB",
+   "company": "Powerbank Corp",
+   "date": "2026-11-30",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Nov 30, 2026"
+  },
+  {
+   "ticker": "NIVF",
+   "company": "Newgen Global Ltd.",
+   "date": "2026-11-30",
+   "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Nov 30, 2026"
+  },
+  {
+   "ticker": "MTEN",
+   "company": "Mingteng International Corp Inc",
+   "date": "2026-11-30",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Nov 30, 2026"
+  },
+  {
+   "ticker": "GDHG",
+   "company": "Golden Heaven Group Holdings Ltd.",
+   "date": "2026-11-30",
+   "ratio": "1:80",
+   "split_type": "reverse",
+   "date_human": "Nov 30, 2026"
+  },
+  {
+   "ticker": "DDC",
+   "company": "Ddc Enterprise Ltd.",
+   "date": "2026-11-30",
+   "ratio": "1:7.99",
+   "split_type": "reverse",
+   "date_human": "Nov 30, 2026"
+  },
+  {
+   "ticker": "CHAI",
+   "company": "Core Ai Holdings Inc",
+   "date": "2026-11-30",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Nov 30, 2026"
+  },
+  {
+   "ticker": "BFRG",
+   "company": "Bullfrog Ai Holdings Inc",
+   "date": "2026-11-30",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Nov 30, 2026"
+  },
+  {
+   "ticker": "VIVK",
+   "company": "Vivakor Inc",
+   "date": "2026-12-01",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Dec 01, 2026"
+  },
+  {
+   "ticker": "TRUG",
+   "company": "Trugolf Holdings Inc",
+   "date": "2026-12-01",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Dec 01, 2026"
+  },
+  {
+   "ticker": "HXHX",
+   "company": "Haoxin Holdings Ltd.",
+   "date": "2026-12-01",
+   "ratio": "1:18",
+   "split_type": "reverse",
+   "date_human": "Dec 01, 2026"
+  },
+  {
+   "ticker": "CRIS",
+   "company": "Curis Inc",
+   "date": "2026-12-01",
+   "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Dec 01, 2026"
+  },
+  {
+   "ticker": "CBSH",
+   "company": "Commerce Bancshares Inc",
+   "date": "2026-12-01",
+   "ratio": "1.05:1",
+   "split_type": "normal",
+   "date_human": "Dec 01, 2026"
+  },
+  {
+   "ticker": "TOVX",
+   "company": "Theriva Biologics Inc",
+   "date": "2026-12-02",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Dec 02, 2026"
+  },
+  {
+   "ticker": "TGHL",
+   "company": "Growhub Ltd.",
+   "date": "2026-12-02",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 02, 2026"
+  },
+  {
+   "ticker": "SXTP",
+   "company": "60 Degrees Pharmaceuticals Inc",
+   "date": "2026-12-02",
+   "ratio": "1:7",
+   "split_type": "reverse",
+   "date_human": "Dec 02, 2026"
+  },
+  {
+   "ticker": "LARK",
+   "company": "Landmark Bancorp Inc",
+   "date": "2026-12-02",
+   "ratio": "1.05:1",
+   "split_type": "normal",
+   "date_human": "Dec 02, 2026"
+  },
+  {
+   "ticker": "FCHL",
+   "company": "Fitness Champs Holdings Ltd.",
+   "date": "2026-12-03",
+   "ratio": "1:200",
+   "split_type": "reverse",
+   "date_human": "Dec 03, 2026"
+  },
+  {
+   "ticker": "CHSN",
+   "company": "Chanson International Holding",
+   "date": "2026-12-03",
+   "ratio": "1:100",
+   "split_type": "reverse",
+   "date_human": "Dec 03, 2026"
+  },
+  {
+   "ticker": "MDXH",
+   "company": "Mdxhealth SA",
+   "date": "2026-12-04",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 04, 2026"
+  },
+  {
+   "ticker": "INVZ",
+   "company": "Innoviz Technologies Ltd.",
+   "date": "2026-12-04",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 04, 2026"
+  },
+  {
+   "ticker": "FDVS",
+   "company": "Foodverse Holding Ltd.",
+   "date": "2026-12-04",
+   "ratio": "1:3",
+   "split_type": "reverse",
+   "date_human": "Dec 04, 2026"
+  },
+  {
+   "ticker": "CAN",
+   "company": "Canaan Inc",
+   "date": "2026-12-04",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Dec 04, 2026"
+  },
+  {
+   "ticker": "YMAT",
+   "company": "J-star Holding Co Ltd.",
+   "date": "2026-12-07",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "VWAV",
+   "company": "Visionwave Holdings Inc",
+   "date": "2026-12-07",
+   "ratio": "1:200",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "VIVS",
+   "company": "Vivosim Labs Inc",
+   "date": "2026-12-07",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "SITM",
+   "company": "Sitime Corp",
+   "date": "2026-12-07",
+   "ratio": "3:1",
+   "split_type": "normal",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "RYDE",
+   "company": "Ryde Group Ltd.",
+   "date": "2026-12-07",
+   "ratio": "1:150",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "OPNW",
+   "company": "Openworld Inc",
+   "date": "2026-12-07",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "OGEN",
+   "company": "Oragenics Inc",
+   "date": "2026-12-07",
+   "ratio": "1:6.5",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "MYND",
+   "company": "Myndai Inc",
+   "date": "2026-12-07",
+   "ratio": "1:7.5",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "LABT",
+   "company": "Lakewood-amedex Biotherapeutics Inc",
+   "date": "2026-12-07",
+   "ratio": "1:17.5",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "FRSX",
+   "company": "Foresight Autonomous Holdings Ltd.",
+   "date": "2026-12-07",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "CIGL",
+   "company": "Concorde International Group Ltd.",
+   "date": "2026-12-07",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "ABTS",
+   "company": "Abits Group Inc",
+   "date": "2026-12-07",
+   "ratio": "1:22",
+   "split_type": "reverse",
+   "date_human": "Dec 07, 2026"
+  },
+  {
+   "ticker": "RC",
+   "company": "Ready Capital Corp",
+   "date": "2026-12-08",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 08, 2026"
+  },
+  {
+   "ticker": "APRE",
+   "company": "Aprea Therapeutics Inc",
+   "date": "2026-12-08",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Dec 08, 2026"
+  },
+  {
+   "ticker": "TGE",
+   "company": "Generation Essentials Group",
+   "date": "2026-12-09",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Dec 09, 2026"
+  },
+  {
+   "ticker": "PRZO",
+   "company": "Parazero Technologies Ltd.",
+   "date": "2026-12-09",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 09, 2026"
+  },
+  {
+   "ticker": "AIFC",
+   "company": "Ai Financial Corp",
+   "date": "2026-12-10",
+   "ratio": "1:40",
+   "split_type": "reverse",
+   "date_human": "Dec 10, 2026"
+  },
+  {
+   "ticker": "MYSZ",
+   "company": "My Size Inc",
+   "date": "2026-12-11",
+   "ratio": "1:2.65",
+   "split_type": "reverse",
+   "date_human": "Dec 11, 2026"
+  },
+  {
+   "ticker": "JDZG",
+   "company": "Jiade Ltd.",
+   "date": "2026-12-11",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 11, 2026"
+  },
+  {
+   "ticker": "HPAI",
+   "company": "Helport Ai Ltd.",
+   "date": "2026-12-11",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 11, 2026"
+  },
+  {
+   "ticker": "CYPH",
+   "company": "Cypherpunk Technologies Inc",
+   "date": "2026-12-11",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 11, 2026"
+  },
+  {
+   "ticker": "CETX",
+   "company": "Cemtrex Inc",
+   "date": "2026-12-11",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Dec 11, 2026"
+  },
+  {
+   "ticker": "BLNK",
+   "company": "Blink Energy Co.",
+   "date": "2026-12-11",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Dec 11, 2026"
+  },
+  {
+   "ticker": "ZCMD",
+   "company": "Zhongchao Inc",
+   "date": "2026-12-14",
+   "ratio": "1:83",
+   "split_type": "reverse",
    "date_human": "Dec 14, 2026"
   },
   {
-   "ticker": "DGNX",
-   "company": "Diginex Limited",
+   "ticker": "PCSA",
+   "company": "Processa Pharmaceuticals Inc",
+   "date": "2026-12-14",
+   "ratio": "1:9",
+   "split_type": "reverse",
+   "date_human": "Dec 14, 2026"
+  },
+  {
+   "ticker": "OPTT",
+   "company": "Ocean Power Technologies Inc",
+   "date": "2026-12-14",
+   "ratio": "1:6.6",
+   "split_type": "reverse",
+   "date_human": "Dec 14, 2026"
+  },
+  {
+   "ticker": "GMHS",
+   "company": "Gamehaus Holdings Inc",
    "date": "2026-12-14",
    "ratio": "1:10",
    "split_type": "reverse",
@@ -39,167 +3780,63 @@
   },
   {
    "ticker": "FMND",
-   "company": "Formind Group Inc.",
+   "company": "Formind Group Inc",
    "date": "2026-12-14",
    "ratio": "1:30",
    "split_type": "reverse",
    "date_human": "Dec 14, 2026"
   },
   {
-   "ticker": "GMHS",
-   "company": "Gamehaus Holdings Inc.",
+   "ticker": "DGNX",
+   "company": "Diginex Ltd.",
    "date": "2026-12-14",
    "ratio": "1:10",
    "split_type": "reverse",
    "date_human": "Dec 14, 2026"
   },
   {
-   "ticker": "OPTT",
-   "company": "Ocean Power Technologies, Inc.",
+   "ticker": "CENN",
+   "company": "Cenntro Inc",
    "date": "2026-12-14",
-   "ratio": "5:33",
+   "ratio": "1:25",
    "split_type": "reverse",
    "date_human": "Dec 14, 2026"
   },
   {
-   "ticker": "PCSA",
-   "company": "Processa Pharmaceuticals, Inc.",
-   "date": "2026-12-14",
-   "ratio": "1:9",
+   "ticker": "SLTE",
+   "company": "Slate Medicines Inc",
+   "date": "2026-12-15",
+   "ratio": "1:30",
    "split_type": "reverse",
-   "date_human": "Dec 14, 2026"
+   "date_human": "Dec 15, 2026"
   },
   {
-   "ticker": "ZCMD",
-   "company": "ZHONGCHAO INC.",
-   "date": "2026-12-14",
-   "ratio": "1:83",
+   "ticker": "IGC",
+   "company": "Igc Pharma Inc",
+   "date": "2026-12-15",
+   "ratio": "1:10",
    "split_type": "reverse",
-   "date_human": "Dec 14, 2026"
+   "date_human": "Dec 15, 2026"
   },
   {
    "ticker": "BGL",
-   "company": "Blue Gold Limited",
+   "company": "Blue Gold Ltd.",
    "date": "2026-12-15",
    "ratio": "1:20",
    "split_type": "reverse",
    "date_human": "Dec 15, 2026"
   },
   {
-   "ticker": "IGC",
-   "company": "IGC Pharma, Inc.",
-   "date": "2026-12-15",
-   "ratio": "1:10",
-   "split_type": "reverse",
-   "date_human": "Dec 15, 2026"
-  },
-  {
-   "ticker": "COHX",
-   "company": "Investment Managers Series Trust II Tradr 2X Long COHR Daily E",
-   "date": "2026-12-15",
+   "ticker": "PMAX",
+   "company": "Powell Max Ltd.",
+   "date": "2026-12-17",
    "ratio": "1:4",
    "split_type": "reverse",
-   "date_human": "Dec 15, 2026"
-  },
-  {
-   "ticker": "ONDU",
-   "company": "Investment Managers Series Trust II Tradr 2X Long ONDS Daily E",
-   "date": "2026-12-15",
-   "ratio": "1:4",
-   "split_type": "reverse",
-   "date_human": "Dec 15, 2026"
-  },
-  {
-   "ticker": "PATX",
-   "company": "Investment Managers Series Trust II Tradr 2X Long PATH Daily E",
-   "date": "2026-12-15",
-   "ratio": "1:4",
-   "split_type": "reverse",
-   "date_human": "Dec 15, 2026"
-  },
-  {
-   "ticker": "WDCX",
-   "company": "Investment Managers Series Trust II Tradr 2X Long WDC Daily ET",
-   "date": "2026-12-15",
-   "ratio": "1:4",
-   "split_type": "reverse",
-   "date_human": "Dec 15, 2026"
-  },
-  {
-   "ticker": "WULX",
-   "company": "Investment Managers Series Trust II Tradr 2X Long WULF Daily E",
-   "date": "2026-12-15",
-   "ratio": "1:4",
-   "split_type": "reverse",
-   "date_human": "Dec 15, 2026"
-  },
-  {
-   "ticker": "SLTE",
-   "company": "Slate Medicines, Inc.",
-   "date": "2026-12-15",
-   "ratio": "1:30",
-   "split_type": "reverse",
-   "date_human": "Dec 15, 2026"
-  },
-  {
-   "ticker": "ARCX",
-   "company": "Tradr 2X Long ACHR Daily ETF",
-   "date": "2026-12-15",
-   "ratio": "1:4",
-   "split_type": "reverse",
-   "date_human": "Dec 15, 2026"
-  },
-  {
-   "ticker": "LWLX",
-   "company": "Tradr 2X Long CIEN Daily ETF Tradr 2X Long LWLG Daily ETF",
-   "date": "2026-12-15",
-   "ratio": "1:4",
-   "split_type": "reverse",
-   "date_human": "Dec 15, 2026"
-  },
-  {
-   "ticker": "RMBX",
-   "company": "Tradr 2X Long CIEN Daily ETF Tradr 2X Long RMBS Daily ETF",
-   "date": "2026-12-15",
-   "ratio": "1:4",
-   "split_type": "reverse",
-   "date_human": "Dec 15, 2026"
-  },
-  {
-   "ticker": "NEBX",
-   "company": "Tradr 2X Long NBIS Daily ETF",
-   "date": "2026-12-15",
-   "ratio": "1:4",
-   "split_type": "reverse",
-   "date_human": "Dec 15, 2026"
-  },
-  {
-   "ticker": "NVTX",
-   "company": "Tradr 2X Long NVTS Daily ETF",
-   "date": "2026-12-15",
-   "ratio": "1:4",
-   "split_type": "reverse",
-   "date_human": "Dec 15, 2026"
-  },
-  {
-   "ticker": "QBTX",
-   "company": "Tradr 2X Long QBTS Daily ETF",
-   "date": "2026-12-15",
-   "ratio": "1:4",
-   "split_type": "reverse",
-   "date_human": "Dec 15, 2026"
-  },
-  {
-   "ticker": "UPSX",
-   "company": "Tradr 2X Long UPST Daily ETF",
-   "date": "2026-12-15",
-   "ratio": "1:4",
-   "split_type": "reverse",
-   "date_human": "Dec 15, 2026"
+   "date_human": "Dec 17, 2026"
   },
   {
    "ticker": "MEGL",
-   "company": "Magic Empire Global Limited",
+   "company": "Magic Empire Global Ltd.",
    "date": "2026-12-17",
    "ratio": "1:100",
    "split_type": "reverse",
@@ -214,86 +3851,194 @@
    "date_human": "Dec 17, 2026"
   },
   {
-   "ticker": "PMAX",
-   "company": "Powell Max Limited",
-   "date": "2026-12-17",
-   "ratio": "1:4",
-   "split_type": "reverse",
-   "date_human": "Dec 17, 2026"
-  },
-  {
-   "ticker": "FBYDP",
-   "company": "Falcon's Beyond Global, Inc.",
+   "ticker": "ZYN",
+   "company": "Ptl Ltd.",
    "date": "2026-12-18",
-   "ratio": "2%",
-   "split_type": null,
+   "ratio": "1:12",
+   "split_type": "reverse",
    "date_human": "Dec 18, 2026"
   },
   {
-   "ticker": "GLTR",
-   "company": "abrdn Physical Precious Metals Basket Shares ETF",
+   "ticker": "ZNB",
+   "company": "Zeta Network Group",
+   "date": "2026-12-18",
+   "ratio": "1:8",
+   "split_type": "reverse",
+   "date_human": "Dec 18, 2026"
+  },
+  {
+   "ticker": "WFF",
+   "company": "Wf Holding Ltd.",
+   "date": "2026-12-18",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 18, 2026"
+  },
+  {
+   "ticker": "RUBI",
+   "company": "Rubico Inc",
+   "date": "2026-12-18",
+   "ratio": "1:84.9",
+   "split_type": "reverse",
+   "date_human": "Dec 18, 2026"
+  },
+  {
+   "ticker": "DCX",
+   "company": "Digital Currency X Technology Inc",
+   "date": "2026-12-18",
+   "ratio": "1:5",
+   "split_type": "reverse",
+   "date_human": "Dec 18, 2026"
+  },
+  {
+   "ticker": "COOT",
+   "company": "Australian Oilseeds Holdings Ltd.",
+   "date": "2026-12-18",
+   "ratio": "1:80",
+   "split_type": "reverse",
+   "date_human": "Dec 18, 2026"
+  },
+  {
+   "ticker": "AZI",
+   "company": "Autozi Internet Technology (global) Ltd.",
+   "date": "2026-12-18",
+   "ratio": "1:50",
+   "split_type": "reverse",
+   "date_human": "Dec 18, 2026"
+  },
+  {
+   "ticker": "TRNR",
+   "company": "Interactive Strength Inc",
    "date": "2026-12-21",
-   "ratio": "10:1",
-   "split_type": "normal",
+   "ratio": "1:22",
+   "split_type": "reverse",
    "date_human": "Dec 21, 2026"
   },
   {
-   "ticker": "QNME",
-   "company": "Quanome Technologies, Inc.",
+   "ticker": "SXTC",
+   "company": "China Sxt Pharmaceuticals Inc",
+   "date": "2026-12-21",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Dec 21, 2026"
+  },
+  {
+   "ticker": "RETO",
+   "company": "Reto Eco-solutions Inc",
    "date": "2026-12-21",
    "ratio": "1:50",
    "split_type": "reverse",
    "date_human": "Dec 21, 2026"
   },
   {
-   "ticker": "IRE",
-   "company": "Tidal Trust II Defiance Daily Target 2X Long IREN ETF",
-   "date": "2026-12-22",
-   "ratio": "1:30",
+   "ticker": "QNME",
+   "company": "Quanome Technologies Inc",
+   "date": "2026-12-21",
+   "ratio": "1:50",
    "split_type": "reverse",
-   "date_human": "Dec 22, 2026"
+   "date_human": "Dec 21, 2026"
+  },
+  {
+   "ticker": "PWCM",
+   "company": "Powercompute Inc",
+   "date": "2026-12-21",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Dec 21, 2026"
+  },
+  {
+   "ticker": "OLB",
+   "company": "Olb Group Inc",
+   "date": "2026-12-21",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Dec 21, 2026"
+  },
+  {
+   "ticker": "MTEK",
+   "company": "Maris Tech Ltd.",
+   "date": "2026-12-21",
+   "ratio": "1:15",
+   "split_type": "reverse",
+   "date_human": "Dec 21, 2026"
+  },
+  {
+   "ticker": "IZM",
+   "company": "Iczoom Group Inc",
+   "date": "2026-12-21",
+   "ratio": "1:2",
+   "split_type": "reverse",
+   "date_human": "Dec 21, 2026"
+  },
+  {
+   "ticker": "CDT",
+   "company": "Cdt Equity Inc",
+   "date": "2026-12-21",
+   "ratio": "1:80",
+   "split_type": "reverse",
+   "date_human": "Dec 21, 2026"
+  },
+  {
+   "ticker": "BTTC",
+   "company": "Black Titan Corp",
+   "date": "2026-12-21",
+   "ratio": "1:11",
+   "split_type": "reverse",
+   "date_human": "Dec 21, 2026"
+  },
+  {
+   "ticker": "BMGL",
+   "company": "Basel Medical Group Ltd.",
+   "date": "2026-12-21",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 21, 2026"
+  },
+  {
+   "ticker": "APVO",
+   "company": "Aptevo Therapeutics Inc",
+   "date": "2026-12-21",
+   "ratio": "1:9",
+   "split_type": "reverse",
+   "date_human": "Dec 21, 2026"
   }
  ],
  "diag": {
-  "source": "nasdaq",
-  "errors": [],
-  "source_rows": 30,
-  "horizon_from": "2026-12-14",
-  "horizon_to": "2026-12-22",
-  "in_week": 27,
+  "source": "stockanalysis",
+  "errors": [
+   "Nasdaq: ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=15)"
+  ],
+  "source_rows": 500,
+  "horizon_from": "2026-06-03",
+  "horizon_to": "2026-12-21",
+  "in_week": 20,
   "dropped_price": [
-   "CENN",
-   "DGNX",
-   "FMND",
-   "GMHS",
-   "OPTT",
    "ZCMD",
-   "BGL",
+   "OPTT",
+   "GMHS",
+   "FMND",
+   "DGNX",
+   "CENN",
    "IGC",
-   "PMAX"
+   "BGL",
+   "PMAX",
+   "ZYN",
+   "ZNB",
+   "WFF",
+   "RUBI",
+   "DCX",
+   "COOT",
+   "AZI"
   ],
   "dropped_cap": [
-   "PCSA"
+   "PCSA",
+   "MEGL"
   ],
   "dropped_no_data": [
-   "AVRX",
-   "COHX",
-   "ONDU",
-   "PATX",
-   "WDCX",
-   "WULX",
    "SLTE",
-   "ARCX",
-   "LWLX",
-   "RMBX",
-   "NEBX",
-   "NVTX",
-   "QBTX",
-   "UPSX",
-   "DPU",
-   "FBYDP"
+   "DPU"
   ],
-  "passed": 1,
-  "state": "ok"
+  "passed": 0,
+  "state": "empty"
  }
 }
