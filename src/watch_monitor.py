@@ -56,17 +56,49 @@ LAST_STATUS: dict = {}
 _NEWS_FAIL: dict = {}
 
 
-def load_watch_list() -> list[str]:
-    """Ръчно поддържаният списък. Липсващ/повреден файл → празен списък."""
+def load_watch_list(include_foreign: bool = False) -> list[str]:
+    """
+    Ръчно поддържаният списък. Липсващ/повреден файл → празен списък.
+    17.12.2026 (пакет watch-1712): по подразбиране БЕЗ чуждите акции (foreign_info — суфиксът на Yahoo, config.WATCH_FOREIGN_EXCHANGES): всички американски стъпки
+    (Form 4, EDGAR емисии / 8-K, премаркетът в 15:05, Nasdaq календарът и сплитовете, приоритетът на новините) ги прескачат сами. include_foreign=True — само секцията (collect).
+    """
     if not _LIST_PATH.exists():
         return []
     try:
         data = json.loads(_LIST_PATH.read_text(encoding="utf-8"))
         tickers = data.get("tickers") if isinstance(data, dict) else data
-        return [str(t).upper().strip() for t in (tickers or []) if str(t).strip()]
+        out = [str(t).upper().strip() for t in (tickers or []) if str(t).strip()]
+        return out if include_foreign else [t for t in out if not foreign_info(t)]
     except Exception as e:
         print(f"[watch] watch_list.json нечетим: {e}")
         return []
+
+
+def foreign_info(ticker: str | None) -> dict | None:
+    """17.12.2026 (watch-1712): чужда акция по суфикса на Yahoo („6324.T“ — Токио, „2049.TW“ — Тайван) → {suffix, place, currency, tz, close}; американска → None. Чиста функция."""
+    t = str(ticker or "").upper().strip()
+    for suf in sorted(config.WATCH_FOREIGN_EXCHANGES or {}, key=len, reverse=True):
+        if suf and t.endswith(suf.upper()) and len(t) > len(suf):
+            return {"suffix": suf, **config.WATCH_FOREIGN_EXCHANGES[suf]}
+    return None
+
+
+def is_foreign(ticker: str | None) -> bool:
+    return foreign_info(ticker) is not None
+
+
+def load_news_keys() -> dict[str, list[str]]:
+    """
+    17.12.2026 (watch-1712): изричните ключове за новините ("news_keys": {тикър: [имена]} в data/watch_list.json) — на мястото на company_keys(името): „Harmonic Drive“, не
+    „Harmonic“ (обща дума — първата дума на „Harmonic Drive Systems“); „HIWIN“. Липсващ файл / ключ → {}.
+    """
+    try:
+        data = json.loads(_LIST_PATH.read_text(encoding="utf-8")) if _LIST_PATH.exists() else {}
+        nk = data.get("news_keys") if isinstance(data, dict) else None
+        return {str(k).upper().strip(): [str(x).strip() for x in (v or []) if str(x).strip()] for k, v in (nk or {}).items() if isinstance(v, list)}
+    except Exception as e:
+        print(f"[watch] news_keys от watch_list.json не се прочетоха: {e}")
+        return {}
 
 
 def load_watch_names() -> dict[str, str]:
@@ -201,6 +233,78 @@ def _recent_news(ticker: str, hours: int, keys: set[str] | None = None) -> list[
     return _rss_news(ticker, hours, keys or set())
 
 
+# 17.12.2026 (watch-1712): страниците с котировка / профил, които Google News дава като „заглавия“ за чуждите имена — „Harmonic Drive Systems Inc (K3R.HM) company profile
+# and facts - Yahoo Finance UK“, „… (K3R.HM) Stock Price, News, Quote & History“, „… (TSE:6324) Stock Forecast & Analyst Predictions - Simply Wall St“. На 18.12 („"Harmonic Drive"“,
+# 7 дни): 10 записа, 5 с името в заглавието — и петте такива страници; при „"HIWIN"“ — 0 от 3. Общият news_aggregator.is_quote_page не ги хваща (друга форма).
+_FOREIGN_PAGE_RE = re.compile(r"\((?:[A-Z0-9]{1,6}\.[A-Z]{1,3}|[A-Z]{2,6}:\d{4})\)\s+(?:company profile|stock price|latest press releases|analyst ratings|seasonal returns|historical|"
+                              r"stock forecast)|Stock Price,\s*News,\s*Quote|Stock Forecast\s*&\s*Analyst Predictions", re.I)
+
+
+def is_foreign_page(title: str | None) -> bool:
+    """Заглавие на страница с котировка / профил (не новина) — само за чуждите (Google News по името). Чиста функция."""
+    return bool(_FOREIGN_PAGE_RE.search(title or ""))
+
+
+def _gnews_news(ticker: str, hours: float, keys: set[str], fetch=None, now: float | None = None) -> list[dict] | None:
+    """
+    17.12.2026 (watch-1712): чуждите акции — Google News по АНГЛИЙСКОТО име (news_keys: „"Harmonic Drive"“, „"HIWIN"“; RSS на Yahoo по тикъра за 2049.TW — 0 записа).
+    Само записите в прозореца, за компанията (about_company — името в заглавието), без страниците с котировка (is_foreign_page); заглавието — без „ - Издател“ накрая.
+    None — заявката не мина (причината — в _NEWS_FAIL[тикър]). fetch(url) → bytes (тестове).
+    """
+    import urllib.parse
+    days = max(1, int(-(-float(hours) // 24)))
+    out, seen, cutoff = [], set(), (now or time.time()) - float(hours) * 3600
+    try:
+        import feedparser
+        for k in sorted(keys or ()):
+            url = config.WATCH_FOREIGN_NEWS_URL.format(q=urllib.parse.quote_plus(f'"{k}" when:{days}d'))
+            if fetch:
+                raw = fetch(url)
+            else:
+                r = requests.get(url, timeout=15, headers=_UA)
+                if r.status_code != 200:
+                    _NEWS_FAIL[ticker] = f"Google News: HTTP {r.status_code}"
+                    print(f"[watch] {ticker} Google News: HTTP {r.status_code}")
+                    return None
+                raw = r.content
+            feed = feedparser.parse(raw)
+            if not feed.entries and getattr(feed, "bozo", False):
+                _NEWS_FAIL[ticker] = "Google News: фийдът не се прочете"
+                return None
+            for e in feed.entries:
+                pt = e.get("published_parsed") or e.get("updated_parsed")
+                ts = calendar.timegm(pt) if pt else None
+                if ts is None or ts < cutoff:
+                    continue
+                pub = (e.get("source") or {}).get("title", "") if isinstance(e.get("source"), dict) else ""
+                title = (e.get("title") or "").strip()
+                if pub and title.endswith(" - " + pub):
+                    title = title[: -len(" - " + pub)].strip()
+                if not title or is_foreign_page(title) or title.lower()[:90] in seen or not about_company(ticker, keys, title):
+                    continue
+                seen.add(title.lower()[:90])
+                link = e.get("link") if isinstance(e.get("link"), str) and e["link"].startswith(("https://", "http://")) else None
+                out.append({"title": title, "publisher": pub, "when": dt.datetime.fromtimestamp(ts, dt.timezone.utc).isoformat(), "gnews": True, **({"link": link} if link else {})})
+    except Exception as e:
+        _NEWS_FAIL[ticker] = f"Google News: {type(e).__name__}"
+        print(f"[watch] {ticker} Google News: {type(e).__name__}: {e}")
+        return None
+    out.sort(key=lambda n: n.get("when") or "", reverse=True)
+    return out[:config.WATCH_MAX_NEWS_PER_TICKER]
+
+
+def merge_news(a: list | None, b: list | None) -> list[dict]:
+    """Двата източника без повторения (по първите 90 знака на заглавието); най-новите първи. Чиста функция."""
+    out, seen = [], set()
+    for n in list(a or []) + list(b or []):
+        k = str(n.get("title") or "").lower()[:90]
+        if k and k not in seen:
+            seen.add(k)
+            out.append(n)
+    out.sort(key=lambda n: n.get("when") or "", reverse=True)
+    return out
+
+
 # ──────────────────────────────────────────────────────────────────────────
 # 29.10.2026 (разходката, т. 6, решение 2): компактен ред с факти от кода (без AI) за всеки тикър
 # ──────────────────────────────────────────────────────────────────────────
@@ -265,8 +369,10 @@ def rs_word(rs_4w: float | None, rs_12w: float | None) -> str | None:
     return "изостава" if s12 < 0 else "отслабва"
 
 
-def range_facts(high, low, close) -> dict:
+def range_facts(high, low, close, days: int | None = None) -> dict:
     """
+    17.12.2026 (watch-1712): days — 52-седмичният прозорец по ДАТИ (чуждите: 365 дни; в Токио / Тайван годината е ~243 сесии, не 252), историята — поне days − 7 дни назад
+    (вместо WATCH_52W_MIN_BARS); без days — както досега.
     03.11.2026 (поправки след брифа, т. 1 — на мястото на short interest): ADR% за 20 бара (trade_levels.adr_pct — формулата е там) и разстоянието до 52-седмичния връх
     (най-високият High за последните 252 сесии) от последното затваряне — от цените, които вече се теглят (без нови заявки). Къса история → без съответното поле. Чиста функция.
     """
@@ -281,7 +387,20 @@ def range_facts(high, low, close) -> dict:
     a = trade_levels.adr_pct(df["h"], df["l"])
     if a is not None:
         out["adr_pct"] = round(float(a), 1)
-    if len(df) < config.WATCH_52W_MIN_BARS:                     # 17.11.2026 (пакет 1, т. 10): нова на борсата (HONA, отделена от Honeywell) — само собствената история
+    if days:                                                    # 17.12.2026 (watch-1712): чуждите — по дати
+        last = pd.Timestamp(df.index[-1])
+        if (last - pd.Timestamp(df.index[0])).days < days - 7:
+            out["listed_since"] = pd.Timestamp(df.index[0]).date().isoformat()
+            out["history_bars"] = len(df)
+            return out
+        win = df[pd.DatetimeIndex(df.index) > last - pd.Timedelta(days=days)]
+        hi = float(win["h"].max())
+        if hi > 0:
+            out["high_52w"] = round(hi, 2)
+            out["low_52w"] = round(float(win["l"].min()), 2)
+            out["off_high_pct"] = round((float(df["c"].iloc[-1]) / hi - 1) * 100, 1)
+        return out
+    if len(df) < config.WATCH_52W_MIN_BARS:                    # 17.11.2026 (пакет 1, т. 10): нова на борсата (HONA, отделена от Honeywell) — само собствената история
         try:                                                    # (празните дни преди листването падат с dropna); 52-седм. показатели — само при ≥ 1 година
             out["listed_since"] = pd.Timestamp(df.index[0]).date().isoformat()
         except Exception:
@@ -324,7 +443,107 @@ def attach_markers(rows: list[dict], cards: dict[str, list | None], books: bool 
         print(f"[watch] маркерите (скрийнър / книги) пропуснати: {type(e).__name__}: {e}")
 
 
-def facts(tickers: list[str], download=None, earnings_fn=None, names: dict | None = None) -> dict[str, dict]:
+def fetch_foreign(ticker: str) -> tuple:
+    """17.12.2026 (watch-1712): дневните бари на чужда акция (config.WATCH_FOREIGN_PERIOD, без auto_adjust) и метаданните на графиката на Yahoo (валута, борса, последна цена и часът ѝ)."""
+    tk = yf.Ticker(ticker)
+    h = tk.history(period=config.WATCH_FOREIGN_PERIOD, interval="1d", auto_adjust=False)
+    try:
+        md = tk.get_history_metadata() or {}
+    except Exception as e:
+        print(f"[watch] {ticker} метаданни: {type(e).__name__}: {e}")
+        md = {}
+    return h, md
+
+
+def foreign_session(bars, meta: dict | None, info: dict, now_utc: dt.datetime | None = None) -> tuple:
+    """
+    17.12.2026 (watch-1712): кой бар е последната ЗАВЪРШЕНА сесия на чуждата борса → (барите до нея, session). Денят — местният (индексът на Yahoo — местни дати).
+    Днешният местен бар е затваряне само ако последната цена на Yahoo (meta regularMarketTime) е от днес и ≥ края на сесията (info["close"]); тогава session["today"] = True
+    („Токио, днес“). Иначе — бара се маха (цената му е от хода на сесията: на 18.12 в 14:12 Токио Yahoo даваше Close = 6033 с час 13:57) и session["partial_time"] —
+    часът на последната цена. Последен бар без Close (на 17.12 след затварянето Yahoo държеше Close = NaN при цена 5977 в метаданните) → Close от метаданните,
+    session["close_src"] = "meta", ако метаданните са за същия ден след края; иначе барът пада. Чиста функция.
+    """
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo(info["tz"])
+    now_l = (now_utc or dt.datetime.now(dt.timezone.utc)).astimezone(tz)
+    hh, mm = (int(x) for x in str(info.get("close") or "23:59").split(":"))
+    close_t = dt.time(hh, mm)
+    b = bars.copy()
+    idx = pd.DatetimeIndex(b.index)
+    if idx.tz is not None:
+        idx = idx.tz_convert(tz).tz_localize(None)
+    b.index = idx.normalize()
+    b = b[~b.index.duplicated(keep="last")].sort_index()
+    sess: dict = {"place": info.get("place"), "currency": info.get("currency")}
+    rmt = (meta or {}).get("regularMarketTime")
+    try:
+        rmt_l = pd.Timestamp(rmt).tz_convert(tz).to_pydatetime() if rmt is not None and pd.Timestamp(rmt).tzinfo else (
+            pd.Timestamp(rmt).tz_localize("UTC").tz_convert(tz).to_pydatetime() if rmt is not None else None)
+    except Exception:
+        rmt_l = None
+    if not len(b):
+        return b, sess
+    last_d = b.index[-1].date()
+    meta_final = rmt_l is not None and rmt_l.date() == last_d and rmt_l.time() >= close_t
+    if last_d == now_l.date() and not meta_final:
+        sess["partial_time"] = rmt_l.strftime("%H:%M") if rmt_l is not None and rmt_l.date() == last_d else None
+        sess["partial_date"] = last_d.isoformat()
+        b = b.iloc[:-1]
+    elif pd.isna(b["Close"].iloc[-1]):
+        px = (meta or {}).get("regularMarketPrice")
+        if meta_final and isinstance(px, (int, float)):
+            b.iloc[-1, b.columns.get_loc("Close")] = float(px)
+            sess["close_src"] = "meta"
+        else:
+            b = b.iloc[:-1]
+    b = b[b["Close"].notna()]
+    if len(b):
+        sess["date"] = b.index[-1].date().isoformat()
+        sess["today"] = b.index[-1].date() == now_l.date()
+    return b, sess
+
+
+def foreign_facts(ticker: str, bars, meta: dict | None, info: dict, now_utc: dt.datetime | None = None) -> dict:
+    """
+    17.12.2026 (watch-1712): price_facts + range_facts за чужда акция — БЕЗ RS спрямо SPY (само наблюдение), 52 седмици по дати (365 дни), валутата и мястото на борсата,
+    session (foreign_session). Чиста функция.
+    """
+    b, sess = foreign_session(bars, meta, info, now_utc)
+    out = price_facts(b["Close"], None) if len(b) else {}
+    if out and "High" in b and "Low" in b:
+        out.update(range_facts(b["High"], b["Low"], b["Close"], days=365))
+    cur = (meta or {}).get("currency") or info.get("currency")
+    if cur and info.get("currency") and cur != info["currency"]:
+        print(f"[watch] {ticker}: валутата на Yahoo е {cur}, очаквана {info['currency']} — показвам тази на Yahoo")
+    sess["currency"] = cur
+    return {**out, "foreign": sess} if out else {}
+
+
+def money_local(v: float | None, currency: str | None) -> str | None:
+    """„5,977 JPY“ / „320.50 TWD“ — цената във валутата на борсата (йената — без стотинки). Чиста функция."""
+    if not isinstance(v, (int, float)):
+        return None
+    return (f"{v:,.0f}" if currency == "JPY" else f"{v:,.2f}") + (f" {currency}" if currency else "")
+
+
+def session_label(sess: dict | None) -> str | None:
+    """
+    17.12.2026 (watch-1712): етикетът на чуждата цена — „Токио, днес“ (днешното затваряне) или „Тайван, 17.12“; ако днешната сесия още не е приключила в данните —
+    „Токио, 17.12 · днешната сесия още не е приключила в данните на Yahoo (последна цена 15:20 местно време)“. Чиста функция.
+    """
+    s = sess or {}
+    place, d = s.get("place") or "", s.get("date")
+    if not d:
+        return place or None
+    if s.get("today"):
+        return f"{place}, днес"
+    out = f"{place}, {d[8:10]}.{d[5:7]}"
+    if s.get("partial_date"):
+        out += " · днешната сесия още не е приключила в данните на Yahoo" + (f" (последна цена {s['partial_time']} местно време)" if s.get("partial_time") else "")
+    return out
+
+
+def facts(tickers: list[str], download=None, earnings_fn=None, names: dict | None = None, foreign_fetch=None, now_utc: dt.datetime | None = None) -> dict[str, dict]:
     """
     {тикър: {name, price: price_facts + range_facts, earnings: {next, days}}} — цените с ЕДНО теглене (тикърите + SPY, 1 година, без днешния частичен бар), следващият отчет
     (enrich.earnings_info — същата логика като картите) по тикър. Провал за тикър → празните полета само за него; провал на тегленето → без цени.
@@ -337,17 +556,29 @@ def facts(tickers: list[str], download=None, earnings_fn=None, names: dict | Non
     out = {t: {"name": names.get(t), "price": {}, "earnings": {}} for t in tickers}
     if not tickers:
         return out
+    # 17.12.2026 (watch-1712): чуждите — отделно (своите бари и метаданни, местният ден; NY cut_today би махнал днешното затваряне в Токио — датата му е днешната)
+    us = [t for t in tickers if not foreign_info(t)]
+    for t in tickers:
+        info = foreign_info(t)
+        if not info:
+            continue
+        try:
+            bars, meta = (foreign_fetch or fetch_foreign)(t)
+            out[t]["price"] = foreign_facts(t, bars, meta, info, now_utc)
+        except Exception as e:
+            print(f"[watch] {t} цени (чужда борса): {type(e).__name__}: {e}")
     try:
-        dl = download or (lambda ts: yf.download(ts, period="1y", auto_adjust=False, group_by="ticker", progress=False, threads=True))
-        df = _sessions.cut_today(dl(list(tickers) + ["SPY"]))
-        spy = df["SPY"]["Close"] if "SPY" in df.columns.get_level_values(0) else None
-        for t in tickers:
-            try:
-                out[t]["price"] = price_facts(df[t]["Close"], spy)
-                if out[t]["price"] and "High" in df[t] and "Low" in df[t]:
-                    out[t]["price"].update(range_facts(df[t]["High"], df[t]["Low"], df[t]["Close"]))
-            except Exception as e:
-                print(f"[watch] {t} цени: {type(e).__name__}: {e}")
+        if us:
+            dl = download or (lambda ts: yf.download(ts, period="1y", auto_adjust=False, group_by="ticker", progress=False, threads=True))
+            df = _sessions.cut_today(dl(list(us) + ["SPY"]))
+            spy = df["SPY"]["Close"] if "SPY" in df.columns.get_level_values(0) else None
+            for t in us:
+                try:
+                    out[t]["price"] = price_facts(df[t]["Close"], spy)
+                    if out[t]["price"] and "High" in df[t] and "Low" in df[t]:
+                        out[t]["price"].update(range_facts(df[t]["High"], df[t]["Low"], df[t]["Close"]))
+                except Exception as e:
+                    print(f"[watch] {t} цени: {type(e).__name__}: {e}")
     except Exception as e:
         print(f"[watch] цените не се изтеглиха: {type(e).__name__}: {e}")
     for t in tickers:
@@ -515,7 +746,7 @@ def translate_news(rows: list[dict], call=None, pool_titles: list | None = None)
     items = [n for r in rows or [] for n in r.get("news") or [] if isinstance(n, dict) and n.get("title")]
     if not items:
         return {"n": 0, "ok": 0, "skipped": []}
-    must = {id(n): sorted(company_keys(r.get("name"))) for r in rows or [] for n in r.get("news") or [] if isinstance(n, dict)}
+    must = {id(n): sorted(r.get("news_keys") or company_keys(r.get("name"))) for r in rows or [] for n in r.get("news") or [] if isinstance(n, dict)}     # 17.12.2026: и news_keys
     try:
         from src import translate
         # заглавията на Yahoo са в Title Case (224 от 246) — имената се учат от обикновените заглавия на деня (pool_titles — пулът на новините) и от тези в обикновен регистър
@@ -686,7 +917,7 @@ def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float
     транзакции“ заради Form 4 отпреди 1–5 седмици). Без "filed" (стар запис) → не е нов. "f4_new" — броят им.
     02.11.2026 (т. 4): window_hours — прозорецът на новините (main: от предишния бриф — понеделник 72 ч); без него — config.WATCH_NEWS_WINDOW_HOURS.
     """
-    tickers = tickers if tickers is not None else load_watch_list()
+    tickers = tickers if tickers is not None else load_watch_list(include_foreign=True)      # 17.12.2026 (watch-1712): секцията — и чуждите
     LAST_STATUS.clear()
     _NEWS_FAIL.clear()
     if not tickers:
@@ -698,7 +929,8 @@ def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float
         print(f"[watch] фактите не се изчислиха: {type(e).__name__}: {e}")
         fx = {}
     try:
-        insider = insider_buying.fetch_insider_transactions(tickers)
+        us = [t for t in tickers if not foreign_info(t)]                     # 17.12.2026 (watch-1712): Form 4 — само американските (чуждите нямат SEC подавания)
+        insider = insider_buying.fetch_insider_transactions(us) if us else {}
     except Exception as e:
         print(f"[watch] insider блок се провали изцяло: {e}")
         insider, insider_ok = {}, False
@@ -707,13 +939,22 @@ def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float
         _watch_names = load_watch_names() or {}
     except Exception:
         _watch_names = {}
+    _news_keys = load_news_keys()                                                   # 17.12.2026 (watch-1712): изричните ключове („Harmonic Drive“, „HIWIN“)
     rows = []
     since_day = since_day or since_day_ny(since_utc) or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=window_hours or config.WATCH_NEWS_WINDOW_HOURS)).date().isoformat()
     for tk in tickers:
         f = fx.get(tk) or {}
-        keys = company_keys(f.get("name") or _watch_names.get(tk), _other_names(tk, _watch_names))      # 17.11.2026 (т. 4); 04.12.2026 — и името от watch_list.json
+        fi = foreign_info(tk)
+        keys = set(_news_keys[tk]) if _news_keys.get(tk) else company_keys(f.get("name") or _watch_names.get(tk), _other_names(tk, _watch_names))      # 17.11.2026 (т. 4); 04.12.2026 — и името от watch_list.json
         news = _recent_news(tk, window_hours or config.WATCH_NEWS_WINDOW_HOURS, keys)
         checked = news is not None                                                     # 04.11.2026 (В1): None — новините не се провериха (не „няма новини“)
+        if fi and config.WATCH_FOREIGN_NEWS_GOOGLE:                                     # 17.12.2026 (watch-1712): чуждите — и Google News по английското име
+            yerr = _NEWS_FAIL.pop(tk, None)
+            g = _gnews_news(tk, window_hours or config.WATCH_NEWS_WINDOW_HOURS, keys)
+            news = merge_news(news, g)
+            if g is None or not checked:
+                checked = False
+                _NEWS_FAIL[tk] = "; ".join(x for x in (f"Yahoo: {yerr}" if yerr else None, _NEWS_FAIL.get(tk)) if x) or "неизвестна причина"
         news = news or []
         news = news + pool_news(tk, keys, pool, have=news)                            # 04.12.2026 (А1г): и пазарният пул (Reuters, CNBC, AP, FT)
         news, news_old = split_news(news, since_utc)                                  # 04.12.2026 (Б5): ново — след часа на предишния бриф
@@ -728,6 +969,8 @@ def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float
         rows.append({
             "ticker": tk,
             "name": f.get("name"),
+            **({"foreign": {k: fi.get(k) for k in ("place", "currency")}} if fi else {}),     # 17.12.2026 (watch-1712): чужда борса — само наблюдение
+            **({"news_keys": sorted(keys)} if _news_keys.get(tk) else {}),
             "facts": {k: f.get(k) or {} for k in ("price", "earnings")},                 # 03.11.2026: без short interest (без .info)
             "news": news,
             "news_checked": checked, **({} if checked else {"news_error": _NEWS_FAIL.get(tk) or "неизвестна причина"}),     # 04.11.2026 (В1)

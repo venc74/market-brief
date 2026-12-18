@@ -327,6 +327,9 @@ def also_text(n: dict | None) -> str | None:
 
 
 env.globals["also_text"] = also_text
+from src import watch_monitor as _watch_monitor                       # 17.12.2026 (watch-1712): чуждите в наблюдаваните — валутата и сесията
+env.globals["money_local"] = _watch_monitor.money_local
+env.globals["watch_session_label"] = _watch_monitor.session_label
 from src import econ_actuals as _econ_actuals                            # 04.12.2026 (Б8): числата на данните в карето в 15:05
 env.globals["econ_today_line"] = _econ_actuals.line
 env.globals["econ_upcoming_line"] = _econ_actuals.upcoming_line

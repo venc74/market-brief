@@ -1,0 +1,33 @@
+{
+ "_note": "РЕАЛНО — пробата на 17.12.2026 след затварянето в Токио и Тайван (yfinance 1.7.0: yf.download(period='1y', auto_adjust=False) и Ticker.history(period='5d'), get_history_metadata(), fast_info), преписано от изхода ѝ: последният дневен бар (17.12) е с Close = NaN, а метаданните дават часа на края на сесията (regularMarketTime) и последната цена (тук — fast_info.lastPrice, който yfinance взема от regularMarketPrice на графиката). На 18.12 Yahoo вече дава Close за 17.12 = 5977.0 и 320.5 (tests/fixtures/watch_foreign_intraday_2026-12-18.json) — същите числа.",
+ "6324.T": {
+  "bar": [
+   "2026-12-17",
+   5559.0,
+   5980.0,
+   5410.0,
+   null,
+   5552700
+  ],
+  "meta": {
+   "regularMarketPrice": 5977.0,
+   "regularMarketTime": "2026-12-17T15:30:00+09:00",
+   "currency": "JPY"
+  }
+ },
+ "2049.TW": {
+  "bar": [
+   "2026-12-17",
+   299.0,
+   320.5,
+   299.0,
+   null,
+   6319156
+  ],
+  "meta": {
+   "regularMarketPrice": 320.5,
+   "regularMarketTime": "2026-12-17T13:30:14+08:00",
+   "currency": "TWD"
+  }
+ }
+}

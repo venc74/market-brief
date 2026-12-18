@@ -972,6 +972,18 @@ ENABLE_WATCH_AI = int(os.getenv("ENABLE_WATCH_AI", 0))
 # 17.11.2026 (пакет 1, т. 10): под толкова собствени бара (≈ 1 година; 1y от Yahoo дава ~250) — „на борсата от ДД.ММ“ вместо 52-седм. показатели. Реално: HONA — 109 бара от 15.06.2026,
 # а редът казваше „−45.1% от 52-седм. връх“ (върхът — от първите дни на търговия)
 WATCH_52W_MIN_BARS = int(os.getenv("WATCH_52W_MIN_BARS", 240))
+# 17.12.2026 (пакет watch-1712): чужди акции в наблюдаваните — разпознават се по суфикса на Yahoo. САМО наблюдение: без RS спрямо SPY, без премаркет, Form 4, 8-K / EDGAR,
+# Nasdaq календар и сплитове (watch_monitor.load_watch_list() по подразбиране ги изключва — тези стъпки не ги виждат). Цената и промяната — във валутата на борсата, денят на
+# сесията — местният. "close" — краят на редовната сесия (местно време): днешният бар се брои за затваряне, когато последната цена на Yahoo (regularMarketTime) е ≥ края;
+# иначе редът показва последната завършена сесия и казва защо (Yahoo дава Токио и Тайван със закъснение — измерено 18.12: ~15 и ~20 мин.).
+WATCH_FOREIGN_EXCHANGES = {
+    ".T":  {"place": "Токио", "currency": "JPY", "tz": "Asia/Tokyo", "close": "15:30"},
+    ".TW": {"place": "Тайван", "currency": "TWD", "tz": "Asia/Taipei", "close": "13:30"},
+}
+WATCH_FOREIGN_PERIOD = os.getenv("WATCH_FOREIGN_PERIOD", "2y")      # историята на чуждите (52 седмици — по ДАТИ: в Токио / Тайван годината е ~240–245 сесии, не 252)
+# Новините на чуждите — и Google News по английското име (news_keys в data/watch_list.json): RSS на Yahoo по тикъра за 2049.TW е празен (0 записа на 17.12).
+WATCH_FOREIGN_NEWS_GOOGLE = int(os.getenv("WATCH_FOREIGN_NEWS_GOOGLE", 1))
+WATCH_FOREIGN_NEWS_URL = os.getenv("WATCH_FOREIGN_NEWS_URL", "https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en")
 # 04.11.2026 (четвърти преглед): NEWS_ENABLE_NITTER / NITTER_HANDLES / NITTER_INSTANCES — махнати заедно с news_aggregator._fetch_nitter (изключени от 2026-09).
 # Fallback: ако RSS върне нищо, scrape-ваме заглавия директно от тези страници (BeautifulSoup)
 NEWS_SCRAPE_FALLBACK = {
