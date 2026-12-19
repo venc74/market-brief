@@ -135,4 +135,26 @@ _, p6, _ = page(robotics=hit, watch=[{"ticker": t, "news": []}])
 assert "Роботика: нищо ново" in p6, "ръчно наблюдаваният не се дублира"
 assert recompute.KEEP_STEPS["robotics"] == "robotics" and "robotics" not in recompute.KEEP_KEYS, "в 15:05 новините са сутрешните, движението се смята наново"
 print("  ✓ блокът: разгърнат само когато има нещо; иначе един ред; паднали новини ≠ „нищо ново“; белегът е на картата")
+
+# 9. карето в 15:05 (РЕАЛНО: 5-мин. бари от 25 и 27.11.2026 за кошницата и SPY, Yahoo)
+import pandas as pd
+from src import preopen
+PM = json.loads(rd("robotics_premarket_2026-11-27.json"))["bars"]
+fr = {t: pd.DataFrame({"Close": [x[1] for x in v], "Volume": [x[2] for x in v]}, index=pd.DatetimeIndex([x[0] for x in v])) for t, v in PM.items() if v}
+rb._save(rb.BASKET_NAME, B)
+asked = []
+with contextlib.redirect_stdout(io.StringIO()):
+    res = preopen.run(dt.datetime(2026, 11, 27, 14, 5, tzinfo=dt.timezone.utc), brief={}, universe=["CGNX"], fetch5=lambda ts: {t: fr[t] for t in ts if t in fr}, industry={},
+                      fetch_add=lambda ts: (asked.extend(ts), {t: fr[t] for t in ts if t in fr})[1])
+rm = res["robotics_move"]
+assert {"SERV", "TER", "SPY"} <= set(asked) and "CGNX" not in asked and len(asked) == len(set(asked)), "извън универса — отделно, всеки веднъж"
+assert rm["text"].startswith("Движение на деня: Роботика — ") and "в премаркета" in rm["text"] and rm["sign"] == 1, rm
+_, p7, _ = page(robotics=quiet, preopen=res)
+assert "Тема: Роботика" in p7 and "Движение: Роботика — " in p7
+print(f"  ✓ 15:05: {rm['text'][:120]}…")
+
+# 10. име, което идва само през Tesla / Nvidia, не е на темата (РЕАЛНИ заглавия)
+from src import news_aggregator as na
+mt = na.priority_matchers([{"ticker": "SPCX", "name": "SpaceX"}, {"ticker": "AMD", "name": "Advanced Micro Devices"}])
+assert rb.names_in("Musk touts Tesla’s robot future while skirting SpaceX deal talk", mt) == {} and rb.names_in("AMD Acquires Robotec.ai to Advance Physical AI and Robotics Simulation", mt) == {"$AMD": "AMD"}
 print("\n✅ test_robotics: всичко мина")

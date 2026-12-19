@@ -330,6 +330,7 @@ def split_repeats(found: list[dict], shown: list[dict], today: str) -> tuple[lis
 
 _NAME = re.compile(r"\b((?:[A-Z][A-Za-z0-9&.]*\s){1,2}(?:Robotics|Robotix|Automation|Dynamics))\b")
 _EXCH = re.compile(r"\((NASDAQ|Nasdaq|NYSE(?: American)?|NYSEAMERICAN|AMEX|TSXV?|TSX-V|CVE|LSE|LON|HKG|KOSDAQ|ASX|FRA)\s*:\s*([A-Z0-9]{1,6})\)")
+_VIA_EXCLUDED = re.compile(r"(?i)\b(?:tesla|tsla|nvidia|nvda|musk)\b")
 _US_EXCH = re.compile(r"(?i)nasdaq|nyse|amex")
 
 
@@ -344,8 +345,9 @@ def names_in(title: str, matchers: list | None = None) -> dict[str, str | None]:
         if len(ws) > 1:
             tail = re.match(r"\s*(?:(?:Ecosystem|Holdings?|Inc\.?|Corp\.?|Ltd\.?),?\s*){0,3}" + _EXCH.pattern, title[m.end():])
             out[" ".join(ws)] = (tail.group(2) if _US_EXCH.match(tail.group(1)) else f"{tail.group(1)}:{tail.group(2)}") if tail else None     # „TSXV:PNG“ — извън САЩ
-    for t in na.priority_hits(title or "", matchers or []):
-        out[f"${t}"] = t
+    if not _VIA_EXCLUDED.search(title or ""):                                             # „Musk touts Tesla's robot future while skirting SpaceX deal“ — историята е на Tesla, не на SpaceX
+        for t in na.priority_hits(title or "", matchers or []):
+            out[f"${t}"] = t
     return out
 
 
