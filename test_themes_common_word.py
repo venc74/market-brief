@@ -19,4 +19,19 @@ assert keys[0] == "Putin–Ukraine–Burnham" and "Xi–G20–China–Trump" in 
 assert not any("thriller" in t["headline"] for t in th)
 # правилото е само за единичната тема — „Fed“ / „Nvidia“ остават (не се срещат с малка буква)
 assert "Nvidia" in keys
+
+# 19.12.2026 (пакет 19.12, В2) — РЕАЛНО: tests/fixtures/themes_pool_2026-12-18_1505.json (карето в 15:05 на 18.12). „Department“ (Justice / State / Labor Department — 4 несвързани заглавия)
+# беше отделна тема, а едно от четирите („US Justice Department sought to question Lutnick lieutenant over role in Nvidia chip smuggling probe“) — от историята Lutnick – Nvidia.
+P18 = json.loads((ROOT / "tests" / "fixtures" / "themes_pool_2026-12-18_1505.json").read_text(encoding="utf-8"))["raw"]
+t18 = tt.themes(P18, max_n=config.THEME_MAX + config.THEME_MORE_MAX)
+k18 = [t["key"] for t in t18]
+print("  теми (18.12, 15:05):", " · ".join(k18))
+assert "Department" not in k18 and k18[:3] == ["Epstein–Trump–Congress", "Burnham–House of Lords", "Lutnick–Nvidia–Senate"], k18
+doj = [t["key"] for t in t18 if any("Justice Department sought to question Lutnick" in i["title"] for i in t["items"])]
+assert doj == ["Lutnick–Nvidia–Senate"], doj                                                     # едно заглавие — една тема
+assert not any(set(t["names"]) <= tt._EMPTY | tt._PLACES for t in th + t18)                     # никоя тема не е само от празни думи / места
+# СИНТЕТИЧНО: две празни думи заедно („Court–Supreme“) — не; с име — да
+syn = [["Reuters Business", None, "Supreme Court rejects appeal on tariffs"], ["CNBC", None, "Why the Supreme Court matters for retailers"], ["AP Business", None, "Lawyers head to Supreme Court over housing"]]
+assert tt.themes(syn, max_n=5) == []
+assert tt.themes([[s, d, t + " as Lutnick watches"] for s, d, t in syn], max_n=5)[0]["names"].count("LUTNICK") == 1
 print("ВСИЧКО МИНА")

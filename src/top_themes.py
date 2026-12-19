@@ -34,7 +34,12 @@ _PLACES = {"CHINA", "INDIA", "JAPAN", "RUSSIA", "UKRAINE", "IRAN", "ISRAEL", "GA
            "EUROPEAN", "ASIA", "ASIAN", "ASIA-PACIFIC", "AFRICA", "CANADA", "MEXICO", "BRAZIL", "KOREA", "SOUTH", "NORTH", "TAIWAN", "AUSTRALIA", "BANGLADESH", "PAKISTAN",
            "TURKEY", "SAUDI", "ARABIA", "GULF", "MIDDLE", "EAST", "WEST", "WASHINGTON", "BEIJING", "MOSCOW", "LONDON", "TOKYO", "PARIS", "BERLIN", "AMERICA", "AMERICAN",
            "CHINESE", "RUSSIAN", "JAPANESE", "INDIAN", "KOREAN", "VENEZUELA", "ARGENTINA", "INDONESIA", "VIETNAM", "SWITZERLAND", "SWISS", "NETHERLANDS", "POLAND", "SWEDEN",
-           "NORWAY", "DENMARK", "IRELAND", "SCOTLAND", "SCOTCH", "APEC", "G7", "G20", "NATO", "UN"}
+           "NORWAY", "DENMARK", "IRELAND", "SCOTLAND", "SCOTCH", "APEC", "G7", "G20", "NATO", "UN",
+           "AUSTRALIAN", "YORK", "TEXAS", "FLORIDA", "CALIFORNIA"}                # 19.12.2026 (пакет 19.12, В2): „Texas“ (TSMC, Texas Tech, Венецуела), „York“ (New York)
+# 19.12.2026 (пакет 19.12, В2): празни думи — институция / дума от съставно име, сама (или две такива заедно) не е тема, независимо дали я има в пула с малка буква (правилото от 17.12
+# пропускаше „Department“ на 18.12 — Justice, State и Labor Department, 4 несвързани заглавия; едното беше от историята Lutnick – Nvidia и я цепеше на две; „House“ 10.12 и 11.12).
+_EMPTY = {"DEPARTMENT", "DEPARTMENTS", "MINISTRY", "COMMITTEE", "COMMISSION", "AGENCY", "OFFICE", "BUREAU", "AUTHORITY", "COUNCIL", "JUSTICE", "LABOR", "HOUSE", "WHITE", "CITY", "MAN", "WOMAN",
+          "COURT", "SUPREME", "TIMES", "ST", "CHRISTMAS", "MICHAEL"}
 
 
 def _known() -> set[str]:
@@ -153,10 +158,12 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
     for i, ts in enumerate(toks):
         lst = sorted(ts)
         for t in lst:
-            if freq[t] / n <= config.THEME_SINGLE_MAX_SHARE and t not in _PLACES and t not in lower:
+            if freq[t] / n <= config.THEME_SINGLE_MAX_SHARE and t not in _PLACES and t not in _EMPTY and t not in lower:
                 cand.setdefault((t,), set()).add(i)
         for a in range(len(lst)):
             for b in range(a + 1, len(lst)):
+                if {lst[a], lst[b]} <= _EMPTY | _PLACES and {lst[a], lst[b]} & _EMPTY:      # 19.12.2026 (В2): „Court–Supreme“, „York–Times“, „Department–US“ — без собствено име
+                    continue
                 cand.setdefault((lst[a], lst[b]), set()).add(i)
     qual = []
     for key, idx in cand.items():
