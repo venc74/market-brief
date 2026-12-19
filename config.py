@@ -916,6 +916,50 @@ GROUP_MOVE_DAY_MIN_PCT = float(os.getenv("GROUP_MOVE_DAY_MIN_PCT", 8.0))
 GROUP_MOVE_DAY_MIN_SHARE = float(os.getenv("GROUP_MOVE_DAY_MIN_SHARE", 0.4))  # ≥ 40% от имената на групата с данни
 GROUP_MOVE_MAX = int(os.getenv("GROUP_MOVE_MAX", 3))                           # най-много групи в реда
 GROUP_MOVE_HEADLINES = int(os.getenv("GROUP_MOVE_HEADLINES", 4))               # заглавия от пазарния пул под реда
+
+# ──────────────────────────────────────────────────────────────────────────
+# 19.12.2026 (пакет 19.12, Д): ТЕМА „РОБОТИКА“ (src/robotics.py) — без AI. Праговете — измерени на 19.12 върху 30 дни заглавия (Google News) и 1 г. дневни цени на кошницата.
+# ──────────────────────────────────────────────────────────────────────────
+ENABLE_ROBOTICS = int(os.getenv("ENABLE_ROBOTICS", 1))
+ROBOTICS_FUNDS = {"KOID": "https://kraneshares.com/csv/{mdy}_koid_holdings.csv",                    # KraneShares — csv всеки ден
+                  "BOTZ": "https://assets.globalxetfs.com/funds/holdings/botz_full-holdings_{ymd}.csv",     # Global X — csv всеки ден
+                  "ROBO": "https://www.roboglobaletfs.com/robo"}                                     # ROBO Global — таблицата на страницата, всеки ден
+ROBOTICS_FUND_MIN_ROWS = 20                                              # под толкова реда съставът не е пълен — остава старият
+ROBOTICS_EXCLUDE = ("NVDA", "TSLA")                                      # решено: вън от кошницата
+ROBOTICS_EXCLUDE_NAMES = {"NVIDIA", "TESLA"}
+# Речникът на темата (цели думи, без значение главна / малка; множественото число — само). Вън нарочно: drone, robotaxi, autonomous vehicle — други теми.
+ROBOTICS_WORDS = ["humanoid", "robot", "robotic", "robotics", "cobot", "collaborative robot", "quadruped", "exoskeleton", "physical ai", "embodied ai",
+                  "actuator", "reducer", "harmonic drive", "strain wave gear", "ball screw", "linear guide", "linear motion", "servo", "servomotor", "motion control",
+                  "gripper", "end effector", "dexterous hand", "torque sensor", "tactile sensor", "lidar", "machine vision", "bin picking", "palletizing",
+                  "warehouse automation", "factory automation", "industrial automation", "autonomous mobile robot", "automated guided vehicle",
+                  "surgical robot", "robotic surgery", "robot assisted surgery", "teleoperation"]
+ROBOTICS_WORDS_EXACT = ["AMR", "AGV"]                                    # само с главни букви
+ROBOTICS_NOT = [r"black friday", r"cyber monday", r"christmas (?:deal|sale|gift)", r"robot(?:ic)? (?:vacuum|vac|mop|lawn ?mower|mower)", r"\bvacuums?\b", r"\bmowers?\b", r"lowest price",
+                r"\bcoupon\b", r"% off\b", r"\btoys?\b", r"mr\.? robot\b", r"i,? robot\b", r"stock price (?:forecast|today|prediction)", r"price prediction", r"insider transactions",
+                # страниците с котировка / профил (не новини) — по 30 дни реални заглавия: „… (ARBE) Stock Price, News & Analysis“, „… Stock Analysis Report | Financials“, „FF EAI Robotics Ecosystem Inc.“
+                r"stock price(?: and|,) (?:news|holdings|trades|quote|data)", r"stock analysis report", r"analyst forecasts$", r"stock forecast (?:&|and) analyst", r"short interest (?:&|and) short float",
+                r"^[\w .&-]{3,45}\b(?:inc|corp|ltd)\.?$"]
+ROBOTICS_QUERY = ("(humanoid OR robotics OR robot OR cobot) (stock OR shares OR orders OR contract OR raises OR acquires OR IPO OR deal OR recall OR ban OR layoffs)")
+ROBOTICS_FEEDS = {"The Robot Report": "https://www.therobotreport.com/feed/", "TechCrunch Robotics": "https://techcrunch.com/category/robotics/feed/",
+                  "Robotics & Automation News": "https://roboticsandautomationnews.com/feed/"}
+ROBOTICS_STORY_PUBLISHERS = int(os.getenv("ROBOTICS_STORY_PUBLISHERS", 5))   # издатели за едно име, за да е „тема в новините“
+ROBOTICS_STORY_MAX = int(os.getenv("ROBOTICS_STORY_MAX", 2))
+ROBOTICS_STORY_STOP = {"CEO", "IPO", "ETF", "NASDAQ", "NYSE", "YAHOO", "FINANCE", "CES", "SERIES", "INC", "CORP", "LTD", "STOCKS", "MUSK", "ELON", "OPTIMUS", "USA", "ASIA", "SERIE", "MILLION", "BILLION", "ORDERS",
+                       "SEED", "SHARES", "DEAL", "PRICE", "TARGET", "INVESTORS", "MARKET", "Q1", "Q2", "Q3", "Q4"}
+# Ново име: ≥ 5 заглавия за 14 дни, от ≥ 4 издателя, в ≥ 3 различни дни, извън кошницата; влиза в нея и излиза след 45 дни без повторение
+ROBOTICS_NAME_MIN = int(os.getenv("ROBOTICS_NAME_MIN", 5))
+ROBOTICS_NAME_DAYS = int(os.getenv("ROBOTICS_NAME_DAYS", 14))
+ROBOTICS_NAME_PUBLISHERS = int(os.getenv("ROBOTICS_NAME_PUBLISHERS", 4))
+ROBOTICS_NAME_MIN_DAYS = int(os.getenv("ROBOTICS_NAME_MIN_DAYS", 3))
+ROBOTICS_NAME_MIN_DAYS_UNIVERSE = int(os.getenv("ROBOTICS_NAME_MIN_DAYS_UNIVERSE", 5))   # дружество от универса без „Robotics“ в името (AMD, T-Mobile, SpaceX: една сделка за 3 дни ≠ тема)
+ROBOTICS_NAME_KEEP_DAYS = int(os.getenv("ROBOTICS_NAME_KEEP_DAYS", 45))
+ROBOTICS_NAME_STOP = {"AI", "US", "U.S", "THE", "A", "CHINA", "CHINESE", "PHYSICAL", "HUMANOID", "WHY", "HOW", "TOP", "BEST", "NEW", "GLOBAL", "SURGICAL", "INDUSTRIAL", "EUROPEAN", "EUROPE",
+                      "INDIA", "KOREA", "KOREAN", "JAPAN", "WAREHOUSE", "MEDICAL", "SMART", "MOBILE", "ADVANCED", "FACTORY", "GENERAL", "SERVICE", "NEXT", "HOME", "SPACE", "DEFENSE", "AND", "OF",
+                      "AGRICULTURAL", "AUTONOMOUS", "IN", "FOR", "WITH", "ON", "TO", "SOFT", "LOGISTICS", "PROCESS", "IS", "RAISES", "ACQUIRES", "BUYS", "LAB", "BUILDING", "MARINE", "&"}
+# Груповото движение на кошницата (59 тикъра в САЩ на 18.12.2026): предишната сесия — ≥ 20% от имената на ≥ 5% (22 от 250 сесии; прагът 8% / 40% на GICS групите — 0 от 250);
+# премаркетът — същите 5 имена / 5% (3 от 33 сесии)
+ROBOTICS_MOVE_DAY_MIN_PCT = float(os.getenv("ROBOTICS_MOVE_DAY_MIN_PCT", 5.0))
+ROBOTICS_MOVE_DAY_MIN_SHARE = float(os.getenv("ROBOTICS_MOVE_DAY_MIN_SHARE", 0.20))
 # 02.11.2026 (поправки след брифа, т. 4): прозорците на новините (главните, наблюдаваните, крипто) започват от ПРЕДИШНИЯ бриф — часът на брифа в деня на последната
 # NYSE сесия (sessions.news_window_start): понеделник 72 ч, след празник 48 ч, иначе 24 ч; крипто — не по-малко от CRYPTO_NEWS_HOURS. До 02.11 — фиксирани 24 / 24 / 30 ч.
 BRIEF_TIME_BERLIN = os.getenv("BRIEF_TIME_BERLIN", "07:30")         # часът на брифа (cron-job.org, Europe/Berlin) — началото на прозореца е този час в деня на последната сесия

@@ -1,0 +1,456 @@
+"""
+19.12.2026 (пакет 19.12, Д): ТЕМА „РОБОТИКА“ — динамична, само от кода (без AI). От темата към тикърите:
+
+  • кошница (Д1) — съдържанието на тематичните ETF-и KOID (KraneShares, csv), BOTZ (Global X, csv) и ROBO (ROBO Global, таблицата на страницата), опреснявано
+    месечно, + имената, които се появяват повтарящо в новините. NVDA и TSLA — вън (config.ROBOTICS_EXCLUDE). data/robotics_basket.json — с дата по фонд.
+  • новини (Д2) — заглавията с дума от речника (config.ROBOTICS_WORDS) от Google News (по дни), три специализирани фийда и нашия пазарен пул; тема = ≥ N издателя за
+    едно и също собствено име. По тон не се филтрира: отменени поръчки, забрани и провалени пилоти влизат като всички други.
+  • цени (Д3) — груповото движение на кошницата (само търгуваните в САЩ — чуждите борси са с друг ден); праговете — за нейния размер.
+  • нови имена (Д4) — ≥ N заглавия за X дни от ≥ K издателя в ≥ M различни дни, извън кошницата → „ново име в темата“ и влиза в нея.
+  • белег (Д5) и блокът (Д6) — render.robotics_ctx: разгърнат само когато има нещо; иначе „Роботика: нищо ново“.
+
+Всичко е graceful: паднал фонд → старият му състав с датата; паднали новини → „новините не се изтеглиха (…)“, никога тихо „нищо ново“.
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import io
+import json
+import re
+import sys, pathlib
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import quote_plus
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
+import config
+
+BASKET_NAME = "robotics_basket.json"
+NEWS_NAME = "robotics_news.json"
+_UA = {"User-Agent": "market-brief/1.0"}
+_US = re.compile(r"[A-Z]{1,5}(?:/[A-Z])?")
+_CORP = {"CO", "LTD", "LIMITED", "CORP", "CORPORATION", "INC", "INCORPORATED", "PLC", "AG", "SE", "NV", "AB", "SA", "ASA", "OYJ", "SPA", "HOLDINGS", "HOLDING", "HOLDPLC", "GROUP", "THE",
+         "COMPANY", "CLASS", "CL", "REG", "SHS", "SPS", "ADR", "A", "B", "C", "H", "US", "AND"}
+
+
+# ── кошницата (Д0 / Д1) ─────────────────────────────────────────────────────
+
+def name_key(name: str | None) -> str:
+    """Ключ на дружеството между фондовете: първите две смислени думи („HARMONIC DRIVE SYSTEMS INC“ / „Harmonic Drive Systems Inc.“ → HARMONIC DRIVE). Чиста функция."""
+    ws = [w for w in re.sub(r"[^A-Z0-9 ]", " ", re.sub(r"\(.*?\)|['’.]", "", str(name or "").upper())).split() if w not in _CORP]
+    return " ".join(ws[:2])
+
+
+def nice_name(name: str | None) -> str:
+    """Името от файла на фонда за показване: без правната форма, с главни първи букви („REGAL REXNORD CORP“ → „Regal Rexnord“). Чиста функция."""
+    s = re.sub(r"(?i)\s*-\s*(?:SPON.*|CLASS \w|CL \w|SPS ADR|ADR|REG|[A-H](?: SHS)?)$", "", re.sub(r"\s+", " ", re.sub(r"\(.*?\)", " ", str(name or ""))).strip(" ."))
+    ws = s.split(" ")
+    while len(ws) > 1 and re.sub(r"[^A-Z]", "", re.sub(r"-.*$", "", ws[-1].upper())) in _CORP | {""}:
+        ws.pop()
+    return " ".join(w if len(w) <= 3 and w.isupper() else w.capitalize() if w.isupper() else w for w in ws).rstrip(",.")
+
+
+def _row(sym: str, name: str, weight, us_known: set | None, isin: str = "") -> dict | None:
+    """Ред на фонда → {"name", "ticker" (в САЩ) | "local"}; пари / валута → None. Символ с борса („6954 JP“) е чужд; без борса — американски само ако е познат (KOID дава „IFX“, „LYC“ голи)."""
+    sym, name = str(sym or "").strip(), str(name or "").strip()
+    if not sym or not name or re.match(r"(?i)cash\b", sym) or re.search(r"(?i)^cash\b", name):
+        return None
+    base = re.sub(r"\s+(?:US|UW|UN|UQ)$", "", sym)
+    us = bool(_US.fullmatch(base)) and (base.replace("/", "-") in us_known if us_known else isin[:2] in ("", "US"))
+    try:
+        w = float(str(weight).rstrip("%") or 0)
+    except ValueError:
+        w = None
+    return {"name": name, "weight": w, **({"ticker": base.replace("/", "-")} if us else {"local": sym})}
+
+
+def parse_koid(text: str, us_known: set | None = None) -> tuple[str, list[dict]]:
+    """KraneShares csv: ред 1 — „As of 2026-12-18“, ред 2 — заглавия. → (дата, редове). Чиста функция."""
+    rows = list(csv.reader(io.StringIO(text)))
+    asof = re.search(r"As of (\d{4}-\d\d-\d\d)", ",".join(rows[0])).group(1)
+    h = {k.strip(): i for i, k in enumerate(rows[1])}
+    out = [_row(r[h["Ticker"]], r[h["Company Name"]], r[h["% of Net Assets"]], us_known, r[h["Identifier"]]) for r in rows[2:] if len(r) >= len(h)]
+    return asof, [x for x in out if x]
+
+
+def parse_botz(text: str, us_known: set | None = None) -> tuple[str, list[dict]]:
+    """Global X csv: ред 2 — „Fund Holdings Data as of 12/18/2026“, ред 3 — заглавия. Чиста функция."""
+    rows = list(csv.reader(io.StringIO(text)))
+    m = re.search(r"as of (\d\d)/(\d\d)/(\d{4})", ",".join(rows[1]))
+    h = {k.strip(): i for i, k in enumerate(rows[2])}
+    out = [_row(r[h["Ticker"]], r[h["Name"]], r[h["% of Net Assets"]], None) for r in rows[3:] if len(r) >= len(h)]
+    return f"{m[3]}-{m[1]}-{m[2]}", [x for x in out if x]
+
+
+def parse_robo(html: str, us_known: set | None = None) -> tuple[str, list[dict]]:
+    """Страницата на ROBO Global: таблицата е в данните на страницата (__NUXT_DATA__ — списък, в който полетата са номера на други елементи). Чиста функция."""
+    m = re.search(r"HOLDINGS AS OF (\d\d)/(\d\d)/(\d{4})", html)
+    a = json.loads(re.search(r'<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)</script>', html, re.S).group(1))
+    v = lambda i: a[i] if isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(a) else i
+    out = []
+    for x in a:
+        if isinstance(x, dict) and {"ticker", "description", "percent_of_nav"} <= set(x):
+            t, n, w = v(x["ticker"]), v(x["description"]), v(x["percent_of_nav"])
+            if isinstance(t, str) and isinstance(n, str) and "{" not in t + n:
+                out.append(_row(t, n, w, None))
+    return f"{m[3]}-{m[1]}-{m[2]}", [x for x in out if x]
+
+
+PARSERS = {"KOID": parse_koid, "BOTZ": parse_botz, "ROBO": parse_robo}
+
+
+def _get(url: str) -> str:
+    import requests
+    r = requests.get(url, timeout=25, headers=_UA)
+    if r.status_code != 200:
+        raise RuntimeError(f"HTTP {r.status_code}")
+    return r.content.decode("utf-8", "replace")
+
+
+def fetch_fund(fund: str, today: dt.date, us_known: set | None = None, get=None) -> dict:
+    """Съставът на фонда: {"as_of", "rows"}; файловете с дата в адреса — последният наличен до 6 дни назад. Провал → {"error"}."""
+    get, err = get or _get, "няма файл за последните дни"
+    url = config.ROBOTICS_FUNDS[fund]
+    days = [today - dt.timedelta(days=i) for i in range(7)] if "{" in url else [today]
+    for d in [x for x in days if x.weekday() < 5 or len(days) == 1]:
+        try:
+            asof, rows = PARSERS[fund](get(url.format(mdy=d.strftime("%m_%d_%Y"), ymd=d.strftime("%Y%m%d"))), us_known)
+            if len(rows) >= config.ROBOTICS_FUND_MIN_ROWS:
+                return {"as_of": asof, "rows": rows}
+            err = f"само {len(rows)} реда"
+        except Exception as e:
+            err = str(e) if str(e).startswith("HTTP") else type(e).__name__
+    return {"error": err}
+
+
+def _load(name: str) -> dict:
+    p = config.DATA_DIR / name
+    try:
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    except Exception as e:
+        print(f"[robotics] {name}: {type(e).__name__}: {e}")
+        return {}
+
+
+def _save(name: str, obj: dict) -> None:
+    config.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    (config.DATA_DIR / name).write_text(json.dumps(obj, ensure_ascii=False, indent=0), encoding="utf-8")
+
+
+def refresh_funds(basket: dict, today: dt.date, us_known: set | None = None, fetch=None) -> dict:
+    """Месечното опресняване: фонд, теглен този месец, не се тегли пак; паднал — старият му състав остава с датата и грешката. Мутира и връща basket."""
+    funds, month = basket.setdefault("funds", {}), today.isoformat()[:7]
+    for f in config.ROBOTICS_FUNDS:
+        old = funds.get(f) or {}
+        if old.get("rows") and str(old.get("fetched"))[:7] == month:
+            continue
+        r = (fetch or fetch_fund)(f, today, us_known)
+        if r.get("rows"):
+            funds[f] = {"as_of": r["as_of"], "fetched": today.isoformat(), "rows": r["rows"]}
+            basket["updated"] = today.isoformat()
+        else:
+            funds[f] = {**old, "error": r.get("error") or "празен отговор", "error_on": today.isoformat()}
+    return basket
+
+
+def members(basket: dict | None, names: dict | None = None) -> list[dict]:
+    """Кошницата, слята по дружество: [{"name", "ticker" | "local", "src": ["KOID", …, "новини"]}] — без NVDA / TSLA. names — {тикър: име} за показване. Чиста функция."""
+    out: dict[str, dict] = {}
+    by_t: dict[str, str] = {}
+    for f, d in ((basket or {}).get("funds") or {}).items():
+        for r in d.get("rows") or []:
+            t = r.get("ticker")
+            if t in config.ROBOTICS_EXCLUDE or name_key(r["name"]) in config.ROBOTICS_EXCLUDE_NAMES:
+                continue
+            k = by_t.get(t) if t else None
+            k = k or name_key(r["name"])
+            m = out.setdefault(k, {"name": (names or {}).get(t) or nice_name(r["name"]), "src": []})
+            if t:
+                by_t[t] = k
+                m["ticker"] = t
+            elif not m.get("ticker"):
+                m.setdefault("local", r.get("local"))
+            if f not in m["src"]:
+                m["src"].append(f)
+    for n, d in ((basket or {}).get("news_names") or {}).items():
+        t = d.get("ticker")
+        k = (by_t.get(t) if t else None) or name_key(n)
+        m = out.setdefault(k, {"name": n, "src": [], **({"ticker": t} if t else {})})
+        m["src"].append("новини")
+    return [m for _, m in sorted(out.items())]
+
+
+# ── новините (Д2) ───────────────────────────────────────────────────────────
+
+def _words_re():
+    ws = sorted(config.ROBOTICS_WORDS, key=len, reverse=True)
+    return re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(w).replace(r"\ ", r"[\s-]+") for w in ws) + r")s?(?![\w])", re.I), \
+        re.compile(r"\b(?:" + "|".join(config.ROBOTICS_WORDS_EXACT) + r")s?\b")
+
+
+_RX, _RX_EXACT = _words_re()
+_NOT = re.compile("|".join(config.ROBOTICS_NOT), re.I)
+_TAIL = re.compile(r"\s+[-–|]\s+[^-–|]{2,60}$")
+
+
+def is_theme(title: str | None) -> bool:
+    """Заглавие по темата: дума от речника, не разпродажба / прогноза на цена / страница с котировка. Чиста функция."""
+    from src import news_aggregator as na, watch_monitor as wm
+    t = title or ""
+    return bool((_RX.search(t) or _RX_EXACT.search(t)) and not _NOT.search(t) and not na.is_quote_page(t) and not wm.is_foreign_page(t))
+
+
+def _clean(title: str, source: str | None) -> str:
+    """Google News слага издателя накрая („… - Barron's“) — вън. Чиста функция."""
+    t = re.sub(r"\s+", " ", title or "").strip()
+    return t[:-len(f" - {source}")].strip() if source and t.endswith(f" - {source}") else t
+
+
+def fetch_google_day(day: dt.date) -> list[dict]:
+    """Заглавията на Google News за един ден (UTC) по заявката за темата → [{title, source, published, link}]. Вдига при провал."""
+    import time
+    import feedparser
+    q = f"{config.ROBOTICS_QUERY} after:{day} before:{day + dt.timedelta(days=1)}"
+    out = []
+    for e in feedparser.parse(_get(config.WATCH_FOREIGN_NEWS_URL.format(q=quote_plus(q)))).entries:
+        src = (e.get("source") or {}).get("title") or "Google News"
+        p = e.get("published_parsed")
+        out.append({"title": _clean(e.get("title"), src), "source": src, "published": time.strftime("%Y-%m-%dT%H:%MZ", p) if p else "", "link": e.get("link")})
+    return out
+
+
+def fetch_feed(name: str, url: str) -> list[dict]:
+    """Специализиран фийд (The Robot Report, …) → същите полета. Вдига при провал."""
+    import time
+    import feedparser
+    out = []
+    for e in feedparser.parse(_get(url)).entries:
+        p = e.get("published_parsed") or e.get("updated_parsed")
+        out.append({"title": _clean(e.get("title"), None), "source": name, "published": time.strftime("%Y-%m-%dT%H:%MZ", p) if p else "", "link": e.get("link")})
+    return out
+
+
+def collect(days: list[dt.date], google=None, feed=None) -> tuple[dict, list[dict], dict]:
+    """Успоредно: Google News по дни + фийдовете. → ({ден: редове}, редовете на фийдовете, {източник: грешка})."""
+    google, feed, errs = google or fetch_google_day, feed or fetch_feed, {}
+
+    def one(job):
+        kind, a = job
+        err = None
+        for _ in range(2):                                                                # втори опит: при 16 заявки една-две падат с ReadTimeout (19.12, живо пускане)
+            try:
+                return job, (google(a) if kind == "g" else feed(a, config.ROBOTICS_FEEDS[a])), None
+            except Exception as e:
+                err = str(e) if str(e).startswith("HTTP") else type(e).__name__
+        return job, None, err
+    by_day, rows = {}, []
+    with ThreadPoolExecutor(4) as ex:
+        for (kind, a), res, err in ex.map(one, [("g", d) for d in days] + [("f", n) for n in config.ROBOTICS_FEEDS]):
+            if err:
+                errs[f"Google News {a:%d.%m}" if kind == "g" else a] = err
+            elif kind == "g":
+                by_day[a.isoformat()] = res
+            else:
+                rows += res
+    return by_day, rows, errs
+
+
+def _uniq(items: list[dict]) -> list[dict]:
+    seen, out = set(), []
+    for r in items:
+        k = re.sub(r"\W+", "", (r.get("title") or "").lower())[:90]
+        if k and k not in seen:
+            seen.add(k); out.append(r)
+    return out
+
+
+def stories(items: list[dict], min_publishers: int | None = None, max_n: int | None = None) -> list[dict]:
+    """
+    Темите в новините: заглавия с едно и също собствено име (не държава, не дума от речника, не обща дума — срещана в пула и с малка буква, не NVDA / TSLA) от
+    ≥ config.ROBOTICS_STORY_PUBLISHERS издателя → [{key, headline, source, published, link, n_publishers, n_headlines, items}] — най-много издатели първи. Чиста функция.
+    """
+    from src import top_themes as tt
+    need = min_publishers or config.ROBOTICS_STORY_PUBLISHERS
+    rows = _uniq([r for r in items or [] if is_theme(r.get("title"))])
+    caps, known = tt._later_caps([r["title"] for r in rows]), tt._known()
+    lower = {w.upper() for r in rows for w in re.findall(r"\b[a-z][a-z'’-]+\b", r["title"])}
+    disp: dict = {}
+    for r in rows:
+        for m in tt._TOKEN.finditer(r["title"]):
+            disp.setdefault(tt._norm(m.group(0)), re.sub(r"['’]s$", "", m.group(0)).strip(".-'’"))
+    cand: dict = {}
+    for i, r in enumerate(rows):
+        for t in tt.tokens(r["title"], caps, known):
+            if t in tt._PLACES or t in tt._EMPTY or t in lower or t in config.ROBOTICS_STORY_STOP or t in config.ROBOTICS_EXCLUDE or _RX.fullmatch(t) or t.isdigit() or len(t) < 3:
+                continue
+            cand.setdefault(t, set()).add(i)
+    pubs = lambda idx: {tt.publisher(rows[i].get("source")).lower() for i in idx}
+    chosen: list[dict] = []
+    for t, idx in sorted(cand.items(), key=lambda x: (-len(pubs(x[1])), -len(x[1]), x[0])):
+        if len(pubs(idx)) < need:
+            continue
+        hit = next((c for c in chosen if len(idx & c["idx"]) / min(len(idx), len(c["idx"])) >= 0.5), None)
+        if hit:
+            hit["names"].append(t)
+            continue
+        chosen.append({"names": [t], "idx": idx})
+    out = []
+    for c in chosen[:max_n or config.ROBOTICS_STORY_MAX]:
+        its = [rows[i] for i in sorted(c["idx"])]
+        words = {id(r): tt._story_words(r["title"], set(c["names"])) for r in its}
+
+        def support(r):                                                                  # заглавието с най-много сходни у другите издатели
+            w = words[id(r)]
+            return len({tt.publisher(x.get("source")) for x in its if x is r or (w and len(w & words[id(x)]) / max(1, min(len(w), len(words[id(x)]))) >= 0.5)})
+        rep = sorted(its, key=lambda r: (-support(r), r.get("published") or "", r["title"]))[0]
+        out.append({"key": "–".join(disp.get(n, n) for n in c["names"][:2]), "headline": rep["title"], "source": rep.get("source"), "published": rep.get("published"), "link": rep.get("link"),
+                    "n_publishers": len(pubs(c["idx"])), "n_headlines": len(its),
+                    "items": [{k: r.get(k) for k in ("title", "source", "published")} for r in its if r is not rep][:3]})
+    return out
+
+
+# ── нови имена (Д4) ─────────────────────────────────────────────────────────
+
+_NAME = re.compile(r"\b((?:[A-Z][A-Za-z0-9&.]*\s){1,2}(?:Robotics|Robotix|Automation|Dynamics))\b")
+_EXCH = re.compile(r"\((NASDAQ|Nasdaq|NYSE(?: American)?|NYSEAMERICAN|AMEX|TSXV?|TSX-V|CVE|LSE|LON|HKG|KOSDAQ|ASX|FRA)\s*:\s*([A-Z0-9]{1,6})\)")
+_US_EXCH = re.compile(r"(?i)nasdaq|nyse|amex")
+
+
+def names_in(title: str, matchers: list | None = None) -> dict[str, str | None]:
+    """Компаниите в заглавието: „Agility Robotics“ (собствено име + Robotics / Automation / …) и дружествата от универса (matchers). → {име: тикър | None}. Чиста функция."""
+    from src import news_aggregator as na
+    out: dict = {}
+    for m in _NAME.finditer(title or ""):
+        ws = m.group(1).split()
+        while len(ws) > 1 and (ws[0].upper() in config.ROBOTICS_NAME_STOP or ws[0].endswith(".")):
+            ws = ws[1:]
+        if len(ws) > 1:
+            tail = re.match(r"\s*(?:(?:Ecosystem|Holdings?|Inc\.?|Corp\.?|Ltd\.?),?\s*){0,3}" + _EXCH.pattern, title[m.end():])
+            out[" ".join(ws)] = (tail.group(2) if _US_EXCH.match(tail.group(1)) else f"{tail.group(1)}:{tail.group(2)}") if tail else None     # „TSXV:PNG“ — извън САЩ
+    for t in na.priority_hits(title or "", matchers or []):
+        out[f"${t}"] = t
+    return out
+
+
+def day_names(rows: list[dict], matchers: list | None = None) -> dict:
+    """{име: {"p": [издатели], "n": заглавия, "t": тикър, "h": последното заглавие}} за един ден. Чиста функция."""
+    from src import top_themes as tt
+    out: dict = {}
+    for r in _uniq([r for r in rows or [] if is_theme(r.get("title"))]):
+        for n, t in names_in(r["title"], matchers).items():
+            k = next((x for x in out if x.lower() == n.lower()), n)
+            d = out.setdefault(k, {"p": [], "n": 0, "t": None, "h": r["title"]})
+            d["n"] += 1
+            d["t"] = d["t"] or t
+            p = tt.publisher(r.get("source"))
+            if p not in d["p"]:
+                d["p"].append(p)
+    return out
+
+
+def new_names(days: dict, today: dt.date, known: set[str], known_tickers: set[str]) -> list[dict]:
+    """Имената извън кошницата: ≥ N заглавия за X дни от ≥ K издателя в ≥ M различни дни (config.ROBOTICS_NAME_*). Чиста функция."""
+    lo = (today - dt.timedelta(days=config.ROBOTICS_NAME_DAYS)).isoformat()
+    agg: dict = {}
+    for d, names in sorted((days or {}).items()):
+        if not lo <= d < today.isoformat():
+            continue
+        for n, v in names.items():
+            a = agg.setdefault(n.lower(), {"name": n, "n": 0, "p": set(), "d": set(), "t": None, "h": ""})
+            a["n"] += v["n"]; a["p"] |= set(v["p"]); a["d"].add(d); a["t"] = a["t"] or v.get("t"); a["h"] = v.get("h") or a["h"]
+    out = []
+    for a in agg.values():
+        need = config.ROBOTICS_NAME_MIN_DAYS_UNIVERSE if a["name"].startswith("$") else config.ROBOTICS_NAME_MIN_DAYS
+        if a["n"] >= config.ROBOTICS_NAME_MIN and len(a["p"]) >= config.ROBOTICS_NAME_PUBLISHERS and len(a["d"]) >= need \
+                and a["t"] not in known_tickers | set(config.ROBOTICS_EXCLUDE) and name_key(a["name"]) not in known | config.ROBOTICS_EXCLUDE_NAMES:
+            out.append({"name": a["name"], "ticker": a["t"], "n": a["n"], "publishers": len(a["p"]), "days": len(a["d"]), "headline": a["h"]})
+    return sorted(out, key=lambda x: (-x["publishers"], -x["n"], x["name"]))
+
+
+# ── цените (Д3) ─────────────────────────────────────────────────────────────
+
+def move(chg: dict | None, tickers: list[str], spy: float | None, kind: str, day: str | None = None) -> dict:
+    """
+    Груповото движение на кошницата (group_moves.detect — в една посока, и абсолютно, и спрямо SPY): kind "day" — ≥ ROBOTICS_MOVE_DAY_MIN_SHARE от имената на
+    ≥ ROBOTICS_MOVE_DAY_MIN_PCT; "pm" — праговете на „Движение на деня“ за премаркета. → {"kind", "day", "n" (с цена), "of", "text" | None, "sign"}. Чиста функция.
+    """
+    from src import group_moves as gm
+    mv = {t: chg[t] for t in tickers if isinstance((chg or {}).get(t), (int, float))}
+    n, p, sh = ((config.GROUP_MOVE_PM_MIN_NAMES, config.GROUP_MOVE_PM_MIN_PCT, config.GROUP_MOVE_PM_MIN_SHARE) if kind == "pm" else
+                (config.GROUP_MOVE_DAY_MIN_NAMES, config.ROBOTICS_MOVE_DAY_MIN_PCT, config.ROBOTICS_MOVE_DAY_MIN_SHARE))
+    hit = next(iter(gm.detect(mv, {"Роботика": {"tickers": list(tickers), "kind": "theme"}}, min_names=n, min_pct=p, min_share=sh, spy=spy, max_n=1)), None)
+    rule = f"≥ {n} имена{f' и ≥ {sh:.0%} от кошницата' if sh else ''} на ≥ {p:g}% в една посока, и спрямо SPY"
+    return {"kind": kind, "day": day, "n": len(mv), "of": len(tickers), "rule": rule, "sign": hit["sign"] if hit else None, "text": gm.text(hit, kind, day) if hit else None}
+
+
+# ── сглобяването ────────────────────────────────────────────────────────────
+
+def us_tickers(basket: dict | None = None) -> list[str]:
+    """Търгуваните в САЩ от кошницата (data/robotics_basket.json) — за цените и белега; без файл → []."""
+    return [m["ticker"] for m in members(basket if basket is not None else _load(BASKET_NAME)) if m.get("ticker") and ":" not in m["ticker"]]
+
+
+def _sec_names() -> dict:
+    """Картата на SEC „име → тикър“ — само от кеша в data/ (теглена от sec_names за етикета „купувач в сделка“); без нея → {}."""
+    return _load("sec_tickers.json").get("map") or {}
+
+
+def build(today: str, since: dt.datetime, names: dict | None = None, pool: list | None = None, *, now: dt.datetime | None = None, collect_fn=None, fund_fn=None) -> dict:
+    """
+    Блокът на деня (без цените — те са отделна стъпка: move). since — началото на прозореца на новините (като на „Значими новини“); pool — нашият пазарен пул.
+    Пише data/robotics_basket.json и data/robotics_news.json (само броят по име и ден, последните ROBOTICS_NAME_DAYS дни).
+    → {"basket": {...}, "members", "news": {...}, "new_names"}.
+    """
+    from src import news_aggregator as na, sec_names
+    day, now = dt.date.fromisoformat(today), now or dt.datetime.now(dt.timezone.utc)
+    sec = _sec_names()
+    us_known = (set(sec.values()) | set(names or {})) if sec else None
+    basket = refresh_funds(_load(BASKET_NAME), day, us_known, fund_fn)
+
+    # новините: дните от прозореца + пълните дни без запис (първото пускане — 14 дни назад)
+    state = _load(NEWS_NAME).get("days") or {}
+    window = [since.date() + dt.timedelta(days=i) for i in range((now.date() - since.date()).days + 1)]
+    back = [day - dt.timedelta(days=i) for i in range(1, config.ROBOTICS_NAME_DAYS + 1)]
+    by_day, feeds, errs = (collect_fn or collect)(sorted(set(window) | {d for d in back if d.isoformat() not in state}))
+    lo, hi = since.strftime("%Y-%m-%dT%H:%MZ"), now.strftime("%Y-%m-%dT%H:%MZ")
+    mine = [{"title": r["title"], "source": r.get("source"), "published": r.get("published") or "", "link": r.get("link")} if isinstance(r, dict) else
+            {"title": r[2], "source": r[0], "published": r[1] or "", "link": None} for r in pool or []]
+    items = _uniq([r for r in [x for v in by_day.values() for x in v] + feeds + mine if lo <= (r.get("published") or "") <= hi and is_theme(r.get("title"))])
+    matchers = na.priority_matchers([{"ticker": t, "name": n} for t, n in (names or {}).items() if t not in config.ROBOTICS_EXCLUDE])
+    for d, rows in by_day.items():
+        if d < now.date().isoformat():                                                  # само пълните дни (UTC)
+            state[d] = day_names(rows + [r for r in feeds + mine if (r.get("published") or "")[:10] == d], matchers)
+    state = {d: v for d, v in sorted(state.items()) if d >= back[-1].isoformat()}
+
+    # имената от новините: влизат в кошницата, излизат след ROBOTICS_NAME_KEEP_DAYS без повторение
+    nn = basket.setdefault("news_names", {})
+    for n in [n for n, d in nn.items() if d.get("since") == today]:                      # повторно пускане същия ден — новите пак са нови
+        nn.pop(n)
+    mem = members(basket)
+    from_news = {name_key(n) for n in nn} | {d.get("ticker") for d in nn.values() if d.get("ticker")}
+    known = {name_key(r["name"]) for f in (basket.get("funds") or {}).values() for r in f.get("rows") or []}
+    found = new_names(state, day, known, {m["ticker"] for m in mem if m.get("ticker") and m["src"] != ["новини"]})
+    fresh = []
+    for x in found:
+        x["ticker"] = x["ticker"] or sec.get(sec_names.norm(x["name"]))
+        if x["name"].startswith("$"):
+            x["name"] = (names or {}).get(x["ticker"]) or x["ticker"]
+        if name_key(x["name"]) in from_news or x["ticker"] in from_news:
+            for n, d in nn.items():
+                if name_key(n) == name_key(x["name"]) or (x["ticker"] and d.get("ticker") == x["ticker"]):
+                    d["last"] = today
+                    d["ticker"] = d.get("ticker") or x["ticker"]
+            continue
+        fresh.append(x)
+        nn[x["name"]] = {"ticker": x["ticker"], "since": today, "last": today}
+    for n in [n for n, d in nn.items() if (day - dt.date.fromisoformat(d["last"])).days > config.ROBOTICS_NAME_KEEP_DAYS]:
+        nn.pop(n)
+    _save(BASKET_NAME, basket)
+    _save(NEWS_NAME, {"days": state})
+    mem = members(basket, names)
+    win = [f"Google News {d:%d.%m}" for d in window]
+    ok = any(d.isoformat() in by_day for d in window) or any(f not in errs for f in config.ROBOTICS_FEEDS)
+    return {"basket": {"updated": basket.get("updated"), "funds": {f: {k: d.get(k) for k in ("as_of", "fetched", "error", "error_on") if d.get(k)} | {"n": len(d.get("rows") or [])}
+                                                                        for f, d in basket["funds"].items()}, "n": len(mem), "n_us": sum(1 for m in mem if m.get("ticker") and ":" not in m["ticker"])},
+            "members": mem, "new_names": fresh, "history_days": len(state), "history_missing": [d.isoformat() for d in sorted(back) if d.isoformat() not in state and d < now.date()],
+            "news": {"ok": ok, "n": len(items), "stories": stories(items), "errors": {k: v for k, v in errs.items() if k in win or k in config.ROBOTICS_FEEDS}}}

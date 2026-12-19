@@ -1191,7 +1191,25 @@ def run(recompute: dict | None = None) -> dict:
                                  pool=list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT), names=_display_names(), day=day, basis=basis)
     group_moves_out = steps.step("group_moves", _group_moves, fallback=None, label="Груповото движение на предишната сесия",
                                  consequence="редът „Движение на предишната сесия“ липсва днес — груповите ходове не са проверени")
+    # 19.12.2026 (пакет 19.12, Д): темата „Роботика“ — кошницата (KOID / BOTZ / ROBO + имената от новините), новините и новите имена; без AI (src/robotics.py)
+    def _robotics():
+        from src import robotics
+        return robotics.build(today, news_since, _display_names(), list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT))
+    robotics_out = steps.step("robotics", _robotics, fallback=None, enabled=bool(config.ENABLE_ROBOTICS), label="Темата „Роботика“",
+                              consequence="кошницата, новините и белегът „Роботика“ липсват днес")
+
+    def _robotics_move():                                                # отделна стъпка: в 15:05 при сглобен бар се смята наново, новините остават сутрешните (recompute.KEEP_STEPS)
+        from src import group_moves, robotics
+        chg = {t: v["pct"] for t, v in screener.LAST_DAY_CHG.items()}
+        day = (screener.LAST_DAY_CHG.get("SPY") or {}).get("date")
+        tk = [m["ticker"] for m in robotics_out["members"] if m.get("ticker") and ":" not in m["ticker"]]
+        chg.update({t: v["pct"] for t, v in group_moves.extra_closes([t for t in tk if t not in chg]).items() if v.get("date") == day})
+        return robotics.move(chg, tk, chg.get("SPY"), "day", day)
+    if robotics_out:
+        robotics_out = {**robotics_out, "move": steps.step("robotics_move", _robotics_move, fallback=None, label="Движението на кошницата „Роботика“",
+                                                           consequence="груповото движение в роботиката не е проверено днес")}
     brief = {
+        "robotics": robotics_out,                                        # 19.12.2026 (Д)
         "group_moves": group_moves_out,                                  # 04.12.2026 (А1а): най-горе на страницата
         "date": today,
         "generated_utc": run_started_utc.isoformat(timespec="seconds"),  # 04.12.2026 (Б5): часът на брифа (за „ново“ в следващия)
