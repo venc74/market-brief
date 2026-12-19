@@ -257,7 +257,8 @@ def _recent_news(ticker: str, hours: int, keys: set[str] | None = None) -> list[
 # 7 дни): 10 записа, 5 с името в заглавието — и петте такива страници; при „"HIWIN"“ — 0 от 3. Общият news_aggregator.is_quote_page не ги хваща (друга форма).
 _FOREIGN_PAGE_RE = re.compile(r"\((?:[A-Z0-9]{1,6}\.[A-Z]{1,3}|[A-Z]{2,6}:\d{4})\)\s+(?:company profile|stock price|latest press releases|analyst ratings|seasonal returns|historical|"
                               r"stock forecast)|Stock Price,\s*News,\s*Quote|Stock Forecast\s*&\s*Analyst Predictions"
-                              r"|Stock Price Today\s*\||Live Chart\s*&\s*News", re.I)       # 19.12.2026 (т. 0.1): „THK Co., Ltd. Stock Price Today | 6481/JPY Live Chart & News“
+                              r"|Stock Price Today\s*\||Live Chart\s*&\s*News"
+                              r"|\([A-Z0-9]{1,8}\.[A-Z]{1,3}\)\s+recent insider transactions|Analyst Insights,\s*Price Targets", re.I)       # 19.12.2026 (т. 0.1): „THK Co., Ltd. Stock Price Today | 6481/JPY Live Chart & News“
 
 
 def is_foreign_page(title: str | None) -> bool:

@@ -54,4 +54,7 @@ assert [n["title"] for n in R["6481.T"]["news"]] == ["THK Exits Auto Segment As 
 wl.write_text("{повреден", encoding="utf-8")
 assert wm.load_news_context() == {}
 print("  ✓ THK — 1 заглавие от 4; Harmonic Drive — без условие; повреден файл → {}")
+# 19.12.2026 (пакет 19.12) — РЕАЛНО: две страници, минали на живия ред на 6324.T на 19.12 (Google News)
+assert wm.is_foreign_page("Harmonic Drive Systems Inc. (K3R.HM) recent insider transactions") and wm.is_foreign_page("Harmonic Drive Systems Inc. Analyst Insights, Price Targets & Recommendations")
+assert not wm.is_foreign_page("Harmonic Drive Systems raises forecast on humanoid orders")          # СИНТЕТИЧНО
 print("\nВсички проверки минаха.")
