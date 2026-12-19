@@ -615,11 +615,14 @@ def news_pool_note(nw: dict | None, diag: dict | None) -> str | None:
     # 27.11.2026 (уикенд пакет, т. 4): знаменателят — всичко от източника в прозореца (основният фийд + заявките по дни + приоритетните; nw["sources"]), не само основният фийд —
     # на 27.11 „Reuters Business 79 от 51, AP Business 77 от 50“ (51 / 50 — само фийдът; в прозореца — 102 / 101 със заявките за 25–26.11)
     reach = {k: (v or {}).get("count") for k, v in (nw.get("sources") or {}).items()}
-    fetched = {k: max(reach.get(k) or 0, fetched.get(k) or 0, to.get(k) or 0) for k in set(fetched) | set(reach) | set(to)} if (fetched or reach) else fetched
-    parts = [f"{k} {v}" + (f" от {fetched[k]}" if fetched.get(k) and fetched[k] != v else "") for k, v in to.items()]
+    with_front = nw.get("pool_front") or (nw.get("pool_total") or 0) > sum(v or 0 for v in reach.values())       # брифовете до 17.12 броят само основните фийдове
+    front = {k: v for k, v in (nw.get("front") or {}).items() if isinstance(v, int)} if with_front else {}      # 19.12.2026 (пакет 19.12, Б7): pool_total брои и първата страница — и сборът по източници
+    fetched = {k: max(reach.get(k) or 0, fetched.get(k) or 0, front.get(k) or 0, to.get(k) or 0) for k in set(fetched) | set(reach) | set(front) | set(to)} if (fetched or reach) else fetched
+    parts = [f"{k} {v}" + (f" от {fetched[k]}" if fetched.get(k) and fetched[k] != v else "") for k, v in to.items()] \
+        + [f"{k} 0 от {n}" for k, n in fetched.items() if n and k not in to]
     total = nw.get('pool_total', sum(to.values()))
     out = f"Към подбора: {nw.get('pool_used', sum(to.values()))} от {total} заглавия без дубликати ({', '.join(parts)})"
-    by_src = sum(max(fetched.get(k) or 0, v) for k, v in to.items())                # 17.12.2026 (пакет 17.12, Г5): „300 от 337“ при сбор 341 — повторените между източниците
+    by_src = sum(max(fetched.get(k) or 0, to.get(k) or 0) for k in set(fetched) | set(to))                # 17.12.2026 (пакет 17.12, Г5): „300 от 337“ при сбор 341 — повторените между източниците
     if isinstance(total, int) and by_src > total:
         out += f"; по източници {by_src} — {by_src - total} са едно и също заглавие в два фийда"
     pr = nw.get("priority") or {}

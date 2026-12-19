@@ -988,7 +988,7 @@ def significant_news(max_items: int = 8, since: dt.datetime | None = None, prior
     # 17.12.2026 (пакет 17.12, Г5): една основа — всички заглавия без дубликати, И първата страница (темите влизат в пула и от нея); до 17.12 знаменателят
     # беше само основните фийдове → „96 от 94“ (16.12: 2 + 3 заглавия от FT World / Reuters World в пула)
     union = {r["title"].lower()[:90] for r in raw} | {r["title"].lower()[:90] for r in LAST_FRONT}
-    LAST_WINDOW.update(pool_total=len(union), pool_used=len(pool), to_model={k: v["count"] for k, v in source_reach(pool).items()},
+    LAST_WINDOW.update(pool_front=True, pool_total=len(union), pool_used=len(pool), to_model={k: v["count"] for k, v in source_reach(pool).items()},
                        themes_in_pool=sum(1 for r in pool if r.get("theme")))
     if matchers:                                                         # 18.11.2026 (поправка): колко заглавия минаха напред и за кои тикъри
         LAST_WINDOW["priority"] = {"names": len(matchers), "hits": n_hit, "in_pool": sum(1 for r in pool if r.get("priority")),
