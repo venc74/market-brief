@@ -597,6 +597,7 @@ def market_breadth() -> dict:
             raise ValueError("празен universe")
 
         above, total = 0, 0
+        back: dict = {}                                              # 19.12.2026 (пакет 19.12, Б1): {сесия: [над, общо]} за последните сесии — от същото теглене, за липсваща точка
         last_days: dict = {}                                         # 17.12.2026 (пакет 17.12, А2): датата на последния бар по тикър → най-честата
         batches = batches_failed = 0                                 # 20.10.2026 (етап 3б): частичен провал → банер (data_warnings), не тих по-малък универс
         for i in range(0, len(universe), config.BREADTH_BATCH_SIZE):
@@ -615,7 +616,8 @@ def market_breadth() -> dict:
                     if len(df) < 40:
                         continue
                     close = df["Close"]
-                    sma40 = float(close.rolling(40).mean().iloc[-1])
+                    ma = close.rolling(40).mean()
+                    sma40 = float(ma.iloc[-1])
                     last = float(close.iloc[-1])
                     if math.isnan(sma40):
                         continue
@@ -627,6 +629,11 @@ def market_breadth() -> dict:
                         pass
                     if last > sma40:
                         above += 1
+                    for _i in range(2, min(len(close), config.BREADTH_BACK_SESSIONS + 1) + 1):
+                        if not math.isnan(float(ma.iloc[-_i])):
+                            _b = back.setdefault(df.index[-_i].date().isoformat(), [0, 0])
+                            _b[0] += int(float(close.iloc[-_i]) > float(ma.iloc[-_i]))
+                            _b[1] += 1
                 except Exception:
                     continue
             time.sleep(1)  # не дразним Yahoo, same дисциплина като screener.py
@@ -658,6 +665,7 @@ def market_breadth() -> dict:
         "universe_size": total, "status": status,
         "universe_total": len(universe), "missing_n": len(universe) - total, "batches": batches, "batches_failed": batches_failed,
         "as_of": max(last_days, key=last_days.get) if last_days else None,                 # 17.12.2026 (А2): най-честата дата на последния бар     # 20.10.2026: фон 0–3 от 903 (48 брифа)
+        "back": {d: round(a / n * 100, 1) for d, (a, n) in sorted(back.items()) if n >= config.BREADTH_MIN_VALID_TICKERS},          # 19.12.2026 (Б1): breadth_relative го свива до "filled"
         "label": f"{pct:.1f}% над 40dMA ({note})",
         "methodology_note": ("Inspired by T2108 методология (Worden/TC2000), но изчислено "
                              "върху собствен universe (S&P500+Nasdaq100+MidCap400) — "
@@ -688,6 +696,18 @@ def breadth_history(today: str | None = None, n: int | None = None) -> list[tupl
     return out[-(n or config.BREADTH_HIST_BRIEFS):]
 
 
+def breadth_filled(today: str | None = None, n: int = 15) -> dict[str, float]:
+    """19.12.2026 (пакет 19.12, Б1): {сесия: %} — точките, попълнени от цените на универса в последните n записани брифа (уредът, поле "filled")."""
+    out: dict = {}
+    for f in sorted(p for p in config.DATA_DIR.glob("20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].json") if not today or p.stem < today)[-n:]:
+        try:
+            ind = next((i for i in (json.loads(f.read_text(encoding="utf-8")).get("thermometer") or {}).get("indicators") or [] if str(i.get("name", "")).startswith("Market Breadth")), None)
+            out.update({d: float(v) for d, v in ((ind or {}).get("filled") or {}).items()})
+        except Exception:
+            continue
+    return out
+
+
 def brief_data_date(b: dict, ind: dict | None, stem: str) -> str | None:
     """
     17.12.2026 (пакет 17.12, А3): сесията, от която е стойността в записан бриф — as_of на уреда (от 17.12), иначе bar_freshness при застоял бар (data_from — 16.12: 14.12),
@@ -714,7 +734,40 @@ def breadth_color_note() -> str:
             f"{config.BREADTH_WEAK_THRESHOLD:g}% и над {config.BREADTH_OVERBOUGHT_THRESHOLD:g}%, зелено {config.BREADTH_WEAK_THRESHOLD:g}–{config.BREADTH_OVERBOUGHT_THRESHOLD:g}%")
 
 
-def breadth_relative(ind: dict, hist: list[tuple[str, float]]) -> dict:
+def _breadth_direction(v: float, as_of: str | None, hist3: list, filled: dict) -> tuple[str, float | None, str | None]:
+    """
+    19.12.2026 (пакет 19.12, Б1): „за 5 сесии“ по ДАТАТА на сесията, не по мястото в списъка. 18.12: 15.12 няма точка (застоял бар, дубликатът е махнат на 17.12) и петата назад
+    беше 09.12 (52.2%) вместо 10.12 (33.7%). Липсваща сесия — от цените на универса (filled), иначе „няма точка за ДД.ММ“. → (текст, стойността, сесията). Чиста функция.
+    """
+    from src import sessions
+    k = config.BREADTH_DIR_SESSIONS
+    d = dt.date.fromisoformat(as_of)
+    for _ in range(k):
+        d = sessions.prev_session(d)
+    day = d.isoformat()
+    prev = {**filled, **{h[2]: h[1] for h in hist3 if len(h) >= 3 and h[2]}}.get(day)
+    if prev is None:
+        return f" · за {k} сесии: няма точка за {d:%d.%m}", None, day
+    ch = v - prev
+    w = "стеснява се" if ch <= -config.BREADTH_DIR_DEADZONE_PP else "разширява се" if ch >= config.BREADTH_DIR_DEADZONE_PP else f"без ясна посока (под ±{config.BREADTH_DIR_DEADZONE_PP:g} п.п.)"
+    src = ", от цените на универса" if day in filled and not any(len(h) >= 3 and h[2] == day for h in hist3) else ""
+    return f" · за {k} сесии ({d:%d.%m}{src}) {prev:.1f}% → {v:.1f}% — {w}", prev, day
+
+
+def breadth_fill(ind: dict, hist3: list, filled: dict | None = None) -> dict[str, float]:
+    """
+    19.12.2026 (Б1): липсващите точки между първата и последната сесия на прозореца от back (същото теглене) — само сесии без бриф. Маха "back" от уреда; → {сесия: %} (и по-старите
+    попълнени), новите — в ind["filled"]. Чиста функция върху ind.
+    """
+    back, filled = ind.pop("back", None) or {}, dict(filled or {})
+    have = {h[2] for h in hist3 if len(h) >= 3 and h[2]}
+    new = {d: x for d, x in back.items() if d not in have and d not in filled and d != ind.get("as_of") and have and d > min(have)}
+    if new:
+        ind["filled"] = new
+    return {**filled, **new}
+
+
+def breadth_relative(ind: dict, hist: list[tuple[str, float]], filled: dict | None = None) -> dict:
     """
     18.11.2026 (спешно, т. 5): етикетът на ширината спрямо собствената история — перцентил сред `hist` (записаните брифове преди днес), праговете с техните стойности и посоката
     за config.BREADTH_DIR_SESSIONS сесии. До 18.11 — абсолютен праг („здравословна ширина“ при 40–80%; 56 от 69 брифа). Статусът (цветът, броенето за Cash) не се пипа;
@@ -726,6 +779,8 @@ def breadth_relative(ind: dict, hist: list[tuple[str, float]]) -> dict:
         return ind
     # 17.12.2026 (пакет 17.12, А3): днешната стойност е от същата сесия като последната точка в историята (застоял бар — 16.12: 14.12, като в брифа от 15.12) → тази точка
     # е самата днешна стойност: вън от перцентила и от „от предишния бриф“, с изрична бележка. hist — (дата, стойност[, сесия]).
+    hist3 = list(hist or [])
+    filled = breadth_fill(ind, hist3, filled)                                   # 19.12.2026 (Б1)
     same = None
     if hist and len(hist[-1]) >= 3 and ind.get("as_of") and hist[-1][2] == str(ind["as_of"])[:10]:
         same = hist[-1]
@@ -746,8 +801,10 @@ def breadth_relative(ind: dict, hist: list[tuple[str, float]]) -> dict:
     lo, hi = (asc[max(1, math.ceil(len(vals) * q / 100)) - 1] for q in (config.BREADTH_REL_LOW_PCT, config.BREADTH_REL_HIGH_PCT))
     word = ("слаба" if v < lo else "силна" if v >= hi else "в средата") + " спрямо собствената история"
     k = config.BREADTH_DIR_SESSIONS
-    prev = vals[-k] if len(vals) >= k else None
-    if prev is None:
+    prev, prev_session = (vals[-k] if len(vals) >= k else None), None
+    if ind.get("as_of") and any(len(h) >= 3 and h[2] for h in hist3):            # 19.12.2026 (Б1): по датата на сесията
+        dirw, prev, prev_session = _breadth_direction(v, str(ind["as_of"])[:10], hist3, filled)
+    elif prev is None:
         dirw = ""
     else:
         d = v - prev
@@ -761,7 +818,7 @@ def breadth_relative(ind: dict, hist: list[tuple[str, float]]) -> dict:
         day = f" · стойността е от {sd[8:10]}.{sd[5:7]}, като в брифа от {same[0][8:10]}.{same[0][5:7]} — дневният бар не е обновен, не е нова точка"
     dirw = day + dirw
     since = hist[0][0]
-    ind["relative"] = {"n": len(vals), "since": since, "pct": pct, "low": round(lo, 1), "high": round(hi, 1), "prev": prev, "word": word,
+    ind["relative"] = {"n": len(vals), "since": since, "pct": pct, "low": round(lo, 1), "high": round(hi, 1), "prev": prev, "word": word, **({"prev_session": prev_session} if prev_session else {}),
                        "prev_day": {"date": p1d, "value": p1, "chg_pp": round(v - p1, 1)}}
     if same:
         ind["relative"]["same_session_as"] = same[0]
@@ -1482,7 +1539,7 @@ def build_thermometer(macro: dict, today: dt.date | None = None) -> dict:
     if config.ENABLE_MARKET_BREADTH:
         indicators.append(market_breadth())
         try:                                                                 # 18.11.2026 (спешно, т. 5): етикетът — спрямо собствената история
-            breadth_relative(indicators[-1], breadth_history(dt.date.today().isoformat()))
+            breadth_relative(indicators[-1], breadth_history(dt.date.today().isoformat()), breadth_filled(dt.date.today().isoformat()))
         except Exception as e:
             print(f"[thermo] етикетът на ширината спрямо историята пропуснат: {type(e).__name__}: {e}")
         _breadth_divergence(indicators)

@@ -1225,6 +1225,7 @@ BREADTH_HIST_MIN = int(os.getenv("BREADTH_HIST_MIN", 40))
 BREADTH_REL_LOW_PCT = float(os.getenv("BREADTH_REL_LOW_PCT", 25))
 BREADTH_REL_HIGH_PCT = float(os.getenv("BREADTH_REL_HIGH_PCT", 75))
 BREADTH_DIR_SESSIONS = int(os.getenv("BREADTH_DIR_SESSIONS", 5))
+BREADTH_BACK_SESSIONS = int(os.getenv("BREADTH_BACK_SESSIONS", 10))      # 19.12.2026 (пакет 19.12, Б1): толкова сесии назад се смятат от същото теглене — за сесия без бриф (15.12)
 BREADTH_DIR_DEADZONE_PP = float(os.getenv("BREADTH_DIR_DEADZONE_PP", 5.0))
 # Бележка за разминаване: ширина под BREADTH_WEAK_THRESHOLD, докато SPY е на
 # ≤ този % от 52-седмичния си връх. Измерено 14.08–28.09 (цялата наличната
