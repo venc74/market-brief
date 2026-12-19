@@ -1026,6 +1026,8 @@ def apply_sector_tailwind(finalists: list[dict], leaders: list[dict] | None = No
     if not leaders and leading_sector_names:
         inverse = {v: k for k, v in config.SECTOR_ETFS.items()}
         leaders = [{"etf": inverse[n], "sector": n} for n in leading_sector_names if n in inverse]
+    for f in finalists:                                                            # 19.12.2026 (пакет 19.12, А3): един сектор за картата, радара, „Защо е тук“, SECT✓ и тавана на сектор
+        f["sector_etf"] = sector_layer.sector_etf(f)
     if not leaders:
         return finalists
     for f in finalists:

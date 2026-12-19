@@ -52,8 +52,8 @@ print("── 2. „Чака пробив“ и „На радара“ — РЕ
 waiting, radar = render.split_canslim(B16["watchlist"])
 assert [c["ticker"] for c in waiting] == ["ZBRA"] and [r["ticker"] for r in radar] == ["HUM", "WSM", "PSX", "BBY", "AMG", "THC", "LLY", "EBAY"]
 h = radar[0]
-assert (h["sector"], h["price"], h["pct_from_pivot"], h["reason"], h["rs_rating"]) == ("Healthcare", 432.2, 0.77, "широк стоп · 13.9%", 94)
-print("  ✓ Чака пробив: ZBRA (buy-stop $390.80); На радара (8): HUM Healthcare $432.20 +0.8% „широк стоп · 13.9%“ RS 94, WSM, PSX, …")
+assert (h["sector"], h["price"], h["pct_from_pivot"], h["reason"], h["rs_rating"]) == ("Здравеопазване (XLV)", 432.2, 0.77, "широк стоп · 13.9%", 94)
+print("  ✓ Чака пробив: ZBRA (buy-stop $390.80); На радара (8): HUM Здравеопазване (XLV) $432.20 +0.8% „широк стоп · 13.9%“ RS 94, WSM, PSX, …")
 e19 = next(c for c in B["2026-10-19"]["watchlist"] if c["ticker"] == "EXPD")                                       # РЕАЛНО: запис в Action книгата + задействан buy-stop
 assert render.radar_reason(e19).startswith("Вече в портфейла от 2026-10-16")
 nv = {"setup": {"kind": "no_volume"}, "volume_ratio": 0.93}                                                       # СИНТЕТИЧНИ числа
@@ -92,7 +92,7 @@ t = flat(sec)
 order = [t.index(x) for x in ("CANSLIM", "Купува се днес · 1", "EXPD", "Чака пробив · 1", "ZBRA", "На радара (8)", "Излязоха от")]
 assert order == sorted(order) and "<h2>Action" not in page and "<h2>Watchlist" not in page
 assert '<details class="cs-radar">' in sec and '<details class="cs-radar" open' not in sec                           # сгънат
-assert "Тикър Сектор Цена Спрямо pivot Причина RS Дни HUM SECT✓" in t and "Healthcare $432.20 +0.8% широк стоп · 13.9% · отчет 06.11 94 3 WSM" in t   # маркерът — с подсказката
+assert "Тикър Сектор Цена Спрямо pivot Причина RS Дни HUM SECT✓" in t and "Здравеопазване (XLV) $432.20 +0.8% широк стоп · 13.9% · отчет 06.11 94 3 WSM" in t   # маркерът — с подсказката
 assert page.index('<section id="canslim">') < page.index("Track Record v2") and page.index("Track Record v2") < page.index("Buy-stop кандидати — измерване")
 empty = copy.deepcopy(B16); empty["action"] = []; empty["watchlist"] = []                                            # СИНТЕТИЧНО: празен ден
 with q():

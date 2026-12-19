@@ -473,18 +473,44 @@ def etf_matches(row: dict, etf: str) -> bool:
            (bool(industry) and industry in [x.lower() for x in rule.get("industry", [])])
 
 
+def sector_etf(row: dict, universe_sector: dict | None = None) -> str | None:
+    """
+    19.12.2026 (пакет 19.12, А3): ЕДИН сектор за тикъра — един от 11-те секторни ETF-а. Източникът е секторната карта: GICS от таблиците на индексите (screener.LAST_UNIVERSE_SECTOR
+    → config.GICS_SECTOR_ETF); без GICS (15 от 918 — само в Nasdaq-100) — секторът на Yahoo. На 18.12 CPAY беше XLF в картата и „Технологии (XLK)“ в „Тренд без ръст“
+    (Yahoo: Technology); GRMN — XLY / XLK. Вече записаният sector_etf на картата — с предимство. Чиста функция; непознат → None.
+    """
+    row = row or {}
+    if row.get("sector_etf"):
+        return row["sector_etf"]
+    if universe_sector is None:
+        from src import screener
+        universe_sector = screener.LAST_UNIVERSE_SECTOR
+    etf = config.GICS_SECTOR_ETF.get((universe_sector or {}).get(row.get("ticker")))
+    return etf or next((e for e in config.GICS_SECTOR_ETF.values() if etf_matches({"sector": row.get("sector")}, e)), None)
+
+
+def sector_label(etf: str | None) -> str | None:
+    """„Финанси (XLF)“; без ETF → None."""
+    return f"{config.SECTOR_ETFS.get(etf, etf)} ({etf})" if etf else None
+
+
 def tailwind_leaders(row: dict, leaders: list[dict]) -> list[dict]:
-    """Водещите сектори (от leading_sectors), в които е кандидатът — [] ако няма съвпадение. Не филтрира."""
-    return [l for l in leaders if etf_matches(row, l.get("etf"))]
+    """
+    Водещият сектор на кандидата (от leading_sectors) — [] ако секторът му не води. Не филтрира. 19.12.2026 (пакет 19.12, А3): само 11-те сектора, по sector_etf — едно правило с
+    картата (is_leader); до 19.12 и подсекторите (REGN 18.12: „Водещ сектор: Биотех (XBI)“, а XLV не води).
+    """
+    etf = sector_etf(row)
+    return [l for l in leaders if etf and l.get("etf") == etf]
 
 
 def tailwind_marker(matched: list[dict]) -> dict | None:
     """Маркер SECT✓ за картата: кои водещи сектори и с каква относителна сила."""
     if not matched:
         return None
-    parts = [f"{m.get('sector')} ({m.get('etf')}, RS {m.get('rs_chg_4w_pct'):+.1f}% за 4 седмици)"
-             if isinstance(m.get("rs_chg_4w_pct"), (int, float)) else f"{m.get('sector')} ({m.get('etf')})" for m in matched]
-    return {"tag": "SECT✓", "title": "Водещ сектор (макро попътен вятър): " + "; ".join(parts)}
+    def one(m):                                                                   # 19.12.2026 (А3): и двата хоризонта — по тях е правилото (is_leader), не само 4 седмици
+        rs = [f"{m[k]:+.1f}% за {w} седм." for k, w in (("rs_chg_4w_pct", 4), ("rs_chg_12w_pct", 12)) if isinstance(m.get(k), (int, float))]
+        return f"{m.get('sector')} ({m.get('etf')}" + (", RS " + " и ".join(rs) if rs else "") + (", RS на 6-месечен връх" if m.get("rs_at_6m_high") else "") + ")"
+    return {"tag": "SECT✓", "title": "Водещ сектор: " + "; ".join(one(m) for m in matched)}
 
 
 # 17.11.2026 (пакет 1, т. 2е): laggard_sectors() (входът на short скрийнъра) — махната заедно с него.

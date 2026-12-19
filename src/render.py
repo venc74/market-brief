@@ -15,6 +15,7 @@ from src import names
 from src import watchlist_exits
 from src import setup_rules
 from src import sector_claims
+from src import sector_layer
 from src import qm_breakout
 from src import enrich as enrich_mod
 
@@ -293,8 +294,7 @@ def why_here(c: dict | None) -> str:
         + ([f"приходи {c['revenue_growth_yoy']:+.0f}% г/г"] if isinstance(c.get("revenue_growth_yoy"), (int, float)) else [])
     if fund:
         parts.append(", ".join(fund))
-    sec = c.get("sector")
-    etf = next((e for e, m in config.SECTOR_ETF_YAHOO.items() if sec and sec in (m.get("sector") or [])), None)
+    etf = sector_layer.sector_etf(c)                                              # 19.12.2026 (пакет 19.12, А3): същият сектор като в секторната карта (до 19.12 — по Yahoo)
     if etf:
         name = config.SECTOR_ETFS.get(etf, etf)
         parts.append(f"{name} — водещ сектор ({etf})" if c.get("macro_tailwind") else f"{name} ({etf})")
@@ -1359,7 +1359,7 @@ def split_canslim(watchlist: list[dict]) -> tuple[list[dict], list[dict]]:
             over = (f"под pivot — buy-stop ${setup['buy_stop']:.2f}" + (f" до {_dm(vt)}" if vt else "")
                     + f" (извън първите {config.CANSLIM_WAITING_MAX} карти „Чака пробив“)")
         ew = c.get("earnings_warning") or {}
-        radar.append({"ticker": c.get("ticker"), "sector": c.get("sector"), "price": c.get("price"), "pct_from_pivot": c.get("pct_from_pivot"),
+        radar.append({"ticker": c.get("ticker"), "sector": sector_layer.sector_label(sector_layer.sector_etf(c)) or c.get("sector"), "price": c.get("price"), "pct_from_pivot": c.get("pct_from_pivot"),
                       "reason": over or radar_reason(c), "rs_rating": c.get("rs_rating"), "days": c.get("radar_days"), "kind": setup.get("kind"),
                       "markers": c.get("markers") or [], "spinoff": c.get("spinoff_warning"), "merger": c.get("merger_target"), "earnings_unknown": enrich_mod.no_date(c),
                       "earnings": ({"date": ew["date"], "pct": ew.get("implied_move_pct")} if ew.get("date") else None)})

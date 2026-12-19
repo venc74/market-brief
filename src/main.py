@@ -319,7 +319,7 @@ def apply_hard_rules(candidates: list[dict], sizing_factor: float,
         c["setup"] = setup
         c.setdefault("ai", {})
         cls = "Watchlist" if forced else ("Action" if setup.get("eligible") else "Watchlist")
-        sector = c.get("sector", "Unknown")
+        sector = c.get("sector_etf") or c.get("sector", "Unknown")                # 19.12.2026 (пакет 19.12, А3): MAX_PER_SECTOR — по същия сектор като картата
 
         # В1 (втори преглед, 10.10.2026): прозорецът преди отчет (EARNINGS_BLACKOUT_DAYS) е БЕЗУСЛОВЕН — без изключение за AI поле
         # "warning" (до 10.10 merge_narratives го пропускаше). Текстът на картата не се задава тук — сглобява се от кода по-долу
