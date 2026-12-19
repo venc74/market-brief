@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 from src import thermometer, render, group_moves
 FX = json.loads((ROOT / "tests" / "fixtures" / "d8_counts_2026-12-10_17.json").read_text(encoding="utf-8"))
 v = FX["vix_ts"]
-assert [thermometer.ratio_text(v[d]) for d in ("2026-12-10", "2026-12-11", "2026-12-15")] == ["0.98", "1.097", "1.008"]
+assert [thermometer.ratio_text(v[d]) for d in ("2026-12-10", "2026-12-11", "2026-12-15")] == ["0.982", "1.097", "1.008"]      # 19.12.2026 (Г3): винаги три знака
 assert thermometer.vix_term_note(v["2026-12-11"])[0] == "yellow"
 print("  ✓ VIX TS: 0.98 · 1.097 (под 1.10 — жълто) · 1.008")
 

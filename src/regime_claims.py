@@ -601,7 +601,7 @@ def margin(thermo: dict | None, distribution_days: dict | None = None, dd_status
             parts.append(f"MOVE {mdel:+.1f} пункта за седмица (override при +{config.MOVE_SPIKE_WEEKLY_DELTA:.0f})")
         term = (by.get("VIX Term Structure") or {}).get("value")
         if isinstance(term, (int, float)) and config.REGIME_MARGIN_TERM_NEAR <= term < config.VIX_TERM_WARNING_THRESHOLD:
-            parts.append(f"VIX term structure {term:.2f} (жълт от {config.VIX_TERM_WARNING_THRESHOLD:.2f}, червен от {config.VIX_TERM_BACKWARDATION_THRESHOLD:.2f})")
+            parts.append(f"VIX term structure {term:.3f} (жълт от {config.VIX_TERM_WARNING_THRESHOLD:.2f}, червен от {config.VIX_TERM_BACKWARDATION_THRESHOLD:.2f})")
         return {"text": "Запас до смяна на режима: " + " · ".join(parts), "parts": parts}
     except Exception as e:
         print(f"[regime_claims] запасът до смяна на режима не се смята: {type(e).__name__}: {e}")

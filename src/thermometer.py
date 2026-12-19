@@ -380,8 +380,8 @@ def vix_term_structure() -> dict:
 
 def ratio_text(ratio: float) -> str:
     """
-    17.12.2026 (пакет 17.12, Д8): VIX9D / VIX3M — с три знака около праговете (1.00, 1.02, 1.10; ± 0.01), иначе с два. Реално: „ratio 1.10“ при 1.097 — под прага на
-    backwardation (жълто), а на вид — на прага. Чиста функция.
+    17.12.2026 (пакет 17.12, Д8): VIX9D / VIX3M с три знака. Реално: „ratio 1.10“ при 1.097 — под прага на backwardation (жълто), а на вид — на прага.
+    19.12.2026 (пакет 19.12, Г3): винаги, не само около праговете — на 18.12 плочката показваше 0.885, а текстът под нея 0.89. Чиста функция.
     """
     cuts = (config.VIX_TERM_WARNING_THRESHOLD, config.VIX_TERM_WARNING_THRESHOLD + config.VIX_TERM_FLAT_BAND, config.VIX_TERM_BACKWARDATION_THRESHOLD)
     return f"{ratio:.3f}" if any(abs(ratio - c) < 0.01 for c in cuts) else f"{ratio:.2f}"

@@ -38,7 +38,7 @@ by = {i["name"]: i for i in t["indicators"]}
 by["VIX"]["value"], by["MOVE (Bond Vol)"]["value"], by["MOVE (Bond Vol)"]["delta_1w"], by["VIX Term Structure"]["value"] = 26.4, 131.0, 12.5, 0.97
 mn = rc.margin(t, {"spy_count": 9, "qqq_count": 7})
 assert "VIX 26.4 (override над 30)" in mn["parts"] and "MOVE 131 (override над 150)" in mn["parts"] and "MOVE +12.5 пункта за седмица (override при +15)" in mn["parts"]
-assert "VIX term structure 0.97 (жълт от 1.00, червен от 1.10)" in mn["parts"] and "distribution days SPY 9/9, QQQ 7/9 — червени: Offensive е блокиран; блокът пада след 2 поредни дни под 9" in mn["parts"]
+assert "VIX term structure 0.970 (жълт от 1.00, червен от 1.10)" in mn["parts"] and "distribution days SPY 9/9, QQQ 7/9 — червени: Offensive е блокиран; блокът пада след 2 поредни дни под 9" in mn["parts"]
 assert not any(p.startswith(("VIX ", "MOVE")) for p in m15["parts"])                                              # реално 15.10: VIX 16.9, MOVE 99, делта −3.5, ratio 0.78 — не са близо
 assert rc.margin(None) == {"text": "", "parts": []} and rc.margin({"indicators": []}, None)["text"] == ""
 cash = rc.margin({"indicators": [{"name": f"R{i}", "status": "red"} for i in range(3)] + [{"name": "G", "status": "green"}] * 3})            # СИНТЕТИЧНО
