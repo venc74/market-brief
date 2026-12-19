@@ -64,19 +64,19 @@ calm = next(ml.oas_reading(HY[:n], dt.date.fromisoformat(HY[n - 1][0])) for n in
 mod = next(ml.oas_reading(HY[:n], dt.date.fromisoformat(HY[n - 1][0])) for n in range(len(HY), 30, -1)
            if config.CREDIT_OAS_MODERATE_PCT <= ml.oas_reading(HY[:n], dt.date.fromisoformat(HY[n - 1][0]))["chg_pct"] < config.CREDIT_OAS_WIDENING_PCT)    # РЕАЛНО: последният ден в „умерено“
 # 04.11.2026 (прегледът, т. 4): три степени; IG участва; прагът — срещу показаното число
-HN, CN, MN = (f"HY {x['chg_pct']:.0f}." for x in (hy, calm, mod))
+HN, CN, MN = (f"HY {x['chg_pct']:.0f}-и" for x in (hy, calm, mod))
 assert th.credit_oas_level(hy, ig) == "wide" and th.credit_oas_level(mod) == "moderate" and th.credit_oas_level(calm) == "calm" and th.credit_oas_level({}) is None
-assert th.credit_oas_verdict(hy, iei("green"), ig) == f"OAS се разширява ({HN}, IG {ig['chg_pct']:.0f}. percentile на промяната), IEI/HYG още не"       # днес (РЕАЛНО)
-assert th.credit_oas_verdict(hy, iei("red")) == f"кредитен стрес — и IEI/HYG, и OAS се разширяват ({HN} percentile на промяната)"
-assert th.credit_oas_verdict(mod, iei("yellow")) == f"натискът е предимно от лихвите; OAS се разширява умерено ({MN} percentile на промяната)"
-assert th.credit_oas_verdict(mod, iei("green")) == f"OAS се разширява умерено ({MN} percentile на промяната), IEI/HYG още не"
-assert th.credit_oas_verdict(calm, iei("yellow")) == f"натискът е от лихвите, не от кредита (IEI/HYG е жълт/червен, OAS е спокоен: {CN} percentile на промяната)"
-assert th.credit_oas_verdict(calm, iei("green")) == f"кредитът е спокоен (IEI/HYG зелен, OAS спокоен: {CN} percentile на промяната)"
+assert th.credit_oas_verdict(hy, iei("green"), ig) == f"OAS се разширява ({HN}, IG {ig['chg_pct']:.0f}-и перцентил на промяната), IEI/HYG още не"       # днес (РЕАЛНО)
+assert th.credit_oas_verdict(hy, iei("red")) == f"кредитен стрес — и IEI/HYG, и OAS се разширяват ({HN} перцентил на промяната)"
+assert th.credit_oas_verdict(mod, iei("yellow")) == f"натискът е предимно от лихвите; OAS се разширява умерено ({MN} перцентил на промяната)"
+assert th.credit_oas_verdict(mod, iei("green")) == f"OAS се разширява умерено ({MN} перцентил на промяната), IEI/HYG още не"
+assert th.credit_oas_verdict(calm, iei("yellow")) == f"натискът е от лихвите, не от кредита (IEI/HYG е жълт/червен, OAS е спокоен: {CN} перцентил на промяната)"
+assert th.credit_oas_verdict(calm, iei("green")) == f"кредитът е спокоен (IEI/HYG зелен, OAS спокоен: {CN} перцентил на промяната)"
 # РЕАЛНО: плочката от брифа на 04.11 — екранът казваше „90.“, сметнато 89.6 → „не се разширява“, а IG беше на 94.2
 hy0411 = {"value": 3.43, "as_of": "2026-11-02", "chg_bp": 31, "percentile": 87.6, "chg_pct": 89.6, "history_from": "2023-11-06"}
 ig0411 = {"value": 0.94, "as_of": "2026-11-02", "chg_bp": 10, "percentile": 77.2, "chg_pct": 94.2, "history_from": "2023-11-06"}
 t0411 = th._credit_oas_indicator({"hy": hy0411, "ig": ig0411}, iei("green"))
-assert t0411["level"] == "wide" and t0411["status"] == "red" and t0411["verdict"] == "OAS се разширява (HY 90., IG 94. percentile на промяната), IEI/HYG още не" and "HY 3.43% (+31 б.п. за 20 дни — 90-и перцентил за ~3 г. на промяната" in t0411["label"]
+assert t0411["level"] == "wide" and t0411["status"] == "red" and t0411["verdict"] == "OAS се разширява (HY 90-и, IG 94-и перцентил на промяната), IEI/HYG още не" and "HY 3.43% (+31 б.п. за 20 дни — 90-и перцентил за ~3 г. на промяната" in t0411["label"]
 # СИНТЕТИЧНО: границите и IG сам
 assert th.credit_oas_level({"chg_pct": 89.4}) == "moderate" and th.credit_oas_level({"chg_pct": 89.5}) == "wide"           # 89.5 се показва „90.“ (закръгляне до четно, както на екрана)
 assert th.credit_oas_level({"chg_pct": 74.4}) == "calm" and th.credit_oas_level({"chg_pct": 74.6}) == "moderate"
@@ -88,11 +88,11 @@ tile = th._credit_oas_indicator({"hy": hy, "ig": ig}, iei("green"))
 assert tile["status"] == "red" and tile["informational"] and tile["label"] == (
     "HY 3.44% (+34 б.п. за 20 дни — 91-и перцентил за ~3 г. на промяната; нивото — 88-и перцентил за ~3 г.) · IG 0.94% (+9 б.п. за 20 дни — 93-и перцентил за ~3 г. на промяната; нивото — 77-и перцентил за ~3 г.) · "
     "към 30.10; историята на FRED — от 03.11.2023 · "     # 10.12.2026 (пакет 10.12, В4): „перцентил за ~3 г.“
-    f"OAS се разширява ({HN}, IG {ig['chg_pct']:.0f}. percentile на промяната), IEI/HYG още не · само информативен, не влиза в режима"), tile["label"]
+    f"OAS се разширява ({HN}, IG {ig['chg_pct']:.0f}-и перцентил на промяната), IEI/HYG още не · само информативен, не влиза в режима"), tile["label"]
 hidden = th._credit_oas_indicator({"hy": stale, "ig": ig}, iei("green"))
 assert hidden["hide"] and hidden["hide_reason"] == "HY OAS — застояла — последно наблюдение 30.10 (праг 2 сесии)"
 assert th._credit_oas_indicator(None, iei("green")) is None
-print(f"  ✓ днес: „{tile['verdict']}“ (червено — промяната +34 б.п. е 91. percentile, нивото 88.); спокоен HY ({calm['as_of']}, {calm['chg_bp']:+d} б.п., {calm['chg_pct']:.0f}. percentile) + жълт IEI/HYG → „натискът е от лихвите …“")
+print(f"  ✓ днес: „{tile['verdict']}“ (червено — промяната +34 б.п. е 91-и перцентил, нивото 88.); спокоен HY ({calm['as_of']}, {calm['chg_bp']:+d} б.п., {calm['chg_pct']:.0f}-и перцентил) + жълт IEI/HYG → „натискът е от лихвите …“")
 
 print()
 print("── 4. не влиза в броенето; страницата (РЕАЛНИЯТ бриф от 19.10 като рамка) ──")
@@ -102,7 +102,7 @@ assert before[0] == after[0] and after[2].startswith(before[2]) and "HY / IG OAS
 b = copy.deepcopy(B19); b["thermometer"]["indicators"] = B19["thermometer"]["indicators"] + [tile, {**hidden, "name": "HY / IG OAS (кредитни спредове) "}]
 with q():
     page = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", render.render_dashboard(b, publish=False))))
-assert "HY 3.44% (+34 б.п. за 20 дни — 91-и перцентил за ~3 г. на промяната; нивото — 88-и перцентил за ~3 г.)" in page and "OAS се разширява (HY 91., IG 93. percentile на промяната), IEI/HYG още не" in page
+assert "HY 3.44% (+34 б.п. за 20 дни — 91-и перцентил за ~3 г. на промяната; нивото — 88-и перцентил за ~3 г.)" in page and "OAS се разширява (HY 91-и, IG 93-и перцентил на промяната), IEI/HYG още не" in page
 assert "HY OAS — застояла — последно наблюдение 30.10 (праг 2 сесии) (информативен, не влиза в режима)" in page
 src = (ROOT / "src" / "macro_layer.py").read_text(encoding="utf-8")
 assert '"credit_oas": credit_oas() if config.ENABLE_CREDIT_OAS else None' in src

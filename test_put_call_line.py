@@ -3,7 +3,7 @@
 = ВИСОКО самодоволство (плочката го казва правилно). Сега изречението за P/C е от кода (thermometer.put_call_sentence) — под разказа, на страницата и в имейла; Put/Call не стига
 до модела (_thermo_context), а AI изречение за P/C пада в проверката за термини (и в „защо“ на новините). В историята: 14 изречения за P/C в 109 разказа.
 
-РЕАЛНО: tests/fixtures/news_nvidia_2026-11-16.json — macro_brief и термометърът от data/2026-11-16.json (P/C 0.89, 7.4. percentile от 108 дни, червено); т. 2 — реални изречения от
+РЕАЛНО: tests/fixtures/news_nvidia_2026-11-16.json — macro_brief и термометърът от data/2026-11-16.json (P/C 0.89, 7.4-и перцентил от 108 дни, червено); т. 2 — реални изречения от
 разказите на 18.09 и 11.09 (дословно); brief_2026-10-19.json — рамката. СИНТЕТИЧНО (означено): т. 1 — зеленото и жълтото състояние, скрит индикатор.
 Пускане: python test_put_call_line.py
 """
@@ -25,7 +25,7 @@ PC = next(i for i in TH["indicators"] if i["name"] == "Put/Call (SPY)")
 print("── 1. изречението от кода ──")
 assert (PC["value"], PC["percentile"], PC["status"]) == (0.89, 7.4, "red")
 S = th.put_call_sentence(PC)
-assert S == "Put/Call (SPY) 0.89 — 7. percentile от 108 дни: малко хеджове спрямо собствената история — високо самодоволство (червено; само информация — не влиза в режима).", S
+assert S == "Put/Call (SPY) 0.89 — 7-и перцентил от 108 дни: малко хеджове спрямо собствената история — високо самодоволство (червено; само информация — не влиза в режима).", S
 assert "за режима" not in S                                                                             # 27.11.2026 (т. 8): P/C — само информативен от 18.11
 g = th.put_call_sentence({**PC, "value": 1.45, "percentile": 95.0, "status": "green"})                 # СИНТЕТИЧНО
 assert g.endswith("много хеджове спрямо собствената история — страх, сигнал в обратна посока (зелено; само информация — не влиза в режима).")
@@ -39,7 +39,7 @@ assert "Put/Call коефициентът е на 7-ми перцентил" in 
 new, fixed = ai_brief.check_market_terms(txt, [], None, None)
 assert "Put/Call" not in new and [f["term"] for f in fixed] == ["Put/Call"] and "ниско самодоволство" in fixed[0]["sentence"]
 assert len(new) > len(txt) - len(fixed[0]["sentence"]) - 5                                            # останалото — непокътнато
-for sent in ("P/C ratio 0.87 е жълт (леко повишена предпазливост), а IEI/HYG на 0.0 percentile по ниво означава рекордно стегнат кредитен спред — комплацентност, а не комфорт, което прибавя asymmetric downside риск ако нещо се обърка.",
+for sent in ("P/C ratio 0.87 е жълт (леко повишена предпазливост), а IEI/HYG на 0.0-и перцентил по ниво означава рекордно стегнат кредитен спред — комплацентност, а не комфорт, което прибавя asymmetric downside риск ако нещо се обърка.",
              "SPY е под 50DMA (757.83 vs 758.25) при breadth само 28% над 40DMA — повърхностно изглежда слабо, но Put/Call 1.44 и Fed Net Liquidity $5852.5 млрд (↑от $5795.3) осигуряват буфер срещу по-дълбока разпродажба."):
     assert ai_brief.check_market_terms(sent, [], None, None)[0] == ""
 news = [{"headline": "x", "why": "Ниският P/C показва еуфория.", "source_text": "x"}]

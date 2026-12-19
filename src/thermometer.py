@@ -171,7 +171,7 @@ def _evaluate_put_call(pc: float, history: list[float]) -> dict:
         status, note = "yellow", "в нормалния диапазон"
     return {"name": "Put/Call (SPY)", "value": round(pc, 2), "percentile": pct, "history_days": len(history),
             "status": status,
-            "label": f"P/C {pc:.2f} ({pct:.0f}. percentile от {len(history)} дни; {note})"}
+            "label": f"P/C {pc:.2f} ({pct:.0f}-и перцентил от {len(history)} дни; {note})"}
 
 
 def _evaluate_put_call_avg(pc: float, history: list[float], days: int | None = None) -> dict:
@@ -195,7 +195,7 @@ def _evaluate_put_call_avg(pc: float, history: list[float], days: int | None = N
         status, note = "yellow", "в нормалния диапазон"
     return {"name": "Put/Call (SPY)", "value": round(avg, 2), "raw": round(pc, 2), "avg_days": days, "percentile": pct, "history_days": len(hist_ma),
             "status": status,
-            "label": f"P/C {pc:.2f} днес · {days}-дн. средно {avg:.2f} ({pct:.0f}. percentile на средното от {len(hist_ma)} дни; {note}) — цветът е по средното"}
+            "label": f"P/C {pc:.2f} днес · {days}-дн. средно {avg:.2f} ({pct:.0f}-и перцентил на средното от {len(hist_ma)} дни; {note}) — цветът е по средното"}
 
 
 def put_call_sentence(ind: dict | None) -> str | None:
@@ -207,10 +207,10 @@ def put_call_sentence(ind: dict | None) -> str | None:
         return None
     n = ind.get("history_days")
     if ind.get("avg_days") and ind.get("raw") is not None:                            # 16.11.2026 (т. 17): по средното, суровата стойност — до него
-        head = (f"Put/Call (SPY) {ind['avg_days']}-дн. средно {ind['value']:.2f} (днес {ind['raw']:.2f}) — {ind['percentile']:.0f}. percentile"
+        head = (f"Put/Call (SPY) {ind['avg_days']}-дн. средно {ind['value']:.2f} (днес {ind['raw']:.2f}) — {ind['percentile']:.0f}-и перцентил"
                 + (f" от {n} дни" if n else "") + ": ")
     else:
-        head = f"Put/Call (SPY) {ind['value']:.2f} — {ind['percentile']:.0f}. percentile" + (f" от {n} дни" if n else "") + ": "
+        head = f"Put/Call (SPY) {ind['value']:.2f} — {ind['percentile']:.0f}-и перцентил" + (f" от {n} дни" if n else "") + ": "
     # 27.11.2026 (уикенд пакет, т. 8): P/C е само информативен от 18.11 (REGIME_INFO_ONLY) — не „червено / зелено за режима“ (24–27.11 три дни подред)
     meaning = {"red": "малко хеджове спрямо собствената история — високо самодоволство (червено; само информация — не влиза в режима)",
                "green": "много хеджове спрямо собствената история — страх, сигнал в обратна посока (зелено; само информация — не влиза в режима)"}.get(
@@ -383,8 +383,7 @@ def ratio_text(ratio: float) -> str:
     17.12.2026 (пакет 17.12, Д8): VIX9D / VIX3M с три знака. Реално: „ratio 1.10“ при 1.097 — под прага на backwardation (жълто), а на вид — на прага.
     19.12.2026 (пакет 19.12, Г3): винаги, не само около праговете — на 18.12 плочката показваше 0.885, а текстът под нея 0.89. Чиста функция.
     """
-    cuts = (config.VIX_TERM_WARNING_THRESHOLD, config.VIX_TERM_WARNING_THRESHOLD + config.VIX_TERM_FLAT_BAND, config.VIX_TERM_BACKWARDATION_THRESHOLD)
-    return f"{ratio:.3f}" if any(abs(ratio - c) < 0.01 for c in cuts) else f"{ratio:.2f}"
+    return f"{ratio:.3f}"
 
 
 def vix_term_note(ratio: float) -> tuple[str, str]:
@@ -414,11 +413,11 @@ def oas_span(x: dict | None) -> str:
 
 def _pct_ord(p: float, ref: float | None = None, near: float = 2.0) -> str:
     """
-    Перцентилът за текст (08.10, 2д): цяло число с точка ("91."), а на по-малко от `near` пункта от прага (по подразбиране прагът на IEI/HYG spike) — с един знак след запетаята ("90.4"),
-    за да не изглежда "90." като над или под прага. "{_pct_ord(p)} percentile" → "91. percentile" / "90.4 percentile".
+    Перцентилът за текст (08.10, 2д; от 19.12, Г4 — един формат навсякъде: „87-и перцентил“, не „87. percentile“): цяло число ("91-и"), а на по-малко от `near` пункта от прага (по подразбиране прагът на IEI/HYG spike) — с един знак след запетаята ("90.4"),
+    за да не изглежда "90-и" като над или под прага. "{_pct_ord(p)} перцентил" → "91-и перцентил" / "90.4-и перцентил".
     """
     ref = config.IEI_HYG_ROC_SPIKE_PERCENTILE if ref is None else ref
-    return f"{p:.1f}" if abs(p - ref) < near else f"{p:.0f}."
+    return f"{p:.1f}-и" if abs(p - ref) < near else f"{p:.0f}-и"
 
 
 def _percentile_rank(history: list[float], current: float) -> float:
@@ -502,9 +501,9 @@ def _evaluate_credit_spread(ratio, legs: dict | None = None) -> dict:
         "roc_percentile": roc_pct, "spike": spike, "status": status,
         "roc_10d_pct_prev": round(roc_prev, 2) if roc_prev is not None else None, "roc_trend": trend, "roc_trend_text": trend_text,
         **({"iei_10d_pct": leg["IEI"], "hyg_10d_pct": leg["HYG"]} if len(leg) == 2 else {}),
-        "label": f"IEI/HYG {current:.3f} ({level_pct:.0f}. percentile) · "
+        "label": f"IEI/HYG {current:.3f} ({level_pct:.0f}-и перцентил) · "
                  f"{config.IEI_HYG_ROC_WINDOW_DAYS}д RoC {current_roc:+.1f}%{legs_txt} "
-                 f"({_pct_ord(roc_pct)} percentile){note}",
+                 f"({_pct_ord(roc_pct)} перцентил){note}",
     }
 
 
@@ -1255,7 +1254,7 @@ def _funding_stress_indicator(fs: dict | None) -> dict | None:
     hf = fs.get("history_from") or config.FUNDING_STRESS_FROM
     return {"name": name, "value": fs["value"], "status": fs.get("status", "yellow"), "informational": True, "percentile": fs.get("percentile"), "zscore": fs.get("zscore"),
             **({"streak": fs["streak"]} if fs.get("streak") else {}),
-            "as_of": d, "label": (f"{fs['value']:+.1f} б.п. към {d[8:10]}.{d[5:7]} (SOFR {fs['sofr']:.2f}% − IORB {fs['iorb']:.2f}%){w} · {fs['percentile']:.0f}. percentile{z} спрямо историята от "
+            "as_of": d, "label": (f"{fs['value']:+.1f} б.п. към {d[8:10]}.{d[5:7]} (SOFR {fs['sofr']:.2f}% − IORB {fs['iorb']:.2f}%){w} · {fs['percentile']:.0f}-и перцентил{z} спрямо историята от "
                                   f"{hf[5:7]}.{hf[:4]} · термометър, не предсказание: в проучването ни {config.FUNDING_STRESS_RESEARCH_TEXT} · само информативен, не влиза в режима")}
 
 
@@ -1288,7 +1287,7 @@ def credit_oas_verdict(hy: dict | None, iei_hyg: dict | None, ig: dict | None = 
         return None
     level, iei = credit_oas_level(hy, ig), iei_hyg.get("status") in ("yellow", "red")
     i = _shown_pct((ig or {}).get("chg_pct"))
-    nums = f"HY {_shown_pct(hy['chg_pct'])}." + (f", IG {i}." if i is not None else "") + " percentile на промяната"
+    nums = f"HY {_shown_pct(hy['chg_pct'])}-и" + (f", IG {i}-и" if i is not None else "") + " перцентил на промяната"
     if level == "wide":
         return f"кредитен стрес — и IEI/HYG, и OAS се разширяват ({nums})" if iei else f"OAS се разширява ({nums}), IEI/HYG още не"
     if level == "moderate":
@@ -1689,19 +1688,19 @@ def build_thermometer(macro: dict, today: dt.date | None = None) -> dict:
                      f"прага, скритите дни не се броят за спокойни; освобождава се на "
                      f"{config.HYSTERESIS_HIDDEN_RELEASE_DAYS}-ия пореден ден без данни — sizing −50%"),
             "exit_condition": (f"данните за IEI/HYG да се върнат и "
-                               f"{config.IEI_HYG_ROC_WINDOW_DAYS}-дневната RoC percentile да е под "
-                               f"{config.IEI_HYG_ROC_SPIKE_PERCENTILE:.0f}. два поредни дни"),
+                               f"{config.IEI_HYG_ROC_WINDOW_DAYS}-дневната промяна (RoC) да е под "
+                               f"{config.IEI_HYG_ROC_SPIKE_PERCENTILE:.0f}-ия перцентил два поредни дни"),
         })
     elif credit_spike:
         if credit_spike_raw:
             credit_text = (f"IEI/HYG credit spread spike ({credit_ind['roc_10d_pct']:+.1f}% за "
-                           f"{config.IEI_HYG_ROC_WINDOW_DAYS}д{_credit_legs(credit_ind)}, {_pct_ord(credit_ind['roc_percentile'])} percentile) — "
+                           f"{config.IEI_HYG_ROC_WINDOW_DAYS}д{_credit_legs(credit_ind)}, {_pct_ord(credit_ind['roc_percentile'])} перцентил) — "
                            "рязък скок на IEI/HYG (лихви + кредит), автоматичен Defensive режим, sizing −50%")      # 19.10.2026: не "разширяване на credit risk premium"
             credit_state = "active"
         else:
             credit_text = (f"IEI/HYG: spike-ът отшумява ({credit_ind['roc_10d_pct']:+.1f}% за "
-                           f"{config.IEI_HYG_ROC_WINDOW_DAYS}д{_credit_legs(credit_ind)}, {_pct_ord(credit_ind['roc_percentile'])} percentile, "
-                           f"под {config.IEI_HYG_ROC_SPIKE_PERCENTILE:.0f}.), хистерезис — дни под прага: "
+                           f"{config.IEI_HYG_ROC_WINDOW_DAYS}д{_credit_legs(credit_ind)}, {_pct_ord(credit_ind['roc_percentile'])} перцентил, "
+                           f"под {config.IEI_HYG_ROC_SPIKE_PERCENTILE:.0f}-ия), хистерезис — дни под прага: "
                            f"{min(credit_spike_streak, 2)}/2 — override още активен, sizing −50%")
             credit_state = "hysteresis"
         overrides.append({
@@ -1709,9 +1708,9 @@ def build_thermometer(macro: dict, today: dt.date | None = None) -> dict:
             "state": credit_state,
             "text": credit_text,
             "exit_condition": (
-                f"{config.IEI_HYG_ROC_WINDOW_DAYS}-дневната RoC percentile (сега "
-                f"{_pct_ord(credit_ind['roc_percentile'])}) да е под {config.IEI_HYG_ROC_SPIKE_PERCENTILE:.0f}. "
-                f"percentile два поредни дни (хистерезис — дни под прага: {min(credit_spike_streak, 2)}/2); "
+                f"{config.IEI_HYG_ROC_WINDOW_DAYS}-дневната промяна (RoC; сега "
+                f"{_pct_ord(credit_ind['roc_percentile'])} перцентил) да е под {config.IEI_HYG_ROC_SPIKE_PERCENTILE:.0f}-ия "
+                f"перцентил два поредни дни (хистерезис — дни под прага: {min(credit_spike_streak, 2)}/2); "
                 f"без нов скок това става до около {config.IEI_HYG_ROC_WINDOW_DAYS} дни — това е "
                 "прозорецът на изчислението, не непременно реално успокояване"),
         })

@@ -584,11 +584,11 @@ def margin(thermo: dict | None, distribution_days: dict | None = None, dd_status
             p = float(cr["roc_percentile"])
             held = next((o for o in t.get("overrides") or [] if o.get("trigger") == "IEI/HYG"), None)
             if p >= thr:
-                head = f"IEI/HYG 10д RoC {_pct_ord(p)} percentile — над прага {thr:.0f}: override"
+                head = f"IEI/HYG 10д RoC {_pct_ord(p)} перцентил — над прага {thr:.0f}: override"
             elif held:
-                head = f"IEI/HYG 10д RoC {_pct_ord(p)} percentile — под прага {thr:.0f}, но override-ът се държи по хистерезис (2 поредни дни под прага)"
+                head = f"IEI/HYG 10д RoC {_pct_ord(p)} перцентил — под прага {thr:.0f}, но override-ът се държи по хистерезис (2 поредни дни под прага)"
             else:
-                head = f"IEI/HYG 10д RoC {_pct_ord(p)} percentile при праг {thr:.0f} (≥ {thr:.0f} → червен и override Defensive)"
+                head = f"IEI/HYG 10д RoC {_pct_ord(p)} перцентил при праг {thr:.0f} (≥ {thr:.0f} → червен и override Defensive)"
             parts.append(head + (f"; {cr['roc_trend_text']}" if cr.get("roc_trend_text") else ""))
         vix = (by.get("VIX") or {}).get("value")
         if isinstance(vix, (int, float)) and config.REGIME_MARGIN_VIX_NEAR <= vix <= config.VIX_DEFENSIVE_THRESHOLD:

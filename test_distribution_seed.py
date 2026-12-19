@@ -154,8 +154,8 @@ print()
 print("── 6. IEI/HYG: един знак след запетаята около прага ──")
 ref = config.IEI_HYG_ROC_SPIKE_PERCENTILE
 assert ref == 90
-assert th._pct_ord(91.3) == "91.3" and th._pct_ord(90.4) == "90.4" and th._pct_ord(89.6) == "89.6" and th._pct_ord(88.1) == "88.1" and th._pct_ord(88.0) == "88."      # |p − 90| < 2 → един знак (точно 2 пункта вече не)
-assert th._pct_ord(92.0) == "92." and th._pct_ord(87.6) == "88." and th._pct_ord(75.2) == "75." and th._pct_ord(100.0) == "100."
+assert th._pct_ord(91.3) == "91.3-и" and th._pct_ord(90.4) == "90.4-и" and th._pct_ord(89.6) == "89.6-и" and th._pct_ord(88.1) == "88.1-и" and th._pct_ord(88.0) == "88-и"      # |p − 90| < 2 → един знак (точно 2 пункта вече не)
+assert th._pct_ord(92.0) == "92-и" and th._pct_ord(87.6) == "88-и" and th._pct_ord(75.2) == "75-и" and th._pct_ord(100.0) == "100-и"
 print(f"  ✓ 91.3 → «91.3», 90.4 → «90.4», 89.6 → «89.6» (по-малко от 2 пункта от прага {ref}); 92.0 → «92.», 75.2 → «75.» (по-далеч — цяло число с точка, както досега)")
-print("    РЕАЛНО от 08.10: roc_percentile = 91.3 → публикуваният текст казваше «91. percentile», а коментарът на модела — «91.3»; сега и двата са «91.3 percentile»")
+print("    РЕАЛНО от 08.10: roc_percentile = 91.3 → публикуваният текст казваше «91-и перцентил», а коментарът на модела — «91.3»; сега и двата са «91.3-и перцентил»")
 print("\n✅ test_distribution_seed: всичко мина")

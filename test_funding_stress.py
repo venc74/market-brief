@@ -27,7 +27,7 @@ r = ml.funding_spread(S["sofr"], S["ioer"], S["iorb"], D("2026-10-16"))
 assert (r["value"], r["as_of"], r["sofr"], r["iorb"], r["percentile"], r["zscore"], r["status"], r["history_from"], r["n_history"]) == \
        (-2.0, "2026-10-14", 3.88, 3.9, 68.2, 0.22, "green", "2018-04-02", 2131), r
 ind = th._funding_stress_indicator(r)
-assert ind["informational"] and ind["label"].startswith("-2.0 б.п. към 14.10 (SOFR 3.88% − IORB 3.90%)") and "68. percentile, z +0.2 спрямо историята от 04.2018" in ind["label"]
+assert ind["informational"] and ind["label"].startswith("-2.0 б.п. към 14.10 (SOFR 3.88% − IORB 3.90%)") and "68-и перцентил, z +0.2 спрямо историята от 04.2018" in ind["label"]
 assert "термометър, не предсказание: в проучването ни ранен сигнал само в 1 от 3 кризи (2007), 47–72% фалшиви сигнали" in ind["label"] and ind["label"].endswith("само информативен, не влиза в режима")
 print("  ✓", ind["label"])
 

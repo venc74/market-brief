@@ -25,12 +25,12 @@ print("── 1. Запас до смяна на режима ──")
 m15 = rc.margin(B15["thermometer"], B15["distribution_days"])
 WANT15 = ["по броенето Offensive: 1 червен → Defensive (сега 0 червени; зелени 6, минимум 4; видими 8, минимум 6)",
           "distribution days SPY 8/9, QQQ 7/9 — при 9 Offensive се блокира (липсва 1)",
-          "IEI/HYG 10д RoC 88. percentile при праг 90 (≥ 90 → червен и override Defensive); 10-дневната RoC е +0.56% срещу +0.79% преди 5 сесии — спада (забавя се)"]
+          "IEI/HYG 10д RoC 88-и перцентил при праг 90 (≥ 90 → червен и override Defensive); 10-дневната RoC е +0.56% срещу +0.79% преди 5 сесии — спада (забавя се)"]
 assert m15["parts"] == WANT15, m15["parts"]
 assert m15["text"] == "Запас до смяна на режима: " + " · ".join(WANT15)
 print("  ✓ РЕАЛНО 15.10:", m15["text"])
 m09 = rc.margin(B09["thermometer"], B09["distribution_days"])
-assert m09["parts"][0] == "активен override (IEI/HYG) — режимът е Defensive независимо от броенето" and "IEI/HYG 10д RoC 94. percentile — над прага 90: override" in m09["parts"][-1]
+assert m09["parts"][0] == "активен override (IEI/HYG) — режимът е Defensive независимо от броенето" and "IEI/HYG 10д RoC 94-и перцентил — над прага 90: override" in m09["parts"][-1]
 assert "по броенето до Offensive: 0 червени (сега 1: IEI/HYG (Credit Spread)); до Cash: още 2 червени" in m09["parts"]
 print("  ✓ РЕАЛНО 09.10:", m09["text"])
 t = copy.deepcopy(B15["thermometer"])                                                                              # СИНТЕТИЧНО: близки прагове

@@ -30,7 +30,7 @@ print()
 print("── 2. уредът: надписът носи броя (РЕАЛНИЯТ запис от 29.10 + броят от редицата) ──")
 fs = {**FX["brief_2026_10_29"], "streak": got["2026-10-27"]}
 ind = th._funding_stress_indicator(fs)
-assert "+5.0 б.п. към 27.10 (SOFR 3.95% − IORB 3.90%) · +7.0 б.п. за седмица · расте 4-ти пореден отчет · 93. percentile" in ind["label"] and ind["streak"] == {"dir": "up", "n": 4}
+assert "+5.0 б.п. към 27.10 (SOFR 3.95% − IORB 3.90%) · +7.0 б.п. за седмица · расте 4-ти пореден отчет · 93-и перцентил" in ind["label"] and ind["streak"] == {"dir": "up", "n": 4}
 one = th._funding_stress_indicator({**FX["brief_2026_10_29"], "streak": {"dir": "up", "n": 1}})
 old = th._funding_stress_indicator(FX["brief_2026_10_29"])                                                    # запис отпреди 29.10 — без "streak"
 assert "пореден" not in one["label"] and "пореден" not in old["label"] and "streak" not in old

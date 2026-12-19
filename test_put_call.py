@@ -66,7 +66,7 @@ H = [float(i) for i in range(1, 101)]                                           
 for cur, want, pct in ((90.0, "green", 90.0), (89.0, "yellow", 89.0), (11.0, "yellow", 11.0), (10.0, "red", 10.0), (1.0, "red", 1.0), (150.0, "green", 100.0)):
     r = th._evaluate_put_call(cur, H)
     assert (r["status"], r["percentile"]) == (want, pct), (cur, r)
-assert th._evaluate_put_call(50.0, H)["label"] == "P/C 50.00 (50. percentile от 100 дни; в нормалния диапазон)"
+assert th._evaluate_put_call(50.0, H)["label"] == "P/C 50.00 (50-и перцентил от 100 дни; в нормалния диапазон)"
 r = th._evaluate_put_call(5.0, H); assert "самодоволство" in r["label"] and r["history_days"] == 100
 long = [float(i) for i in range(1, 400)]                                         # само последните PUTCALL_LOOKBACK=252 стойности
 assert th._evaluate_put_call(399.0, long)["history_days"] == 252
@@ -75,7 +75,7 @@ with contextlib.redirect_stdout(buf):
     short = th._evaluate_put_call(1.0, [1.0] * 29)                               # 29 < 30 → скрит
 assert short["hide"] is True and short["value"] is None and "недостатъчна история" in buf.getvalue()
 assert th._evaluate_put_call(1.0, [1.0] * 30).get("hide") is None
-print("  ✓ 90. percentile → зелено, 89. → жълто; 10. → червено, 11. → жълто; над историята → 100.; само последните 252 дни; под 30 дни → скрит")
+print("  ✓ 90-и перцентил → зелено, 89. → жълто; 10. → червено, 11. → жълто; над историята → 100.; само последните 252 дни; под 30 дни → скрит")
 
 print()
 print("── СИНТЕТИЧНО: провал на данните скрива индикатора ──")
