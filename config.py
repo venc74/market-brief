@@ -1097,6 +1097,7 @@ ENABLE_BAR_FRESHNESS = os.getenv("ENABLE_BAR_FRESHNESS", "1") == "1"
 # (SPY тренд), distribution days и макрото; цените — до центове, обемът — мащабиран по предишната сесия (5-мин. е 62–91% от дневния). Под MIN_SHARE от баровете — не.
 ENABLE_BAR_ASSEMBLY = os.getenv("ENABLE_BAR_ASSEMBLY", "1") == "1"
 BAR_ASSEMBLY_SYMBOLS = [s.strip() for s in os.getenv("BAR_ASSEMBLY_SYMBOLS", "SPY,QQQ").split(",") if s.strip()]
+ENABLE_RECOMPUTE = int(os.getenv("ENABLE_RECOMPUTE", 1))      # 19.12.2026 (пакет 19.12, Б3): сутрин без дневния бар → в 15:05 пълно преизчисляване (src/recompute.py, стъпка преди карето)
 BAR_ASSEMBLY_MIN_SHARE = float(os.getenv("BAR_ASSEMBLY_MIN_SHARE", 0.9))
 BAR_FRESHNESS_PROBE = ("SPY", "QQQ", "IWM", "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "JPM", "XOM", "UNH", "HD", "CAT", "LIN", "NEE", "PLD", "PG", "V", "BRK-B")
 BAR_FRESHNESS_MIN_SHARE = float(os.getenv("BAR_FRESHNESS_MIN_SHARE", 0.95))     # дял от кошницата с пресен бар (SPY — задължително)

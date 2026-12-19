@@ -486,8 +486,10 @@ def _display_names() -> dict:
         return {}
 
 
-def run() -> dict:
-    today = dt.date.today().isoformat()
+def run(recompute: dict | None = None) -> dict:
+    """recompute — 19.12.2026 (пакет 19.12, Б3): преизчисляването в 15:05 (src/recompute.py: {"brief" — сутрешният, "day", …}); None — обикновеният сутрешен бриф."""
+    from src import recompute as _rc
+    today = (recompute or {}).get("day") or dt.date.today().isoformat()
     run_started_utc = dt.datetime.now(dt.timezone.utc)                   # 04.12.2026 (Б5): часът на брифа — „ново“ при наблюдаваните на следващия ден е след него
     print(f"═══ AI Инвестиционен Бриф · {today} ═══")
     if config.ENABLE_MARKET_CLOSED_SKIP and not setup_rules.is_session(dt.date.fromisoformat(today)):
@@ -537,6 +539,8 @@ def run() -> dict:
                                     label="Сглобяването на дневния бар от 5-мин.", consequence="режимът и distribution days остават по последния дневен бар на Yahoo")
         if assembled_bars:
             bar_freshness.LAST_DIAG["assembled"] = assembled_bars                 # банерът и brief["bar_freshness"] го казват
+    if not recompute:                                                                 # 19.12.2026 (пакет 19.12, Б3): застояло утро → състоянието преди записите, за 15:05
+        (_rc.save_base(today) if _bf_m.get("ok") is False and config.ENABLE_RECOMPUTE else _rc.drop_base())
     if missed_sessions:
         print(f"      Пропуснати сесии (предишният бриф нямаше бара): {missed_sessions}")
 
@@ -1265,6 +1269,9 @@ def run() -> dict:
         "backtest": backtest_summary,
     }
 
+    if recompute:                                                        # 19.12.2026 (Б3): сутрешните новини / календар / банери + какво се промени
+        brief = _rc.merge(brief, recompute["brief"], now_utc=recompute.get("now"), books_before=recompute.get("books"),
+                          books_after=backtest._load_tracker() if config.ENABLE_BACKTEST else None)
     # 04.11.2026 (четвърти преглед, Н7): повторен сутрешен бриф СЛЕД обновяването преди отварянето (ръчно, в същия ден) пази карето — до 04.11 страницата се рендерираше без него,
     # макар data/preopen/<дата>.json да го имаше. В обичайния сутрешен run файлът за деня още не съществува.
     pre = preopen_today(today)
@@ -1278,6 +1285,9 @@ def run() -> dict:
         encoding="utf-8")
 
     print("[7/7] Рендериране + доставка…")
+    if recompute:                                                        # без имейл; часът на страницата остава на сутрешния бриф, карето казва кога е преизчислено
+        render_dashboard(brief, as_of=dt.date.fromisoformat(today), generated=recompute.get("generated"))
+        return brief
     render_dashboard(brief)
     email_html = render_email(brief)
     subject = (f"[{thermo['regime']}] AI Бриф {dt.date.today().strftime('%d.%m')} · "

@@ -22,7 +22,7 @@ concurrency:
 jobs:
   preopen:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40                # 19.12.2026 (Б3): + преизчисляването (до 14 мин., само в ден със сглобен бар); обикновено обновяването е ~2 мин.
     steps:
       - uses: actions/checkout@v5
 
@@ -34,9 +34,26 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # 19.12.2026 (пакет 19.12, Б3): сутрешният бриф е тръгнал без дневния бар (Yahoo не го е обновил) → тук, преди карето и отварянето, целият бриф наново по истинския бар
+      # (режим, карти, книги; без AI и без имейл). В обикновен ден — излиза за секунди. Провал / изтекло време → data/ и docs/ се връщат, карето казва защо.
+      - name: Recompute (assembled daily bar)
+        id: recompute
+        timeout-minutes: 14
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          EDGAR_UA: ${{ secrets.EDGAR_UA }}
+        run: python src/recompute.py
+
+      - name: Restore after a failed recompute
+        if: steps.recompute.outcome != 'success'
+        run: git checkout -- data docs && git clean -fdq data docs
+
       - name: Pre-open update
         id: preopen
         env:
+          RECOMPUTE_OUTCOME: ${{ steps.recompute.outcome }}
+          RECOMPUTE_WHY: ${{ steps.recompute.outputs.why }}
           EDGAR_UA: ${{ secrets.EDGAR_UA }}
           BLS_API_KEY: ${{ secrets.BLS_API_KEY }}          # 07.12.2026: числата на данните в карето — BLS API v2 с ключа; без тайната — v1, както досега
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
@@ -47,10 +64,13 @@ jobs:
 
       - name: Commit pre-open
         if: always()
+        env:
+          RECOMPUTED: ${{ steps.recompute.outputs.done }}
         run: |
           git config user.name "brief-bot"
           git config user.email "actions@github.com"
           git add data/preopen docs/index.html 2>/dev/null || true          # 03.11.2026: обновяването преди отварянето (данните и страницата с карето)
+          if [ "$RECOMPUTED" = "1" ]; then git add data docs; fi            # 19.12.2026 (Б3): преизчисленият бриф — книгите, архивът и страницата
           git diff --cached --quiet && exit 0
           git commit -m "options record / pre-open: $(date -u +%F)"
           # Само обновяването преди отварянето се качва оттук; всичко друго, писано по време на run-а, се слага настрана, после pull --rebase с до 4 опита.

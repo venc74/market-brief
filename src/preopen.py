@@ -1032,6 +1032,10 @@ def email_html(res: dict) -> str:
     parts = [f"<div style='font-family:Arial,sans-serif;font-size:13px;color:#111'><b>Преди отварянето · {e(res['date'][8:10])}.{e(res['date'][5:7])}, "
              f"{e(res.get('time_ny', ''))} Ню Йорк ({e(res.get('time_berlin', ''))} Берлин)</b><br><span style='color:#6b7280'>Само информация, не препоръка. Цените са от премаркета "
              f"(Yahoo, 5-минутни бари); обемът там често липсва.</span>"]
+    if res.get("recomputed"):                                                       # 19.12.2026 (пакет 19.12, Б3)
+        parts.append(f"<div style='margin-top:6px;padding:6px 9px;border-left:3px solid #92400e'><b>↻ {e(res['recomputed'])}</b></div>")
+    if res.get("recompute_note"):
+        parts.append(f"<div style='margin-top:6px;color:#991b1b'>⚠ {e(res['recompute_note'])}</div>")
     if volume_note(res):
         parts.append(f"<div style='margin-top:6px;color:#92400e'>⚠ {e(volume_note(res))}.</div>")
     cov = res.get("coverage") or {}
@@ -1635,6 +1639,11 @@ def main(now_utc=None) -> int:
         except Exception as e:
             res["sofr_update"] = None
             print(f"::warning::[preopen] SOFR не се обнови: {type(e).__name__}: {e}")
+    if brief:                                                                      # 19.12.2026 (пакет 19.12, Б3): по сглобен бар и непреизчислен → защо
+        from src import recompute
+        res["recompute_note"] = recompute.note(brief)
+        if (brief.get("recomputed") or {}).get("text"):
+            res["recomputed"] = brief["recomputed"]["text"]
     if brief and config.PREOPEN_FOREIGN_REFRESH:                                   # 19.12.2026 (пакет 19.12, Б4): чуждите редове — с днешното затваряне
         try:
             res["foreign_refresh"] = refresh_foreign(brief, now)

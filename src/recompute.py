@@ -1,0 +1,274 @@
+"""
+Пълното преизчисляване в 15:05 (19.12.2026, пакет 19.12, Б3 — решено): когато сутрешният бриф е тръгнал БЕЗ дневния бар за последната сесия (Yahoo не го е обновил до 07:30 —
+сглобен от 5-мин. за SPY / QQQ, а скрийнърите, картите и книгите по стария бар), до 15:05 Берлин барът вече го има. Тогава целият бриф върви наново — режимът, distribution days,
+секторите, картите (CANSLIM, GLB, Kullamägi, EP) и книгите — преди отварянето (15:30), за да са по истинския бар.
+
+Какво НЕ върви наново (KEEP_STEPS / KEEP_KEYS): новините, крипто, календарът, „Нощта“, „Данни вчера“, моделът — не зависят от бара; остават сутрешните. Без AI (ключът го няма в тази
+задача) и без имейл. Put/Call — сутрешният (обемът на опциите преди отварянето вече може да е нулиран).
+
+Книгите: застоялото утро записва в data/recompute_base.json състоянието ПРЕДИ записите си (save_base — книгите, престоят на режима, RS хистерезисът, дневникът на EP); тук то се връща и
+денят се записва наново по истинския бар — сутрешните записи по стария бар (YUM № 2 от 16.12) не остават.
+
+  needed(brief)   — сутрешният бриф е по застоял бар и още не е преизчислен;
+  save_base(day)  — от main.run, само в застоял ден, преди резолюцията на книгите;
+  merge(new, old) — сутрешните части в новия бриф, цените на наблюдаваните и brief["recomputed"] (кога, защо, какво се промени);
+  main()          — отделна стъпка в options_record.yml ПРЕДИ карето: прозорецът (preopen.skip_reason) → барът дойде ли → main.run(recompute=…). Провал → стъпката в workflow-а връща
+                    data/ и docs/ както са били, а карето казва, че брифът е останал по сглобения бар (note()).
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
+import config
+
+BASE_NAME = "recompute_base.json"
+STATE_FILES = ("backtest_tracker.json", "regime_override_state.json", "screener_rs_state.json", "ep_ah_log.json", "glb_state.json")
+# Стъпките, които не зависят от дневния бар — стойността им е от сутрешния бриф (steps.KEEP: име → стойност)
+KEEP_STEPS = {"model": None, "news": "news", "crypto": "crypto", "econ_yesterday": "econ_yesterday", "week_calendar": "week_calendar", "bls_key": "bls_key", "overnight": "overnight",
+              "watch": "watch", "ins_watch": "insider_buying_watch_status", "splits_report": "splits_report"}
+KEEP_KEYS = ("generated_utc", "news", "news_diag", "news_window", "news_terms_fixed", "crypto", "top_themes", "top_themes_more", "week_calendar", "econ_yesterday", "bls_key", "overnight",
+             "splits", "splits_report", "model_info", "ai_truncations", "ai_field_drops", "ai_field_subs", "ai_mixed_drops", "ai_spelling_fixes", "ai_usage", "watch_status",
+             "insider_buying_watch_status", "watch_earnings")
+KEEP_SOURCES = tuple(KEEP_STEPS) + ("news_sources", "fred_key", "ai", "translation", "email")      # банерите на запазените стъпки — сутрешните
+
+
+def _dm(iso) -> str:
+    s = str(iso or "")
+    return f"{s[8:10]}.{s[5:7]}" if len(s) >= 10 else "?"
+
+
+def needed(brief: dict | None) -> dict | None:
+    """Сутрешният бриф е по застоял бар → {"expected", "data_from", "assembled"}; иначе (или вече преизчислен) None. Чиста функция."""
+    bf = (brief or {}).get("bar_freshness") or {}
+    if bf.get("ok") is not False or not bf.get("expected") or (brief or {}).get("recomputed"):
+        return None
+    return {"expected": bf["expected"], "data_from": bf.get("data_from"), "assembled": bool(bf.get("assembled"))}
+
+
+def save_base(day: str, data_dir=None) -> bool:
+    """Състоянието преди записите на застоялото утро (STATE_FILES) → data/recompute_base.json. Провал → False (преизчисляването тръгва от текущите книги)."""
+    d = pathlib.Path(data_dir or config.DATA_DIR)
+    try:
+        files = {n: ((d / n).read_text(encoding="utf-8") if (d / n).exists() else None) for n in STATE_FILES}
+        (d / BASE_NAME).write_text(json.dumps({"date": day, "files": files}, ensure_ascii=False), encoding="utf-8")
+        return True
+    except Exception as e:
+        print(f"[recompute] състоянието преди застоялото утро не се записа: {type(e).__name__}: {e}")
+        return False
+
+
+def restore_base(day: str, data_dir=None) -> bool:
+    """Връща STATE_FILES от data/recompute_base.json, ако е за днес; файлът се маха. False — няма такъв (книгите остават с днешните сутрешни записи)."""
+    d = pathlib.Path(data_dir or config.DATA_DIR)
+    p = d / BASE_NAME
+    try:
+        base = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+        if base.get("date") != day:
+            return False
+        for n, txt in (base.get("files") or {}).items():
+            if n not in STATE_FILES:
+                continue
+            if txt is None:
+                (d / n).unlink(missing_ok=True)
+            else:
+                (d / n).write_text(txt, encoding="utf-8")
+        p.unlink()
+        return True
+    except Exception as e:
+        print(f"[recompute] състоянието преди утрото не се върна: {type(e).__name__}: {e}")
+        return False
+
+
+def drop_base(data_dir=None) -> None:
+    """Обикновено утро: остатък от предишен застоял ден (непреизчислен) не се пази."""
+    try:
+        (pathlib.Path(data_dir or config.DATA_DIR) / BASE_NAME).unlink(missing_ok=True)
+    except Exception:
+        pass
+
+
+def _cards(b: dict | None) -> dict[str, set]:
+    b = b or {}
+    g = lambda rows: {c.get("ticker") for c in rows or [] if c.get("ticker")}
+    return {"CANSLIM": g(b.get("action")) | g(b.get("watchlist")), "Kullamägi": g(b.get("qm_breakout")), "GLB": g(b.get("glb_candidates")), "EP": g((b.get("qm_ep") or {}).get("rows"))}
+
+
+_BOOKS = {"action": "Action", "buystop": "Buy-stop", "qm_breakout": "Kullamägi", "glb_wish": "GLB (close)", "glb_wish_high": "GLB по Уиш"}
+
+
+def book_changes(before: dict | None, after: dict | None) -> list[str]:
+    """Разликата между книгите сутринта и след преизчисляването (tracker {ключ: запис}) → редове по книга: нови, отпаднали, сменен статус. Чиста функция."""
+    a, b = before or {}, after or {}
+    tag = lambda r: f"{r.get('ticker')} ({_dm(r.get('signal_date') or r.get('brief_date') or r.get('entry_date'))})"
+    out: dict[str, dict] = {}
+    for k in sorted(set(a) | set(b)):
+        r = b.get(k) or a.get(k)
+        if not isinstance(r, dict) or not r.get("ticker"):
+            continue
+        s = out.setdefault(_BOOKS.get(r.get("category") or "action", str(r.get("category"))), {"нови": [], "отпаднали": [], "сменен статус": []})
+        if k not in a:
+            s["нови"].append(tag(r))
+        elif k not in b:
+            s["отпаднали"].append(tag(r))
+        elif (a[k].get("status"), a[k].get("entry_price")) != (b[k].get("status"), b[k].get("entry_price")):
+            s["сменен статус"].append(f"{r.get('ticker')} ({a[k].get('status')} → {b[k].get('status')})")
+    return [f"{bk}: " + "; ".join(f"{w} {', '.join(v)}" for w, v in s.items() if v) for bk, s in out.items() if any(s.values())]
+
+
+def changes(old: dict, new: dict, books: list[str] | None = None) -> list[str]:
+    """Какво се промени спрямо сутрешния бриф — редове от кода (режим, distribution days, карти, книги); без промяна — казва го. Чиста функция."""
+    out = []
+    r0, r1 = (old.get("thermometer") or {}).get("regime"), (new.get("thermometer") or {}).get("regime")
+    out.append(f"режим {r0} → {r1}" if r0 != r1 else f"режим {r1} (без промяна)")
+    dd = lambda b: {k: (b.get("distribution_days") or {}).get(f"{k.lower()}_count") for k in ("SPY", "QQQ")}
+    d0, d1 = dd(old), dd(new)
+    if d0 != d1:
+        out.append("distribution days " + ", ".join(f"{k} {d0[k] if d0[k] is not None else '?'} → {d1[k] if d1[k] is not None else '?'}" for k in d1 if d0[k] != d1[k]))
+    c0, c1 = _cards(old), _cards(new)
+    for k in c1:
+        plus, minus = sorted(c1[k] - c0[k]), sorted(c0[k] - c1[k])
+        if plus or minus:
+            out.append(f"{k}: " + "; ".join(x for x in (f"нови {', '.join(plus)}" if plus else "", f"отпаднали {', '.join(minus)}" if minus else "") if x))
+    if c0 == c1:
+        out.append("картите са същите")
+    return out + [f"книга {x}" for x in (books if books else [])] + ([] if books else ["книгите — без промяна"] if books is not None else [])
+
+
+def merge(new: dict, old: dict, *, now_utc=None, books_before: dict | None = None, books_after: dict | None = None, facts_fn=None) -> dict:
+    """
+    Новият бриф + сутрешните части, които не зависят от бара (KEEP_KEYS), банерите на запазените стъпки и цените на наблюдаваните по новия бар. new["recomputed"] — кога, за коя сесия,
+    какво се промени. Мутира и връща new.
+    """
+    for k in KEEP_KEYS:
+        if k in old:
+            new[k] = old[k]
+    ours = lambda w: str(w.get("source") or "").split(":")[0] in KEEP_SOURCES
+    new["data_warnings"] = [w for w in old.get("data_warnings") or [] if ours(w)] + [w for w in new.get("data_warnings") or [] if not ours(w)]
+    rows = [r for r in old.get("watch") or []]
+    try:
+        from src import watch_monitor as wm
+        us = [r["ticker"] for r in rows if not wm.is_foreign(r.get("ticker"))]
+        fx = (facts_fn or wm.facts)(us) if us else {}
+        for r in rows:
+            p = (fx.get(r.get("ticker")) or {}).get("price")
+            if p:
+                r.setdefault("facts", {})["price"] = p
+    except Exception as e:
+        print(f"[recompute] цените на наблюдаваните остават сутрешните: {type(e).__name__}: {e}")
+    new["watch"] = rows
+    at = (now_utc or dt.datetime.now(dt.timezone.utc))
+    from src import preopen
+    when = preopen._ny(at).tz_convert("Europe/Berlin").strftime("%H:%M")
+    bf = old.get("bar_freshness") or {}
+    ch = changes(old, new, book_changes(books_before, books_after) if books_before is not None else None)
+    new["recomputed"] = {"at": when, "session": bf.get("expected"), "morning_data_from": bf.get("data_from"), "morning_assembled": bool(bf.get("assembled")),
+                         "morning_regime": (old.get("thermometer") or {}).get("regime"), "changes": ch,
+                         "text": f"Преизчислено в {when} с дневния бар за {_dm(bf.get('expected'))} (сутринта Yahoo даваше до {_dm(bf.get('data_from'))}"
+                                 f"{'; SPY / QQQ — сглобени от 5-мин.' if bf.get('assembled') else ''}). Промени: {' · '.join(ch)}. Новините и календарът са сутрешните."}
+    return new
+
+
+def note(brief: dict | None) -> str | None:
+    """
+    За карето в 15:05: преизчислен → None (брифът сам го казва); застоял и НЕпреизчислен → защо (RECOMPUTE_WHY / RECOMPUTE_OUTCOME от предишната стъпка на workflow-а); обикновен ден → None.
+    """
+    n = needed(brief)
+    if not n:
+        return None
+    why = (os.getenv("RECOMPUTE_WHY") or "").strip()
+    if not why:
+        oc = (os.getenv("RECOMPUTE_OUTCOME") or "").strip()
+        why = "преизчисляването пропадна или не стигна времето" if oc and oc != "success" else "преизчисляването не тръгна"
+    return (f"Сутрешният бриф е по {'сглобен' if n['assembled'] else 'стар'} бар (няма дневния за {_dm(n['expected'])}) и в 15:05 не е преизчислен: {why}. "
+            "Режимът, картите и книгите са сутрешните.")
+
+
+def _output(**kv) -> None:
+    p = os.getenv("GITHUB_OUTPUT")
+    if p:
+        with open(p, "a", encoding="utf-8") as f:
+            for k, v in kv.items():
+                f.write(f"{k}={str(v).replace(chr(10), ' ')}\n")
+
+
+def keep_values(brief: dict) -> dict:
+    """Стойностите на запазените стъпки (steps.KEEP). „model“ — сутрешният избор. Чиста функция."""
+    out = {name: brief.get(key) for name, key in KEEP_STEPS.items() if key}
+    out["model"] = {"model": config.CLAUDE_MODEL, "source": "static", "rejected": None, "rejected_reason": "", "banner": {}, **(brief.get("model_info") or {})}
+    return out
+
+
+def prepare(old: dict, day: str, now) -> dict:
+    """
+    Преди main.run: запазените стъпки, заглавията на утрото (груповото движение ги чете), сутрешният Put/Call, книгите и престоят — от състоянието преди застоялото утро; сутрешният
+    бриф се маха от data/ (иначе се чете като предишен и захранва книгите с картите по стария бар). → аргументът recompute на main.run.
+    """
+    import copy
+    from src import steps, news_aggregator, thermometer, backtest, preopen
+    steps.KEEP.clear()
+    steps.KEEP.update(keep_values(old))
+    news_aggregator.LAST_RAW[:] = preopen.morning_pool(old)
+    pc = next((i for i in (old.get("thermometer") or {}).get("indicators") or [] if str(i.get("name", "")).startswith("Put/Call")), None)
+    if pc:
+        thermometer.market_put_call = lambda today=None: copy.deepcopy(pc)
+    books = backtest._load_tracker() if config.ENABLE_BACKTEST else None
+    print("[recompute] книгите: " + ("от състоянието преди сутрешния бриф" if restore_base(day) else "няма състояние отпреди утрото — продължават от сутрешните"))
+    (config.DATA_DIR / f"{day}.json").unlink(missing_ok=True)
+    page = config.DOCS_DIR / "index.html"
+    gen = preopen.morning_generated(page.read_text(encoding="utf-8") if page.exists() else None)
+    return {"brief": old, "day": day, "now": now, "books": books, "generated": gen}
+
+
+def main(now_utc=None, run_fn=None, probe_fn=None) -> int:
+    """Входната точка (options_record.yml, преди карето). 0 — готово или няма нужда; 1 — провал (workflow-ът връща data/ и docs/)."""
+    from src import preopen, bar_freshness
+    now = now_utc or dt.datetime.now(dt.timezone.utc)
+    if not config.ENABLE_RECOMPUTE:
+        return 0
+    if preopen.skip_reason(now):
+        print("[recompute] извън прозореца на обновяването — пропуска се")
+        return 0
+    day = preopen._ny(now).date().isoformat()
+    bp = config.DATA_DIR / f"{day}.json"
+    try:
+        old = json.loads(bp.read_text(encoding="utf-8")) if bp.exists() else {}
+    except Exception as e:
+        print(f"::warning::[recompute] сутрешният бриф не се прочете ({type(e).__name__})")
+        return 0
+    n = needed(old)
+    if not n:
+        print(f"[recompute] не е нужно: {'няма сутрешен бриф' if not old else 'вече е преизчислен' if old.get('recomputed') else 'сутрешният бриф е по пресен дневен бар'}")
+        return 0
+    try:
+        pr = (probe_fn or bar_freshness.probe)(dt.date.fromisoformat(day))
+    except Exception as e:
+        pr = {"ok": None, "error": type(e).__name__}
+    if not pr.get("ok"):
+        why = f"Yahoo още няма дневния бар за {_dm(n['expected'])}" if pr.get("ok") is False else f"Yahoo не отговори ({pr.get('error') or 'неизвестна причина'})"
+        print(f"::warning::[recompute] {why} — сутрешният бриф остава")
+        _output(done=0, why=why)
+        return 0
+    print(f"[recompute] дневният бар за {_dm(n['expected'])} вече го има — пълно преизчисляване")
+    if run_fn is None:
+        from src import main as _m
+        run_fn = _m.run
+    from src import steps
+    try:
+        out = run_fn(recompute=prepare(old, day, now))
+    finally:
+        steps.KEEP.clear()
+    if not (out or {}).get("recomputed"):
+        print("::error::[recompute] преизчисляването не завърши")
+        return 1
+    print(f"[recompute] {out['recomputed']['text']}")
+    _output(done=1)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

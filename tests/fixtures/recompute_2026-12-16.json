@@ -1,0 +1,443 @@
+{
+ "_note": "РЕАЛНО: сутрешният бриф от 16.12.2026 (commit c18e6a3, Yahoo без бар за 15.12) — извадка; „after“ — преизчислен на 19.12.2026 с реалните барове на Yahoo до 15.12 (симулация на 15:05, без AI / EDGAR / FRED). Книгите — само променените записи + 3 непроменени.",
+ "morning": {
+  "date": "2026-12-16",
+  "generated_utc": "2026-12-16T06:30:59+00:00",
+  "bar_freshness": {
+   "ok": false,
+   "expected": "2026-12-15",
+   "spy_last": "2026-12-14",
+   "basket_n": 20,
+   "basket_fresh": 0,
+   "stale": [
+    "AAPL",
+    "AMZN",
+    "BRK-B",
+    "CAT",
+    "GOOGL",
+    "HD",
+    "IWM",
+    "JPM",
+    "LIN",
+    "META",
+    "MSFT",
+    "NEE",
+    "NVDA",
+    "PG",
+    "PLD",
+    "QQQ",
+    "SPY",
+    "UNH",
+    "V",
+    "XOM"
+   ],
+   "data_from": "2026-12-14",
+   "error": null,
+   "attempts": 5,
+   "waited_sec": 1206,
+   "universe": {
+    "expected": "2026-12-15",
+    "n": 918,
+    "stale": 918,
+    "share": 1.0,
+    "by_date": {
+     "2026-12-14": 918
+    },
+    "stale_cards": [
+     "WELL",
+     "WMG",
+     "USFD",
+     "NDAQ",
+     "EXPD",
+     "REGN",
+     "CBOE",
+     "THC",
+     "HAS",
+     "ABNB",
+     "OMC",
+     "GWW",
+     "LYV",
+     "YUM"
+    ]
+   }
+  },
+  "thermometer": {
+   "regime": "Defensive",
+   "indicators": [
+    {
+     "name": "Put/Call (SPY)",
+     "value": 1.0,
+     "status": "yellow"
+    }
+   ]
+  },
+  "distribution_days": {
+   "spy_count": 8,
+   "qqq_count": 8
+  },
+  "action": [],
+  "watchlist": [
+   {
+    "ticker": "WELL"
+   },
+   {
+    "ticker": "WMG"
+   },
+   {
+    "ticker": "USFD"
+   },
+   {
+    "ticker": "NDAQ"
+   },
+   {
+    "ticker": "EXPD"
+   },
+   {
+    "ticker": "REGN"
+   },
+   {
+    "ticker": "CBOE"
+   },
+   {
+    "ticker": "THC"
+   },
+   {
+    "ticker": "HAS"
+   },
+   {
+    "ticker": "ABNB"
+   },
+   {
+    "ticker": "OMC"
+   },
+   {
+    "ticker": "GWW"
+   }
+  ],
+  "qm_breakout": [
+   {
+    "ticker": "ABNB"
+   }
+  ],
+  "glb_candidates": [
+   {
+    "ticker": "GWW"
+   },
+   {
+    "ticker": "LYV"
+   },
+   {
+    "ticker": "YUM"
+   }
+  ],
+  "qm_ep": {
+   "rows": []
+  },
+  "news": [
+   {
+    "title": "Trump says he spoke to Xi about allegations against Nvidia CEO Jensen Huang",
+    "source": "CNBC"
+   },
+   {
+    "title": "Nvidia stock halves from October’s record high",
+    "source": "FT World"
+   }
+  ],
+  "data_warnings": [
+   {
+    "source": "health:daily_bars",
+    "level": "warn",
+    "message": "Здравна проверка: дневните данни са от 14.12 (Yahoo не е обновил сесията 15.12; изчакано 20 мин) — скрийнърът, картите и термометърът са с данните от предишната сесия. Засегнати карти: WELL, WMG, USFD, NDAQ, EXPD, REGN, CBOE, THC, HAS, ABNB, OMC, GWW, LYV, YUM."
+   },
+   {
+    "source": "health:books",
+    "level": "warn",
+    "message": "Здравна проверка: цените за живите записи в книгите са до 14.12, очаквано 15.12 — резолюцията може да изостава."
+   }
+  ]
+ },
+ "after": {
+  "date": "2026-12-16",
+  "generated_utc": "2026-12-16T06:30:59+00:00",
+  "bar_freshness": {
+   "ok": true,
+   "expected": "2026-12-15",
+   "spy_last": "2026-12-15",
+   "basket_n": 20,
+   "basket_fresh": 20,
+   "stale": [],
+   "data_from": null,
+   "error": null,
+   "attempts": 1,
+   "waited_sec": 2,
+   "universe": {
+    "expected": "2026-12-15",
+    "n": 918,
+    "stale": 0,
+    "share": 0.0,
+    "by_date": {},
+    "stale_cards": []
+   }
+  },
+  "thermometer": {
+   "regime": "Cash",
+   "indicators": [
+    {
+     "name": "Put/Call (SPY)",
+     "value": 1.0,
+     "status": "yellow"
+    }
+   ]
+  },
+  "distribution_days": {
+   "spy_count": 9,
+   "qqq_count": 9
+  },
+  "action": [],
+  "watchlist": [
+   {
+    "ticker": "WELL"
+   },
+   {
+    "ticker": "WMG"
+   },
+   {
+    "ticker": "USFD"
+   },
+   {
+    "ticker": "CBOE"
+   },
+   {
+    "ticker": "REGN"
+   },
+   {
+    "ticker": "THC"
+   },
+   {
+    "ticker": "HAS"
+   }
+  ],
+  "qm_breakout": [],
+  "glb_candidates": [
+   {
+    "ticker": "LSCC"
+   },
+   {
+    "ticker": "LYV"
+   }
+  ],
+  "qm_ep": {
+   "rows": []
+  },
+  "news": [
+   {
+    "title": "Trump says he spoke to Xi about allegations against Nvidia CEO Jensen Huang",
+    "source": "CNBC"
+   },
+   {
+    "title": "Nvidia stock halves from October’s record high",
+    "source": "FT World"
+   }
+  ],
+  "data_warnings": [
+   {
+    "source": "fred",
+    "level": "warn",
+    "message": "FRED: липсва FRED_API_KEY — серийте от FRED (2s10s, Net Liquidity, SOFR − IORB, ядрената инфлация) са празни днес; скритите индикатори не са „без данни на пазара“."
+   }
+  ]
+ },
+ "book_morning": {
+  "SN_2026-10-08_qm": {
+   "ticker": "SN",
+   "category": "qm_breakout",
+   "status": "not_triggered",
+   "entry_price": 185.19000244140625,
+   "signal_date": "2026-10-07",
+   "brief_date": null,
+   "entry_date": "2026-10-08"
+  },
+  "SANM_2026-10-08_qm": {
+   "ticker": "SANM",
+   "category": "qm_breakout",
+   "status": "not_triggered",
+   "entry_price": 219.41000366210938,
+   "signal_date": "2026-10-07",
+   "brief_date": null,
+   "entry_date": "2026-10-08"
+  },
+  "SITM_2026-10-08_qm": {
+   "ticker": "SITM",
+   "category": "qm_breakout",
+   "status": "not_triggered",
+   "entry_price": 665.1599731445312,
+   "signal_date": "2026-10-07",
+   "brief_date": null,
+   "entry_date": "2026-10-08"
+  },
+  "GILD_2026-10-27_gwh": {
+   "ticker": "GILD",
+   "category": "glb_wish_high",
+   "status": "open",
+   "entry_price": 158.69,
+   "signal_date": "2026-10-26",
+   "brief_date": null,
+   "entry_date": "2026-10-27"
+  },
+  "EHC_2026-10-30_gwh": {
+   "ticker": "EHC",
+   "category": "glb_wish_high",
+   "status": "open",
+   "entry_price": 131.49,
+   "signal_date": "2026-10-29",
+   "brief_date": null,
+   "entry_date": "2026-10-30"
+  },
+  "GWW_2026-11-30_gwh": {
+   "ticker": "GWW",
+   "category": "glb_wish_high",
+   "status": "open",
+   "entry_price": 1431.87,
+   "signal_date": "2026-11-27",
+   "brief_date": null,
+   "entry_date": "2026-11-30"
+  },
+  "WTS_2026-12-08_buystop": {
+   "ticker": "WTS",
+   "category": "buystop",
+   "status": "open",
+   "entry_price": 377.17,
+   "signal_date": null,
+   "brief_date": null,
+   "entry_date": "2026-12-08"
+  },
+  "BMRN_2026-12-10_qm": {
+   "ticker": "BMRN",
+   "category": "qm_breakout",
+   "status": "open",
+   "entry_price": 69.15,
+   "signal_date": "2026-12-09",
+   "brief_date": null,
+   "entry_date": "2026-12-10"
+  },
+  "ABNB_2026-12-15_qm": {
+   "ticker": "ABNB",
+   "category": "qm_breakout",
+   "status": "pending",
+   "entry_price": 185.77999877929688,
+   "signal_date": "2026-12-14",
+   "brief_date": null,
+   "entry_date": "2026-12-15"
+  },
+  "YUM_2026-12-15_gwh": {
+   "ticker": "YUM",
+   "category": "glb_wish_high",
+   "status": "open",
+   "entry_price": 170.5,
+   "signal_date": "2026-12-14",
+   "brief_date": null,
+   "entry_date": "2026-12-15"
+  }
+ },
+ "book_after": {
+  "SN_2026-10-08_qm": {
+   "ticker": "SN",
+   "category": "qm_breakout",
+   "status": "not_triggered",
+   "entry_price": 185.19000244140625,
+   "signal_date": "2026-10-07",
+   "brief_date": null,
+   "entry_date": "2026-10-08"
+  },
+  "SANM_2026-10-08_qm": {
+   "ticker": "SANM",
+   "category": "qm_breakout",
+   "status": "not_triggered",
+   "entry_price": 219.41000366210938,
+   "signal_date": "2026-10-07",
+   "brief_date": null,
+   "entry_date": "2026-10-08"
+  },
+  "SITM_2026-10-08_qm": {
+   "ticker": "SITM",
+   "category": "qm_breakout",
+   "status": "not_triggered",
+   "entry_price": 665.1599731445312,
+   "signal_date": "2026-10-07",
+   "brief_date": null,
+   "entry_date": "2026-10-08"
+  },
+  "GILD_2026-10-27_gwh": {
+   "ticker": "GILD",
+   "category": "glb_wish_high",
+   "status": "line_exit",
+   "entry_price": 158.69,
+   "signal_date": "2026-10-26",
+   "brief_date": null,
+   "entry_date": "2026-10-27"
+  },
+  "EHC_2026-10-30_gwh": {
+   "ticker": "EHC",
+   "category": "glb_wish_high",
+   "status": "line_exit",
+   "entry_price": 131.49,
+   "signal_date": "2026-10-29",
+   "brief_date": null,
+   "entry_date": "2026-10-30"
+  },
+  "GWW_2026-11-30_gwh": {
+   "ticker": "GWW",
+   "category": "glb_wish_high",
+   "status": "line_exit",
+   "entry_price": 1431.87,
+   "signal_date": "2026-11-27",
+   "brief_date": null,
+   "entry_date": "2026-11-30"
+  },
+  "WTS_2026-12-08_buystop": {
+   "ticker": "WTS",
+   "category": "buystop",
+   "status": "stopped",
+   "entry_price": 377.17,
+   "signal_date": null,
+   "brief_date": null,
+   "entry_date": "2026-12-08"
+  },
+  "BMRN_2026-12-10_qm": {
+   "ticker": "BMRN",
+   "category": "qm_breakout",
+   "status": "stopped",
+   "entry_price": 69.15,
+   "signal_date": "2026-12-09",
+   "brief_date": null,
+   "entry_date": "2026-12-10"
+  },
+  "ABNB_2026-12-15_qm": {
+   "ticker": "ABNB",
+   "category": "qm_breakout",
+   "status": "not_triggered",
+   "entry_price": 185.77999877929688,
+   "signal_date": "2026-12-14",
+   "brief_date": null,
+   "entry_date": "2026-12-15"
+  },
+  "YUM_2026-12-15_gwh": {
+   "ticker": "YUM",
+   "category": "glb_wish_high",
+   "status": "line_exit",
+   "entry_price": 170.5,
+   "signal_date": "2026-12-14",
+   "brief_date": null,
+   "entry_date": "2026-12-15"
+  },
+  "LSCC_2026-12-16_gwh": {
+   "ticker": "LSCC",
+   "category": "glb_wish_high",
+   "status": "pending",
+   "entry_price": null,
+   "signal_date": "2026-12-15",
+   "brief_date": null,
+   "entry_date": "2026-12-16"
+  }
+ }
+}

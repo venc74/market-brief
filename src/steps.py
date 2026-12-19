@@ -21,7 +21,7 @@ from typing import Any, Callable
 @dataclass
 class StepResult:
     name: str
-    status: str                       # "ok" | "partial" | "failed" | "skipped"
+    status: str                       # "ok" | "partial" | "failed" | "skipped" | "kept" (от сутрешния бриф)
     label: str = ""
     consequence: str = ""
     source: str = ""
@@ -32,6 +32,7 @@ class StepResult:
 
 
 RUN: list[StepResult] = []
+KEEP: dict[str, Any] = {}              # 19.12.2026 (пакет 19.12, Б3): преизчисляването в 15:05 — стъпки, чиято стойност е от сутрешния бриф (src/recompute.py); статус "kept"
 
 
 def reset() -> None:
@@ -48,6 +49,10 @@ def step(name: str, fn: Callable[[], Any], *, fallback: Any = None, label: str, 
         res.status = "skipped"
         RUN.append(res)
         return fallback
+    if name in KEEP:
+        res.status = "kept"
+        RUN.append(res)
+        return KEEP[name]
     t0 = time.monotonic()
     try:
         value = fn()
