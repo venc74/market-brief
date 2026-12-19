@@ -69,6 +69,11 @@ st16 = rb.stories([r for v in rows.values() for r in v if "2026-12-14T06:30Z" <=
 assert any("T-Mobile" in s["headline"] and "Serve" in s["headline"] for s in st16), [s["headline"] for s in st16]
 print(f"  ✓ теми: 18.12 «{st[0]['headline']}» ({st[0]['n_publishers']} издателя)")
 
+n1, r1, mem1 = rb.split_repeats(st16, [], "2026-12-15")
+n2, r2_, _ = rb.split_repeats(copy.deepcopy(st16), mem1, "2026-12-16")
+assert n1 == st16 and not r1 and not n2 and len(r2_) == len(st16), "същата история на другия ден не отваря блока пак"
+assert rb.split_repeats(st, mem1, "2026-12-18")[0] == st and rb.split_repeats(copy.deepcopy(st16), mem1, "2026-12-15")[0] and rb.split_repeats(copy.deepcopy(st16), mem1, "2026-12-28")[0], "друга история; повторно пускане; след 5 дни"
+
 # 5. новите имена (РЕАЛНО: четирите дни; живо — 14)
 hist = {d: rb.day_names(v) for d, v in rows.items()}
 known = {rb.name_key(r["name"]) for f in F for r in F[f][1]}
@@ -89,6 +94,7 @@ r = rb.build("2026-12-19", SINCE, {}, [], now=NOW, collect_fn=col, fund_fn=fnd)
 assert len(asked[0]) == 15 and r["history_days"] == 14 and not r["history_missing"] and "Agility Robotics" in [x["name"] for x in r["new_names"]]
 assert next(m for m in r["members"] if m["name"] == "Agility Robotics") == {"name": "Agility Robotics", "src": ["новини"], "ticker": "AGLT"} and "AGLT" in rb.us_tickers()
 r2 = rb.build("2026-12-19", SINCE, {}, [], now=NOW, collect_fn=col, fund_fn=fnd)
+assert [s["key"] for s in r2["news"]["stories"]] == [s["key"] for s in r["news"]["stories"]] and "words" not in json.dumps(r["news"])
 assert [x["name"] for x in r2["new_names"]] == [x["name"] for x in r["new_names"]] and len(asked[1]) == 2, "повторното пускане: същите нови; теглят се само дните от прозореца"
 r3 = rb.build("2026-12-21", NOW, {}, [], now=NOW + dt.timedelta(days=2), collect_fn=col, fund_fn=fnd)
 assert not [x for x in r3["new_names"] if x["name"] == "Agility Robotics"] and "AGLT" in rb.us_tickers(), "на другия ден името вече е в кошницата"

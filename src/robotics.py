@@ -303,10 +303,27 @@ def stories(items: list[dict], min_publishers: int | None = None, max_n: int | N
             w = words[id(r)]
             return len({tt.publisher(x.get("source")) for x in its if x is r or (w and len(w & words[id(x)]) / max(1, min(len(w), len(words[id(x)]))) >= 0.5)})
         rep = sorted(its, key=lambda r: (-support(r), r.get("published") or "", r["title"]))[0]
-        out.append({"key": "–".join(disp.get(n, n) for n in c["names"][:2]), "headline": rep["title"], "source": rep.get("source"), "published": rep.get("published"), "link": rep.get("link"),
+        out.append({"names": list(c["names"]), "words": sorted(set().union(*words.values()) - {"robotics", "robots", "robot", "robotic", "humanoid"}),
+                    "key": "–".join(disp.get(n, n) for n in c["names"][:2]), "headline": rep["title"], "source": rep.get("source"), "published": rep.get("published"), "link": rep.get("link"),
                     "n_publishers": len(pubs(c["idx"])), "n_headlines": len(its),
                     "items": [{k: r.get(k) for k in ("title", "source", "published")} for r in its if r is not rep][:3]})
     return out
+
+
+def split_repeats(found: list[dict], shown: list[dict], today: str) -> tuple[list[dict], list[dict], list[dict]]:
+    """
+    Историите, които вече са показани в предишен бриф (общо име и ≥ ROBOTICS_STORY_REPEAT_SHARE от думите на заглавието — сред думите на старата история, до ROBOTICS_STORY_REPEAT_DAYS дни),
+    не отварят блока пак. → (нови, повторени, обновената памет [{date, names, words}]). Чиста функция.
+    """
+    from src import top_themes as tt
+    day = dt.date.fromisoformat(today)
+    old = [s for s in shown or [] if s["date"] < today and (day - dt.date.fromisoformat(s["date"])).days <= config.ROBOTICS_STORY_REPEAT_DAYS]
+    new, rep = [], []
+    for s in found:
+        w = tt._story_words(s["headline"], set(s["names"])) - {"robotics", "robots", "robot", "robotic", "humanoid"}
+        hit = any(set(s["names"]) & set(o["names"]) and (not w or len(w & set(o["words"])) / len(w) >= config.ROBOTICS_STORY_REPEAT_SHARE) for o in old)
+        (rep if hit else new).append(s)
+    return new, rep, old + [{"date": today, "names": s["names"], "words": s["words"]} for s in found]
 
 
 # ── нови имена (Д4) ─────────────────────────────────────────────────────────
@@ -408,7 +425,8 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
     basket = refresh_funds(_load(BASKET_NAME), day, us_known, fund_fn)
 
     # новините: дните от прозореца + пълните дни без запис (първото пускане — 14 дни назад)
-    state = _load(NEWS_NAME).get("days") or {}
+    saved = _load(NEWS_NAME)
+    state = saved.get("days") or {}
     window = [since.date() + dt.timedelta(days=i) for i in range((now.date() - since.date()).days + 1)]
     back = [day - dt.timedelta(days=i) for i in range(1, config.ROBOTICS_NAME_DAYS + 1)]
     by_day, feeds, errs = (collect_fn or collect)(sorted(set(window) | {d for d in back if d.isoformat() not in state}))
@@ -446,11 +464,13 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
     for n in [n for n, d in nn.items() if (day - dt.date.fromisoformat(d["last"])).days > config.ROBOTICS_NAME_KEEP_DAYS]:
         nn.pop(n)
     _save(BASKET_NAME, basket)
-    _save(NEWS_NAME, {"days": state})
+    fresh_st, repeat_st, shown = split_repeats(stories(items), saved.get("shown") or [], today)
+    _save(NEWS_NAME, {"days": state, "shown": shown})
+    slim = lambda L: [{k: v for k, v in s.items() if k not in ("names", "words")} for s in L]
     mem = members(basket, names)
     win = [f"Google News {d:%d.%m}" for d in window]
     ok = any(d.isoformat() in by_day for d in window) or any(f not in errs for f in config.ROBOTICS_FEEDS)
     return {"basket": {"updated": basket.get("updated"), "funds": {f: {k: d.get(k) for k in ("as_of", "fetched", "error", "error_on") if d.get(k)} | {"n": len(d.get("rows") or [])}
                                                                         for f, d in basket["funds"].items()}, "n": len(mem), "n_us": sum(1 for m in mem if m.get("ticker") and ":" not in m["ticker"])},
             "members": mem, "new_names": fresh, "history_days": len(state), "history_missing": [d.isoformat() for d in sorted(back) if d.isoformat() not in state and d < now.date()],
-            "news": {"ok": ok, "n": len(items), "stories": stories(items), "errors": {k: v for k, v in errs.items() if k in win or k in config.ROBOTICS_FEEDS}}}
+            "news": {"ok": ok, "n": len(items), "stories": slim(fresh_st), "repeated": [s["key"] for s in repeat_st], "errors": {k: v for k, v in errs.items() if k in win or k in config.ROBOTICS_FEEDS}}}

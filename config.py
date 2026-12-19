@@ -943,6 +943,8 @@ ROBOTICS_QUERY = ("(humanoid OR robotics OR robot OR cobot) (stock OR shares OR 
 ROBOTICS_FEEDS = {"The Robot Report": "https://www.therobotreport.com/feed/", "TechCrunch Robotics": "https://techcrunch.com/category/robotics/feed/",
                   "Robotics & Automation News": "https://roboticsandautomationnews.com/feed/"}
 ROBOTICS_STORY_PUBLISHERS = int(os.getenv("ROBOTICS_STORY_PUBLISHERS", 5))   # издатели за едно име, за да е „тема в новините“
+ROBOTICS_STORY_REPEAT_DAYS = int(os.getenv("ROBOTICS_STORY_REPEAT_DAYS", 5))   # същата история от предишен бриф не отваря блока пак:
+ROBOTICS_STORY_REPEAT_SHARE = float(os.getenv("ROBOTICS_STORY_REPEAT_SHARE", 0.25))   # общо име и ≥ 25% общи думи (19.12: 4 повторения — 0.29–1.0; 2 различни истории — 0.0)
 ROBOTICS_STORY_MAX = int(os.getenv("ROBOTICS_STORY_MAX", 2))
 ROBOTICS_STORY_STOP = {"CEO", "IPO", "ETF", "NASDAQ", "NYSE", "YAHOO", "FINANCE", "CES", "SERIES", "INC", "CORP", "LTD", "STOCKS", "MUSK", "ELON", "OPTIMUS", "USA", "ASIA", "SERIE", "MILLION", "BILLION", "ORDERS",
                        "SEED", "SHARES", "DEAL", "PRICE", "TARGET", "INVESTORS", "MARKET", "Q1", "Q2", "Q3", "Q4"}
