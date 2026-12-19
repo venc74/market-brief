@@ -1471,7 +1471,7 @@
   {# 17.11.2026 (пакет 2, т. 1 — А5): второто ниво — минали сегашния филтър, но без C (EPS от отчета под прага или без данни) #}
   {% if trend %}
   <details class="cs-radar" open>
-    <summary>Тренд без ръст ({{ trend|length }}) <span class="cs-hint">трендът и фундаментите минават, но EPS от отчета е под {{ '%g'|format(canslim_c_min) }}% г/г или няма данни — не е CANSLIM</span></summary>
+    <summary>Тренд без ръст ({{ trend|length }}) <span class="cs-hint">трендът и фундаментите минават, но EPS от отчета е под {{ '%g'|format(canslim_c_min) }}% г/г, няма данни или ръстът е от придобиване — не е CANSLIM{# 19.12.2026 (пакет 19.12, Г5): CPAY (+32%, от придобиване) беше под заглавие „под 25% или няма данни“ #}</span></summary>
     <div class="cs-radar-wrap">
       <table class="ctx-table">
         <tr><th>Тикър</th><th>Състояние</th><th>EPS</th><th>Защо е тук</th></tr>
