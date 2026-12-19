@@ -527,6 +527,20 @@
 </section>
 {% endif %}
 
+{# 19.12.2026 (пакет 19.12, Д6): темата „Роботика“ — от кода (src/robotics.py); разгърната само когато има нещо, иначе един ред #}
+{% if robotics %}{% if robotics.open %}
+<section class="robotics" style="border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0">
+  <h2 style="margin:0 0 6px">Тема: Роботика</h2>
+  {% for m in robotics.moves %}<div class="small" style="font-size:12.5px;margin:4px 0;font-weight:600">Движение: {{ m }}</div>{% endfor %}
+  {% for s in robotics.stories %}<div class="small" style="font-size:12.5px;margin:4px 0">{% if s.link and s.link.startswith("https://") %}<a href="{{ s.link }}" target="_blank" rel="noopener noreferrer" style="color:inherit">„{{ s.headline }}“</a>{% else %}„{{ s.headline }}“{% endif %} <span style="color:var(--muted)">({{ s.source }}{% if s.when %}, {{ s.when }}{% endif %} · {{ s.n_publishers }} издателя, {{ s.n_headlines }} заглавия)</span></div>{% endfor %}
+  {% if robotics.new %}<div class="small" style="font-size:12.5px;margin:4px 0"><b>Ново име в темата:</b> {% for x in robotics.new %}<b>{{ x.name }}</b>{% if x.ticker %} ({{ x.ticker }}){% else %} <span style="color:var(--muted)">(тикър не е намерен)</span>{% endif %} — {{ x.n }} заглавия от {{ x.publishers }} издателя в {{ x.days }} дни{{ "; " if not loop.last else "" }}{% endfor %}</div>{% endif %}
+  {% if robotics.hits %}<div class="small" style="font-size:12.5px;margin:4px 0"><b>В скенерите днес:</b> {% for h in robotics.hits %}<b>{{ h.ticker }}</b> · {{ h.name }} — {{ h.where }} <span style="color:var(--muted)">(в {{ h.src }})</span>{{ "; " if not loop.last else "" }}{% endfor %}</div>{% endif %}
+  {% if robotics.notes %}<div class="small" style="font-size:12px;color:var(--yellow);margin:4px 0">⚠ {{ robotics.notes|join("; ") }}</div>{% endif %}
+  <details class="robotics-basket"><summary class="small" style="font-size:12px;color:var(--muted)">Съставът на кошницата ({{ robotics.members|length }})</summary><div class="small" style="font-size:12px;color:var(--muted);margin:4px 0">{% for m in robotics.members %}{{ m.name }}{% if m.ticker or m.local %} ({{ m.ticker or m.local }}){% endif %}{{ ", " if not loop.last else "" }}{% endfor %}</div></details>
+  <div class="small" style="font-size:11px;color:var(--muted);margin-top:4px">{{ robotics.basket }}. От кода, без AI; новините не се филтрират по тон. Ново име: {{ robotics.name_rule }}.</div>
+</section>
+{% else %}<div class="small robotics-line" style="font-size:12.5px;color:var(--{{ 'yellow' if robotics.warn else 'muted' }});margin:8px 0">{{ robotics.line }}</div>{% endif %}{% endif %}
+
 {# 03.11.2026 (т. 10): обновяването преди отварянето (src/preopen.py, 09:05 Ню Йорк) — карето стои до следващия сутрешен бриф; без AI — заглавията и 8-K са дословни #}
 {% if preopen %}
 <section class="preopen" style="border:1px solid var(--regime);border-radius:8px;padding:12px 16px;margin:12px 0">
@@ -1143,11 +1157,12 @@
 {% macro markers_html(markers) %}{% if markers %}<span class="markers">{% for m in markers %}<span class="marker" title="{{ m.title }}" tabindex="0" onclick="this.classList.toggle('open')">{{ m.tag }}<span class="marker-tip">{{ m.title }}</span></span>{% endfor %}</span>{% endif %}{% endmacro %}
 
 {# 20.11.2026 (пакет 20.11, т. 2): „Нови днес“ — еднаква плочка за всички скрийнъри; старите валидни — сгънати, по един ред #}
+{% macro rob_tag(t) %}{% if robotics and t in robotics.tags %}{{ markers_html([{"tag": "Роботика", "title": robotics.tags[t]}]) }}{% endif %}{% endmacro %}{# 19.12.2026 (пакет 19.12, Д5) #}
 {% macro novelty_block(nb) %}{% if nb %}
   <div class="cs-sub">Нови днес · {{ nb.label }} · {{ nb.tiles|length }}</div>
   {% if nb.market_gap %}<div class="small" style="font-size:12px;color:var(--yellow);margin:0 0 6px">⚠ {{ nb.market_gap }} — новите сигнали от днес може да са пазарният ход, не сетъпът</div>{% endif %}
   {% if nb.tiles %}<div class="nov-grid">{% for t in nb.tiles %}<div class="nov-tile">
-    <div><b>{{ t.ticker }}</b>{% if t.name %} · {{ t.name }}{% endif %} · <span class="wt-mark">{{ t.screener }}</span>{% if t.tier %} <span class="wt-mark" style="{{ 'color:var(--yellow)' if t.tier == 'Тренд без ръст' else '' }}">ниво: {{ t.tier }}</span>{% endif %}</div>
+    <div><b>{{ t.ticker }}</b>{% if t.name %} · {{ t.name }}{% endif %} · <span class="wt-mark">{{ t.screener }}</span>{% if t.tier %} <span class="wt-mark" style="{{ 'color:var(--yellow)' if t.tier == 'Тренд без ръст' else '' }}">ниво: {{ t.tier }}</span>{% endif %}{{ rob_tag(t.ticker) }}</div>
     <div class="nov-label">{{ t.label }}{% if t.status and t.label == 'нов днес' %} · {{ t.status }}{% endif %}</div>
     {% if t.cash %}<div class="earn-warn">⚠ {{ t.cash }}</div>{% endif %}
     <div class="kv"><span>Ниво / аларма</span><b>{{ t.level or "—" }}</b></div>
@@ -1292,7 +1307,7 @@
   <div class="stock-card">
     <div class="stock-head">
       <div><span class="ticker">{{ st.ticker }}</span>{% set cn = st.company|cname_t(st.ticker) %}<span class="company">{% if cn %}{{ cn }} · {% endif %}{{ st.sector }}</span>
-        {{ markers_html(st.markers) }}
+        {{ markers_html(st.markers) }}{{ rob_tag(st.ticker) }}
         {{ earnings_icon(earn_modal_id, st.earnings.recap) }}
       </div>
       <div class="price-tag">${{ st.price }} <span style="color:var(--muted);font-size:13px">pivot ${{ st.pivot }} ({{ st.pct_from_pivot }}%)</span>{% if st.pivot_held %} <span title="Нов тикър влиза до {{ '%g'|format(pivot_below_max) }}% под pivot, а такъв от предишния технически списък остава до {{ '%g'|format(pivot_below_stay) }}% (хистерезис, 10.12) — по-малко мигане на списъка" style="font-size:12.5px;color:var(--yellow)">· задържан (вход ≤ {{ '%g'|format(pivot_below_max) }}% под pivot)</span>{% endif %}</div>
@@ -1398,7 +1413,7 @@
       <span class="ticker">{{ st.ticker }}</span>
       {% set cn = st.company|cname_t(st.ticker) %}{% if cn %}<span class="company">{{ cn }}</span>{% endif %}
       {% if st.rs_rating is defined and st.rs_rating is not none %}<span class="rs-badge" title="RS rating — перцентил на претеглената 12-месечна доходност в универса{% if st.rs_rating_held %}; нов тикър влиза от {{ '%g'|format(rs_rating_min) }}, а такъв от предишния технически списък остава до {{ '%g'|format(rs_rating_stay) }} (хистерезис, 10.12){% endif %}">RS {{ st.rs_rating }}{% if st.rs_rating_held %} · задържан (вход ≥ {{ '%g'|format(rs_rating_min) }}){% endif %}</span>{% endif %}
-      {{ markers_html(st.markers) }}
+      {{ markers_html(st.markers) }}{{ rob_tag(st.ticker) }}
       {# FIX 2026-09-23: маркерът RE-ENTRY пътува и до Watchlist картите
          (слага се в apply_hard_rules ПРЕДИ класификацията), но обясняващият ред
          беше само в Action шаблона — FTNT на 23.09 показа таг без обяснение. #}
@@ -1456,7 +1471,7 @@
       <table class="ctx-table">
         <tr><th>Тикър</th><th>Сектор</th><th class="num">Цена</th><th class="num">Спрямо pivot</th><th>Причина</th><th class="num">RS</th><th class="num" title="поредни брифове в раздела (брифовете са по сесии)">Дни</th></tr>
         {% for r in radar %}
-        <tr><td class="mono">{{ r.ticker }}{{ tn(r.ticker, r.company) }}{{ markers_html(r.markers) }}{% if deal_buyers.get(r.ticker) %}<div class="small" style="font-family:inherit;font-weight:400;color:var(--muted)">{{ deal_buyers.get(r.ticker) }}</div>{% endif %}</td>
+        <tr><td class="mono">{{ r.ticker }}{{ tn(r.ticker, r.company) }}{{ markers_html(r.markers) }}{{ rob_tag(r.ticker) }}{% if deal_buyers.get(r.ticker) %}<div class="small" style="font-family:inherit;font-weight:400;color:var(--muted)">{{ deal_buyers.get(r.ticker) }}</div>{% endif %}</td>
           <td>{{ r.sector or "—" }}</td>
           <td class="num">{{ "$%.2f"|format(r.price) if r.price is number else "—" }}</td>
           <td class="num">{{ "%+.1f%%"|format(r.pct_from_pivot) if r.pct_from_pivot is number else "—" }}</td>
@@ -1476,7 +1491,7 @@
       <table class="ctx-table">
         <tr><th>Тикър</th><th>Състояние</th><th>EPS</th><th>Защо е тук</th></tr>
         {% for r in trend %}
-        <tr><td class="mono">{{ r.ticker }}{{ tn(r.ticker, r.company) }}</td><td>{{ r.state }}</td><td{% if r.label == "EPS: няма данни" %} style="color:var(--yellow)"{% endif %}>{{ r.label }}</td><td class="small">{{ r.why or "—" }}</td></tr>
+        <tr><td class="mono">{{ r.ticker }}{{ tn(r.ticker, r.company) }}{{ rob_tag(r.ticker) }}</td><td>{{ r.state }}</td><td{% if r.label == "EPS: няма данни" %} style="color:var(--yellow)"{% endif %}>{{ r.label }}</td><td class="small">{{ r.why or "—" }}</td></tr>
         {% endfor %}
       </table>
     </div>
@@ -1729,7 +1744,7 @@
   <div class="qm-grid" id="qm-cards-grid">
     {% for c in qm_cards %}
     <div class="qm-card{{ ' in-screen' if c.ticker in our_qm else '' }}">
-      <div class="qm-top"><span class="qm-sym">{{ c.ticker }}{{ tn(c.ticker, c.company) }}{% if c.ticker in our_qm %}{{ markers_html([{"tag": "QM✓", "title": "Тикърът е и в Action/Watchlist на днешния бриф — QM✓ стои и върху онази карта."}]) }}{% endif %}</span><span class="qm-price">${{ "%.2f"|format(c.close) }}</span></div>
+      <div class="qm-top"><span class="qm-sym">{{ c.ticker }}{{ tn(c.ticker, c.company) }}{% if c.ticker in our_qm %}{{ markers_html([{"tag": "QM✓", "title": "Тикърът е и в Action/Watchlist на днешния бриф — QM✓ стои и върху онази карта."}]) }}{% endif %}{{ rob_tag(c.ticker) }}</span><span class="qm-price">${{ "%.2f"|format(c.close) }}</span></div>
       {# 17.12.2026 (Д4): името — веднъж, до тикъра; отделният ред — само ако там го няма (до 17.12 „ABNB · Airbnb QM✓ $185.78 Airbnb“) #}
       {% set _nm = tname(c.ticker, c.company) if tname is defined else "" %}{% if not _nm %}{% set cn = c.company|cname_t(c.ticker, 34) %}{% if cn %}<div class="qm-company">{{ cn }}</div>{% endif %}{% endif %}
       {# 22.10.2026 (етап 4): жив запис в книгата qm_breakout — новото ниво не е нов вход (RVTY 22.10) #}
@@ -1882,7 +1897,7 @@
       <tbody>
         {% for r in qm_ep.rows %}
         <tr>
-          <td class="sym">{{ r.ticker }}{% if r.ticker in our_qm %}{{ markers_html([{"tag": "QM✓", "title": "Тикърът е и в Action/Watchlist на днешния бриф."}]) }}{% endif %}{% set cn = r.company|cname_t(r.ticker, 28) %}{% if cn %}<div class="qm-sm" style="font-family:inherit;font-weight:400">{{ cn }}</div>{% endif %}</td>
+          <td class="sym">{{ r.ticker }}{% if r.ticker in our_qm %}{{ markers_html([{"tag": "QM✓", "title": "Тикърът е и в Action/Watchlist на днешния бриф."}]) }}{% endif %}{{ rob_tag(r.ticker) }}{% set cn = r.company|cname_t(r.ticker, 28) %}{% if cn %}<div class="qm-sm" style="font-family:inherit;font-weight:400">{{ cn }}</div>{% endif %}</td>
           <td class="n">+{{ "%.1f"|format(r.gap_pct) }}%<div class="qm-sm">${{ "%.2f"|format(r.prev_close) }} → ${{ "%.2f"|format(r.ah_price) }}</div></td>
           <td>{% if r.headlines %}{{ r.headlines[0].title }}{% else %}<span style="color:var(--muted)">не е намерено заглавие</span>{% endif %}
             <div class="qm-ep-hl">{% if market_gap and market_gap.moves.get(r.ticker) %}<span style="color:var(--yellow)">пазарен ход</span> · {% endif %}{{ r.catalyst_label or "Без ясен катализатор" }}{% if r.catalyst_note %} — {{ r.catalyst_note }}{% endif %}{% if r.surprise == 'yes' %} · изненада{% elif r.surprise == 'no' %} · не е изненада{% endif %}{% if not r.ah_volume_available %} · <span style="color:var(--yellow)">⚠ обем в AH: няма данни за обема</span>{% endif %}</div>
@@ -1990,7 +2005,7 @@
     {% for g in grp.cards %}
     <details class="wt-item">
       <summary class="wt-row glb-row">
-        <span class="wt-t">{{ g.ticker }}{% if g.in_screener %} <span class="wt-mark">✓ скрийнър</span>{% endif %}{% if g.already_open_position %} <span class="wt-mark">📈 OPEN</span>{% endif %}{% if g.get("corp_action") or g.get("spinoff_warning") or g.get("merger_target") %} <span class="cs-warn">⚠</span>{% endif %}{% set cn = g.company|cname_t(g.ticker, 28) %}{% if cn %}<span class="wt-name">{{ cn }}</span>{% endif %}</span>
+        <span class="wt-t">{{ g.ticker }}{{ rob_tag(g.ticker) }}{% if g.in_screener %} <span class="wt-mark">✓ скрийнър</span>{% endif %}{% if g.already_open_position %} <span class="wt-mark">📈 OPEN</span>{% endif %}{% if g.get("corp_action") or g.get("spinoff_warning") or g.get("merger_target") %} <span class="cs-warn">⚠</span>{% endif %}{% set cn = g.company|cname_t(g.ticker, 28) %}{% if cn %}<span class="wt-name">{{ cn }}</span>{% endif %}</span>
         <span data-l="Над линията" class="wt-num">{% if g.pct_vs_line is number %}{{ "%+.1f"|format(g.pct_vs_line) }}%{% else %}<span class="wt-mu">—</span>{% endif %}</span>
         <span data-l="Сесии" class="wt-num">{% if g.get("sessions") %}{{ g.sessions }} от {{ g.max_sessions }}{% else %}—{% endif %}</span>
         <span data-l="Месеци без връх" class="wt-num">{% if g.months_unpenetrated is defined %}{{ g.months_unpenetrated }} м{% else %}—{% endif %}{% if g.ath_label == 'new_high_since_listing' %} <span class="wt-mu" title="По-кратка налична история — нов връх откакто имаме данни, не потвърден all-time high">· от листването</span>{% endif %}</span>

@@ -717,6 +717,71 @@ def _group_moves_email(brief: dict) -> str:
             f'<div style="color:#9ca3af;font-size:11px;margin-top:4px">От кода, по цените: {_e(" · ".join(g["rules"]))}</div></td></tr>')
 
 
+def robotics_ctx(brief: dict | None) -> dict | None:
+    """
+    19.12.2026 (пакет 19.12, Д5 / Д6): блокът „Тема: Роботика“ — разгърнат само когато има нещо (тема в новините, групово движение, ново име, тикър от кошницата в
+    скенерите); иначе един ред. Паднали новини / фонд — казва се. Ръчно наблюдаваните не се дублират (Д7). tags — {тикър: произход} за белега на картите.
+    Стар бриф (без полето) → None. Чиста функция.
+    """
+    if "robotics" not in (brief or {}):
+        return None
+    r = brief.get("robotics")
+    if not r:
+        return {"open": False, "line": "Роботика: не се провери днес", "tags": {}, "warn": True}
+    dm = lambda s: f"{str(s)[8:10]}.{str(s)[5:7]}" if len(str(s or "")) >= 10 else "?"
+    src = {m["ticker"]: m for m in r.get("members") or [] if m.get("ticker")}
+    tags = {t: "Тема „Роботика“ — в кошницата от " + ", ".join(m.get("src") or []) for t, m in src.items()}
+    watched = {w.get("ticker") for w in brief.get("watch") or []}
+    seen = {str(n.get("headline") or n.get("title") or "").lower() for w in brief.get("watch") or [] for n in w.get("news") or [] if isinstance(n, dict)}
+    places = {"CANSLIM": list(brief.get("action") or []) + list(brief.get("watchlist") or []), "Kullamägi": brief.get("qm_breakout") or [], "GLB": brief.get("glb_candidates") or [],
+              "EP": (brief.get("qm_ep") or {}).get("rows") or []}
+    where: dict = {}
+    for k, cards in places.items():
+        for c in cards:
+            t = c.get("ticker")
+            if t in src and t not in watched and k not in where.setdefault(t, []):
+                where[t].append(k)
+    news, funds = r.get("news") or {}, (r.get("basket") or {}).get("funds") or {}
+    when = lambda p: f"{p[8:10]}.{p[5:7]} {p[11:16]} UTC" if len(p or "") >= 16 else ""
+    stories = [{**s, "when": when(s.get("published"))} for s in news.get("stories") or [] if str(s.get("headline") or "").lower() not in seen]
+    moves = [m for m in (((brief.get("preopen") or {}).get("robotics_move")), r.get("move")) if m and m.get("text")]
+    new = [x for x in r.get("new_names") or [] if x.get("ticker") not in watched]
+    hits = [{"ticker": t, "name": src[t].get("name"), "where": " и ".join(w), "src": ", ".join(src[t].get("src") or [])} for t, w in where.items()]
+    notes = [f"съставът на {f} не се изтегли ({d['error']})" + (f" — ползва се от {dm(d.get('as_of'))}" if d.get("as_of") else "") for f, d in funds.items() if d.get("error")]
+    errs = news.get("errors") or {}
+    if errs:
+        notes.append(("новините не се изтеглиха" if not news.get("ok") else "част от новините не се изтеглиха") + " (" + "; ".join(f"{k}: {v}" for k, v in errs.items()) + ")")
+    if r.get("history_missing"):
+        notes.append("новите имена — без заглавията за " + ", ".join(dm(d) for d in r["history_missing"]))
+    if (r.get("move") or {}).get("n") == 0 or ("move" in r and r["move"] is None):
+        notes.append("движението на кошницата не се провери — няма цени")
+    b = r.get("basket") or {}
+    asof = ", ".join(f"{f} {dm(d.get('as_of'))}" for f, d in funds.items() if d.get("as_of"))
+    quiet = "Роботика: нищо ново" if news.get("ok", True) else "Роботика: новините не се изтеглиха; в скенерите и цените — нищо"
+    return {"open": bool(stories or moves or new or hits), "line": quiet + (f" · ⚠ {'; '.join(notes)}" if notes else ""), "warn": bool(notes), "stories": stories,
+            "moves": [m["text"].replace("Движение на деня: ", "").replace("Движение на предишната сесия: ", "") for m in moves], "new": new, "hits": hits, "notes": notes, "tags": tags,
+            "basket": f"Кошница: {b.get('n', 0)} дружества, {b.get('n_us', 0)} от тях търгувани в САЩ ({asof or 'съставът още не е изтеглен'}), без NVDA и TSLA; опреснена {dm(b.get('updated'))}",
+            "members": r.get("members") or [], "name_rule": f"≥ {config.ROBOTICS_NAME_MIN} заглавия за {config.ROBOTICS_NAME_DAYS} дни, ≥ {config.ROBOTICS_NAME_PUBLISHERS} издателя, "
+                                                           f"≥ {config.ROBOTICS_NAME_MIN_DAYS} различни дни"}
+
+
+def _robotics_email(brief: dict) -> str:
+    """В имейла — само когато има нещо (Д6: без излишен ред)."""
+    c = robotics_ctx(brief)
+    if not c or not c["open"]:
+        return ""
+    ln = lambda s: f'<div style="margin:3px 0">{s}</div>'
+    body = "".join(ln(_e(m)) for m in c["moves"])
+    body += "".join(ln(f'„{_e(s["headline"])}“ <span style="color:#6b7280">({_e(s.get("source") or "")} · {s["n_publishers"]} издателя)</span>') for s in c["stories"])
+    if c["new"]:
+        body += ln("Ново име в темата: " + "; ".join(_e(x["name"] + (f" ({x['ticker']})" if x.get("ticker") else "")) for x in c["new"]))
+    if c["hits"]:
+        body += ln("В скенерите: " + "; ".join(_e(f"{h['ticker']} · {h['name']} — {h['where']}") for h in c["hits"]))
+    if c["notes"]:
+        body += f'<div style="color:#b45309;font-size:11px">⚠ {_e("; ".join(c["notes"]))}</div>'
+    return (f'<tr><td style="padding:12px 28px;border-bottom:1px solid #e5e7eb;font-size:13px;color:#111827"><div style="font-weight:bold;margin-bottom:4px">Тема: Роботика</div>{body}</td></tr>')
+
+
 def themes_ctx(themes: list | None) -> list[dict] | None:
     """
     19.11.2026 (пакет 19.11, т. 2): редът „Топ теми“ — до config.THEME_MAX теми: дословното заглавие, източникът му, колко издателя и заглавия, кога е последното (UTC).
@@ -1430,6 +1495,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         futures_line=_futures_line(brief),                                  # 19.10.2026: договорът и часът на цената на фючърсите (WTI …) — от кода
         put_call_line=_put_call_line(brief),                                # 16.11.2026 (т. 2): Put/Call — от кода, не от AI
         week_calendar=_week_calendar_ctx(brief.get("week_calendar")),       # 16.11.2026 (т. 8): календарът на седмицата
+        robotics=robotics_ctx(brief),                                          # 19.12.2026 (пакет 19.12, Д6)
         group_moves=group_moves_ctx(brief),                                   # 04.12.2026 (А1а): „Движение на деня“ — най-горе
         overnight=overnight_ctx(brief.get("overnight")),                    # 18.11.2026 (спешно, т. 2): „Нощта“ — в началото
         top_themes=themes_ctx(themes_now(brief)[0]), top_themes_at=themes_now(brief)[1], top_themes_more=themes_more_now(brief),     # 17.12.2026 (Б1): „Още теми“
@@ -1821,6 +1887,7 @@ def render_email(brief: dict) -> str:
   {_overnight_email(brief.get("overnight"))}
 
   {_themes_email(brief.get("top_themes"))}
+  {_robotics_email(brief)}
 
   {news_block}
 
