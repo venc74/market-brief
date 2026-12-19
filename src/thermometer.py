@@ -739,10 +739,12 @@ def breadth_relative(ind: dict, hist: list[tuple[str, float]]) -> dict:
         ind["label"] = (f"{v:.1f}% над 40dMA ({old_note}; по абсолютния праг — историята е {len(vals)} брифа, под {config.BREADTH_HIST_MIN}: "
                         f"{config.BREADTH_WEAK_THRESHOLD:.0f}–{config.BREADTH_OVERBOUGHT_THRESHOLD:.0f}% — здравословна) · {breadth_color_note()}")
         return ind
-    import numpy as np
-    pct = round(sum(1 for x in vals if x <= v) / len(vals) * 100)
-    lo, hi = float(np.percentile(vals, config.BREADTH_REL_LOW_PCT)), float(np.percentile(vals, config.BREADTH_REL_HIGH_PCT))
-    word = ("слаба" if pct < config.BREADTH_REL_LOW_PCT else "силна" if pct > config.BREADTH_REL_HIGH_PCT else "в средата") + " спрямо собствената история"
+    # 19.12.2026 (пакет 19.12, Б2): ЕДИН метод — прагът е стойността от историята, при която делът „≤ нея“ стига 25% / 75%; думата и перцентилът са спрямо същия брой. До 19.12
+    # прагът беше с интерполация (np.percentile), а думата — по закръгления дял: 18.12 — „31.0% — в средата“ до „под 25-и = 31.2% — слаба“.
+    asc, cnt = sorted(vals), sum(1 for x in vals if x <= v)
+    pct = cnt * 100 // len(vals)
+    lo, hi = (asc[max(1, math.ceil(len(vals) * q / 100)) - 1] for q in (config.BREADTH_REL_LOW_PCT, config.BREADTH_REL_HIGH_PCT))
+    word = ("слаба" if v < lo else "силна" if v >= hi else "в средата") + " спрямо собствената история"
     k = config.BREADTH_DIR_SESSIONS
     prev = vals[-k] if len(vals) >= k else None
     if prev is None:
@@ -764,7 +766,7 @@ def breadth_relative(ind: dict, hist: list[tuple[str, float]]) -> dict:
     if same:
         ind["relative"]["same_session_as"] = same[0]
     ind["label"] = (f"{v:.1f}% над 40dMA — {word}: {pct}-и перцентил от {len(vals)} брифа (от {since[8:10]}.{since[5:7]}; праг: под {config.BREADTH_REL_LOW_PCT:g}-и = {lo:.1f}% — слаба, "
-                    f"над {config.BREADTH_REL_HIGH_PCT:g}-и = {hi:.1f}% — силна){dirw}" + (f" · {old_note}" if extreme and old_note else "")
+                    f"от {config.BREADTH_REL_HIGH_PCT:g}-и = {hi:.1f}% — силна){dirw}" + (f" · {old_note}" if extreme and old_note else "")
                     + f" · {breadth_color_note()}")                              # 17.12.2026 (Б2): и прагът за цвета
     return ind
 
