@@ -245,6 +245,15 @@ _GENERIC = {"group", "holdings", "holding", "inc", "corporation", "company", "in
             # 04.12.2026 (пакет 30.11–04.12, А4 — заглавията за нашите тикъри стават редове): „Browns' Deshaun Watson out for the season“ → WTW (Willis Towers Watson); по историята
             # (1286 заглавия, 13.06–04.12) „Watson“ — 2 от 2 фалшиви (NFL). „Everest Group says“ (консултантската фирма) → EG — пълното име на EG; омоним, не се лекува с думата
             "watson"}
+# 19.12.2026 (пакет 19.12, В1 — решено: уникалните имена пак се свързват, блокират се само двусмислените): втора / трета дума от името, която сама е компанията („Disney“ за Walt Disney).
+# Прегледани всичките 166 такива думи в универса (920 имена): общите думи (Tower, Block, Chase, Research …), местата (Caribbean, Vegas, Toledo, Fargo, Marietta, LaSalle) и личните имена /
+# чуждите марки (Allen, Hughes, Gallagher, Horton, Lauren, Hermes — Federated Hermes срещу Hermès, Mellon — Carnegie Mellon) са двусмислени → само с пълното име. Останалите — тук.
+# По 4305 заглавия (13.06–18.12): +6 верни (Disney 5, Schwab 1), 0 фалшиви; с местата и имената щеше да е +8 фалшиви (Caribbean 2, Allen, Hamilton, Lang, Vegas, Toledo …).
+_UNIQUE_LATER = {"disney", "schwab", "dennison", "squibb", "hathaway", "vernova", "grainger", "ingalls", "lokey", "schein", "mclennan", "marzetti", "grumman", "hannifin", "rexnord", "smucker",
+                 "miracle-gro", "synnex", "westrock", "sirona", "biomet", "heinz", "packard", "dickinson", "athletica"}
+# 19.12.2026 (В1): съседна дума с главна буква, която НЕ прави друго име: длъжност, тримесечие, „Stock“ / „Shares“ в заглавие с главни букви („Micron CEO …“, „Disney Q4 …“)
+_NEUTRAL_NEIGHBOR = {"CEO", "CFO", "COO", "CTO", "CEOS", "CHAIRMAN", "CHAIR", "PRESIDENT", "BOARD", "IPO", "ETF", "Q1", "Q2", "Q3", "Q4", "INC", "CORP", "CO", "STOCK", "SHARES", "EARNINGS", "REVENUE",
+                     "GUIDANCE", "FORECAST", "RESULTS", "PROFIT", "SALES", "TO", "IS", "IN", "ON", "AND", "FOR", "AS", "AFTER", "SAYS", "BEATS", "MISSES", "TOPS", "RAISES", "CUTS", "POSTS", "REPORTS"}
 _LEGAL_RE = re.compile(r"\s*\((?:the|The)\)|,?\s+(?:Inc\.?|Incorporated|Corporation|Corp\.?|Company|Co\.?|Ltd\.?|Limited|plc|PLC|N\.V\.|S\.A\.|AG|SE)\b\.?", re.I)
 
 
@@ -261,12 +270,16 @@ def priority_matchers(entries: list[dict] | None) -> list[tuple[str, re.Pattern]
         # „Tom Cruise“ → NCLH, „Social Security“ → KTOS. По 3131 заглавия 19.11–17.12 с 920 имена: 51 частични → 32, фалшивите ~29 → ~4 (Fortune, Tyson …); губи „Disney“ (Walt Disney).
         ws = name.split()
         w = ws[0] if ws else ""
+        parts = []                                                             # 19.12.2026 (В1): частичните имена — в една група
         if len(ws) > 1 and re.fullmatch(r"[A-Za-z][A-Za-z0-9&-]{3,}", w):
             if w.casefold() not in _GENERIC:
                 cont = "".join(r"(?:\s+" + re.escape(x) + ")?" for x in ws[1:3])
-                alts.append(r"(?P<part>" + (r"(?i:\b" + re.escape(w) + r"\b)" if w.isupper() else r"\b" + re.escape(w)) + cont + r")(?:'s|’s)?\b")
+                parts.append((r"(?i:\b" + re.escape(w) + r"\b)" if w.isupper() else r"\b" + re.escape(w)) + cont)
             elif len(ws) > 2 and ws[1].casefold() not in _GENERIC:          # обща първа дума („Live Nation Entertainment“) — първите две думи заедно
-                alts.append(r"(?P<part>\b" + re.escape(w) + r"\s+" + re.escape(ws[1]) + r")(?:'s|’s)?\b")
+                parts.append(r"\b" + re.escape(w) + r"\s+" + re.escape(ws[1]))
+        parts += [r"\b" + re.escape(x) for x in ws[1:] if x.casefold() in _UNIQUE_LATER]      # 19.12.2026 (В1): „Disney“ → DIS
+        if parts:
+            alts.append(r"(?P<part>" + "|".join(parts) + r")(?:'s|’s)?\b")
         if len(t) >= 3 and t.isalpha():
             alts.append(r"\b" + re.escape(t) + r"\b")
         if alts:
@@ -282,7 +295,8 @@ def _foreign_neighbor(title: str, a: int, b: int) -> bool:
     before = re.search(r"([A-Z][\w.&'’-]*)\s+$", title[:a])
     poss = re.match(r"(?:'s|’s)", title[b:])
     after = None if poss else re.match(r"\s+([A-Z][\w.&'’-]*)", title[b:])
-    return bool(before) or bool(after)
+    own = lambda m: bool(m) and m.group(1).rstrip(".").upper() not in _NEUTRAL_NEIGHBOR      # 19.12.2026 (В1): „Micron CEO“, „Disney Q4“ — не е друго име
+    return own(before) or own(after)
 
 
 def priority_hits(title: str, matchers: list) -> list[str]:

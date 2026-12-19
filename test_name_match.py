@@ -22,6 +22,26 @@ for t, want in [("Live Nation faces DOJ antitrust trial", ["LYV"]), ("Palo Alto 
     assert na.priority_hits(t, m) == want, (t, na.priority_hits(t, m))
 print("  ✓ „One Nation“ — не е LYV; „Live Nation“, „Palo Alto“, „Lilly's“, „Berkshire's“ — да; „Trump Tower“, „LeBron James“ — не")
 
+print("── 1б. 19.12.2026 (пакет 19.12, В1 — решено): уникалните имена пак се свързват, двусмислените — не ──")
+from src import news_aggregator as _na
+E1 = [{"ticker": t, "name": n} for t, n in (("DIS", "Walt Disney Company (The)"), ("SCHW", "Charles Schwab Corporation (The)"), ("JPM", "JP Morgan Chase & Co."), ("RCL", "Royal Caribbean Group"),
+      ("AMT", "American Tower Corporation"), ("HRB", "H&R Block, Inc."), ("BAH", "Booz Allen Hamilton Holding Corporation"), ("LVS", "Las Vegas Sands Corp."), ("MU", "Micron Technology, Inc."),
+      ("LYV", "Live Nation Entertainment, Inc."), ("FHI", "Federated Hermes, Inc."), ("RL", "Ralph Lauren Corporation"))]
+MX = _na.priority_matchers(E1)
+hits = lambda t: _na.priority_hits(t, MX)
+# РЕАЛНО: заглавия от пуловете 13.06–18.12.2026
+for title, want in (("Disney shares are nearing a once-improbable milestone", ["DIS"]), ("US judge blocks FCC from targeting Disney-owned ABC stations", ["DIS"]),
+                    ("Google dives deeper into AI agents, while Disney welcomes TikTok videos", ["DIS"]), ("‘The Hunger Games’ dominates Thanksgiving box office while Disney’s ‘Hexed’ starts slow", ["DIS"]),
+                    ("Schwab begins restoring Thinkorswim access after two-day outage, but cause remains unclear", ["SCHW"]),
+                    ("US military kills 2 in strike on alleged drug boat in Caribbean", []), ("DeVito throws 2 TD passes, Patriots stuff Allen at goal line to preserve 26", []),
+                    ("Payments firm Block agrees to $964 million US settlement over Cash App", [])):
+    assert hits(title) == want, (title, hits(title))
+# СИНТЕТИЧНО: Trump Tower, One Nation, Hermès; длъжност / тримесечие до името не е чуждо име
+for title, want in (("Protesters gather at Trump Tower", []), ("One Nation surges in Australian poll", []), ("Hermes sales beat estimates", []), ("Vegas hosts CES", []),
+                    ("Micron CEO sees tight memory supply", ["MU"]), ("Disney Q4 profit tops estimates", ["DIS"]), ("Roy Disney Foundation gives grant", [])):
+    assert hits(title) == want, (title, hits(title))
+print("  ✓ „Disney“ → DIS, „Schwab“ → SCHW; Caribbean, Allen, Block, Tower, Hermes, Vegas — само с пълното име")
+
 print("── 2. новините на ACN (РЕАЛНО 11.12): компанията — в заглавието или в началото на резюмето ──")
 keys = wm.company_keys("Accenture plc")
 got = {n["title"][:40]: wm.about_company("ACN", keys, n["title"], n.get("summary") or "") for n in FX["acn_news"]}
