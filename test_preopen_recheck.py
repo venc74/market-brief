@@ -75,6 +75,23 @@ assert m["n"] == 3 and {x["ticker"]: x["reason"] for x in m["important"]} == {"R
 assert {g["reason"] for g in m["by_reason"]} == {rc["why"]["RGA"], rc["why"]["WMG"], "Yahoo не върна 5-минутни бари"}           # AAON (не е ключов) — както досега
 print("  ✓ ANT, OMC, GKOS — с цена; RGA — „няма сделки“; WMG — „не се знае“; AAON — както досега")
 
+print("── 3б. 19.12.2026 (пакет 19.12, Г2): „котировката е в състояние ?“ — 18.12, шест ключови имена ──")
+# СИНТЕТИЧНО: формата на .info при 401 (Invalid Crumb) — yfinance не вдига, а връща почти празен речник; РЕАЛНО: marketState „CLOSED“ / „PRE“ са стойностите на Yahoo
+tries, fresh = [], []
+def info(sym):
+    tries.append(sym)
+    return {"trailingPegRatio": None} if len(tries) == 1 else {"marketState": "PRE", "preMarketPrice": 32.5, "preMarketTime": 1, "regularMarketPreviousClose": 32.0, "regularMarketPrice": 32.0}
+assert preopen.pm_quote("WMG", info_fn=info, fresh_crumb=lambda: fresh.append(1))["state"] == "PRE" and len(tries) == 2 and fresh == [1]
+assert preopen.pm_quote("WMG", info_fn=lambda s: {"trailingPegRatio": None}, fresh_crumb=lambda: None) == {}
+six = ["WMG", "USFD", "CBOE", "LIVN", "DOCU", "TYL"]                             # РЕАЛНО: ключовите имена без премаркет в карето от 18.12
+r6 = preopen.recheck_important(six, {}, {}, NOW, quote_fn=lambda s: {})
+t6 = preopen.recheck_text(r6)
+assert t6 == ("Ключовите имена без премаркет на първото теглене: 6. Не се знае: WMG, USFD, CBOE, LIVN, DOCU, TYL (Yahoo не върна котировка (2 опита) — не се знае дали има сделки)."), t6
+rc_ = preopen.recheck_important(["WMG"], {}, {}, NOW, quote_fn=lambda s: {"state": "CLOSED"})
+assert rc_["unknown"][0]["why"] == "котировката на Yahoo е за „затворен пазар“, без премаркет цена — не се знае дали има сделки"
+assert "?" not in preopen.recheck_text(preopen.recheck_important(["WMG"], {}, {}, NOW, quote_fn=lambda s: {"prev_close": 1.0}))
+print("  ✓ " + t6)
+
 print("── 4. preopen.run: второто теглене и котировката влизат преди списъка (СИНТЕТИЧНИ входове) ──")
 brief = {"watchlist": [], "qm_breakout": [], "qm_ep": {"rows": []}}
 with contextlib.redirect_stdout(io.StringIO()):

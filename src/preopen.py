@@ -107,7 +107,7 @@ def missing_text(m: dict | None) -> str | None:
     pct = round(100 * m["n"] / m["requested"]) if m.get("requested") else None
     parts = []
     for g in m.get("by_reason") or []:
-        r = g["reason"] + (" (Yahoo дава бар само при сделка)" if g["reason"].startswith("няма премаркет бари") else "")
+        r = g["reason"] + (" (Yahoo дава бар само при сделка)" if g["reason"].startswith("няма премаркет бари") and "не се знае" not in g["reason"] else "")
         parts.append(f"{r}: {g['n']}" + (f" ({', '.join(g['tickers'])})" if g["n"] <= 5 else ""))
     t = f"Без премаркет цена: {m['n']} от {m['requested']}" + (f" ({pct}%)" if pct is not None else "") + " — " + "; ".join(parts) + "."
     if m.get("important"):
@@ -130,19 +130,37 @@ def recheck_text(rc: dict | None) -> str | None:
     if rc.get("no_trades"):
         parts.append("Без сделки в премаркета (котировката — без премаркет цена): " + ", ".join(rc["no_trades"]) + ".")
     if rc.get("unknown"):
-        parts.append("Не се знае: " + "; ".join(f"{x['ticker']} ({x['why']})" for x in rc["unknown"]) + ".")
+        by: dict[str, list[str]] = {}                                             # 19.12.2026 (Г2): една причина — веднъж (на 18.12 беше шест пъти подред)
+        for x in rc["unknown"]:
+            by.setdefault(x["why"], []).append(x["ticker"])
+        parts.append("Не се знае: " + "; ".join(f"{', '.join(ts)} ({w})" for w, ts in by.items()) + ".")
     if rc.get("refetch_error"):
         parts.append(f"Второто теглене падна ({rc['refetch_error']}).")
     return " ".join(parts)
 
 
-def pm_quote(sym: str) -> dict:
-    """04.12.2026 (А6): котировката на Yahoo за премаркета — {"pre_price", "pre_time" (epoch), "state", "prev_close"}; празно при празен отговор. Вдига при грешка."""
+# 19.12.2026 (пакет 19.12, Г2): marketState на Yahoo с думи — никога „?“
+_QUOTE_STATES = {"PREPRE": "преди началото на премаркета", "REGULAR": "редовната сесия", "POST": "след затварянето", "POSTPOST": "след затварянето", "CLOSED": "затворен пазар"}
+
+
+def pm_quote(sym: str, info_fn=None, fresh_crumb=None) -> dict:
+    """
+    04.12.2026 (А6): котировката на Yahoo за премаркета — {"pre_price", "pre_time" (epoch), "state", "prev_close"}; празно при празен отговор. Вдига при грешка.
+    19.12.2026 (пакет 19.12, Г2): при 401 (Invalid Crumb) yfinance не вдига — връща .info само с едно-две празни полета; на 18.12 и шестте ключови имена бяха „котировката е в
+    състояние ?“. Без marketState и без цена = няма котировка → втори опит с нов crumb, после {}. info_fn(sym) / fresh_crumb() — за тестовете.
+    """
     import yfinance as yf
     from src import net_utils
-    i = net_utils.fetch_with_timeout(lambda: yf.Ticker(sym).info) or {}
-    return {"pre_price": i.get("preMarketPrice"), "pre_time": i.get("preMarketTime"), "state": i.get("marketState"),
-            "prev_close": i.get("regularMarketPreviousClose")} if i else {}
+    get = info_fn or (lambda s: net_utils.fetch_with_timeout(lambda: yf.Ticker(s).info))
+    for attempt in (1, 2):
+        i = get(sym) or {}
+        if i.get("marketState") or i.get("regularMarketPrice") or i.get("preMarketPrice"):
+            return {"pre_price": i.get("preMarketPrice"), "pre_time": i.get("preMarketTime"), "state": i.get("marketState"), "prev_close": i.get("regularMarketPreviousClose")}
+        if attempt == 1:
+            if fresh_crumb is None:
+                from src.screener import _yf_fresh_crumb as fresh_crumb
+            fresh_crumb()
+    return {}
 
 
 def recheck_important(names: list[str], frames5: dict, pts: dict, now_utc, refetch=None, quote_fn=None) -> dict:
@@ -207,13 +225,14 @@ def recheck_important(names: list[str], frames5: dict, pts: dict, now_utc, refet
             w = "котировката има премаркет цена, но няма база (затварянето на предишната сесия)"
             out["unknown"].append({"ticker": t, "why": w}); out["why"][t] = f"{base}; {w}"
         elif not q:
-            w = "котировката на Yahoo е празна — не се знае дали има сделки"
+            w = "Yahoo не върна котировка (2 опита) — не се знае дали има сделки"
             out["unknown"].append({"ticker": t, "why": w}); out["why"][t] = f"{base}; {w}"
         elif q.get("state") == "PRE":
             out["no_trades"].append(t)
             out["why"][t] = "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
         else:
-            w = f"котировката е в състояние {q.get('state') or '?'} — без премаркет цена; не се знае дали има сделки"
+            st = q.get("state")
+            w = (f"котировката на Yahoo е за „{_QUOTE_STATES.get(st, st)}“, без премаркет цена" if st else "котировката на Yahoo е без премаркет цена и без състояние") + " — не се знае дали има сделки"
             out["unknown"].append({"ticker": t, "why": w}); out["why"][t] = f"{base}; {w}"
     return out
 
@@ -1209,14 +1228,16 @@ def coverage_note(cov: dict | None, missing: dict | None, history: list[float] |
         where = "под обичайното" if pct < lo + 0.5 else ("над обичайното" if pct > hi - 0.5 else ("под медианата" if pct < med - 2 else ("над медианата" if pct > med + 2 else "колкото обикновено")))
         parts.append(f"{where} (последните {len(h)} карета: {lo:.0f}–{hi:.0f}%, медиана {med:.0f}%)")
     miss = missing or {}
-    nob = sum(x["n"] for x in miss.get("by_reason") or [] if str(x.get("reason") or "").startswith(("няма премаркет бари", "няма сделки в премаркета")))
+    # 19.12.2026 (пакет 19.12, Г2): „не се знае дали има сделки“ не е „без нито една сделка“ — 18.12: „423 от 423“ при 6 неизвестни
+    unk = sum(x["n"] for x in miss.get("by_reason") or [] if "не се знае" in str(x.get("reason") or ""))
+    nob = sum(x["n"] for x in miss.get("by_reason") or [] if "не се знае" not in str(x.get("reason") or "") and str(x.get("reason") or "").startswith(("няма премаркет бари", "няма сделки в премаркета")))
     tail = []
     if cov.get("batches") and not cov.get("batches_failed"):
         tail.append(f"всички {cov['batches']} партиди изтеглени")
     elif cov.get("batches_failed"):
         tail.append(f"{cov['batches_failed']} от {cov.get('batches')} партиди не се изтеглиха")
     if miss.get("n") and nob:
-        tail.append(f"{nob} от {miss['n']} без нито една сделка в премаркета (Yahoo дава бар само при сделка)")
+        tail.append(f"{nob} от {miss['n']} без нито една сделка в премаркета (Yahoo дава бар само при сделка)" + (f", за {unk} не се знае" if unk else ""))
     return "; ".join([" — ".join(parts[:1] + parts[1:2])] + ([" — ".join(tail)] if tail else []))
 
 
