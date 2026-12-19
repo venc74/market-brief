@@ -103,4 +103,59 @@ tk = [c["ticker"] for c in rr["companies"]]
 assert tk[0] == "NVDA" and "HD" not in tk and set(tk) == {"NVDA", "DIS", "BHP"}, tk      # HD — преди отварянето по Yahoo (13:30 UTC); DIS, BHP — Yahoo без часа за 17.11
 assert any("по Yahoo (Nasdaq го губи след отчета)" in n for n in rr["notes"])
 print(f"  ✓ {tk}: HD (преди отварянето) — вън; DIS, BHP — с бележка за часа")
+print("── 8. 19.12.2026 (пакет 19.12, Б8): Micron на 18.12 — името, прогнозата, очакването ──")
+assert ov.name_keys("Micron Technology, Inc.", "MU") == ["Micron Technology", "Micron", "MU"] and ov.name_keys("Royal Bank Of Canada", "RY") == ["Royal Bank Of Canada", "RY"]      # до 19.12: „Technology“, „Canada“
+assert ov.name_keys("Palo Alto Networks, Inc.", "PANW") == ["Palo Alto Networks", "Palo", "PANW"] and ov.name_keys("Dell Technologies Inc.", "DELL") == ["Dell Technologies", "Dell", "DELL"]
+# РЕАЛНО: заглавията за Micron в пула на брифа от 18.12.2026 (news_diag.raw, дословно)
+MU = [["CNBC", "2026-12-18T06:26Z", "Nasdaq-100 futures slide, dragged lower by Micron’s post-earnings slump: Live updates"],
+      ["CNBC", "2026-12-17T23:21Z", "Micron beats on earnings as revenue more than quadruples. Stock still drops"],
+      ["Reuters Business", "2026-12-17T23:39Z", "Micron flags pressure on chip demand from export controls, China weakness - Reuters"],
+      ["CNBC", "2026-12-18T01:48Z", "Micron's beat-and-raise wasn't enough. What's hitting the stock and how we feel about it"],
+      ["Reuters Business", "2026-12-18T02:10Z", "Sembcorp signs power supply deal with Micron, announces $1.9 billion project - Reuters"],
+      ["Reuters Business", "2026-12-17T16:39Z", "Micron deepens US chipmaking push with $25 billion New York investment - Reuters"]]
+g = ov.guidance_headline("Micron Technology, Inc.", "MU", MU)
+assert g["title"].startswith("Micron flags pressure on chip demand") and ov.guidance_headline("Micron Technology, Inc.", "MU", [MU[0], MU[1], MU[4], MU[5]]) is None
+# РЕАЛНИ заглавия от Google News за същата вечер (18.11–17.12): не са прогноза на компанията
+for bad in ("Micron fiscal Q1 2027 earnings: record revenue tops guidance", "Oracle announces Strong Q2 Results, beating revenue guidance by nearly $1 billion", "Costco Stock Forecast 2027 amid Strong Q1 2027 Report",
+            "Micron Just Blew Past Its Forecast. Wall Street Still Wanted More.", "Salesforce and Snowflake earnings: AI metrics and guidance in focus"):
+    nm = bad.split()[0]
+    assert ov.guidance_headline(nm, "ZZZZ", [["x", None, bad]]) is None, bad
+assert ov.guidance_headline("Oracle Corporation", "ORCL", [["CNBC", None, "Oracle beats on earnings and guidance as cloud revenue jumps 80%"]])       # РЕАЛНО (брифът от 15.12) — остава
+raw = (ROOT / "tests" / "fixtures" / "overnight_gnews_micron_2026-12-17.xml").read_bytes()             # РЕАЛНО: Google News RSS за вечерта на 17.12 (свален на 19.12.2026)
+gg = ov.google_guidance("Micron Technology, Inc.", "MU", "2026-12-17", dt.datetime(2026, 12, 18, 6, 30, tzinfo=dt.timezone.utc), fetch=lambda u: raw)
+assert (gg["source"], gg["title"]) == ("Investing.com", "Micron shares drop despite record quarter, strong outlook") and gg["published"].startswith("2026-12-17T21:14"), gg
+assert ov.google_guidance("Micron Technology, Inc.", "MU", "2026-12-17", dt.datetime(2026, 12, 17, 20, 0, tzinfo=dt.timezone.utc), fetch=lambda u: raw) is None            # преди 16:00 Ню Йорк — нищо
+def _boom(u):
+    raise TimeoutError("x")
+assert ov.google_guidance("Micron Technology, Inc.", "MU", "2026-12-17", dt.datetime(2026, 12, 18, 6, 30, tzinfo=dt.timezone.utc), fetch=_boom) == {"error": "TimeoutError"}
+print("  ✓ „Micron flags pressure …“ от нашия пул; без него — Google News с издателя; „tops guidance“ / „Stock Forecast“ — не")
+
+print("── 9. Б8: паднала заявка към Yahoo — втори опит с нов crumb и причина (СИНТЕТИЧНО) ──")
+class _401(Exception):
+    pass
+calls = []
+def flaky(url, params=None):
+    calls.append(url)
+    if len(calls) == 1:
+        raise _401("HTTP Error 401: Invalid Crumb")
+    return {"quoteSummary": {"result": [{"calendarEvents": {"earnings": {}}}]}}
+fresh = []
+assert ov.fetch_quote_summary("MU", get=flaky, fresh_crumb=lambda: fresh.append(1)) == {"calendarEvents": {"earnings": {}}} and fresh == [1] and "MU" not in ov.QS_FAIL
+def dead(url, params=None):
+    raise _401("HTTP Error 401: Invalid Crumb")
+assert ov.fetch_quote_summary("MU", get=dead, fresh_crumb=lambda: None) == {} and ov.QS_FAIL["MU"] == "HTTP 401"
+assert ov.company_row({"ticker": "MU", "name": "Micron Technology, Inc."}, None, None, None, MU, "2026-12-17")["lines"][1] == "приходи: не се изтеглиха (Yahoo: HTTP 401)"
+W9 = {"days": [{"date": "2026-12-17", "earnings": [{"ticker": "MU", "when": "след затварянето"}]}, {"date": "2026-12-18", "earnings": [{"ticker": "FDX", "when": "след затварянето"}]}]}
+ok9 = lambda t: {"calendarEvents": {"earnings": {"earningsDate": [{"fmt": {"MU": "2026-12-17", "FDX": "2026-12-18"}[t]}], "revenueAverage": {"raw": 6.1e10}, "earningsAverage": {"raw": 38.2}}}}
+assert ov.capture_estimates(W9, "2026-12-16", qs_fn=ok9) == 0 and W9["days"][0]["earnings"][0]["estimate_as_of"] == "2026-12-16" and W9["days"][1]["earnings"][0]["revenue_estimate"] == 6.1e10     # и следващите дни
+W10 = {"days": [{"date": "2026-12-17", "earnings": [{"ticker": "MU", "when": "след затварянето"}, {"ticker": "ZZ", "when": "след затварянето"}]}]}
+assert ov.capture_estimates(W10, "2026-12-17", qs_fn=lambda t: {}, prev_week=W9) == 1                                                      # днес падна → вчерашното, с датата му
+a9, z9 = W10["days"][0]["earnings"]
+assert (a9["revenue_estimate"], a9["estimate_as_of"]) == (6.1e10, "2026-12-16") and z9["estimate_error"].startswith("Yahoo:") and "revenue_estimate" not in z9
+ov.QS_FAIL.clear()
+ln = ov.company_row({**z9, "name": "Zeta Corp"}, None, {"earnings": {"earningsChart": {"quarterly": [{"date": "4Q2026", "reportedDate": {"fmt": "2026-12-17"}}]},
+                                                                      "financialsChart": {"quarterly": [{"date": "4Q2026", "revenue": {"raw": 5e9}}]}}}, None, MU, "2026-12-17")["lines"][1]
+assert ln.startswith("приходи $5.00 млрд (Yahoo; очакване: не се записа преди отчета (Yahoo:"), ln
+print("  ✓ 401 → нов crumb → данните; две поредни 401 → „не се изтеглиха (Yahoo: HTTP 401)“; очакването — от предишния бриф, ако днес падне")
+
 print("\n✅ test_overnight: всичко мина")

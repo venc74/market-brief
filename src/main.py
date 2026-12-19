@@ -1088,7 +1088,7 @@ def run() -> dict:
         out["weights_note"] = (f"теглата — {w.get('source')}, към {w['as_of'][8:10]}.{w['as_of'][5:7]}" if w.get("as_of") else None) if w.get("companies") else f"теглата не се изтеглиха ({w.get('error')})"
         _cal_sets.update(big=big, ours=ours)
         from src import overnight                                              # 18.11.2026 (спешно, т. 2): очакванията сутринта ПРЕДИ отчета — утре „Нощта“ ги сравнява с факта
-        out["estimates_captured"] = overnight.capture_safe(out, today)
+        out["estimates_captured"] = overnight.capture_safe(out, today, (prev_for_regime or {}).get("week_calendar"))      # 19.12.2026 (Б8): + записаното вчера
         return out
     _cal_sets: dict = {}
     from src import econ_yesterday as _ey, econ_actuals as _ea, econ_calendar as _ecy

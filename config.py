@@ -523,6 +523,9 @@ WEEK_CAL_SESSIONS = int(os.getenv("WEEK_CAL_SESSIONS", 5))         # днес + 
 # и TGT. В седмицата 16–20.11 (реалните отговори на Nasdaq) — 10 такива: NVDA, HD, BHP, DIS, PANW, TJX, LOW, WMT, BABA, PDD (по 3–4 на ден).
 WEEK_CAL_MIN_MARKET_CAP = float(os.getenv("WEEK_CAL_MIN_MARKET_CAP", 100e9))
 # 18.11.2026 (спешно, т. 2): блокът „Нощта“ в началото на брифа (src/overnight.py) — отчетите след затварянето на предишната сесия и ES / NQ / 10Y / доларът, от кода
+OVERNIGHT_GUIDANCE_GOOGLE = int(os.getenv("OVERNIGHT_GUIDANCE_GOOGLE", 1))      # 19.12.2026 (пакет 19.12, Б8): прогнозата — и от Google News, когато в пула няма заглавие
+GUIDANCE_PUBLISHERS = ["Reuters", "CNBC", "Bloomberg", "AP News", "Associated Press", "Wall Street Journal", "WSJ", "Financial Times", "MarketWatch", "Barron", "Yahoo Finance", "Investing.com",
+                       "StreetInsider", "Seeking Alpha", "The Economic Times", "CNA", "Proactive"]      # първо те, после останалите издатели
 ENABLE_OVERNIGHT = int(os.getenv("ENABLE_OVERNIGHT", 1))
 
 # ── Режим → Action (пакет 1, т.6 — 2026-10-03) ────────────────────────────

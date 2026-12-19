@@ -22,6 +22,17 @@ NIGHT_WHEN = ("след затварянето", "неизвестен час")
 # прогнозата: „forecast / guidance / outlook“ или „sees / expects … revenue“, „raises / cuts … forecast“; „swing lower“ (AP, 17.11 за Nvidia) не е прогноза
 _GUIDE = re.compile(r"\b(?:forecast\w*|guidance|outlook)\b|\b(?:sees|expects?|projects?|predicts?)\s+(?:\S+\s+){0,3}(?:revenue|sales|profit|earnings|growth|demand)"
                     r"|\b(?:raises?|lifts?|cuts?|lowers?|boosts?|trims?)\s+(?:\S+\s+){0,2}(?:forecast|outlook|guidance|target|view)", re.I)
+# 19.12.2026 (пакет 19.12, Б8): „Micron's beat-and-raise wasn't enough“ (CNBC) и „Micron flags pressure on chip demand …“ (Reuters) стояха в пула на 18.12, а редът казваше „няма заглавие“
+_GUIDE_MORE = re.compile(r"\bbeat[- ]and[- ]rais\w*|\b(?:flags?|warns?)\b\s+(?:\S+\s+){0,4}(?:demand|sales|revenue|profit|margins?|growth|costs?|weakness|slowdown|pressure)", re.I)
+# не е прогноза на компанията: прогноза за цената на акцията, сравнение със СТАРАТА прогноза („beating revenue guidance by nearly $1 billion“), преглед преди отчета, записът от разговора
+_GUIDE_NOT = re.compile(r"\b(?:stock|share|price)\s+(?:price\s+)?forecast|\b(?:tops|topped|topping|beating|past|surpass\w*|exceed\w*|crush\w*)\s+(?:\S+\s+){0,3}(?:forecasts?|guidance|outlook)\b"
+                        r"|\bearnings call\b|\bin focus\b|\bpreview\b|\bahead of (?:earnings|results)\b|\bwhat to expect\b", re.I)
+_GENERIC = set("""technology technologies international financial services service systems system american america general national united global energy health healthcare care bank banks bankshares
+    bancorp royal canada canadian china japan british european pacific atlantic southern northern western eastern north south west east electric motor motors airlines industries industrial resources
+    capital partners first digital data software solutions networks network pharmaceuticals pharmaceutical pharma therapeutics biosciences laboratories medical entertainment communications communication
+    insurance foods food brands stores store materials holding holdings trust realty properties property platforms interactive semiconductor semiconductors devices instruments scientific research
+    water power natural petroleum steel gold mining group company companies corporation enterprises enterprise products product home house life street state city states new texas california york
+    delta toronto best target block square core dollar gap match public progressive news liberty unity summit standard central republic pioneer discovery""".split())
 _LEGAL = re.compile(r"\s*\((?:the|The)\)|,?\s+(?:Inc\.?|Incorporated|Corporation|Corp\.?|Company|Co\.?|Ltd\.?|Limited|plc|PLC|Group|Holdings?|N\.V\.|S\.A\.|AG|SE)\b\.?", re.I)
 
 
@@ -54,8 +65,12 @@ def name_keys(name: str | None, ticker: str) -> list[str]:
     clean = _LEGAL.sub("", (name or "").split(",")[0]).strip()
     keys = [clean] if len(clean) >= 3 else []
     words = [w for w in re.findall(r"[A-Za-z][A-Za-z&'.-]{3,}", clean)]
-    if len(words) > 1:
-        keys.append(max(words, key=len))
+    # 19.12.2026 (пакет 19.12, Б8): общите думи не са име — „Micron Technology“ даваше ключ „Technology“ (а „Micron“ — не) и шестте заглавия за Micron на 18.12 не се познаха;
+    # „Royal Bank Of Canada“ — „Canada“. Сега: първата дума, ако не е обща; от 4 букви („Walt Disney“, „Palo Alto“) — най-дългата собствена
+    own = [w for w in words if w.lower().strip(".") not in _GENERIC]
+    if len(words) > 1 and own and own[0] == words[0]:
+        w = own[0] if len(own[0]) >= 5 else max(own, key=len)
+        keys += [w] if w not in keys else []
     return keys + [ticker]
 
 
@@ -70,9 +85,51 @@ def guidance_headline(name: str | None, ticker: str, pool: list | None) -> dict 
         else:
             continue
         has_name = any((re.search(r"\b" + re.escape(k) + r"\b", t) if k == ticker else re.search(r"\b" + re.escape(k), t, re.I)) for k in keys)
-        if has_name and _GUIDE.search(t):
+        if has_name and (_GUIDE.search(t) or _GUIDE_MORE.search(t)) and not _GUIDE_NOT.search(t):
             return {"title": t, "source": src, "published": pub}
     return None
+
+
+def google_guidance(name: str | None, ticker: str, session: str, now_utc, fetch=None) -> dict | None:
+    """
+    19.12.2026 (пакет 19.12, Б8): прогнозата — и от Google News, когато в нашия пул няма такова заглавие: „"Micron" (guidance OR forecast OR outlook OR expects)“ за вечерта след отчета
+    (от 16:00 Ню Йорк на session до now_utc). Първо издател от config.GUIDANCE_PUBLISHERS, после — най-ранното; дословно, с издателя. Измерено на 10-те отчета 18.11–17.12: 9 с поне едно
+    (PANW — 0). Провал → {"error": причината}; няма → None. fetch(url) → bytes (тестовете).
+    """
+    import calendar, urllib.parse
+    from src import watch_monitor as wm
+    key = name_keys(name, ticker)[0]
+    first = key.split()[0] if key.split() else key
+    try:
+        import feedparser, requests
+        d0 = dt.date.fromisoformat(session)
+        q = f'"{first if len(first) >= 5 else key}" (guidance OR forecast OR outlook OR expects) after:{d0.isoformat()} before:{(d0 + dt.timedelta(days=2)).isoformat()}'
+        url = config.WATCH_FOREIGN_NEWS_URL.format(q=urllib.parse.quote_plus(q))
+        if fetch:
+            raw = fetch(url)
+        else:
+            r = requests.get(url, timeout=15, headers=wm._UA)
+            r.raise_for_status()
+            raw = r.content
+        from zoneinfo import ZoneInfo
+        lo = dt.datetime.combine(d0, dt.time(16, 0), ZoneInfo("America/New_York")).timestamp()
+        hits = []
+        for e in feedparser.parse(raw).entries:
+            pt = e.get("published_parsed")
+            ts = calendar.timegm(pt) if pt else None
+            src = (e.get("source") or {}).get("title", "") if isinstance(e.get("source"), dict) else ""
+            t = (e.get("title") or "").strip()
+            t = t[: -len(" - " + src)].strip() if src and t.endswith(" - " + src) else t
+            if ts is None or not lo <= ts <= now_utc.timestamp() or not guidance_headline(name, ticker, [[src, None, t]]):
+                continue
+            hits.append((0 if any(p.lower() in src.lower() for p in config.GUIDANCE_PUBLISHERS) else 1, ts, t, src))
+        if not hits:
+            return None
+        _, ts, t, src = min(hits)
+        return {"title": t, "source": src, "published": dt.datetime.fromtimestamp(ts, dt.timezone.utc).isoformat(), "gnews": True}
+    except Exception as e:
+        print(f"[overnight] Google News за прогнозата на {ticker}: {type(e).__name__}: {e}")
+        return {"error": type(e).__name__}
 
 
 def yahoo_earnings(qs: dict | None, session: str) -> dict:
@@ -117,7 +174,7 @@ def ah_move(df, session: str) -> dict | None:
     return {"chg_pct": round((a["ah_price"] / a["prev_close"] - 1) * 100, 2), "price": round(a["ah_price"], 2), "prev_close": round(a["prev_close"], 2), "last_ny": a["ah_last_et"]}
 
 
-def company_row(c: dict, nasdaq: dict | None, qs: dict | None, frame, pool: list | None, session: str, pool_checked: bool = True) -> dict:
+def company_row(c: dict, nasdaq: dict | None, qs: dict | None, frame, pool: list | None, session: str, pool_checked: bool = True, guide: dict | None = None) -> dict:
     """Един отчет → {ticker, name, why, eps, revenue, guidance, move, lines}; всеки ред с източника, липсва → „няма данни“ с причината. Чиста функция."""
     t, nd, ye = c.get("ticker"), nasdaq or {}, yahoo_earnings(qs, session)
     out = {"ticker": t, "name": c.get("name"), "why": c.get("why"), "when": c.get("when")}
@@ -143,15 +200,18 @@ def company_row(c: dict, nasdaq: dict | None, qs: dict | None, frame, pool: list
     if ye.get("revenue") is not None:
         out["revenue"] = {"actual": ye["revenue"], "estimate": est, "quarter": ye.get("quarter"), "source": "Yahoo"}
         rev_text = f"приходи {money(ye['revenue'])}" + (f" срещу {money(est)} очаквани (Yahoo, записани {c.get('estimate_as_of', '')[8:10]}.{c.get('estimate_as_of', '')[5:7]} преди отчета)"
-                                                        if est else " (Yahoo; очакване: няма данни — не е записано преди отчета)")
+                                                        if est else f" (Yahoo; очакване: {_no_estimate(c)})")
     else:
-        rev_text = "приходи: няма данни (Yahoo още не дава тримесечието)" + (f"; очаквани {money(est)}" if est else "")
-    g = guidance_headline(c.get("name"), t, pool)
+        why = QS_FAIL.get(t)                                                       # 19.12.2026 (Б8): паднала заявка ≠ „Yahoo още не дава тримесечието“
+        rev_text = f"приходи: {f'не се изтеглиха (Yahoo: {why})' if why else 'няма данни (Yahoo още не дава тримесечието)'}" + (f"; очаквани {money(est)}" if est else "")
+    g = guidance_headline(c.get("name"), t, pool) or (guide if (guide or {}).get("title") else None)
     if g:
         out["guidance"] = g
         gtext = f"прогноза — заглавие: „{g['title']}“ ({g['source']}" + (f", {g['published'][8:10]}.{g['published'][5:7]} {g['published'][11:16]} UTC" if g.get("published") else "") + ")"
     else:
         gtext = "прогноза: няма заглавие в източниците на новините" if pool_checked else "прогноза: заглавията не се провериха"
+        if pool_checked and guide is not None:
+            gtext = f"прогноза: няма заглавие в нашите източници; Google News не се провери ({guide.get('error')})"
     mv = ah_move(frame, session)
     if mv:
         out["move"] = mv
@@ -160,6 +220,11 @@ def company_row(c: dict, nasdaq: dict | None, qs: dict | None, frame, pool: list
         mtext = "след затварянето: няма данни (Yahoo без post-market бари)"
     out["lines"] = [eps_text, rev_text, gtext, mtext]
     return out
+
+
+def _no_estimate(c: dict) -> str:
+    """19.12.2026 (Б8): защо няма очакване за приходите — причината от сутринта преди отчета, ако е записана."""
+    return f"не се записа преди отчета ({c['estimate_error']})" if c.get("estimate_error") else "няма данни — не е записано преди отчета"
 
 
 def market_rows(frames: dict | None, now_utc, session: str, quotes: dict | None = None) -> list[dict]:
@@ -206,7 +271,7 @@ def market_rows(frames: dict | None, now_utc, session: str, quotes: dict | None 
 
 
 def build(today: str, prev_brief: dict | None, *, frames: dict | None, now_utc, nasdaq_rows: list | None = None, qs: dict | None = None, pool: list | None = None, quotes: dict | None = None,
-          fallback_rows: list | None = None, pool_checked: bool = True, errors: list | None = None) -> dict:
+          fallback_rows: list | None = None, pool_checked: bool = True, errors: list | None = None, guide: dict | None = None) -> dict:
     """
     → {"session", "companies": [...], "market": [...], "notes": [...], "source"}. Компаниите — от календара на предишния бриф (companies) или — без него — fallback_rows
     (Nasdaq за сесията по прага). nasdaq_rows — Nasdaq за сесията (EPS факт); qs — {тикър: quoteSummary}; frames — 5-мин. бари (компаниите, ES=F, NQ=F, DX-Y.NYB, ZN=F, ^TNX). Чиста функция.
@@ -219,7 +284,7 @@ def build(today: str, prev_brief: dict | None, *, frames: dict | None, now_utc, 
     if not rows and fallback_rows is not None:
         rows, src_note = [dict(r) for r in fallback_rows], "Nasdaq за сесията (предишният бриф е без календар)"
     by_nd = {r.get("ticker"): r for r in nasdaq_rows or []}
-    out_c = [company_row(c, by_nd.get(c.get("ticker")), (qs or {}).get(c.get("ticker")), (frames or {}).get(c.get("ticker")), pool, session, pool_checked) for c in rows]
+    out_c = [company_row(c, by_nd.get(c.get("ticker")), (qs or {}).get(c.get("ticker")), (frames or {}).get(c.get("ticker")), pool, session, pool_checked, (guide or {}).get(c.get("ticker"))) for c in rows]
     if not rows:
         notes.append(f"отчети след затварянето на {session[8:10]}.{session[5:7]} от следените компании няма ({src_note})")
     notes.append("премаркетът на акциите започва в 04:00 Ню Йорк (10:00 Берлин) — в 07:30 се вижда само движението след затварянето")
@@ -234,49 +299,90 @@ def build(today: str, prev_brief: dict | None, *, frames: dict | None, now_utc, 
 
 
 # ── мрежа ────────────────────────────────────────────────────────────────
-def fetch_quote_summary(ticker: str, modules: str = "earnings,calendarEvents") -> dict:
-    """Yahoo quoteSummary за тикъра (през сесията на yfinance — с crumb). Провал → {}."""
-    try:
-        import yfinance as yf
-        t = yf.Ticker(ticker)
-        j = t._data.get_raw_json(f"https://query2.finance.yahoo.com/v10/finance/quoteSummary/{ticker}", params={"modules": modules})
-        return ((j or {}).get("quoteSummary") or {}).get("result", [{}])[0] or {}
-    except Exception as e:
-        print(f"[overnight] quoteSummary {ticker}: {type(e).__name__}: {e}")
-        return {}
+QS_FAIL: dict[str, str] = {}          # 19.12.2026 (пакет 19.12, Б8): тикър → защо quoteSummary не се изтегли (последното пускане)
 
 
-def capture_estimates(week: dict | None, today: str, qs_fn=None) -> int:
+def _why(e: Exception) -> str:
+    code = getattr(getattr(e, "response", None), "status_code", None)
+    m = re.search(r"\b(401|403|404|429|5\d\d)\b", str(e))
+    return f"HTTP {code or m.group(1)}" if code or m else type(e).__name__
+
+
+def fetch_quote_summary(ticker: str, modules: str = "earnings,calendarEvents", get=None, fresh_crumb=None) -> dict:
     """
-    Очакванията СУТРИНТА ПРЕДИ отчета (днешните отчети в календара — след затварянето и с неизвестен час): Yahoo calendarEvents → row["revenue_estimate"], row["eps_estimate_yahoo"],
-    row["estimate_as_of"]. Утре блокът „Нощта“ ги сравнява с факта (след отчета Yahoo дава вече следващото тримесечие). → колко са записани. Провал по тикър — пропуснат.
+    Yahoo quoteSummary за тикъра (през сесията на yfinance — с crumb). Провал → {} и причината в QS_FAIL.
+    19.12.2026 (пакет 19.12, Б8): втори опит с нов cookie / crumb. До 19.12 — един опит и тих {}: от 18.11 приходите дойдоха за 2 от 12 отчета (DOCU, MU), а очакванията сутринта преди
+    отчета не се записаха НИТО веднъж (0 от 10). get(url, params) / fresh_crumb() — за тестовете.
+    """
+    QS_FAIL.pop(ticker, None)
+    for attempt in (1, 2):
+        try:
+            if get is None:
+                import yfinance as yf
+                _get = yf.Ticker(ticker)._data.get_raw_json
+            else:
+                _get = get
+            j = _get(f"https://query2.finance.yahoo.com/v10/finance/quoteSummary/{ticker}", params={"modules": modules})
+            res = ((j or {}).get("quoteSummary") or {}).get("result") or []
+            if res and res[0]:
+                QS_FAIL.pop(ticker, None)
+                return res[0]
+            QS_FAIL[ticker] = "празен отговор"
+        except Exception as e:
+            QS_FAIL[ticker] = _why(e)
+            print(f"[overnight] quoteSummary {ticker} (опит {attempt}): {type(e).__name__}: {e}")
+        if attempt == 1:
+            if fresh_crumb is None:
+                from src.screener import _yf_fresh_crumb as fresh_crumb
+            fresh_crumb()
+    return {}
+
+
+def capture_estimates(week: dict | None, today: str, qs_fn=None, prev_week: dict | None = None) -> int:
+    """
+    Очакванията СУТРИНТА ПРЕДИ отчета (отчетите в календара — след затварянето и с неизвестен час): Yahoo calendarEvents → row["revenue_estimate"], row["eps_estimate_yahoo"],
+    row["estimate_as_of"]. Утре блокът „Нощта“ ги сравнява с факта (след отчета Yahoo дава вече следващото тримесечие). → колко от ДНЕШНИТЕ са с очакване.
+    19.12.2026 (пакет 19.12, Б8): и за следващите дни в календара (днешните — първи) — паднала заявка в деня на отчета ползва записаното в предишния бриф (prev_week; датата му остава);
+    провал → row["estimate_error"] с причината, а не тишина.
     """
     qs_fn = qs_fn or (lambda t: fetch_quote_summary(t, "calendarEvents"))
+    prev = {(e.get("ticker"), d.get("date")): e for d in (prev_week or {}).get("days") or [] for e in d.get("earnings") or [] if e.get("revenue_estimate")}
     n = 0
-    for d in (week or {}).get("days") or []:
-        if d.get("date") != today:
+    for d in sorted((week or {}).get("days") or [], key=lambda x: x.get("date") != today):
+        day = d.get("date")
+        if not day or day < today:
             continue
         for e in d.get("earnings") or []:
             if e.get("when") not in NIGHT_WHEN:
                 continue
+            why = None
             try:
                 ce = ((qs_fn(e["ticker"]) or {}).get("calendarEvents") or {}).get("earnings") or {}
                 dates = [x.get("fmt") for x in ce.get("earningsDate") or []]
-                if dates and today not in dates:
-                    continue                                                     # Yahoo вижда друга дата — очакванията може да са за друго тримесечие
                 rev, eps = (ce.get("revenueAverage") or {}).get("raw"), (ce.get("earningsAverage") or {}).get("raw")
-                if rev or eps:
+                if dates and day not in dates:
+                    why = f"Yahoo вижда отчета на {dates[0][8:10]}.{dates[0][5:7]}"          # очакванията може да са за друго тримесечие
+                elif rev or eps:
                     e.update(revenue_estimate=rev, eps_estimate_yahoo=eps, estimate_as_of=today)
-                    n += 1
+                else:
+                    why = f"Yahoo: {QS_FAIL.get(e['ticker']) or 'без очаквания'}"
             except Exception as ex:
+                why = f"Yahoo: {_why(ex)}"
                 print(f"[overnight] очакванията за {e.get('ticker')}: {type(ex).__name__}: {ex}")
+            if why:
+                p = prev.get((e.get("ticker"), day))
+                if p and not why.startswith("Yahoo вижда"):
+                    e.update({k: p.get(k) for k in ("revenue_estimate", "eps_estimate_yahoo", "estimate_as_of")})
+                else:
+                    e["estimate_error"] = why
+            n += int(day == today and bool(e.get("revenue_estimate") or e.get("eps_estimate_yahoo")))
     return n
 
 
-def capture_safe(week: dict | None, today: str) -> int:
+def capture_safe(week: dict | None, today: str, prev_week: dict | None = None) -> int:
     """capture_estimates, който не вдига (за main.run — без try там)."""
     try:
-        return capture_estimates(week, today)
+        return capture_estimates(week, today, prev_week=prev_week)
     except Exception as e:
         print(f"[overnight] очакванията не се записаха: {type(e).__name__}: {e}")
         return 0
@@ -318,8 +424,12 @@ def run_for_brief(today: str, prev_brief: dict, *, ours: dict | None = None, poo
             quotes = _po.fetch_quotes(no_bars)
         except Exception as e:
             errors.append(f"котировките на фючърсите: {type(e).__name__}")
+    guide = {}                                                                     # 19.12.2026 (Б8): без заглавие за прогнозата в нашия пул → Google News (по компания)
+    if config.OVERNIGHT_GUIDANCE_GOOGLE and pool:
+        guide = {r["ticker"]: google_guidance(r.get("name"), r["ticker"], session.isoformat(), now_utc) for r in (cal_rows + extra)[:8]
+                 if r.get("ticker") and not guidance_headline(r.get("name"), r["ticker"], pool)}
     res = build(today, {"week_calendar": {"days": [{"date": session.isoformat(), "earnings": cal_rows + extra}]}}, frames=frames, now_utc=now_utc,
-                nasdaq_rows=nd, qs=qs, pool=pool, pool_checked=bool(pool), errors=errors, quotes=quotes)
+                nasdaq_rows=nd, qs=qs, pool=pool, pool_checked=bool(pool), errors=errors, quotes=quotes, guide=guide)
     if extra:
         res["notes"].append("часът на отчета за " + ", ".join(r["ticker"] for r in extra) + " — по Yahoo (Nasdaq го губи след отчета); календарът на предишния бриф е отпреди 18.11")
     return res
