@@ -284,6 +284,15 @@ def _berlin(day: dt.date, hm: str) -> str:
     return t.astimezone(ZoneInfo("Europe/Berlin")).strftime("%H:%M")
 
 
+def _is_level(r: dict) -> bool:
+    """Редът е за нивото („1.310M“), не за процента — по някое от числата му."""
+    return any(str(r.get(k) or "").strip()[-1:] in ("M", "m") for k in ("actual", "consensus", "previous"))
+
+
+def _mom_text(ch: float | None) -> str | None:
+    return None if ch is None else _fmt_pct(ch) + " м/м"
+
+
 def dedupe(rows: list[dict] | None) -> list[dict]:
     """
     17.12.2026 (пакет 17.12, Б8): едно събитие — един ред. Nasdaq дава „Retail Sales“ и „Industrial Production“ по два пъти с едно име (16.12: предишно 0.2% с консенсус
@@ -300,6 +309,13 @@ def dedupe(rows: list[dict] | None) -> list[dict]:
             out.append(dict(r))
             continue
         cur = out[idx[k]]
+        if str(period_of(r.get("event")) or "").startswith("млн."):                # 19.12.2026 (пакет 19.12, Б6): Permits / Starts идват по два реда — нивото („1.398M“) и % м/м („-0.4%“)
+            lvl, pct = (r, cur) if _is_level(r) and not _is_level(cur) else (cur, r)
+            lvl = dict(lvl)
+            if not _is_level(pct) and str(pct.get("actual") or "").strip().endswith("%"):
+                lvl["mom"] = _mom_text(_num(pct["actual"]))
+            out[idx[k]] = lvl
+            continue
         keep, other = (cur, r) if (cur.get("consensus") or not r.get("consensus")) else (dict(r), cur)
         if other.get("previous") and other.get("previous") != keep.get("previous"):
             keep["previous_other"] = other["previous"]
@@ -376,7 +392,8 @@ def fred_value(event: str, fred: dict | None, day: dt.date) -> dict:
     if kind == "k":
         return {"actual": f"{last_v / 1000:.0f}K", "num": last_v / 1000, "period": plabel, "source": f"FRED {sid}"}
     if kind == "m_saar":
-        return {"actual": f"{last_v / 1000:.3f}M", "num": last_v / 1000, "period": plabel, "source": f"FRED {sid}"}
+        mom = _mom_text((last_v / rows[-2][1] - 1) * 100) if len(rows) > 1 and rows[-2][1] else None       # 19.12.2026 (Б6): ниво и % м/м (спрямо ревизирания предишен месец)
+        return {"actual": f"{last_v / 1000:.3f}M", "num": last_v / 1000, "period": plabel, "source": f"FRED {sid}", **({"mom": mom} if mom else {})}
     if kind == "mom":
         if len(rows) < 2 or not rows[-2][1]:
             return {"stale": f"FRED {sid}: няма предишния месец"}
@@ -420,10 +437,13 @@ def build(day: dt.date, now_hm: str, rows: list[dict] | None, bls: dict | None =
         elif r.get("actual"):
             x.update(actual=r["actual"], source=rows_source, vs=versus(_num(r["actual"]), r.get("consensus")),
                      note=DOL_NOTE if ev == "Initial Jobless Claims" else None)
+            if str(base.get("unit") or "").startswith("млн."):                      # 19.12.2026 (Б6): % м/м — от втория ред на календара, иначе от FRED
+                mom = r.get("mom") or (fred_value(ev, fred, day).get("mom") if fred else None)
+                x.update(**({"mom": mom} if mom else {}))
         else:
             fv = fred_value(ev, fred, day) if fred is not None else {}                 # 17.12.2026 (Б8): третият източник — FRED
             if fv.get("actual"):
-                x.update(actual=fv["actual"], period=fv["period"], source=fv["source"], vs=versus(fv["num"], r.get("consensus")))
+                x.update(actual=fv["actual"], period=fv["period"], source=fv["source"], vs=versus(fv["num"], r.get("consensus")), **({"mom": fv["mom"]} if fv.get("mom") else {}))
             else:
                 x["note"] = fv.get("stale") or ("DoL: изданието не е достъпно за скрипт, а календарът още няма факта — виж заглавията" if ev == "Initial Jobless Claims"
                                                 else "числото не се чете от първоизточника, а календарът още няма факта — виж заглавията")
@@ -435,6 +455,7 @@ def line(x: dict) -> str:
     """„08:30 · Nonfarm Payrolls (ноември 2026): −6K · консенсус 92K · предишно 165K (ревизирано +144K) — под консенсуса · BLS CES0000000001“ — страницата и имейлът."""
     head = f"{x['time_ny']} · {x['event']}" + (f" ({x['period']})" if x.get("period") else "") + ": "
     body = ((with_unit(x["actual"], x["unit"]) if str(x.get("unit") or "").startswith("млн.") else x["actual"]) if x.get("actual") else "няма число")   # „1.191 млн. годишно“
+    body += f" ({x['mom']})" if x.get("actual") and x.get("mom") else ""               # 19.12.2026 (Б6): „1.191 млн. годишно (−8.2% м/м)“
     u = x.get("unit")                                                               # 17.12.2026 (Б8): мярката на консенсуса и предишното (with_unit — без „1.380M млн.“)
     rest = [f"консенсус {with_unit(x['consensus'], u)}" if x.get("consensus") else "консенсус: няма данни"]
     if x.get("previous"):
@@ -548,7 +569,7 @@ def collect(day: dt.date, now_hm: str, morning_rows: list[dict] | None, calendar
                 key_state = getattr(e, "key_state", None)
     fred = None                                                                      # 17.12.2026 (пакет 17.12, Б8): FRED за излезлите без факт и извън BLS
     need = [config.ECON_FRED_SERIES[r["event"]][0] for r in rows if r.get("event") in (config.ECON_FRED_SERIES or {}) and r.get("event") not in SPECS
-            and not r.get("actual") and str(r.get("time_ny") or "99") <= now_hm]
+            and (not r.get("actual") or (str(period_of(r["event"]) or "").startswith("млн.") and not r.get("mom"))) and str(r.get("time_ny") or "99") <= now_hm]   # 19.12.2026 (Б6)
     if need and fred_fn is not None:
         try:
             fred = fred_fn(need, day)

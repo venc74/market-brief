@@ -21,8 +21,8 @@ r = ea.collect(D17, "09:05", FX["cal17"], None, None, fred_fn=fred_fn)
 L = [ea.line(x) for x in r["released"]]
 assert calls == [["GACDFSA066MSFRBPHI", "PERMIT", "HOUST", "ICSA"]], calls
 assert L[0] == "08:30 · Philadelphia Fed Manufacturing Index (декември 2026): 2.3 · консенсус 12.3 · предишно 6.3 — под консенсуса · FRED GACDFSA066MSFRBPHI", L[0]
-assert L[1] == "08:30 · Building Permits (ноември 2026): 1.191 млн. годишно · консенсус 1.31 млн. годишно · предишно 1.30 млн. годишно — под консенсуса · FRED PERMIT", L[1]   # без „1.31M млн.“ (реплеят)
-assert L[2].startswith("08:30 · Housing Starts (ноември 2026): 1.191 млн. годишно · консенсус 1.26 млн. годишно") and "под консенсуса" in L[2]
+assert L[1] == "08:30 · Building Permits (ноември 2026): 1.191 млн. годишно (−8.2% м/м) · консенсус 1.31 млн. годишно · предишно 1.30 млн. годишно — под консенсуса · FRED PERMIT", L[1]   # без „1.31M млн.“ (реплеят)
+assert L[2].startswith("08:30 · Housing Starts (ноември 2026): 1.191 млн. годишно (−7.1% м/м) · консенсус 1.26 млн. годишно") and "под консенсуса" in L[2]
 assert L[3] == "08:30 · Initial Jobless Claims (седмицата до 12.12): 181K · консенсус 195K · предишно 193K — под консенсуса · FRED ICSA", L[3]
 for l in L:
     print("   ", l)
@@ -48,4 +48,16 @@ assert _ec.econ_value_text([{"event": "Building Permits", "consensus": "1.380M",
 assert _ec.econ_value_text([{"event": "Building Permits", "consensus": "1.295M", "previous": "1.398M"}, {"event": "Building Permits", "consensus": "-7.4%", "previous": "-0.4%"}]) \
     == "консенсус 1.295 млн. годишно (предишно 1.398 млн. годишно) · консенсус -7.4% (предишно -0.4%)"          # РЕАЛНО: Nasdaq 23.11 — нивото и процентът
 print("  ✓ „консенсус 1.380 млн. годишно (предишно 1.398 млн. годишно)“; процентът — без мярката за ниво")
+print("── 19.12.2026 (пакет 19.12, Б6): Building Permits — ниво и % м/м ──")
+# РЕАЛНО: двата реда на Nasdaq за 18.11 (data/2026-11-18.json — нивото с консенсус, процентът без); СИНТЕТИЧНИ са само фактите в тях (1.297M / -7.2%)
+two = [{"event": "Building Permits", "time_ny": "08:30", "actual": "-7.2%", "consensus": "", "previous": "-0.4%"},
+       {"event": "Building Permits", "time_ny": "08:30", "actual": "1.297M", "consensus": "1.380M", "previous": "1.398M"}]
+for rows in (two, two[::-1]):
+    o = ea.build(__import__("datetime").date(2026, 11, 18), "09:05", rows)["released"]
+    assert len(o) == 1 and ea.line(o[0]) == ("08:30 · Building Permits: 1.297 млн. годишно (−7.2% м/м) · консенсус 1.380 млн. годишно · предишно 1.398 млн. годишно — под консенсуса · Nasdaq"), ea.line(o[0])
+one = [{"event": "Building Permits", "time_ny": "08:30", "actual": "1.191M", "consensus": "1.31M", "previous": "1.30M"}]        # нивото — от календара, процентът — от FRED (РЕАЛЕН)
+o = ea.collect(D17, "09:05", one, None, None, fred_fn=lambda ids, day: ea.fetch_fred(ids, day, get=get))["released"][0]
+assert (o["actual"], o["mom"], o["source"]) == ("1.191M", "−8.2% м/м", "Nasdaq")
+assert "mom" not in ea.collect(D17, "09:05", one, None, None)["released"][0]                                                   # без FRED — само нивото
+print("  ✓ 1.191 млн. годишно (−8.2% м/м)")
 print("ВСИЧКО МИНА")
