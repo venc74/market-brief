@@ -319,6 +319,27 @@ def rotation_days(rows: list[dict], spy_1d: float | None, spy_5d: float | None, 
     return out
 
 
+def rotation_basis(rows: list[dict]) -> str | None:
+    """
+    19.12.2026 (пакет 19.12, Г1): накъде е ротацията — поотделно за 4 и за 12 седм. (групата с поне 2 от първите 3 по RS за периода, само с RS над 0; config.SECTOR_GROUPS), с тикърите и
+    числата. До 19.12 — по реда на таблицата (сборът от двата периода): 18.12 „отбранителна ротация“ при водещи XLRE, XLC, XLI — вярно само за 12 седм. (XLP, XLV, XLU).
+    Еднаква посока → „… (и за 4, и за 12 седм.)“; различна → „за 12 седм. — …; за 4 седм. — …“; без посока и на двата → None. Чиста функция.
+    """
+    def one(k):
+        top = sorted((r for r in rows if isinstance(r.get(k), (int, float)) and r[k] > 0), key=lambda r: -r[k])[:3]
+        g = next((m for m, etfs in config.SECTOR_GROUPS.items() if sum(r["etf"] in etfs for r in top) >= 2), None)
+        return g, ", ".join(f"{r['etf']} {r[k]:+.1f}" for r in top)
+    if not any(isinstance(r.get("rs_4w"), (int, float)) or isinstance(r.get("rs_12w"), (int, float)) for r in rows):      # стар ред без числа — по подредбата, както до 19.12
+        return next((m for m, etfs in config.SECTOR_GROUPS.items() if len({r["etf"] for r in rows[:3]} & set(etfs)) >= 2), None)
+    (g4, t4), (g12, t12) = one("rs_4w"), one("rs_12w")
+    if not g4 and not g12:
+        return None
+    if g4 == g12:
+        return f"{g4} (и за 4, и за 12 седм.)"
+    side = lambda n, g, t: f"за {n} седм. — {g or 'без ясна посока'}" + (f" ({t})" if t else "")
+    return f"{side(12, g12, t12)}; {side(4, g4, t4)}"
+
+
 def board_summary(rows: list[dict], spy_1d: float | None = None, spy_5d: float | None = None, rsp_5d: float | None = None) -> str:
     """
     Едно изречение от кода над таблицата: кои водят (думата „води пазара“), кои изостават („изостава“) и какво значи — групата с поне 2 от първите 3 (config.SECTOR_GROUPS);
@@ -338,7 +359,6 @@ def board_summary(rows: list[dict], spy_1d: float | None = None, spy_5d: float |
     lag12 = sorted((r for r in rows if lag_12w_only(r)), key=lambda r: r["rs_12w"])[:3]
     mega_lag4 = any(r.get("etf") in config.SECTOR_MEGA_TECH_ETFS and r.get("word") == "изостава" for r in rows)
     mega_lag12 = any(r.get("etf") in config.SECTOR_MEGA_TECH_ETFS and lag_12w_only(r) for r in rows)
-    top3 = {r["etf"] for r in rows[:3]}
     broad = len(lead_all) >= config.SECTOR_BROAD_MIN_LEADERS and (mega_lag4 or mega_lag12)
     rd = rotation_days(rows, spy_1d, spy_5d, rsp_5d) if spy_5d is not None else None     # 18.11.2026 (спешно, т. 4): денят и седмицата; стар вход без 5 сесии — както досега
     if broad and rd and not rd["week_ok"]:                                       # по RS 4 седм. — широка, но последната седмица не я потвърждава
@@ -351,8 +371,7 @@ def board_summary(rows: list[dict], spy_1d: float | None = None, spy_5d: float |
                       + ", ".join(why) + ")")
     else:
         broad_text = config.SECTOR_BROAD_TEXT
-    meaning = selloff_text(rows, spy_1d) or (broad_text if broad else next((m for m, etfs in config.SECTOR_GROUPS.items() if len(top3 & set(etfs)) >= 2),
-                                                                           "смесена картина — няма ясна посока на ротацията"))
+    meaning = selloff_text(rows, spy_1d) or (broad_text if broad else rotation_basis(rows) or "смесена картина — няма ясна посока на ротацията")
     lagc = [c for c in (rd or {}).get("clauses") or [] if not ("за 5 сесии" in c and "не се потвърждава" in broad_text and broad)]
     if lagc:
         meaning += "; " + "; ".join(lagc)
