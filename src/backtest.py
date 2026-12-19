@@ -837,8 +837,10 @@ def same_signal_record(tracker: dict, ticker: str, signal_date: str, category: s
 
 def drop_same_signal_phantoms(tracker: dict) -> list[str]:
     """
-    17.12.2026 (пакет 17.12, А6): маха записите в книгите по Уиш, които повтарят по-ранен запис със същия сигнал и още нямат цена (pending, без fill) — фантомите от застоял ден
-    (YUM_2026-12-16_gwh). Запис с цена не се пипа. → махнатите ключове (ред в лога). Мени tracker на място.
+    17.12.2026 (пакет 17.12, А6): маха записите в книгите по Уиш, които повтарят по-ранен запис със СЪЩИЯ сигнал (тикър, книга, ден на сигнала) — фантомите от застоял ден
+    (YUM_2026-12-16_gwh). Остава най-ранният. 19.12.2026 (пакет 19.12, А1): и когато фантомът вече има цена — до тогава се махаше само чакащ без цена, а ранната резолюция
+    (resolve_positions_only) минава ПРЕДИ ingest-а и на 18.12 го затвори с числата на оригинала (170.50 → 168.40), та защитата го подмина. Един пробив е един запис; вторият
+    няма собствени числа. Махнатото се вижда в оригинала: rec["phantom_removed"]. → махнатите ключове. Мени tracker на място.
     """
     out = []
     groups: dict = {}
@@ -851,11 +853,29 @@ def drop_same_signal_phantoms(tracker: dict) -> list[str]:
         keys.sort(key=lambda k: (tracker[k].get("entry_date") or "", k))
         for k in keys[1:]:
             r = tracker[k]
-            if r.get("status") == "pending" and r.get("fill_date") is None and r.get("fill_exec_price") is None:
-                out.append(k)
-                del tracker[k]
-                print(f"[backtest] махнат фантом: {k} — същият сигнал ({r.get('signal_date')}) като {keys[0]} (застоял ден), без цена")
+            tracker[keys[0]].setdefault("phantom_removed", []).append({"key": k, "status": r.get("status"), "entry_date": r.get("entry_date")})
+            out.append(k)
+            del tracker[k]
+            print(f"[backtest] махнат фантом: {k} ({r.get('status')}) — същият сигнал ({r.get('signal_date')}) като {keys[0]} (застоял ден)")
     return out
+
+
+def duplicate_signals(tracker: dict | None = None) -> list[str]:
+    """
+    19.12.2026 (пакет 19.12, А1): предпазителят след записа — два записа за един и същи пробив (тикър, книга, ден на сигнала) в книгите по Уиш или два входа на един тикър в един и
+    същи ден в коя да е книга (без отбелязаните duplicate_of). → ["YUM 14.12 (GLB по Уиш) ×2", …]; празно — наред. Здравната проверка го показва като банер. Чиста функция.
+    """
+    tr = _load_tracker() if tracker is None else tracker
+    seen: dict = {}
+    for k, r in tr.items():
+        if not isinstance(r, dict) or r.get("duplicate_of"):
+            continue
+        cat = record_category(r)
+        if cat in GW_CATEGORIES and r.get("signal_date"):
+            seen.setdefault((cat, r.get("ticker"), str(r["signal_date"])[:10], "сигнал"), []).append(k)
+        elif r.get("fill_date"):
+            seen.setdefault((cat, r.get("ticker"), str(r["fill_date"])[:10], "вход"), []).append(k)
+    return [f"{t} {d[8:10]}.{d[5:7]} ({cat}, {what}) ×{len(ks)}" for (cat, t, d, what), ks in sorted(seen.items(), key=lambda x: str(x[0])) if len(ks) > 1]
 
 
 def awaiting_data(r: dict, today_iso: str | None = None) -> bool:
@@ -979,6 +999,7 @@ def _ingest_new_positions(tracker: dict, today_action: list[dict] | None = None,
     ctx = today_context or {}                                     # 03.11.2026: състоянието на пазара в деня на картата — "nasdaq" (QM), "hy_oas" (всички книги)
     day_regime: dict[str, str] = {}                               # 03.11.2026 (т. 5): режимът по брифа на деня — за записите без него (Action до 03.11)
     day_events: dict[str, list] = {}                              # 10.12.2026 (Б3): събитията по календара на брифовете
+    day_oas: dict[str, dict | None] = {}                          # 19.12.2026 (пакет 19.12, А1): HY OAS по брифа на деня — за наваксания запис
     for path in _snapshot_files():
         try:
             snap = json.loads(path.read_text(encoding="utf-8"))
@@ -988,6 +1009,7 @@ def _ingest_new_positions(tracker: dict, today_action: list[dict] | None = None,
         entry_date = snap.get("date") or path.stem
         if (snap.get("thermometer") or {}).get("regime"):
             day_regime[str(entry_date)[:10]] = snap["thermometer"]["regime"]
+            day_oas[str(entry_date)[:10]] = entry_hy_oas(snap["thermometer"])
         for _d in (snap.get("week_calendar") or {}).get("days") or []:          # 10.12.2026 (Б3): по-новият бриф презаписва (файловете — по дата)
             if isinstance(_d, dict) and _d.get("date") and not _d.get("closed"):
                 day_events[str(_d["date"])[:10]] = calendar_events(_d)
@@ -1024,7 +1046,13 @@ def _ingest_new_positions(tracker: dict, today_action: list[dict] | None = None,
         _ingest_glb_wish_list(tracker, today_date, today_glb_wish, today_regime)
     if today_glb_wish_high and today_date:
         _ingest_glb_wish_list(tracker, today_date, today_glb_wish_high, today_regime, CATEGORY_GLB_WISH_HIGH)
-    drop_same_signal_phantoms(tracker)                                  # 17.12.2026 (пакет 17.12, А6): повторен сигнал от застоял ден, без цена — вън
+    drop_same_signal_phantoms(tracker)                                  # 17.12.2026 (пакет 17.12, А6): повторен сигнал от застоял ден — вън
+    for k in set(tracker) - keys_before:                          # 19.12.2026 (пакет 19.12, А1): наваксаният — режимът и HY OAS от брифа в деня на ВХОДА, не от днешния
+        rec = tracker[k]
+        ed = str((rec or {}).get("entry_date") or "")[:10]
+        if isinstance(rec, dict) and rec.get("catchup") and ed in day_regime:
+            rec["regime"] = day_regime[ed]
+            rec["hy_oas"] = dict(day_oas[ed]) if day_oas.get(ed) else None
     _stamp_entry_context(tracker, keys_before, today_regime, ctx.get("hy_oas"))       # 03.11.2026 (т. 5): режимът (и за Action) и HY OAS в деня на входа
     for k, day in QM_BACKDATED_KNOWN.items():                     # 04.11.2026 (прегледът): роденият преди самия етикет
         if isinstance(tracker.get(k), dict) and "backdated" not in tracker[k]:
@@ -2265,6 +2293,7 @@ def resolve_positions_only() -> None:
         return
     tracker = _load_tracker()
     try:
+        drop_same_signal_phantoms(tracker)              # 19.12.2026 (пакет 19.12, А1): преди цените — фантомът не бива да получи числата на оригинала (YUM, 18.12)
         _resolve_open_positions(tracker)
         _save_tracker(tracker)
         _RESOLVED_THIS_RUN = today
@@ -2272,6 +2301,26 @@ def resolve_positions_only() -> None:
         print(f"[backtest] ранна резолюция готова — {live} живи позиции остават")
     except Exception as e:
         print(f"[backtest] resolve_positions_only failed: {e}")
+
+
+def resolve_catchup(tracker: dict, today: dt.date | None = None) -> list[str]:
+    """
+    19.12.2026 (пакет 19.12, А1): наваксаният пробив има вход в минала сесия, а ранната резолюция вече е минала — без това LSCC щеше да е „чака първата цена“ до следващия бриф.
+    Резолвира САМО наваксаните записи без цена (малко теглене); LAST_RESOLUTION (здравната проверка) остава от общата резолюция. → ключовете.
+    """
+    global LAST_RESOLUTION
+    today = today or dt.date.today()
+    sub = {k: r for k, r in tracker.items() if isinstance(r, dict) and r.get("catchup") and r.get("status") == "pending" and str(r.get("entry_date") or "") < today.isoformat()}
+    if not sub:
+        return []
+    keep = LAST_RESOLUTION
+    try:
+        _resolve_open_positions(sub, today)
+        for k, r in sub.items():
+            print(f"[backtest] наваксан: {k} — {r.get('status')}, вход {r.get('fill_price')} ({r.get('fill_date')}), сега {r.get('current_return_pct')}%")
+    finally:
+        LAST_RESOLUTION = keep
+    return list(sub)
 
 
 def update_backtest_tracker(today_action: list[dict] | None = None,
@@ -2299,6 +2348,7 @@ def update_backtest_tracker(today_action: list[dict] | None = None,
         if _RESOLVED_THIS_RUN == dt.date.today().isoformat():
             print("[backtest] резолюцията вече мина по-рано в този run — "
                   "пропускам втория price fetch")
+            resolve_catchup(tracker)                                 # 19.12.2026 (пакет 19.12, А1): наваксаният запис — с цените си още днес
         else:
             _resolve_open_positions(tracker)
         stamp_fill_regime(tracker, LAST_DAY_REGIME)                 # 10.12.2026 (пакет 10.12, А3): режимът в деня на входа (LIVN — Cash при картата, Defensive при входа)

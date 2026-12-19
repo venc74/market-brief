@@ -780,7 +780,12 @@ def run() -> dict:
         glb_screener.LAST_STATUS = {"ok": False, "error": f"{type(e).__name__}: {e}"}      # С3: банер + ред в секцията вместо тишина
         return [], [], []
     _gs = lambda: glb_screener.LAST_STATUS or {}
-    glb_screener.CATCHUP_SESSIONS = list(missed_sessions)                    # 17.12.2026 (пакет 17.12, А6): пропуснатите сесии — пробивите им влизат в книгите
+    # 17.12.2026 (пакет 17.12, А6): пропуснатите сесии — пробивите им влизат в книгите; 19.12.2026 (пакет 19.12, А1): и тези, които никой бриф от последните
+    # config.BOOKS_CATCHUP_SESSIONS не е имал (15.12 на 18.12 вече не беше „пропусната от предишния бриф“ — LSCC остана вън)
+    glb_screener.CATCHUP_SESSIONS = sorted(set(missed_sessions) | set(bar_freshness.uncovered_sessions(today)))
+    _prev_b = data_rhythm.previous_brief(today) or {}                        # 19.12.2026 (пакет 19.12, А4): картите на предишния бриф — причината, когато отпаднат
+    glb_screener.PREV_CARDS = {c["ticker"]: c for c in _prev_b.get("glb_candidates") or [] if c.get("ticker")}
+    qm_breakout.PREV_TICKERS = {c["ticker"] for c in _prev_b.get("qm_breakout") or [] if c.get("ticker")}
     if glb_screener.CATCHUP_SESSIONS:
         print(f"      GLB по Уиш — наваксване на пропуснатите сесии: {glb_screener.CATCHUP_SESSIONS}")
     glb_candidates, glb_wish_signals, glb_wish_high_signals = steps.step(

@@ -126,6 +126,40 @@ def missed_sessions(prev_brief: dict | None, today_iso: str, today_session: str 
         return []
 
 
+def uncovered_sessions(today_iso: str, n: int | None = None, briefs: list[tuple[str, dict]] | None = None) -> list[str]:
+    """
+    19.12.2026 (пакет 19.12, А1): сесиите от последните n (config.BOOKS_CATCHUP_SESSIONS), които НИТО ЕДИН записан бриф не е имал като последен бар — без последната сесия (тя е на
+    днешния бриф). missed_sessions гледа само предишния бриф: 15.12 се виждаше като пропусната единствено на 17.12, а наваксването тръгна на 18.12 → LSCC остана вън. Тук
+    сесията се намира, докато е в прозореца, независимо кога е тръгнал кодът и дали бриф е пропуснат; повторният запис го спира same_signal_record.
+    Измерено върху всички брифове от 20.10: само 15.12. briefs — [(дата, бриф)] за тестовете; иначе data/. Грешка → [].
+    """
+    import json
+    try:
+        from src import thermometer as _th, sessions as _ss
+        n = n or config.BOOKS_CATCHUP_SESSIONS
+        last = _ss.prev_session(today_iso)
+        days, d = [], last
+        for _ in range(n):
+            d = _ss.prev_session(d)
+            days.append(d.isoformat())
+        if briefs is None:
+            briefs = []
+            for f in sorted(config.DATA_DIR.glob("20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].json")):
+                if min(days) <= f.stem < today_iso[:10]:
+                    try:
+                        briefs.append((f.stem, json.loads(f.read_text(encoding="utf-8"))))
+                    except Exception as e:
+                        print(f"[bars] {f.name} — нечетим: {type(e).__name__}")
+        if not briefs:
+            return []                                                            # без история не се знае какво е пропуснато
+        have = {_th.brief_data_date(b, None, stem) for stem, b in briefs}
+        first = min(x for x in have if x)
+        return sorted(x for x in days if x not in have and x > first)
+    except Exception as e:
+        print(f"[bars] непокритите сесии — пропуснати: {type(e).__name__}: {e}")
+        return []
+
+
 def universe(last_dates: dict[str, str | None], card_tickers=(), today=None) -> dict:
     """След скрийнъра: {n, stale, share, by_date, stale_cards} — тикърите от универса с последен бар отпреди очакваната сесия; записва се в LAST_DIAG["universe"]."""
     exp = LAST_DIAG.get("expected") or expected_session(today or dt.date.today())

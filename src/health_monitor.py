@@ -81,6 +81,15 @@ def check(today: str, data_dir=None, *, resolution: dict | None = None, glb_stat
         except Exception as e:
             print(f"[health] книгите не се провериха: {type(e).__name__}: {e}")
 
+    if config.ENABLE_BACKTEST:               # 19.12.2026 (пакет 19.12, А1): един пробив — един запис (YUM на 18.12 беше два пъти, с едни и същи числа)
+        try:
+            from src import backtest
+            dup = backtest.duplicate_signals()
+            if dup:
+                out.append({"check": "books_duplicates", "message": f"двоен запис в книгите: {'; '.join(dup)} — статистиката ги брои два пъти."})
+        except Exception as e:
+            print(f"[health] двойните записи не се провериха: {type(e).__name__}: {e}")
+
     # 26.10.2026 (етап 4б, т. 6): картите по правилото на Уиш (GLB_CARDS_RULE = "wish_high") не пазят състояние — файлът е само на стария хистерезис; на 26.10 проверката даде фалшив банер
     if config.ENABLE_GLB_SCREENER and (glb_status or {}).get("ok") and config.GLB_CARDS_RULE != "wish_high":
         try:
