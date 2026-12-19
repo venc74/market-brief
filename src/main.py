@@ -1093,8 +1093,9 @@ def run() -> dict:
     _cal_sets: dict = {}
     from src import econ_yesterday as _ey, econ_actuals as _ea, econ_calendar as _ecy
     econ_yesterday = steps.step("econ_yesterday", lambda: _ey.collect(today, calendar_fn=_ecy.fetch_econ if config.ENABLE_WEEK_CALENDAR else None,
-                                                                      fred_fn=_ea.fetch_fred if config.ENABLE_ECON_FRED else None),
-                                fallback={}, label="„Данни вчера“ (числата и решението на Fed)", consequence="редът „Данни вчера“ липсва днес")
+                                                                      fred_fn=_ea.fetch_fred if config.ENABLE_ECON_FRED else None,
+                                                                      bls_fn=_ea.fetch_bls if config.ENABLE_ECON_ACTUALS else None),       # 19.12.2026 (А2): резервите
+                                fallback={}, on_fail=lambda e: _ey.failed(today, type(e).__name__), label="„Данни вчера“ (числата и решението на Fed)", consequence="редът „Данни вчера“ липсва днес")
     week_calendar = steps.step("week_calendar", _week_calendar, fallback={"ok": False, "errors": ["стъпката пропадна"], "days": []}, enabled=config.ENABLE_WEEK_CALENDAR,
                                label="Календарът на седмицата (Nasdaq)", consequence="календарът на седмицата липсва днес — червен ред на страницата")
     _reconcile_earnings_dates(week_calendar, action + watchlist + (qm_cards or []))      # 17.11.2026 (пакет 1, т. 8): една дата на отчета за страницата

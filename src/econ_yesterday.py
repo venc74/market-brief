@@ -41,7 +41,7 @@ def from_preopen(doc: dict | None) -> list[dict]:
     out = []
     for x in ((doc or {}).get("econ_today") or {}).get("released") or []:
         if x.get("actual"):
-            out.append({k: x.get(k) for k in ("event", "actual", "consensus", "source", "period", "time_ny")})
+            out.append({k: x.get(k) for k in ("event", "actual", "consensus", "source", "period", "time_ny") + tuple(k for k in ("unit", "mom") if x.get(k))})
     return out
 
 
@@ -57,24 +57,54 @@ def from_calendar(rows: list[dict] | None, have: set) -> list[dict]:
     return out
 
 
-def build(day: str, preopen_doc: dict | None, calendar_rows: list[dict] | None = None, fred_l=None, fred_u=None, today: str | None = None) -> dict:
-    """→ {"date", "rows", "fed", "text"}; без нищо → text None."""
+_NOT_YET = "източниците още нямат числото"
+
+
+def _why_missing(misses: list[dict], errors: list[str] | None) -> str:
+    """Причината, кратко: грешките на източниците + „FRED: не се изтегли“; без грешка — източниците още нямат числото."""
+    why = list(errors or [])
+    if any("не се изтегли" in str(m.get("note") or "") and "FRED" in str(m.get("note") or "") for m in misses):
+        why.append("FRED: не се изтегли")
+    return "; ".join(dict.fromkeys(why)) or _NOT_YET
+
+
+def build(day: str, preopen_doc: dict | None, calendar_rows: list[dict] | None = None, fred_l=None, fred_u=None, today: str | None = None,
+          extra: list[dict] | None = None, missing: list[dict] | None = None, errors: list[str] | None = None, no_key: bool = False) -> dict:
+    """
+    → {"date", "rows", "fed", "text", "missing", "errors"}. 19.12.2026 (пакет 19.12, А2): редът излиза ВИНАГИ — на 18.12 го нямаше (Nasdaq: ReadTimeout, грешката само в лога;
+    карето от 17.12 — без числа). extra — числата от резервите (Nasdaq / BLS / FRED през econ_actuals.collect); missing — очакваните събития без число; errors — „Nasdaq: ReadTimeout“;
+    no_key — сутрешният календар за деня се е изтеглил и няма ключови събития.
+    """
+    from src import econ_actuals
     rows = from_preopen(preopen_doc)
+    have = {r["event"] for r in rows}
+    rows += [r for r in extra or [] if r["event"] not in have]
     rows += from_calendar(calendar_rows, {r["event"] for r in rows})
     fed = fed_decision(day, fred_l, fred_u)
+    got = {r["event"] for r in rows}
+    miss = [m for m in missing or [] if m["event"] not in got]
     parts = []
     for r in rows:
-        c = f" (консенсус {r['consensus']})" if r.get("consensus") else ""
-        parts.append(f"{r['event']} {r['actual']}{c}")
+        u = r.get("unit") if str(r.get("unit") or "").startswith("млн.") else None
+        c = f" (консенсус {econ_actuals.with_unit(r['consensus'], u)})" if r.get("consensus") else ""
+        parts.append(f"{r['event']} {econ_actuals.with_unit(r['actual'], u)}" + (f", {r['mom']}" if r.get("mom") else "") + c)
     srcs = sorted({str(r.get("source") or "").split(" ")[0] for r in rows if r.get("source")})
-    text = None
     d = dt.date.fromisoformat(day)
     y = not today or (dt.date.fromisoformat(today) - d).days == 1                  # понеделник / след празник — „от последната сесия (петък)“ (Д1)
     head = f"Данни вчера ({_dm(day)})" if y else f"Данни от последната сесия ({_dm(day)}, {_WD[d.weekday()]})"
-    if parts or fed:
-        text = (f"{head}: " + "; ".join(parts) + (f" — {', '.join(srcs)}" if srcs else "") if parts else f"{head}: без излезли ключови данни с число") + \
-               (f" · {fed['text']}" if fed else "")
-    return {"date": day, "rows": rows, "fed": fed, "text": text}
+    names = ", ".join(dict.fromkeys(m["event"] for m in miss))
+    if parts:
+        text = f"{head}: " + "; ".join(parts) + (f" — {', '.join(srcs)}" if srcs else "") + (f" · без число: {names} ({_why_missing(miss, errors)})" if miss else "")
+    elif miss and _why_missing(miss, errors) == _NOT_YET:
+        text = f"{head}: без число: {names} ({_NOT_YET})"
+    elif miss or (errors and not no_key):
+        text = f"{head}: не се изтеглиха ({_why_missing(miss, errors)})" + (f" — по календара: {names}" if names else "")
+    elif no_key:
+        text = f"{head}: няма ключови данни по календара"
+    else:
+        text = f"{head}: без излезли ключови данни с число"
+    text += f" · {fed['text']}" if fed else ""
+    return {"date": day, "rows": rows, "fed": fed, "text": text, "missing": [m["event"] for m in miss], "errors": list(errors or [])}
 
 
 def load_preopen(day: str) -> dict | None:
@@ -84,20 +114,68 @@ def load_preopen(day: str) -> dict | None:
         return None
 
 
-def collect(today: str, calendar_fn=None, fred_fn=None) -> dict:
-    """Сутрешният бриф: предишната сесия → build. calendar_fn(day) — Nasdaq; fred_fn(ids, day) — econ_actuals.fetch_fred. Провал на източник → без него."""
-    from src import sessions
+def expected_rows(day: str, preopen_doc: dict | None = None) -> list[dict]:
+    """19.12.2026 (А2): ключовите събития за деня по календара на СУТРЕШНИЯ му бриф (data/<ден>.json); без него — от карето в 15:05. Липсващи / нечетими → []."""
+    try:
+        wc = json.loads((config.DATA_DIR / f"{day}.json").read_text(encoding="utf-8")).get("week_calendar") or {}
+        rows = next((d.get("econ") or [] for d in wc.get("days") or [] if d.get("date") == day), [])
+    except Exception:
+        rows = []
+    et = (preopen_doc or {}).get("econ_today") or {}
+    return [dict(r) for r in rows] or [dict(r) for r in (et.get("released") or []) + [u for u in et.get("upcoming") or [] if u.get("event") and not u.get("fed")]]
+
+
+def no_key_events(day: str) -> bool:
+    """Календарът на сутрешния бриф за деня се е изтеглил (econ_n реда за САЩ) и няма ключови събития → True; празен / неизтеглен / без бриф → False."""
+    try:
+        wc = json.loads((config.DATA_DIR / f"{day}.json").read_text(encoding="utf-8")).get("week_calendar") or {}
+        d = next(x for x in wc.get("days") or [] if x.get("date") == day)
+        return bool(d.get("econ_n")) and not d.get("econ")
+    except Exception:
+        return False
+
+
+def failed(today: str, error: str) -> dict:
+    """Стъпката пропадна — пак ред, никога липса (А2)."""
+    return {"date": None, "rows": [], "fed": None, "text": f"Данни вчера: не се изтеглиха ({error})", "missing": [], "errors": [error]}
+
+
+def collect(today: str, calendar_fn=None, fred_fn=None, bls_fn=None, rows: list[dict] | None = None) -> dict:
+    """
+    Сутрешният бриф: предишната сесия → build. calendar_fn(day) — Nasdaq (19.12.2026, А2: с един повторен опит); fred_fn(ids, day) — econ_actuals.fetch_fred; bls_fn — fetch_bls.
+    Очакваните събития (expected_rows) без число в карето минават през econ_actuals.collect — същите резерви като в 15:05 (Nasdaq → BLS → FRED). Провал на източник — в реда.
+    """
+    from src import sessions, econ_actuals, econ_calendar
     day = sessions.prev_session(dt.date.fromisoformat(today)).isoformat()
-    cal, fl, fu = None, None, None
-    if calendar_fn is not None:
+    d0 = dt.date.fromisoformat(day)
+    pre = load_preopen(day)
+    cal, fl, fu, errors = None, None, None, []
+    for k in range(2 if calendar_fn is not None else 0):
         try:
-            cal = calendar_fn(dt.date.fromisoformat(day))
+            cal = calendar_fn(d0)
+            errors = []
+            break
         except Exception as e:
-            print(f"[econ] календарът за {day}: {type(e).__name__}: {e}")
+            errors = [f"Nasdaq: {type(e).__name__}"]
+            print(f"[econ] календарът за {day} (опит {k + 1}): {type(e).__name__}: {e}")
+    have = {r["event"] for r in from_preopen(pre)}
+    want = [r for r in (expected_rows(day, pre) if rows is None else rows) if r.get("event") not in have and econ_calendar.key_kind(str(r.get("event") or ""))]
+    extra, missing = [], []
+    if want:
+        try:
+            res = econ_actuals.collect(d0, "23:59", want, (lambda _: cal) if cal is not None else None, bls_fn, fred_fn=fred_fn)
+            extra = [{k: x.get(k) for k in ("event", "actual", "consensus", "source", "period", "time_ny") + tuple(k for k in ("unit", "mom") if x.get(k))} for x in res.get("released") or [] if x.get("actual")]
+            missing = [{"event": x["event"], "note": x.get("note")} for x in res.get("released") or [] if not x.get("actual")]
+            if res.get("bls_error"):
+                errors.append(f"BLS: {str(res['bls_error']).split(':')[0]}")
+        except Exception as e:
+            print(f"[econ] резервите за {day}: {type(e).__name__}: {e}")
+            errors.append(type(e).__name__)
+            missing = [{"event": r["event"], "note": None} for r in want]
     if fred_fn is not None and fomc_decision_day(day):
         try:
-            f = fred_fn(["DFEDTARL", "DFEDTARU"], dt.date.fromisoformat(day))
+            f = fred_fn(["DFEDTARL", "DFEDTARU"], d0)
             fl, fu = f.get("DFEDTARL"), f.get("DFEDTARU")
         except Exception as e:
             print(f"[econ] FRED целевият диапазон: {type(e).__name__}: {e}")
-    return build(day, load_preopen(day), cal, fl, fu, today=today)
+    return build(day, pre, cal, fl, fu, today=today, extra=extra, missing=missing, errors=errors, no_key=no_key_events(day))
