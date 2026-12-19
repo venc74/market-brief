@@ -1050,8 +1050,15 @@ def dropped_reasons(screener: str, tickers: list[str] | None, brief: dict | None
                     why = f"не е лидер: {lr[t]}"
                 elif t in (qd.get("beyond_adr_tickers") or []):
                     why = f"цената е над {qd.get('max_dist_adr', 1):g}×ADR от нивото — твърде далеч за вход"
+            if why is None and screener.startswith("glb"):                     # 19.12.2026 (пакет 19.12, А4): от днешните барове — и за тикър без запис в книгата (LSCC 18.12)
+                ex = next((x for x in (b.get("corp_excluded") or {}).get("glb") or [] if isinstance(x, dict) and x.get("ticker") == t), None)
+                why = (ex or {}).get("text") or ((b.get("glb_status") or {}).get("gone") or {}).get(t)
             if why is None and screener != "canslim":                          # 17.12.2026 (Д2): записът в книгата (бриф без запис в обобщението — ABNB, YUM, NUE, FERG)
                 why = _book_drop_reason(screener, books.get(t), b)
+            if why is None and screener == "qm" and (qd.get("gone") or {}).get(t):          # 19.12.2026 (А4): кое условие на скенера не минава днес
+                why = f"вече не е кандидат: {qd['gone'][t]}"
+            if why is None and t in {x.get("ticker") for x in b.get("deals_pending_scan") or [] if isinstance(x, dict)}:       # висяща сделка — извън скенерите
+                why = "M&A сделка в процес — извън скенера"
         except Exception as e:                                                 # причината не бива да чупи страницата
             why = f"причината не се определи ({type(e).__name__})"
         out.append({"ticker": t, "why": why or "няма данни — причината не е записана в брифа"})

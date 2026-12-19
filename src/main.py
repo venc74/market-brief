@@ -820,6 +820,8 @@ def run() -> dict:
         qm.update(rows=qm_rows, corp_ex=corp_ex_qm)
         qm_cards = qm_breakout.cards(qm_rows, name_lookup=lambda t: ai_brief._verified_company_name(t)["name"])
         qm.update(cards=qm_cards)
+        for t in qm_breakout.PREV_TICKERS & ({r["ticker"] for r in qm_rows} - {c["ticker"] for c in qm_cards}):      # 19.12.2026 (пакет 19.12, А4)
+            qm_diag.setdefault("gone", {})[t] = f"кандидат е, но извън първите {config.QM_MAX_CARDS} (най-стегнатите бази)"
 
         def _qm_earnings():                                      # 08.10: предупреждение за отчет и върху QM картите (като Watchlist): дата + очаквано движение от опциите, ако тикърът е в следобедната снимка
             import yfinance as _yf

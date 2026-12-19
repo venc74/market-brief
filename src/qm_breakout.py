@@ -56,58 +56,65 @@ def compute_features(df: pd.DataFrame) -> dict:
     }
 
 
-def check_candidate(f: dict, i: int, lead: float, P: dict | None = None) -> dict | None:
+def candidate_or_reason(f: dict, i: int, lead: float, P: dict | None = None) -> tuple[dict | None, str | None]:
     """
     Кандидат ли е тикърът за пробив на следващата сесия, като сигналният бар е i (последният завършен)? Връща речник с числата на картата или None.
     Не гледа бара след i (без заглеждане напред) — ползва се и от реплея върху историята.
+    19.12.2026 (пакет 19.12, А4): → (редът, None) или (None, първото условие, което не минава) — за „Отпаднаха от …“; условията са същите. check_candidate връща само реда.
     """
     P = P or params()
     if i < MIN_BARS or i >= f["n"]:
-        return None
+        return None, "кратка история"
     a, c = f["adr"][i], f["c"][i]
     if not (a == a and a >= P["ADR_MIN"]) or c < P["PRICE_MIN"] or not (f["dv20"][i] >= P["DV_MIN"]):
-        return None
+        return None, (f"ADR {a:.2f}% — под нужните {P['ADR_MIN']:g}%" if a == a and a < P["ADR_MIN"] else f"цената ${c:.2f} е под ${P['PRICE_MIN']:g}" if c < P["PRICE_MIN"]
+                      else "дневният оборот е под минимума" if a == a else "ADR не се смята (къса история)")
     if not (lead == lead and lead >= P["LEAD"]):                                           # лидер по ръст за 1/3/6 месеца
-        return None
+        return None, f"вече не е сред водещите по ръст за 1 / 3 / 6 месеца ({lead * 100:.0f}-и перцентил, нужен ≥ {P['LEAD'] * 100:.0f}-и)"
     s10, s20 = f["s10"][i], f["s20"][i]
     if not (s10 > f["s10"][i - 5] and f["s20"][i] > f["s20"][i - 5] and s10 > s20):      # растящи 10 и 20 MA
-        return None
+        return None, "SMA10 / SMA20 не растат или SMA10 е под SMA20"
     if not (c >= s20 and c >= 0.98 * s10 and c <= s10 * (1 + 0.75 * a / 100)):             # цената "сърфира" около MA
-        return None
+        return None, ("затвори под SMA10 / SMA20" if c < s10 else "твърде далеч над SMA10 за вход")
     h, l = f["h"], f["l"]
     w0 = i - P["PEAK_W"]
     p = w0 + int(np.argmax(h[w0:i + 1]))
     base = i - p
     if not (P["BASE_MIN"] <= base <= P["BASE_MAX"]):                                       # консолидация ≈ 2 седмици – 2 месеца
-        return None
+        return None, (f"нов връх преди {base} сесии — базата започва отначало" if base < P["BASE_MIN"] else f"базата е {base} сесии (до {P['BASE_MAX']})")
     low_before = l[max(0, p - P["RUN_LB"]):p + 1].min()
     runup = h[p] / low_before - 1
     if not runup >= P["RUN_MIN"]:                                                           # голям ръст преди базата
-        return None
+        return None, f"ръстът преди базата {runup * 100:.0f}% (нужни ≥ {P['RUN_MIN'] * 100:.0f}%)"
     depth = 1 - l[p + 1:i + 1].min() / h[p]
     if not (depth <= P["DEPTH_MAX"] and c >= h[p] * (1 - P["DEPTH_MAX"])):                  # организиран пулбек
-        return None
+        return None, f"дълбочина на базата {depth * 100:.0f}% (до {P['DEPTH_MAX'] * 100:.0f}%)"
     m2, m1 = l[i - 4:i + 1].min(), l[i - 9:i - 4].min()
     if not m2 >= m1 * (1 - P["HL_TOL"]):                                                    # higher lows (последните 5 vs предишните 5)
-        return None
+        return None, "дъната в базата вече не се повишават"
     if base >= 15 and not m1 >= l[i - 14:i - 9].min() * (1 - P["HL_TOL"]):
-        return None
+        return None, "дъната в базата вече не се повишават"
     rng5 = float(np.mean(h[i - 4:i + 1] / l[i - 4:i + 1] - 1))
     tight = rng5 / (a / 100)                                                                # среден дневен диапазон на последните 5 бара спрямо ADR (по-малко = по-стегнато)
     if not tight <= P["TIGHT"]:
-        return None
+        return None, f"базата се разшири (дневният диапазон {tight:.2f}× ADR, до {P['TIGHT']:g}×)"
     vol_ratio = f["v5"][i] / f["v50"][i]
     if not (vol_ratio <= P["VOL_DRY"]):                                                     # спадащ обем в базата
-        return None
+        return None, f"обемът в базата не спада ({vol_ratio:.2f}× средния, до {P['VOL_DRY']:g}×)"
     trig = float(h[i - P["TRIG_N"] + 1:i + 1].max())
     if not (trig / c - 1 <= P["NEAR_ADR"] * a / 100):                                       # близо до нивото на пробива
-        return None
+        return None, f"нивото ${trig:.2f} е {(trig / c - 1) * 100:.1f}% над цената — твърде далеч"
     hi52 = float(h[max(0, i - 251):i + 1].max())                                          # 16.11.2026 (т. 16): контекстът за правилото за лидер (leader_reject)
     return {"peak_vs_52wh_pct": float((h[p] / hi52 - 1) * 100), "ret6m_pct": float((c / f["c"][i - 126] - 1) * 100),
             "close": float(c), "trigger": trig, "adr": float(a), "runup_pct": float(runup * 100), "peak": float(h[p]), "base_days": int(base),
             "depth_pct": float(depth * 100), "tight": float(tight), "vol_ratio": float(vol_ratio), "lead": float(lead),
             "vs_sma10_pct": float((c / s10 - 1) * 100), "vs_sma20_pct": float((c / s20 - 1) * 100),
-            "pct_to_trigger": float((trig / c - 1) * 100), "signal_date": pd.Timestamp(f["idx"][i]).date().isoformat()}
+            "pct_to_trigger": float((trig / c - 1) * 100), "signal_date": pd.Timestamp(f["idx"][i]).date().isoformat()}, None
+
+
+def check_candidate(f: dict, i: int, lead: float, P: dict | None = None) -> dict | None:
+    """Редът на кандидата или None — вж. candidate_or_reason."""
+    return candidate_or_reason(f, i, lead, P)[0]
 
 
 def leader_reject(r: dict) -> str | None:
@@ -154,6 +161,9 @@ def card_levels(row: dict) -> dict:
             "levels": trade_levels.kullamagi_levels(trig, a, stop_adr=config.QM_MAX_STOP_ADR, entry_label="ниво на пробива", expected_adr=config.QM_EXPECTED_STOP_ADR)}
 
 
+PREV_TICKERS: set[str] = set()             # 19.12.2026 (пакет 19.12, А4): картите на предишния бриф (main ги задава) — за тях се пази причината, когато отпаднат
+
+
 def scan_frames(frames: dict[str, pd.DataFrame], lead: dict[str, float] | None = None, max_dist_adr: float | None = None) -> tuple[list[dict], dict]:
     """
     Всички кандидати за пробив към ПОСЛЕДНИЯ бар на кадрите, подредени по стягане на базата (най-стегнатите първи). frames: {тикър: дневен DataFrame};
@@ -165,6 +175,7 @@ def scan_frames(frames: dict[str, pd.DataFrame], lead: dict[str, float] | None =
     rows, with_hist, leaders = [], 0, 0
     beyond: list[str] = []
     rejects: list[dict] = []                                                              # 16.11.2026 (т. 16): отпаднали по правилото за лидер — ред под картите
+    gone: dict[str, str] = {}                                                             # 19.12.2026 (пакет 19.12, А4): картите от предишния бриф, които днес не минават — с причината
     for t, df in frames.items():
         if len(df) < MIN_BARS:
             continue
@@ -172,7 +183,9 @@ def scan_frames(frames: dict[str, pd.DataFrame], lead: dict[str, float] | None =
         L = lead.get(t, float("nan"))
         leaders += int(L == L and L >= P["LEAD"])
         f = compute_features(df)
-        r = check_candidate(f, f["n"] - 1, L, P)
+        r, why = candidate_or_reason(f, f["n"] - 1, L, P)
+        if why and t in PREV_TICKERS:
+            gone[t] = why
         if r and leader_reject(r):
             rejects.append({"ticker": t, "why": leader_reject(r), "peak_vs_52wh_pct": round(r["peak_vs_52wh_pct"], 1), "ret6m_pct": round(r["ret6m_pct"], 1),
                             "runup_pct": round(r["runup_pct"], 0)})
@@ -188,6 +201,7 @@ def scan_frames(frames: dict[str, pd.DataFrame], lead: dict[str, float] | None =
     return rows, {"universe": len(frames), "with_history": with_hist, "leaders": leaders, "candidates": len(rows), "shown": min(len(rows), config.QM_MAX_CARDS),
                   "beyond_adr": len(beyond), "beyond_adr_tickers": sorted(beyond), "max_dist_adr": max_dist,
                   "leader_rejects": sorted(rejects, key=lambda x: x["ticker"]),
+                  **({"gone": gone} if gone else {}),
                   "as_of": pd.Timestamp(as_of).date().isoformat() if as_of is not None else None, "lead_pct": config.QM_LEAD_PCT}
 
 

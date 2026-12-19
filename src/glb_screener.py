@@ -170,6 +170,34 @@ def catchup_signals(hist, sessions_: list[str], kind: str = "close") -> list[dic
         except Exception as e:
             print(f"[glb_screener] наваксване {d}: {type(e).__name__}: {e}")
     return out
+# 19.12.2026 (пакет 19.12, А4): картите на предишния бриф {тикър: карта} (main ги задава преди screen()) → причината от днешните барове за тези, които вече ги няма. До тогава
+# причината идваше само от книгата — тикър без запис (LSCC 18.12) беше „няма данни — причината не е записана в брифа“.
+PREV_CARDS: dict[str, dict] = {}
+LAST_GONE: dict[str, str] = {}
+
+
+def gone_reason(hist, prev: dict, today: str | None = None) -> str:
+    """Защо GLB карта от предишния бриф (prev — with "line", "since_bar") днес не се показва: от баровете и правилото на картата (wish_card). Чиста функция; само за невидима карта."""
+    dm = lambda d: pd.Timestamp(d).strftime("%d.%m")
+    h = hist.dropna(subset=["Close", "High", "Low"])
+    if today:
+        h = h[h.index < pd.Timestamp(today)]
+    if not len(h):
+        return "няма дневни бари от Yahoo днес"
+    close, L = h["Close"], float(prev.get("line") or 0)
+    since = pd.Timestamp(prev.get("since_bar") or prev.get("since") or h.index[0])
+    last, n = float(close.iloc[-1]), int((close.index >= since).sum())
+    below = close[(close.index > since) & (close < L)]
+    if len(below):
+        return f"затвори под линията ${L:.2f} на {dm(below.index[0])} (${float(below.iloc[0]):.2f})"
+    pct = (last / L - 1) * 100 if L else 0.0
+    if pct > config.GLB_CARD_MAX_ABOVE_PCT:
+        return f"{pct:+.1f}% над линията ${L:.2f} (${last:.2f} на {dm(close.index[-1])}) — над +{config.GLB_CARD_MAX_ABOVE_PCT:g}% (картата е само за свеж пробив)"
+    if n > config.GLB_CARD_MAX_SESSIONS:
+        return f"пробивът е от {dm(since)} — {n} сесии, над {config.GLB_CARD_MAX_SESSIONS} (картата е само за свеж пробив)"
+    return "правилото за картата не минава с днешните барове (линията е преизчислена)"
+
+
 LAST_STATUS: dict = {}                      # С3 (10.10): {"ok", "error", "universe", "batches", "batches_failed", "with_history", "candidates", "wish_signals"}
 
 
@@ -595,6 +623,7 @@ def screen(universe: list[str] | None = None, batch_size: int = 50, state_path=N
     global LAST_WISH_SIGNALS, LAST_WISH_HIGH_SIGNALS, LAST_STATUS
     LAST_WISH_SIGNALS = []                       # книгата "GLB — наш вариант (close)": нов списък на всяко извикване (при провал остава празен)
     LAST_WISH_HIGH_SIGNALS = []                  # 21.10.2026: книгата "GLB по Уиш" (линия по месечния High) — същото
+    LAST_GONE.clear()                            # 19.12.2026 (А4)
     LAST_STATUS = {"ok": False, "error": "не завърши"}      # С3: презаписва се в края; main го слага и при изключение
     wish_signals: list[dict] = []
     wish_high_signals: list[dict] = []
@@ -650,6 +679,8 @@ def screen(universe: list[str] | None = None, batch_size: int = 50, state_path=N
                         if card.pop("visible"):
                             card["company"] = _verified_company_name(sym)["name"]
                             results.append(card)
+                    if sym in PREV_CARDS and not any(r["ticker"] == sym for r in results[-1:]):           # 19.12.2026 (пакет 19.12, А4)
+                        LAST_GONE[sym] = gone_reason(df, PREV_CARDS[sym], today)
                     continue
                 if hyst and seed:
                     replays[sym] = replay_observations(sym, df, config.GLB_SEED_SESSIONS, config.GLB_ENTRY_MARGIN_PCT)
@@ -708,6 +739,8 @@ def screen(universe: list[str] | None = None, batch_size: int = 50, state_path=N
     LAST_STATUS = {"ok": with_history > 0, "error": None if with_history else "Yahoo не върна ценови данни",
                    "universe": len(universe), "batches": batches, "batches_failed": failed, "with_history": with_history,
                    "candidates": len(results), "wish_signals": len(wish_signals), "wish_high_signals": len(wish_high_signals),
+                   **({"gone": {t: LAST_GONE.get(t) or ("няма дневни бари от Yahoo днес" if t in universe else "извън днешния универс на скенера")
+                                for t in PREV_CARDS if t not in {r["ticker"] for r in results}}} if wish_cards and PREV_CARDS else {}),       # 19.12.2026 (А4)
                    "rule": config.GLB_CARDS_RULE, **({"open_episodes": open_episodes} if wish_cards else {})}
     if config.TRACK_GLB_WISH:
         print(f"[glb_screener] {config.GLB_CLOSE_BOOK_NAME}: {len(wish_signals)} свежи пробива на последния цял бар " + (f"({', '.join(w['ticker'] for w in wish_signals[:12])}{'…' if len(wish_signals) > 12 else ''})" if wish_signals else ""))
