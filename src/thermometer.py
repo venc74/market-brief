@@ -1476,11 +1476,32 @@ def sofr_schedule(as_of: str | None, today: str, refreshed: str | None = None) -
     return f"SOFR излиза на следващия работен ден в 08:00 Ню Йорк: {head}; за {dm(nxt)} — {when}"
 
 
+def sofr_midmonth_note(as_of: str | None) -> str | None:
+    """
+    19.12.2026 (пакет 19.12, В3): SOFR около 15-о число — бележка на плочката, когато стойността е за деня на сетълмента (15-о или следващия работен ден) или за деня след него: тогава
+    Treasury взима парите за новите 3-, 10- и 30-годишни облигации, а през април, юни, септември и декември фирмите плащат и данъците си — по-малко пари в репото, SOFR се вдига за
+    ден-два. Измерено (NY Fed, config.SOFR_MIDMONTH_TEXT): на самия ден спредът е с ≥ 2 б.п. над средното от предишните три сесии в 16 от 24 месеца от 2025 насам (обикновен ден — 21%);
+    на третия ден — обратно. Друг ден → None. Чиста функция.
+    """
+    if not as_of:
+        return None
+    d = dt.date.fromisoformat(str(as_of)[:10])
+    first = dt.date(d.year, d.month, 15)
+    while not _bond_day(first):
+        first += dt.timedelta(days=1)
+    if d not in (first, _next_bond_day(first)):
+        return None
+    tax = d.month in config.US_CORP_TAX_MONTHS
+    return (f"Около 15-о число: {'корпоративни данъци + ' if tax else ''}сетълмент на държавни облигации ({first:%d.%m}) — SOFR обикновено се вдига за 1–2 дни "
+            f"({config.SOFR_MIDMONTH_TEXT}); не е непременно напрежение")
+
+
 def mark_sofr_schedule(indicators: list[dict], today: str) -> None:
-    """16.11.2026 (т. 10): бележката за графика на SOFR върху видимата плочка SOFR − IORB (ind["sofr_note"])."""
+    """16.11.2026 (т. 10): бележката за графика на SOFR върху видимата плочка SOFR − IORB (ind["sofr_note"]); от 19.12 (В3) и за средата на месеца (ind["sofr_calendar"])."""
     for i in indicators or []:
         if str(i.get("name", "")).startswith("SOFR") and not i.get("hide") and i.get("as_of"):
             i["sofr_note"] = sofr_schedule(i["as_of"], today, i.get("sofr_refreshed"))
+            i["sofr_calendar"] = sofr_midmonth_note(i["as_of"])
 
 
 def build_thermometer(macro: dict, today: dt.date | None = None) -> dict:

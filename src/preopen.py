@@ -519,6 +519,7 @@ def refresh_sofr(brief: dict, now_utc, fs_fn=None) -> dict | None:
     ind = thermometer._funding_stress_indicator(fs)
     ind["sofr_refreshed"] = when
     ind["sofr_note"] = thermometer.sofr_schedule(fs["as_of"], now.date().isoformat(), when)
+    ind["sofr_calendar"] = thermometer.sofr_midmonth_note(fs["as_of"])                 # 19.12.2026 (пакет 19.12, В3)
     inds = (brief.get("thermometer") or {}).get("indicators") or []
     k = next((i for i, x in enumerate(inds) if str(x.get("name", "")).startswith("SOFR")), None)
     if k is not None:

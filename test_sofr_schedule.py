@@ -66,4 +66,20 @@ with contextlib.redirect_stdout(io.StringIO()):
     page = render.render_dashboard(b, publish=False)
 assert "(обновена в 15:06 Берлин от NY Fed); за 16.11 — вторник 17.11 ~14:00 Берлин" in page and "SOFR − IORB обновена: +0.0 б.п. за 13.11" in page
 print("  ✓ плочката с бележката и редът в карето")
+
+print("── 5. 19.12.2026 (пакет 19.12, В3): около 15-о число ──")
+# РЕАЛНО: дните на стойностите в брифовете от 15–18.12.2026 (14.12 −1.0 · 15.12 +5.0 · 16.12 +3.0 б.п.)
+mid = th.sofr_midmonth_note
+assert mid("2026-12-14") is None and mid("2026-12-17") is None
+assert mid("2026-12-15") == mid("2026-12-16") == ("Около 15-о число: корпоративни данъци + сетълмент на държавни облигации (15.12) — SOFR обикновено се вдига за 1–2 дни "
+                                                  "(от 2025: с ≥ 2 б.п. в 16 от 24 месеца); не е непременно напрежение")
+assert mid("2026-11-16").startswith("Около 15-о число: сетълмент на държавни облигации (16.11)") and mid("2026-11-17") and mid("2026-11-13") is None      # 15.11 — неделя; ноември е без данъчна вноска
+assert mid(None) is None and mid("2026-12-30") is None
+i5 = [{"name": "SOFR − IORB (финансиране)", "value": 5.0, "as_of": "2026-12-15"}]
+th.mark_sofr_schedule(i5, "2026-12-17"); assert i5[0]["sofr_calendar"] == mid("2026-12-15")
+b["thermometer"]["indicators"] = [dict(i, sofr_calendar=mid("2026-12-15")) if str(i["name"]).startswith("SOFR") else i for i in b["thermometer"]["indicators"]]
+with contextlib.redirect_stdout(io.StringIO()):
+    page = render.render_dashboard(b, publish=False)
+assert "корпоративни данъци + сетълмент на държавни облигации (15.12)" in page
+print("  ✓ " + mid("2026-12-15"))
 print("\n✅ test_sofr_schedule: всичко мина")

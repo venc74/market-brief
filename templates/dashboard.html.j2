@@ -669,6 +669,7 @@
       {# 17.12.2026 (пакет 17.12, А2): датата на стойността; дневен уред по-стар от последната сесия — жълто (thermometer.as_of_notes) #}
       {% if ind.get('as_of_note') and not ind.get('bond_closed') %}<div class="t-label" style="color:{{ 'var(--yellow)' if ind.as_of_note.stale else 'var(--muted)' }}">{{ ind.as_of_note.text }}</div>{% endif %}
       {# 16.11.2026 (пакет 16.11, т. 10): кога излиза следващата SOFR (на следващия работен ден в 08:00 Ню Йорк) #}
+      {% if ind.get('sofr_calendar') %}<div class="t-label">{{ ind.sofr_calendar }}</div>{% endif %}
       {% if ind.get('sofr_note') %}<div class="t-label" style="color:var(--muted)">{{ ind.sofr_note }}</div>{% endif %}
     </div>
   {% endmacro %}
