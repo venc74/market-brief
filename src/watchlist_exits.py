@@ -208,13 +208,12 @@ def run(today_iso: str, action: list[dict], watchlist: list[dict], candidates: l
 
 
 def label(info: dict, today_iso: str, short: bool = False) -> str:
-    """"вчера (08.10)" при предишен календарен ден, иначе "предишния бриф (09.10)".
+    """"предишния бриф (17.12)". 19.12.2026 (пакет 19.12, Г6): винаги така — до 19.12 при предишен календарен ден пишеше "вчера (17.12)".
     17.12.2026 (пакет 17.12, Д1): short — за скобите до тикъра: "вчера" / "в предишния бриф (11.12)"; без дата → "предишния бриф" (до 17.12 — "вчера" и в понеделник)."""
     try:
         d = dt.date.fromisoformat(info["from"])
-        prev = dt.date.fromisoformat(today_iso) - dt.timedelta(days=1)
         if short:
-            return "вчера" if d == prev else f"в предишния бриф, {d.day:02d}.{d.month:02d}"
-        return f"вчера ({d.day:02d}.{d.month:02d})" if d == prev else f"предишния бриф ({d.day:02d}.{d.month:02d})"
+            return f"в предишния бриф, {d.day:02d}.{d.month:02d}"
+        return f"предишния бриф ({d.day:02d}.{d.month:02d})"
     except (KeyError, ValueError, TypeError):
         return "в предишния бриф" if short else "предишния бриф"

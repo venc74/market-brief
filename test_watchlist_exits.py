@@ -75,8 +75,8 @@ import re
 def txt(h, key):
     i = h.index(key); return " ".join(__import__("html").unescape(re.sub(r"<[^>]+>", "", h[i:i + 1400])).split())
 for name, h in (("страница", page), ("имейл", mail)):
-    t = txt(h, "Излязоха от вчера (08.10):")
-    assert "AMD: RS линия 95.2% от 52-седмичния максимум < 97% (вчера: структурен стоп 19.1% > 10%)" in t and "VLO: база с дълбочина 37.4% (над 35%) (вчера: структурен стоп" in t, (name, t[:300])
+    t = txt(h, "Излязоха от предишния бриф (08.10):")
+    assert "AMD: RS линия 95.2% от 52-седмичния максимум < 97% (в предишния бриф, 08.10: структурен стоп 19.1% > 10%)" in t and "VLO: база с дълбочина 37.4% (над 35%) (в предишния бриф, 08.10: структурен стоп" in t, (name, t[:300])
     print(f"  ✓ {name}: «{t[:230]}…»")
 bmon = copy.deepcopy(b); bmon["date"] = "2026-10-12"; bmon["watchlist_exits"] = {**info, "from": "2026-10-09"}
 with contextlib.redirect_stdout(io.StringIO()):
@@ -85,7 +85,7 @@ assert "Излязоха от предишния бриф (09.10):" in pm
 bnone = copy.deepcopy(b); bnone["watchlist_exits"] = {"from": "2026-10-08", "rows": []}
 with contextlib.redirect_stdout(io.StringIO()):
     pn = render.render_dashboard(bnone)
-assert "Излязоха от вчера (08.10):" in pn and "няма" in txt(pn, "Излязоха от вчера (08.10):")[:60]
+assert "Излязоха от предишния бриф (08.10):" in pn and "няма" in txt(pn, "Излязоха от предишния бриф (08.10):")[:60]
 bold = copy.deepcopy(B05)
 with contextlib.redirect_stdout(io.StringIO()):
     po, mo = render.render_dashboard(bold), render.render_email(bold)

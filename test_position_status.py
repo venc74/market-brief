@@ -105,7 +105,7 @@ b["date"] = "2026-12-02"
 b["watchlist_exits"] = {"from": "2026-12-01", "rows": [rows[("2026-12-02", "CROX")]]}
 with contextlib.redirect_stdout(io.StringIO()):
     tx = flat(render.render_dashboard(b, publish=False))
-assert "Излязоха от вчера (01.12): CROX : в позиция от 27.11 @ $161.88 (buy-stop книгата) — позицията остава · картата излезе: база с дълбочина 35.1%" in tx.replace("CROX:", "CROX :")
+assert "Излязоха от предишния бриф (01.12): CROX : в позиция от 27.11 @ $161.88 (buy-stop книгата) — позицията остава · картата излезе: база с дълбочина 35.1%" in tx.replace("CROX:", "CROX :")
 src = (ROOT / "src" / "main.py").read_text(encoding="utf-8")
 assert "watchlist_exits.mark_positions(wl_exits, backtest.book_records(backtest.CATEGORY_BUYSTOP) + backtest.book_records(backtest.CATEGORY_ACTION), today)" in src
 print(f"  ✓ 13.10–04.12: {marked} от 95 реда — с позицията (до 04.12: {before}); CROX 02.12 — «{rows[('2026-12-02', 'CROX')]['reason'][:95]}…»")

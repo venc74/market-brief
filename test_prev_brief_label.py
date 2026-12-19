@@ -15,7 +15,8 @@ config.DATA_DIR.mkdir(); config.DOCS_DIR.mkdir()
 from src import render, watchlist_exits as wx
 FX = json.loads((ROOT / "tests" / "fixtures" / "prev_brief_label_2026-12-14.json").read_text(encoding="utf-8"))
 assert wx.label(FX["watchlist_exits"], "2026-12-14") == "предишния бриф (11.12)" and wx.label(FX["watchlist_exits"], "2026-12-14", short=True) == "в предишния бриф, 11.12"
-assert wx.label({"from": "2026-12-14"}, "2026-12-15", short=True) == "вчера" and wx.label({}, "2026-12-15") == "предишния бриф"          # СИНТЕТИЧНО: денят след; без дата
+assert wx.label({"from": "2026-12-14"}, "2026-12-15", short=True) == "в предишния бриф, 14.12" and wx.label({}, "2026-12-15") == "предишния бриф"          # СИНТЕТИЧНО: денят след; без дата
+assert wx.label({"from": "2026-12-17"}, "2026-12-18") == "предишния бриф (17.12)"                  # 19.12.2026 (пакет 19.12, Г6) — РЕАЛНО: брифът от 18.12 казваше „от вчера (17.12)“
 assert render._session_word("2026-12-11", "2026-12-14") == "Последната сесия (11.12)" and render._session_word("2026-12-14", "2026-12-15") == "Вчера"
 nov = copy.deepcopy(FX["novelty"])
 for v in nov.values():
