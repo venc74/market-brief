@@ -174,6 +174,12 @@ def merge(new: dict, old: dict, *, now_utc=None, books_before: dict | None = Non
     return new
 
 
+def books_now() -> dict | None:
+    """Книгите в момента (за сравнението преди / след преизчисляването); изключен backtest → None."""
+    from src import backtest
+    return backtest._load_tracker() if config.ENABLE_BACKTEST else None
+
+
 def note(brief: dict | None) -> str | None:
     """
     За карето в 15:05: преизчислен → None (брифът сам го казва); застоял и НЕпреизчислен → защо (RECOMPUTE_WHY / RECOMPUTE_OUTCOME от предишната стъпка на workflow-а); обикновен ден → None.
@@ -217,7 +223,7 @@ def prepare(old: dict, day: str, now) -> dict:
     pc = next((i for i in (old.get("thermometer") or {}).get("indicators") or [] if str(i.get("name", "")).startswith("Put/Call")), None)
     if pc:
         thermometer.market_put_call = lambda today=None: copy.deepcopy(pc)
-    books = backtest._load_tracker() if config.ENABLE_BACKTEST else None
+    books = books_now()
     print("[recompute] книгите: " + ("от състоянието преди сутрешния бриф" if restore_base(day) else "няма състояние отпреди утрото — продължават от сутрешните"))
     (config.DATA_DIR / f"{day}.json").unlink(missing_ok=True)
     page = config.DOCS_DIR / "index.html"

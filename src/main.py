@@ -1289,7 +1289,7 @@ def run(recompute: dict | None = None) -> dict:
 
     if recompute:                                                        # 19.12.2026 (Б3): сутрешните новини / календар / банери + какво се промени
         brief = _rc.merge(brief, recompute["brief"], now_utc=recompute.get("now"), books_before=recompute.get("books"),
-                          books_after=backtest._load_tracker() if config.ENABLE_BACKTEST else None)
+                          books_after=_rc.books_now())
     # 04.11.2026 (четвърти преглед, Н7): повторен сутрешен бриф СЛЕД обновяването преди отварянето (ръчно, в същия ден) пази карето — до 04.11 страницата се рендерираше без него,
     # макар data/preopen/<дата>.json да го имаше. В обичайния сутрешен run файлът за деня още не съществува.
     pre = preopen_today(today)
