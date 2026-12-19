@@ -1,16 +1,18 @@
 {
- "_note": "Ръчно поддържан списък за секцията '🔎 Наблюдавани тикъри'. Добавяй/махай тикъри тук и commit-ни — ефектът е видим в следващия дневен бриф. Премахването оттук НЕ влияе на това дали компанията се появява другаде в брифа (GLB / COT / CANSLIM са независими механизми). Имената (\"names\") — записани веднъж на 03.11.2026 от брифа на 30.10 (Yahoo longName); брифът не ги тегли от Yahoo .info. Нов тикър → добави и името му. 16.11.2026: махнати SAP, BFLY, TDOC, BHC, BLSH, CRCL, ELF, BMNR; добавен HONA (името — от списъка на SEC company_tickers, „Honeywell Aerospace“; 17.11.2026: имената тук не зависят от 13F модула — той е махнат). 19.11.2026: добавен ANT (Anthropic; на борсата от 19.11 — без 52-седм. показатели; името — Yahoo quoteSummary „Anthropic, PBC Class A Common Stock“ без класа). 10.12.2026: махнати AI (C3.ai), CRBG, SIRI; добавени KLAR (името — SEC submissions „Klarna Group plc“; на NYSE от 09.2025 — 315 бара към 10.12, 52-седм. показатели — от последните 252) и TYL („Tyler Technologies, Inc.“). 17.12.2026 (пакет watch-1712): махнати DOCU, ANT, ACN, HONA, TYL (старите брифове — непокътнати); добавен BLSH (американски, името „Bullish“ — както до 16.11); добавени чужди 6324.T (Harmonic Drive Systems — Токио, JPY; името — Yahoo „Harmonic Drive Systems Inc.“) и 2049.TW (HIWIN Technologies — Тайван, TWD; Yahoo „Hiwin Technologies Corporation“) — само наблюдение (config.WATCH_FOREIGN_EXCHANGES): цената във валутата и местният ден, без RS, премаркет, Form 4, 8-K. news_keys — изричните имена за новините: „Harmonic Drive“ (не „Harmonic“ — обща дума) и „HIWIN“.",
+ "_note": "Ръчно поддържан списък за секцията '🔎 Наблюдавани тикъри'. Добавяй/махай тикъри тук и commit-ни — ефектът е видим в следващия дневен бриф. Премахването оттук НЕ влияе на това дали компанията се появява другаде в брифа (GLB / COT / CANSLIM са независими механизми). Имената (\"names\") — записани веднъж на 03.11.2026 от брифа на 30.10 (Yahoo longName); брифът не ги тегли от Yahoo .info. Нов тикър → добави и името му. 16.11.2026: махнати SAP, BFLY, TDOC, BHC, BLSH, CRCL, ELF, BMNR; добавен HONA (името — от списъка на SEC company_tickers, „Honeywell Aerospace“; 17.11.2026: имената тук не зависят от 13F модула — той е махнат). 19.11.2026: добавен ANT (Anthropic; на борсата от 19.11 — без 52-седм. показатели; името — Yahoo quoteSummary „Anthropic, PBC Class A Common Stock“ без класа). 10.12.2026: махнати AI (C3.ai), CRBG, SIRI; добавени KLAR (името — SEC submissions „Klarna Group plc“; на NYSE от 09.2025 — 315 бара към 10.12, 52-седм. показатели — от последните 252) и TYL („Tyler Technologies, Inc.“). 17.12.2026 (пакет watch-1712): махнати DOCU, ANT, ACN, HONA, TYL (старите брифове — непокътнати); добавен BLSH (американски, името „Bullish“ — както до 16.11); добавени чужди 6324.T (Harmonic Drive Systems — Токио, JPY; името — Yahoo „Harmonic Drive Systems Inc.“) и 2049.TW (HIWIN Technologies — Тайван, TWD; Yahoo „Hiwin Technologies Corporation“) — само наблюдение (config.WATCH_FOREIGN_EXCHANGES): цената във валутата и местният ден, без RS, премаркет, Form 4, 8-K. news_keys — изричните имена за новините: „Harmonic Drive“ (не „Harmonic“ — обща дума) и „HIWIN“. 19.12.2026 (пакет 19.12): добавен 6481.T (THK — Токио, JPY; линейни водачи и задвижвания; Yahoo longName „THK Co., Ltd.“) — същата обработка като 6324.T. news_context — „THK“ е кратко и го носят и галерия в Кейптаун, одитори в Пакистан и колеж: заглавието влиза само с дума от списъка до името (за година назад: 1 от 6 заглавия с „THK“ е за компанията).",
  "tickers": [
   "KLAR",
   "BLSH",
   "6324.T",
-  "2049.TW"
+  "2049.TW",
+  "6481.T"
  ],
  "names": {
   "KLAR": "Klarna Group plc",
   "BLSH": "Bullish",
   "6324.T": "Harmonic Drive Systems Inc.",
-  "2049.TW": "HIWIN Technologies Corp."
+  "2049.TW": "HIWIN Technologies Corp.",
+  "6481.T": "THK Co., Ltd."
  },
  "news_keys": {
   "6324.T": [
@@ -18,6 +20,43 @@
   ],
   "2049.TW": [
    "HIWIN"
+  ],
+  "6481.T": [
+   "THK"
+  ]
+ },
+ "news_context": {
+  "6481.T": [
+   "automation",
+   "auto segment",
+   "automotive",
+   "linear",
+   "motion",
+   "actuator",
+   "robot",
+   "humanoid",
+   "bearing",
+   "ball screw",
+   "semiconductor",
+   "machine tool",
+   "industrial",
+   "seismic",
+   "shares",
+   "stock",
+   "earnings",
+   "profit",
+   "forecast",
+   "guidance",
+   "dividend",
+   "buyback",
+   "stake",
+   "activist",
+   "tender",
+   "Tokyo",
+   "Japan",
+   "Nikkei",
+   "6481",
+   "THK Co"
   ]
  }
 }

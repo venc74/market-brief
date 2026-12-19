@@ -101,6 +101,25 @@ def load_news_keys() -> dict[str, list[str]]:
         return {}
 
 
+def load_news_context() -> dict[str, list[str]]:
+    """
+    19.12.2026 (пакет 19.12, т. 0.1 — THK): кратко име, което носят и други („THK Gallery“ в Кейптаун, одиторите THK в Пакистан, колежът THK Jain) — "news_context": {тикър: [думи]}
+    в data/watch_list.json: заглавието е за компанията само ако до името има поне една от думите (in_context). Липсващ ключ → без условие (както досега).
+    """
+    try:
+        data = json.loads(_LIST_PATH.read_text(encoding="utf-8")) if _LIST_PATH.exists() else {}
+        nc = data.get("news_context") if isinstance(data, dict) else None
+        return {str(k).upper().strip(): [str(x).strip() for x in (v or []) if str(x).strip()] for k, v in (nc or {}).items() if isinstance(v, list)}
+    except Exception as e:
+        print(f"[watch] news_context от watch_list.json не се прочете: {e}")
+        return {}
+
+
+def in_context(title: str | None, words: list | None) -> bool:
+    """19.12.2026 (т. 0.1): има ли в заглавието поне една от думите (начало на дума, без регистър: „robot“ хваща и „robotics“); без списък — True. Чиста функция."""
+    return not words or any(re.search(rf"(?<!\w){re.escape(w)}", title or "", re.I) for w in words)
+
+
 def load_watch_names() -> dict[str, str]:
     """
     03.11.2026 (поправки след брифа, т. 1): имената на компаниите — записани веднъж в data/watch_list.json ("names": {тикър: име}); до 03.11 — от Yahoo .info, която на 02.11
@@ -237,7 +256,8 @@ def _recent_news(ticker: str, hours: int, keys: set[str] | None = None) -> list[
 # and facts - Yahoo Finance UK“, „… (K3R.HM) Stock Price, News, Quote & History“, „… (TSE:6324) Stock Forecast & Analyst Predictions - Simply Wall St“. На 18.12 („"Harmonic Drive"“,
 # 7 дни): 10 записа, 5 с името в заглавието — и петте такива страници; при „"HIWIN"“ — 0 от 3. Общият news_aggregator.is_quote_page не ги хваща (друга форма).
 _FOREIGN_PAGE_RE = re.compile(r"\((?:[A-Z0-9]{1,6}\.[A-Z]{1,3}|[A-Z]{2,6}:\d{4})\)\s+(?:company profile|stock price|latest press releases|analyst ratings|seasonal returns|historical|"
-                              r"stock forecast)|Stock Price,\s*News,\s*Quote|Stock Forecast\s*&\s*Analyst Predictions", re.I)
+                              r"stock forecast)|Stock Price,\s*News,\s*Quote|Stock Forecast\s*&\s*Analyst Predictions"
+                              r"|Stock Price Today\s*\||Live Chart\s*&\s*News", re.I)       # 19.12.2026 (т. 0.1): „THK Co., Ltd. Stock Price Today | 6481/JPY Live Chart & News“
 
 
 def is_foreign_page(title: str | None) -> bool:
@@ -939,6 +959,7 @@ def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float
         _watch_names = load_watch_names() or {}
     except Exception:
         _watch_names = {}
+    _news_ctx = load_news_context()                                                 # 19.12.2026 (т. 0.1): думите до кратко име (THK)
     _news_keys = load_news_keys()                                                   # 17.12.2026 (watch-1712): изричните ключове („Harmonic Drive“, „HIWIN“)
     rows = []
     since_day = since_day or since_day_ny(since_utc) or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=window_hours or config.WATCH_NEWS_WINDOW_HOURS)).date().isoformat()
@@ -957,6 +978,7 @@ def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float
                 _NEWS_FAIL[tk] = "; ".join(x for x in (f"Yahoo: {yerr}" if yerr else None, _NEWS_FAIL.get(tk)) if x) or "неизвестна причина"
         news = news or []
         news = news + pool_news(tk, keys, pool, have=news)                            # 04.12.2026 (А1г): и пазарният пул (Reuters, CNBC, AP, FT)
+        news = [n for n in news if in_context(n.get("title"), _news_ctx.get(tk))]      # 19.12.2026 (т. 0.1): „THK Gallery“ не е компанията
         news, news_old = split_news(news, since_utc)                                  # 04.12.2026 (Б5): ново — след часа на предишния бриф
         tmarks = theme_marks(tk, keys, themes)
         txns = insider.get(tk, [])
