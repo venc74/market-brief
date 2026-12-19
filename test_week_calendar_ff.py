@@ -126,4 +126,22 @@ assert "ISM Manufacturing PMI — 10:00 Ню Йорк: консенсус 55.0 (
 mail = _h.unescape(re.sub(r"<[^>]+>", " ", render._week_calendar_email(b["week_calendar"])))
 assert "Махнат от Nasdaq: CRWD" in mail and "(ForexFactory)" in mail
 print("  ✓ „Махнат от Nasdaq: CRWD …“ и редовете „(ForexFactory)“ — на страницата и в имейла")
+print("── 7. 19.12.2026 (пакет 19.12, Б5): неизтегленият ден не е „нищо от следените“ ──")
+# РЕАЛНО: брифът от 18.12 — ReadTimeout за данните 18, 21–24.12 и отчетите 18–24.12; страницата показа 21.12 и 23.12 като „нищо от следените“, а „данни 18.12“ липсваше
+# в списъка (замени го ForexFactory). Редът от ForexFactory за 18.12 — от същия бриф.
+class ReadTimeout(Exception): pass
+def _boom(d): raise ReadTimeout("read timed out")
+_ff18 = {"2026-12-18": [{"date": "2026-12-18", "time_ny": "10:00", "event": "Michigan Consumer Sentiment", "actual": "", "consensus": "55.8", "previous": "55.7", "source": "ForexFactory"}]}
+import datetime as _dt, io as _io, contextlib as _cl
+with _cl.redirect_stdout(_io.StringIO()):
+    w7 = ec.build_week(_dt.date(2026, 12, 18), {}, {}, econ_fn=_boom, earnings_fn=_boom, ff_fn=lambda: _ff18)
+assert w7["errors"][0] == "данни 18.12: ReadTimeout (основните — по ForexFactory)" and len(w7["errors"]) == 10 and not w7["ok"]
+L7 = {d["date"]: ec.day_lines(d) for d in w7["days"]}
+assert L7["2026-12-21"] == ["⚠ данните не се изтеглиха (ReadTimeout)", "⚠ отчетите не се изтеглиха (ReadTimeout)"] == L7["2026-12-23"], L7
+assert "⚠ данните не се изтеглиха (ReadTimeout)" not in L7["2026-12-18"] and any(l.startswith("Michigan Consumer Sentiment") for l in L7["2026-12-18"])
+with _cl.redirect_stdout(_io.StringIO()):
+    ok7 = ec.build_week(_dt.date(2026, 12, 18), {}, {}, econ_fn=lambda d: [{"event": "Baker Hughes Oil Rig Count", "time_ny": "13:00"}], earnings_fn=lambda d: [], ff_fn=lambda: {})
+assert ec.day_lines(ok7["days"][1]) == [] and ok7["ok"]                        # изтеглен ден без наши събития — „нищо от следените“, както досега
+print("  ✓ 21.12 и 23.12 — „не се изтеглиха (ReadTimeout)“; „данни 18.12“ е в списъка")
+
 print("\n✅ test_week_calendar_ff: всичко мина")

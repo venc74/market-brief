@@ -344,6 +344,7 @@ def build_week(today: dt.date, big: dict | None, ours: dict | None, econ_fn=None
                 day["econ_empty"] = True
         except Exception as e:
             failed = type(e).__name__
+            day["econ_error"] = failed                                         # 19.12.2026 (пакет 19.12, Б5): неизтеглен ден ≠ „нищо от следените“
             out["errors"].append(f"данни {d:%d.%m}: {type(e).__name__}")
             print(f"[calendar] икономически данни {d}: {type(e).__name__}: {e}")
         ffr = (ff or {}).get(d.isoformat()) or []
@@ -362,8 +363,8 @@ def build_week(today: dt.date, big: dict | None, ours: dict | None, econ_fn=None
                 day["econ_source"] = "ForexFactory"
                 day["econ_note"] = f"{why} — основните данни са по ForexFactory (прогноза и предишно, без факта)"
                 day.pop("econ_empty", None)
-                if failed:
-                    out["errors"].remove(f"данни {d:%d.%m}: {failed}")
+                if failed:                                                     # 19.12.2026 (Б5): остава в списъка с неизтеглените (18.12 липсваше) — с резервата
+                    out["errors"][out["errors"].index(f"данни {d:%d.%m}: {failed}")] = f"данни {d:%d.%m}: {failed} (основните — по ForexFactory)"
                 print(f"[calendar] {d}: {day['econ_note']}")
         try:
             for r in earnings_fn(d):
@@ -371,6 +372,7 @@ def build_week(today: dt.date, big: dict | None, ours: dict | None, econ_fn=None
                 if r["ticker"] in big or r["ticker"] in ours or cap:
                     day["earnings"].append({**r, "why": big.get(r["ticker"]) or ours.get(r["ticker"]) or cap})
         except Exception as e:
+            day["earnings_error"] = type(e).__name__                           # 19.12.2026 (Б5)
             out["errors"].append(f"отчети {d:%d.%m}: {type(e).__name__}")
             print(f"[calendar] отчети {d}: {type(e).__name__}: {e}")
         add_fed_schedule(day)                                                  # 17.11.2026 (т. 8): FOMC по графика, когато Nasdaq го няма
@@ -469,7 +471,8 @@ def carry_forward(week: dict, prev_week: dict | None, prev_date: str | None, tod
             day["econ"] = [{**e, "stale_from": e.get("stale_from") or prev_date} for e in p["econ"]]      # през няколко брифа — датата остава първоначалната
             src = day["econ"][0]["stale_from"]
             names = ", ".join(dict.fromkeys(e["event"] for e in day["econ"]))
-            what = (f"Nasdaq днес върна {day['econ_n']} реда за деня, но без основните ({names})" if day.get("econ_n")
+            what = (f"Nasdaq днес не се изтегли ({day['econ_error']})" if day.get("econ_error")           # 19.12.2026 (Б5)
+                    else f"Nasdaq днес върна {day['econ_n']} реда за деня, но без основните ({names})" if day.get("econ_n")
                     else "Nasdaq днес не върна редове за деня" if day.get("econ_empty") or day.get("econ_n") == 0
                     else "Nasdaq днес не върна основните данни за деня")                # стар бриф без броя на редовете
             day["stale_note"] = f"{what} — последните известни от {dm(src)}"
@@ -568,6 +571,11 @@ def day_lines(day: dict) -> list[str]:
                      + (f" · {e['why']}" if e.get("why") else "") + (f" · {e['date_note']}" if e.get("date_note") else ""))
     for f in group_events(day.get("fed") or []):
         lines.append(f"Fed: {f['event']} — {f['time_ny']} Ню Йорк" + (f" ({f['rows'][0]['source']})" if (f.get("rows") or [{}])[0].get("source") else ""))
+    # 19.12.2026 (пакет 19.12, Б5): 21.12 и 23.12 в брифа от 18.12 бяха „нищо от следените“, а не се бяха изтеглили (ReadTimeout)
+    if day.get("econ_error") and not day.get("econ"):
+        lines.append(f"⚠ данните не се изтеглиха ({day['econ_error']})" + (" — Fed е по графика" if day.get("fed") else ""))
+    if day.get("earnings_error"):
+        lines.append(f"⚠ отчетите не се изтеглиха ({day['earnings_error']})" + (" — показаните са от предишните брифове" if day.get("earnings") else ""))
     if day.get("econ_empty"):
         lines.append("данните на Nasdaq за деня още не са публикувани — Fed е по графика; останалото — в следващия бриф")
     if day.get("econ_note"):                                                   # 04.12.2026 (А9): основните данни — по ForexFactory
