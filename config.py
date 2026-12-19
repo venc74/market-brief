@@ -980,6 +980,7 @@ WATCH_FOREIGN_EXCHANGES = {
     ".T":  {"place": "Токио", "currency": "JPY", "tz": "Asia/Tokyo", "close": "15:30"},
     ".TW": {"place": "Тайван", "currency": "TWD", "tz": "Asia/Taipei", "close": "13:30"},
 }
+PREOPEN_FOREIGN_REFRESH = int(os.getenv("PREOPEN_FOREIGN_REFRESH", 1))      # 19.12.2026 (пакет 19.12, Б4): в 15:05 — чуждите редове с днешното затваряне (preopen.refresh_foreign)
 WATCH_FOREIGN_PERIOD = os.getenv("WATCH_FOREIGN_PERIOD", "2y")      # историята на чуждите (52 седмици — по ДАТИ: в Токио / Тайван годината е ~240–245 сесии, не 252)
 # Новините на чуждите — и Google News по английското име (news_keys в data/watch_list.json): RSS на Yahoo по тикъра за 2049.TW е празен (0 записа на 17.12).
 WATCH_FOREIGN_NEWS_GOOGLE = int(os.getenv("WATCH_FOREIGN_NEWS_GOOGLE", 1))

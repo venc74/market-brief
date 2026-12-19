@@ -528,6 +528,43 @@ def refresh_sofr(brief: dict, now_utc, fs_fn=None) -> dict | None:
             "text": f"SOFR − IORB обновена: {fs['value']:+.1f} б.п. за {d[8:10]}.{d[5:7]} (SOFR {fs['sofr']:.2f}%, NY Fed — 08:00 Ню Йорк)"}
 
 
+def refresh_foreign(brief: dict, now_utc, fetch=None) -> dict | None:
+    """
+    19.12.2026 (пакет 19.12, Б4 — решено, вариант „б“): чуждите наблюдавани (Токио, Тайван) в 15:05 — днешното им затваряне. В 07:30 Берлин Токио обикновено още не е приключил в
+    данните на Yahoo (~15 мин. закъснение) и редът показва вчерашната сесия; в 15:05 денят там е приключил. Подменя facts.price на реда в brief["watch"] (страницата; записаният
+    сутрешен бриф не се пипа) и слага row["foreign_refresh"] — часа или причината, ако не стана (тогава сутрешният ред остава). → {"rows": [{ticker, ok, from, to, text}], "text"} или
+    None (няма чужди). fetch(тикър) → (бари, метаданни) — за тестовете.
+    """
+    from src import watch_monitor as wm
+    rows = [r for r in (brief or {}).get("watch") or [] if r.get("foreign") and wm.foreign_info(r.get("ticker"))]
+    if not rows:
+        return None
+    now = _ny(now_utc)
+    when = now.tz_convert("Europe/Berlin").strftime("%H:%M")
+    out = []
+    for r in rows:
+        t, old = r["ticker"], ((r.get("facts") or {}).get("price") or {})
+        info, x = wm.foreign_info(t), {"ticker": t, "ok": False, "from": old.get("date")}
+        try:
+            bars, meta = (fetch or wm.fetch_foreign)(t)
+            new = wm.foreign_facts(t, bars, meta, info, now.tz_convert("UTC").to_pydatetime())
+            if not new or new.get("close") is None:
+                x["why"] = "Yahoo не даде бари"
+            elif old.get("date") and str(new.get("date") or "") < str(old["date"]):
+                x["why"] = f"Yahoo даде по-стар ден ({new.get('date')})"
+            else:
+                r.setdefault("facts", {})["price"] = new
+                x.update(ok=True, to=new.get("date"), today=bool((new.get("foreign") or {}).get("today")),
+                         text=f"{t} {wm.money_local(new['close'], (new.get('foreign') or {}).get('currency'))} {new.get('chg_1d_pct', 0):+.1f}% ({wm.session_label(new.get('foreign'))})")
+        except Exception as e:
+            x["why"] = type(e).__name__
+            print(f"[preopen] {t}: чуждият ред не се обнови: {type(e).__name__}: {e}")
+        r["foreign_refresh"] = f"обновено в {when}" if x["ok"] else f"в {when} не се обнови ({x['why']}) — сутрешната стойност"
+        out.append(x)
+    good, bad = [x["text"] for x in out if x["ok"]], [f"{x['ticker']} ({x['why']})" for x in out if not x["ok"]]
+    return {"rows": out, "text": "; ".join(([f"Чужди борси, обновени: {' · '.join(good)}"] if good else []) + ([f"не се обновиха: {', '.join(bad)} — редът е сутрешният"] if bad else [])) + "."}
+
+
 def _calendar_fn():
     """16.11.2026 (т. 9): днешният икономически календар (Nasdaq) за очакванията; без модула → None."""
     try:
@@ -1598,6 +1635,12 @@ def main(now_utc=None) -> int:
         except Exception as e:
             res["sofr_update"] = None
             print(f"::warning::[preopen] SOFR не се обнови: {type(e).__name__}: {e}")
+    if brief and config.PREOPEN_FOREIGN_REFRESH:                                   # 19.12.2026 (пакет 19.12, Б4): чуждите редове — с днешното затваряне
+        try:
+            res["foreign_refresh"] = refresh_foreign(brief, now)
+        except Exception as e:
+            res["foreign_refresh"] = {"rows": [], "text": f"Чуждите наблюдавани не се обновиха ({type(e).__name__}) — редовете са сутрешните."}
+            print(f"::warning::[preopen] чуждите наблюдавани: {type(e).__name__}: {e}")
     res["email"] = prev.get("email") or {"sent": False}
     if has_news(res) and not res["email"].get("sent"):
         subj = (f"Преди отварянето · {day[8:10]}.{day[5:7]} — " + ", ".join(x for x in (f"{len(res['gaps'])} гапа" if res["gaps"] else "",
