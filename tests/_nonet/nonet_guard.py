@@ -82,6 +82,23 @@ class _CurlGuard(importlib.abc.MetaPathFinder):
 sys.meta_path.insert(0, _CurlGuard())
 
 
+# 20.12.2026 (пакет 20.12): тест, пуснат ДИРЕКТНО, пишеше в истинските data/ и docs/ — временните папки ги даваше само run_tests.py. На 20.12 „python test_yahoo_down.py“
+# презаписа data/universe.json с 4 тестови тикъра (върнат от git; нищо не е качено). Сега и директното пускане получава временни папки, преди config да ги прочете.
+_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if os.path.basename(sys.argv[0] if sys.argv else "").startswith("test_") and not os.environ.get("MB_DATA_DIR"):
+    import atexit
+    import shutil
+    import tempfile
+    _TMP = tempfile.mkdtemp(prefix="mb_direct_")
+    atexit.register(shutil.rmtree, _TMP, True)
+    for _k, _d in (("MB_DATA_DIR", "data"), ("MB_DOCS_DIR", "docs")):
+        os.makedirs(os.path.join(_TMP, _d))
+        os.environ[_k] = os.path.join(_TMP, _d)
+    _vocab = os.path.join(_ROOT, "tests", "fixtures", "bg_vocab_2026-10-20.json")                          # както run_tests.VOCAB_FIXTURE
+    if os.path.exists(_vocab):
+        os.environ.setdefault("BG_VOCAB_FILE", _vocab)
+
+
 # 20.10.2026 (етап 3б, т. 4): тест, който ЧЕТЕ реалните данни — data/ или публикуваните брифове в docs/data/ — е провал. run_tests.py дава MB_GUARD_ROOT (коренът на репото) и
 # MB_TEST_READ_LOG (файл във временната папка на теста); всяко отваряне на файл под двете папки се записва там и run_tests маркира теста FAIL. Изключение тук не се вдига:
 # graceful кодът би го погълнал и тестът би минал тихо. Записът го пази отпечатъкът на run_tests. Одит на 20.10: 25 теста четяха docs/data/ (речника), 7 — data/.

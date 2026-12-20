@@ -10,6 +10,8 @@
 import sys as _nsys, pathlib as _npl; _nsys.path.insert(0, str(_npl.Path(__file__).resolve().parent / "tests" / "_nonet")); import nonet_guard  # noqa: E402,F401 — 23.11.2026: без мрежа и без тайни и при „python test_x.py“
 import sys, os, pathlib, subprocess
 ROOT = pathlib.Path(__file__).parent
+sys.path.insert(0, str(ROOT))
+import run_tests
 
 PROBE = r'''
 import socket
@@ -73,4 +75,17 @@ r = subprocess.run([sys.executable, str(ROOT / "test_qm_render.py")], env={k: v 
 assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
 assert "data.sec.gov" not in r.stdout + r.stderr and "HTTPError" not in r.stdout + r.stderr and "забранен" in r.stdout + r.stderr, (r.stdout + r.stderr)[-1500:]
 print("  ✓ мина; опитът за EDGAR — спрян от модула („тест към мрежата е забранен“), не HTTPError")
+
+print("── 5. 20.12.2026: пуснат директно тест не пише в истинските data/ и docs/ ──")
+import tempfile
+with tempfile.TemporaryDirectory(prefix="mb_guard_") as tmp:
+    f = pathlib.Path(tmp) / "test_direct.py"
+    f.write_text(f"import sys; sys.path.insert(0, {str(ROOT / 'tests' / '_nonet')!r}); import nonet_guard; sys.path.insert(0, {str(ROOT)!r}); import config, os\n"
+                 "print(config.DATA_DIR, config.DOCS_DIR, os.environ.get('BG_VOCAB_FILE'))\nassert config.DATA_DIR.is_dir() and config.DOCS_DIR.is_dir()\n", encoding="utf-8")
+    env3 = {k: v for k, v in env2.items() if not k.startswith("MB_") and k != "BG_VOCAB_FILE"}
+    o = subprocess.run([sys.executable, str(f)], env=env3, capture_output=True, text=True, timeout=60)
+    assert o.returncode == 0, o.stderr[-800:]
+    d, k, v = o.stdout.split()
+    assert not d.startswith(str(ROOT)) and not k.startswith(str(ROOT)) and not os.path.exists(d) and v == str(ROOT / run_tests.VOCAB_FIXTURE), o.stdout
+print("  ✓ временни папки (изтрити след теста) и замразеният речник — както през run_tests.py")
 print("\n✅ test_nonet_guard: всичко мина")
