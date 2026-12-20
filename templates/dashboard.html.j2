@@ -453,6 +453,7 @@
   .audit-link { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
   .mp-box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; box-sizing: border-box; width: calc(100% - 40px); max-width: 1040px; margin: 12px auto; }     /* на ширината на .wrap */
   .mp-reason { font-size: 13px; line-height: 1.5; margin-top: 8px; }
+  {% if main %}.robotics, .robotics-line { box-sizing: border-box; width: calc(100% - 40px); max-width: 1040px; margin: 12px auto !important; }{% endif %}{# само ширината; блокът „Роботика“ е същият и на двете страници #}
   .mp-box h2 { margin: 0 0 6px; }
   .mp-row { font-size: 13.5px; margin: 5px 0; line-height: 1.45; }
   .mp-row .mono { font-family: "IBM Plex Mono", monospace; }
