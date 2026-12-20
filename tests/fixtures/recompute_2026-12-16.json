@@ -187,7 +187,10 @@
      "value": 1.0,
      "status": "yellow"
     }
-   ]
+   ],
+   "rule": {
+    "line": "SPY 686 под 50DMA (743) ✗ · override: IEI/HYG ✗ · distribution days червени (SPY 9, QQQ 9; праг 9) ✗ · Cash: 3 червени уреда (SPY тренд, VIX, IEI/HYG (Credit Spread))"
+   }
   },
   "distribution_days": {
    "spy_count": 9,

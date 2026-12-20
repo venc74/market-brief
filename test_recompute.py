@@ -218,4 +218,30 @@ assert r == 1 and "USFD (Buy-stop): стоп 106.56 ≠ 106.61" in log and "done
 thermometer.market_put_call = thermo_pc; os.environ.pop("GITHUB_OUTPUT"); steps.KEEP.clear()
 print("  ✓ смесени книги → провал на стъпката, нищо не се качва")
 
+print("── 10. имейл при смяна на режима в 15:05 (РЕАЛНО: 16.12, Defensive → Cash; изпращането — подменено) ──")
+from src import emailer
+sent = []
+emailer.send_brief = lambda html, subj: (sent.append((subj, html)), True)[1]
+rb = {**copy.deepcopy(PM), "recomputed": {**m["recomputed"]}}
+rch = preopen.regime_change(rb, DAY)
+assert (rch["from"], rch["to"], rch["at"]) == ("Defensive", "Cash", "15:05") and "под 50DMA" in rch["line"], rch
+assert preopen.regime_change(rb, "2027-03-15")["at"] == "14:05"                              # Ню Йорк вече е с лятно време, Берлин — не
+same = {**rb, "recomputed": {**rb["recomputed"], "morning_regime": "Cash"}}
+assert preopen.regime_change(same, DAY) is None and preopen.regime_change(AM, DAY) is None and preopen.regime_change(None, DAY) is None
+empty = {"date": DAY, "gaps": [], "levels": [], "watch": [], "recomputed": tx}
+e1 = preopen.send_email({**empty, "regime_change": rch}, {}, NOW)
+assert [x[0] for x in sent] == ["Режимът е сменен в 15:05: Defensive → Cash"] and e1["sent"] and e1["regime_change"]
+assert "Режимът е сменен: Defensive → Cash" in sent[0][1] and "Cash — без нови входове" in sent[0][1] and "CANSLIM: отпаднали ABNB" in sent[0][1]
+sent.clear()
+assert preopen.send_email({**empty, "regime_change": rch}, {"email": e1}, NOW) == e1 and not sent                # веднъж
+assert preopen.send_email({**empty, "regime_change": None}, {}, NOW) == {"sent": False} and not sent             # само картите са сменени → без имейл
+preopen.send_email({**empty, "regime_change": rch}, {"email": {"sent": True, "subject": "Преди отварянето"}}, NOW); assert len(sent) == 1; sent.clear()
+gap = {**empty, "regime_change": None, "gaps": [{"ticker": "X"}]}
+assert preopen.email_subject(gap) == "Преди отварянето · 16.12 — 1 гапа" and preopen.email_subject({**gap, "regime_change": rch}).startswith("Режимът е сменен в 15:05")
+# преизчисляването е свършило след 09:30 Ню Йорк → закъснялото каре, но имейлът за режима тръгва
+(D / f"{DAY}.json").write_text(json.dumps(rb, ensure_ascii=False), encoding="utf-8"); render.render_dashboard = lambda *a, **k: None
+quiet(preopen._late_box, dt.datetime(2026, 12, 16, 14, 34, tzinfo=dt.timezone.utc), DAY, "пускането стартира в 09:34 Ню Йорк — след отварянето")
+assert [x[0] for x in sent] == ["Режимът е сменен в 15:05: Defensive → Cash"] and json.loads((D / "preopen" / f"{DAY}.json").read_text(encoding="utf-8"))["email"]["regime_change"] is True
+print("  ✓ " + sent[0][0] + " — веднъж; без смяна на режима — без имейл")
+
 print("\n✅ test_recompute: всичко мина")

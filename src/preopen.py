@@ -1045,13 +1045,54 @@ def qm_ep_sector_bounce(gaps: list[dict]) -> list[dict]:
         return []
 
 
+def regime_change(brief: dict | None, day: str) -> dict | None:
+    """
+    20.12.2026 (решение на Венци): преизчисляването в 15:05 смени режима → {"from", "to", "at", "line"} — повод за имейл и без друго в карето; само при смяна на режима, не при промени
+    в картите. at — часът на обновяването по график (PREOPEN 09:05 Ню Йорк) в Берлин: 15:05, в седмиците с разминаване на лятното време — 14:05. Чиста функция.
+    """
+    r, t = (brief or {}).get("recomputed") or {}, (brief or {}).get("thermometer") or {}
+    a, b = r.get("morning_regime"), t.get("regime")
+    if not (a and b) or a == b:
+        return None
+    at = pd.Timestamp(f"{day} 09:05", tz=NY).tz_convert("Europe/Berlin").strftime("%H:%M")
+    return {"from": a, "to": b, "at": at, "line": (t.get("rule") or {}).get("line") or t.get("regime_reason") or ""}
+
+
+def email_subject(res: dict) -> str:
+    """Темата: смяна на режима — „Режимът е сменен в 15:05: X → Y“; иначе броят гапове / нива / наблюдавани. Чиста функция."""
+    rc, day = res.get("regime_change"), res["date"]
+    if rc:
+        return f"Режимът е сменен в {rc['at']}: {rc['from']} → {rc['to']}"
+    return (f"Преди отварянето · {day[8:10]}.{day[5:7]} — " + ", ".join(x for x in (f"{len(res['gaps'])} гапа" if res["gaps"] else "",
+            f"{len(res['levels'])} нива" if res["levels"] else "", f"{len(res['watch'])} наблюдавани" if res["watch"] else "") if x))
+
+
+def send_email(res: dict, prev: dict | None, now) -> dict:
+    """
+    Един имейл от карето: при смяна на режима (и без друго, и ако обикновеният вече е пратен — но смяната само веднъж) или когато има нещо (has_news). → записът за res["email"].
+    """
+    from src import emailer
+    was = (prev or {}).get("email") or {"sent": False}
+    rc = res.get("regime_change")
+    if not ((rc and not was.get("regime_change")) or (has_news(res) and not was.get("sent"))):
+        return was
+    subj = email_subject(res)
+    ok = emailer.send_brief(email_html(res), subj)
+    return {"sent": bool(ok), "subject": subj, "at_utc": now.strftime("%H:%M"), **({"regime_change": True} if rc and ok else {})}
+
+
 def email_html(res: dict) -> str:
-    """Краткият имейл — само ако има нещо (has_news). Чиста функция."""
+    """Краткият имейл — само ако има нещо (has_news) или режимът е сменен в 15:05. Чиста функция."""
     e = _html.escape
     li = lambda xs: "<ul style='margin:4px 0 10px;padding-left:18px'>" + "".join(f"<li style='margin:2px 0'>{x}</li>" for x in xs) + "</ul>"
     parts = [f"<div style='font-family:Arial,sans-serif;font-size:13px;color:#111'><b>Преди отварянето · {e(res['date'][8:10])}.{e(res['date'][5:7])}, "
              f"{e(res.get('time_ny', ''))} Ню Йорк ({e(res.get('time_berlin', ''))} Берлин)</b><br><span style='color:#6b7280'>Само информация, не препоръка. Цените са от премаркета "
              f"(Yahoo, 5-минутни бари); обемът там често липсва.</span>"]
+    rc = res.get("regime_change")
+    if rc:                                                                          # 20.12.2026: първо новото — режимът и условията му
+        parts.append(f"<div style='margin-top:8px;padding:8px 10px;border-left:4px solid #991b1b;font-size:15px'><b>Режимът е сменен: {e(rc['from'])} → {e(rc['to'])}</b>"
+                     + (f"<div style='font-size:12.5px;margin-top:3px'>{e(rc['line'])}</div>" if rc.get("line") else "")
+                     + (f"<div style='font-size:12.5px;margin-top:3px'><b>{e(config.CASH_BLOCK_TEXT)}.</b></div>" if rc["to"] == "Cash" else "") + "</div>")
     if res.get("recomputed"):                                                       # 19.12.2026 (пакет 19.12, Б3)
         parts.append(f"<div style='margin-top:6px;padding:6px 9px;border-left:3px solid #92400e'><b>↻ {e(res['recomputed'])}</b></div>")
     if res.get("recompute_note"):
@@ -1588,8 +1629,15 @@ def _late_box(now, day: str, why: str) -> None:
     res = {"date": day, "time_ny": n.strftime("%H:%M"), "time_berlin": n.tz_convert("Europe/Berlin").strftime("%H:%M"), "ok": False, "late": True, "diag": {},
            "gaps": [], "levels": [], "watch": [], "notes": [why], "email": prev.get("email") or {"sent": False}}
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     bp = config.DATA_DIR / f"{day}.json"
+    try:                                                                            # 20.12.2026: преизчисляването е свършило след отварянето → смяната на режима пак се праща
+        rb = (json.loads(bp.read_text(encoding="utf-8")) if bp.exists() else {})
+        if (rb.get("recomputed") or {}).get("text"):
+            res.update(recomputed=rb["recomputed"]["text"], regime_change=regime_change(rb, day))
+            res["email"] = send_email(res, prev, now)
+    except Exception as e:
+        print(f"::warning::[preopen] имейлът за режима: {type(e).__name__}: {e}")
+    path.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     try:
         brief = json.loads(bp.read_text(encoding="utf-8")) if bp.exists() else {}
         if brief:
@@ -1618,7 +1666,7 @@ def main(now_utc=None) -> int:
             return 0
         print(f"::notice::[preopen] {why}")
         return 0
-    from src import screener, backtest, watch_monitor, render, emailer
+    from src import screener, backtest, watch_monitor, render
     day = _ny(now).date().isoformat()
     path = config.DATA_DIR / "preopen" / f"{day}.json"
     prev = {}
@@ -1670,18 +1718,14 @@ def main(now_utc=None) -> int:
         res["recompute_note"] = recompute.note(brief)
         if (brief.get("recomputed") or {}).get("text"):
             res["recomputed"] = brief["recomputed"]["text"]
+            res["regime_change"] = regime_change(brief, day)
     if brief and config.PREOPEN_FOREIGN_REFRESH:                                   # 19.12.2026 (пакет 19.12, Б4): чуждите редове — с днешното затваряне
         try:
             res["foreign_refresh"] = refresh_foreign(brief, now)
         except Exception as e:
             res["foreign_refresh"] = {"rows": [], "text": f"Чуждите наблюдавани не се обновиха ({type(e).__name__}) — редовете са сутрешните."}
             print(f"::warning::[preopen] чуждите наблюдавани: {type(e).__name__}: {e}")
-    res["email"] = prev.get("email") or {"sent": False}
-    if has_news(res) and not res["email"].get("sent"):
-        subj = (f"Преди отварянето · {day[8:10]}.{day[5:7]} — " + ", ".join(x for x in (f"{len(res['gaps'])} гапа" if res["gaps"] else "",
-                f"{len(res['levels'])} нива" if res["levels"] else "", f"{len(res['watch'])} наблюдавани" if res["watch"] else "") if x))
-        ok = emailer.send_brief(email_html(res), subj)
-        res["email"] = {"sent": bool(ok), "subject": subj, "at_utc": now.strftime("%H:%M")}
+    res["email"] = send_email(res, prev, now)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     if brief:
