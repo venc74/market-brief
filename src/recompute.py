@@ -7,10 +7,13 @@
 задача) и без имейл. Put/Call — сутрешният (обемът на опциите преди отварянето вече може да е нулиран).
 
 Книгите: застоялото утро записва в data/recompute_base.json състоянието ПРЕДИ записите си (save_base — книгите, престоят на режима, RS хистерезисът, дневникът на EP); тук то се връща и
-денят се записва наново по истинския бар — сутрешните записи по стария бар (YUM № 2 от 16.12) не остават.
+денят се записва наново по истинския бар — сутрешните записи по стария бар не остават. 20.12.2026 (въпрос на Венци преди качването): три предпазителя —
+  • без състояние за същия ден — НЕ се преизчислява (до 20.12 продължаваше от сутрешните книги: сутрешният запис оставаше, а новият със същия ключ се пропускаше);
+  • второ сутрешно пускане в същия ден (begin_morning) тръгва от състоянието преди ПЪРВОТО, не от вече записаното от него;
+  • stray_records — след записа всеки запис с днешна дата трябва да отговаря на карта от преизчисления бриф, със същите числа; иначе стъпката пропада и workflow-ът връща сутрешната версия.
 
   needed(brief)   — сутрешният бриф е по застоял бар и още не е преизчислен;
-  save_base(day)  — от main.run, само в застоял ден, преди резолюцията на книгите;
+  begin_morning(day, stale) — от main.run сутринта, преди резолюцията на книгите: save_base в застоял ден, иначе остатъкът се маха;
   merge(new, old) — сутрешните части в новия бриф, цените на наблюдаваните и brief["recomputed"] (кога, защо, какво се промени);
   main()          — отделна стъпка в options_record.yml ПРЕДИ карето: прозорецът (preopen.skip_reason) → барът дойде ли → main.run(recompute=…). Провал → стъпката в workflow-а връща
                     data/ и docs/ както са били, а карето казва, че брифът е останал по сглобения бар (note()).
@@ -27,7 +30,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 import config
 
 BASE_NAME = "recompute_base.json"
-STATE_FILES = ("backtest_tracker.json", "regime_override_state.json", "screener_rs_state.json", "ep_ah_log.json", "glb_state.json")
+STATE_FILES = ("backtest_tracker.json", "regime_override_state.json", "screener_rs_state.json", "ep_ah_log.json", "glb_state.json", "watchlist_expiry.json")
 # Стъпките, които не зависят от дневния бар — стойността им е от сутрешния бриф (steps.KEEP: име → стойност)
 KEEP_STEPS = {"model": None, "news": "news", "crypto": "crypto", "econ_yesterday": "econ_yesterday", "week_calendar": "week_calendar", "bls_key": "bls_key", "overnight": "overnight",
               "watch": "watch", "ins_watch": "insider_buying_watch_status", "splits_report": "splits_report",
@@ -83,6 +86,61 @@ def restore_base(day: str, data_dir=None) -> bool:
     except Exception as e:
         print(f"[recompute] състоянието преди утрото не се върна: {type(e).__name__}: {e}")
         return False
+
+
+def has_base(day: str, data_dir=None) -> bool:
+    """Има ли състояние отпреди утрото за деня — с книгите вътре (20.12.2026)."""
+    try:
+        b = json.loads((pathlib.Path(data_dir or config.DATA_DIR) / BASE_NAME).read_text(encoding="utf-8"))
+        return b.get("date") == day and "backtest_tracker.json" in (b.get("files") or {})
+    except Exception:
+        return False
+
+
+def begin_morning(day: str, stale: bool) -> None:
+    """
+    Сутрешният бриф, преди записите в книгите (main.run). Второ пускане в същия ден след застояло утро → първо се връща състоянието преди ПЪРВОТО (20.12.2026 — иначе
+    save_base би записал вече пипнатите книги като „преди утрото“, а пресен втори run би оставил записите по стария бар). Застоял ден → save_base, иначе — остатъкът се маха.
+    """
+    if has_base(day):
+        print(f"[recompute] второ пускане за {day} след застояло утро — книгите тръгват от състоянието преди първото: {'да' if restore_base(day) else 'НЕ (не се върна)'}")
+    if stale and config.ENABLE_RECOMPUTE:
+        save_base(day)
+    else:
+        drop_base()
+
+
+def stray_records(tracker: dict | None, brief: dict | None, expired=()) -> list[str]:
+    """
+    20.12.2026: след преизчисляването — записите с днешна дата, които НЕ отговарят на карта от новия бриф (останали от сутринта) или са с други числа от нейните.
+    expired — картите, чийто срок в Watchlist изтече в същото пускане (записват се, но не се показват). → ["USFD (Buy-stop): стоп 106.56 ≠ 106.61 на картата", …];
+    празно — наред (историята 08.10–18.12: 52 брифа, 165 записа — 0 фалшиви). Чиста функция.
+    """
+    b = brief or {}
+    day = str(b.get("date") or "")[:10]
+    plans = {"action": {c.get("ticker"): c.get("plan") or {} for c in b.get("action") or []},
+             "buystop": {c.get("ticker"): c.get("plan_preview") or {} for c in b.get("watchlist") or []},
+             "qm_breakout": {c.get("ticker"): None for c in b.get("qm_breakout") or []},
+             "glb_wish": {c.get("ticker"): None for c in b.get("glb_wish") or []}, "glb_wish_high": {c.get("ticker"): None for c in b.get("glb_wish_high") or []}}
+    out = []
+    for r in (tracker or {}).values():
+        if not isinstance(r, dict) or str(r.get("entry_date") or "")[:10] != day:
+            continue
+        cat = r.get("category") or "action"
+        cards = plans.get(cat)
+        if cards is None:
+            continue
+        who = f"{r.get('ticker')} ({_BOOKS.get(cat, cat)})"
+        if r.get("ticker") not in cards:
+            if r.get("ticker") in set(expired):
+                continue
+            out.append(f"{who}: няма карта в преизчисления бриф")
+            continue
+        for k, w in (("buy_stop", "ниво"), ("plan_stop_loss", "стоп")):
+            mine, card = r.get(k), (cards[r["ticker"]] or {}).get("stop_loss" if k == "plan_stop_loss" else k)
+            if mine is not None and card is not None and abs(float(mine) - float(card)) > 0.005:
+                out.append(f"{who}: {w} {mine} ≠ {card} на картата")
+    return sorted(out)
 
 
 def drop_base(data_dir=None) -> None:
@@ -224,7 +282,9 @@ def prepare(old: dict, day: str, now) -> dict:
     if pc:
         thermometer.market_put_call = lambda today=None: copy.deepcopy(pc)
     books = books_now()
-    print("[recompute] книгите: " + ("от състоянието преди сутрешния бриф" if restore_base(day) else "няма състояние отпреди утрото — продължават от сутрешните"))
+    if not restore_base(day):                                                       # 20.12.2026: до тук се стига само с has_base — провал при четене / запис
+        raise RuntimeError("състоянието на книгите отпреди утрото не се върна")
+    print("[recompute] книгите: от състоянието преди сутрешния бриф")
     (config.DATA_DIR / f"{day}.json").unlink(missing_ok=True)
     page = config.DOCS_DIR / "index.html"
     gen = preopen.morning_generated(page.read_text(encoding="utf-8") if page.exists() else None)
@@ -260,6 +320,11 @@ def main(now_utc=None, run_fn=None, probe_fn=None) -> int:
         print(f"::warning::[recompute] {why} — сутрешният бриф остава")
         _output(done=0, why=why)
         return 0
+    if not has_base(day):                                                           # 20.12.2026: без него сутрешните записи биха останали в книгите до новите
+        why = "липсва състоянието на книгите отпреди сутрешния бриф"
+        print(f"::warning::[recompute] {why} — сутрешният бриф остава")
+        _output(done=0, why=why)
+        return 0
     print(f"[recompute] дневният бар за {_dm(n['expected'])} вече го има — пълно преизчисляване")
     if run_fn is None:
         from src import main as _m
@@ -271,6 +336,12 @@ def main(now_utc=None, run_fn=None, probe_fn=None) -> int:
         steps.KEEP.clear()
     if not (out or {}).get("recomputed"):
         print("::error::[recompute] преизчисляването не завърши")
+        return 1
+    from src import watchlist_expiry
+    bad = stray_records(books_now(), out, watchlist_expiry.LAST_EXPIRED) if config.ENABLE_BACKTEST else []
+    if bad:                                                                         # 20.12.2026: workflow-ът връща data/ и docs/ — по-добре целият сутрешен бриф, отколкото смесени книги
+        print(f"::error::[recompute] в книгите има записи, които не са от преизчисления бриф: {'; '.join(bad)}")
+        _output(done=0, why="в книгите останаха записи по стария бар")
         return 1
     print(f"[recompute] {out['recomputed']['text']}")
     _output(done=1)

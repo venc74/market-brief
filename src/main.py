@@ -540,7 +540,7 @@ def run(recompute: dict | None = None) -> dict:
         if assembled_bars:
             bar_freshness.LAST_DIAG["assembled"] = assembled_bars                 # банерът и brief["bar_freshness"] го казват
     if not recompute:                                                                 # 19.12.2026 (пакет 19.12, Б3): застояло утро → състоянието преди записите, за 15:05
-        (_rc.save_base(today) if _bf_m.get("ok") is False and config.ENABLE_RECOMPUTE else _rc.drop_base())
+        _rc.begin_morning(today, _bf_m.get("ok") is False)
     if missed_sessions:
         print(f"      Пропуснати сесии (предишният бриф нямаше бара): {missed_sessions}")
 

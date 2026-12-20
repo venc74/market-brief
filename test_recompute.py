@@ -88,7 +88,7 @@ calls = []
 def fresh():
     out.write_text("", encoding="utf-8"); calls.clear()
     (D / f"{DAY}.json").write_text(json.dumps(AM, ensure_ascii=False), encoding="utf-8")
-    (D / "backtest_tracker.json").write_text("{}", encoding="utf-8")
+    (D / "backtest_tracker.json").write_text("{}", encoding="utf-8"); rc.save_base(DAY)
 
 
 def fake_run(recompute):
@@ -106,6 +106,8 @@ fresh(); r, log = quiet(rc.main, NOW, fake_run, lambda d: 1 / 0)
 assert r == 0 and not calls and "ZeroDivisionError" in out.read_text(encoding="utf-8")
 fresh(); r, log = quiet(rc.main, dt.datetime(2026, 12, 16, 15, 5, tzinfo=dt.timezone.utc), fake_run, lambda d: {"ok": True})
 assert r == 0 and not calls                                                                  # 10:05 Ню Йорк — второто пускане
+fresh(); rc.drop_base(); r, log = quiet(rc.main, NOW, fake_run, lambda d: {"ok": True})        # 20.12.2026: без състоянието преди утрото — не тръгва от сутрешните книги
+assert r == 0 and not calls and "why=липсва състоянието на книгите отпреди сутрешния бриф" in out.read_text(encoding="utf-8") and (D / f"{DAY}.json").exists()
 fresh(); (D / f"{DAY}.json").write_text(json.dumps(PM), encoding="utf-8")
 assert quiet(rc.main, NOW, fake_run, lambda d: {"ok": True})[0] == 0 and not calls           # обикновен ден
 fresh(); assert quiet(rc.main, NOW, lambda recompute: {}, lambda d: {"ok": True})[0] == 1    # не завърши → 1, workflow-ът връща data/ и docs/
@@ -143,5 +145,77 @@ blk = y[y.index("- name: Recompute"):y.index("- name: Restore after")]
 assert "ANTHROPIC" not in blk and "GMAIL" not in blk and "SMTP" not in blk                   # без AI и без имейл
 assert '[ "$RECOMPUTED" = "1" ]' in y
 print("  ✓ стъпката е преди карето, до 14 мин.; провал → data/ и docs/ се връщат")
+
+print("── 9. книгите на 16.12: само преизчисленият бриф (РЕАЛНО: картите и записите) ──")
+B9 = json.loads((ROOT / "tests" / "fixtures" / "recompute_books_2026-12-16.json").read_text(encoding="utf-8"))
+m9, p9, before = B9["morning"], B9["after"], B9["book_before"]
+assert pathlib.Path(backtest._TRACKER_PATH).parent == D
+backtest.SPINOFF_WINDOWS.clear()
+for f in D.glob("20??-??-??.json"):
+    f.unlink()
+
+
+def ingest(b):
+    """Записът на деня — истинският код (без резолюцията, тя иска цени)."""
+    tr = backtest._load_tracker()
+    backtest._ingest_new_positions(tr, b["action"], b["date"], b["watchlist"], b["thermometer"]["regime"], [], [], b["glb_wish_high"])
+    backtest._save_tracker(tr)
+
+
+def day_recs():
+    return {k: r for k, r in backtest._load_tracker().items() if r["entry_date"] == DAY}
+
+
+def book(recs):
+    (D / "backtest_tracker.json").write_text(json.dumps(recs, ensure_ascii=False), encoding="utf-8"); rc.drop_base()
+
+
+# 9а. както беше: петте карти имаха отворени записи → утрото не добавя; след 15:05 — само LSCC
+book(before); quiet(rc.begin_morning, DAY, True); quiet(ingest, m9)
+assert [k for k in day_recs() if "buystop" in k] == []
+assert rc.restore_base(DAY) is True and backtest._load_tracker() == before
+quiet(ingest, p9)
+assert list(day_recs()) == ["LSCC_2026-12-16_gwh"] == [k for k in B9["book_after"] if k not in before] and rc.stray_records(backtest._load_tracker(), p9) == [] and backtest.duplicate_signals() == []
+assert sum(r["ticker"] == "YUM" for r in backtest._load_tracker().values()) == 1
+print("  ✓ 16.12: един YUM, нов само LSCC; нито един сутрешен запис")
+
+# 9б. ако петте карти бяха нови (същите реални карти, книга без старите им записи): сутринта влизат пет, след 15:05 остават трите от новия бриф — с неговите числа
+clean = {k: r for k, r in before.items() if r["ticker"] not in {c["ticker"] for c in m9["watchlist"]}}
+book(clean); quiet(rc.begin_morning, DAY, True); quiet(ingest, m9)
+am5 = {r["ticker"]: r["stop_loss"] for r in day_recs().values() if r.get("category") == "buystop"}
+assert set(am5) == {"WELL", "WMG", "USFD", "NDAQ", "EXPD"} and am5["USFD"] == 106.56, am5
+old_way = json.loads((D / "backtest_tracker.json").read_text(encoding="utf-8"))                          # до 20.12 при липсващо състояние: новият запис върху сутрешните книги
+(D / "backtest_tracker.json").write_text(json.dumps(old_way), encoding="utf-8"); base9 = (D / rc.BASE_NAME).read_text(encoding="utf-8"); quiet(ingest, p9)
+bad = rc.stray_records(backtest._load_tracker(), p9)
+assert bad[:3] == ["EXPD (Buy-stop): няма карта в преизчисления бриф", "NDAQ (Buy-stop): няма карта в преизчисления бриф", "USFD (Buy-stop): стоп 106.56 ≠ 106.61 на картата"], bad
+assert rc.stray_records(backtest._load_tracker(), p9, expired=["EXPD"])[0].startswith("NDAQ")            # картата с изтекъл срок се записва, без да се показва
+(D / "backtest_tracker.json").write_text(json.dumps(old_way), encoding="utf-8"); (D / rc.BASE_NAME).write_text(base9, encoding="utf-8")
+assert rc.restore_base(DAY) and backtest._load_tracker() == clean
+quiet(ingest, p9)
+pm3 = {r["ticker"]: r["stop_loss"] for r in day_recs().values() if r.get("category") == "buystop"}
+assert pm3 == {"WELL": 237.57, "WMG": 31.45, "USFD": 106.61} and rc.stray_records(backtest._load_tracker(), p9) == [] and backtest.duplicate_signals() == [], pm3
+print("  ✓ пет сутрешни записа → три от 15:05, USFD със стоп 106.61 (не 106.56); смесените книги се хващат")
+
+# 9в. второ сутрешно пускане: пак от състоянието преди първото — и застояло, и пресно
+for second_stale in (True, False):
+    book(clean); quiet(rc.begin_morning, DAY, True); quiet(ingest, m9); quiet(rc.begin_morning, DAY, second_stale)
+    assert backtest._load_tracker() == clean and rc.has_base(DAY) is second_stale
+quiet(rc.begin_morning, "2026-12-17", False); assert not (D / rc.BASE_NAME).exists()
+print("  ✓ второто пускане не записва вече пипнатите книги като „преди утрото“")
+
+# 9г. смесени книги след преизчисляването → стъпката пропада, workflow-ът връща сутрешната версия
+os.environ["GITHUB_OUTPUT"] = str(out); fresh()
+
+
+def bad_run(recompute):
+    book(clean); quiet(ingest, m9)
+    return {**p9, "recomputed": {"at": "15:05", "text": "x"}}
+
+
+thermo_pc = thermometer.market_put_call
+r, log = quiet(rc.main, NOW, bad_run, lambda d: {"ok": True})
+assert r == 1 and "USFD (Buy-stop): стоп 106.56 ≠ 106.61" in log and "done=1" not in out.read_text(encoding="utf-8"), log
+thermometer.market_put_call = thermo_pc; os.environ.pop("GITHUB_OUTPUT"); steps.KEEP.clear()
+print("  ✓ смесени книги → провал на стъпката, нищо не се качва")
 
 print("\n✅ test_recompute: всичко мина")
