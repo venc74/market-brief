@@ -774,7 +774,7 @@ def _robotics_email(brief: dict) -> str:
     body = "".join(ln(_e(m)) for m in c["moves"])
     body += "".join(ln(f'„{_e(s["headline"])}“ <span style="color:#6b7280">({_e(s.get("source") or "")} · {s["n_publishers"]} издателя)</span>') for s in c["stories"])
     if c["new"]:
-        body += ln("Ново име в темата: " + "; ".join(_e(x["name"] + (f" ({x['ticker']})" if x.get("ticker") else "")) for x in c["new"]))
+        body += ln("Ново име в темата: " + "; ".join(_e(f"{x['name']} ({x.get('ticker') or 'без тикър'})") for x in c["new"]))
     if c["hits"]:
         body += ln("В скенерите: " + "; ".join(_e(f"{h['ticker']} · {h['name']} — {h['where']}") for h in c["hits"]))
     if c["notes"]:
