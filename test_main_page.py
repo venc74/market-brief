@@ -77,13 +77,27 @@ print("  ✓ етикет, заглавие без „- Reuters“, „4 изд.
 
 print("── 5. карето в 15:05 ──")
 ev = [(e["ticker"], e["text"]) for e in build(day("2026-12-16"))["preopen"]["events"]]
-assert ev[0] == ("WTS", "под стопа $347.00 — премаркет $343.94 · книга buy-stop") and ("AVGO", "+3.6% — премаркет $362.54 · 2.8% от S&P 500") in ev
-assert ("ANT", "+3.4% — премаркет $133.61 · наблюдаван") in ev and len({t for t, _ in ev}) == len(ev)     # едно име — един ред
+assert ev == [("ANT", "+3.4% — премаркет $133.61 · наблюдаван"), ("AVGO", "+3.6% — премаркет $362.54 · 2.8% от S&P 500")], ev
+assert [(x["ticker"], x["what"]) for x in P["2026-12-16"]["levels"]] == [("WTS", "книга buy-stop"), ("GILD", "книга GLB по Уиш"), ("YUM", "книга GLB по Уиш")]     # РЕАЛНО: книгите — само в одита
+with contextlib.redirect_stdout(io.StringIO()):
+    main(day("2026-12-16"))
+au = flat((config.DOCS_DIR / "audit.html").read_text(encoding="utf-8"))
 bx = T["2026-12-16"][T["2026-12-16"].index("Преди отварянето ("):T["2026-12-16"].index("Пазарен термометър")]
+assert not any(x in bx for x in ("WTS", "GILD", "YUM", "книга", "под линията", "под стопа")), bx
+assert all(x in au for x in ("под стопа $347.00", "под линията $157.29", "под линията $170.14", "книга GLB по Уиш"))
+assert [(e["ticker"], e["text"]) for e in mp.events(P["2026-11-23"])][0] == ("WMG", "над нивото $33.17 — премаркет $33.26 · Чака пробив")     # РЕАЛНО: картата — да, „книга buy-stop“ до нея — не
+pt = lambda px, prev: {"pm_price": px, "prev_close": prev, "session": "2026-12-15", "pm_last_ny": "09:00", "pm_volume": None}              # СИНТЕТИЧНО: днешните карти
+cards = preopen.today_cards({"action": [{"ticker": "AAA", "plan": {"stop_loss": 98.5}}], "glb_candidates": [{"ticker": "DDD"}, {"ticker": "AAA"}]}, [{"ticker": "BBB"}], [{"ticker": "CCC"}])
+assert {t: (c["what"], c["stop"]) for t, c in cards.items()} == {"AAA": ("купува се днес", 98.5), "BBB": ("Чака пробив", None), "CCC": ("Kullamägi", None), "DDD": ("GLB", None)}
+cg = preopen.card_gaps({"AAA": pt(98.0, 100.0), "BBB": pt(104.0, 100.0), "CCC": pt(101.0, 100.0), "DDD": pt(90.0, 100.0), "ZZZ": pt(50.0, 100.0)}, cards, skip={"DDD"})
+assert [(e["ticker"], e["text"], e["bad"]) for e in mp.events({"cards": cg, "held": [{"ticker": "ZZZ", "gap_pct": -50.0, "pm_price": 50.0}]})] == [
+    ("AAA", "под стопа $98.50 (−2.0%) — премаркет $98.00 · купува се днес", True), ("BBB", "+4.0% — премаркет $104.00 · Чака пробив", False)], cg      # ZZZ — само в книга; CCC — под ±3%; DDD — наблюдаван
+only = {"date": "2026-11-19", "gaps": [], "watch": [], "levels": [{"ticker": "COST", "what": "книга GLB по Уиш", "kind": "под линията", "level": 1.0, "pm_price": 0.9}], "held": [{"ticker": "ZZZ"}]}
+assert not preopen.has_news(only) and preopen.has_news({**only, "cards": cg}) and preopen.email_subject({**only, "cards": cg}) == "Преди отварянето · 19.11 — 2 карти" and preopen.email_subject(only) == "Преди отварянето · 19.11"
 assert not any(x in bx for x in ("Премаркет за", "Без премаркет", "M&A", "Фючърси", "Нищо за отбелязване", "Второ теглене", "Ню Йорк")), bx
 assert "Данни днес" in bx and "15:15" in bx                                                               # часът — Берлин
 q = copy.deepcopy(P["2026-12-18"])                                                                        # СИНТЕТИЧНО: тихо каре без събития и данни
-for k in ("levels", "watch", "held", "gaps", "ep_morning"):
+for k in ("levels", "watch", "held", "cards", "gaps", "ep_morning"):
     q[k] = []
 q["market"] = {**(q.get("market") or {}), "mega": []}; q["econ_today"] = {"released": [], "upcoming": []}
 t = flat(main({**day("2026-12-18", False), "preopen": q}))
@@ -99,7 +113,7 @@ late = build(day("2026-12-16"))["late"]
 assert len(late["by"]["ANT"]) == 2 and all(" - Reuters" not in x["title"] for x in late["by"]["ANT"])
 w = T["2026-12-16"][T["2026-12-16"].index("Наблюдавани тикъри"):T["2026-12-16"].index("Секторна карта")]
 assert "след 15:05" in w and late["by"]["ANT"][0]["title"] in w
-print("  ✓ събития и данни; тихо → само заглавието; новите заглавия — под ANT в „Наблюдавани“ с „след 15:05“")
+print("  ✓ събития (наблюдавани, днешни карти, големите имена; книгите — само в одита) и данни; тихо → само заглавието; новите заглавия — под ANT в „Наблюдавани“ с „след 15:05“")
 
 print("── 6. термометърът ──")
 h = H["2026-12-18"][H["2026-12-18"].index("<body"):]; s = h[h.index("Пазарен термометър"):]; s = s[:s.index("Значими новини")]
@@ -179,7 +193,7 @@ print("── 10. имейлите — от главната ──")
 with contextlib.redirect_stdout(io.StringIO()):
     am, pm = flat(render.render_email(day("2026-12-01", False))), flat(preopen.email_html(P["2026-12-16"]))
 assert "OMC · Omnicom Group" in am and "купува се днес" in am and "SPY под 50DMA ✗" in am and "Запас" not in am and "Track Record" not in am and "одит" in am
-assert "WTS" in pm and "под стопа $347.00" in pm and "Премаркет за" not in pm and "Без премаркет" not in pm
+assert "ANT" in pm and "AVGO" in pm and not any(x in pm for x in ("WTS", "GILD", "под линията", "книга")) and "Премаркет за" not in pm and "Без премаркет" not in pm
 for d in B:                                                                                               # имейлът казва същите карти като страницата
     with contextlib.redirect_stdout(io.StringIO()):
         e = flat(render.render_email(day(d, False)))

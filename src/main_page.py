@@ -182,25 +182,32 @@ def themes(brief: dict) -> dict | None:
 
 # ── 5. Карето в 15:05 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
+def card_levels(p: dict) -> list[dict]:
+    """20.12.2026 (решение на Венци): пресечените нива само на днешните карти („Чака пробив“, Kullamägi); стоповете, линиите и чакащите на книгите са измерване — само в одита. Чиста функция."""
+    return [x for x in p.get("levels") or [] if not str(x.get("what") or "").startswith("книга")]
+
+
 def events(p: dict, regime: dict | None = None) -> list[dict]:
     """
-    Събитията на карето: смяна на режима; пресечен стоп / линия / ниво на вход при картите и книгите; гап ≥ ±3% при наблюдаваните, картите и книгите; гап ≥ ±3% при
-    имената с тегло > 2% в S&P 500. → [{"ticker", "text", "bad"}]; едно име — един ред, в този ред. Чиста функция.
+    Събитията на карето: смяна на режима; ниво на вход при днешните карти; гап ≥ ±3% при наблюдаваните, при днешните карти (и картата „купува се днес“ под стопа си) и при имената с тегло
+    > 2% в S&P 500. Книгите — само в одита (card_levels). → [{"ticker", "text", "bad"}]; едно име — един ред, в този ред. Чиста функция.
     """
     out, seen = [], set()
     if regime:
         out.append({"ticker": "", "text": f"Режимът е сменен: {regime['from']} → {regime['to']}", "bad": regime["to"] != "Offensive"})
-    by: dict = {}
-    for x in p.get("levels") or []:
-        by.setdefault((x["ticker"], x["kind"], x["level"], x["pm_price"]), []).append(x["what"])
-    for (t, kind, level, price), what in by.items():
-        out.append({"ticker": t, "text": f"{kind} ${level:.2f} — премаркет ${price:.2f} · {', '.join(what)}", "bad": kind.startswith("под")})
-        seen.add(t)
-    for rows, what in ((p.get("watch"), "наблюдаван"), (p.get("held"), "карта / книга")):
-        for x in rows or []:
-            if x["ticker"] not in seen:
-                out.append({"ticker": x["ticker"], "text": f"{pct(x['gap_pct'])} — премаркет ${x['pm_price']:.2f} · {what}", "bad": x["gap_pct"] < 0})
-                seen.add(x["ticker"])
+    for x in card_levels(p):
+        if x["ticker"] not in seen:
+            out.append({"ticker": x["ticker"], "text": f"{x['kind']} ${x['level']:.2f} — премаркет ${x['pm_price']:.2f} · {x['what']}", "bad": x["kind"].startswith("под")})
+            seen.add(x["ticker"])
+    for x in p.get("watch") or []:
+        if x["ticker"] not in seen:
+            out.append({"ticker": x["ticker"], "text": f"{pct(x['gap_pct'])} — премаркет ${x['pm_price']:.2f} · наблюдаван", "bad": x["gap_pct"] < 0})
+            seen.add(x["ticker"])
+    for x in p.get("cards") or []:
+        if x["ticker"] not in seen:
+            head = f"под стопа ${x['stop']:.2f} ({pct(x['gap_pct'])})" if x.get("below_stop") else pct(x["gap_pct"])
+            out.append({"ticker": x["ticker"], "text": f"{head} — премаркет ${x['pm_price']:.2f} · {x['what']}", "bad": bool(x.get("below_stop")) or x["gap_pct"] < 0})
+            seen.add(x["ticker"])
     for x in (p.get("market") or {}).get("mega") or []:
         if x["ticker"] not in seen:
             out.append({"ticker": x["ticker"], "text": f"{pct(x['gap_pct'])} — премаркет ${x['pm_price']:.2f} · {x['weight']:.1f}% от S&P 500", "bad": x["gap_pct"] < 0})

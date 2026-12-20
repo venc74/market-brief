@@ -357,6 +357,30 @@ def watch_closes(brief: dict | None) -> dict:
     return out
 
 
+def today_cards(brief: dict, waiting: list[dict], qm_cards: list[dict]) -> dict:
+    """20.12.2026 (пакет 20.12): картите на днешния бриф → {тикър: {"what", "stop"}} — „купува се днес“ (със стопа), „Чака пробив“, Kullamägi, GLB. Без радара и без книгите. Чиста функция."""
+    out: dict = {}
+    for rows, what in ((brief.get("action"), "купува се днес"), (waiting, "Чака пробив"), (qm_cards, "Kullamägi"), (brief.get("glb_candidates"), "GLB")):
+        for c in rows or []:
+            if c.get("ticker"):
+                out.setdefault(c["ticker"], {"what": what, "stop": (c.get("plan") or {}).get("stop_loss") if what == "купува се днес" else None})
+    return out
+
+
+def card_gaps(pts: dict, cards: dict, skip=()) -> list[dict]:
+    """20.12.2026 (пакет 20.12): за карето на главната — днешните карти с гап ≥ ±PREOPEN_WATCH_GAP_PCT или „купува се днес“ под стопа си. → редовете на watch_gaps + what / stop / below_stop. Чиста функция."""
+    names = [t for t in cards if t not in skip]
+    rows = {x["ticker"]: x for x in watch_gaps(pts, names)}
+    out = []
+    for t in names:
+        p, st = pts.get(t), cards[t].get("stop")
+        low = bool(p and isinstance(st, (int, float)) and p["pm_price"] < st)
+        x = rows.get(t) or ({"ticker": t, "gap_pct": _pct(p["pm_price"], p["prev_close"]), "pm_price": round(p["pm_price"], 2)} if low and p.get("prev_close") else None)
+        if x:
+            out.append({**x, "what": cards[t]["what"], **({"stop": round(float(st), 2), "below_stop": True} if low else {})})
+    return out
+
+
 def watch_gaps(pts: dict, watched: list[str], closes: dict | None = None) -> list[dict]:
     """
     (в) Наблюдаваните с гап ≥ ±PREOPEN_WATCH_GAP_PCT в премаркета. Базата — официалното затваряне от сутрешния бриф (closes = watch_closes(brief)), когато е за същата сесия
@@ -1021,11 +1045,12 @@ def market_section(market_fn, weights_fn, now_utc, day: str, quote_fn=None) -> d
 
 def has_news(res: dict) -> bool:
     """
-    Повод за имейл: нещо, което карето показва на главната страница — пресечено ниво, гап при наблюдавани / карти / книги, гап ≥ +10% (EP), сутрешните EP кандидати
+    Повод за имейл: нещо, което карето показва на главната страница — ниво или гап при днешните карти, гап при наблюдавани, гап ≥ +10% (EP), сутрешните EP кандидати
     (10.11.2026), груповото движение (04.12.2026) или излезли данни. Новините и големите имена от S&P 500 сами — не (12.11 и 04.12.2026).
     20.12.2026 (пакет 20.12): данните са числата (econ_today), не заглавията — те са в одита; върху 32-те записани карета (04.11–18.12) поводът е същият без 13.11.
     """
-    return bool(any(res.get(k) for k in ("gaps", "levels", "watch", "held", "ep_morning")) or (res.get("econ_today") or {}).get("released")
+    from src import main_page
+    return bool(any(res.get(k) for k in ("gaps", "watch", "cards", "ep_morning")) or main_page.card_levels(res) or (res.get("econ_today") or {}).get("released")
                 or (res.get("group_moves") or {}).get("rows"))
 
 
@@ -1054,11 +1079,13 @@ def regime_change(brief: dict | None, day: str) -> dict | None:
 
 def email_subject(res: dict) -> str:
     """Темата: смяна на режима — „Режимът е сменен в 15:05: X → Y“; иначе броят гапове / нива / наблюдавани. Чиста функция."""
-    rc, day = res.get("regime_change"), res["date"]
+    from src import main_page
+    rc, day, lv = res.get("regime_change"), res["date"], main_page.card_levels(res)
     if rc:
         return f"Режимът е сменен в {rc['at']}: {rc['from']} → {rc['to']}"
-    return (f"Преди отварянето · {day[8:10]}.{day[5:7]} — " + ", ".join(x for x in (f"{len(res['gaps'])} гапа" if res["gaps"] else "",
-            f"{len(res['levels'])} нива" if res["levels"] else "", f"{len(res['watch'])} наблюдавани" if res["watch"] else "") if x))
+    parts = [x for x in (f"{len(res['gaps'])} гапа" if res["gaps"] else "", f"{len(lv)} нива" if lv else "", f"{len(res['cards'])} карти" if res.get("cards") else "",
+                         f"{len(res['watch'])} наблюдавани" if res["watch"] else "") if x]
+    return f"Преди отварянето · {day[8:10]}.{day[5:7]}" + (" — " + ", ".join(parts) if parts else "")
 
 
 def send_email(res: dict, prev: dict | None, now) -> dict:
@@ -1437,6 +1464,8 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
         # 20.12.2026 (пакет 20.12, т. 5): гап ≥ ±3% и при картите и книгите — когато не са пресекли ниво (тогава са в levels) и не са в наблюдаваните
         skip = {x["ticker"] for x in res["levels"]} | set(watched or []) | set(ex or ())
         res["held"] = watch_gaps(pts, [t for t in dict.fromkeys(extra) if t and t not in skip])
+        # 20.12.2026 (решение на Венци): главната и имейлът — само днешните карти, наблюдаваните и големите имена; книгите (levels „книга …“, held) — само в одита
+        res["cards"] = card_gaps(pts, today_cards(brief, waiting, qm_cards), skip=set(watched or []) | ex)
         res["volume_note"] = volume_note(res)
         # 27.11.2026 (уикенд пакет, т. 7): какво очаква календарът днес (сутрешният бриф, вкл. последните известни) — при празни заглавия редът казва какво липсва
         try:
