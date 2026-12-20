@@ -9,9 +9,13 @@
   • сравнява изхода (страница, имейл, книги, четци, сесии, сетъпи; веднъж — сесиите за 2024–2028 и ADR върху реалните барове от fixture-ите) и печата разликите.
   • (04.12.2026) и пускането в 15:05: за същите дни бот commit-ът „options record / pre-open: YYYY-MM-DD“ — сутрешният бриф + записаното каре → страницата и имейлът на карето
     (tools/replay_collect.py preopen); ключът в отчета — „ДАТА 15:05“. Тегленето в 15:05 е мрежа — входът е записаното каре (виж collect_preopen). --no-preopen — без тях.
+  • (20.12.2026) „сегашна ⊆ одит“: всеки ред текст от старата страница трябва да е и в новата (tools/page_text.py; render_dashboard връща одитната) — и сутрин, и в 15:05;
+    разлика в HTML-а (нов ред, стил) не е загубен текст, липсващ ред — е.
 Изходът: WORK/report.json и обобщение на екрана. Код 0 — без разлики; 1 — има разлики (всяка трябва да е обяснена).
 """
 import argparse, json, os, pathlib, shutil, subprocess, sys, tempfile, time
+
+import page_text
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 CODE = ("src", "templates", "config.py")
@@ -88,7 +92,12 @@ def main() -> int:
     t0 = time.time()
     days = bot_dates(args.base, args.days)
     print(f"[replay] {len(days)} брифа: {days[0][1]} … {days[-1][1]}; стар код = {args.base}, нов = работното дърво; папка {work}")
-    report = {"base": args.base, "days": [d for _, d in days], "diffs": {}}
+    report = {"base": args.base, "days": [d for _, d in days], "diffs": {}, "lost_text": {}}
+
+    def lost(key: str, a: dict, b: dict) -> str:
+        miss = page_text.missing(page_text.lines(a.get("html") or ""), page_text.lines(b.get("html") or ""))
+        report["lost_text"][key] = miss
+        return " · текстът на старата страница — целият" if not miss else f" · ЛИПСВАТ {len(miss)} реда от старата страница: «{miss[0][:100]}»"
     for side in ("old", "new"):
         code = work / side / "_code"
         if code.exists():
@@ -115,7 +124,7 @@ def main() -> int:
         b = json.loads((work / "new" / f"{d}.json").read_text(encoding="utf-8"))
         dd = diff(a, b)
         report["diffs"][d] = dd
-        print(f"[replay] {d}: {'= същото' if not dd else f'≠ {len(dd)} разлики'}")
+        print(f"[replay] {d}: {'= същото' if not dd else f'≠ {len(dd)} разлики'}" + lost(d, a, b))
     if not args.no_preopen:                                                          # 04.12.2026: пускането в 15:05 за същите дни
         want = {d for _, d in days}
         pre = [(h, d) for h, d in bot_dates(args.base, args.days * 3, "options record / pre-open: ") if d in want]
@@ -141,7 +150,7 @@ def main() -> int:
             b = json.loads((work / "new" / f"{d}_pre.json").read_text(encoding="utf-8"))
             dd = diff(a, b)
             report["diffs"][key] = dd
-            print(f"[replay] {key}: {'= същото' if not dd else f'≠ {len(dd)} разлики'}")
+            print(f"[replay] {key}: {'= същото' if not dd else f'≠ {len(dd)} разлики'}" + lost(key, a, b))
     for side in ("old", "new"):
         run([py, str(work / side / "_code" / "replay_collect.py"), "global", str(REPO / "tests" / "fixtures"), str(work / side / "global.json")], work / side / "_code")
     g = diff(json.loads((work / "old" / "global.json").read_text(encoding="utf-8")), json.loads((work / "new" / "global.json").read_text(encoding="utf-8")))
@@ -152,6 +161,7 @@ def main() -> int:
     for k, v in report["diffs"].items():
         for p, x, y in v[:5]:
             print(f"   {k} {p}: {str(x)[:140]!r} → {str(y)[:140]!r}")
+    print(f"[replay] „сегашна ⊆ одит“: {sum(not v for v in report['lost_text'].values())} от {len(report['lost_text'])} страници без загубен ред")
     print(f"[replay] общо разлики: {total} · {time.time() - t0:.0f}s · {work / 'report.json'}")
     return 0 if total == 0 else 1
 
