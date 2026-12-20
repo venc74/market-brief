@@ -46,7 +46,7 @@ assert n_cash >= 3 and txt.count("⚠ Cash — без нови входове �
 assert txt.count("⚠ Cash — без нови входове") >= n_cash + 3                                             # + плочките „Нови днес“ (CROX, GKOS, R)
 tiles = re.findall(r'<div class="nov-tile">.*?</div>\s*</div>', html, re.S)
 assert "Нови днес · CANSLIM · 1 CROX" in txt and all("Cash — без нови входове" in t for t in re.findall(r'<div class="nov-tile">(.*?)<div class="kv">', html, re.S))
-assert "Cash — без нови входове — картите са само за наблюдение, без размер." in em
+assert "Cash — без нови входове" in em                                                       # 20.12.2026: на реда на всяка карта
 print(f"  ✓ {n_lv} карти: {n_cash} — Cash, {n_earn} — отчет преди входа; плочките „Нови днес“ — с етикета; имейлът — ред при Kullamägi")
 
 print("── 2. Defensive: без блокиране, режимният фактор ×0.5 ──")

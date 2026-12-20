@@ -33,7 +33,7 @@ x = {"title": "Wholesale prices rose 0.3% in October, putting annual rate at 6.5
      "published": "2026-11-13T14:02Z", "time_ny": "09:02", "time_berlin": "15:02"}
 rows = [dict(x)]
 preopen.attach_expectations(rows, ECON, dt.date(2026, 11, 13))
-assert rows[0]["expectations"] == E and preopen.econ_line(rows[0]).endswith("— " + E)
+assert rows[0]["expectations"] == E and rows[0]["title"] == x["title"]
 rows2 = [dict(x)]
 with q():
     preopen.attach_expectations(rows2, boom, dt.date(2026, 11, 13))

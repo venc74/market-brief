@@ -72,7 +72,7 @@ for x, want in ((b, ("5,980 JPY +0.1% Токио, днес · обновено �
     f["watch"] = x["watch"]
     f["preopen"] = {"date": "2026-12-18", "time_ny": "09:05", "time_berlin": "15:05", "ok": True, "session": "2026-12-17", "gaps": [], "levels": [], "watch": [], "foreign_refresh": res if x is b else r2}
     render.render_dashboard(f, publish=False)
-    page = flat((config.DOCS_DIR / "index.html").read_text(encoding="utf-8"))
+    page = flat((config.DOCS_DIR / "audit.html").read_text(encoding="utf-8"))
     for w in want:
         assert w in page, w
 print("  ✓ редът и карето казват обновеното; при провал — причината")

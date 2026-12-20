@@ -123,9 +123,9 @@ with q():
 t = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", page)))
 assert "Махнат от Nasdaq: CRWD · CrowdStrike Holdings, Inc. — Nasdaq го показваше за 01.12 (до 24.11); по Yahoo отчетът вече е бил на 23.11" in t
 assert "ISM Manufacturing PMI — 10:00 Ню Йорк: консенсус 55.0 (предишно 55.5) (ForexFactory)" in t
-mail = _h.unescape(re.sub(r"<[^>]+>", " ", render._week_calendar_email(b["week_calendar"])))
-assert "Махнат от Nasdaq: CRWD" in mail and "(ForexFactory)" in mail
-print("  ✓ „Махнат от Nasdaq: CRWD …“ и редовете „(ForexFactory)“ — на страницата и в имейла")
+main = _h.unescape(re.sub(r"<[^>]+>", " ", (config.DOCS_DIR / "index.html").read_text(encoding="utf-8")))          # 20.12.2026: главната и имейлът — без източниците
+assert "ISM Manufacturing PMI" in main and "Махнат от Nasdaq" not in main and "ForexFactory" not in main
+print("  ✓ „Махнат от Nasdaq: CRWD …“ и редовете „(ForexFactory)“ — на одитната страница; на главната — само данните")
 print("── 7. 19.12.2026 (пакет 19.12, Б5): неизтегленият ден не е „нищо от следените“ ──")
 # РЕАЛНО: брифът от 18.12 — ReadTimeout за данните 18, 21–24.12 и отчетите 18–24.12; страницата показа 21.12 и 23.12 като „нищо от следените“, а „данни 18.12“ липсваше
 # в списъка (замени го ForexFactory). Редът от ForexFactory за 18.12 — от същия бриф.

@@ -56,7 +56,7 @@ print("── 4. страницата и имейлът: под разказа �
 b = copy.deepcopy(B19); b["thermometer"] = TH; b["ai_macro"] = {"macro_brief": new}
 with contextlib.redirect_stdout(io.StringIO()):
     page, mail = render.render_dashboard(b, publish=False), render.render_email(b)
-assert S in page and S in mail and page.index("<h2>Макро бриф</h2>") < page.index(S)
+assert S in page and S not in mail and page.index("<h2>Макро бриф</h2>") < page.index(S)
 assert "ниско самодоволство" not in page
 b["thermometer"] = {**TH, "indicators": [i for i in TH["indicators"] if not i["name"].startswith("Put/Call")]}
 with contextlib.redirect_stdout(io.StringIO()):

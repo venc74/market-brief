@@ -30,7 +30,7 @@ print("── 2. РЕАЛНО: карето в 15:05 на 11.11 — CRWV и NBIS
 G = {g["ticker"]: g for g in FX["preopen"]["gaps"]}
 assert round(G["CRWV"]["ret63_pct"]) == -55 and round(G["NBIS"]["ret63_pct"]) == -48 and G["CRWV"]["neglect"] and G["NBIS"]["neglect"]
 mail = preopen.email_html(FX["preopen"])
-assert f"{L} (3 мес. -55%)" in mail and f"{L} (3 мес. -48%)" in mail and "пренебрегнат (3 мес." not in mail
+assert f"{L} (3 мес. −55%)" in mail and f"{L} (3 мес. −48%)" in mail and "пренебрегнат (3 мес." not in mail
 bb = copy.deepcopy(B19); bb["preopen"] = FX["preopen"]
 with contextlib.redirect_stdout(io.StringIO()):
     page = render.render_dashboard(bb, publish=False)

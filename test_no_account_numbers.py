@@ -22,7 +22,7 @@ BANNED_NAMES = ("PORTFOLIO_SIZE", "RISK_PER_TRADE_PCT", "QM_RISK_FACTOR", "QM_MA
 print("── 1. код, конфигурация, workflow-и, README ──")
 assert not any(hasattr(config, n) for n in BANNED_NAMES), [n for n in BANNED_NAMES if hasattr(config, n)]
 scanned = []
-for pat in ("config.py", "src/*.py", "templates/*", ".github/workflows/*.yml", "README.md", "tools/*.py"):
+for pat in ("config.py", "src/*.py", "templates/*.*", "templates/main/*.j2", ".github/workflows/*.yml", "README.md", "tools/*.py"):
     for p in sorted(ROOT.glob(pat)):
         text = p.read_text(encoding="utf-8")
         scanned.append(p.name)
@@ -61,10 +61,13 @@ print()
 print("── 3. страницата и имейлът ──")
 page = render.render_dashboard(brief)
 mail = render.render_email(brief)
+main_html = (config.DOCS_DIR / "index.html").read_text(encoding="utf-8")                                         # 20.12.2026: и главната
 page_no_js = re.sub(r"<script\b.*?</script>", " ", page, flags=re.S)
 txt = " ".join(htmllib.unescape(re.sub(r"<[^>]+>", " ", page_no_js)).split())
 mtxt = " ".join(htmllib.unescape(re.sub(r"<[^>]+>", " ", mail)).split())
-for nm, t in (("страницата", txt), ("имейлът", mtxt)):
+ntxt = " ".join(htmllib.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<script\b.*?</script>", " ", main_html, flags=re.S))).split())
+assert 'id="mb-balance"' in main_html and not re.search(r'id="mb-balance"[^>]*\bvalue=', main_html) and not re.search(r'id="mb-(risk|cap)"[^>]*\bvalue="\d', main_html)
+for nm, t in (("страницата", txt), ("имейлът", mtxt), ("главната", ntxt)):
     for phrase in ("Брой акции", "брой акции", "Инвестиция", "акции при", "риск $", "риск ${"):
         assert phrase not in t, (nm, phrase)
     assert not re.search(r"\d+ акции\s*\(\$", t) and not re.search(r"\d[\d,]* акции\b", t), (nm, re.findall(r".{20}\d[\d,]* акции\b.{10}", t)[:3])
@@ -72,8 +75,8 @@ print("  ✓ страницата (без <script>) и имейлът: без '�
 assert 'id="mb-balance"' in page and not re.search(r'id="mb-balance"[^>]*\bvalue=', page) and not re.search(r'id="mb-(risk|cap)"[^>]*\bvalue="\d', page)
 assert "въведи баланса в настройките, за да видиш размера на позицията" in txt
 print("  ✓ полетата за баланс/риск/таван са празни в HTML-а (стойности се четат само от localStorage в браузъра)")
-assert "Вход ≈" in mtxt and "Stop $50.39" in mtxt and "акции" not in mtxt.split("CANSLIM · купува се днес")[1].split("Чака пробив ·")[0]
-print("  ✓ имейлът: само вход, стоп, стоп % и предупрежденията (EXEL: 'Вход ≈ $54.77 · Stop $50.39 (−8.0%)')")
+assert "вход ≈ $54.77 · стоп $50.39" in mtxt and "акции" not in mtxt.split("Нови сетъпи днес")[1].split("Отвори брифа")[0]
+print("  ✓ имейлът: само вход, стоп, стоп % и предупрежденията (EXEL: 'вход ≈ $54.77 · стоп $50.39 · цел …')")
 
 print()
 print("── 4. JavaScript: нищо не напуска устройството ──")

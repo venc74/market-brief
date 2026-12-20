@@ -46,14 +46,15 @@ print("  ✓ 2 от една индустрия — не; 3 — да; тикър
 print("── 3. сутрин и в 15:05: страницата и имейлите ──")
 day = {**PO, "sector_bounce": b}
 mail = preopen.email_html(day)
-assert T in mail and mail.index("EP — гапове") < mail.index(T) < mail.index("ABNB")
+S = "секторен отскок: " + T.split(" — ", 1)[1].split("; не е")[0]                                        # 20.12.2026: кратко — броят и индустрията
+assert S in mail and mail.index("EP — гапове") < mail.index(S) < mail.index("ABNB")
 bb = copy.deepcopy(B19); bb["preopen"] = day
 ep = dict(bb.get("qm_ep") or {}); ep.update(ok=True, sector_bounce=b, rows=[])
 bb["qm_ep"] = ep
 with contextlib.redirect_stdout(io.StringIO()):
     page, email = render.render_dashboard(bb, publish=False), render.render_email(bb)
 assert page.count(T) == 2 and page.index(T) < page.index('<section id="qm-ep">') < page.rindex(T)              # карето преди отварянето и секцията EP
-assert T in email
+assert T not in email                                                                            # без EP карти днес — без реда
 bb["preopen"] = {**PO}; ep2 = dict(ep); ep2.pop("sector_bounce"); bb["qm_ep"] = ep2                             # стар бриф — без полето
 with contextlib.redirect_stdout(io.StringIO()):
     assert "Секторен отскок" not in render.render_dashboard(bb, publish=False)

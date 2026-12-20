@@ -47,7 +47,7 @@ with q():
 box = page[page.index('<section class="preopen"'):page.index("</section>", page.index('<section class="preopen"'))]
 # 10.12.2026 (А7): и делът (история няма — tempdir)
 assert "Премаркет за 5 от 20 тикъра (универсът на скенерите 20) — 25%." in box and  "⚠ Частично: премаркет само за 5 от 20 тикъра — празното НЕ значи, че няма гапове." in box
-assert "Частично: премаркет само за 5 от 20 тикъра" in preopen.email_html(res)
+assert "⚠ непълен премаркет: 5 от 20 тикъра" in preopen.email_html(res)
 print("  ✓ карето: „Премаркет за 5 от 20“ и „Частично“; имейлът — също")
 
 print("── 3. main(): универсът не се зареди → банер, обновяването върви ──")
@@ -65,7 +65,8 @@ finally:
     screener.build_universe, preopen.fetch_5m, preopen.skip_reason, emailer.send_brief = orig
 saved = json.loads((config.DATA_DIR / "preopen" / "2026-11-03.json").read_text(encoding="utf-8"))
 assert saved["coverage"]["partial"] and "универсът не се зареди (TimeoutError)" in saved["coverage"]["reason"], saved["coverage"]
-page = (config.DOCS_DIR / "index.html").read_text(encoding="utf-8")
+page = (config.DOCS_DIR / "audit.html").read_text(encoding="utf-8")
+assert "премаркетът не се изтегли" in (config.DOCS_DIR / "index.html").read_text(encoding="utf-8")                      # 20.12.2026: на главната — кратко
 assert "универсът не се зареди (TimeoutError) — проверени са само картите, книгите и наблюдаваните" in page
 print("  ✓ data/preopen/<дата>.json и карето — „универсът не се зареди“; run-ът не пада")
 print("\n✅ test_preopen_coverage: всичко мина")

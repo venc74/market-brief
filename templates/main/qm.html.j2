@@ -1,0 +1,7 @@
+<section id="qm">
+  <h2>Пробиви по Kullamägi (Breakout)</h2>{{ mp_warn("qm") }}
+  {% call mp_how() %}Лидерите по ръст за 1, 3 и 6 месеца в стегната база: вход над нивото (най-високата цена на последните {{ qm_trigger_bars }} сесии) по opening range high, стоп — дъното на деня, най-много 1×ADR. Отделна стратегия, без Action; измерване, не
+    препоръка. Карта излиза само при нов тикър.{% endcall %}
+  {% if mp.scan.qm.market_gap %}<div class="mp-warn">⚠ {{ mp.scan.qm.market_gap }} — новите сигнали може да са пазарният ход</div>{% endif %}
+  {% if mp.scan.qm.tiles %}<div class="nov-grid">{% for t in mp.scan.qm.tiles %}{{ nov_tile(t, mp_flags(t.flags)) }}{% endfor %}</div>{% endif %}
+</section>

@@ -42,8 +42,8 @@ lines = ec.unconfirmed_lines(w17)
 assert lines == ["BHP · BHP Group Limited — Nasdaq сочи 22.12 без прогноза за EPS и без час; по Yahoo следващият отчет е на 15.02.2027"], lines
 ctx = render._week_calendar_ctx(w17)
 assert ctx["unconfirmed"] == lines
-em = render._week_calendar_email(w17)
-assert "Не е в календара: BHP · BHP Group Limited" in em
+from src import main_page                                                                             # 20.12.2026: редът е само в одитната страница
+assert "BHP" not in json.dumps(main_page.calendar({"date": "2026-12-17", "week_calendar": w17}), ensure_ascii=False)
 # Yahoo не се провери → остава с бележка; другите отчети (с прогноза) — без проверка
 w17b = copy.deepcopy(FX["2026-12-17"])
 calls = []

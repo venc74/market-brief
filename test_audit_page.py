@@ -1,0 +1,77 @@
+"""
+20.12.2026 (пакет 20.12): всяко пускане (07:30 и 15:05) записва ДВА файла от едно изчисление — docs/index.html (главната: само сигналът) и docs/audit.html (целият бриф).
+(а) „сегашна ⊆ одит“: целият текст на страницата отпреди разделянето е в одитната, ред по ред и в същия ред; (б) двата файла, архивът (ДАТА.html и ДАТА-audit.html) и връзките между
+тях; (в) главната пада → на нейно място е пълната страница, не стара; (г) workflow-ите качват и двата файла.
+
+РЕАЛНО: tests/fixtures/page_before_split_2026-11-23 / 12-01 / 12-16 / 12-18.json.gz — публикуваните брифове и каретата в 15:05 и текстът на docs/index.html по редове, рендериран с кода
+преди разделянето (commit 9f47fc4; бележката е във файловете). 23.11 — Cash, ден на пазарен гап и паднал подбор на новините; 01.12 — вход и нова карта; 16.12 — застоял бар и
+движение на група; 18.12 — неизтеглени дни в календара. СИНТЕТИЧНО: само провалът на главната и входовете на missing().
+Върху последните брифове от архива: python tools/replay_offline.py --base REF (редът „сегашна ⊆ одит“).
+Пускане: python test_audit_page.py
+"""
+import sys as _nsys, pathlib as _npl; _nsys.path.insert(0, str(_npl.Path(__file__).resolve().parent / "tests" / "_nonet")); import nonet_guard  # noqa: E402,F401 — без мрежа и без тайни и при „python test_x.py“
+import sys, io, copy, gzip, json, pathlib, tempfile, contextlib, datetime as dt
+ROOT = pathlib.Path(__file__).parent
+sys.path.insert(0, str(ROOT)); sys.path.insert(1, str(ROOT / "tools"))
+import config
+_tmp = tempfile.TemporaryDirectory(prefix="mb_audit_")
+config.DOCS_DIR, config.DATA_DIR = pathlib.Path(_tmp.name) / "docs", pathlib.Path(_tmp.name) / "data"
+config.DOCS_DIR.mkdir(); config.DATA_DIR.mkdir()
+import page_text
+from src import main_page, render
+
+DAYS = ("2026-11-23", "2026-12-01", "2026-12-16", "2026-12-18")
+FX = {d: json.loads(gzip.decompress((ROOT / "tests" / "fixtures" / f"page_before_split_{d}.json.gz").read_bytes())) for d in DAYS}
+render.premarket_note = lambda *a, **k: ""                                                               # „US pre-market тече“ е според часа на пускане
+doc = lambda name: (config.DOCS_DIR / name).read_text(encoding="utf-8")
+
+
+def page(d: str, box: bool, publish: bool = False) -> str:
+    b = copy.deepcopy(FX[d]["brief"])
+    if box:
+        b["preopen"] = copy.deepcopy(FX[d]["preopen"])
+    with contextlib.redirect_stdout(io.StringIO()):
+        return render.render_dashboard(b, publish=publish, as_of=dt.date.fromisoformat(d), generated=("07:43", "CET"))
+
+
+print("── 1. целият текст на сегашната страница е в одитната (РЕАЛНО: 4 дни × 07:30 и 15:05) ──")
+assert page_text.missing(["а", "б", "а"], ["а", "нов", "б", "а"]) == [] and page_text.missing(["а", "б", "а"], ["а", "б"]) == ["а"]      # СИНТЕТИЧНО: повторенията се броят
+assert page_text.missing(["а", "б"], ["б", "а"]) == ["б"]                                                # и редът се пази
+assert page_text.lines("<p>а <b>б</b></p><details><summary>в</summary><div>г</div></details><script>x</script>") == ["а б", "в", "г"]
+for d in DAYS:
+    for when, box in (("07:30", False), ("15:05", True)):
+        html = page(d, box)
+        assert html == doc("audit.html"), "render_dashboard връща одитната"
+        old, new, main = FX[d]["lines"][when], page_text.lines(html), page_text.lines(doc("index.html"))
+        miss = page_text.missing(old, new)
+        assert not miss, (d, when, len(miss), miss[:5])
+        assert len(new) - len(old) <= 4, (d, when, [x for x in new if x not in old][:8])                # одитната е сегашната + редът най-горе и вчерашният дневник на EP, не друга страница
+        assert len(main) < 0.65 * len(old), (d, when, len(main), len(old))
+        print(f"  ✓ {d} {when}: всичките {len(old)} реда са в одита; главната — {len(main)}")
+
+print("── 2. двата файла, архивът и връзките ──")
+html = page("2026-12-18", False, publish=True)
+idx, aud = doc("index.html"), doc("audit.html")
+assert page_text.lines(aud[aud.index("<body"):])[0].startswith("Одитна версия — пълни детайли") and 'href="index.html"' in aud and "Одитна версия" not in idx
+assert idx.count("audit.html") == 1 and idx.index('<a href="audit.html">одит</a>') > idx.index('id="history-frame"')       # най-долу, след архива
+am, aa = doc("archive/2026-12-18.html"), doc("archive/2026-12-18-audit.html")
+assert am == idx.replace('href="audit.html"', 'href="2026-12-18-audit.html"') and aa == aud.replace('href="index.html"', 'href="2026-12-18.html"')
+assert 'href="2026-12-18-audit.html">одит' in am and 'href="2026-12-18.html"' in aa
+assert sorted(p.name for p in (config.DOCS_DIR / "archive").iterdir()) == ["2026-12-18-audit.html", "2026-12-18.html"]
+print("  ✓ index.html ↔ audit.html; архивът — ДАТА.html ↔ ДАТА-audit.html; „одит“ е само най-долу")
+
+print("── 3. главната пада (СИНТЕТИЧНО) → index.html е пълната страница ──")
+real = main_page.for_template
+main_page.for_template = lambda b: 1 / 0
+try:
+    html = page("2026-12-18", False)
+finally:
+    main_page.for_template = real
+assert doc("index.html") == html == doc("audit.html")
+print("  ✓ не остава стара главна")
+
+print("── 4. workflow-ите качват и двата файла ──")
+am_yml, pm_yml = ((ROOT / ".github" / "workflows" / n).read_text(encoding="utf-8") for n in ("daily_brief.yml", "options_record.yml"))
+assert "git add docs/ data/" in am_yml and 'for f in data/preopen docs/index.html docs/audit.html; do git add "$f"' in pm_yml and "then git add data docs; fi" in pm_yml
+print("  ✓ 07:30 — docs/ цялата; 15:05 — index.html и audit.html; преизчисленият бриф — docs/ и data/")
+print("\n✅ test_audit_page: всичко мина")

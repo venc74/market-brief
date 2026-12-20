@@ -69,8 +69,8 @@ with q():
     flat = lambda h: re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", "", h)))
     page, mail = flat(render.render_dashboard(b, publish=False)), flat(render.render_email(b))
 row = "ROKU — сделка — цел на придобиване (Fox Corporation); в buy-stop книгата: отворена от 22.10 по $159.89, отчет 02.11"
-assert row in mail and "сделка — цел на придобиване (Fox Corporation); в buy-stop книгата: отворена от 22.10 по $159.89 · отчет 02.11" in page
-print("  ✓ без AI извикване; Action от модела не значи нищо → Watchlist (technical_gate), без план / нива; ред „На радара“: «" + row[:110] + "…» (страница и имейл)")
+assert "ROKU — сделка" not in mail and "сделка — цел на придобиване (Fox Corporation); в buy-stop книгата: отворена от 22.10 по $159.89 · отчет 02.11" in page
+print("  ✓ без AI извикване; Action от модела не значи нищо → Watchlist (technical_gate), без план / нива; ред „На радара“: «" + row[:110] + "…» (на страницата; 20.12.2026 — не в имейла)")
 
 print()
 print("── 3. проверката преди класификацията: EDGAR веднъж на run (subs) ──")

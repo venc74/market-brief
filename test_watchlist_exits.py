@@ -74,7 +74,8 @@ with contextlib.redirect_stdout(io.StringIO()):
 import re
 def txt(h, key):
     i = h.index(key); return " ".join(__import__("html").unescape(re.sub(r"<[^>]+>", "", h[i:i + 1400])).split())
-for name, h in (("страница", page), ("имейл", mail)):
+assert "Излязоха от" not in mail      # 20.12.2026 (пакет 20.12): подробностите са в одитната страница
+for name, h in (("страница", page),):
     t = txt(h, "Излязоха от предишния бриф (08.10):")
     assert "AMD: RS линия 95.2% от 52-седмичния максимум < 97% (в предишния бриф, 08.10: структурен стоп 19.1% > 10%)" in t and "VLO: база с дълбочина 37.4% (над 35%) (в предишния бриф, 08.10: структурен стоп" in t, (name, t[:300])
     print(f"  ✓ {name}: «{t[:230]}…»")

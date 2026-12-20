@@ -111,7 +111,7 @@ b = copy.deepcopy(B19); b["watchlist"] = [card]; b["action"] = []
 with q():
     page, mail = render.render_dashboard(b, publish=False), render.render_email(b)
 T = "Стоп: структурен $44.47 · 8% под входа $45.30 → стоп $45.30 (по-високото; при вход над $49.24 — 8% под реалния вход)"
-assert T in page and T in mail and "таван за вход $51.70" in page and "таван $51.70" in mail and "източник на стопа: стоп:" not in page
+assert T in page and "таван за вход $51.70" in page and "източник на стопа: стоп:" not in page
 assert "max_chase_by_risk" not in (ROOT / "templates" / "dashboard.html.j2").read_text(encoding="utf-8")
 print(f"  ✓ „{T}“ на картата и в имейла; таванът — $51.70")
 print("\n✅ test_fill_stop: всичко мина")

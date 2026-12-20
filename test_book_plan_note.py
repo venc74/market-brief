@@ -49,6 +49,6 @@ flat = lambda h: re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", h)
 with contextlib.redirect_stdout(io.StringIO()):
     page = flat(render.render_dashboard(copy.deepcopy(b), publish=False))
     mail = flat(render.render_email(copy.deepcopy(b)))
-assert WANT in page and WANT in mail
+assert WANT in page and WANT not in mail      # 20.12.2026 (пакет 20.12): подробностите са в одитната страница, не в имейла
 print("  ✓ редът е на картата (под 'Ако се задейства') и в имейла (под Buy-stop / Stop)")
 print("\n✅ test_book_plan_note: всичко мина")

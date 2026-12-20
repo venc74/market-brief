@@ -58,7 +58,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 assert res["quiet"]["text"] and "KLAR +1.6% ($14.99)" in res["quiet"]["text"] and "LLY" in res["quiet"]["others"], res.get("quiet")
 assert "MORN" not in res["quiet"]["others"] and "TYL" not in res["quiet"]["text"]
 mail = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", preopen.email_html(res))))
-assert "С премаркет цена, без събитие в карето" in mail and "KLAR +1.6%" in mail
+assert "без събитие в карето" not in mail and "KLAR" not in mail      # 20.12.2026 (пакет 20.12): подробностите са в одитната страница
 assert res["quiet"]["n"] and not preopen.has_news({**res, "gaps": [], "levels": [], "watch": [], "ep_morning": [], "econ": [], "group_moves": None})   # не е повод за имейл сам
 b = copy.deepcopy(json.loads((ROOT / "tests" / "fixtures" / "brief_2026-10-19.json").read_text(encoding="utf-8")))
 b["preopen"] = res

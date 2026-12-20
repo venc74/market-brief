@@ -110,8 +110,7 @@ for d, brief in REAL.items():
     assert evil.tags == benign.tags and evil.attrs == benign.attrs, d
     assert "<script>alert" not in evil_html and "<img src=x" not in evil_html
     assert 'Fed: <script>alert("x")</script>' in "".join(evil.text) and "MOVE <150" in "".join(evil.text)
-    assert "<br>" in render.render_email(brief)                       # собствените тагове на имейла са си там
-    assert "<br>" in evil_html
+    assert all("<b>" in x and "</table>" in x for x in (render.render_email(brief), evil_html))                       # собствените тагове на имейла са си там
 print("  ✓ имейл: заглавия, why, макро текст, причина на режима, компания, marker tag — escape-нати; собствената му структура е непокътната")
 
 # unicode/български текст не се променя от escape

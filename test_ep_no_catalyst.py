@@ -69,7 +69,7 @@ src = (ROOT / "src" / "preopen.py").read_text(encoding="utf-8")
 assert 'or (brief.get("names") or {}).get(t)' in src                                                          # 15:05 — и имената от сутрешния бриф
 res = {"date": "2026-12-03", "time_ny": "09:05", "time_berlin": "15:05", "ok": True, "session": "2026-12-02", "gaps": [{**g, "no_catalyst": preopen.no_catalyst(g)} for g in (LSCC, RMBS)]}   # СИНТЕТИЧНО: рамката на карето
 mail = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", preopen.email_html(res))))
-assert "LSCC (без ясен катализатор) +12.5%" in mail and "„Why Is Lattice (LSCC) Up 15% Since Last Earnings Report?“ — заглавието е общ преразказ на хода — не е катализатор" in mail
+assert "LSCC" in mail and "+12.5%" in mail and "без ясен катализатор" in mail and "Why Is Lattice" not in mail      # 20.12.2026: преразказът не излиза като новина
 br = copy.deepcopy(B19)
 br["preopen"] = res
 with contextlib.redirect_stdout(io.StringIO()):

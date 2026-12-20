@@ -447,9 +447,35 @@
   .lv-adj .lv-note { flex-basis: 100%; }
   .qm-lv-row td { border-top: 0; padding-top: 0; }
   @media (max-width: 760px) { .mb-settings input[type=number], .lv-adj input { font-size: 16px; } }   /* без автоматично увеличение на iOS */
+  /* 20.12.2026 (пакет 20.12): главната и одитната страница — двете са от този шаблон (main=True — главната; частите ѝ — templates/main/) */
+  .audit-line { max-width: 1100px; margin: 8px auto 0; padding: 4px 16px; font-size: 12.5px; color: var(--muted); }
+  .audit-line a, .audit-link a { color: var(--muted); }
+  .audit-link { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+  .mp-box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; box-sizing: border-box; width: calc(100% - 40px); max-width: 1040px; margin: 12px auto; }     /* на ширината на .wrap */
+  .mp-reason { font-size: 13px; line-height: 1.5; margin-top: 8px; }
+  .mp-box h2 { margin: 0 0 6px; }
+  .mp-row { font-size: 13.5px; margin: 5px 0; line-height: 1.45; }
+  .mp-row .mono { font-family: "IBM Plex Mono", monospace; }
+  .mp-sub { font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 600; margin: 10px 0 4px; }
+  .mp-warn { font-size: 12.5px; color: var(--yellow); margin: 4px 0; }
+  .mp-new { border: 1px solid var(--yellow); color: var(--yellow); border-radius: 4px; padding: 0 5px; font-size: 11px; white-space: nowrap; }
+  details.mp-how { margin: 6px 0; font-size: 12px; color: var(--muted); }
+  details.mp-how > summary { font-size: 12px; color: var(--muted); }
+  details.mp-how > div { margin: 4px 0; line-height: 1.5; }
+  details.t-exp { margin-top: 4px; } details.t-exp > summary { font-size: 11.5px; color: var(--muted); }
+  details.mp-card { margin: 2px 0 12px; } details.mp-card > summary { font-size: 12.5px; color: var(--muted); }
+  .mp-day { font-size: 13px; margin: 4px 0; padding: 4px 10px; border-left: 3px solid transparent; }
+  .mp-day ul { margin: 2px 0 4px; padding-left: 18px; }
+  .mp-day.today { background: rgba(234, 179, 8, .18); border-left-color: var(--yellow); border-radius: 4px; }
+  .mp-table { min-width: 0; width: 100%; } .mp-table td { vertical-align: top; }
 </style>
 </head>
 <body>
+{# 20.12.2026 (пакет 20.12): от едно изчисление — две страници. main=True → docs/index.html (само сигналът; данните — src/main_page.py, mp); иначе docs/audit.html = досегашната
+   страница дума по дума + редът най-горе (test_audit_page.py). Промяна на секция тук минава в одита; на главната — templates/main/ или клоновете {% if main %}. #}
+{% macro mp_warn(key) %}{% if main %}{% for w in mp.warn[key] %}<div class="mp-warn">⚠ {{ w }}</div>{% endfor %}{% endif %}{% endmacro %}
+{% macro mp_how() %}<details class="mp-how"><summary>какво измерва</summary><div>{{ caller() }}</div></details>{% endmacro %}
+{% if not main %}<div class="audit-line"><b>Одитна версия — пълни детайли</b> · <a href="index.html">главната</a></div>{% endif %}
 {# 16.11.2026 (пакет 16.11, т. 14): краткото име на компанията след тикъра — „R · Ryder“ (render.short_name: картата, иначе таблиците на Wikipedia) #}
 {% macro tn(t, company=None) %}{% set nm = tname(t, company) if tname is defined else "" %}{% if nm %}<span class="tk-name" style="font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:.85em;color:var(--muted)"> · {{ nm }}</span>{% endif %}{% endmacro %}
 
@@ -463,6 +489,7 @@
     </div>
     <div>
       <div class="regime-badge">{{ regime }}</div>
+{% if main %}{% include "main/head.html.j2" %}{% else %}
       {# FIX 2026-09-25: override-ът като ред НАД броенето, броенето — винаги.
          Дотук при override `regime_reason` подменяше броенето изцяло.
          Стари брифове без `counts` показват regime_reason както преди. #}
@@ -488,6 +515,7 @@
       {% else %}
         <div class="regime-reason">{{ regime_reason }}</div>
       {% endif %}
+{% endif %}
     </div>
   </div>
 </header>
@@ -495,6 +523,7 @@
 {% if closed_notice %}<div class="model-banner rejected">🛑 <strong>{{ closed_notice }}</strong></div>{% endif %}
 {% if calendar_note %}<div class="model-banner">📅 {{ calendar_note }}</div>{% endif %}
 {# 04.12.2026 (пакет 30.11–04.12, А1а): „Движение на деня“ — груповото движение по цените (src/group_moves.py), най-горе; под реда — заглавията от пазарния пул #}
+{% if main %}{% include "main/moves.html.j2" %}{% else %}
 {% if group_moves %}
 <section class="group-moves" style="border:1px solid var(--line);border-left:4px solid var(--{{ 'line' if group_moves.all_none else 'yellow' }});border-radius:8px;padding:10px 16px;margin:12px 0">
   {% for g in group_moves.rows %}{% if g.none %}<div class="small" style="font-size:12.5px;margin:4px 0;color:var(--muted)">{{ g.text }}</div>{% else %}<div style="font-weight:600;margin:4px 0">{{ g.text }}</div>
@@ -504,8 +533,10 @@
   <div class="small" style="font-size:11px;color:var(--muted);margin-top:4px">От кода, по цените: {{ group_moves.rules|join(" · ") }}</div>
 </section>
 {% endif %}
+{% endif %}
 {# 18.11.2026 (спешно, т. 2): „Нощта“ — от кода, без AI: отчетите след затварянето на предишната сесия (EPS, приходи, прогноза — дословно заглавие, движението след затварянето) и
    ES / NQ / 10Y / доларът; всеки ред с източника, липсва → „няма данни“ (src/overnight.py) #}
+{% if main %}{% include "main/overnight.html.j2" %}{% else %}
 {% if overnight %}
 <section class="overnight" style="border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0">
   <h2 style="margin-top:0">Нощта · отчетите след затварянето на {{ overnight.day }} и фючърсите</h2>
@@ -515,8 +546,10 @@
   <div class="small" style="font-size:11px;color:var(--muted);margin-top:4px">Източник: {{ overnight.source }}.</div>
 </section>
 {% endif %}
+{% endif %}
 
 {# 19.11.2026 (пакет 19.11, т. 2): „Топ теми“ — от кода (src/top_themes.py): до 3 теми, всяка с дословното заглавие, броя източници и часа #}
+{% if main %}{% include "main/themes.html.j2" %}{% else %}
 {% if top_themes %}
 <section class="themes" style="border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0">
   <h2 style="margin:0 0 6px">Топ теми{% if top_themes_at %} <span class="small" style="font-weight:400;color:var(--muted)">· обновени в {{ top_themes_at }} Берлин (с новите заглавия след сутрешния бриф)</span>{% endif %}</h2>
@@ -525,6 +558,7 @@
   {% if top_themes_more %}<div class="small" style="font-size:12px;margin:4px 0">Още теми: {% for t in top_themes_more %}<b>{{ t.key }}</b> <span style="color:var(--muted)">(„{{ t.headline }}“ · {{ t.n_publishers }} изд. · {{ t.n_headlines }} загл.{% if t.front %} · първа страница{% endif %})</span>{{ "; " if not loop.last else "" }}{% endfor %}</div>{% endif %}
   <div class="small" style="font-size:11px;color:var(--muted);margin-top:4px">От кода, без AI: заглавията от всички източници (и първата страница — FT World, Reuters World) за прозореца, групирани по общи имена; тема е група от ≥ {{ theme_min_pub }} издателя или ≥ {{ theme_min_n }} заглавия; съставно име („Bank of England“, „House of Lords“) е едно име, съкращението му (BoE) — същото. Заглавията ѝ влизат първи в подбора на новините.</div>
 </section>
+{% endif %}
 {% endif %}
 
 {# 19.12.2026 (пакет 19.12, Д6): темата „Роботика“ — от кода (src/robotics.py); разгърната само когато има нещо, иначе един ред #}
@@ -542,6 +576,7 @@
 {% else %}<div class="small robotics-line" style="font-size:12.5px;color:var(--{{ 'yellow' if robotics.warn else 'muted' }});margin:8px 0">{{ robotics.line }}</div>{% endif %}{% endif %}
 
 {# 03.11.2026 (т. 10): обновяването преди отварянето (src/preopen.py, 09:05 Ню Йорк) — карето стои до следващия сутрешен бриф; без AI — заглавията и 8-K са дословни #}
+{% if main %}{% include "main/preopen.html.j2" %}{% else %}
 {% if preopen %}
 <section class="preopen" style="border:1px solid var(--regime);border-radius:8px;padding:12px 16px;margin:12px 0">
   <h2 style="margin-top:0">Преди отварянето ({{ preopen.time_berlin }} Берлин / {{ preopen.time_ny }} Ню Йорк)</h2>
@@ -574,7 +609,7 @@
     <li><b class="mono">{{ x.tickers|join(", ") }}</b> „{{ x.title }}“ <span class="small" style="color:var(--muted)">— {{ x.source }}, {{ utc_hm(x.published) }}</span></li>{% endfor %}</ul>{% endif %}{% endif %}
   {% if preopen.late %}<div class="small" style="color:var(--red)">Обновяване преди отварянето днес няма: {{ (preopen.notes or [])|join("; ") }}. Празното каре НЕ значи „нищо за отбелязване“.</div>
   {% elif not preopen.ok %}<div class="small" style="color:var(--red)">Премаркетът не се изтегли днес{% if preopen.notes %} ({{ preopen.notes|join("; ") }}){% endif %}{% if preopen.coverage and preopen.coverage.reason %} ({{ preopen.coverage.reason }}){% endif %} — празното НЕ значи, че няма гапове.</div>
-  {% elif not (preopen.gaps or preopen.levels or preopen.watch or preopen.ep_morning or preopen.ep_morning_error or preopen.econ or preopen.econ_error or preopen.econ_expected or (preopen.econ_today and (preopen.econ_today.released or preopen.econ_today.upcoming or preopen.econ_today.fed_past))) %}<div class="small">Нищо за отбелязване{% if preopen.coverage and preopen.coverage.partial %} в проверената част{% endif %}: няма гап ≥ +{{ '%g'|format(preopen_gap) }}% в универса, нито ниво, пресечено в премаркета, нито наблюдаван с гап ≥ ±{{ '%g'|format(preopen_watch_gap) }}%.</div>
+  {% elif not (preopen.gaps or preopen.levels or preopen.watch or preopen.get("held") or preopen.ep_morning or preopen.ep_morning_error or preopen.econ or preopen.econ_error or preopen.econ_expected or (preopen.econ_today and (preopen.econ_today.released or preopen.econ_today.upcoming or preopen.econ_today.fed_past))) %}<div class="small">Нищо за отбелязване{% if preopen.coverage and preopen.coverage.partial %} в проверената част{% endif %}: няма гап ≥ +{{ '%g'|format(preopen_gap) }}% в универса, нито ниво, пресечено в премаркета, нито наблюдаван с гап ≥ ±{{ '%g'|format(preopen_watch_gap) }}%.</div>
   {% else %}
   {# 04.12.2026 (пакет 30.11–04.12, Б8): числата на излезлите (BLS; молбите — фактът от Nasdaq) и кои предстоят — 04.12: NFP −6K при консенсус 92K, а карето каза „заглавия няма“ #}
   {% set et = preopen.econ_today %}
@@ -620,11 +655,15 @@
   {% if preopen.levels %}<div class="cs-sub">Нивата в премаркета · {{ preopen.levels|length }}</div>
   <ul style="margin:4px 0 10px;padding-left:18px">{% for x in preopen.levels %}
     <li><b class="mono">{{ x.ticker }}</b>{{ tn(x.ticker) }} · {{ x.what }} — {{ x.kind }} ${{ "%.2f"|format(x.level) }} (премаркет ${{ "%.2f"|format(x.pm_price) }}, {{ "%+.1f"|format(x.pct) }}%)</li>{% endfor %}</ul>{% endif %}
+  {# 20.12.2026 (пакет 20.12, т. 5): картите и книгите с гап без пресичане на ниво — на главната са събитие #}
+  {% if preopen.get("held") %}<div class="cs-sub">Картите и книгите — гап ≥ ±{{ '%g'|format(preopen_watch_gap) }}% без пресичане на ниво · {{ preopen.held|length }}</div>
+  <ul style="margin:4px 0 10px;padding-left:18px">{% for x in preopen.held %}<li>{{ x.ticker }}{{ tn(x.ticker) }} {{ "%+.1f"|format(x.gap_pct) }}% — премаркет ${{ "%.2f"|format(x.pm_price) }} (затваряне ${{ "%.2f"|format(x.prev_close) }})</li>{% endfor %}</ul>{% endif %}
   {% if preopen.watch %}<div class="cs-sub">Наблюдаваните — гап ≥ ±{{ '%g'|format(preopen_watch_gap) }}% · {{ preopen.watch|length }}</div>
   <ul style="margin:4px 0 10px;padding-left:18px">{% for x in preopen.watch %}
     <li><b class="mono">{{ x.ticker }}</b> {{ "%+.1f"|format(x.gap_pct) }}% (${{ "%.2f"|format(x.pm_price) }}; затваряне ${{ "%.2f"|format(x.prev_close) }}{% if x.close_src == "5m" %} <span class="small" style="color:var(--muted)">— последният 5-мин. бар, няма го в сутрешния бриф</span>{% endif %})</li>{% endfor %}</ul>{% endif %}
   {% endif %}
 </section>
+{% endif %}
 {% endif %}
 
 {# 07.10.2026: настройки за оразмеряване — само в localStorage на устройството на читателя; в брифа няма размер на сметка и брой акции #}
@@ -642,6 +681,7 @@
 
 <div class="wrap">
 
+{% if main %}{{ mp_warn("top") }}{% else %}
 {% if model_info and model_info.banner %}
 <div class="model-banner">⚠ AI моделът се смени от <strong>{{ model_info.banner.from }}</strong>
   на <strong>{{ model_info.banner.to }}</strong> — следващите дни следим за промени
@@ -670,13 +710,17 @@
   отхвърлен при проверката и брифът е генериран с <strong>{{ model_info.model }}</strong>.
   Причина: {{ model_info.rejected_reason }}</div>
 {% endif %}
+{% endif %}
 
 <section>
   <h2>Пазарен термометър</h2>
+  {% if main %}{{ mp_warn("thermo") }}{% call mp_how() %}Режимът е едно правило за всички скенери: Offensive — само при SPY над растяща 50DMA, без override (VIX, MOVE, скок на IEI/HYG с кредитен натиск) и без червени
+    distribution days, {{ regime_confirm_days }} поредни дни; иначе — Defensive, веднага; три червени уреда — Cash. Информативните плочки не влизат в режима.{% endcall %}{% endif %}
   {% macro t_card(ind) %}
     <div class="t-card {{ ind.status }}{% if ind.get('informational') %} info{% endif %}"{% if ind.get('methodology_note') %} title="{{ ind.methodology_note }}"{% endif %}>
       <div class="t-name">{{ ind.name }}</div>
-      <div class="t-val">{{ ind.value if ind.value is not none else "—" }}</div>
+      <div class="t-val">{% if main %}{{ mp_tile_value(ind) }}{% else %}{{ ind.value if ind.value is not none else "—" }}{% endif %}</div>
+      {% if main %}{% if ind.get('as_of_note') and ind.as_of_note.stale %}<div class="t-label" style="color:var(--yellow)">⚠ от {{ ind.as_of[8:10] }}.{{ ind.as_of[5:7] }}</div>{% endif %}<details class="t-exp"><summary>обяснение</summary>{% endif %}
       <div class="t-label">{{ ind.label }}</div>
       {# 12.11.2026 (т. 3): ден без търговия на облигации (SIFMA) при отворена борса — стойността е от предишен ден (thermometer.bond_closed_note) #}
       {% if ind.get('bond_closed') %}<div class="t-label" style="color:var(--yellow)">⚠ {{ ind.bond_closed.text }}</div>{% endif %}
@@ -685,12 +729,13 @@
       {# 16.11.2026 (пакет 16.11, т. 10): кога излиза следващата SOFR (на следващия работен ден в 08:00 Ню Йорк) #}
       {% if ind.get('sofr_calendar') %}<div class="t-label">{{ ind.sofr_calendar }}</div>{% endif %}
       {% if ind.get('sofr_note') %}<div class="t-label" style="color:var(--muted)">{{ ind.sofr_note }}</div>{% endif %}
+      {% if main %}</details>{% endif %}
     </div>
   {% endmacro %}
   <div class="thermo">
     {# 29.10.2026 (разходката, т. 2): горе — само уредите, които решават (броените + Distribution Days); информативните — в отделния блок по-долу #}
     {% for ind in thermometer.indicators if not ind.get('hide') and not ind.get('informational') %}{{ t_card(ind) }}{% endfor %}
-    {% if not distribution_days and distribution_days_status and distribution_days_status.status == "failed" %}
+    {% if not main and not distribution_days and distribution_days_status and distribution_days_status.status == "failed" %}
     {# 16.10.2026 (В8): тегленето не успя — картата не изчезва, казва го #}
     <div class="t-card yellow"><div class="t-name">Distribution Days <span style="opacity:.6">(подобно на IBD)</span></div><div class="t-val">—</div>
       <div class="t-label">не се изтеглиха днес (нито SPY, нито QQQ) — блокът на Offensive не е проверен</div></div>
@@ -699,15 +744,17 @@
     <div class="t-card {{ distribution_days.status }}" title="{{ distribution_days.methodology_note or 'Подобно на distribution days на IBD: SPY/QQQ, без правилото за изтриване при +5%.' }}">
       <div class="t-name">Distribution Days <span style="opacity:.6">(подобно на IBD)</span></div>
       <div class="t-val">{{ distribution_days.count }}</div>
+      {% if main %}<details class="t-exp"><summary>обяснение</summary>{% endif %}
       <div class="t-label">{{ distribution_days.label }}</div>
       {% if distribution_days.change_text %}<div class="t-label" style="margin-top:4px">{{ distribution_days.change_text }}</div>{% endif %}{# 10.12.2026 (В2): +1 / −1 с последната сесия #}
+      {% if main %}</details>{% endif %}
     </div>
     {% endif %}
   </div>
   {# 04.11.2026 (прегледът, т. 3): какво промени режима спрямо предишния бриф — от кода, само при смяна (regime_claims.regime_change) #}
-  {% set rc = thermometer.regime_change %}{% if rc and rc.text %}<div class="small" style="font-size:12.5px;margin-top:8px"><b>Какво промени режима{% if rc.prev_date %} от предишния бриф ({{ rc.prev_date[8:10] }}.{{ rc.prev_date[5:7] }}){% endif %}:</b> {{ rc.text }}</div>{% endif %}
+  {% set rc = thermometer.regime_change %}{% if not main and rc and rc.text %}<div class="small" style="font-size:12.5px;margin-top:8px"><b>Какво промени режима{% if rc.prev_date %} от предишния бриф ({{ rc.prev_date[8:10] }}.{{ rc.prev_date[5:7] }}){% endif %}:</b> {{ rc.text }}</div>{% endif %}
   {# 15.10.2026: запас до смяна на режима — от кода (regime_claims.margin): колко червени сменят режима, distribution days, IEI/HYG спрямо прага, близките прагове #}
-  {% if thermometer.regime_margin and thermometer.regime_margin.text %}
+  {% if not main and thermometer.regime_margin and thermometer.regime_margin.text %}
   <div class="small" style="font-size:12.5px;color:var(--muted);margin-top:8px"><b>Запас до смяна на режима:</b> {{ thermometer.regime_margin.parts|join(" · ") }}</div>
   {% endif %}
   {% set info_inds = thermometer.indicators|rejectattr('hide')|selectattr('informational')|list %}
@@ -715,7 +762,7 @@
   <div class="thermo-info">
   <div class="thermo-info-head">Информативни — не влизат в режима</div>
   <div class="thermo">
-    {% for ind in info_inds %}{{ t_card(ind) }}{% endfor %}
+    {% for ind in info_inds %}{% if not (main and ind.name.startswith("Put/Call")) %}{{ t_card(ind) }}{% endif %}{% endfor %}
     {# 2026-09-27: основна инфлация — информативна, не влиза в броенето/режима #}
     {% if core_inflation is not none %}
     {% set ci = core_inflation %}
@@ -726,9 +773,11 @@
       <div class="t-name">Основна инфлация</div>
       {% if ci.value is not none %}
       <div class="t-val">{{ "%.2f"|format(ci.value) }}%</div>
+      {% if main %}<details class="t-exp"><summary>обяснение</summary>{% endif %}
       {# 10.12.2026 (пакет 10.12, В5): серията на видно място, не само в подсказката — „2.37%“ на какво #}
       <div class="t-label" style="margin-bottom:2px">Trimmed Mean PCE на Dallas Fed — 12 месеца, % г/г (FRED {{ core_inflation_series }})</div>
       <div class="t-label"><b>данни за {{ ci.month }}{% if ci.date %} {{ ci.date[:4] }}{% endif %}</b> · {{ ci_lag }}{% if ci.avg_recent is defined %} · <span title="Средно {{ ci.recent_span }} срещу {{ ci.prior_span }}; под ±{{ ci.flat_threshold_pp }} пп = стабилна">{{ {'up': '↑ расте', 'down': '↓ пада', 'flat': '→ стабилна'}[ci.direction] }}: 3м средно ({{ ci.recent_span }}) {{ "%.2f"|format(ci.avg_recent) }}% срещу {{ "%.2f"|format(ci.avg_prior) }}% ({{ ci.prior_span }})</span>{% if ci.mom_pp is defined %} · последният месец: {{ "%+.2f"|format(ci.mom_pp) }} п.п. спрямо {{ ci.prev_month }}{% endif %}{% elif ci.prev is defined %} · {{ {'up': '↑', 'down': '↓', 'flat': '→'}[ci.direction] }} {% if ci.direction == 'flat' %}без промяна спрямо{% else %}от{% endif %} {{ "%.2f"|format(ci.prev) }}% през {{ ci.prev_month }}{% endif %} · <b>следващо публикуване: {{ pio_next ~ " (BEA)" if pio_next else "няма в графика" }}</b> · информативно, не влиза в режима</div>
+      {% if main %}</details>{% endif %}
       {% else %}
       <div class="t-val">—</div>
       <div class="t-label">{% if ci.stale %}застояли данни — последно за {{ ci.last_month }}{% if ci.last_date %} {{ ci.last_date[:4] }}{% endif %} ({{ ci.age_days }} дни){% else %}няма данни{% endif %} · {{ ci_lag }} · информативно, не влиза в режима</div>
@@ -742,15 +791,19 @@
       <div class="t-name">Базов PCE</div>
       {% if pc.value is not none %}
       <div class="t-val">{{ "%.1f"|format(pc.value) }}%</div>
+      {% if main %}<details class="t-exp"><summary>обяснение</summary>{% endif %}
       {# 17.12.2026 (пакет 17.12, Д7): същото сравнение като основната инфлация — 3м средно г/г срещу предходните 3м, „стабилна“ под ±0.1 п.п.; последният месец — само числото #}
       <div class="t-label"><b>данни за {{ pc.month }} {{ pc.year }}</b> · г/г{% if pc.avg_direction is defined %} · <span title="Средно {{ pc.recent_span }} срещу {{ pc.prior_span }}; под ±{{ pc.flat_threshold_pp }} п.п. = стабилна — както при основната инфлация">{{ {'up': '↑ расте', 'down': '↓ пада', 'flat': '→ стабилна'}[pc.avg_direction] }}: 3м средно ({{ pc.recent_span }}) {{ "%.2f"|format(pc.avg_recent) }}% срещу {{ "%.2f"|format(pc.avg_prior) }}% ({{ pc.prior_span }})</span>{% if pc.mom_pp is defined %} · последният месец: {{ "%+.2f"|format(pc.mom_pp) }} п.п. спрямо {{ pc.prev_month }}{% endif %}{% elif pc.direction %} · {{ {'up': '↑ ускорява', 'down': '↓ забавя', 'flat': '→ без промяна'}[pc.direction] }} спрямо {{ pc.prev_month }} ({{ "%.1f"|format(pc.prev_value) }}%){% endif %} · {{ ci_lag if ci_lag is defined else "излизат с ~6 седмици закъснение (в края на следващия месец)" }} · <b>следващо публикуване: {{ pio_next ~ " (BEA)" if pio_next else "няма в графика" }}</b> · информативно, не влиза в режима</div>
+      {% if main %}</details>{% endif %}
       {% else %}
       <div class="t-val">—</div>
       <div class="t-label">{% if pc.stale %}застояли данни — последно за {{ pc.last_month }} ({{ pc.age_days }} дни){% else %}няма данни{% endif %} · информативно, не влиза в режима</div>
       {% endif %}
       {# 11.12.2026 (пакет 11.12, Б5): до основната инфлация — един и същ месец ли са и защо се разминават #}
       {% if pce_pair and pce_pair.show is not sameas false %}{# 17.12.2026 (пакет 17.12, В7): само при различни месеци или необичайна разлика #}
+      {% if main %}<details class="t-exp"><summary>сравнение с основната инфлация</summary>{% endif %}
       <div class="t-label" style="margin-top:3px">{% if pce_pair.same_month %}Срещу основната инфлация: и двете — г/г за {{ pce_pair.core_month }}; {{ "%.2f"|format(pce_pair.core) }}% срещу {{ "%.2f"|format(pce_pair.trimmed) }}% = {{ "%+.2f"|format(pce_pair.gap_pp) }} п.п.{% if pce_pair.gap_limit %} — необичайно голяма (≥ {{ "%.2f"|format(pce_pair.gap_limit) }} п.п., 90-ият перцентил от 1991){% endif %}. Не е разминаване в данните: базовият PCE маха само храните и енергията, Trimmed Mean на Dallas Fed — най-крайните ценови промени във всички категории.{% else %}<span style="color:var(--yellow)">⚠ Срещу основната инфлация: различни месеци — базов PCE за {{ pce_pair.core_month }}, Trimmed Mean за {{ pce_pair.trimmed_month }}; не се сравняват направо.</span>{% endif %}</div>
+      {% if main %}</details>{% endif %}
       {% endif %}
     </div>
     {% endif %}
@@ -759,7 +812,7 @@
   {% endif %}
   {# 13.10.2026: скрит индикатор не изчезва без следа — ред с причината (Fed Net Liquidity на 13.10: RRP с последна точка 09.10, Columbus Day) #}
   {% set hidden = thermometer.indicators|selectattr('hide')|list %}
-  {% if hidden %}
+  {% if hidden and not main %}
   <div class="small" style="font-size:12.5px;color:var(--muted);margin-top:8px"><b>Скрити днес:</b>
     {% for ind in hidden %}{{ ind.name }} — {{ ind.hide_reason or "няма данни" }}{% if ind.get('informational') %} (информативен, не влиза в режима){% endif %}{{ " · " if not loop.last else "" }}{% endfor %}
   </div>
@@ -770,11 +823,11 @@
 {% macro news_head(n) %}{% if n.link and (n.link.startswith('https://') or n.link.startswith('http://')) %}<a class="news-head" href="{{ n.link }}" target="_blank" rel="noopener noreferrer">{{ n.headline }}</a>{% else %}<span class="news-head">{{ n.headline }}</span>{% endif %}{% endmacro %}
 {# 29.10.2026 (разходката, т. 3–4, решение 2): една история — една новина; 30.10.2026 (поправки от брифа, т. 5): другите източници — само „+N източника“, без линкове #}
 {% macro news_also(n) %}{% if n.also %} <span class="news-why" style="font-size:12px" title="{% for a in n.also %}{{ a.source }}{{ ', ' if not loop.last else '' }}{% endfor %}">· {{ also_text(n) }}</span>{% endif %}{% endmacro %}{# 17.12.2026 (Д8): издателите, не броят заглавия #}
-{% if news or news_sources_alert %}
+{% if news or news_sources_alert or (main and mp.warn.news) %}
 <section>
   <h2>Значими новини · последните {{ news_h }}ч</h2>
   {# 18.11.2026 (спешно, т. 1): празен / паднал източник — видим ред, никога тихо #}
-  {% if news_sources_alert %}<div class="small" style="font-size:12.5px;color:var(--red);margin:0 0 8px">{{ news_sources_alert }}</div>{% endif %}
+  {% if not (news_path and news_path.level == "warn") %}{{ mp_warn("news") }}{% endif %}{% if news_sources_alert %}<div class="small" style="font-size:12.5px;color:var(--red);margin:0 0 8px">{{ news_sources_alert }}</div>{% endif %}
   {% if news_path and news_path.level == 'warn' %}<div class="small" style="font-size:12.5px;color:var(--yellow);margin:0 0 8px">⚠ {{ news_path.text }}</div>{% endif %}
   <div class="news-list">
     {% for n in news %}
@@ -791,9 +844,11 @@
     {% endfor %}
   </div>
   {# 02.11.2026 (поправки след брифа, т. 4): колко е прозорецът (от предишния бриф) и — само ако има такива — източниците, които не стигат до началото му #}
+  {% if main %}<details class="mp-how"><summary>какво измерва</summary>{% endif %}
   {% if news_window_note %}<div class="small" style="font-size:11.5px;color:var(--muted);margin-top:8px">{{ news_window_note }}</div>{% endif %}
   {% if news_pool_note %}<div class="small" style="font-size:11.5px;color:var(--muted);margin-top:4px">{{ news_pool_note }}</div>{% endif %}
   {% if news_path and news_path.level == 'muted' %}<div class="small" style="font-size:11.5px;color:var(--muted);margin-top:4px">{{ news_path.text }}</div>{% endif %}
+  {% if main %}</details>{% endif %}
 </section>
 {% endif %}
 
@@ -820,14 +875,16 @@
   {% endif %}
   {# 02.11.2026 (поправки след брифа, т. 7): без реда с цените на COIN / HOOD / CRCL / BLSH и без реда „COT Bitcoin“ — COT е в собствения си раздел, CRCL и BLSH — в ръчно
      поддържания списък; данните остават в brief["crypto"] (цените — и в промпта на макро разказа). Обяснението — едно сиво изречение. #}
+  {% if main %}<details class="mp-how"><summary>какво измерва</summary>{% endif %}
   <div class="small" style="font-size:11.5px;color:var(--muted);margin-top:8px">Подборът е на AI — по това дали новината би променила решението на институционален инвеститор в крипто след седмица; заглавието и източникът са дословни.</div>
   {# 04.11.2026 (четвърти преглед, С5): докъде стигат фийдовете — както бележката под новините #}
   {% if crypto_window_note %}<div class="small" style="font-size:11.5px;color:var(--muted);margin-top:4px">{{ crypto_window_note }}</div>{% endif %}
+  {% if main %}</details>{% endif %}
 </section>
 {% endif %}
 
 <section>
-  <h2>Макро бриф</h2>
+  <h2>Макро бриф</h2>{{ mp_warn("macro") }}
   {# 29.10.2026 (разходката, т. 5): разказ в 2–3 абзаца (празен ред между тях); абзацът на AI за режима е махнат — режимът е в термометъра, от кода #}
   {# 04.12.2026 (пакет 30.11–04.12, Б1): един факт на ред, числата — същите, ключовите — удебелени (macro_template.lines); старите брифове — абзаците #}
   {% if macro_lines %}<div class="prose macro-lines">{% for ln in macro_lines %}<div style="margin:0 0 3px">{% for part in ln %}{% if part[1] %}<b>{{ part[0] }}</b>{% else %}{{ part[0] }}{% endif %}{% endfor %}</div>{% endfor %}</div>
@@ -835,12 +892,13 @@
   {% if econ_yesterday %}<div class="small" style="font-size:12.5px;margin:2px 0 8px;padding:4px 8px;border-left:3px solid var(--muted)">{{ econ_yesterday }}</div>{% endif %}
   {% else %}<div class="prose">{% for para in macro_paragraphs %}<p style="margin:0{% if not loop.last %} 0 10px{% endif %}">{{ para }}</p>{% else %}{{ macro_brief }}{% endfor %}</div>{% endif %}
   {# 16.11.2026 (пакет 16.11, т. 2): Put/Call — изречението е от кода (AI изречение за P/C пада в проверката за термини) #}
-  {% if put_call_line %}<div class="small" style="font-size:12.5px;margin-top:8px">{{ put_call_line }}</div>{% endif %}
+  {% if put_call_line and not main %}<div class="small" style="font-size:12.5px;margin-top:8px">{{ put_call_line }}</div>{% endif %}
   {# 19.10.2026: договорът и часът на цената на фючърсите — от кода (CL=F в Yahoo вече е декемврийският, Reuters котира ноемврийския) #}
-  {% if futures_line %}<div class="small" style="font-size:12px;color:var(--muted);margin-top:8px">{{ futures_line }}</div>{% endif %}
+  {% if futures_line and not main %}<div class="small" style="font-size:12px;color:var(--muted);margin-top:8px">{{ futures_line }}</div>{% endif %}
 </section>
 
 {# 16.11.2026 (пакет 16.11, т. 8): календарът на седмицата — отчетите на компаниите > 2% в S&P 500 и на нашите, Fed, основните данни с консенсуса (Nasdaq); провал → червен ред #}
+{% if main %}{% include "main/calendar.html.j2" %}{% else %}
 {% if week_calendar %}
 <section>
   <h2>Календар на седмицата</h2>
@@ -854,6 +912,7 @@
   {% for d in week_calendar.days %}<div class="small" style="font-size:12.5px;margin:3px 0"><b>{{ d.weekday }} {{ d.date[8:10] }}.{{ d.date[5:7] }}</b>{% if d.lines %}<ul style="margin:2px 0 6px;padding-left:18px">{% for l in d.lines %}<li{% if l.startswith("⚠") %} style="color:var(--red)"{% endif %}>{{ l }}</li>{% endfor %}</ul>{% else %} — <span style="color:var(--muted)">нищо от следените</span>{% endif %}</div>{% endfor %}
 </section>
 {% elif bls_key_line %}<div class="small" id="bls-key" style="font-size:11.5px;color:var(--{{ bls_key_line.color }});margin:0 0 10px">{{ bls_key_line.text }}</div>{# 07.12.2026: без календара — редът сам #}
+{% endif %}
 {% endif %}
 
 {# 03.11.2026 (разходката, т. 16): сплитовете — веднага след макро разказа (до 03.11 — след книгите на GLB) #}
@@ -932,9 +991,11 @@
 <section>
   <h2>🔎 Наблюдавани тикъри · последните {{ news_h }}ч</h2>
   {# 04.12.2026 (пакет 30.11–04.12, Б5): „ново“ — ЕДНО правило: публикуваното / подаденото след часа на предишния бриф; часовете — на заглавията и на прага #}
+  {{ mp_warn("watch") }}{% set watch_note %}
   {% if watch_since %}<div class="small" style="font-size:12px;color:var(--muted);margin:0 0 6px">„Ново“ = публикувано или подадено след предишния бриф: <b>{{ watch_since }}</b>. Часовете на заглавията — UTC. Form 4 носи само датата на подаването: EDGAR приема от 06:00 Ню Йорк, затова подаденото на датата на предишния бриф е след него.</div>{% endif %}
   <div class="wm-note">Ръчно поддържан списък (<code>data/watch_list.json</code>) —
     независим от скрийнъра, GLB и COT секциите.</div>
+  {% endset %}{% if not main %}{{ watch_note }}{% endif %}
   {% if not watch %}
   <div class="small" style="font-size:12.5px;color:var(--muted)">Списъкът е празен — тикъри се добавят в <code>data/watch_list.json</code>; ефектът е видим в следващия дневен бриф.</div>
   {% endif %}
@@ -976,16 +1037,19 @@
   {% endmacro %}
   {# 17.12.2026 (пакет 17.12, Б6): отчет днес на наблюдаван тикър — отделен, подчертан ред (ACN на 17.12 — само в календара) #}
   {% for r in watch_earnings or [] %}<div style="margin:4px 0 8px;padding:6px 10px;border-left:3px solid var(--yellow);background:rgba(234,179,8,.08);font-size:13px"><b>📊 {{ r.text }}</b></div>{% endfor %}
+  {% if main %}{% for x in mp.late.earnings %}<div style="margin:4px 0 8px;padding:6px 10px;border-left:3px solid var(--yellow);background:rgba(234,179,8,.08);font-size:13px"><b>📊 {{ x }}</b> <span class="mp-new">след 15:05</span></div>{% endfor %}{% endif %}
   {% if watch %}
   <div class="wt">
     <div class="wt-row wt-head"><span>Тикър</span><span>Цена · ден</span><span>50 / 200DMA</span><span>RS спрямо S&amp;P 4 / 12 седм.</span><span>Отчет</span><span>ADR · 52-седм. връх</span><span>В брифа · събития</span></div>
     {% for w in watch %}
-    {% if w.quiet %}
+    {% set late = mp.late.by.get(w.ticker) if main else none %}{# 20.12.2026 (пакет 20.12, т. 5): новите заглавия след сутрешния бриф — под тикъра #}
+    {% if w.quiet and not late %}
     <div class="wt-row wt-plain">{{ wt_cells(w) }}</div>
     {% else %}
     <details class="wt-item">
       <summary class="wt-row">{{ wt_cells(w) }}</summary>
       <div class="wt-detail">
+        {% if late %}<ul class="wm-news">{% for n in late %}<li><span class="mp-new">след 15:05</span> {{ n.title }} <span class="wm-src">· {{ n.source }}</span></li>{% endfor %}</ul>{% endif %}
         {% if w.ai and w.ai.summary %}<div class="wm-summary">{{ w.ai.summary }}</div>{% endif %}
         {# 04.12.2026 (А1г): темата на деня (Топ теми), в чиито заглавия е компанията #}
         {% for t in w.themes or [] %}<div class="small" style="font-size:12px;margin:2px 0 4px">Тема на деня: „{{ t.headline }}“ <span style="color:var(--muted)">({{ t.source }} · {{ t.n_headlines }} заглавия от {{ t.n_publishers }} издателя)</span></div>{% endfor %}
@@ -1018,11 +1082,13 @@
     {% endif %}
     {% endfor %}
   </div>
+  {% if main %}{% for n in mp.late.other %}<div class="mp-row"><b class="mono">{{ n.tickers|join(", ") }}</b> <span class="mp-new">след 15:05</span> {{ n.title }} <span class="wm-src">· {{ n.source }}</span></div>{% endfor %}<details class="mp-how"><summary>какво измерва</summary>{{ watch_note }}{% endif %}
   {# 30.10.2026 (поправки от брифа, т. 3): какво значи RS спрямо S&P 500 — една бележка под таблицата #}
   <div class="small" style="font-size:11.5px;color:var(--muted);margin-top:8px">RS 4 / 12 седм. — ръстът на акцията минус ръстът на S&amp;P 500 (SPY) за 4 и за 12 седмици, в процентни пунктове: +5 значи с 5 пункта по-добре от пазара. „Води пазара“ — по-добре и за двата периода; „набира сила“ — по-добре за 4 седмици, но не и за 12; „отслабва“ — по-слабо за 4 седмици, но не и за 12; „изостава“ — по-слабо и за двата; „в крак с пазара“ — за 4 седмици в рамките на ±{{ "%g"|format(rs_dz) }} пункт. RS между −{{ "%g"|format(rs_dz) }} и +{{ "%g"|format(rs_dz) }} не се брои за плюс или минус (сивите числа).</div>
   {# 17.12.2026 (watch-1712): чуждите — една бележка под таблицата (не на всеки ред) #}
   {% set fw = [] %}{% for w in watch if w.foreign %}{% set _ = fw.append(w.ticker ~ " (" ~ w.foreign.place ~ ")") %}{% endfor %}
   {% if fw %}<div class="small" style="font-size:11.5px;color:var(--muted);margin-top:4px">Чужди борси — {{ fw|join(", ") }}: само наблюдение. Цената и промяната — във валутата на борсата, денят — местният (азиатските борси затварят преди сутрешния бриф; в 15:05 редовете се обновяват с днешното затваряне); без RS спрямо S&amp;P 500, премаркет, Form 4 и 8-K. Новините — и Google News по английското име.</div>{% endif %}
+  {% if main %}</details>{% endif %}
   {# 04.11.2026 (четвърти преглед, В1): новините, които не се провериха — един ред с причината (до 04.11 такъв ред казваше „няма новини“) #}
   {% set nf = [] %}{% for w in watch if w.news_checked is defined and not w.news_checked %}{% set _ = nf.append(w.ticker ~ " (" ~ (w.news_error or "?") ~ ")") %}{% endfor %}
   {% if nf %}<div class="small" style="font-size:12px;color:var(--yellow);margin-top:8px">Новините не се провериха днес за: {{ nf|join(", ") }} — празното при тях НЕ значи, че няма новини.</div>{% endif %}
@@ -1039,7 +1105,7 @@
 <section>
   {# 30.10.2026 (разходката, т. 7): таблица с 11-те секторни ETF-а по сила, лидерите им от универса, подсекторите — от кода, без AI. Стар бриф без sector_board — старата карта. #}
   {% if sector_board and sector_board.sectors %}
-  <h2>Секторна карта · кои сектори водят</h2>
+  <h2>Секторна карта · кои сектори водят</h2>{{ mp_warn("sectors") }}
   {% if sector_board.summary %}<div class="prose" style="margin-bottom:12px">{{ sector_board.summary }}</div>{% endif %}
   <div class="wt sb">
     <div class="wt-row sb-row wt-head"><span>ETF · сектор</span><span>Днес</span><span>RS спрямо SPY 4 / 12 седм.</span><span>Място</span><span>6м връх</span><span>Лидери</span></div>
@@ -1074,7 +1140,9 @@
   </div>
   {% if sector_board.top_sub %}<div class="small" style="font-size:12.5px;margin-top:10px"><b>Най-силни подсектори:</b> {% for r in sector_board.top_sub %}{{ r.sector }} ({{ r.etf }} {{ rs_arrow(r.rs_4w) }}){{ " · " if not loop.last else "" }}{% endfor %}</div>{% endif %}
   {% if sector_board.bottom_sub %}<div class="small" style="font-size:12.5px;margin-top:4px"><b>Най-слаби:</b> {% for r in sector_board.bottom_sub %}{{ r.sector }} ({{ r.etf }} {{ rs_arrow(r.rs_4w) }}){{ " · " if not loop.last else "" }}{% endfor %}</div>{% endif %}
+  {% if main %}<details class="mp-how"><summary>какво измерва</summary>{% endif %}
   <div class="small" style="font-size:11.5px;color:var(--muted);margin-top:8px">RS спрямо SPY — колко се е променило отношението ETF / SPY за 4 и за 12 седмици (в %): + значи, че секторът бие пазара; между −{{ "%g"|format(rs_dz) }} и +{{ "%g"|format(rs_dz) }} е „в крак с пазара“ (сиво). Думите — както при наблюдаваните тикъри.{% if sector_board.sectors and sector_board.sectors[0].leader is defined %} „Водещ“ — RS над 0 и на 4, и на 12 седмици или RS на 6-месечен връх, без потвърдено изоставащите: същото правило като скрийнинга и SECT✓; думата е с мъртвата зона, затова сектор може да е „набира сила“ и „водещ“ едновременно.{% endif %} Подредбата е по средното на двете RS; „място“ — спрямо преди {{ sector_board_lag }} сесии. Лидерите — от нашия универс с GICS сектор (S&amp;P 500 и S&amp;P 400; Nasdaq-100 в източника е без GICS): същият сектор, над 50DMA и 200DMA, по RS рейтинг (1–99); таблицата се разгъва с клик върху сектора. Стрелката при подсекторите — посоката на RS за 4 седмици (→ — в крак с пазара). Данни към {{ sector_board.as_of[8:10] }}.{{ sector_board.as_of[5:7] }}.</div>
+  {% if main %}</details>{% endif %}
   {% else %}
   <h2>Секторна карта · кои сектори водят</h2>
   <div class="sectors">
@@ -1158,11 +1226,8 @@
 
 {# 20.11.2026 (пакет 20.11, т. 2): „Нови днес“ — еднаква плочка за всички скрийнъри; старите валидни — сгънати, по един ред #}
 {% macro rob_tag(t) %}{% if robotics and t in robotics.tags %}{{ markers_html([{"tag": "Роботика", "title": robotics.tags[t]}]) }}{% endif %}{% endmacro %}{# 19.12.2026 (пакет 19.12, Д5) #}
-{% macro novelty_block(nb) %}{% if nb %}
-  <div class="cs-sub">Нови днес · {{ nb.label }} · {{ nb.tiles|length }}</div>
-  {% if nb.market_gap %}<div class="small" style="font-size:12px;color:var(--yellow);margin:0 0 6px">⚠ {{ nb.market_gap }} — новите сигнали от днес може да са пазарният ход, не сетъпът</div>{% endif %}
-  {% if nb.tiles %}<div class="nov-grid">{% for t in nb.tiles %}<div class="nov-tile">
-    <div><b>{{ t.ticker }}</b>{% if t.name %} · {{ t.name }}{% endif %} · <span class="wt-mark">{{ t.screener }}</span>{% if t.tier %} <span class="wt-mark" style="{{ 'color:var(--yellow)' if t.tier == 'Тренд без ръст' else '' }}">ниво: {{ t.tier }}</span>{% endif %}{{ rob_tag(t.ticker) }}</div>
+{% macro nov_tile(t, extra="") %}<div class="nov-tile">
+    <div><b>{{ t.ticker }}</b>{% if t.name %} · {{ t.name }}{% endif %} {% if t.screener %}· <span class="wt-mark">{{ t.screener }}</span>{% endif %}{% if t.tier %} <span class="wt-mark" style="{{ 'color:var(--yellow)' if t.tier == 'Тренд без ръст' else '' }}">ниво: {{ t.tier }}</span>{% endif %}{{ rob_tag(t.ticker) }}</div>
     <div class="nov-label">{{ t.label }}{% if t.status and t.label == 'нов днес' %} · {{ t.status }}{% endif %}</div>
     {% if t.cash %}<div class="earn-warn">⚠ {{ t.cash }}</div>{% endif %}
     <div class="kv"><span>Ниво / аларма</span><b>{{ t.level or "—" }}</b></div>
@@ -1173,7 +1238,11 @@
     {% if t.why %}<div style="color:var(--muted);margin-top:4px">Защо е тук: {{ t.why }}</div>{% endif %}
     {% if t.earnings %}<div class="earn-warn">{{ t.earnings }}</div>{% endif %}
     {% if t.levels %}{{ levels_block(t.levels, false, false) }}{% endif %}
-  </div>{% endfor %}</div>
+  {{ extra }}</div>{% endmacro %}
+{% macro novelty_block(nb) %}{% if nb %}
+  <div class="cs-sub">Нови днес · {{ nb.label }} · {{ nb.tiles|length }}</div>
+  {% if nb.market_gap %}<div class="small" style="font-size:12px;color:var(--yellow);margin:0 0 6px">⚠ {{ nb.market_gap }} — новите сигнали от днес може да са пазарният ход, не сетъпът</div>{% endif %}
+  {% if nb.tiles %}<div class="nov-grid">{% for t in nb.tiles %}{{ nov_tile(t) }}{% endfor %}</div>
   {% else %}<div class="small cs-none">Няма нови предложения днес — кешът също е позиция.</div>{% endif %}
   {# 04.12.2026 (пакет 30.11–04.12, А5): всеки отпаднал — с причината (CSX 03.12 изчезна без дума); неизвестна → „няма данни“ #}
   {% if nb.dropped_why %}<div class="small" style="font-size:11.5px;color:var(--muted)">Отпаднаха от {{ nb.prev_label or "предишния бриф" }}: {% for d in nb.dropped_why %}<b style="color:var(--text)">{{ d.ticker }}</b> — {{ d.why }}{{ "; " if not loop.last else "" }}{% endfor %}</div>
@@ -1289,11 +1358,67 @@
 {# 13.10.2026: изключени заради корпоративно действие с нецял коефициент (отделяне) — ред под секцията; текстът е от кода (corp_actions.exclusion_text) #}
 {% macro corp_excluded_line(rows) %}{% if rows %}<div class="small corp-excluded" style="font-size:12.5px;color:var(--yellow);margin:0 0 10px"><b>Изключени (корпоративно действие):</b>
   {% for e in rows %}{{ e.text }}{{ " · " if not loop.last else "" }}{% endfor %}</div>{% endif %}{% endmacro %}
+{# 20.12.2026 (пакет 20.12, т. 8): картата „Чака пробив“ — макрос, за да е същата и в одита, и в „пълна карта“ на главната #}
+{% macro waiting_card(st) %}
+    <div class="watch-card">
+      <span class="ticker">{{ st.ticker }}</span>
+      {% set cn = st.company|cname_t(st.ticker) %}{% if cn %}<span class="company">{{ cn }}</span>{% endif %}
+      {% if st.rs_rating is defined and st.rs_rating is not none %}<span class="rs-badge" title="RS rating — перцентил на претеглената 12-месечна доходност в универса{% if st.rs_rating_held %}; нов тикър влиза от {{ '%g'|format(rs_rating_min) }}, а такъв от предишния технически списък остава до {{ '%g'|format(rs_rating_stay) }} (хистерезис, 10.12){% endif %}">RS {{ st.rs_rating }}{% if st.rs_rating_held %} · задържан (вход ≥ {{ '%g'|format(rs_rating_min) }}){% endif %}</span>{% endif %}
+      {{ markers_html(st.markers) }}{{ rob_tag(st.ticker) }}
+      {# FIX 2026-09-23: маркерът RE-ENTRY пътува и до Watchlist картите
+         (слага се в apply_hard_rules ПРЕДИ класификацията), но обясняващият ред
+         беше само в Action шаблона — FTNT на 23.09 показа таг без обяснение. #}
+      {% if st.prev_position %}
+      <div class="re-entry" style="margin:6px 0 4px">↻ Предишна позиция от {{ st.prev_position.entry_date }}
+        приключи на {{ st.prev_position.resolution_date }} ({{ st.prev_position.outcome }}{% if st.prev_position.realized_r is not none %},
+        {{ "%+.1f"|format(st.prev_position.realized_r) }}R{% endif %}).</div>
+      {% endif %}
+      {% if st.earnings_gate and st.earnings_gate.soon %}<div class="earn-warn">{{ st.earnings_gate.text }}</div>{% elif st.earnings_warning %}<div class="earn-warn">{{ st.earnings_warning.text }}</div>{% endif %}
+      {% if st.earnings and st.earnings.earnings_status == "no_date" %}<div class="earn-warn">{{ no_date_text }}</div>{% endif %}
+      {% if st.corp_action %}<div class="corp-warn">{{ st.corp_action.text }}</div>{% endif %}
+      {% if st.get("spinoff_warning") %}<div class="corp-warn">{{ st.spinoff_warning.text }}</div>{% endif %}{% if st.get("merger_target") %}<div class="corp-warn">{{ st.merger_target.text }}</div>{% endif %}{% if st.get("offering_warning") %}<div class="corp-warn">{{ st.offering_warning }}</div>{% endif %}{% if st.get("deal_buyer") %}<div class="small" style="color:var(--muted)">{{ st.deal_buyer }}</div>{% endif %}
+      {# 12.10: потвърден пробив с жив запис в buy-stop книгата — неутрален ред (без "не нов вход") #}
+      {% if st.setup and st.setup.book_note %}<div class="small" style="font-size:12.5px;color:var(--muted);margin:4px 0">{{ st.setup.book_note }}</div>{% endif %}
+      {% set wh = why_here(st) %}{% if wh %}<p>Защо е тук: {{ wh }}</p>{% endif %}            {# 17.11.2026 (т. 2а): от кода, без AI #}
+      {# 17.11.2026 (пакет 2, т. 2 — А4): аларма с обем — вход само ако обемът го потвърди; нужният обем по часове (src/volume_alarm.py) #}
+      {% if st.volume_alarm %}<div class="watch-trigger" style="border-left-color:var(--yellow)"><b>Аларма:</b> {{ st.volume_alarm.text }}</div>{% endif %}
+      {# 07.10: жив запис в книгата, задействан (open/trailing) — картата казва изпълнения сигнал, не "чака пробив" #}
+      {% if not (st.setup and st.setup.triggered) %}
+      <div class="watch-trigger"><b>Trigger:</b> {{ st.ai.watchlist_trigger }}
+        · pivot ${{ st.pivot }} ({{ "%+.1f"|format(st.pct_from_pivot) }}%){% if st.pivot_held %} <span title="Нов тикър влиза до {{ '%g'|format(pivot_below_max) }}% под pivot, а такъв от предишния технически списък остава до {{ '%g'|format(pivot_below_stay) }}% (хистерезис, 10.12) — по-малко мигане на списъка" style="color:var(--yellow)">· задържан (вход ≤ {{ '%g'|format(pivot_below_max) }}% под pivot)</span>{% endif %}</div>
+      {% endif %}
+      {# FIX 2026-10-02 (пакет 1, т.1): код-изчислен сетъп — buy-stop ниво за кандидатите
+         под pivot; за останалите (над pivot без обем / extended) — причината от кода #}
+      {# 19.10.2026: задействан запис — текстът на книгата е долу (зелен); "Сетъп:" го повтаряше (EXPD 19.10) #}
+      {% if st.setup and not st.setup.triggered and st.ai.watchlist_reason_type != 'technical_gate' and st.setup.trigger_text not in (st.ai.watchlist_trigger or '') %}
+      <div class="watch-trigger"><b>Сетъп:</b> {{ st.setup.trigger_text }}</div>
+      {% endif %}
+      {% if st.setup and st.setup.triggered %}
+      <div class="buy-stop" style="color:var(--green)">{{ st.setup.trigger_text }}</div>
+      {% elif st.setup and st.setup.buy_stop %}
+      <div class="buy-stop">🎯 Buy-stop ${{ "%.2f"|format(st.setup.buy_stop) }} · валиден {{ st.setup.valid_label or ('до ' ~ (st.setup.valid_through[8:10] ~ '.' ~ st.setup.valid_through[5:7] if st.setup.valid_through else '—')) }}
+        · таван за вход ${{ "%.2f"|format(st.setup.max_chase) }}</div>
+      {# пакет 2: план при задействане — стоп, риск %, цел 1 (2R) и размер при sizing-а на режима, като при Action картата #}
+      {% set pp = st.plan_preview %}
+      {% if pp and pp.valid %}
+      <div class="buy-stop" style="margin-top:4px">📐 Ако се задейства:
+        {% if not st.levels %}вход ≈ ${{ "%.2f"|format(pp.entry_mid) }} · Stop ${{ "%.2f"|format(pp.stop_loss) }} (−{{ pp.risk_pct }}%) · {% endif %}Цел 1 (2R, {{ (pp.target_1_fraction * 100)|round|int }}% от позицията) ${{ "%.2f"|format(pp.target_1) }}
+        {% if pp.sizing_factor < 1 %}· режимен фактор {{ regime }} ×{{ pp.sizing_factor }}{% endif %}{% if regime == 'Cash' %} · режим Cash: нов Action не се дава, планът е само ориентир{% endif %}</div>
+      {% set bpn = book_plan_note(st.setup, pp, st.levels) %}{% if bpn %}<div class="lv-note" style="margin-top:4px">{{ bpn }}</div>{% endif %}
+      {{ levels_block(st.levels) }}
+      {% endif %}
+      {% endif %}
+    </div>
+{% endmacro %}
+{# главната: предупрежденията на картата (main_page.flags) и редът на нова CANSLIM карта — тикър · име · защо е тук днес — ниво · стоп · цел; t — плочката (render.novelty_tile) #}
+{% macro mp_flags(f) %}{% for x in f.warn %}<div class="mp-warn">⚠ {{ x }}</div>{% endfor %}{% for x in f.red %}<div class="mp-warn" style="color:var(--red)">{{ x }}</div>{% endfor %}{% endmacro %}
+{% macro mp_canslim_row(t) %}<div class="mp-row"><b class="mono">{{ t.ticker }}</b>{% if t.name %} · {{ t.name }}{% endif %}{{ rob_tag(t.ticker) }} <span class="mp-new">{{ t.label }}</span>{% if t.trend %} <span style="color:var(--yellow)">{{ t.trend }}</span>{% endif %}{% for x in [t.level, ("стоп " ~ t.stop) if t.stop, ("цел " ~ t.target) if t.target, t.dist] if x and x != "—" %}{{ " — " if loop.first else " · " }}{{ x }}{% endfor %}{% for x in [t.earnings, t.cash] if x %} <span style="color:var(--yellow)">· {{ x }}</span>{% endfor %}{{ mp_flags(t.flags) }}</div>{% endmacro %}
 {# 30.10.2026 (разходката, т. 9–10): един раздел „CANSLIM“ вместо Action и Watchlist. Класът е само на кода (main.apply_hard_rules); AI пише текста на картите.
    Отгоре надолу: „Купува се днес“ (пълни карти с плана) → „Чака пробив“ (под pivot с buy-stop — пълни карти) → „На радара (N)“ (сгъната таблица, причината от кода)
    → „Излязоха от вчера“; книгите (Track Record v2, buy-stop) — сгънати, под раздела. #}
 <section id="canslim">
   <h2>CANSLIM</h2>
+  {% if main %}{% include "main/canslim.html.j2" %}{% else %}
   {{ half_session_line(half_session_prev) }}
   {# 16.11.2026 (пакет 16.11, т. 13): емисии на акции при тикърите в книгите и наблюдаваните (картите го носят сами) #}
   {% if offering_lines %}<div class="small" style="color:var(--red);margin:0 0 8px">{% for l in offering_lines %}<div>{{ l }}</div>{% endfor %}<span style="color:var(--muted)">(EDGAR: 424B / S-1 / S-3 за последните {{ offering_days }} дни — книгите и наблюдаваните)</span></div>{% endif %}
@@ -1301,7 +1426,10 @@
   {% if premarket_missing %}<div class="small" style="font-size:12.5px;color:var(--yellow);margin:4px 0 8px">⚠ {{ premarket_missing }}</div>{% endif %}
   {% if nov %}{{ novelty_block(nov.canslim) }}<details class="nov-full"><summary>Пълните карти ({{ action_c|length + waiting|length }}) <span class="cs-hint">планът, алармата с обема, размерът</span></summary>{% endif %}
   <div class="cs-sub">Купува се днес · {{ action_c|length }}</div>
-  {% for st in action_c %}
+  {% endif %}
+  {% set new_t = mp.new_canslim if main else {} %}{# 20.12.2026: на главната — само новите / пробиващите, ред + сгъната пълна карта #}
+  {% for st in action_c if not main or st.ticker in new_t %}
+  {% if main %}{{ mp_canslim_row(new_t[st.ticker]) }}<details class="mp-card"><summary>пълна карта</summary>{% endif %}
   {% set p = st.plan %}
   {% set earn_modal_id = "earn-modal-action-" ~ st.ticker %}
   <div class="stock-card">
@@ -1388,8 +1516,9 @@
     </div>
   </div>
   {{ earnings_modal(earn_modal_id, st.earnings.recap) }}
+  {% if main %}</details>{% endif %}
   {% else %}
-  {% if data_warnings and data_warnings|selectattr('source', 'equalto', 'screener')|selectattr('level', 'equalto', 'error')|list %}
+  {% if main %}{% elif data_warnings and data_warnings|selectattr('source', 'equalto', 'screener')|selectattr('level', 'equalto', 'error')|list %}
   <div class="prose">Скринингът днес не се изпълни (липсват данни — виж предупреждението най-горе). Празният списък НЕ значи, че няма сетъпи.</div>
   {% else %}
   <div class="small cs-none">Днес няма потвърден пробив.</div>
@@ -1405,65 +1534,20 @@
     едновременно държане на двата.
   </div>
   {% endif %}
-  <div class="cs-sub">Чака пробив · {{ waiting|length }}</div>
+  {% if main %}
+  {% for st in waiting if st.ticker in new_t %}{{ mp_canslim_row(new_t[st.ticker]) }}<details class="mp-card"><summary>пълна карта</summary><div class="watch-grid">{{ waiting_card(st) }}</div></details>{% endfor %}
+  {% else %}<div class="cs-sub">Чака пробив · {{ waiting|length }}</div>
   {% if waiting %}
   <div class="watch-grid">
     {% for st in waiting %}
-    <div class="watch-card">
-      <span class="ticker">{{ st.ticker }}</span>
-      {% set cn = st.company|cname_t(st.ticker) %}{% if cn %}<span class="company">{{ cn }}</span>{% endif %}
-      {% if st.rs_rating is defined and st.rs_rating is not none %}<span class="rs-badge" title="RS rating — перцентил на претеглената 12-месечна доходност в универса{% if st.rs_rating_held %}; нов тикър влиза от {{ '%g'|format(rs_rating_min) }}, а такъв от предишния технически списък остава до {{ '%g'|format(rs_rating_stay) }} (хистерезис, 10.12){% endif %}">RS {{ st.rs_rating }}{% if st.rs_rating_held %} · задържан (вход ≥ {{ '%g'|format(rs_rating_min) }}){% endif %}</span>{% endif %}
-      {{ markers_html(st.markers) }}{{ rob_tag(st.ticker) }}
-      {# FIX 2026-09-23: маркерът RE-ENTRY пътува и до Watchlist картите
-         (слага се в apply_hard_rules ПРЕДИ класификацията), но обясняващият ред
-         беше само в Action шаблона — FTNT на 23.09 показа таг без обяснение. #}
-      {% if st.prev_position %}
-      <div class="re-entry" style="margin:6px 0 4px">↻ Предишна позиция от {{ st.prev_position.entry_date }}
-        приключи на {{ st.prev_position.resolution_date }} ({{ st.prev_position.outcome }}{% if st.prev_position.realized_r is not none %},
-        {{ "%+.1f"|format(st.prev_position.realized_r) }}R{% endif %}).</div>
-      {% endif %}
-      {% if st.earnings_gate and st.earnings_gate.soon %}<div class="earn-warn">{{ st.earnings_gate.text }}</div>{% elif st.earnings_warning %}<div class="earn-warn">{{ st.earnings_warning.text }}</div>{% endif %}
-      {% if st.earnings and st.earnings.earnings_status == "no_date" %}<div class="earn-warn">{{ no_date_text }}</div>{% endif %}
-      {% if st.corp_action %}<div class="corp-warn">{{ st.corp_action.text }}</div>{% endif %}
-      {% if st.get("spinoff_warning") %}<div class="corp-warn">{{ st.spinoff_warning.text }}</div>{% endif %}{% if st.get("merger_target") %}<div class="corp-warn">{{ st.merger_target.text }}</div>{% endif %}{% if st.get("offering_warning") %}<div class="corp-warn">{{ st.offering_warning }}</div>{% endif %}{% if st.get("deal_buyer") %}<div class="small" style="color:var(--muted)">{{ st.deal_buyer }}</div>{% endif %}
-      {# 12.10: потвърден пробив с жив запис в buy-stop книгата — неутрален ред (без "не нов вход") #}
-      {% if st.setup and st.setup.book_note %}<div class="small" style="font-size:12.5px;color:var(--muted);margin:4px 0">{{ st.setup.book_note }}</div>{% endif %}
-      {% set wh = why_here(st) %}{% if wh %}<p>Защо е тук: {{ wh }}</p>{% endif %}            {# 17.11.2026 (т. 2а): от кода, без AI #}
-      {# 17.11.2026 (пакет 2, т. 2 — А4): аларма с обем — вход само ако обемът го потвърди; нужният обем по часове (src/volume_alarm.py) #}
-      {% if st.volume_alarm %}<div class="watch-trigger" style="border-left-color:var(--yellow)"><b>Аларма:</b> {{ st.volume_alarm.text }}</div>{% endif %}
-      {# 07.10: жив запис в книгата, задействан (open/trailing) — картата казва изпълнения сигнал, не "чака пробив" #}
-      {% if not (st.setup and st.setup.triggered) %}
-      <div class="watch-trigger"><b>Trigger:</b> {{ st.ai.watchlist_trigger }}
-        · pivot ${{ st.pivot }} ({{ "%+.1f"|format(st.pct_from_pivot) }}%){% if st.pivot_held %} <span title="Нов тикър влиза до {{ '%g'|format(pivot_below_max) }}% под pivot, а такъв от предишния технически списък остава до {{ '%g'|format(pivot_below_stay) }}% (хистерезис, 10.12) — по-малко мигане на списъка" style="color:var(--yellow)">· задържан (вход ≤ {{ '%g'|format(pivot_below_max) }}% под pivot)</span>{% endif %}</div>
-      {% endif %}
-      {# FIX 2026-10-02 (пакет 1, т.1): код-изчислен сетъп — buy-stop ниво за кандидатите
-         под pivot; за останалите (над pivot без обем / extended) — причината от кода #}
-      {# 19.10.2026: задействан запис — текстът на книгата е долу (зелен); "Сетъп:" го повтаряше (EXPD 19.10) #}
-      {% if st.setup and not st.setup.triggered and st.ai.watchlist_reason_type != 'technical_gate' and st.setup.trigger_text not in (st.ai.watchlist_trigger or '') %}
-      <div class="watch-trigger"><b>Сетъп:</b> {{ st.setup.trigger_text }}</div>
-      {% endif %}
-      {% if st.setup and st.setup.triggered %}
-      <div class="buy-stop" style="color:var(--green)">{{ st.setup.trigger_text }}</div>
-      {% elif st.setup and st.setup.buy_stop %}
-      <div class="buy-stop">🎯 Buy-stop ${{ "%.2f"|format(st.setup.buy_stop) }} · валиден {{ st.setup.valid_label or ('до ' ~ (st.setup.valid_through[8:10] ~ '.' ~ st.setup.valid_through[5:7] if st.setup.valid_through else '—')) }}
-        · таван за вход ${{ "%.2f"|format(st.setup.max_chase) }}</div>
-      {# пакет 2: план при задействане — стоп, риск %, цел 1 (2R) и размер при sizing-а на режима, като при Action картата #}
-      {% set pp = st.plan_preview %}
-      {% if pp and pp.valid %}
-      <div class="buy-stop" style="margin-top:4px">📐 Ако се задейства:
-        {% if not st.levels %}вход ≈ ${{ "%.2f"|format(pp.entry_mid) }} · Stop ${{ "%.2f"|format(pp.stop_loss) }} (−{{ pp.risk_pct }}%) · {% endif %}Цел 1 (2R, {{ (pp.target_1_fraction * 100)|round|int }}% от позицията) ${{ "%.2f"|format(pp.target_1) }}
-        {% if pp.sizing_factor < 1 %}· режимен фактор {{ regime }} ×{{ pp.sizing_factor }}{% endif %}{% if regime == 'Cash' %} · режим Cash: нов Action не се дава, планът е само ориентир{% endif %}</div>
-      {% set bpn = book_plan_note(st.setup, pp, st.levels) %}{% if bpn %}<div class="lv-note" style="margin-top:4px">{{ bpn }}</div>{% endif %}
-      {{ levels_block(st.levels) }}
-      {% endif %}
-      {% endif %}
-    </div>
-    {% endfor %}
+{{ waiting_card(st) }}    {% endfor %}
   </div>
   {% else %}
   <div class="small cs-none">Няма кандидат под pivot с buy-stop.</div>
   {% endif %}
   {% if nov %}</details>{% endif %}
+  {% endif %}{# main #}
+  {% if main %}{% include "main/canslim_lists.html.j2" %}{% else %}
   {% if radar %}
   <details class="cs-radar">
     <summary>На радара ({{ radar|length }}) <span class="cs-hint">широк стоп, над зоната за покупка, без обем, спрени от режима или отчета — без вход днес</span></summary>
@@ -1506,9 +1590,10 @@
     {% for r in watchlist_exits.get("rows", []) %}<b>{{ r.ticker }}</b>: {{ r.reason }}{% if r.yesterday %} <span style="opacity:.8">({{ watchlist_exits_short or "в предишния бриф" }}: {{ r.yesterday }})</span>{% endif %}{{ " · " if not loop.last else "" }}{% else %}няма{% endfor %}
   </div>
   {% endif %}
+  {% endif %}{# main #}
 </section>
 
-{% if backtest and (backtest.total_resolved or backtest.open_positions or backtest.pending_positions or backtest.v1_archive or backtest.deal_closed) %}
+{% if not main and backtest and (backtest.total_resolved or backtest.open_positions or backtest.pending_positions or backtest.v1_archive or backtest.deal_closed) %}
 <section>
   {# 19.10.2026 (трети преглед, т. 18в): книгите на CANSLIM — веднага под Watchlist, сгънати (като книгата на Kullamägi под картите му) #}
   <details class="canslim-book">
@@ -1632,7 +1717,7 @@
 {% endif %}
 
 {# Пакет 1б (05.10): buy-stop кандидатите (Watchlist) — ОТДЕЛНА книга, измерване, не препоръка; не е позиция и не се слива с Action #}
-{% if backtest and backtest.buystop and backtest.buystop.enabled %}
+{% if not main and backtest and backtest.buystop and backtest.buystop.enabled %}
 {% set bs = backtest.buystop %}
 {% set bs_res = {"stopped": "стоп", "trailing_stop_exit": "trailing изход", "expired": "изтекла по време", "expired_in_trail": "изтекла в trail"} %}
 {% set bs_st = {"pending": "чака buy-stop", "open": "отворена", "trailing": "след цел 1 (trailing)"} %}
@@ -1717,7 +1802,7 @@
    ОТДЕЛНА стратегия (механичен скенер без AI, наблюдение на EP, собствена книга qm_breakout) — не е Action/Watchlist и не пипа размера на позициите ни; QM✓ върху нашите карти води тук #}
 {% set qb = backtest.qm_breakout if backtest and backtest.qm_breakout else none %}
 {% set our_qm = (action + watchlist)|map(attribute='ticker')|list %}
-{% if qm_cards or qm_diag or (qb and qb.enabled) %}
+{% if main %}{% include "main/qm.html.j2" %}{% elif qm_cards or qm_diag or (qb and qb.enabled) %}
 <section id="qm">
   <h2>Пробиви по Kullamägi (Breakout)</h2>
   {{ half_session_line(half_session_prev) }}
@@ -1876,7 +1961,7 @@
 </section>
 {% endif %}
 
-{% if qm_ep %}
+{% if main %}{% include "main/ep.html.j2" %}{% elif qm_ep %}
 <section id="qm-ep">
   <h2>Епизодични пивоти (EP) · гапове след новина</h2>
   <div class="qm-banner">
@@ -1939,6 +2024,8 @@
     {% if j %}<br><span style="color:var(--muted)">Дневникът на EP{% if j.since %} (от {{ j.since[8:10] }}.{{ j.since[5:7] }}){% endif %}: {% if j.n %}{{ j.n }} {{ 'гап' if j.n == 1 else 'гапа' }} — {{ j.held_pct|round|int }}% отварят ≥ {{ qm_ep_gap|round|int }}%, медиана на отварянето {{ "%+.1f"|format(j.median_open_gap_pct) }}%{% else %}още няма разрешени гапове{% endif %}{% if j.excluded %} · без дните на пазарен гап ({{ j.excluded }} гапа: {% for d in j.excluded_days %}{{ d[8:10] }}.{{ d[5:7] }}{{ ", " if not loop.last else "" }}{% endfor %}){% endif %}{% if j.phantom %} · без фантомните after-hours записи ({% for x in j.phantom %}{{ x.ticker }} {{ (x.session or "")[8:10] }}.{{ (x.session or "")[5:7] }}{{ ", " if not loop.last else "" }}{% endfor %} — една цена след затварянето){% endif %}{% if j.split %} · без записите, изкривени от сплит ({% for x in j.split %}<span title="{{ x.why }}">{{ x.ticker }} {{ (x.session or "")[8:10] }}.{{ (x.session or "")[5:7] }}</span>{{ ", " if not loop.last else "" }}{% endfor %}){% endif %}.{% set ro = j.r_open %}{% if ro and ro.r1 and ro.r1.n %}
     <br><span style="color:var(--muted)" title="10.12.2026: „отварят ≥ прага“ мери само дали гапът оцелява до отварянето. Тук — какво носи сделката: вход на отварянето, стоп {{ ro.stop_adr|round(1) }}× ADR20 под входа (като максималния стоп на картата), Low ≤ стоп → −1R.">Резултатът след отварянето (вход на отварянето, стоп {{ "%g"|format(ro.stop_adr) }}× ADR): ден 1 — средно {{ "%+.2f"|format(ro.r1.avg) }}R, медиана {{ "%+.2f"|format(ro.r1.median) }}R, печеливши {{ ro.r1.win_pct }}%, стоп {{ ro.r1.stopped }} от {{ ro.r1.n }}{% if ro.r5 and ro.r5.n %} · {{ ro.sessions }} сесии — средно {{ "%+.2f"|format(ro.r5.avg) }}R, медиана {{ "%+.2f"|format(ro.r5.median) }}R, печеливши {{ ro.r5.win_pct }}%, стоп {{ ro.r5.stopped }} от {{ ro.r5.n }}{% endif %}.{% endif %}</span>
     {% elif qm_ep.log and qm_ep.log.entries %}<br><span style="color:var(--muted)">Дневникът на EP: записи {{ qm_ep.log.entries }}, разрешени {{ qm_ep.log.resolved }}{% if qm_ep.log.resolved %}; {{ qm_ep.log.held_at_open }} от тях отварят ≥ {{ qm_ep_gap|round|int }}%{% endif %}.</span>{% endif %}
+    {# 20.12.2026 (пакет 20.12): до днес — само в имейла; имейлът вече е от главната #}
+    {% for x in ep_yesterday %}<br><span style="color:var(--muted)">{{ x }}</span>{% endfor %}
   </div>
 </section>
 {% endif %}
@@ -2026,7 +2113,7 @@
 {% endmacro %}
 {% set gwh = backtest.get("glb_wish_high") if backtest else none %}
 {% set glbg = glb_groups(glb_candidates, gwh) %}
-{% if glb_candidates or glb_status or (gwh and gwh.enabled) %}
+{% if main %}{% include "main/glb.html.j2" %}{% elif glb_candidates or glb_status or (gwh and gwh.enabled) %}
 <section id="glb">
   <h2>GLB Watchlist · Green Line Breakout</h2>
   {{ half_session_line(half_session_prev) }}
@@ -2116,14 +2203,14 @@
   {% else %}<div class="small" style="font-size:12.5px;color:var(--muted)">Още няма записани пробиви{% if gw.track_from %} — записват се от {{ gw.track_from }} нататък{% endif %}.</div>{% endif %}
 </section>
 {% endmacro %}
-{% if gwh and gwh.enabled %}
+{% if not main and gwh and gwh.enabled %}
 {% call gw_section(gwh, glb_wish_book_name, glb_wish_high_replay, "glb_wish_high") %}
     <b>Правилото на Eric Wish:</b> зелената линия е най-високата цена (High) на месечен бар, непробита поне {{ glb_min_months }} месеца; вход при затваряне над нея, изход при първото затваряне под същата линия (замразена при входа);
     при close под нея той продава и може да купи пак при close обратно над нея — тук всеки нов пробив е нов запис.
 {% endcall %}
 {% endif %}
 {% set gw = backtest.get("glb_wish") if backtest else none %}
-{% if gw and gw.enabled %}
+{% if not main and gw and gw.enabled %}
 {% if gw.archived_from %}
 {# 03.11.2026 (т. 15, 7): архивът — един ред и сгънатите записи; изчезва сам, когато се затвори последният отворен запис #}
 {% if gw.open or gw.pending %}
@@ -2148,7 +2235,7 @@
 
 {# Пакет 4б т.в: секцията "Insider Buying" отпадна — остава маркерът INS✓ (кой, кога, колко — hover/клик) върху кандидатите и позициите #}
 {# 21.10.2026 (етап 4): видим ред за Form 4 — и при нула, вместо тишина #}
-{% if form4_line %}<div class="small" style="font-size:12.5px;color:var(--muted);margin:10px 0 0">{{ form4_line }}</div>{% endif %}
+{% if form4_line and not main %}<div class="small" style="font-size:12.5px;color:var(--muted);margin:10px 0 0">{{ form4_line }}</div>{% endif %}
 
 <section>
   <h2>Исторически архив</h2>
@@ -2173,6 +2260,7 @@
   или предложение за покупка/продажба на ценни книжа. Данните идват от публични API-та
   и могат да съдържат грешки или закъснения. Всяко инвестиционно решение е лична отговорност.
   <br>Генерирано автоматично · Персонален AI Инвестиционен Бриф v2.0
+  {% if main %}<div class="audit-link"><a href="audit.html">одит</a></div>{% endif %}
 </footer>
 
 </div>
@@ -2221,8 +2309,12 @@
       msg.textContent = "Няма бриф за " + d + " (уикенд, празник или извън архива).";
       return;
     }
-    frame.src = "archive/" + d + ".html";
-    frame.hidden = false;
+{% if main %}    frame.src = "archive/" + d + ".html";
+{% else %}    // 20.12.2026: одитната страница отваря одитния бриф за деня; преди 21.12.2026 има само един файл
+    fetch("archive/" + d + "-audit.html", { method: "HEAD", cache: "no-store" })
+      .then(function (x) { frame.src = "archive/" + d + (x.ok ? "-audit" : "") + ".html"; })
+      .catch(function () { frame.src = "archive/" + d + ".html"; });
+{% endif %}    frame.hidden = false;
     frame.style.height = "1400px";
     var i = dates.indexOf(d);
     if (i !== -1) {

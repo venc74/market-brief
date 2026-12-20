@@ -57,7 +57,7 @@ assert res["missing"]["n"] == 4 and [x["ticker"] for x in res["missing"]["import
 assert res["missing"]["text"].startswith("Без премаркет цена: 4 от 7 (57%)")
 day = {**FX["preopen"], "missing": res["missing"]}
 mail = preopen.email_html(day)
-assert "Без премаркет цена: 4 от 7 (57%)" in mail and "От картите, книгите и наблюдаваните: ACM." in mail
+assert "Без премаркет цена" not in mail      # 20.12.2026 (пакет 20.12): подробностите са в одитната страница
 bb = copy.deepcopy(B19); bb["preopen"] = day
 with contextlib.redirect_stdout(io.StringIO()):
     page = render.render_dashboard(bb, publish=False)

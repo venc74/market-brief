@@ -83,7 +83,8 @@ with contextlib.redirect_stdout(io.StringIO()):
 txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))
 assert "Нощта · отчетите след затварянето на 17.11 и фючърсите" in txt and "NVDA · NVIDIA" in txt and "EPS $2.68 срещу $2.47 очаквана (Nasdaq)" in txt
 assert txt.index("Нощта · отчетите") < txt.index("Пазарен термометър")
-assert "Нощта · отчетите след затварянето на 17.11" in mail and "ES (S&amp;P 500 фючърс) +0.19%" in mail
+mt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", mail))                                             # 20.12.2026: кратко, движението първо
+assert "Нощта" in mt and "S&amp;P +0.19%" in mt and "EPS $2.68 срещу $2.47" in mt and "Източник" not in mt
 b2 = copy.deepcopy(B); b2.pop("overnight", None)
 with contextlib.redirect_stdout(io.StringIO()):
     assert "Нощта · отчетите" not in render.render_dashboard(b2, publish=False)

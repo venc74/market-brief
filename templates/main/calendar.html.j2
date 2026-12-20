@@ -1,0 +1,10 @@
+{% if mp.calendar %}
+<section>
+  <h2>Календар на седмицата</h2>{{ mp_warn("calendar") }}
+  {% if mp.bls %}<div class="mp-warn" id="bls-key">⚠ {{ mp.bls }}</div>{% endif %}
+  {% for d in mp.calendar.days %}<div class="mp-day{% if d.today %} today{% endif %}"><b>{{ d.weekday }} {{ d.dm }}</b>{% if d.today %} · днес{% endif %}{% if d.missing %} — <span style="color:var(--yellow)">{{ d.missing }}</span>{% elif not d.lines %} — <span style="color:var(--muted)">няма</span>{% endif %}
+    {% if d.lines %}<ul>{% for l in d.lines %}<li>{{ l }}</li>{% endfor %}</ul>{% endif %}</div>{% endfor %}
+  {% call mp_how() %}Отчетите на компаниите с тегло над 2% в S&amp;P 500, с капитализация над ${{ (week_calendar or {}).cap_min_bn or 100 }} млрд и на нашите тикъри; Fed — речи, протоколи, решения; основните данни с консенсуса. Часовете са по Берлин.{% endcall %}
+</section>
+{% elif mp.bls %}<div class="mp-warn" id="bls-key">⚠ {{ mp.bls }}</div>
+{% endif %}

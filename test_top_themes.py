@@ -71,7 +71,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     mail = render.render_email(b)
 txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))
 assert "Топ теми" in txt and f"„{s['headline']}“" in txt and "4 източника: AP, CNBC, FT, Reuters · 11 заглавия" in txt and txt.index("Топ теми") < txt.index("Пазарен термометър")
-assert "Топ теми" in mail and "4 източника" in mail
+assert "Топ теми" in mail and "4 изд." in mail and "11 заглавия" not in mail
 p = ai_brief.macro_user_prompt({}, [], {"indicators": []}, themes=T19)
 assert "ТОП ТЕМИ НА ДЕНЯ" in p and "САМО факти" in p
 print("  ✓ „Топ теми“ над термометъра, в имейла и в промпта на разказа (само факти от заглавията)")

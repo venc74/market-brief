@@ -87,6 +87,7 @@ assert glb_ctva["corp_action"]["date"] == "2026-10-01" and "corp_action" not in 
 with contextlib.redirect_stdout(io.StringIO()):
     page = render.render_dashboard(copy.deepcopy(b)); mail = render.render_email(copy.deepcopy(b))
 WARN = "⚠ корпоративно действие на 01.10"
+assert mail.count(WARN) == 3                                                                          # 20.12.2026: и GLB картата на CTVA е в „Нови сетъпи днес“
 assert page.count('class="corp-warn"') == 3 and page.count(WARN) == 3
 def around(h, marker, before=3000):
     i = h.index(marker); return htmllib.unescape(re.sub(r"<[^>]+>", " ", h[max(0, i - before):i]))
@@ -94,8 +95,8 @@ assert "CTVA" in around(page[page.index("GLB Watchlist"):], WARN) and "EXPD" in 
 qm_i = page.index('class="corp-warn"', page.index('<div class="qm-grid"')); assert "SN" in htmllib.unescape(re.sub(r"<[^>]+>", " ", page[qm_i - 3000:qm_i]))
 print("  ✓ страница: ред «⚠ корпоративно действие на 01.10 …» точно на трите карти — реалната карта на CTVA в GLB (P няма), Watchlist (EXPD) и QM (SN)")
 w1 = mail.index(WARN); w2 = mail.index(WARN, w1 + 1)
-assert mail.count(WARN) == 2 and "EXPD" in htmllib.unescape(re.sub(r"<[^>]+>", " ", mail[w1 - 900:w1])) and "SN" in htmllib.unescape(re.sub(r"<[^>]+>", " ", mail[w2 - 900:w2]))
-print("  ✓ имейл: редът е под Watchlist картата EXPD (трети преглед, 16.10 — Watchlist в имейла носи предупрежденията като на страницата) и под QM картата SN")
+assert "EXPD" in htmllib.unescape(re.sub(r"<[^>]+>", " ", mail[w1 - 900:w1])) and "SN" in htmllib.unescape(re.sub(r"<[^>]+>", " ", mail[w2 - 900:w2]))
+print("  ✓ имейл: редът е под редовете на EXPD, SN и CTVA")
 b2 = copy.deepcopy(B2)
 t0 = b2["action"][0]["ticker"]
 ca.annotate([b2["action"], b2["watchlist"]], "2026-10-09", fetch=series_for(t0))

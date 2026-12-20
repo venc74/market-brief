@@ -9,7 +9,7 @@ options_record.yml (17.11.2026: записът на опциите е махна
       катализатора БЕЗ AI: 8-K след затварянето (точките, qm_ep.company_filings) и първото заглавие за компанията — дословно (Yahoo RSS, qm_ep.rank_headlines);
   (б) нивата: „Чака пробив“ (buy-stop), картите по Kullamägi (нивото) и живите записи в книгите — чакащ запис над нивото си, отворен под стопа си, „GLB по Уиш“ под линията;
   (в) наблюдаваните с гап ≥ ±config.PREOPEN_WATCH_GAP_PCT.
-Изход: data/preopen/<дата>.json; карето „Преди отварянето“ най-горе на страницата (docs/index.html се рендерира наново от сутрешния бриф + карето — стои до следващия сутрешен
+Изход: data/preopen/<дата>.json; карето „Преди отварянето“ най-горе на страницата (docs/index.html и docs/audit.html се рендерира наново от сутрешния бриф + карето — стои до следващия сутрешен
 бриф); кратък имейл САМО ако (а), (б) или (в) има нещо — веднъж на ден (отметката е в JSON-а).
 
 Чисти функции (premarket_point / scan / level_checks / watch_gaps / email_html) + мрежа само в fetch_* и main. Graceful: всяка част е в try/except и дава частичен резултат.
@@ -618,12 +618,6 @@ def red_8k(filings: list | None) -> list[str]:
     return qm_ep.red_8k(filings)
 
 
-def qm_ep_sources_note(row: dict) -> str | None:
-    """04.11.2026 (С1): „8-K: не се провери (…) · заглавия: не се провериха (…)“ — qm_ep.sources_note."""
-    from src import qm_ep
-    return qm_ep.sources_note(row)
-
-
 # 10.11.2026 (т. 3): заглавие за икономически данни — по вида; измерено върху 2 923 реални заглавия на Reuters и AP (Google News, 01.10–10.11.2026):
 # 23 попадения, всички за американски данни (или очакването им), нито едно странично; чуждите данни (UK, Индия, Китай, Бразилия) — вън.
 _ECON_RX = {
@@ -715,11 +709,6 @@ def econ_block(fetched: dict | None, now_utc) -> tuple[list[dict], str | None]:
     if f.get("feeds") and len(f.get("feeds_empty") or []) >= f["feeds"]:
         return [], f"нито един от {f['feeds']} фийда не върна заглавия след {config.PREOPEN_ECON_SINCE_NY} Ню Йорк"
     return econ_headlines(f.get("items") or [], now_utc), None
-
-
-def econ_line(x: dict) -> str:
-    """„„US consumer prices rise above expectations in October“ · Reuters · 08:46 Ню Йорк (14:46 Берлин)“ — страницата и имейлът; от 16.11 (т. 9) и „ — очаквания …“."""
-    return f"„{x['title']}“ · {x['source']} · {x['time_ny']} Ню Йорк ({x['time_berlin']} Берлин)" + (f" — {x['expectations']}" if x.get("expectations") else "")
 
 
 def attach_expectations(rows: list[dict], calendar_fn, day) -> None:
@@ -1031,8 +1020,13 @@ def market_section(market_fn, weights_fn, now_utc, day: str, quote_fn=None) -> d
 
 
 def has_news(res: dict) -> bool:
-    return bool(res.get("gaps") or res.get("levels") or res.get("watch") or res.get("ep_morning") or res.get("econ")      # 10.11.2026 (т. 2–3): и сутрешните EP кандидати, и данните
-                or (res.get("group_moves") or {}).get("rows"))                  # 04.12.2026 (А1в): груповото движение в премаркета — повод за имейл; новините сами — не
+    """
+    Повод за имейл: нещо, което карето показва на главната страница — пресечено ниво, гап при наблюдавани / карти / книги, гап ≥ +10% (EP), сутрешните EP кандидати
+    (10.11.2026), груповото движение (04.12.2026) или излезли данни. Новините и големите имена от S&P 500 сами — не (12.11 и 04.12.2026).
+    20.12.2026 (пакет 20.12): данните са числата (econ_today), не заглавията — те са в одита; върху 32-те записани карета (04.11–18.12) поводът е същият без 13.11.
+    """
+    return bool(any(res.get(k) for k in ("gaps", "levels", "watch", "held", "ep_morning")) or (res.get("econ_today") or {}).get("released")
+                or (res.get("group_moves") or {}).get("rows"))
 
 
 def qm_ep_sector_bounce(gaps: list[dict]) -> list[dict]:
@@ -1082,99 +1076,42 @@ def send_email(res: dict, prev: dict | None, now) -> dict:
 
 
 def email_html(res: dict) -> str:
-    """Краткият имейл — само ако има нещо (has_news) или режимът е сменен в 15:05. Чиста функция."""
+    """
+    Имейлът в 15:05 — същото, което показва главната страница (20.12.2026, пакет 20.12; main_page.box): смяната на режима, събитията, „Данни днес“, гаповете (EP), отчетът на
+    наблюдаван и новите заглавия за нашите тикъри. Покритието, фючърсите, източниците — в одитната страница. Чиста функция.
+    """
+    from src import main_page
     e = _html.escape
-    li = lambda xs: "<ul style='margin:4px 0 10px;padding-left:18px'>" + "".join(f"<li style='margin:2px 0'>{x}</li>" for x in xs) + "</ul>"
-    parts = [f"<div style='font-family:Arial,sans-serif;font-size:13px;color:#111'><b>Преди отварянето · {e(res['date'][8:10])}.{e(res['date'][5:7])}, "
-             f"{e(res.get('time_ny', ''))} Ню Йорк ({e(res.get('time_berlin', ''))} Берлин)</b><br><span style='color:#6b7280'>Само информация, не препоръка. Цените са от премаркета "
-             f"(Yahoo, 5-минутни бари); обемът там често липсва.</span>"]
-    rc = res.get("regime_change")
+    rc, b = res.get("regime_change"), main_page.box(res)
+    row = lambda x: f"<div style='margin:4px 0'>{x}</div>"
+    head = lambda x: f"<div style='margin-top:10px'><b>{x}</b></div>"
+    parts = [f"<div style='font-family:Arial,sans-serif;font-size:13px;color:#111'><b>Преди отварянето · {e(res['date'][8:10])}.{e(res['date'][5:7])}, {e(res.get('time_berlin', ''))}</b>"]
     if rc:                                                                          # 20.12.2026: първо новото — режимът и условията му
         parts.append(f"<div style='margin-top:8px;padding:8px 10px;border-left:4px solid #991b1b;font-size:15px'><b>Режимът е сменен: {e(rc['from'])} → {e(rc['to'])}</b>"
                      + (f"<div style='font-size:12.5px;margin-top:3px'>{e(rc['line'])}</div>" if rc.get("line") else "")
                      + (f"<div style='font-size:12.5px;margin-top:3px'><b>{e(config.CASH_BLOCK_TEXT)}.</b></div>" if rc["to"] == "Cash" else "") + "</div>")
-    if res.get("recomputed"):                                                       # 19.12.2026 (пакет 19.12, Б3)
-        parts.append(f"<div style='margin-top:6px;padding:6px 9px;border-left:3px solid #92400e'><b>↻ {e(res['recomputed'])}</b></div>")
-    if res.get("recompute_note"):
-        parts.append(f"<div style='margin-top:6px;color:#991b1b'>⚠ {e(res['recompute_note'])}</div>")
-    if volume_note(res):
-        parts.append(f"<div style='margin-top:6px;color:#92400e'>⚠ {e(volume_note(res))}.</div>")
-    cov = res.get("coverage") or {}
-    if cov.get("note"):                                                             # 10.12.2026 (пакет 10.12, А7): покритието и причината
-        parts.append(f"<div style='margin-top:6px;color:#6b7280;font-size:12px'>Премаркет за {cov.get('with_pm')} от {cov.get('requested')} тикъра — {e(cov['note'])}.</div>")
-    if cov.get("partial"):                                                          # 04.11.2026 (С3)
-        parts.append(f"<div style='margin-top:6px;color:#991b1b'>⚠ Частично: {e(cov['reason'])} — празното НЕ значи, че няма гапове.</div>")
-    if (res.get("missing") or {}).get("text"):                                     # 16.11.2026 (т. 5)
-        parts.append(f"<div style='margin-top:6px;color:#6b7280;font-size:12px'>{e(res['missing']['text'])}</div>")
-    if (res.get("recheck") or {}).get("text"):                                     # 04.12.2026 (А6): ключовите — второ теглене и котировката
-        parts.append(f"<div style='margin-top:4px;color:#6b7280;font-size:12px'>{e(res['recheck']['text'])}</div>")
-    if (res.get("market") or {}).get("text"):                                      # 12.11.2026 (т. 1)
-        parts.append(f"<div style='margin-top:8px'><b>Пазарът преди отварянето:</b> {e(' '.join(res['market']['text']))}</div>")
-    for r in (res.get("group_moves") or {}).get("rows") or []:                     # 04.12.2026 (А1а / А1в): груповото движение в премаркета — от цените
-        parts.append(f"<div style='margin-top:10px;font-weight:bold'>{e(r['text'])}</div>")
-        parts += [f"<div style='margin:2px 0 2px 12px'>„{e(h['title'])}“ <span style='color:#6b7280'>— {e(h.get('source') or '')}, {e(utc_hm(h.get('published')))}</span></div>"
-                  for h in r.get("headlines") or []] or ["<div style='margin:2px 0 2px 12px;color:#6b7280'>заглавия в пазарния пул за тези имена / темата: няма</div>"]
-    nr = res.get("news")
-    if nr:                                                                          # 04.12.2026 (А1в): новините след сутрешния бриф — без AI
-        parts += [f"<div style='margin-top:8px;color:#6b7280;font-size:12px'>{e(x)}</div>" for x in news_refresh_lines(nr)]
-        th = [t for t in nr.get("themes") or [] if t.get("new_theme") or t.get("n_new")]
-        if th:
-            parts.append("<div style='margin-top:6px'><b>Топ темите сега</b> <span style='color:#6b7280'>(новите и нараслите от сутринта)</span></div>")
-            parts.append(li([theme_line(t, e) for t in th]))
-        if nr.get("ours"):
-            parts.append("<div style='margin-top:6px'><b>Нови заглавия за нашите тикъри</b></div>")
-            parts.append(li([f"<b>{e(', '.join(x['tickers']))}</b> „{e(x['title'])}“ <span style='color:#6b7280'>— {e(x.get('source') or '')}, {e(utc_hm(x.get('published')))}</span>"
-                             for x in nr["ours"]]))
-    et = res.get("econ_today") or {}
-    if et.get("released") or et.get("upcoming") or et.get("fed_past"):              # 04.12.2026 (Б8): числата и предстоящите; 10.12.2026 (А4): и Fed
-        from src import econ_actuals
-        parts.append("<div style='margin-top:10px'><b>Икономически данни днес</b> <span style='color:#6b7280'>(часът — Ню Йорк; числата — BLS, консенсус и предишно — Nasdaq; без AI)</span></div>")
-        if et.get("released"):
-            parts.append(li([e(econ_actuals.line(x)) for x in et["released"]]))
-        if et.get("upcoming"):
-            parts.append(f"<div style='margin:4px 0'>{e(econ_actuals.upcoming_line(et['upcoming']))}</div>")
-        if et.get("fed_past"):                                                      # 10.12.2026 (А4)
-            parts.append(f"<div style='margin:4px 0;color:#6b7280'>{e(econ_actuals.fed_past_line(et['fed_past']))}</div>")
-    if res.get("econ"):                                                             # 10.11.2026 (т. 3)
-        parts.append(f"<div style='margin-top:10px'><b>Икономически данни след {config.PREOPEN_ECON_SINCE_NY} Ню Йорк</b> <span style='color:#6b7280'>(заглавията дословно, без AI)</span></div>")
-        parts.append(li([e(econ_line(x)) for x in res["econ"]]))
-    if res.get("econ_error"):
-        parts.append(f"<div style='margin:4px 0;color:#92400e'>Заглавията за икономически данни не се провериха ({e(res['econ_error'])}) — празното НЕ значи, че няма.</div>")
-    if res.get("gaps"):
-        parts.append("<div style='margin-top:10px'><b>EP — гапове ≥ +%g%% в премаркета</b></div>" % config.PREOPEN_GAP_PCT)
-        parts += [f"<div style='margin:4px 0;color:#92400e'>{e(x['text'])}</div>" for x in res.get("sector_bounce") or []]      # 06.11.2026 (т. 10)
-        if (res.get("market_gap") or {}).get("gap"):                                # 23.11.2026 (пакет 23.11, т. 4): ден на пазарен гап
-            parts.append(f"<div style='margin:4px 0;color:#92400e'><b>⚠ {e(res['market_gap']['text'])}</b> — гаповете без собствена новина или 8-K са пазарен ход, не индивидуален сетъп.</div>")
-        parts.append(li([f"<b>{e(g['ticker'])}</b>" + (" <span style='color:#92400e'>(пазарен ход)</span>" if g.get("market_move") else
-                                                     " <span style='color:#6b7280'>(без ясен катализатор)</span>" if g.get("no_catalyst") else "")      # 04.12.2026 (А11)
-                         + f" {g['gap_pct']:+.1f}% (${g['pm_price']:.2f}; затваряне ${g['prev_close']:.2f})"
-                         + (f" · обем в премаркета {g['pm_volume']:,.0f}".replace(",", " ") if g.get("pm_volume") else "")
-                         + (f" · {neglect_label(g['ret63_pct'], g.get('neglect'))} (3 мес. {g['ret63_pct']:+.0f}%)" if g.get("ret63_pct") is not None else "")      # 11.11.2026 (т. 3)
-                         + "".join(f"<br><span style='color:#374151'>{e(f['text'])}</span>" for f in g.get("filings_8k") or [])
-                         + "".join(f"<br><b style='color:#991b1b'>{e(x)}</b>" for x in red_8k(g.get("filings_8k")))      # 10.11.2026 (т. 1)
-                         + (f"<br><b>{e(g['earnings_text'])}</b>" if g.get("earnings_text") else "")              # 17.11.2026 (т. 6)
-                         + (f"<br><span style='color:#374151'>„{e(g['headline']['title'])}“" + (f" · {e(g['headline']['source'])}" if g["headline"].get("source") else "") + "</span>"
-                            + (f" <span style='color:#6b7280'>— {e(g['no_catalyst']['why'])}</span>" if (g.get("no_catalyst") or {}).get("why") else "")
-                            if g.get("headline") else "")
-                         + (f"<br><span style='color:#92400e'>{e(qm_ep_sources_note(g))}</span>" if qm_ep_sources_note(g) else "")      # 04.11.2026 (С1)
-                         for g in res["gaps"]]))
-    if res.get("ep_morning"):                                                       # 10.11.2026 (т. 2, SANM)
-        parts.append("<div style='margin-top:10px'><b>Сутрешните EP кандидати извън гаповете</b></div>")
-        parts.append(li([f"<b>{e(x['ticker'])}</b> " + (f"<span style='color:#92400e'>{e(x['text'])}</span>" if x.get("no_price") else e(x["text"])) for x in res["ep_morning"]]))
-    if res.get("ep_morning_error"):
-        parts.append(f"<div style='margin:4px 0;color:#92400e'>Сутрешните EP кандидати не се провериха ({e(res['ep_morning_error'])}).</div>")
-    if res.get("levels"):
-        parts.append("<div><b>Нивата в премаркета</b></div>")
-        parts.append(li([f"<b>{e(x['ticker'])}</b> · {e(x['what'])} — {e(x['kind'])} ${x['level']:.2f} (премаркет ${x['pm_price']:.2f}, {x['pct']:+.1f}%)" for x in res["levels"]]))
-    if res.get("watch"):
-        parts.append("<div><b>Наблюдаваните (гап ≥ ±%g%%)</b></div>" % config.PREOPEN_WATCH_GAP_PCT)
-        parts.append(li([f"<b>{e(x['ticker'])}</b> {x['gap_pct']:+.1f}% (${x['pm_price']:.2f}; затваряне ${x['prev_close']:.2f}"
-                         + (" — последният 5-мин. бар, няма го в сутрешния бриф" if x.get("close_src") == "5m" else "") + ")" for x in res["watch"]]))
-    for r in res.get("watch_earnings") or []:                                       # 17.12.2026 (пакет 17.12, Б6): отчет днес на наблюдаван
-        parts.append(f"<div style='margin:6px 0;padding:4px 8px;border-left:3px solid #ca8a04'><b>📊 {e(r['text'])}</b></div>")
-    if (res.get("quiet") or {}).get("text"):                                        # 11.12.2026 (пакет 11.12, А4): не е повод за имейл сам
-        parts.append(f"<div style='margin:6px 0;color:#6b7280;font-size:12px'>{e(res['quiet']['text'])}</div>")
-    return "".join(parts) + "</div>"
+    parts += [f"<div style='margin-top:6px;color:#92400e'>⚠ {e(w)}</div>" for w in b["warn"]]
+    parts += [f"<div style='margin-top:8px'><b>{e(x)}</b></div>" for x in main_page.moves({"preopen": res})]
+    if b["events"]:
+        parts.append("<div style='margin-top:8px'></div>")
+        parts += [row((f"<b>{e(x['ticker'])}</b> " if x["ticker"] else "") + f"<span style='color:{'#991b1b' if x['bad'] else '#166534'}'>{e(x['text'])}</span>") for x in b["events"]]
+    parts += [f"<div style='margin:6px 0;padding:4px 8px;border-left:3px solid #ca8a04'><b>📊 {e(r['text'])}</b></div>" for r in res.get("watch_earnings") or []]
+    if b["data"]:
+        parts.append(head("Данни днес"))
+        parts += [row(f"<b>{e(d['name'])}</b> {e(d['text'])}" if d["out"] else f"{e(d['time'] or '—')} · {e(d['name'])}" + (f" ({e(d['text'])})" if d["text"] else "")) for d in b["data"]]
+    if b["gaps"] or b["ep_morning"]:
+        parts.append(head("EP — гапове в премаркета"))
+        parts += [f"<div style='margin:4px 0;color:#92400e'>{e(x)}</div>" for x in b["bounce"] if b["gaps"]]
+        if (res.get("market_gap") or {}).get("gap"):
+            parts.append("<div style='margin:4px 0;color:#92400e'>⚠ ден на пазарен гап — гаповете без собствена новина са пазарният ход</div>")
+        parts += [row(f"<b>{e(g['ticker'])}</b>" + (f" · {e(g['company'])}" if g.get("company") else "") + f" <b>{e(g['gap'])}</b> {e(g['text'])}"
+                      + "".join(f" · {e(n)}" for n in g["notes"]) + "".join(f"<br><b style='color:#991b1b'>{e(x)}</b>" for x in g["red"])) for g in b["gaps"]]
+        parts += [row(f"<b>{e(t)}</b> {e(x)}") for t, x in b["ep_morning"].items()]
+    ours = (res.get("news") or {}).get("ours") or []
+    if ours:
+        parts.append(head("Нови заглавия за нашите тикъри"))
+        parts += [row(f"<b>{e(', '.join(x['tickers']))}</b> {e(main_page.strip_tail(x.get('title'), x.get('source')))} <span style='color:#6b7280'>· {e(x.get('source') or '')}</span>") for x in ours]
+    return "".join(parts) + f"<div style='margin-top:12px;font-size:12px'><a href='{e(config.DASHBOARD_URL)}'>Отвори брифа</a></div></div>"
 
 
 LAST_FETCH: dict = {}          # 04.11.2026 (С3): {"batches", "batches_failed"} от последното fetch_5m
@@ -1367,13 +1304,6 @@ def utc_hm(p: str | None) -> str:
     return f"{p[8:10]}.{p[5:7]} {p[11:16]} UTC" if len(p) >= 16 else ""
 
 
-def theme_line(t: dict, esc=lambda x: x) -> str:
-    """Темата в 15:05: „„заглавие“ (източник · N издателя · M заглавия · +K след сутринта / нова от сутринта)“. Чиста функция."""
-    tags = [f"{t.get('source')}", f"{t.get('n_publishers')} издателя", f"{t.get('n_headlines')} заглавия"]
-    tags.append("нова от сутринта" if t.get("new_theme") else (f"+{t['n_new']} след сутринта" if t.get("n_new") else "без нови заглавия"))
-    return f"„{esc(t.get('headline') or '')}“ ({esc(' · '.join(tags))})"
-
-
 def news_refresh_lines(nr: dict | None) -> list[str]:
     """Редовете за карето и имейла (без AI): колко нови заглавия и откъде, новите / нараснали теми, заглавията за нашите тикъри. Чиста функция."""
     if not isinstance(nr, dict):
@@ -1504,6 +1434,9 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
             print(f"[preopen] груповото движение: {type(e).__name__}: {e}")
         res["levels"] = level_checks(pts, waiting, qm_cards, records or [], res["date"])
         res["watch"] = watch_gaps(pts, watched or [], watch_closes(brief))
+        # 20.12.2026 (пакет 20.12, т. 5): гап ≥ ±3% и при картите и книгите — когато не са пресекли ниво (тогава са в levels) и не са в наблюдаваните
+        skip = {x["ticker"] for x in res["levels"]} | set(watched or []) | set(ex or ())
+        res["held"] = watch_gaps(pts, [t for t in dict.fromkeys(extra) if t and t not in skip])
         res["volume_note"] = volume_note(res)
         # 27.11.2026 (уикенд пакет, т. 7): какво очаква календарът днес (сутрешният бриф, вкл. последните известни) — при празни заглавия редът казва какво липсва
         try:
@@ -1551,7 +1484,7 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
         print(f"[preopen] денят на пазарен гап: {type(e).__name__}: {e}")
     try:                                                                               # 11.12.2026 (пакет 11.12, А4): ключовите с цена, които карето иначе не показва (KLAR)
         if res.get("ok") and _pts_all is not None:
-            shown = {x.get("ticker") for k in ("gaps", "levels", "watch", "ep_morning") for x in res.get(k) or []}
+            shown = {x.get("ticker") for k in ("gaps", "levels", "watch", "held", "ep_morning") for x in res.get(k) or []}
             res["quiet"] = quiet_block(_pts_all, watched or [], _important, shown, watch_closes(brief), ex=_ex)
             res["quiet"]["text"] = quiet_text(res["quiet"])
     except Exception as e:
@@ -1651,7 +1584,7 @@ def _late_box(now, day: str, why: str) -> None:
 def main(now_utc=None) -> int:
     """
     Входната точка (options_record.yml): прозорецът (09:00–09:30 Ню Йорк, ден със сесия — PREOPEN_START_NY / PREOPEN_OPEN_NY) → run → data/preopen/<дата>.json →
-    docs/index.html наново (сутрешният бриф + карето) → имейл, ако има нещо и още не е пратен днес. Изход 1 само при провал на тегленето.
+    docs/index.html и docs/audit.html наново (сутрешният бриф + карето) → имейл, ако има нещо и още не е пратен днес. Изход 1 само при провал на тегленето.
     """
     now = now_utc or dt.datetime.now(dt.timezone.utc)
     why = skip_reason(now)
@@ -1733,7 +1666,7 @@ def main(now_utc=None) -> int:
             brief["preopen"] = res
             page = config.DOCS_DIR / "index.html"
             gen = morning_generated(page.read_text(encoding="utf-8") if page.exists() else None)
-            render.render_dashboard(brief, publish=False, as_of=dt.date.fromisoformat(day), generated=gen)   # само docs/index.html — карето стои до следващия сутрешен бриф
+            render.render_dashboard(brief, publish=False, as_of=dt.date.fromisoformat(day), generated=gen)   # само docs/index.html и docs/audit.html — карето стои до следващия сутрешен бриф
         except Exception as e:
             print(f"::warning::[preopen] страницата не се рендерира: {type(e).__name__}: {e}")
     if not res["ok"]:

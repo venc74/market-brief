@@ -63,6 +63,6 @@ with contextlib.redirect_stdout(io.StringIO()):
     page = flat(render.render_dashboard(b, publish=False))
     mail = flat(preopen.email_html(box))
 assert "Премаркет за 501 от 918 тикъра (универсът на скенерите 915, както сутринта + 3 извън него — наблюдаваните, картите и книгите) — 55% — под обичайното" in page
-assert "Премаркет за 501 от 918 тикъра — 55% — под обичайното" in mail
+assert "501 от 918" not in mail      # 20.12.2026 (пакет 20.12): подробностите са в одитната страница (непълен е само под прага)
 print("  ✓ редът на страницата и в имейла")
 print("\n✅ test_preopen_coverage_note: всичко мина")

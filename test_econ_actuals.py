@@ -105,7 +105,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     mail = flat(preopen.email_html(box))
 assert "Икономически данни днес · часът — Ню Йорк" in page and L[2] in page and "Предстоят днес: 10:00 Ню Йорк (16:00 Берлин)" in page
 assert "заглавия в източниците няма, а календарът очаква днес" not in page                               # подвеждащият ред — само за стари карета
-assert L[2] in mail and "Предстоят днес: 10:00 Ню Йорк" in mail
+assert "Данни днес" in mail and "Nonfarm Payrolls −6K срещу 92K" in mail and "16:00 · " in mail                                  # 20.12.2026: числото срещу консенсуса, предстоящите — с часа в Берлин
 old = {**box}
 old.pop("econ_today")
 b["preopen"] = old

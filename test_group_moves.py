@@ -86,7 +86,7 @@ assert 0 < i_pm < i_day, (i_pm, i_day)
 assert "„Cyber stocks soar on new AI fears. How we view the moves in CrowdStrike and Palo Alto“ — CNBC, 03.12 20:31 UTC" in txt
 assert "От кода, по цените: премаркетът в 09:05 Ню Йорк: ≥ 5 имена на ≥ 5%" in txt
 mt = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", mail)))
-assert "Движение на деня: Киберсигурност — 8 от 15 имена" in mt and "Anthropic, others support US post-quantum encryption guidance" in mt
+assert "Движение на деня: Киберсигурност — 8 от 15 имена (" in mt and "post-quantum" not in mt                # 20.12.2026: един ред, без заглавията
 print("  ✓ двата реда най-горе (първо премаркетът), заглавията с източник и час; и в имейла")
 
 print("── 6. карето в 15:05: картата и SPY в тегленето, но не стават EP гапове; сутрешният пул ──")

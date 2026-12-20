@@ -1,0 +1,9 @@
+<section id="qm-ep">
+  <h2>Епизодични пивоти (EP)</h2>{{ mp_warn("ep") }}
+  {% call mp_how() %}Гап нагоре ≥ {{ qm_ep_gap|round|int }}% след новина при акция без ръст от 3 месеца: сутрин — по after-hours цената, в 15:05 — по премаркета. Само наблюдение; гапът се доказва на отварянето.{% endcall %}
+  {% if mp.scan.ep.market_gap %}<div class="mp-warn">⚠ {{ mp.scan.ep.market_gap }} — гаповете без собствена новина са пазарният ход</div>{% endif %}
+  {% for x in mp.scan.ep.bounce + (mp.preopen.bounce if mp.preopen else []) %}<div class="mp-warn">{{ x }}</div>{% endfor %}
+  {% if mp.scan.ep.tiles %}<div class="nov-grid">{% for t in mp.scan.ep.tiles %}{{ nov_tile(t, mp_flags(t.flags)) }}{% endfor %}</div>
+  {% for t in mp.scan.ep.tiles if mp.preopen and t.ticker in mp.preopen.ep_morning %}<div class="mp-row"><b class="mono">{{ t.ticker }}</b> <span class="mp-new">след 15:05</span> {{ mp.preopen.ep_morning[t.ticker] }}</div>{% endfor %}{% endif %}
+  {% for g in (mp.preopen.gaps if mp.preopen else []) %}<div class="mp-row"><b class="mono">{{ g.ticker }}</b>{{ tn(g.ticker, g.company) }}{{ rob_tag(g.ticker) }} <span class="mp-new">след 15:05</span> <b class="pos">{{ g.gap }}</b> {{ g.text }}{% for n in g.notes %} · {{ n }}{% endfor %}{% for x in g.red %}<div style="color:var(--red)">{{ x }}</div>{% endfor %}</div>{% endfor %}
+</section>

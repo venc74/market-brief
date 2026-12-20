@@ -101,8 +101,8 @@ src = (ROOT / "src" / "preopen.py").read_text(encoding="utf-8")
 assert "market_fn=fetch_market, weights_fn=fetch_weights," in src                   # main() тегли и двете (16.11: + calendar_fn)
 day = {**FX["preopen"], "market": res["market"]}
 mail = preopen.email_html(day)
-assert "<b>Пазарът преди отварянето:</b> Фючърси: ES (S&amp;P 500) -0.66%" in mail and "NVDA -10.8% ($155.09; затваряне $173.85; тегло 6.4%)" in mail
-assert mail.index("Пазарът преди отварянето") < mail.index("EP — гапове")
+assert "Фючърси" not in mail and "NVDA" in mail and "−10.8% — премаркет $155.09 · 6.4% от S&amp;P 500" in mail      # 20.12.2026 (пакет 20.12): подробностите са в одитната страница (фючърсите)
+assert mail.index("−10.8%") < mail.index("EP — гапове")
 bb = copy.deepcopy(B19); bb["preopen"] = day
 with contextlib.redirect_stdout(io.StringIO()):
     page = render.render_dashboard(bb, publish=False)

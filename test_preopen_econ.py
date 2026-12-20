@@ -31,7 +31,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 assert got["feeds"] == 4 and got["feeds_empty"] == []
 rows, err = preopen.econ_block(got, NOW)
 assert err is None
-L = [preopen.econ_line(x) for x in rows]
+L = [f"„{x['title']}“ · {x['source']} · {x['time_ny']} Ню Йорк ({x['time_berlin']} Берлин)" for x in rows]
 assert L == ["„Inflation ran hotter than expected last month, underscoring affordability challenges“ · AP News · 08:41 Ню Йорк (14:41 Берлин)",
              "„US consumer prices rise above expectations in October“ · Reuters · 08:46 Ню Йорк (14:46 Берлин)",
              "„S&P 500 futures fall sharply after October inflation data“ · Reuters · 08:47 Ню Йорк (14:47 Берлин)"], L
@@ -72,14 +72,13 @@ with contextlib.redirect_stdout(io.StringIO()):
     res = preopen.run(NOW, frames5=fr, brief={}, records=[], watched=[], universe=[], econ_fn=preopen.fetch_econ)
     res0 = preopen.run(NOW, frames5=fr, brief={}, records=[], watched=[], universe=[])
     resx = preopen.run(NOW, frames5=fr, brief={}, records=[], watched=[], universe=[], econ_fn=lambda now: 1 / 0)
-assert [x["title"] for x in res["econ"]] == [x["title"] for x in rows] and preopen.has_news(res)
+assert [x["title"] for x in res["econ"]] == [x["title"] for x in rows] and not preopen.has_news(res)                         # 20.12.2026: поводът са числата (econ_today), не заглавията
 assert "econ" not in res0 and resx["econ"] == [] and resx["econ_error"] == "ZeroDivisionError"
 src = (ROOT / "src" / "preopen.py").read_text(encoding="utf-8")
 assert "universe_note=universe_note, econ_fn=fetch_econ, exclude=_pending_deals()," in src                                           # main() тегли фийдовете (12.11: + market_fn / weights_fn)
 day = {**FX["preopen"], "econ": rows}
 mail = preopen.email_html(day)
-assert "Икономически данни след 08:30 Ню Йорк" in mail and all(l.replace("„", "&quot;") in mail or __import__("html").escape(l) in mail for l in L)
-assert mail.index("Икономически данни") < mail.index("EP — гапове")
+assert "Икономически данни след" not in mail and not any(x["title"] in mail for x in rows)      # 20.12.2026 (пакет 20.12): подробностите са в одитната страница (числата — „Данни днес“)
 bb = copy.deepcopy(B19); bb["preopen"] = day
 with contextlib.redirect_stdout(io.StringIO()):
     page = render.render_dashboard(bb, publish=False)

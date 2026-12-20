@@ -100,7 +100,7 @@ assert 'class="qm-company"' not in sec
 shown = [htmllib.unescape(m) for _t, m in re.findall(r'class="qm-sym">(\w+)<span class="tk-name"[^>]*> · ([^<]*)</span>', sec)]
 assert [c["company"] for c in CARDS] == ["DigitalOcean Holdings, Inc.", "Corcept Therapeutics Incorporated", "Charles River Laboratories International, Inc."]      # пълните РЕАЛНИ имена (longName) са в данните
 assert shown == ["DigitalOcean", "Corcept Therapeutics", "Charles River Laboratories…"], shown          # за показване: без правни окончания, рязане по дума със «…» (34 знака)
-em = htmllib.unescape(render._qm_email_block(b))
+em = htmllib.unescape(render.render_email(b)); em = em[em.index("Нови сетъпи днес"):]
 for name in ("DigitalOcean", "Corcept Therapeutics", "Charles River Laboratories…"):
     assert name in em, (name, "липсва в имейла")                                                      # имейлът реже на 26 знака, също по дума
 assert "Incorporat<" not in em and "Incorporat " not in em and "Inte<" not in em
@@ -117,7 +117,7 @@ for mode in ("fail", "empty"):
     s2 = r2[r2.index('<section id="qm">'):r2.index("</section>", r2.index('<section id="qm">'))]
     assert 'class="qm-company"' not in s2 and all(f'class="qm-sym">{t}' in s2 for t in by), mode        # картите са, редът с компания го няма
     assert 'class="tk-name"' not in s2 or all(f'class="qm-sym">{t}<span class="tk-name"' not in s2 for t in by), mode        # и до тикъра — без име
-    assert render._qm_email_block(bb)
+    assert all(t in render.render_email(bb) for t in by), mode
 print("  ✓ при отказ на Yahoo / тикър без име: компанията е тикърът, картите се рендират без ред с компания, без изключение")
 MODE.update({"fail": False, "empty": False})
 ai_brief._verified_company_name.cache_clear()

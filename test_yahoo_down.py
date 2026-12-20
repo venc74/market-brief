@@ -168,14 +168,15 @@ assert "Проблем с данните днес" not in dash0 and "Пробл�
 b2 = dict(brief); b2["action"] = []; b2["watchlist"] = []
 b2["data_warnings"] = data_warnings.collect({"ok": False, "reason": "ConnectionError: Yahoo down"}, {"ok": False, "kind": "spy_failed", "reason": "ValueError: празна история"})
 dash1, mail1 = render_both(b2)
-for page in (dash1, mail1):
+assert "⚠ Скрийнър: Yahoo Finance не върна ценови данни" in mail1 and "Проблем с данните днес" not in mail1                  # 20.12.2026: в имейла — кратко, до скенера
+for page in (dash1,):
     assert "Проблем с данните днес" in page and "Секторна ротация: Yahoo Finance не върна данни" in page
     assert "НЕ значи, че няма сетъпи" in page
     assert "Днес няма потвърден пробив" not in page                                     # 30.10.2026 (т. 9–10): обикновеният празен ред не се показва при провал
 print("  ✓ без предупреждения: банер няма (същото като досега); с предупреждения: банер в dashboard-а и в имейла, празният Action казва 'липсват данни', не 'няма потвърден пробив'")
 b3 = dict(brief); b3["action"] = []; b3["watchlist"] = []                                  # празен Action БЕЗ провал на данните
 dash2, mail2 = render_both(b3)
-assert ("Днес няма потвърден пробив." in dash2) and ("Днес няма потвърден пробив." in mail2) and "Проблем с данните днес" not in dash2
+assert ("Днес няма потвърден пробив." in dash2) and "купува се днес" not in mail2 and "Yahoo Finance не върна" not in mail2 and "Проблем с данните днес" not in dash2
 print("  ✓ празен Action без провал на данните → „Днес няма потвърден пробив.“ (30.10.2026, т. 9–10; до 30.10 — „кешът е позиция“)")
 print()
 

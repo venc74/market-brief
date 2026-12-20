@@ -113,8 +113,8 @@ assert preopen.morning_generated(hdr) == ("07:34", "CET") and preopen.morning_ge
 assert "LSCC +13.5% ($108.32 в 09:00 Ню Йорк; затваряне $95.44) · сринала се, не забравена (3 мес. -31%) 8-K (SEC), 02.11 16:27 ET: 2.02 — финансови резултати" in page
 assert "„Advanced Energy (AEIS) Q3 2026 Earnings Call Transcript“" in page
 mail = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", preopen.email_html(res))))
-assert mail.startswith(" Преди отварянето · 03.11, 09:05 Ню Йорк (15:05 Берлин)") and "AEIS +12.5% ($244.30; затваряне $217.19) · сринала се, не забравена (3 мес. -36%)" in mail
-assert "„Advanced Energy (AEIS) Q3 2026 Earnings Call Transcript“ " in mail and "Transcript“ ·" not in mail                  # без празен източник
+assert mail.startswith(" Преди отварянето · 03.11, 15:05") and "+12.5% премаркет $244.30 (затваряне $217.19)" in mail and "сринала се, не забравена (3 мес. −36%)" in mail
+assert "„Advanced Energy (AEIS) Q3 2026 Earnings Call Transcript“ " in mail and "Transcript“ · ·" not in mail                  # без празен източник
 quiet = {**res, "gaps": [], "levels": [], "watch": [], "volume_note": None}
 b["preopen"] = quiet
 with q():
@@ -128,7 +128,7 @@ b.pop("preopen")
 with q():
     assert "Преди отварянето (" not in render.render_dashboard(b, publish=False)                                            # сутрешният бриф — без каре
 VN = "Обемът в премаркета не е наличен (Yahoo) — провери го в първите минути"
-assert res["volume_note"] == VN and f"⚠ {VN}." in page and f"⚠ {VN}." in mail                                                # РЕАЛНО: на 03.11 обемът е 0 при всички
+assert res["volume_note"] == VN and f"⚠ {VN}." in page and VN not in mail                                                # РЕАЛНО: на 03.11 обемът е 0 при всички
 print("  ✓ карето най-горе (преди термометъра); заглавието — „генериран 07:34 CET · обновено преди отварянето 15:05 CET“; имейлът — само при нещо; „Нищо за отбелязване“; провал — не изглежда като „нищо“; сутрешният бриф — без каре")
 
 print()
@@ -142,13 +142,14 @@ b["preopen"] = v
 with q():
     p4 = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", render.render_dashboard(b, publish=False))))
 assert "затваряне $95.44) · обем в премаркета 12 345 · сринала се, не забравена" in p4 and "⚠ Обемът" not in p4
-assert "затваряне $95.44) · обем в премаркета 12 345 · сринала се, не забравена" in re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", preopen.email_html(v))))
+assert "затваряне $95.44) · обем в премаркета 12 345 · сринала се, не забравена" in p4 and "обем в премаркета" not in preopen.email_html(v)      # 20.12.2026 (пакет 20.12): подробностите са в одитната страница
 b["preopen"] = {**res, "gaps": [], "watch": [{"ticker": "ELF", "gap_pct": -3.2, "pm_price": 107.1, "prev_close": 110.63, "close_src": "5m", "pm_last_ny": "09:00", "pm_volume": None},
                                        {"ticker": "CRCL", "gap_pct": 4.0, "pm_price": 74.96, "prev_close": 72.08, "close_src": "brief", "pm_last_ny": "09:00", "pm_volume": None}]}   # СИНТЕТИЧНО
 with q():
     p5 = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", render.render_dashboard(b, publish=False))))
 m5 = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", preopen.email_html(b["preopen"]))))
-for txt in (p5, m5):
+assert "ELF −3.2% — премаркет $107.10 · наблюдаван" in m5 and "CRCL +4.0% — премаркет $74.96 · наблюдаван" in m5
+for txt in (p5,):
     assert "ELF -3.2% ($107.10; затваряне $110.63 — последният 5-мин. бар, няма го в сутрешния бриф )" in txt.replace("бриф)", "бриф )") and "CRCL +4.0% ($74.96; затваряне $72.08)" in txt
 b.pop("preopen")
 print("  ✓ без обем при всички — „Обемът в премаркета не е наличен (Yahoo) — провери го в първите минути“; при част — „… за B …“; с обем — числото в реда, без предупреждението")
@@ -189,7 +190,7 @@ pre, com = (next(s for s in steps if s.startswith(n)) for n in ("Pre-open update
 live = "\n".join(l for l in yml.splitlines() if not l.lstrip().startswith("#"))
 assert "Record option chains" not in live and "options_record.py" not in live and "options_daily.json" not in live                 # 17.11.2026 (т. 2в): записът на опциите — махнат
 assert "python src/preopen.py" in pre and "EDGAR_UA: ${{ secrets.EDGAR_UA }}" in pre and "EMAIL_TO: ${{ secrets.EMAIL_TO }}" in pre
-assert "if: always()" in com and "git add data/preopen docs/index.html" in com
+assert "if: always()" in com and "for f in data/preopen docs/index.html docs/audit.html; do git add" in com
 src = (ROOT / "src" / "preopen.py").read_text(encoding="utf-8")
 assert "anthropic" not in src.lower() and "_call_claude" not in src                                                            # без AI
 print("  ✓ прозорецът (09:00–09:30 Ню Йорк): до края на 2027 всяка сесия — точно едно обновяване, в 09:05 Ню Йорк (и в седмиците с разминаване на смяната на часа:"

@@ -1,0 +1,8 @@
+{% if mp.preopen %}
+<section class="mp-box preopen" style="border-color:var(--regime)">
+  <h2>Преди отварянето ({{ mp.preopen.time }})</h2>{{ mp_warn("preopen") }}
+  {% for e in mp.preopen.events %}<div class="mp-row">{% if e.ticker %}<b class="mono">{{ e.ticker }}</b>{{ tn(e.ticker) }} {% endif %}<span class="{{ 'neg' if e.bad else 'pos' }}">{{ e.text }}</span></div>{% endfor %}
+  {% if mp.preopen.data %}<div class="mp-sub">Данни днес</div>
+  {% for d in mp.preopen.data %}<div class="mp-row">{% if d.out %}<b>{{ d.name }}</b> {{ d.text }}{% else %}<span class="mono">{{ d.time or "—" }}</span> {{ d.name }}{% if d.text %} <span style="color:var(--muted)">({{ d.text }})</span>{% endif %}{% endif %}</div>{% endfor %}{% endif %}
+</section>
+{% endif %}

@@ -2,7 +2,7 @@
 Qullamaggie · езикова хигиена (07.10.2026): в QM кода, шаблона и имейла няма (1) думи, смесени от кирилски и латински букви ("момentum", "orязана"), и (2) латински съкращения, написани с
 кирилски близнаци ("АН" вместо "AH" — А и Н са кирилски; "ЕР" вместо "EP"). Двете се виждат еднакво, но са различни символи и чупят търсене/копиране. Проверката е по КОДОВИ ТОЧКИ.
 
-Обхват: src/qm_breakout.py, src/qm_ep.py, test_qm_*.py, секциите qm и qm-ep в templates/dashboard.html.j2, render._qm_email_block, блокът "Qullamaggie" в config.py, и ВИДИМИЯТ текст на
+Обхват: src/qm_breakout.py, src/qm_ep.py, test_qm_*.py, секциите qm и qm-ep в templates/dashboard.html.j2, templates/main (главната и имейлът), блокът "Qullamaggie" в config.py, и ВИДИМИЯТ текст на
 отрендерираните секции (dashboard + имейл). Същото за "AH" в EP таблицата: заглавието и редовете трябва да са с латинско A и H.
 
 РЕАЛНО: отрендерираният текст е от реалните карти DOCN/CORT/CRL към 02.10.2026, реалния EP на SYNA (01.10) и реалния бриф от 05.10 (като в test_qm_render.py). СИНТЕТИЧНО: само
@@ -55,8 +55,9 @@ i0 = tpl.index('<section id="qm">'); i1 = tpl.index("</section>", tpl.index('<se
 files["templates/dashboard.html.j2 [qm + qm-ep]"] = tpl[i0:i1]
 m0 = tpl.index("{% macro levels_block"); files["templates/dashboard.html.j2 [levels_block]"] = tpl[m0:tpl.index("{% endmacro %}", m0)]                  # стоп и размер (07.10)
 s0 = tpl.index('<div id="mb-settings"'); files["templates/dashboard.html.j2 [настройки]"] = tpl[s0:tpl.index("</header>", s0) if "</header>" in tpl[s0:] else s0 + 1800]
-from src import render
-files["render._qm_email_block"] = inspect.getsource(render._qm_email_block)
+from src import main_page
+files["src/main_page.py [скенерите]"] = "".join(inspect.getsource(f) for f in (main_page.scanners, main_page.flags, main_page.ep_caution, main_page.bounce_short))
+files.update({f"templates/main/{n}": (ROOT / "templates" / "main" / n).read_text(encoding="utf-8") for n in ("qm.html.j2", "ep.html.j2", "email.html.j2")})      # 20.12.2026
 cfg = (ROOT / "config.py").read_text(encoding="utf-8")
 c0 = cfg.index("Qullamaggie"); c1 = cfg.index("QM_EP_LOG_FILE")
 files["config.py [Qullamaggie блок]"] = cfg[cfg.rfind("\n", 0, c0): cfg.index("\n", c1)]
@@ -73,11 +74,12 @@ b = brief_with(ep_out=EP_Y)
 raw = render_.render_dashboard(b)
 sec = raw[raw.index('<section id="qm">'): raw.index("</section>", raw.index('<section id="qm-ep">'))]
 txt_dash = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", sec))).strip()
-txt_mail = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", render_._qm_email_block(b)))).strip()
+txt_mail = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", render_.render_email(b)))).strip()
+txt_mail = txt_mail[txt_mail.index("Нови сетъпи днес"):]                                             # само скенерите — новините са дословни
 for nm, t in (("dashboard", txt_dash), ("имейл", txt_mail)):
     assert not problems(t), (nm, problems(t))
     assert CYR_AH not in t and CYR_EP not in t, nm
-    assert re.search(r"(?<![A-Za-z])AH(?![A-Za-z])", t), (nm, "няма латинско AH")
-assert re.search(r"<th class=\"n\">AH гап</th>", sec) and "Дневникът на EP" in txt_dash and ", AH срещу отваряне" in txt_mail      # 27.11.2026 (т. 12): на страницата — един ред
-print("  ✓ видимият текст: латинско AH в заглавието на таблицата и в реда на SYNA (dashboard: 'SYNA AH +15.0%'; имейл: 'Вчера, AH срещу отваряне'); без смесени думи")
+assert re.search(r"(?<![A-Za-z])AH(?![A-Za-z])", txt_dash), "няма латинско AH"
+assert re.search(r"<th class=\"n\">AH гап</th>", sec) and "Дневникът на EP" in txt_dash and ", AH срещу отваряне" in txt_dash and re.search(r"(?<![A-Za-z])EP(?![A-Za-z])", txt_mail)      # 27.11.2026 (т. 12): на страницата — един ред
+print("  ✓ видимият текст: латинско AH в заглавието на таблицата и в реда на SYNA (dashboard: 'SYNA AH +15.0%', 'Вчера, AH срещу отваряне'); без смесени думи")
 print("\n✅ test_qm_language: всичко мина")

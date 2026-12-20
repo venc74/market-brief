@@ -40,7 +40,7 @@ r = copy.deepcopy(CARD); r["setup"] = {**r["setup"], "kind": "too_wide", "buy_st
 waiting, radar = render.split_canslim([r])
 assert not waiting and radar[0]["earnings_unknown"] is True
 p, m = both(watchlist=[r])
-assert f"широк стоп · 12.0% · {T}" in p and T in m
+assert f"широк стоп · 12.0% · {T}" in p and T not in m                                             # 20.12.2026: радарът не е в имейла
 ok = copy.deepcopy(CARD); ok["earnings"]["earnings_status"] = "ok"; ok["earnings"]["next_earnings"] = "2027-02-20"                     # СИНТЕТИЧНО: с дата
 p, m = both(watchlist=[ok])
 assert T not in p and T not in m and not enrich.no_date(ok) and not enrich.no_date({}) and not enrich.no_date(None)

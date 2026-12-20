@@ -10,6 +10,7 @@ tests/fixtures/ep_ah_log_2026-11-12.json — дневникът към 12.11 (9 
 Пускане: python test_ep_log_preopen.py
 """
 import sys as _nsys, pathlib as _npl; _nsys.path.insert(0, str(_npl.Path(__file__).resolve().parent / "tests" / "_nonet")); import nonet_guard  # noqa: E402,F401 — 23.11.2026: без мрежа и без тайни и при „python test_x.py“
+import re
 import sys, json, copy, pathlib, tempfile, io, contextlib, datetime as dt
 ROOT = pathlib.Path(__file__).parent
 sys.path.insert(0, str(ROOT))
@@ -90,9 +91,10 @@ line = (f"Дневникът на EP (от {J['since'][8:10]}.{J['since'][5:7]})
 assert line in txt, txt[txt.find("Дневникът на EP"):][:300]
 assert "Вчерашният дневник" not in txt and "Гаповете от карето в 09:05 Ню Йорк" not in txt and "Общо в дневника" not in txt
 bb["date"] = "2026-11-12"                                    # 17.12.2026 (Д1): денят на брифа (сесията на гаповете 11.11) — „Вчера“ само тогава
-mail = render._qm_email_block(bb)
-assert "Вчера, премаркет в 09:05 Ню Йорк: CRWV +13.4% → отваряне +14.8% (издържа) → затваряне +24.7%; NBIS +10.9% → отваряне +11.7% (издържа) → затваряне +15.4%." in mail
-print(f"  ✓ страницата: един ред — «{line}»; имейлът — вчерашният ред за CRWV и NBIS")
+with contextlib.redirect_stdout(io.StringIO()):
+    txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", render.render_dashboard(bb, publish=False)))          # 20.12.2026: от имейла — в одитната страница
+assert "Вчера, премаркет в 09:05 Ню Йорк: CRWV +13.4% → отваряне +14.8% (издържа) → затваряне +24.7%; NBIS +10.9% → отваряне +11.7% (издържа) → затваряне +15.4%." in txt
+print(f"  ✓ страницата: един ред — «{line}»; отдолу — вчерашният ред за CRWV и NBIS")
 
 print("── 5. preopen.gaps_all: всички гапове ≥ 10%, и над показаните; СИНТЕТИЧНО ──")
 p11 = PG["2026-11-11"]["gaps"]

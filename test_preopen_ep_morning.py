@@ -77,7 +77,7 @@ print("  ✓ без премаркет / без редовната сесия / 
 print("── 4. карето на страницата и имейлът ──")
 day = {**FX["preopen"], "ep_morning": rows}
 mail = preopen.email_html(day)
-assert "Сутрешните EP кандидати извън гаповете" in mail and T in mail and mail.index("AAON") < mail.index(T)
+assert "EP — гапове в премаркета" in mail and T in mail and mail.index("AAON") < mail.index(T)
 bb = copy.deepcopy(B19); bb["preopen"] = day
 with contextlib.redirect_stdout(io.StringIO()):
     page = render.render_dashboard(bb, publish=False)

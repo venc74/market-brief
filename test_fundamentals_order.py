@@ -65,7 +65,7 @@ assert "за 1 име " in render.fundamentals_note({"fundamentals_not_checked":
 b = copy.deepcopy(B19); b["screener_status"] = st
 with q():
     page, mail = render.render_dashboard(b, publish=False), render.render_email(b)
-assert note in page and note in mail
+assert note in page and note not in mail      # 20.12.2026 (пакет 20.12): подробностите са в одитната страница, не в имейла
 b.pop("screener_status")
 with q():
     assert "Фундаментите не са проверени" not in render.render_dashboard(b, publish=False)          # стар бриф — без реда

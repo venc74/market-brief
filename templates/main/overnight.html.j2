@@ -1,0 +1,10 @@
+{% if mp.overnight %}
+<section class="mp-box overnight">
+  <h2>Нощта</h2>{{ mp_warn("overnight") }}
+  {% for d in mp.overnight.days %}<div class="mp-row">📅 {{ d }}</div>{% endfor %}
+  {% for r in mp.overnight.rows %}<div class="mp-row"><b class="mono">{{ r.ticker }}</b> <b class="{{ 'pos' if r.chg and r.chg > 0 else ('neg' if r.chg and r.chg < 0 else '') }}">{{ r.head }}</b> · {{ r.text }}</div>{% endfor %}
+  {% if mp.overnight.futures %}<div class="mp-row">{% for f in mp.overnight.futures %}{{ f.name }} <span class="{{ 'pos' if f.chg > 0 else ('neg' if f.chg < 0 else '') }}">{{ f.text[f.name|length + 1:] }}</span>{{ " · " if not loop.last else "" }}{% endfor %}</div>{% endif %}
+  {% call mp_how() %}Отчетите след затварянето на предишната сесия — компаниите с тегло над 2% в S&amp;P 500, с капитализация над $100 млрд и нашите тикъри: движението след затварянето, EPS и приходите срещу очакваните, прогнозата — дословно
+    заглавие. Фючърсите и доларът — спрямо затварянето в 22:00 Берлин (16:00 Ню Йорк).{% endcall %}
+</section>
+{% endif %}

@@ -69,7 +69,8 @@ jobs:
         run: |
           git config user.name "brief-bot"
           git config user.email "actions@github.com"
-          git add data/preopen docs/index.html 2>/dev/null || true          # 03.11.2026: обновяването преди отварянето (данните и страницата с карето)
+          for f in data/preopen docs/index.html docs/audit.html; do git add "$f" 2>/dev/null || true; done   # 20.12.2026 (пакет 20.12): и одитната; поотделно — липсващ файл не спира другите
+          # 03.11.2026: обновяването преди отварянето (данните и страницата с карето)
           if [ "$RECOMPUTED" = "1" ]; then git add data docs; fi            # 19.12.2026 (Б3): преизчисленият бриф — книгите, архивът и страницата
           git diff --cached --quiet && exit 0
           git commit -m "options record / pre-open: $(date -u +%F)"

@@ -40,8 +40,7 @@ print("  ✓ празно → нищо; повторен 8-K → веднъж; �
 
 print("── 3. страницата и имейлите ──")
 mail = preopen.email_html(FX["preopen"])
-assert W.replace("„", "&quot;") in mail or W in mail
-assert mail.index("4.02 — отказ от предишни отчети") < mail.index("⚠ 8-K т. 4.02") and "color:#991b1b'>⚠ 8-K т. 4.02" in mail
+assert W in mail and "color:#991b1b'>⚠ 8-K т. 4.02" in mail
 bb = copy.deepcopy(B19); bb["preopen"] = FX["preopen"]
 ep = dict(bb.get("qm_ep") or {}); ep.update(ok=True, rows=FX["qm_ep"]["rows"], not_neglected=[], session=FX["qm_ep"]["session"])
 bb["qm_ep"] = ep
@@ -49,7 +48,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     page, email = render.render_dashboard(bb, publish=False), render.render_email(bb)
 assert page.count(W) == 2 and page.index(W) < page.index('<section id="qm-ep">') < page.rindex(W)          # карето преди отварянето и EP таблицата
 assert "color:var(--red);font-weight:600\">" + W in page
-assert email.count(W) == 1 and 'color:#991b1b">' + W in email                                              # сутрешният имейл: EP редът на AAON
+assert email.count(W) == 1 and 'color:#991b1b;font-size:12px"><b>' + W in email                             # сутрешният имейл: EP редът на AAON
 i = email.index(W); assert email.rfind("AAON", 0, i) > email.rfind("SANM", 0, i)
 print("  ✓ карето (страница + имейл), EP таблицата, сутрешният имейл — червено, под реда с точките")
 print("\n✅ test_ep_red_8k: всичко мина")

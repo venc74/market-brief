@@ -40,7 +40,7 @@ try:
 finally:
     render.dt.date = real_date
 assert "Проверката е отварянето (14:30 CET / 09:30 ET)" in page and "15:30 CEST" not in page
-assert "Проверката е отварянето (14:30 CET): гапът се доказва едва тогава." in mail
+assert "14:30 CET" in page and "Проверката е отварянето" not in mail      # 20.12.2026 (пакет 20.12): подробностите са в одитната страница
 print("  ✓ на 27.10: страницата '(14:30 CET / 09:30 ET)', имейлът '(14:30 CET)'")
 
 print()

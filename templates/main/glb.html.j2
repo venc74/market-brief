@@ -1,0 +1,7 @@
+<section id="glb">
+  <h2>GLB · Green Line Breakout</h2>{{ mp_warn("glb") }}
+  {% call mp_how() %}Правилото на Eric Wish: „зелена линия“ е най-високата цена на месечен бар, непробита поне {{ glb_min_months }} месеца; вход при затваряне над нея, изход при първото затваряне под нея. Classic — дълга база до линията, Momentum — бърз
+    пробив. Без стоп освен линията; информация, не препоръка. Карта излиза само при нов пробив.{% endcall %}
+  {% if mp.scan.glb.market_gap %}<div class="mp-warn">⚠ {{ mp.scan.glb.market_gap }} — новите сигнали може да са пазарният ход</div>{% endif %}
+  {% if mp.scan.glb.tiles %}<div class="nov-grid">{% for t in mp.scan.glb.tiles %}{{ nov_tile(t, mp_flags(t.flags)) }}{% endfor %}</div>{% endif %}
+</section>

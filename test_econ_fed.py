@@ -67,7 +67,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     page4 = flat(render.render_dashboard(b, publish=False))
     mail4 = flat(preopen.email_html(box4))
 assert "Fed Interest Rate Decision (консенсус 4.25%, предишно 4.00%)" in page and "14:30 Ню Йорк (20:30 Берлин) — FOMC Press Conference" in page
-assert "Fed Interest Rate Decision (консенсус 4.25%, предишно 4.00%)" in mail
-assert "Fed днес, вече минало: 08:25 Ню Йорк — Fed Waller Speaks" in page4 and "Fed днес, вече минало: 08:25 Ню Йорк — Fed Waller Speaks" in mail4
-print("  ✓ страницата и имейлът — решението, пресконференцията; миналата реч — сив ред")
+assert "20:00 · Fed Interest Rate Decision (консенсус 4.25%)" in mail and "20:30 · FOMC Press Conference" in mail      # 20.12.2026: часът — Берлин
+assert "Fed днес, вече минало: 08:25 Ню Йорк — Fed Waller Speaks" in page4 and "вече минало" not in mail4
+print("  ✓ страницата и имейлът — решението, пресконференцията; миналата реч — сив ред (само на одитната страница)")
 print("\n✅ test_econ_fed: всичко мина")

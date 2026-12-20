@@ -46,8 +46,8 @@ sec = txt[txt.index("Тренд без ръст (1)"):]
 assert sec.split("Тикър Състояние EPS Защо е тук")[1].strip().startswith(t0) and "EPS: няма данни" in sec
 radar_block = txt[txt.index("На радара ("):txt.index("Тренд без ръст (1)")]
 assert f" {t0} " not in radar_block[:60]
-src_r = (ROOT / "src" / "render.py").read_text(encoding="utf-8")
-assert src_r.count('Тренд без ръст — {_e(st["tier"].get("label"))} (не е CANSLIM)') == 2              # имейлът: Action и „Чака пробив“
+from src import main_page                                                                             # 20.12.2026: главната — ред с причината, не карта
+assert [(r["ticker"], r["reason"]) for r in main_page.trend(b)] == [(t0, "EPS: няма данни")] and t0 not in [r["ticker"] for r in main_page.radar(b)]
 print(f"  ✓ {t0} — в „Тренд без ръст“ с „EPS: няма данни“; не е в радара на CANSLIM")
 
 print("── 4. книгите пазят нивото (СИНТЕТИЧНА карта) ──")

@@ -62,7 +62,7 @@ b2 = copy.deepcopy(B05); b2["action"] = [act]; em.annotate(b2["action"], TODAY)
 page2 = " ".join(htmllib.unescape(render.render_dashboard(b2)).split())
 assert "⚠ Отчет на 28.10 (след 17 сесии)." in page2 and '<div class="earn-warn">' in page2 and "пазарът очаква" not in page2
 email = htmllib.unescape(render.render_email(b2))
-assert "⚠ Отчет на 28.10 (след 17 сесии)." in email and "пазарът очаква" not in email
+assert "⚠ Отчет на 28.10 (след 17 сесии)" in email and "пазарът очаква" not in email
 print("  ✓ същият ред върху Action картата и в имейла (РЕАЛНАТА FTNT като Action — синтетичен само планът)")
 
 tree = ast.parse((ROOT / "src" / "main.py").read_text(encoding="utf-8"))

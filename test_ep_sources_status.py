@@ -56,7 +56,7 @@ box = page[page.index('<section class="preopen"'):page.index("</section>", page.
 assert box.count("8-K: не се провери (EDGAR: TimeoutError)") == 2 and box.count("заглавия: не се провериха (Yahoo RSS: TimeoutError)") == 2, box
 assert "без 8-K и без заглавие" not in box
 mail = preopen.email_html(res)
-assert mail.count("8-K: не се провери (EDGAR: TimeoutError)") == 2
+assert mail.count("⚠ 8-K и заглавията не се провериха") == 2
 print("  ✓ карето и имейлът: „8-K: не се провери“ при LSCC и AEIS (реално и двете имат 8-K 2.02), без „без 8-K и без заглавие“")
 
 print("── 3. проверено и празно → „без 8-K и без заглавие“, както досега ──")

@@ -55,7 +55,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 s = page[page.index("Пазарен термометър"):]
 assert "Какво промени режима от предишния бриф (03.11): Defensive → Offensive: MOVE жълто → зелено (100) — 4 зелени = минимумът за Offensive" in s
 assert s.index("Какво промени режима") < s.index("Запас до смяна на режима")
-assert "Какво промени режима: Defensive → Offensive: MOVE жълто → зелено (100)" in mail
+assert "Режимът е сменен: Defensive → Offensive от предишния бриф (03.11)" in mail
 with contextlib.redirect_stdout(io.StringIO()):
     assert "Какво промени режима" not in flat(render.render_dashboard(copy.deepcopy(B19), publish=False)) and "Какво промени режима" not in flat(render.render_email(copy.deepcopy(B19)))
 main = (ROOT / "src" / "main.py").read_text(encoding="utf-8")

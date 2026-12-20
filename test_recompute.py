@@ -130,9 +130,8 @@ note = rc.note(AM)
 for k in ("RECOMPUTE_WHY", "RECOMPUTE_OUTCOME"):
     os.environ.pop(k)
 box = {"date": DAY, "at": "15:05", "gaps": [], "levels": [], "watch": []}
-for key, text in (("recomputed", tx), ("recompute_note", note)):
-    h = preopen.email_html({**box, key: text})
-    assert render.html.escape(text)[:60] in h if hasattr(render, "html") else text[:60] in h, h[:400]
+h = preopen.email_html({**box, "recompute_note": note, "recomputed": tx})
+assert note[:60] in __import__("html").unescape(h) and tx[:40] not in h, h[:400]                            # 20.12.2026: преизчислено успешно → нищо; неуспешно → причината
 t = (ROOT / "templates" / "dashboard.html.j2").read_text(encoding="utf-8")
 assert "{{ preopen.recomputed }}" in t and "{{ preopen.recompute_note }}" in t
 print("  ✓ причината стои в карето и в имейла")
@@ -231,7 +230,7 @@ assert preopen.regime_change(same, DAY) is None and preopen.regime_change(AM, DA
 empty = {"date": DAY, "gaps": [], "levels": [], "watch": [], "recomputed": tx}
 e1 = preopen.send_email({**empty, "regime_change": rch}, {}, NOW)
 assert [x[0] for x in sent] == ["Режимът е сменен в 15:05: Defensive → Cash"] and e1["sent"] and e1["regime_change"]
-assert "Режимът е сменен: Defensive → Cash" in sent[0][1] and "Cash — без нови входове" in sent[0][1] and "CANSLIM: отпаднали ABNB" in sent[0][1]
+assert "Режимът е сменен: Defensive → Cash" in sent[0][1] and "Cash — без нови входове" in sent[0][1] and "отпаднали ABNB" not in sent[0][1]      # 20.12.2026: кои карти отпаднаха — в одитната страница
 sent.clear()
 assert preopen.send_email({**empty, "regime_change": rch}, {"email": e1}, NOW) == e1 and not sent                # веднъж
 assert preopen.send_email({**empty, "regime_change": None}, {}, NOW) == {"sent": False} and not sent             # само картите са сменени → без имейл

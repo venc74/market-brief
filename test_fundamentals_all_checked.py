@@ -27,7 +27,7 @@ assert note == "Фундаменти: проверени всички 79 (21 о�
 b = copy.deepcopy(B19); b["screener_status"] = ST
 with contextlib.redirect_stdout(io.StringIO()):
     page, mail = render.render_dashboard(b, publish=False), render.render_email(b)
-assert note in page and note in mail
+assert note in page and note not in mail      # 20.12.2026 (пакет 20.12): подробностите са в одитната страница, не в имейла
 print(f"  ✓ „{note}“ — на страницата и в имейла")
 
 print("── 2. СИНТЕТИЧНО: без данни от Yahoo, без кеша, стари брифове ──")

@@ -18,11 +18,15 @@ from src import render
 
 B19 = json.loads((ROOT / "tests" / "fixtures" / "brief_2026-10-19.json").read_text(encoding="utf-8"))
 with contextlib.redirect_stdout(io.StringIO()):
-    page = render.render_dashboard(B19, publish=False)
+    audit = render.render_dashboard(B19, publish=False)
+page = (config.DOCS_DIR / "index.html").read_text(encoding="utf-8")                                    # 20.12.2026 (пакет 20.12): главната; одитната — същият навигатор, друг файл
 
 print("── 1. в страницата ──")
 assert '<button id="hist-prev" type="button">← предишен ден</button>' in page and '<button id="hist-next" type="button">следващ →</button>' in page
 assert page.index('id="hist-nav"') < page.index('id="history-frame"') and '<div id="hist-nav" class="hist-nav" hidden>' in page
+assert 'frame.src = "archive/" + d + ".html";\n    frame.hidden' in page and "-audit.html" not in page
+assert 'fetch("archive/" + d + "-audit.html", { method: "HEAD"' in audit and '(x.ok ? "-audit" : "") + ".html"' in audit and 'id="hist-nav"' in audit
+print("  ✓ главната отваря ДАТА.html; одитната — ДАТА-audit.html, а за дните преди 21.12.2026 — ДАТА.html")
 print("  ✓ бутоните са над рамката и скрити, докато няма отворен бриф")
 
 

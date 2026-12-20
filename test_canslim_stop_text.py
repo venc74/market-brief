@@ -48,6 +48,6 @@ with contextlib.redirect_stdout(io.StringIO()):
     old_page = flat(render.render_dashboard(old, publish=False))
 assert "Стоп: $227.15 или 8% под цената на влизане — по-високото" in old_page and "структурен $227.15" not in old_page            # стар бриф — както преди
 print("  ✓ страницата: «Стоп: " + NEW[:60] + "…»; стар бриф — старият текст")
-assert "Стоп: " + NEW in mail
+assert "стоп $230.96" in mail      # 20.12.2026 (пакет 20.12): подробностите са в одитната страница, не в имейла
 print("  ✓ имейлът — същият ред")
 print("\n✅ test_canslim_stop_text: всичко мина")

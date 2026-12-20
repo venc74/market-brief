@@ -44,8 +44,8 @@ brief = {"date": "2026-10-05", "thermometer": thermometer.thermometer_unavailabl
          "action": [action_card(base_type=amd["base_type"], base_depth_pct=amd["base_depth_pct"])],
          "ai_macro": {"macro_brief": "тест", "regime_comment": "", "sector_logic": []}}
 email = render.render_email(brief)
-assert f"{amd['base_type']} · RS нов макс" in email and "cup with handle" not in email
-print(f"  ✓ карта: 'База (13 седмици): {amd['base_type']}' (без дублиран процент и без 'Формация'); имейл: '{amd['base_type']} · RS нов макс'")
+assert f"{amd['base_type']} · RS нов макс" not in email and "cup with handle" not in email      # 20.12.2026 (пакет 20.12): подробностите са в одитната страница, не в имейла
+print(f"  ✓ карта: 'База (13 седмици): {amd['base_type']}' (без дублиран процент и без 'Формация'); имейлът — без базата")
 print()
 
 print("── кодът не нарича формата ──")

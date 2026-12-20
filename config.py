@@ -503,6 +503,13 @@ ENABLE_ECON_ACTUALS = os.getenv("ENABLE_ECON_ACTUALS", "1") == "1"
 # User is invalid“ — пробата на 07.12, tests/fixtures/bls_v2_key_2026-12-07.json), затова econ_actuals го маскира преди всеки текст (лог, страница, имейл, JSON).
 BLS_API_KEY = os.getenv("BLS_API_KEY", "").strip()
 BLS_API_URL_V2 = os.getenv("BLS_API_URL_V2", "https://api.bls.gov/publicAPI/v2/timeseries/data/")
+# 20.12.2026 (пакет 20.12, т. 7): BLS иска подновяване на регистрацията поне веднъж годишно (bls.gov/developers/api_faqs.htm); API-то не казва кога изтича. Датата е
+# денят, в който ключът влезе в употреба тук; при подновяване — новата дата. На главната редът излиза само при невалиден / липсващ ключ или до WARN_DAYS дни преди края.
+BLS_KEY_REGISTERED = os.getenv("BLS_KEY_REGISTERED", "2026-12-07")
+BLS_KEY_VALID_DAYS = int(os.getenv("BLS_KEY_VALID_DAYS", 365))
+BLS_KEY_WARN_DAYS = int(os.getenv("BLS_KEY_WARN_DAYS", 30))
+# 20.12.2026 (пакет 20.12): скенерът е „непълен“ на главната при паднала партида или под този дял от универса (08.10–18.12.2026: най-ниският реален дял е 98.9%)
+SCAN_FULL_SHARE = float(os.getenv("SCAN_FULL_SHARE", 0.95))
 BLS_KEY_CHECK_SERIES = "LNS14000000"     # сутрешната проверка на ключа — една серия (безработицата), текущата и предишната година
 EARNINGS_CAL_URL = "https://api.nasdaq.com/api/calendar/earnings?date={date}"
 ECON_CAL_DAY_SHIFT = int(os.getenv("ECON_CAL_DAY_SHIFT", 1))

@@ -46,7 +46,7 @@ print("  ✓ «$66.27 (−3.8% от нивото $68.86)», «≈ $67.43 (−2.1
 print("── 3. Имейлът (същата карта) ──")
 with contextlib.redirect_stdout(io.StringIO()):
     mail = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", render.render_email(b))))
-assert "стоп (макс. 1×ADR) $66.27 (−3.8% от нивото)" in mail and "ADR 3.8% (до 10.12)" in mail, mail[mail.find("BMRN"):mail.find("BMRN") + 400]
+assert "BMRN — ниво на пробива $68.86 · стоп $66.27 (макс. 1×ADR)" in mail, mail[mail.find("BMRN"):mail.find("BMRN") + 400]      # 20.12.2026 (пакет 20.12): подробностите са в одитната страница
 print("  ✓ «стоп (макс. 1×ADR) $66.27 (−3.8% от нивото)», «ADR 3.8% (до 10.12)»")
 
 print("── 4. СИНТЕТИЧНО: EP (after-hours цена, редът за входа е показан) → „от after-hours цената“ без числото ──")

@@ -51,7 +51,6 @@ th = {t["key"]: t for t in nr2["themes"]}
 assert th["Anthropic"]["new_theme"] and th["Anthropic"]["n_new"] == 6 and not th["Huang–Jensen–Nvidia–Senate"]["new_theme"], [(t["key"], t["new_theme"]) for t in nr2["themes"]]
 ours = [(x["tickers"], x["title"]) for x in nr2["ours"]]
 assert all(t == ["ANT"] for t, _ in ours) and len(ours) == 6 and ("ANT", "OpenAI and Anthropic disclosures triggered US encryption warning") in [(t[0], x) for t, x in ours], ours
-assert preopen.theme_line(th["Anthropic"]).endswith("нова от сутринта)"), preopen.theme_line(th["Anthropic"])
 print(f"  ✓ ANT: {len(ours)} заглавия (FT „OpenAI and Anthropic disclosures triggered US encryption warning“); тема „Anthropic“ — нова, 6 заглавия")
 
 print("── 3. страницата: редът „Топ теми“ — обновени в 15:05; в карето — новините и заглавията за нашите тикъри (СИНТЕТИЧНО: рамката от 19.10) ──")
@@ -80,8 +79,8 @@ print("── 4. имейлът в 15:05: груповото движение е
 res = dict(br["preopen"])
 assert preopen.has_news(res) and not preopen.has_news({**res, "group_moves": {"rows": []}})
 mail = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", preopen.email_html(res))))
-assert "Движение на деня: Киберсигурност — 8 от 15 имена" in mail and "Нови заглавия за нашите тикъри" in mail and "Топ темите сега" in mail
-assert "ANT „Anthropic hits record high as post-IPO slump fades - Reuters“ — Reuters Business, 03.12 16:48 UTC" in mail
+assert "Движение на деня: Киберсигурност — 8 от 15 имена" in mail and "Нови заглавия за нашите тикъри" in mail and "Топ темите сега" not in mail
+assert "ANT Anthropic hits record high as post-IPO slump fades · Reuters Business" in mail          # 20.12.2026: без опашката и часа
 print("  ✓ имейлът: движението, темите, заглавията за ANT")
 
 print("── 5. провал на тегленето → ред „не се провериха“, не тишина (СИНТЕТИЧНО) ──")

@@ -50,7 +50,8 @@ ctx = render.group_moves_ctx(br)
 assert ctx["all_none"] and [r["text"] for r in ctx["rows"]] == [gm.none_text(pm), gm.none_text(day)] and len(ctx["rules"]) == 2
 with contextlib.redirect_stdout(io.StringIO()):
     page = flat(render.render_dashboard(br, publish=False)); mail = flat(render.render_email(br))
-for t in (page, mail):
+assert "няма група" not in mail and "Движение на" not in mail                                                  # 20.12.2026: без група — нищо в имейла и на главната
+for t in (page,):
     assert gm.none_text(pm) in t and gm.none_text(day) in t and "заглавия в пазарния пул за тези имена / темата: няма" not in t
 assert "От кода, по цените: премаркетът в 09:05 Ню Йорк: ≥ 5 имена на ≥ 5%" in page
 br["preopen"]["group_moves"] = block("pm", "2026-12-03")                                                       # РЕАЛНО: 03.12 — киберсигурността

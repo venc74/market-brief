@@ -1,0 +1,3 @@
+{# шапката на главната: думата за режима е над този ред; причините — кратко, числата и праговете — в одита #}
+<div class="mp-reason">{% for c in mp.header.parts %}<span style="color:var(--{{ 'green' if c.ok else ('yellow' if c.ok is none else 'red') }})">{{ c.text }}</span>{{ " · " if not loop.last else "" }}{% endfor %}</div>
+{% if mp.header.change %}<div class="mp-reason" style="color:var(--yellow)">режимът е сменен: {{ mp.header.change }}</div>{% endif %}

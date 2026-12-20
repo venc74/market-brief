@@ -1,0 +1,6 @@
+{{ mp_warn("canslim") }}{% if mp.scan.unknown %}<div class="mp-warn">⚠ не се знае кое е ново днес — показани са всички карти</div>{% endif %}
+{% call mp_how() %}Акции във възходящ тренд (Weinstein Stage 2 и trend template на Minervini), RS рейтинг ≥ {{ '%g'|format(rs_rating_min) }} и EPS от отчета ≥ {{ '%g'|format(canslim_c_min) }}% г/г. Вход — пробив над pivot с обем ≥ 1.5× средния; стоп — по-високото
+  от структурния и 8% под входа; цел 1 — 2R. Карта излиза при нов тикър или когато стар пробива днес; старите валидни, излезлите и книгите са в одитната версия.{% endcall %}
+{% if mp.scan.canslim.market_gap %}<div class="mp-warn">⚠ {{ mp.scan.canslim.market_gap }} — новите сигнали може да са пазарният ход</div>{% endif %}
+{% for f in correlation_flags if f.tickers[0] in mp.new_canslim or f.tickers[1] in mp.new_canslim %}<div class="mp-warn">⚠ {{ f.tickers[0] }} и {{ f.tickers[1] }} се движат заедно (корелация {{ f.correlation }})</div>{% endfor %}
+{% for tk, t in mp.new_canslim.items() if tk not in mp.canslim_cards %}{{ mp_canslim_row(t) }}{% endfor %}

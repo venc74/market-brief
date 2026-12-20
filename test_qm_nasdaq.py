@@ -69,7 +69,7 @@ with q():
     page = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", render.render_dashboard(b, publish=False))))
     mail = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", render.render_email(b))))
 line = "Nasdaq под 10/20 DMA — по неговото правило Kullamägi не би търгувал днес · QQQ $681.09 на 02.11, SMA10 $709.77, SMA20 $724.43"
-assert line + " — само информация, не филтър" in page and line + " — само информация" in mail
+assert line + " — само информация, не филтър" in page and "Nasdaq под 10/20 DMA" not in mail      # 20.12.2026 (пакет 20.12): подробностите са в одитната страница
 assert page.index("Пробиви по Kullamägi (Breakout)") < page.index(line)
 b.pop("qm_market")
 with q():

@@ -238,33 +238,26 @@ print()
 print("── имейл ──")
 em = render.render_email(brief_with(ep_out=EP_Y))
 emt = htmllib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", em)))
-assert "досегашният среден R (+1.51) беше раздут от сделки с нищожен риск (30 сделки = 69% от ΣR)" in emt                       # 12.10: числата на реплея с новата формула
-assert SURV in emt and "Пробиви по Kullamägi (Breakout)" in emt and "Епизодични пивоти (EP) · гапове след новина" in emt
-assert "Входът е по opening range high в сесията, стопът — low of day; брифът дава нивата, не самия вход." in emt
+# 20.12.2026 (пакет 20.12): имейлът е от главната — само ниво, стоп и гап; реплеят, измерването, ADR и указанията за входа са в одитната страница
+new = emt[emt.index("Нови сетъпи днес"):]
 for c in CARDS:
-    assert c["ticker"] in emt and f"вход над ${c['trigger']:.2f}" in emt and f"стоп (макс. 1×ADR) ${c['levels']['stop']:.2f} (−{c['levels']['stop_pct']:.1f}% от нивото)" in emt
-    assert f"очакван стоп (0.55×ADR) ≈ ${c['expected_stop']:.2f}" in emt and "акции при" not in emt
-    assert f"ръст +{c['runup_pct']:.0f}% преди базата · консолидация {c['base_days']} дни" in emt and f"ADR {c['adr']:.1f}%" in emt
-assert HL[0]["title"] in emt and "AH +15.0%" in emt and "3 м. -11%" in emt and "стоп $116.56 (−4.5%)" in emt and "91 акции" not in emt and SUMMARY in emt
-assert f"Проверката е отварянето ({OPEN_BER}): гапът се доказва едва тогава. Последната сесия (02.10), AH срещу отваряне: SYNA +15.0% → +14.7% (издържа)." in emt
-assert "Измерване: 3 записа · затворени 0 · win rate след 20 затворени" in emt
-assert emt.index("Чака пробив ·") < emt.index("Пробиви по Kullamägi (Breakout)") < emt.index("Епизодични пивоти (EP)") < emt.index("Отвори пълния dashboard")
-assert "Qullamaggie сетъпи" not in emt
-print("  ✓ в имейла: веднага след реда Watchlist — 'Пробиви по Kullamägi (Breakout)' (3-те карти: ниво, стоп за оразмеряване и %, ADR, очакван стоп, ръст, дни консолидация; без брой акции) и 'Епизодични пивоти (EP)' (SYNA: AH гап, заглавие, ръст, стоп и %; ред за отварянето и вчерашния дневник)")
-em_q = render.render_email({**brief_with(), "watchlist": [{"ticker": "DOCN"}] + brief_with()["watchlist"]})
-assert re.search(r"DOCN</td>|DOCN<span[^>]*>QM✓", em_q) and "QM✓" in em_q
-em25 = htmllib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", render.render_email(brief_with(qb=QB25)))))
-assert "Измерване: 25 записа · затворени 25 · среден R" in em25 and "win rate 28.0% opt / 28.0% pess" in em25
-em_old = render.render_email(copy.deepcopy(B05))
-assert "Kullamägi" not in em_old
-bad = brief_with(); bad["qm_breakout"] = [{"ticker": "X"}]                                                          # повреден ред → блокът отпада, имейлът се рендерира
-em_bad = render.render_email(bad)
-assert "Отвори пълния dashboard" in em_bad and "Пробиви по Kullamägi" not in em_bad
+    assert f"{c['ticker']} — ниво на пробива ${c['trigger']:.2f} · стоп ${c['levels']['stop']:.2f} (макс. 1×ADR)" in new, c["ticker"]
+assert "SYNA · Synaptics — after-hours $122.04 · стоп $116.56 · гап +15.0%" in new and "⚠ 8-K не се провериха" in new
+assert new.index("CANSLIM") < new.index("Kullamägi") < new.index("EP") < new.index("Отвори брифа")
+for x in ("раздут", SURV, "Измерване:", "opening range", "Проверката е отварянето", "акции при", "91 акции", SUMMARY, "Qullamaggie сетъпи"):
+    assert x not in emt, x
+print("  ✓ в имейла: 3-те карти (ниво, стоп) и SYNA (after-hours, стоп, гап, „8-K не се провериха“); без реплея, измерването и указанията — те са в одитната страница")
+assert "Kullamägi" not in render.render_email(copy.deepcopy(B05))
+bad = brief_with(); bad["qm_breakout"] = [{"ticker": "X"}]                                                          # повредена карта → имейлът остава цял
+assert "Отвори брифа" in render.render_email(bad)
+bad["qm_breakout"] = [None, *brief_with()["qm_breakout"]]                                                           # СИНТЕТИЧНО: не е карта изобщо
+em_bad = htmllib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", render.render_email(bad))))
+assert "Отвори брифа" in em_bad and "картите не се подредиха" in em_bad
 em_fail = htmllib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", render.render_email(brief_with(cards=[], diag={"ok": False, "error": "x"})))))
-assert "Скенерът не се изпълни — празният списък НЕ значи, че няма кандидати за пробив." in em_fail
+assert "Kullamägi ⚠ не се изпълни днес — празното не значи, че няма сигнали" in em_fail, em_fail[em_fail.index("Нови сетъпи"):][:400]
 em_xss = render.render_email(xss)
-assert "<script>alert(1)</script>" not in em_xss and "&lt;script&gt;" in em_xss
-print("  ✓ QM✓ в имейла за тикър от Watchlist; при 25 затворени се показва win rate; стар бриф → без блока; повреден ред → блокът отпада, имейлът остава цял; провал на скенера → предупреждение; escape")
+assert "<script>alert(1)</script>" not in em_xss and "<img src=x" not in em_xss
+print("  ✓ стар бриф → без блока; повредена карта → предупреждение и цял имейл; провал на скенера → предупреждение; escape")
 
 print()
 print("── 08.10: 'до нивото: X ADR', скрити карти над 1×ADR, предупреждение за отчет ──")
@@ -276,7 +269,7 @@ assert "Вход над $151.83 (+8.4%) · до нивото 1.17 ADR" in p2 and
 assert "⚠ отчет на 12.10 (след 2 сесии) — пазарът очаква ±8%" in p2
 assert "Още 2 кандидат(а) са на повече от 1×ADR от нивото (SANM, SITM) — не се показват и не се записват." in p2
 em2 = htmllib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", render.render_email(brief_with(cards=cards2, diag=diag2)))))
-assert "вход над $151.83 · до нивото 1.17 ADR" in em2 and "⚠ отчет на 12.10 (след 2 сесии) — пазарът очаква ±8%" in em2
+assert "ниво на пробива $151.83" in em2 and "⚠ отчет на 12.10 (след 2 сесии) — пазарът очаква ±8%" in em2 and "SANM" not in em2
 pe = txt_of(section(page_raw(brief_with(cards=[], diag={**DIAG, "candidates": 0, "shown": 0, "beyond_adr": 2, "beyond_adr_tickers": ["SANM", "SITM"], "max_dist_adr": 1.0}))))
 assert "няма кандидати днес (проверени 892 тикъра); още 2 са на повече от 1×ADR от нивото (SANM, SITM) — не се показват" in pe
 print("  ✓ картите: 'Вход над $151.83 (+8.4%) · до нивото 1.17 ADR'; бележка 'Още 2 кандидат(а) са на повече от 1×ADR от нивото (SANM, SITM) — не се показват и не се записват'; предупреждение за отчет — и в dashboard-а, и в имейла; празен списък помни скритите")

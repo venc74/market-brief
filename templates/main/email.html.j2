@@ -1,0 +1,59 @@
+{# 20.12.2026 (пакет 20.12): сутрешният имейл — от данните на главната страница (src/main_page.py), същият подбор. Inline CSS и таблици — единственото, което пощенските клиенти
+   рендерират надеждно; светла тема (Gmail чупи тъмните фонове). Новините, макрото, сплитовете и „Роботика“ идват готови от render.py. #}
+{% macro warns(key) %}{% for w in mp.warn[key] %}<div style="color:#b45309;font-size:12px;margin:3px 0">⚠ {{ w }}</div>{% endfor %}{% endmacro %}
+{% macro head(t) %}<div style="font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#6b7280;font-weight:bold;margin-bottom:6px">{{ t }}</div>{% endmacro %}
+{% set up, dn, mu = "color:#0e9f6e", "color:#dc2626", "color:#6b7280" %}
+{% macro sig(v) %}{{ up if v and v > 0 else (dn if v and v < 0 else "") }}{% endmacro %}
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Инвестиционен Бриф · {{ date }}</title>
+</head>
+<body style="margin:0;background:#f3f4f6;font-family:'Arial','Helvetica Neue',Helvetica,sans-serif">
+<table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
+<table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;overflow:hidden">
+  <tr><td style="background:#0b1220;padding:22px 28px">
+    <div style="color:#ffffff;font-size:18px;font-weight:bold">AI Инвестиционен Бриф</div>
+    <div style="color:#9ca3af;font-size:12px;margin-top:4px">{{ date }}, {{ weekday }}</div>
+  </td></tr>
+  <tr><td style="padding:20px 28px;border-bottom:1px solid #e5e7eb">
+    <span style="display:inline-block;background:{{ color }};color:#fff;font-weight:bold;padding:6px 16px;border-radius:4px;font-size:14px;letter-spacing:1px">{{ regime|upper }}</span>
+    <div style="color:#374151;font-size:13px;margin-top:10px">{% for c in mp.header.parts %}<span style="{{ up if c.ok else ('color:#b45309' if c.ok is none else dn) }}">{{ c.text }}</span>{{ " · " if not loop.last else "" }}{% endfor %}</div>
+    {% if mp.header.change %}<div style="color:#111827;font-size:13px;margin-top:6px"><b>Режимът е сменен: {{ mp.header.change }}</b></div>{% endif %}
+    {% if calendar_note %}<div style="color:#b45309;font-size:13px;margin-top:8px">📅 {{ calendar_note }}</div>{% endif %}
+    {{ warns("top") }}{{ warns("thermo") }}
+  </td></tr>
+  {% if mp.moves %}<tr><td style="padding:12px 28px;border-bottom:1px solid #e5e7eb;font-size:13px;color:#111827">{% for x in mp.moves %}<div><b>{{ x }}</b></div>{% endfor %}</td></tr>{% endif %}
+  {% if mp.overnight %}<tr><td style="padding:12px 28px;border-bottom:1px solid #e5e7eb;font-size:13px;color:#111827;line-height:1.5">{{ head("Нощта") }}{{ warns("overnight") }}
+    {% for d in mp.overnight.days %}<div>📅 {{ d }}</div>{% endfor %}
+    {% for r in mp.overnight.rows %}<div><b>{{ r.ticker }} <span style="{{ sig(r.chg) }}">{{ r.head }}</span></b> · {{ r.text }}</div>{% endfor %}
+    {% if mp.overnight.futures %}<div>{% for f in mp.overnight.futures %}{{ f.name }} <span style="{{ sig(f.chg) }}">{{ f.text[f.name|length + 1:] }}</span>{{ " · " if not loop.last else "" }}{% endfor %}</div>{% endif %}
+  </td></tr>{% endif %}
+  {% if mp.themes %}<tr><td style="padding:12px 28px;border-bottom:1px solid #e5e7eb;font-size:13px;color:#111827;line-height:1.5">{{ head("Топ теми") }}{{ warns("themes") }}
+    {% for t in mp.themes.top + mp.themes.more %}<div><b>{{ t.label }}</b> — {{ t.headline }} <span style="{{ mu }}">· {{ t.n }} изд.</span></div>{% endfor %}
+  </td></tr>{% endif %}
+  {{ robotics }}
+  {{ news }}
+  <tr><td style="padding:20px 28px;font-size:14px;color:#111827;line-height:1.6">
+    {{ warns("macro") }}{{ macro }}
+    {% if mp.calendar %}<div style="margin-top:12px;font-size:12.5px;color:#374151"><b>Календар на седмицата</b>{{ warns("calendar") }}
+      {% for d in mp.calendar.days if d.lines or d.missing %}<div style="margin-top:3px{% if d.today %};background:#fef9c3;padding:2px 6px{% endif %}"><b>{{ d.weekday }} {{ d.dm }}:</b> {{ d.lines|join("; ") }}{% if d.missing %}{{ "; " if d.lines else "" }}<span style="color:#b45309">{{ d.missing }}</span>{% endif %}</div>{% endfor %}</div>{% endif %}
+    {% if mp.bls %}<div style="color:#b45309;font-size:12px;margin-top:6px">⚠ {{ mp.bls }}</div>{% endif %}
+  </td></tr>
+  <tr><td style="padding:12px 28px;border-top:1px solid #e5e7eb;font-size:13px;color:#374151;line-height:1.5">{{ head("Нови сетъпи днес") }}
+    {% set ns = namespace(n=0) %}
+    {% for key, name in (("canslim", "CANSLIM"), ("qm", "Kullamägi"), ("ep", "EP"), ("glb", "GLB")) %}{% if mp.scan[key].tiles or mp.warn[key] %}<div style="margin-top:6px"><b>{{ name }}</b>{{ warns(key) }}{% for x in mp.scan[key].bounce or [] %}<div style="color:#b45309;font-size:12px">{{ x }}</div>{% endfor %}
+      {% for t in mp.scan[key].tiles %}{% set ns.n = ns.n + 1 %}<div><b style="font-family:monospace;color:{{ color }}">{{ t.ticker }}</b>{% if t.name %} · {{ t.name }}{% endif %}{% if t.screener %} · {{ t.screener }}{% endif %} <span style="color:#b45309">{{ t.label }}</span>{% if t.trend %} · <span style="color:#b45309">{{ t.trend }}</span>{% endif %}{% for x in [t.level, ("стоп " ~ t.stop) if t.stop, ("цел " ~ t.target) if t.target and key == "canslim", t.dist] if x and x != "—" %}{{ " — " if loop.first else " · " }}{{ x }}{% endfor %}{% for x in [t.earnings, t.cash] if x %} <span style="color:#b45309">· {{ x }}</span>{% endfor %}{% for x in t.flags.warn %}<div style="color:#b45309;font-size:12px">⚠ {{ x }}</div>{% endfor %}{% for x in t.flags.red %}<div style="color:#991b1b;font-size:12px"><b>{{ x }}</b></div>{% endfor %}</div>{% endfor %}
+      {% if mp.scan[key].market_gap %}<div style="color:#b45309;font-size:12px">⚠ {{ mp.scan[key].market_gap }} — новите сигнали може да са пазарният ход</div>{% endif %}</div>{% endif %}{% endfor %}
+    {% if mp.scan.unknown %}<div style="color:#b45309;font-size:12px">⚠ не се знае кое е ново днес — показани са всички карти</div>{% elif not ns.n %}<div style="{{ mu }}">няма</div>{% endif %}
+  </td></tr>
+  {{ splits }}
+  <tr><td align="center" style="padding:24px 28px">
+    <a href="{{ url }}" style="display:inline-block;background:{{ color }};color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 32px;border-radius:6px">Отвори брифа →</a>
+    <div style="margin-top:8px;font-size:11.5px"><a href="{{ url.rstrip('/') }}/audit.html" style="{{ mu }}">одит</a></div>
+  </td></tr>
+  <tr><td style="padding:16px 28px;background:#f9fafb;font-size:11px;color:#9ca3af">Само за информационни цели. Не е финансов съвет или инвестиционна препоръка. Данните идват от публични източници и могат да съдържат грешки.</td></tr>
+</table></td></tr></table></body></html>

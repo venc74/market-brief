@@ -46,7 +46,8 @@ print("  ✓ общият профил — с етикета; задейства
 print("── 4. картата, имейлът, книгата ──")
 tpl = (ROOT / "templates" / "dashboard.html.j2").read_text(encoding="utf-8")
 assert "<b>Аларма:</b> {{ st.volume_alarm.text }}" in tpl and "{% macro vol_label(r, mult) %}" in tpl and "обемът не потвърди" in tpl
-assert 'st["volume_alarm"]["text"]' in (ROOT / "src" / "render.py").read_text(encoding="utf-8")
+_t = (ROOT / "templates" / "dashboard.html.j2").read_text(encoding="utf-8")                          # 20.12.2026: в имейла — само „вход само с обем“; нужният обем — в картата
+assert "volume_alarm" in _t[_t.index("{% macro waiting_card"):_t.index("{% endmacro %}", _t.index("{% macro waiting_card"))]
 assert 'steps.step("volume_alarm", _volume_alarm' in (ROOT / "src" / "main.py").read_text(encoding="utf-8")
 print("  ✓ редът „Аларма:“ на картата и в имейла; книгите — етикетът на записа и статистиката по него")
 print("\n✅ test_volume_alarm: всичко мина")

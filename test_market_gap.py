@@ -41,7 +41,7 @@ print("  ✓ пазарен ход: " + ", ".join(g["ticker"] for g in gaps if g
 print("── 3. карето, имейлът му и страницата в 15:05 ──")
 res = {**copy.deepcopy(P), "gaps": gaps, "market_gap": m, "market_moves": 8}
 em = preopen.email_html(res)
-assert "⚠ фючърсите сочат ден на пазарен гап: NQ +5.08%" in em and em.count("(пазарен ход)") == 8
+assert "⚠ ден на пазарен гап" in em and em.count("пазарен ход — без собствена новина") == 8
 B = json.loads((ROOT / "tests" / "fixtures" / "brief_2026-10-19.json").read_text(encoding="utf-8"))
 b = copy.deepcopy(B); b["preopen"] = res
 EPF = json.loads((ROOT / "tests" / "fixtures" / "ep_facts_2026-11-23.json").read_text(encoding="utf-8"))

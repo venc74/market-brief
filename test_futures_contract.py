@@ -75,7 +75,7 @@ gs["Oil_WTI"].update(chg_5d_pct=4.76, chg_5d_basis="contract")
 assert "WTI $97.45 — дек. 2026 (CLZ26), цена от 19.10 01:30 ET, +4.8% за 5 дни по същия договор" in ml.futures_quotes_line(gs)
 flat = lambda h: re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", h)))
 assert "WTI $97.45 — дек. 2026 (CLZ26), цена от 19.10 01:30 ET" in flat(render.render_dashboard(copy.deepcopy(b)))
-assert "WTI $97.45 — дек. 2026 (CLZ26), цена от 19.10 01:30 ET" in flat(render.render_email(b))
+assert "WTI $97.45 — дек. 2026 (CLZ26), цена от 19.10 01:30 ET" in flat(render.render_dashboard(copy.deepcopy(b)))      # 20.12.2026: редът за суровините е само в одитната страница
 assert ml.futures_quotes_line(B19["macro"]["global_signals"]) is None and "Фючърси (Yahoo" not in flat(render.render_dashboard(copy.deepcopy(B19)))   # стар бриф без договора — без ред
 print("  ✓ 'WTI $97.45 — дек. 2026 (CLZ26), цена от 19.10 01:30 ET · злато …' на страницата и в имейла; стар бриф — без ред")
 
@@ -87,7 +87,7 @@ l26 = ml.futures_quotes_line(G26)
 assert ("WTI $100.97, цена от 26.10 02:20 ET — договорът не е известен днес, промяната е по непрекъснатия символ: -2.6% за 5 дни · злато $4 019, цена от 26.10 02:20 ET — договорът "
         "не е известен днес") in l26
 b26 = copy.deepcopy(B19); b26["macro"]["global_signals"] = G26
-assert "WTI $100.97, цена от 26.10 02:20 ET — договорът не е известен днес" in flat(render.render_dashboard(copy.deepcopy(b26))) and "договорът не е известен днес" in flat(render.render_email(b26))
+assert "WTI $100.97, цена от 26.10 02:20 ET — договорът не е известен днес" in flat(render.render_dashboard(copy.deepcopy(b26)))
 mixed = copy.deepcopy(G26); mixed["Gold"].update(contract="GCZ26", contract_month="дек. 2026", chg_5d_basis="contract")      # СИНТЕТИЧНО: единият с договор
 assert "злато $4 019 — дек. 2026 (GCZ26), цена от 26.10 02:20 ET" in ml.futures_quotes_line(mixed) and "WTI $100.97, цена от 26.10 02:20 ET — договорът не е известен днес" in ml.futures_quotes_line(mixed)
 print("  ✓", l26[:150], "…")

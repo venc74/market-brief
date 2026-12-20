@@ -101,7 +101,7 @@ assert res["recheck"]["recovered"] == ["ANT", "OMC"] and [x["ticker"] for x in r
 assert [x["ticker"] for x in res["missing"]["important"]] == ["RGA"] and res["missing"]["important"][0]["reason"].startswith("няма сделки в премаркета")
 assert res["diag"]["with_pm"] == 0 and res["coverage"]["with_pm"] == 0                                  # покритието — по първото теглене (честно); второто — отделен ред
 mail = _h.unescape(re.sub(r"<[^>]+>", " ", preopen.email_html(res)))
-assert "Второ теглене: ANT, OMC" in mail
+assert "Второ теглене" not in mail      # 20.12.2026 (пакет 20.12): подробностите са в одитната страница
 with contextlib.redirect_stdout(io.StringIO()):
     r0 = preopen.run(NOW.to_pydatetime(), brief=brief, frames5=dict(first), watched=["RGA"], universe=["RGA"], industry={})
 assert "recheck" not in r0                                                                               # готови бари без функции — без второ теглене (тестове, реплей)

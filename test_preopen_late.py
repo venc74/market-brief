@@ -33,16 +33,17 @@ with q():
     assert preopen.main(ny(9, 41)) == 0
 saved = json.loads((config.DATA_DIR / "preopen" / "2026-11-04.json").read_text(encoding="utf-8"))
 assert saved["late"] is True and saved["ok"] is False and saved["email"] == {"sent": False}
-page = (config.DOCS_DIR / "index.html").read_text(encoding="utf-8")
+page = (config.DOCS_DIR / "audit.html").read_text(encoding="utf-8")
+assert "⚠ обновяване преди отварянето днес няма: пускането стартира в 09:41 Ню Йорк" in (config.DOCS_DIR / "index.html").read_text(encoding="utf-8")
 assert "Обновяване преди отварянето днес няма: пускането стартира в 09:41 Ню Йорк — след отварянето; премаркетът не е проверен днес." in page
 print("  ✓ карето: „Обновяване преди отварянето днес няма …“")
 
 print("── 3. вече успешно обновяване → не се презаписва; 10:05 → нищо ──")
 (config.DATA_DIR / "preopen" / "2026-11-04.json").write_text(json.dumps({"ok": True, "date": "2026-11-04", "late": False}), encoding="utf-8")
-(config.DOCS_DIR / "index.html").unlink()
+(config.DOCS_DIR / "index.html").unlink(); (config.DOCS_DIR / "audit.html").unlink()
 with q():
     preopen.main(ny(9, 50)); preopen.main(ny(10, 5))
 assert json.loads((config.DATA_DIR / "preopen" / "2026-11-04.json").read_text(encoding="utf-8")) == {"ok": True, "date": "2026-11-04", "late": False}
-assert not (config.DOCS_DIR / "index.html").exists()
+assert not (config.DOCS_DIR / "index.html").exists() and not (config.DOCS_DIR / "audit.html").exists()
 print("  ✓")
 print("\n✅ test_preopen_late: всичко мина")

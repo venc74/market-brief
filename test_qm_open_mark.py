@@ -40,7 +40,7 @@ b["qm_breakout"] = [c1]
 with contextlib.redirect_stdout(io.StringIO()):
     page, mail = render.render_dashboard(copy.deepcopy(b)), render.render_email(copy.deepcopy(b))
 assert "📈 OPEN — вход в книгата qm_breakout от 21.10 @ $158.00 — новото ниво не е нов вход" in page        # 20.11.2026 (т. 4): „OPEN“ — само при реален вход
-assert "📈 OPEN — вход в книгата от 21.10 @ $158.00 — новото ниво не е нов вход" in mail
+assert "в позиция от 21.10 @ $158.00" in mail                                                             # 20.12.2026: плочката казва позицията, не новото ниво
 lv0 = c1["book_open"]["level0"]
 if abs(lv0 - c1["trigger"]) > 0.005:
     assert f"ниво от 21.10 ${lv0:.2f} → днес ${c1['trigger']:.2f}" in page
@@ -55,6 +55,6 @@ b2 = json.loads((ROOT / "tests" / "fixtures" / "brief_2026-10-19.json").read_tex
 with contextlib.redirect_stdout(io.StringIO()):
     page2, mail2 = render.render_dashboard(copy.deepcopy(b2)), render.render_email(copy.deepcopy(b2))
 assert "в книгата · чака пробив (от 20.10)" in page2 and "📈 OPEN" not in page2.split("qm-grid", 1)[1].split("</section>", 1)[0]
-assert "ниво от 20.10 $157.10 → днес $159.48" in page2 and "в книгата · чака пробив (от 20.10)" in mail2
+assert "ниво от 20.10 $157.10 → днес $159.48" in page2 and "ниво на пробива $159.48" in mail2
 print("  ✓ „в книгата · чака пробив (от 20.10)“, „ниво от 20.10 $157.10 → днес $159.48“; без „OPEN“")
 print("\n✅ test_qm_open_mark: всичко мина")

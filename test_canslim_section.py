@@ -102,12 +102,12 @@ print("  ✓ ред: CANSLIM → Купува се днес · 1 (EXPD) → Ча
 print("  ✓ празен ден: „Днес няма потвърден пробив.“, „Няма кандидат под pivot с buy-stop.“, без „На радара“")
 
 print()
-print("── 5. имейлът — същият ред ──")
+print("── 5. имейлът — „Нови сетъпи днес“: картите на главната, без радара и излезлите (20.12.2026) ──")
 with q():
     m = flat(render.render_email(copy.deepcopy(B16)))
-order = [m.index(x) for x in ("CANSLIM · купува се днес · 1", "EXPD", "Чака пробив · 1: ZBRA Buy-stop $390.80", "На радара (8): HUM — широк стоп · 13.9%, отчет 06.11", "Излязоха от")]
-assert order == sorted(order)
-print("  ✓ „CANSLIM · купува се днес · 1“ → „Чака пробив · 1: ZBRA Buy-stop $390.80 …“ → „На радара (8): HUM — широк стоп · 13.9% …“ → „Излязоха от …“")
+order = [m.index(x) for x in ("Нови сетъпи днес", "EXPD · Expeditors International", "купува се днес", "ZBRA · Zebra Technologies", "чака пробив — аларма над $390.80")]
+assert order == sorted(order) and "HUM" not in m[order[0]:] and "Излязоха от" not in m
+print("  ✓ „Нови сетъпи днес“: EXPD „купува се днес“ → ZBRA „чака пробив — аларма над $390.80 …“; радарът и излезлите — само на страницата")
 print()
 print("── 6. 31.10.2026 (решения): без таван на Watchlist; таван само на картите „Чака пробив“ (config); без изтичане на regime_gate ──")
 many = []
