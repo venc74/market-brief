@@ -1,39 +1,7 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-21",
  "rows": [],
  "horizon": [
-  {
-   "ticker": "SILO",
-   "company": "Silo Pharma Inc",
-   "date": "2026-06-03",
-   "ratio": "1:15",
-   "split_type": "reverse",
-   "date_human": "Jun 03, 2026"
-  },
-  {
-   "ticker": "WXM",
-   "company": "Wf International Ltd.",
-   "date": "2026-06-04",
-   "ratio": "1:10",
-   "split_type": "reverse",
-   "date_human": "Jun 04, 2026"
-  },
-  {
-   "ticker": "INIO",
-   "company": "Innio Nv",
-   "date": "2026-06-04",
-   "ratio": "30:000",
-   "split_type": "normal",
-   "date_human": "Jun 04, 2026"
-  },
-  {
-   "ticker": "ICCM",
-   "company": "Icecure Medical Ltd.",
-   "date": "2026-06-04",
-   "ratio": "1:30",
-   "split_type": "reverse",
-   "date_human": "Jun 04, 2026"
-  },
   {
    "ticker": "SMSI",
    "company": "Smith Micro Software Inc",
@@ -883,7 +851,7 @@
    "date_human": "Jul 22, 2026"
   },
   {
-   "ticker": "TRIB",
+   "ticker": "TRIBY",
    "company": "Trinity Biotech PLC",
    "date": "2026-07-24",
    "ratio": "1:30",
@@ -3491,7 +3459,7 @@
    "date_human": "Dec 02, 2026"
   },
   {
-   "ticker": "TGHL",
+   "ticker": "TGHLF",
    "company": "Growhub Ltd.",
    "date": "2026-12-02",
    "ratio": "1:10",
@@ -4001,6 +3969,38 @@
    "ratio": "1:9",
    "split_type": "reverse",
    "date_human": "Dec 21, 2026"
+  },
+  {
+   "ticker": "ZBAO",
+   "company": "Zhibao Technology Inc",
+   "date": "2026-12-22",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Dec 22, 2026"
+  },
+  {
+   "ticker": "IMTE",
+   "company": "Integrated Media Technology Ltd.",
+   "date": "2026-12-22",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Dec 22, 2026"
+  },
+  {
+   "ticker": "FRGT",
+   "company": "Freight Technologies Inc",
+   "date": "2026-12-22",
+   "ratio": "1:3.75",
+   "split_type": "reverse",
+   "date_human": "Dec 22, 2026"
+  },
+  {
+   "ticker": "BOLD",
+   "company": "Boundless Bio Inc",
+   "date": "2026-12-22",
+   "ratio": "1:30",
+   "split_type": "reverse",
+   "date_human": "Dec 22, 2026"
   }
  ],
  "diag": {
@@ -4009,35 +4009,29 @@
    "Nasdaq: ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=15)"
   ],
   "source_rows": 500,
-  "horizon_from": "2026-06-03",
-  "horizon_to": "2026-12-21",
-  "in_week": 20,
+  "horizon_from": "2026-06-05",
+  "horizon_to": "2026-12-22",
+  "in_week": 16,
   "dropped_price": [
-   "ZCMD",
-   "OPTT",
-   "GMHS",
-   "FMND",
-   "DGNX",
-   "CENN",
-   "IGC",
-   "BGL",
-   "PMAX",
-   "ZYN",
-   "ZNB",
-   "WFF",
-   "RUBI",
-   "DCX",
-   "COOT",
-   "AZI"
+   "TRNR",
+   "SXTC",
+   "RETO",
+   "QNME",
+   "PWCM",
+   "OLB",
+   "MTEK",
+   "IZM",
+   "CDT",
+   "BTTC",
+   "BMGL",
+   "APVO",
+   "ZBAO",
+   "IMTE",
+   "FRGT",
+   "BOLD"
   ],
-  "dropped_cap": [
-   "PCSA",
-   "MEGL"
-  ],
-  "dropped_no_data": [
-   "SLTE",
-   "DPU"
-  ],
+  "dropped_cap": [],
+  "dropped_no_data": [],
   "passed": 0,
   "state": "empty"
  }

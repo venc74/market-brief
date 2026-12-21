@@ -1,322 +1,496 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-21",
  "news": [
   {
-   "headline": "BOJ raises interest rates to 31-year high - Reuters",
-   "source": "Reuters Business",
+   "headline": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations - AP News",
+   "source": "AP Business",
    "why": "",
-   "source_text": "BOJ raises interest rates to 31-year high - Reuters BOJ raises interest rates to 31-year high Reuters Japan raises rates to fresh 31-year high as core inflation surges to highest in a year Headline inflation climbed to 2.5% from 2.3%, while the so called \"core-core\" inflation metric — which excludes fresh food and energy — held steady at 2.2%. Bank of Japan raises rates to 31-year high Quarter-point rise comes as Japanese inflation accelerates to its quickest pace in a year Bank of Japan raises rates to 31-year high, signals more hikes - Reuters Bank of Japan raises rates to 31-year high, signals more hikes Reuters",
-   "published": "2026-12-18T03:03Z",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMFQwaFZrcVN3Yk0wTXpJRzZzMlNvdDFqRXUtMnhzMWx3Nzc5R0NsWnZDQVNGUk1feGc5Tl93NWs4SGV0bU5MUEJGbXNqc2lQUFhXOFYzdTUxXzlPVENWRTVOTkgzeTgwNWprMWducU1uVWk2NktIVVpTN2dKQUIxRGU4bWpFUktSM04wYWJoa08?oc=5",
+   "source_text": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations - AP News Congress rushes to tighten AI export controls in aftermath of Nvidia investigations AP News Senate approves AI chip export control bills amid Nvidia scandal, sends to House The bill includes language from the closely watched AI Overwatch Act, Chip Security Act and MATCH Act US Senate passes export-control legislation amid Nvidia concerns - Reuters US Senate passes export-control legislation amid Nvidia concerns Reuters",
+   "published": "2026-12-20T19:53Z",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNW5VN3ZqeTdXMGRSVzBwMV94VG55ZVVpWEZJZ3MxajZ1c2NmcjlVOVFzWktCb241Vm5UbXJZREk1aXhidWEwM29GRFAydUlZSVZvQzk3aUhMeklldjNabkZWRWZod1lhTlE2aHdWbF9oQzRxdTBZQVdLQktwdjUzR2dDUWItSlhhQ3FLM3RzUEZGRjVua1NWbnRVc3BYX1o0Y2loS1otVHc?oc=5",
    "also": [
     {
      "source": "Reuters Business",
-     "headline": "Bank of Japan raises rates to 31-year high, signals more hikes - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNcUZ2RDNfcXZPbkpRem55UzRlSEpneTh0T3JTem02dnRpcXJRMmllY2FlZGc4RG9yeWhzenFocERYdUc5X1h0ZnhaU0hsay1lUFV0UHcxYnhLWFdWMWZBUWd2ZjNTQ09vcXRITVVVYm9pWGMzZW5kNDQzZXpYcmpzM3Q5RlhJTS1FU2NhVU5uTmFmQjFDVjBTWW0yMk5fUzQ?oc=5"
-    },
-    {
-     "source": "Financial Times",
-     "headline": "Bank of Japan raises rates to 31-year high",
-     "link": "https://www.ft.com/content/d7637fa3-197f-4c83-9b13-5ce3d6488898?syn-25a6b1a6=1"
+     "headline": "US Senate passes export-control legislation amid Nvidia concerns - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONG93STZKakpfLXJJbVdVZTJUYnRCbXQ2WnUzQTFnSjVITnhqLVNFYWRyejBxQnVTNnl2cDJMRl9DT0x1SEE2djRVVFVRZldMa2VXQlRrS0VSY3hFN0Z4cW53YXdNa0Faazl2dWFCUHFkWE9FS2NaYXkzc1QtR2JMZnlZZ2lkaWhTS09uOHA4R1BjQ1RscFZyRzlVZlF2aWlSQTdaaHVQUlgta0lhOWpFYlFVMFBxVnoz?oc=5"
     },
     {
      "source": "CNBC",
-     "headline": "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
-     "link": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html"
+     "headline": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+     "link": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
     }
    ],
    "ours": [],
-   "headline_bg": "BOJ повишава лихвените проценти до 31-годишен връх"
+   "headline_bg": "Конгресът бърза да затегне контрола върху износа на AI след разследванията на Nvidia"
   },
   {
-   "headline": "Commerce Secretary Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing - AP News",
-   "source": "AP Business",
+   "headline": "Oil prices up as Middle East attacks stoke supply uncertainty - Reuters",
+   "source": "Reuters Business",
    "why": "",
-   "source_text": "Commerce Secretary Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing - AP News Commerce Secretary Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing AP News 'That's not nice': Six takeaways from Howard Lutnick going on defense before Senate panel Commerce Secretary Howard Lutnick testified before the Senate banking committee on Thursday as part of Congress' investigation into the Nvidia scandal. Lutnick says chip-tracking requirement in the works - Reuters Lutnick says chip-tracking requirement in the works Reuters",
-   "published": "2026-12-17T20:35Z",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWWwyYkNQZ1lTNmN0cENRQ0RyWXJ2dnZLdVl1SG45U29XMWloMDNZNjJycWlqbnhpY0c4c0F5elBjb09LT2FDNFRSZ3VtOEctZU1feWZPUlhQYVBBOGJqWGhscEN3UEFxdXgwSkVuaFBjakNZZWhXdGZ3dDJwRmlpNmp4cWFDSVA1TEpoRWlqcU1SR2N5clM3cXFiaVhKaW1NS2lSck1hZw?oc=5",
-   "also": [
-    {
-     "source": "CNBC",
-     "headline": "'That's not nice': Six takeaways from Howard Lutnick going on defense before Senate panel",
-     "link": "https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-congress-nvidia.html"
-    },
-    {
-     "source": "Reuters World",
-     "headline": "Lutnick says chip-tracking requirement in the works - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPZDRWbzlVUUcwaU5vcUNYZUFqQUwyampnZ2VCckxpLUNxOFlMem5odVVyVjJSQ3dlWXJBSnUtbEtBTmxLeDZLcFgtZDBRLXlSNVVXakNVdEx1aF9xWGdPemxoWEZrbTZqbjR0U1I5UXRRdXpoeVNiUi1JTEhFM2tJVEhyeXFNWXE3Wi1Db0t2MA?oc=5"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Министърът на търговията Lutnick прехвърля вината за продажбите на AI чипове Nvidia на изслушване в Сената, белязано с конфронтация"
-  },
-  {
-   "headline": "Congress passes bill banning Chinese vehicles in U.S., sends to Trump",
-   "source": "CNBC",
-   "why": "",
-   "source_text": "Congress passes bill banning Chinese vehicles in U.S., sends to Trump The bipartisan bill, known as the Connected Vehicle Security Act of 2026, marks a significant protectionist step for the country's automotive industry. Ban on Chinese cars makes US auto market envy of the world - Reuters Ban on Chinese cars makes US auto market envy of the world Reuters",
-   "published": "2026-12-17T19:58Z",
-   "link": "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
+   "source_text": "Oil prices up as Middle East attacks stoke supply uncertainty - Reuters Oil prices up as Middle East attacks stoke supply uncertainty Reuters Oil set for weekly gain on Middle East tanker attacks - Reuters Oil set for weekly gain on Middle East tanker attacks Reuters Two vessels struck by projectiles in Strait of Hormuz, UKMTO says - Reuters Two vessels struck by projectiles in Strait of Hormuz, UKMTO says Reuters Two oil tankers struck by drone at Iraq's Basra ports, say sources - Reuters Two oil tankers struck by drone at Iraq's Basra ports, say sources Reuters",
+   "published": "2026-12-21T04:49Z",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUHNlU3BuNXQ1OGE0LWNwOXEzVkR2Q210WF90RHFPaFkyOXFfM0pDZl9UMm1xeEFtczF2UWFmVHNkYUI0dDBPNURKOExSSG1BUXlXb0ZNc052WEtHV2dPYm9GWkNmclFKSURvSnBCWUVrX0lIZ0o0MXhvWFB6ZTRRX1k3WWM0SERsYXkzSi04WloydnNCc0hFRTdDdXkxdTBZZ2RCMEthdW1aX21hZFQwbC13?oc=5",
    "also": [
     {
      "source": "Reuters Business",
-     "headline": "Ban on Chinese cars makes US auto market envy of the world - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNm12dHNGQVNVNzVWTms5SXJsdXFzQko4ajJXb09rbFRpd2V5bVpLeFFrLXVtYmFIakR2M2xqcGRmRTVDRGs1Y2JaUUVRRWxzcjduQXRsWHExVUtyQ3NLTVAzNHROYVZMVGwzcTNGSHllMDl2WlZvbXJ1blVtQzhmZzJEb05DSkZxd1JiNmZ5M2pUNGJvVmRCQm5WOXItS3hGS2ln?oc=5"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Конгресът приема закон, забраняващ китайски превозни средства в САЩ, и го изпраща на Trump"
-  },
-  {
-   "headline": "TikTok fined $2 billion as EU targets features that keep users scrolling - AP News",
-   "source": "AP Business",
-   "why": "",
-   "source_text": "TikTok fined $2 billion as EU targets features that keep users scrolling - AP News TikTok fined $2 billion as EU targets features that keep users scrolling AP News",
-   "published": "2026-12-17T17:11Z",
-   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRjVUSzlyZEhJY1E2cGN4cF96R1lSSGJLQ1JaRGw3SlJ3Q1N2aHpWZndDNklkb3hHbXZuLWNNNE04Z1RhY2dZTndwZHRsQm9sTkhYNkFoN1NXakdONWdqNGJCOC1jTld4RjVQelRCOHIxcXdwS2FMQ2U2ei0tSC1OX2hpRmM4YmIyUEJuWlhYbW55VGlxbVhHd0NaTDhyU1k1bkE?oc=5",
-   "ours": [],
-   "headline_bg": "TikTok е глобен с 2 млрд. долара, тъй като ЕС се насочва към функции, които задържат потребителите да превъртат"
-  },
-  {
-   "headline": "Novo gets US approval for next-gen obesity drug in race with Lilly - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Novo gets US approval for next-gen obesity drug in race with Lilly - Reuters Novo gets US approval for next-gen obesity drug in race with Lilly Reuters FDA approves Novo's next-generation obesity injection, Glemway It's the first approval of a product that combines GLP-1 – the active ingredient in Novo's Wegovy – with another compound that targets the amylin pathway.",
-   "published": "2026-12-18T01:05Z",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPenZzV203b3hHRzI1dVBMcXhQNjV1bmNocUxneTVpSENOdEVCRlA3bzlpX0sxalo2d1FwZDhVRnhsSzRYbmthamprNnNZQkpjX3BBNldSS3ZxNjlZMUVWaVExbkxiUDNjTWhMeWhfc3c4aFhSNEYzQXUyZUdtR0NteWg3eWxOdWF5ZmpQVWYtQ281MHNLSmhaNWhhZzY?oc=5",
-   "also": [
+     "headline": "Oil set for weekly gain on Middle East tanker attacks - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRGFOOHpaOFAybGlaRUMyUzNCbk93Si1pY0NGajZCbVFMaG9rWFI2dlNPRHNORmxWVTZFUC1KaDRZT19OeGx5Qm1ZcE44YnZ2NXpRQ0ZlV01YcmZEbHZTdS1UMHJncGNTTUphckxkN0E1ZWxHb1ltTkFSS3BwSURlbkU2SkdQQVM4ZVdVYWw5OWFBM2p2a1hlWjltMGJRVVZ1bDJFV0tfYlV0akxx?oc=5"
+    },
     {
-     "source": "CNBC",
-     "headline": "FDA approves Novo's next-generation obesity injection, Glemway",
-     "link": "https://www.cnbc.com/2026/12/17/fda-approves-novos-next-generation-obesity-injection-glemway.html"
-    }
-   ],
-   "ours": [
-    "LLY"
-   ],
-   "headline_bg": "Novo получава одобрение от САЩ за ново поколение лекарство срещу затлъстяване в надпреварата с Lilly"
-  },
-  {
-   "headline": "Oil heads for 5% weekly gain as Middle East tanker attacks reboot risk premium - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Oil heads for 5% weekly gain as Middle East tanker attacks reboot risk premium - Reuters Oil heads for 5% weekly gain as Middle East tanker attacks reboot risk premium Reuters",
-   "published": "2026-12-18T04:34Z",
-   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRGFOOHpaOFAybGlaRUMyUzNCbk93Si1pY0NGajZCbVFMaG9rWFI2dlNPRHNORmxWVTZFUC1KaDRZT19OeGx5Qm1ZcE44YnZ2NXpRQ0ZlV01YcmZEbHZTdS1UMHJncGNTTUphckxkN0E1ZWxHb1ltTkFSS3BwSURlbkU2SkdQQVM4ZVdVYWw5OWFBM2p2a1hlWjltMGJRVVZ1bDJFV0tfYlV0akxx?oc=5",
-   "ours": [],
-   "headline_bg": "Петролът върви към 5% седмична печалба, тъй като атаките срещу танкери в Близкия изток възстановяват рисковата премия"
-  },
-  {
-   "headline": "US applications for jobless benefits fall to 181,000, matching a 2026 low - AP News",
-   "source": "AP Business",
-   "why": "",
-   "source_text": "US applications for jobless benefits fall to 181,000, matching a 2026 low - AP News US applications for jobless benefits fall to 181,000, matching a 2026 low AP News",
-   "published": "2026-12-17T13:56Z",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSFFjMEUybmZtS1Q1NlRwZGJtakZDWDhIeHZ5blllZDFEcENkRUg2NFhBaHVrREh4ZEd1UGUtUVRMMzBRUUwtMEVWZTJzMl9pTHBCYmxDN1kyTnNobG1jR3FvdlZCQS1taXJmUHpUeDlZRkQtOTNLN3FrSHBrSG9id0ZYZlBRenloUTVBeURVX3lYbkMtaGlZcmdhSGNYUFRheW5GWUpmZERYX1k?oc=5",
-   "ours": [],
-   "headline_bg": "Заявленията за помощи при безработица в САЩ падат до 181 000, съвпадайки с минимума за 2026 г."
-  },
-  {
-   "headline": "Nike misses sales estimates as record China slump clouds Hill's turnaround - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Nike misses sales estimates as record China slump clouds Hill's turnaround - Reuters Nike misses sales estimates as record China slump clouds Hill's turnaround Reuters Nike misses earnings and revenue estimates as sales drop in all key markets Nike's second-quarter earnings and revenue misses come as the company carries out a turnaround under CEO Elliott Hill.",
-   "published": "2026-12-17T23:44Z",
-   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQaWJ2cms3SUc0REhHNlZsX0Q1OEswTGtXOURJa3M0dUI3YUFpYXcxMjhuUHUxSjRRVXBIdHpvTVpSbUw1dkFFWlB4c1plYzJhY0UwWkJkQ196bFN2RVl3ZjFIYVF4NXpEWTVkMkRaWV9rd0I0ZEtub3AyV1c0bjgxeVdONjR5U3VSX0pTLVhhSjRKSW5yR3VETThLRklYM3lNZ1R0Zlgzd3BjOTNWTFhHSHV5NXY2UzVmUjAwMU5jSnhKZENoZFUtRG1VVkk?oc=5",
-   "also": [
+     "source": "Reuters Business",
+     "headline": "Two vessels struck by projectiles in Strait of Hormuz, UKMTO says - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQnQxWFJGMHBCNjRrZm9Wc3pXMDZTaVRUX2tWMTdvSkZUVXdlSnpjRnZFU1pReHViamVweUh5RXdrbGpmWFZWMTNKejVVSjZwOTdqTE5zUENTamRxV2JTTE81Yy1UVFJJS2RrdVNkT1kwLU5OTk94NUJPOVNZbTV5RnhxYUIxTzhDZ3FDSDBYTzRmT0Q5QkI4M2xWOE1MdVdBZGdoZWx1RlFQdlMwYnV0a1RR?oc=5"
+    },
     {
-     "source": "CNBC",
-     "headline": "Nike misses earnings and revenue estimates as sales drop in all key markets",
-     "link": "https://www.cnbc.com/2026/12/17/nike-nke-q2-2027-earnings.html"
+     "source": "Reuters Business",
+     "headline": "Two oil tankers struck by drone at Iraq's Basra ports, say sources - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVlhmNk1pa1ZxNzlUQXlJaXNCQTNJZmJFODlkZ2twVFhQYzdSWG0xX3c3UkJHOWZ3cHhSWEJNU0M4TjZ6dFlhM056dVhKNlRvelZBMC05WVhVYkNSOVZWVkp0TmVrWEtCRFF5VS1RZUpWdW1BUWE0RUc2ZmhRX3RCZG5td0diWXdoWnpyOEhvV24xUm1lVnVwTWdyckR4cXVib3lmQ1Z0OC1oYnhKTk5JenU0Q01WZw?oc=5"
     }
    ],
    "ours": [],
-   "headline_bg": "Nike пропуска прогнозите за продажби, тъй като рекорден спад в Китай помрачава плана за преобрат на Hill"
+   "headline_bg": "Цените на петрола се покачват, тъй като нападенията на Близкия изток засилват несигурността в доставките"
   },
   {
-   "headline": "Congress overrides Trump’s Epstein bill veto",
-   "source": "Financial Times",
+   "headline": "Gold muted as markets await inflation data for Fed rate clues - Reuters",
+   "source": "Reuters Business",
    "why": "",
-   "published": "2026-12-17T19:30Z",
-   "link": "https://www.ft.com/content/0deb55ce-39e2-401a-a71e-8ff22cd3678c?syn-25a6b1a6=1",
+   "source_text": "Gold muted as markets await inflation data for Fed rate clues - Reuters Gold muted as markets await inflation data for Fed rate clues Reuters 3 big things we're watching in the holiday-shortened trading week ahead The Fed's preferred inflation gauge is due out. Plus, we'll get updates on the housing and labor markets. Inflation and how consumers feel about the economy remain the big focus this week - AP News Inflation and how consumers feel about the economy remain the big focus this week AP News",
+   "published": "2026-12-21T04:23Z",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVzMxdUZabDhHRUlxMG4wWTI1d1Q2UzRyZlRPSnozakFyRjZ0cHI2Zm5Bakc4dFdwU0JnNGFEYjlvVmVUM3c5THlWdUhiTDh3NjFkYWJuU0R5WVR4U0I4SFJlQTN4dFVFQTNRVEEzMDRWcE9USW1FdnEyT09kZ2tmQy1pMlBnZmJXNXo5QmxsWnFtX21td0V4NE4tMkFUTnpqMFE?oc=5",
    "also": [
     {
      "source": "AP Business",
-     "headline": "Epstein records bill becomes law as a united Congress swiftly overrides Trump’s veto - AP News",
-     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONHowcEdEVG9hWWF2NHRxcEdzTGlhXzl4Zi1aMXF4bkJHWGp3OGI4Z3l2LWdaaWpaNDdhUXNaU2RjVFJTem5pWXJWVVVMRVVxaExDWEtfY2szQWtua1NMWlhjeUNlS0JwUWJUMmlobXpXZU4taGR4SkJLNHI2M0VWY2R6dGtJS3otVzhVamhTWDVmLVpzVTlkWjlLekpMVkxjQ2ZoUQ?oc=5"
+     "headline": "Inflation and how consumers feel about the economy remain the big focus this week - AP News",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQMWREajBHZFdHS3ExWFdKZndmV0lZb0JHa0Z5cThXWmhaYzg3b2Y5aFpQczlYaHZDQ0dsYWhWRVh2VG5EUXJRLUZXNnZUeDdKanpRbWtuMmtoMHJneUxadElfemRkNVd3bVBSZ1RmeDdoUFBRV0xpU1pJY2hVcTRFUndlNkRJN3VKbndqQXRzOUhHQnl2RVJtQ0VWSDhxeGNWbldn?oc=5"
     },
     {
      "source": "CNBC",
-     "headline": "Congress overrides Trump veto of Epstein files bill; Blanche says DOJ plans legal challenge",
-     "link": "https://www.cnbc.com/2026/12/17/trump-vetoes-epstein-files-bill.html"
-    },
-    {
-     "source": "Reuters Business",
-     "headline": "Congress overrode Trump’s veto of Epstein transparency bill. Now what? - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNaGdqclZzcWZWejBhMjNzdU84U3dnQWxyMC1FSHp1Ym1TTnYwVDc2eWtrUFcwN2lBLXQ2eldMaFJMTDNFWU1BdTI0OUhwZElKeFp0UWpVcWRQaEUxZER6V0p0c1ZVV2pqRmJpaDdSWDlHbFFHNGhYaWI4Z21mM2ZWZmtUUUtZOFdzbU4xVFQtWmJIdGNwY1AxSjFGTGVEOTN3eERVamVZTGo2eEMzRVpNQWo5MnVnR3Nh?oc=5"
+     "headline": "3 big things we're watching in the holiday-shortened trading week ahead",
+     "link": "https://www.cnbc.com/investingclub/2026/12/20/3-big-things-were-watching-in-the-holiday-shortened-trading-week-ahead.html"
     }
    ],
-   "forced_theme": "Epstein–Trump–Congress",
-   "forced": "theme",
    "ours": [],
-   "headline_bg": "Конгресът отхвърля ветото на Trump върху законопроекта за Epstein"
+   "headline_bg": "Златото е вяло, тъй като пазарите очакват инфлационни данни за знаци за лихвите на Fed"
   },
   {
-   "headline": "Andy Burnham joins the ‘shoot-for-the-stars’ club",
+   "headline": "Middle East oil pipeline expansions will reduce dependence on Strait of Hormuz in 2027",
+   "source": "CNBC",
+   "why": "",
+   "source_text": "Middle East oil pipeline expansions will reduce dependence on Strait of Hormuz in 2027 The Iran war has shattered confidence in the Strait of Hormuz. Gulf states are making major investments to reduce their dependence on the east-west passageway. Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue Speaking in an interview to Fox News, Rubio said \"no\" when asked if the U.S. was any closer to a resolution of the conflict.",
+   "published": "2026-12-20T12:33Z",
+   "link": "https://www.cnbc.com/2026/12/20/middle-east-oil-pipelines-will-reduce-dependence-on-hormuz-in-2027.html",
+   "also": [
+    {
+     "source": "CNBC",
+     "headline": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+     "link": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Разширенията на петролните тръбопроводи на Близкия изток ще намалят зависимостта от Ормузкия проток през 2027 г."
+  },
+  {
+   "headline": "Annual defense bill fails for first time in over six decades",
+   "source": "CNBC",
+   "why": "",
+   "source_text": "Annual defense bill fails for first time in over six decades Senators voted 56-42 on advancing the National Defense Authorization Act, falling short of the 60-vote majority needed to overcome the filibuster. Defense bill fails to advance despite a 6-decade streak of passage in Congress - AP News Defense bill fails to advance despite a 6-decade streak of passage in Congress AP News US defense spending bill stalls in Senate, leaving it for Democratic-controlled Congress - Reuters US defense spending bill stalls in Senate, leaving it for Democratic-controlled Congress Reuters",
+   "published": "2026-12-20T20:07Z",
+   "link": "https://www.cnbc.com/2026/12/20/ndaa-failure-defense-bill-senate-congress.html",
+   "also": [
+    {
+     "source": "Reuters Business",
+     "headline": "US defense spending bill stalls in Senate, leaving it for Democratic-controlled Congress - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQUjZyX0xhaDlVaGpVVXJySktPcElnR3p4T09BMXluVEY0cUZsYm1QNkgzMDJlemFDUzFTMTdFVG5XenBGLXN5d1RHSVYyUG1WUDhJcV8tNXVrR1NwSU92dE5MMlFWNnZhNVkwUkRBMUdYSUltTV9uTFl2VnJuLVlaQlV2RjJWeXpEZ2ZfMjQ5RUtIME1KYWdITXZ6cV8tM0VWT0RGSFNB?oc=5"
+    },
+    {
+     "source": "AP Business",
+     "headline": "Defense bill fails to advance despite a 6-decade streak of passage in Congress - AP News",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOMkhZZ1BXYXpSYlRQMnRwNndPWWd6MUFtSXZxalJoR3FIQ3NxbGhpd1c4SnBGdGJYS3MzYjZqUFpvamxSZWd1QUhsODB2R2ZyNVF1RnFYMU1CMGlEa0VOOVFGeWctODJRLWlfXzh5eUhERlV0dEYyVnlOZ2FfYUlvT3FSZ2VzV19qZC1DSG41UzFKS29xRzhVckNyLXRra1U4X0d3?oc=5"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Годишният отбранителен законопроект се проваля за първи път от над шест десетилетия"
+  },
+  {
+   "headline": "Senate passes 5-year farm bill to shore up food and agriculture support and Trump says he'll sign it - AP News",
+   "source": "AP Business",
+   "why": "",
+   "source_text": "Senate passes 5-year farm bill to shore up food and agriculture support and Trump says he'll sign it - AP News Senate passes 5-year farm bill to shore up food and agriculture support and Trump says he'll sign it AP News",
+   "published": "2026-12-18T18:09Z",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbEZhaHVuc1RLcE90NHlmWXF5TE01cTFJYmtoM1RjRVRiNlRBanVTUFBaSVRka2NIWlFoUmJ0RDhmbDl3UDlsM0tJSkV2dG9XOGswRU1uamd5bVd1SHMxZl9uclFhbmNiS0NzSzZEclZCS29kX0NWSDdzeHk1cGhwRmxrVGtrdmM2LW9qN0hkSDBzUW5NRzJLVld0SEU?oc=5",
+   "ours": [],
+   "headline_bg": "Сенатът приема 5-годишен земеделски закон в подкрепа на храните и земеделието, а Trump заявява, че ще го подпише"
+  },
+  {
+   "headline": "Chile orders suspension of Anglo American's Los Bronces copper mine over environmental damage - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "Chile orders suspension of Anglo American's Los Bronces copper mine over environmental damage - Reuters Chile orders suspension of Anglo American's Los Bronces copper mine over environmental damage Reuters",
+   "published": "2026-12-19T22:42Z",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQVmpwaDVhdy1WejhueHpEb2NOVnM4SjRsOV9kN0oxNW5XdUZ5X3NfcGdwYTAwSmV4OTlBRlRTVmNfQU9IY2FvNWZzY0lHRURacmFkeEpTMjZ1eWVkdEoxaTZmbjhPWjMzMzBsY1JoVHNhTFRlM0x0Y0V4NmFXZGpUcGxwRlVLWmhPQi1zSzdQOG84Ty1nc2dZLVJkNHROV2RzcDhoQXF6dF9nODdiQlh4UGNjMG1LOTI0ME1Wd21OdjdleG8?oc=5",
+   "ours": [],
+   "headline_bg": "Чили нарежда спиране на медната мина Los Bronces на Anglo American заради екологични щети"
+  },
+  {
+   "headline": "Senate confirms Trump's CFPB choice Johnson and other nominees - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "Senate confirms Trump's CFPB choice Johnson and other nominees - Reuters Senate confirms Trump's CFPB choice Johnson and other nominees Reuters Senate confirms more than 100 Trump nominees in one of the Republican majority's final acts - AP News Senate confirms more than 100 Trump nominees in one of the Republican majority's final acts AP News",
+   "published": "2026-12-20T08:01Z",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPSWJoZkZBczNadVRMYVhiYmhYTzdsM0hZVlF2OFhYNnZhYjNWS3JnZk1pcXkzMGxHc1BvSXpxWTN5dTB3NWlkZUxwUEpheTBRUzJ5Z0ZxTkpjeFEyU0JaRzdjMGJobmJTV0hkMWRBd0VNQzZ4d1czaGVXc3RHYzhXSXRoTVFieEVEdE4wSTZhNkQ0OWU2Y2FoVFVvWEduU1RV?oc=5",
+   "also": [
+    {
+     "source": "AP Business",
+     "headline": "Senate confirms more than 100 Trump nominees in one of the Republican majority's final acts - AP News",
+     "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQX2hfNHo0UmFWeFhBRkI5eEN3aGQta090VXhPa2prQWlHNDl5RWVITHgxRVRaekFhS0xNRTltX2p4S21ZMUF3WldCTVZtbzZ0Smc1TjRvRHJsWkRoeHZnUi1PandKd1ZmRXRPdjI4UXdQb0libjhESEVtREJQYzBGNzEtUzB0RXpWcWI5UjdITTBsSVNVM1lUTEZrNjlJbHRET0ZFTk1JVVBEZU5falk1WUlOTF9qb3BRamQ0?oc=5"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Сенатът потвърждава избора на Trump за CFPB — Johnson, и другите номинирани"
+  },
+  {
+   "headline": "Israeli PM Eisenkot prepares to meet with US President Trump",
    "source": "FT World",
    "why": "",
-   "published": "2026-12-18T05:00Z",
-   "link": "https://www.ft.com/content/6445b1d2-e407-4046-a041-971e9bfd5d6a?syn-25a6b1a6=1",
+   "published": "2026-12-21T05:00Z",
+   "link": "https://www.ft.com/content/cd77a621-da72-47e7-8016-5f85f890134b?syn-25a6b1a6=1",
    "also": [
     {
      "source": "AP Business",
-     "headline": "Andy Burnham says UK will abolish Parliament’s unelected House of Lords before 2030 - AP News",
-     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOc25sVV9LbU5oUmE1YXVmdnotRTRKbjBHd2ZWYTRoSlk2eFRwejIxVTNIRHdiMHFiVy1HSGNTbFcyZmxRVHpFd0otcXdSXy1Nd05rLWlwVnlRQUxCMUdMdWphM3I5VmRjckNpUF82ZGVBZGd2OFZMR25JS2dNZ3hkdXRsNUpqUEtkSGQ2YmdSVDBRQQ?oc=5"
+     "headline": "Israeli strike kills 2 in Gaza as army ramps up forces in West Bank, and other Mideast news - AP News",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1TdVBqcElLamx2djRXaHlRVWQzaW5zOS1KZDAxS3N2YVhwdXBFWWJncWhfd3pYS3FxLTdSR3A2bldqMWY1X3RNdmxaSk15YXd3bTB1NGNoWnRwckpPNXUxRFlSQWx0d01TdnV3MG1DUHh3Rlpt?oc=5"
+    },
+    {
+     "source": "Reuters Business",
+     "headline": "UAE president, Israeli PM discuss bilateral ties in phone call - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNNG5QTzhEOFpYazNaX2ZGU1dxY2ZOX1QxcnJFcWY4Q1FvOVNDZ3ZlS1BfdG5aMUhpYVE3Qlk0aWk5U19iMFlPckVQaUM0N2VMTk5NS01JQ19FR2RYWWNINlRJVUZyc3ZSNG42cnNGbXpwTlZwajY1UVBIWmN3OVlJX3F2UjJqUzY1bW4yTXFjV1RTOUJDbHlMZlFqUnY1ZmoxRTB3M3VJWHVwMkhsUktSYkFn?oc=5"
+    },
+    {
+     "source": "Reuters Business",
+     "headline": "Syria, Nepal push for independent UN probe of Israeli fire that killed four peacekeepers - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNcllnbHEwcTUyUE1JMXE0aWRhSmR3cDFiYV9SZWJOMF9neTZvd0hyb3VnRHpITEtFZnZjeUpBYTJyazIxT3hyOHRlUmlEeV9YQ3NKcTVJNWZTcmRHejVwM2dhY01QdTJ6bllOeUxkdkZuLXV0bnBkT3haMEpEazdwVEFXTm5qS1BHOXFxUWgyc2pFUGduVzRQLThORVlhODBpYkdjM0owRXVPWFlBT2VJU2Z0VTFudTNxN2lqeGlfUW53b1NLQ2hXcHVNQ01oX0xh?oc=5"
+    }
+   ],
+   "forced_theme": "Israeli",
+   "forced": "theme",
+   "ours": [],
+   "translation_note": "преводът е пропуснат — несъответствие (липсва: PM)",
+   "translation_rejected": "Израелският премиер Eisenkot се подготвя да се срещне с президента на САЩ Trump"
+  },
+  {
+   "headline": "Vance calls out hecklers at key conservative event - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "published": "2026-12-19T11:04Z",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVXFtM0RaVkZNN0ROcDkwMEZFY2JsZnYyNDduQzBpbkpBTkdMOG5pQVBBSkV6VmVsNElhRnQwbGxKQzJ6WFIyaWJBUnRWbXZwTnNvWUR3ZC1ST05wTDR3VlhNS2FDY1gyOVJCTkVoT0FpaGpCLTdCdWo3V3VOOTdXZTVKNDItUDVxY2ZsSmpwUVljc2tKQ3VZZTUxSGJXdkNlanlNZG1uQmRzTkxnWmQtNHlzMHA3X1VVVUpN?oc=5",
+   "also": [
+    {
+     "source": "AP Business",
+     "headline": "Vance faces jeers at Turning Point as he tries to rally crowd after midterm defeats - AP News",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPZVlJdXZvTTduRjNOa3dzWW91TzNuZnVuZE1oc3J4cWZfX0NSdnk4NUZTc0s0SWFqYzVZaGpKbURLX1lqa2NNa0VvQVJ1Y2NFdERLSElGOUZpaF9rQWhISXZZc3J6dEFianhWUDVic0FrdFRHTDFla3E1MHV0OTNndXpDVFpEZWdScldwRmozenBqZENxeGJlbERESzVnb1R4azlmSmhJTEc4dHFa?oc=5"
+    },
+    {
+     "source": "CNBC",
+     "headline": "Vance calls out hecklers at conservative event, lambastes illegal immigrants, corporate America",
+     "link": "https://www.cnbc.com/2026/12/19/vance-young-conservatives.html"
     },
     {
      "source": "Reuters World",
-     "headline": "UK PM Burnham sets out plan to replace House of Lords with an elected Senate - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUUM4RTY0R2dUc0xKYU9iM1N5LVVkOFNKalBPbHoyRno2bFE3RUlQb1hvX2VWanZqTUp5YnFpeWU1cTNGaGFzM1J4VkxaOXF3NHBIZm1wclY3VFVsc1hJTFVuTERueFBGQUltNU9uajBPeGRXMjBCVG1YMlpNQmdVdXJpRmJOZV90aXZNM3lJSmJqQTNYakVjS3RxSUlJelVEZnJUMS1ORGs?oc=5"
-    },
-    {
-     "source": "FT World",
-     "headline": "Burnham’s £20bn carbon capture U-turn triggers regional funding row",
-     "link": "https://www.ft.com/content/a6f185d7-dbcf-44db-8e91-22eec44207bb?syn-25a6b1a6=1"
+     "headline": "RFK Jr. has no plan to run for US president in 2028, signals support for Vance, WSJ says - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPYzN3MWF3WVZaVmY3TFhBVzM2UmRXM29Uak01czhJSnpSdFZoajJvajk1UEg1MlpPS3ZoeUZrX0JQRUFyWWtSa0l5NkN1cjN4b01hdkx2Z00zUGgxUnEwUEN6UDAxWC1vWVNQV2RyV3VKMmh4eXdhSUZpNUlPYWxsQ1QxbXRZWFdaTEhzNzBXNFFPTldYNVRPRUtLYWNSZWVSQ1M4N1M5X3lXNkw5M2hwaUcya0N5cjQ?oc=5"
     }
    ],
-   "forced_theme": "Burnham",
+   "forced_theme": "Vance",
    "forced": "theme",
    "ours": [],
-   "headline_bg": "Andy Burnham се присъединява към клуба „стреляй към звездите“"
+   "headline_bg": "Vance се изправя срещу хекъри на ключово консервативно събитие"
   },
   {
-   "headline": "Anthropic debates whether AI chatbot might deserve rights",
-   "source": "Financial Times",
+   "headline": "Apple convinces US judge to cut $110.7 million patent verdict to $2 - Reuters",
+   "source": "Reuters Business",
    "why": "",
-   "published": "2026-12-18T05:00Z",
-   "link": "https://www.ft.com/content/162b3a6b-db18-4194-8e7f-29e41be50ebd?syn-25a6b1a6=1",
-   "also": [
-    {
-     "source": "Reuters Business",
-     "headline": "AI startup Mercor confirms second cyberattack this year after Anthropic pause - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQYktnNGVWVmZVTWhBWDNmalhKYWtLWTF5S0tIMUo2amtWRGY4SGFIWU8tYVJvczI2VDE3RmRWTXNRRWZpQWVvZ2QzMUtJSC1iNmlZeXFMTkpFT3FvZ09FdFZnQVFMTU5kNHpwV2RHYkxld1dzZzJockM0cFk4MU5teVJVaklSZ0trZnlKZ0J1YjF6RDJCaHVMV3Vsc2RIYW9oZkxRSjc0TWRZWkJVNnN3N1BlNUhNbTd3QzdUclVpcnVOUTM2UzJfUUFB?oc=5"
-    },
-    {
-     "source": "CNBC",
-     "headline": "Anthropic's Daniela Amodei becomes the richest self-made woman in America",
-     "link": "https://www.cnbc.com/2026/12/17/anthropics-daniela-amodei-becomes-richest-self-made-woman-in-america.html"
-    },
-    {
-     "source": "Reuters Business",
-     "headline": "Anthropic offers scientists up to $100 million in grants to test biology 'conjectures' - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQbHZkV3owd1B2cE5PWEJFenpUUHBwaEVRc1AtWGQwS1BYeVJuVnB4MU5XZ1N3RFFxVzBNSDRnalV2TVh0ckl1c0RYMWVZVDZkSGxoYzlGbmJGRXVFVmFjbFZCZFNIRDR1dFI5dWZNOWkwMUtVX2lqSUZPM2d6dWUtV1pwd2s1anBTN3Q5VzVBekMwVHNfWENub3pqMWw2ekViTU01TTBIYzVUa1pfdXEzRHhEXzBQWl8ySFE?oc=5"
-    }
-   ],
+   "published": "2026-12-18T15:32Z",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOWjVMaDVPdFBKY001dUt5ZGR0WVhZQnpDME1fUGZuSEtZSDBQZVN3TklUM2ZtMzhwTTlTTGhkeVNxdV9xSVFuOFI4T0V4VHVfbExVLVdYbmQxT1VxRmNvNFdtQzd2cDZjWFZjV1kxQ0tQRGZiNnNhRV9NaDA0T1dwTDJtVGpBTnVTQ2tjRkhoeDhYcEFuRS03MWdnNmRrUUJvbXlNX2VFMFRJcDNPNHh5aU5IWlk?oc=5",
    "forced": "ours",
    "ours": [
-    "ANT"
+    "AAPL"
    ],
-   "headline_bg": "Anthropic обмисля дали AI чатботът може да заслужава права"
-  },
-  {
-   "headline": "Nasdaq-100 futures slide, dragged lower by Micron’s post-earnings slump: Live updates",
-   "source": "CNBC",
-   "why": "",
-   "published": "2026-12-18T06:26Z",
-   "link": "https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html",
-   "also": [
-    {
-     "source": "Reuters Business",
-     "headline": "Sembcorp signs power supply deal with Micron, announces $1.9 billion project - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOZTZPZXRrY1lsRGFOZEFHbE9CcHhyamg1TnlfQWN1OGkzaGl2YVI5VUxpNEE0M3hzbExjNzBFQXRQeDR0UjRSNXZocFFSS2pibVhJM3hma3ZHMk1tVFczN3NZZVBaamRmeldxcW00b1J1N3l6YTFJYnJ6MzlLOUZHR1VGYTlxcTlkTS1ydXpsRUdkdlN0YTBCMHhYbGJRMnlzX214eFdKekhTeTgzdHZKWC1OeU5NQlI2a2Z0S3RpMnRsd2c?oc=5"
-    },
-    {
-     "source": "CNBC",
-     "headline": "Micron's beat-and-raise wasn't enough. What's hitting the stock and how we feel about it",
-     "link": "https://www.cnbc.com/investingclub/2026/12/17/micron-earnings-q1-2027-stock-reaction.html"
-    },
-    {
-     "source": "Reuters Business",
-     "headline": "Micron flags pressure on chip demand from export controls, China weakness - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOQjBfSTVZaGxKWTVNczluN0ZIQ09xUFNNRXlsY2JUTVFPV21PTjd3dENJaWk1X3A5UC1jMjhnTDhERENQMzVoekVrbFlwUFM2ZUhMSXJxVENLcWdUbS1rSUIyMzc2aGExTHRxOWVfSXFWUzVHbTEyNzliLS04cC1TMmRZUnoyZ05DZ0ZDcUU4Y1B1TE1KSjN6djdDd1RBaHZRdWhac0ZqTDQ2a3RSa3lzckJjdHFLcG9DbVlwdTk3VS1FdmdWdEFXbTlOQ3g5M3d2?oc=5"
-    }
-   ],
-   "forced": "ours",
-   "ours": [
-    "MU"
-   ],
-   "headline_bg": "Фючърсите на Nasdaq-100 се понижават, изтеглени надолу от спада на Micron след отчета: Актуализации на живо"
+   "headline_bg": "Apple убеждава американски съдия да намали патентна присъда от 110,7 млн долара до 2 долара"
   }
  ],
  "window": {
-  "since": "2026-12-17T06:30:00+00:00",
-  "hours": 24.08,
-  "day_queries": 0,
+  "since": "2026-12-18T06:30:00+00:00",
+  "hours": 72.08,
+  "day_queries": 6,
   "sources": {
    "Reuters Business": {
-    "count": 51,
-    "oldest": "2026-12-17T16:39Z"
+    "count": 150,
+    "oldest": "2026-12-18T08:30Z"
    },
    "CNBC": {
-    "count": 27,
-    "oldest": "2026-12-17T08:56Z"
+    "count": 29,
+    "oldest": "2026-12-18T12:45Z"
    },
    "Financial Times": {
     "count": 9,
-    "oldest": "2026-12-17T19:30Z"
+    "oldest": "2026-12-20T11:00Z"
    },
    "AP Business": {
-    "count": 50,
-    "oldest": "2026-12-17T06:54Z"
+    "count": 148,
+    "oldest": "2026-12-18T09:19Z"
    }
   },
   "fetched": {
-   "Reuters Business": 51,
-   "CNBC": 27,
+   "Reuters Business": 50,
+   "CNBC": 30,
    "Financial Times": 9,
    "AP Business": 50
   },
   "dead": [],
   "front": {
    "FT World": 25,
-   "Reuters World": 50
+   "Reuters World": 46
   },
   "front_dead": [],
-  "quote_pages": 0,
-  "pool_total": 189,
-  "pool_used": 100,
+  "quote_pages": 76,
+  "pool_front": true,
+  "pool_total": 373,
+  "pool_used": 300,
   "to_model": {
-   "Financial Times": 9,
-   "AP Business": 28,
-   "CNBC": 27,
-   "Reuters Business": 32,
    "Reuters World": 2,
-   "FT World": 2
+   "AP Business": 127,
+   "CNBC": 29,
+   "FT World": 1,
+   "Reuters Business": 132,
+   "Financial Times": 9
   },
   "themes_in_pool": 12,
   "priority": {
-   "names": 32,
-   "hits": 12,
-   "in_pool": 12,
-   "beyond_limit": 1,
+   "names": 26,
+   "hits": 1,
+   "in_pool": 1,
+   "beyond_limit": 0,
    "tickers": [
-    "ANT",
-    "LLY",
-    "MU"
+    "AAPL"
    ]
   }
  },
  "themes": [
   {
-   "key": "Epstein–Trump–Congress",
+   "key": "Nvidia",
    "names": [
-    "EPSTEIN",
-    "TRUMP",
-    "CONGRESS"
+    "NVIDIA"
    ],
-   "headline": "Congress overrides Trump’s Epstein bill veto",
-   "source": "Financial Times",
-   "published": "2026-12-18T04:08Z",
+   "headline": "Morning Bid: Nvidia aims for sleeper hit of the holidays - Reuters",
+   "source": "Reuters World",
+   "published": "2026-12-21T05:34Z",
+   "publishers": [
+    "AP",
+    "CNBC",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 9,
+   "front": true,
+   "items": [
+    {
+     "title": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations - AP News",
+     "source": "AP Business",
+     "published": "2026-12-20T19:53Z"
+    },
+    {
+     "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+     "source": "CNBC",
+     "published": "2026-12-20T20:06Z"
+    },
+    {
+     "title": "Nvidia customer Megaspeed could face further action in Singapore",
+     "source": "CNBC",
+     "published": "2026-12-21T03:38Z"
+    },
+    {
+     "title": "Shares climb in Asia, traders wary on Nvidia, inflation - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-21T05:14Z"
+    },
+    {
+     "title": "US Senate passes export-control legislation amid Nvidia concerns - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-21T01:55Z"
+    },
+    {
+     "title": "Nvidia to help develop research centre with Israel's Sheba medical center - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-20T18:34Z"
+    },
+    {
+     "title": "Nvidia board consulted US national security officials before Huang's return - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-18T23:29Z"
+    },
+    {
+     "title": "Why does Nvidia matter? It’s a pillar of the AI industry, Wall Street and the US economy - AP News",
+     "source": "AP Business",
+     "published": "2026-12-19T05:00Z"
+    },
+    {
+     "title": "Morning Bid: Nvidia aims for sleeper hit of the holidays - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-21T05:34Z"
+    }
+   ]
+  },
+  {
+   "key": "Israeli",
+   "names": [
+    "ISRAELI"
+   ],
+   "headline": "Israeli PM Eisenkot prepares to meet with US President Trump",
+   "source": "FT World",
+   "published": "2026-12-21T05:00Z",
+   "publishers": [
+    "AP",
+    "FT",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 6,
+   "front": true,
+   "items": [
+    {
+     "title": "Israeli strike kills 2 in Gaza as army ramps up forces in West Bank, and other Mideast news - AP News",
+     "source": "AP Business",
+     "published": "2026-12-19T09:01Z"
+    },
+    {
+     "title": "UAE president, Israeli PM discuss bilateral ties in phone call - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-19T20:49Z"
+    },
+    {
+     "title": "Syria, Nepal push for independent UN probe of Israeli fire that killed four peacekeepers - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-19T18:13Z"
+    },
+    {
+     "title": "Israeli city celebrates interfaith holiday even as Arab-Jewish tensions escalate - AP News",
+     "source": "AP Business",
+     "published": "2026-12-20T18:46Z"
+    },
+    {
+     "title": "Israeli strikes kill 8 in Gaza as army reinforces troops in West Bank, and other Mideast news - AP News",
+     "source": "AP Business",
+     "published": "2026-12-19T18:45Z"
+    },
+    {
+     "title": "Israeli PM Eisenkot prepares to meet with US President Trump",
+     "source": "FT World",
+     "published": "2026-12-21T05:00Z"
+    }
+   ]
+  },
+  {
+   "key": "Vance",
+   "names": [
+    "VANCE"
+   ],
+   "headline": "Vance calls out hecklers at key conservative event - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-21T01:17Z",
+   "publishers": [
+    "AP",
+    "CNBC",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 4,
+   "front": true,
+   "items": [
+    {
+     "title": "Vance calls out hecklers at key conservative event - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-19T11:04Z"
+    },
+    {
+     "title": "Vance faces jeers at Turning Point as he tries to rally crowd after midterm defeats - AP News",
+     "source": "AP Business",
+     "published": "2026-12-19T13:57Z"
+    },
+    {
+     "title": "Vance calls out hecklers at conservative event, lambastes illegal immigrants, corporate America",
+     "source": "CNBC",
+     "published": "2026-12-20T11:55Z"
+    },
+    {
+     "title": "RFK Jr. has no plan to run for US president in 2028, signals support for Vance, WSJ says - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-21T01:17Z"
+    }
+   ]
+  }
+ ],
+ "themes_more": [
+  {
+   "key": "Beirut",
+   "headline": "Hezbollah supporters rally in Beirut in biggest anti-government protest in weeks - AP News",
+   "source": "AP Business",
+   "published": "2026-12-20T20:11Z",
+   "publishers": [
+    "AP",
+    "FT",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 4,
+   "front": true
+  },
+  {
+   "key": "Burnham–King",
+   "headline": "Burnham orders inquiry to find source of briefing against King Charles",
+   "source": "FT World",
+   "published": "2026-12-20T20:19Z",
+   "publishers": [
+    "AP",
+    "FT",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 3,
+   "front": true
+  },
+  {
+   "key": "Eisenkot",
+   "headline": "Israeli PM Eisenkot prepares to meet with US President Trump",
+   "source": "FT World",
+   "published": "2026-12-21T05:00Z",
+   "publishers": [
+    "AP",
+    "FT",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 3,
+   "front": true
+  },
+  {
+   "key": "Doomsday",
+   "headline": "Is ‘Doomsday’ a big enough hit to save Disney’s ageing Avengers?",
+   "source": "FT World",
+   "published": "2026-12-20T20:30Z",
+   "publishers": [
+    "AP",
+    "CNBC",
+    "FT"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 3,
+   "front": true
+  },
+  {
+   "key": "OpenAI",
+   "headline": "OpenAI faces harsher demands from lenders, FT reports - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-21T05:00Z",
    "publishers": [
     "AP",
     "CNBC",
@@ -324,205 +498,56 @@
     "Reuters"
    ],
    "n_publishers": 4,
-   "n_headlines": 10,
-   "front": true,
-   "items": [
-    {
-     "title": "Epstein records bill becomes law as a united Congress swiftly overrides Trump’s veto - AP News",
-     "source": "AP Business",
-     "published": "2026-12-17T20:41Z"
-    },
-    {
-     "title": "Congress overrides Trump’s Epstein bill veto",
-     "source": "Financial Times",
-     "published": "2026-12-17T19:30Z"
-    },
-    {
-     "title": "Congress overrides Trump veto of Epstein files bill; Blanche says DOJ plans legal challenge",
-     "source": "CNBC",
-     "published": "2026-12-17T19:15Z"
-    },
-    {
-     "title": "Congress overrode Trump’s veto of Epstein transparency bill. Now what? - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-18T01:09Z"
-    },
-    {
-     "title": "Former intelligence official Tulsi Gabbard breaks with Trump over his veto of Epstein files - AP News",
-     "source": "AP Business",
-     "published": "2026-12-18T02:24Z"
-    },
-    {
-     "title": "DOJ threatens to challenge Epstein files law, backing Trump - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-17T21:35Z"
-    },
-    {
-     "title": "Jeffrey Epstein - AP News",
-     "source": "AP Business",
-     "published": "2026-12-18T04:08Z"
-    },
-    {
-     "title": "Takeaways: Republicans turn on Trump ally Lutnick, defy president over Epstein - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-17T20:46Z"
-    },
-    {
-     "title": "Epstein is rare issue where Trump's supporters reject him, Reuters/Ipsos polls show - Reuters",
-     "source": "Reuters World",
-     "published": "2026-12-17T19:14Z"
-    },
-    {
-     "title": "Trump vows to repeatedly veto Epstein files bill even though US Constitution says he can't - Reuters",
-     "source": "Reuters World",
-     "published": "2026-12-17T17:39Z"
-    }
-   ]
-  },
-  {
-   "key": "Lutnick–Senate–Nvidia",
-   "names": [
-    "LUTNICK",
-    "SENATE",
-    "NVIDIA"
-   ],
-   "headline": "Commerce Secretary Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing - AP News",
-   "source": "AP Business",
-   "published": "2026-12-17T21:28Z",
-   "publishers": [
-    "AP",
-    "CNBC",
-    "Reuters"
-   ],
-   "n_publishers": 3,
-   "n_headlines": 8,
-   "front": true,
-   "items": [
-    {
-     "title": "'That's not nice': Six takeaways from Howard Lutnick going on defense before Senate panel",
-     "source": "CNBC",
-     "published": "2026-12-17T21:15Z"
-    },
-    {
-     "title": "Commerce Secretary Lutnick shifts blame over Nvidia AI chip sales in combative Senate hearing - AP News",
-     "source": "AP Business",
-     "published": "2026-12-17T20:35Z"
-    },
-    {
-     "title": "Nvidia options did something interesting during Lutnick's testimony",
-     "source": "CNBC",
-     "published": "2026-12-17T19:19Z"
-    },
-    {
-     "title": "Lutnick says chip-tracking requirement in the works - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-17T21:28Z"
-    },
-    {
-     "title": "Takeaways: Republicans turn on Trump ally Lutnick, defy president over Epstein - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-17T20:46Z"
-    },
-    {
-     "title": "Nvidia shares jump as Lutnick defends China chip controls - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-17T19:11Z"
-    },
-    {
-     "title": "Lutnick blames Trump's trade team for shelving blacklisting of Chinese firms - Reuters",
-     "source": "Reuters World",
-     "published": "2026-12-17T17:51Z"
-    },
-    {
-     "title": "Lutnick's close friendship with Trump tested at contentious Senate hearing - Reuters",
-     "source": "Reuters World",
-     "published": "2026-12-17T20:33Z"
-    }
-   ]
-  },
-  {
-   "key": "Burnham",
-   "names": [
-    "BURNHAM"
-   ],
-   "headline": "Andy Burnham joins the ‘shoot-for-the-stars’ club",
-   "source": "FT World",
-   "published": "2026-12-18T05:00Z",
-   "publishers": [
-    "AP",
-    "FT",
-    "Reuters"
-   ],
-   "n_publishers": 3,
    "n_headlines": 6,
-   "front": true,
-   "items": [
-    {
-     "title": "Andy Burnham says UK will abolish Parliament’s unelected House of Lords before 2030 - AP News",
-     "source": "AP Business",
-     "published": "2026-12-17T15:47Z"
-    },
-    {
-     "title": "Andy Burnham joins the ‘shoot-for-the-stars’ club",
-     "source": "FT World",
-     "published": "2026-12-18T05:00Z"
-    },
-    {
-     "title": "Burnham’s £20bn carbon capture U-turn triggers regional funding row",
-     "source": "FT World",
-     "published": "2026-12-18T05:00Z"
-    },
-    {
-     "title": "UK PM Burnham sets out plan to replace House of Lords with an elected Senate - Reuters",
-     "source": "Reuters World",
-     "published": "2026-12-17T18:11Z"
-    },
-    {
-     "title": "PM Burnham unveils 10-year plan to reshape Britain, revive state - Reuters",
-     "source": "Reuters World",
-     "published": "2026-12-17T20:53Z"
-    },
-    {
-     "title": "UK's Burnham to unveil sweeping 10-year plan to reshape Britain - Reuters",
-     "source": "Reuters World",
-     "published": "2026-12-17T08:22Z"
-    }
-   ]
-  }
- ],
- "themes_more": [
-  {
-   "key": "Anthropic",
-   "headline": "Anthropic offers scientists up to $100 million in grants to test biology 'conjectures' - Reuters",
-   "source": "Reuters Business",
-   "published": "2026-12-18T05:00Z",
-   "publishers": [
-    "CNBC",
-    "FT",
-    "Reuters"
-   ],
-   "n_publishers": 3,
-   "n_headlines": 5,
    "front": false
   },
   {
-   "key": "Micron",
-   "headline": "Micron flags pressure on chip demand from export controls, China weakness - Reuters",
+   "key": "Senate–Trump",
+   "headline": "EXCLUSIVE: US Senate will probe how Trump took US to war in Iran, senior lawmaker says - Reuters",
    "source": "Reuters Business",
-   "published": "2026-12-18T06:26Z",
+   "published": "2026-12-21T02:19Z",
    "publishers": [
+    "AP",
     "CNBC",
     "Reuters"
    ],
-   "n_publishers": 2,
-   "n_headlines": 6,
+   "n_publishers": 3,
+   "n_headlines": 15,
+   "front": false
+  },
+  {
+   "key": "Congress",
+   "headline": "Colombia's Congress passes watered-down tax reform bill - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-21T02:19Z",
+   "publishers": [
+    "AP",
+    "CNBC",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 9,
+   "front": false
+  },
+  {
+   "key": "SpaceX–Starship",
+   "headline": "SpaceX postpones Starship test flight over launchpad glitch - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-20T23:54Z",
+   "publishers": [
+    "AP",
+    "CNBC",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 3,
    "front": false
   }
  ],
  "path": "ai",
  "attempts": [
   {
-   "pool": 100,
+   "pool": 300,
    "max_tokens": 3000,
    "result": "ok",
    "kept": 8

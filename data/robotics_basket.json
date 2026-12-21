@@ -1,0 +1,1135 @@
+{
+"funds": {
+"KOID": {
+"as_of": "2026-12-18",
+"fetched": "2026-12-21",
+"rows": [
+{
+"name": "UNITREE ROBOTICS (YUSHU TECHNOLOGY CO LTD-A)",
+"weight": 3.11,
+"local": "688836"
+},
+{
+"name": "ZHEJIANG SHUANGHUAN DRIVEL-A",
+"weight": 2.67,
+"local": "002472"
+},
+{
+"name": "KELI SENSING TECHNOLOGY NI-A",
+"weight": 2.64,
+"local": "603662"
+},
+{
+"name": "RAINBOW ROBOTICS",
+"weight": 2.6,
+"local": "277810"
+},
+{
+"name": "JIANGSU HENGLI HYDRAULIC C-A",
+"weight": 2.54,
+"local": "601100"
+},
+{
+"name": "NXP SEMICONDUCTORS NV",
+"weight": 2.44,
+"ticker": "NXPI"
+},
+{
+"name": "MONOLITHIC POWER SYSTEMS INC",
+"weight": 2.38,
+"ticker": "MPWR"
+},
+{
+"name": "REGAL REXNORD CORP",
+"weight": 2.34,
+"ticker": "RRX"
+},
+{
+"name": "TEXAS INSTRUMENTS INC",
+"weight": 2.29,
+"ticker": "TXN"
+},
+{
+"name": "TELEDYNE TECHNOLOGIES INC",
+"weight": 2.27,
+"ticker": "TDY"
+},
+{
+"name": "SHUANGLIN CO LTD-A",
+"weight": 2.26,
+"local": "300100"
+},
+{
+"name": "SHENZHEN INOVANCE TECHNOLO-A",
+"weight": 2.25,
+"local": "300124"
+},
+{
+"name": "NINGBO TUOPU GROUP CO LTD-A",
+"weight": 2.23,
+"local": "601689"
+},
+{
+"name": "RBC BEARINGS INC",
+"weight": 2.22,
+"ticker": "RBC"
+},
+{
+"name": "TESLA INC",
+"weight": 2.2,
+"ticker": "TSLA"
+},
+{
+"name": "CHINA LEADSHINE TECHNOLOGY-A",
+"weight": 2.16,
+"local": "002979"
+},
+{
+"name": "UBTECH ROBOTICS CORP LTD-H",
+"weight": 2.13,
+"local": "9880"
+},
+{
+"name": "JABIL INC",
+"weight": 2.13,
+"ticker": "JBL"
+},
+{
+"name": "HEXAGON AB-B SHS",
+"weight": 2.13,
+"local": "HEXAB"
+},
+{
+"name": "TE CONNECTIVITY PLC",
+"weight": 2.12,
+"ticker": "TEL"
+},
+{
+"name": "HIWIN TECHNOLOGIES CORP",
+"weight": 2.1,
+"local": "2049"
+},
+{
+"name": "LEADER HARMONIOUS DRIVE SY-A",
+"weight": 2.1,
+"local": "688017"
+},
+{
+"name": "KEYENCE CORP",
+"weight": 2.05,
+"local": "6861"
+},
+{
+"name": "Lynas Rare Earths Limited",
+"weight": 2.02,
+"local": "LYC"
+},
+{
+"name": "AMPHENOL CORP-CL A",
+"weight": 2.02,
+"ticker": "APH"
+},
+{
+"name": "ANALOG DEVICES INC",
+"weight": 1.99,
+"ticker": "ADI"
+},
+{
+"name": "ZHEJIANG SANHUA INTELLIGEN-A",
+"weight": 1.98,
+"local": "002050"
+},
+{
+"name": "HARMONIC DRIVE SYSTEMS INC",
+"weight": 1.97,
+"local": "6324"
+},
+{
+"name": "NOVANTA INC",
+"weight": 1.92,
+"ticker": "NOVT"
+},
+{
+"name": "SENSATA TECHNOLOGIES HOLDPLC",
+"weight": 1.91,
+"ticker": "ST"
+},
+{
+"name": "MOOG INC-CLASS A",
+"weight": 1.88,
+"ticker": "MOG-A"
+},
+{
+"name": "ROBOTIS CO LTD",
+"weight": 1.86,
+"local": "108490"
+},
+{
+"name": "CHINA NORTHERN RARE EARTH -A",
+"weight": 1.85,
+"local": "600111"
+},
+{
+"name": "HORIZON ROBOTICS INC",
+"weight": 1.82,
+"local": "9660"
+},
+{
+"name": "NABTESCO CORP",
+"weight": 1.81,
+"local": "6268"
+},
+{
+"name": "STMICROELECTRONICS NV",
+"weight": 1.81,
+"local": "STMMI"
+},
+{
+"name": "COGNEX CORP",
+"weight": 1.76,
+"ticker": "CGNX"
+},
+{
+"name": "APTIV PLC",
+"weight": 1.7,
+"ticker": "APTV"
+},
+{
+"name": "SYMBOTIC INC",
+"weight": 1.66,
+"ticker": "SYM"
+},
+{
+"name": "THK CO LTD",
+"weight": 1.66,
+"local": "6481"
+},
+{
+"name": "RENESAS ELECTRONICS CORP",
+"weight": 1.65,
+"local": "6723"
+},
+{
+"name": "INFINEON TECHNOLOGIES AG",
+"weight": 1.61,
+"local": "IFX"
+},
+{
+"name": "MELEXIS NV",
+"weight": 1.58,
+"local": "MELE"
+},
+{
+"name": "NIDEC CORP",
+"weight": 1.58,
+"local": "6594"
+},
+{
+"name": "ALLIENT INC",
+"weight": 1.57,
+"ticker": "ALNT"
+},
+{
+"name": "MP MATERIALS CORP",
+"weight": 1.54,
+"ticker": "MP"
+},
+{
+"name": "SCHAEFFLER AG",
+"weight": 1.44,
+"local": "SHA"
+},
+{
+"name": "NVIDIA CORP",
+"weight": 1.33,
+"ticker": "NVDA"
+},
+{
+"name": "TERADYNE INC",
+"weight": 1.32,
+"ticker": "TER"
+},
+{
+"name": "DOOSAN CO LTD",
+"weight": 0.97,
+"local": "000150"
+}
+]
+},
+"BOTZ": {
+"as_of": "2026-12-18",
+"fetched": "2026-12-21",
+"rows": [
+{
+"name": "EHANG HOLDINGS LTD-SPS ADR",
+"weight": 0.04,
+"ticker": "EH"
+},
+{
+"name": "CYBERDYNE INC",
+"weight": 0.04,
+"local": "7779 JP"
+},
+{
+"name": "RICHTECH ROBOTICS INC-CL B",
+"weight": 0.04,
+"ticker": "RR"
+},
+{
+"name": "SHANGHAI MICROPORT MEDBOT-H",
+"weight": 0.04,
+"local": "2252 HK"
+},
+{
+"name": "MINIEYE TECHNOLOGY CO LTD-H",
+"weight": 0.02,
+"local": "2431 HK"
+},
+{
+"name": "INTUITIVE SURGICAL INC",
+"weight": 10.09,
+"ticker": "ISRG"
+},
+{
+"name": "FANUC CORP",
+"weight": 8.9,
+"local": "6954 JP"
+},
+{
+"name": "KEYENCE CORP",
+"weight": 8.7,
+"local": "6861 JP"
+},
+{
+"name": "ABB LTD-REG",
+"weight": 7.51,
+"local": "ABBN SW"
+},
+{
+"name": "NVIDIA CORP",
+"weight": 5.66,
+"ticker": "NVDA"
+},
+{
+"name": "SMC CORP",
+"weight": 4.9,
+"local": "6273 JP"
+},
+{
+"name": "DAIFUKU CO LTD",
+"weight": 3.19,
+"local": "6383 JP"
+},
+{
+"name": "SHENZHEN INOVANCE TECHNOLO-A",
+"weight": 3.11,
+"local": "300124 C2"
+},
+{
+"name": "TESLA INC",
+"weight": 2.47,
+"ticker": "TSLA"
+},
+{
+"name": "COGNEX CORP",
+"weight": 2.4,
+"ticker": "CGNX"
+},
+{
+"name": "RAINBOW ROBOTICS",
+"weight": 2.22,
+"local": "277810 KS"
+},
+{
+"name": "DEERE & CO",
+"weight": 2.0,
+"ticker": "DE"
+},
+{
+"name": "YASKAWA ELECTRIC CORP",
+"weight": 1.94,
+"local": "6506 JP"
+},
+{
+"name": "ALPHABET INC-CL A",
+"weight": 1.88,
+"ticker": "GOOGL"
+},
+{
+"name": "OMRON CORP",
+"weight": 1.86,
+"local": "6645 JP"
+},
+{
+"name": "HORIZON ROBOTICS INC",
+"weight": 1.79,
+"local": "9660 HK"
+},
+{
+"name": "AURORA INNOVATION INC",
+"weight": 1.74,
+"ticker": "AUR"
+},
+{
+"name": "AUTOSTORE HOLDINGS LTD",
+"weight": 1.71,
+"local": "AUTO NO"
+},
+{
+"name": "XIAOMI CORP-CLASS B",
+"weight": 1.66,
+"local": "1810 HK"
+},
+{
+"name": "UBTECH ROBOTICS CORP LTD-H",
+"weight": 1.27,
+"local": "9880 HK"
+},
+{
+"name": "SYMBOTIC INC",
+"weight": 1.27,
+"ticker": "SYM"
+},
+{
+"name": "LEADER HARMONIOUS DRIVE SY-A",
+"weight": 1.21,
+"local": "688017 C1"
+},
+{
+"name": "TECAN GROUP AG-REG",
+"weight": 1.15,
+"local": "TECN SW"
+},
+{
+"name": "ROCKWELL AUTOMATION INC",
+"weight": 1.11,
+"ticker": "ROK"
+},
+{
+"name": "HIWIN TECHNOLOGIES CORP",
+"weight": 1.07,
+"local": "2049 TT"
+},
+{
+"name": "BEIJING ROBOROCK TECHNOLOG-A",
+"weight": 1.04,
+"local": "688169 C1"
+},
+{
+"name": "HARMONIC DRIVE SYSTEMS INC",
+"weight": 1.03,
+"local": "6324 JP"
+},
+{
+"name": "FUJI CORP/AICHI",
+"weight": 0.95,
+"local": "6134 JP"
+},
+{
+"name": "ROBOTECHNIK INTELLIGENT TE-A",
+"weight": 0.93,
+"local": "300757 C2"
+},
+{
+"name": "ROBOTIS CO LTD",
+"weight": 0.85,
+"local": "108490 KS"
+},
+{
+"name": "UNUSUAL MACHINES INC /US",
+"weight": 0.17,
+"ticker": "UMAC"
+},
+{
+"name": "YUIL ROBOTICS CO LTD",
+"weight": 0.16,
+"local": "388720 KS"
+},
+{
+"name": "CIDI INC-H",
+"weight": 0.14,
+"local": "3881 HK"
+},
+{
+"name": "ROBOSTAR CO LTD",
+"weight": 0.14,
+"local": "090360 KS"
+},
+{
+"name": "YIJIAHE TECHNOLOGY CO LTD-A",
+"weight": 0.14,
+"local": "603666 C1"
+},
+{
+"name": "NOVANTA INC",
+"weight": 0.12,
+"ticker": "NOVT"
+},
+{
+"name": "TINAVI MEDICAL TECHNOLOGIE-A",
+"weight": 0.12,
+"local": "688277 C1"
+},
+{
+"name": "GUANGDONG HUAYAN ROBOTICS -H",
+"weight": 0.12,
+"local": "1021 HK"
+},
+{
+"name": "THK CO LTD",
+"weight": 0.1,
+"local": "6481 JP"
+},
+{
+"name": "ZHEJIANG GALAXIS TECHNOLO-H",
+"weight": 0.09,
+"local": "2729 HK"
+},
+{
+"name": "NEUROMEKA CO LTD",
+"weight": 0.09,
+"local": "348340 KS"
+},
+{
+"name": "KODIAK AI INC",
+"weight": 0.09,
+"ticker": "KDK"
+},
+{
+"name": "ANGEL ROBOTICS CO LTD",
+"weight": 0.07,
+"local": "455900 KS"
+},
+{
+"name": "SERVE ROBOTICS INC",
+"weight": 0.05,
+"ticker": "SERV"
+},
+{
+"name": "DOOSAN ROBOTICS INC",
+"weight": 0.79,
+"local": "454910 KS"
+},
+{
+"name": "ECOVACS ROBOTICS CO LTD-A",
+"weight": 0.77,
+"local": "603486 C1"
+},
+{
+"name": "EXAIL TECHNOLOGIES",
+"weight": 0.67,
+"local": "EXA FP"
+},
+{
+"name": "OUSTER INC",
+"weight": 0.63,
+"ticker": "OUST"
+},
+{
+"name": "HESAI GROUP",
+"weight": 0.6,
+"ticker": "HSAI"
+},
+{
+"name": "ATS CORP",
+"weight": 0.52,
+"local": "ATS CN"
+},
+{
+"name": "SPG CO LTD",
+"weight": 0.51,
+"local": "058610 KS"
+},
+{
+"name": "AVIC CHENGDU UAS CO LTD-A",
+"weight": 0.5,
+"local": "688297 C1"
+},
+{
+"name": "ESTUN AUTOMATION CO LTD-A",
+"weight": 0.49,
+"local": "002747 C2"
+},
+{
+"name": "PROCEPT BIOROBOTICS CORP",
+"weight": 0.48,
+"ticker": "PRCT"
+},
+{
+"name": "SIASUN ROBOT & AUTOMATION-A",
+"weight": 0.47,
+"local": "300024 C2"
+},
+{
+"name": "BAIDU INC - SPON ADR",
+"weight": 0.43,
+"ticker": "BIDU"
+},
+{
+"name": "OMNICELL INC",
+"weight": 0.43,
+"ticker": "OMCL"
+},
+{
+"name": "ALLIENT INC",
+"weight": 0.41,
+"ticker": "ALNT"
+},
+{
+"name": "OPT MACHINE VISION TECH CO-A",
+"weight": 0.4,
+"local": "688686 C1"
+},
+{
+"name": "MIRLE AUTOMATION CORP",
+"weight": 0.39,
+"local": "2464 TT"
+},
+{
+"name": "SHENZHEN EDGE MEDICAL CO -H",
+"weight": 0.34,
+"local": "2675 HK"
+},
+{
+"name": "AEVEX CORP-CL A",
+"weight": 0.29,
+"ticker": "AVEX"
+},
+{
+"name": "PONY AI INC",
+"weight": 0.29,
+"ticker": "PONY"
+},
+{
+"name": "WERIDE INC-ADR",
+"weight": 0.28,
+"ticker": "WRD"
+},
+{
+"name": "SHENZHEN DOBOT CORP LTD-H",
+"weight": 0.27,
+"local": "2432 HK"
+},
+{
+"name": "NINGBO ZHONGDA LEADER INTE-A",
+"weight": 0.26,
+"local": "002896 C2"
+},
+{
+"name": "ROBOSENSE TECHNOLOGY CO LTD",
+"weight": 0.25,
+"local": "2498 HK"
+},
+{
+"name": "NASDAQ 100 E-MINI MAR27",
+"weight": 0.24,
+"local": "NQH7 Index"
+},
+{
+"name": "MOOG INC-CLASS A",
+"weight": 0.24,
+"ticker": "MOG-A"
+},
+{
+"name": "TECHMAN ROBOT INC",
+"weight": 0.23,
+"local": "4585 TT"
+},
+{
+"name": "BEIJING GEEKPLUS TECHNOLOG-H",
+"weight": 0.23,
+"local": "2590 HK"
+},
+{
+"name": "KINCO AUTOMATION SHANGHAI-A",
+"weight": 0.22,
+"local": "688160 C1"
+},
+{
+"name": "HIRATA CORP",
+"weight": 0.21,
+"local": "6258 JP"
+},
+{
+"name": "TERRA DRONE CORP",
+"weight": 0.19,
+"local": "278A JP"
+},
+{
+"name": "XPENG INC - ADR",
+"weight": 0.18,
+"ticker": "XPEV"
+},
+{
+"name": "EFORT INTELLIGENT ROBOT CO-A",
+"weight": 0.18,
+"local": "688165 C1"
+}
+]
+},
+"ROBO": {
+"as_of": "2026-12-17",
+"fetched": "2026-12-21",
+"rows": [
+{
+"name": "INTUITIVE SURGICAL INC.",
+"weight": 2.24,
+"ticker": "ISRG"
+},
+{
+"name": "PTC INC",
+"weight": 1.99,
+"ticker": "PTC"
+},
+{
+"name": "FANUC CORP.",
+"weight": 1.86,
+"local": "6954 JP"
+},
+{
+"name": "HARMONIC DRIVE SYSTEMS INC.",
+"weight": 1.81,
+"local": "6324 JP"
+},
+{
+"name": "NOVANTA INC",
+"weight": 1.73,
+"ticker": "NOVT"
+},
+{
+"name": "EMERSON ELECTRIC CO",
+"weight": 1.73,
+"ticker": "EMR"
+},
+{
+"name": "ROCKWELL AUTOMATION INC",
+"weight": 1.72,
+"ticker": "ROK"
+},
+{
+"name": "JBT MAREL CORP.",
+"weight": 1.71,
+"ticker": "JBTM"
+},
+{
+"name": "ILLUMINA INC",
+"weight": 1.68,
+"ticker": "ILMN"
+},
+{
+"name": "GEA GROUP AG",
+"weight": 1.63,
+"local": "G1A GR"
+},
+{
+"name": "NORDSON CORP",
+"weight": 1.61,
+"ticker": "NDSN"
+},
+{
+"name": "IPG PHOTONICS CORP",
+"weight": 1.61,
+"ticker": "IPGP"
+},
+{
+"name": "SAMSARA INC",
+"weight": 1.6,
+"ticker": "IOT"
+},
+{
+"name": "AUTOSTORE HOLDINGS LTD.",
+"weight": 1.6,
+"local": "AUTO NO"
+},
+{
+"name": "SMC CORP.",
+"weight": 1.57,
+"local": "6273 JP"
+},
+{
+"name": "CADENCE DESIGN SYSTEMS INC.",
+"weight": 1.56,
+"ticker": "CDNS"
+},
+{
+"name": "ATS CORPORATION (CANADA)",
+"weight": 1.56,
+"local": "ATS CN"
+},
+{
+"name": "HEXAGON AB",
+"weight": 1.55,
+"local": "HEXAB SS"
+},
+{
+"name": "ADVANTECH CO LTD.",
+"weight": 1.54,
+"local": "2395 TT"
+},
+{
+"name": "YOKOGAWA ELECTRIC CORPORATION",
+"weight": 1.53,
+"local": "6841 JP"
+},
+{
+"name": "KEYENCE CORP.",
+"weight": 1.53,
+"local": "6861 JP"
+},
+{
+"name": "RENISHAW PLC",
+"weight": 1.51,
+"local": "RSW LN"
+},
+{
+"name": "HON HAI PRECISION INDUSTRY CO LTD.",
+"weight": 1.49,
+"local": "2317 TT"
+},
+{
+"name": "GLOBUS MED INC",
+"weight": 1.46,
+"ticker": "GMED"
+},
+{
+"name": "QUALCOMM INC.",
+"weight": 1.45,
+"ticker": "QCOM"
+},
+{
+"name": "JENOPTIK AG",
+"weight": 1.43,
+"local": "JEN GR"
+},
+{
+"name": "COHERENT CORP",
+"weight": 1.43,
+"ticker": "COHR"
+},
+{
+"name": "YASKAWA ELECTRIC CORP.",
+"weight": 1.43,
+"local": "6506 JP"
+},
+{
+"name": "HIWIN TECHNOLOGIES CORP.",
+"weight": 1.4,
+"local": "2049 TT"
+},
+{
+"name": "XPENG INC.",
+"weight": 1.38,
+"ticker": "XPEV"
+},
+{
+"name": "UBTECH ROBOTICS CORP LTD.",
+"weight": 1.34,
+"local": "9880 HK"
+},
+{
+"name": "DAIFUKU CO LTD.",
+"weight": 1.33,
+"local": "6383 JP"
+},
+{
+"name": "TRIMBLE INC",
+"weight": 1.33,
+"ticker": "TRMB"
+},
+{
+"name": "OCTAVE INTELLIGENCE PLC",
+"weight": 1.32,
+"ticker": "OCTV"
+},
+{
+"name": "KARDEX HOLDING AG",
+"weight": 1.32,
+"local": "KARN SW"
+},
+{
+"name": "KRONES AG",
+"weight": 1.32,
+"local": "KRN GR"
+},
+{
+"name": "CELESTICA INC.",
+"weight": 1.32,
+"local": "CLS CN"
+},
+{
+"name": "TESLA INC",
+"weight": 1.32,
+"ticker": "TSLA"
+},
+{
+"name": "DEERE & COMPANY",
+"weight": 1.31,
+"ticker": "DE"
+},
+{
+"name": "MICROCHIP TECHNOLOGY INCORPORATED",
+"weight": 1.3,
+"ticker": "MCHP"
+},
+{
+"name": "ABB LIMITED",
+"weight": 1.3,
+"local": "ABBN SW"
+},
+{
+"name": "NABTESCO CORP.",
+"weight": 1.29,
+"local": "6268 JP"
+},
+{
+"name": "GXO LOGISTICS INC.",
+"weight": 1.29,
+"ticker": "GXO"
+},
+{
+"name": "SYMBOTIC INC",
+"weight": 1.28,
+"ticker": "SYM"
+},
+{
+"name": "FUJI CORPORATION",
+"weight": 1.27,
+"local": "6134 JP"
+},
+{
+"name": "MITSUBISHI ELECTRIC CORP.",
+"weight": 1.27,
+"local": "6503 JP"
+},
+{
+"name": "TERADYNE INC.",
+"weight": 1.26,
+"ticker": "TER"
+},
+{
+"name": "KOH YOUNG TECHNOLOGY INC.",
+"weight": 1.23,
+"local": "098460 KS"
+},
+{
+"name": "XIAOMI CORP.",
+"weight": 1.22,
+"local": "1810 HK"
+},
+{
+"name": "GLOBAL UNICHIP CORP.",
+"weight": 1.21,
+"local": "3443 TT"
+},
+{
+"name": "INFINEON TECHNOLOGIES AG",
+"weight": 1.2,
+"local": "IFX GR"
+},
+{
+"name": "ZEBRA TECHNOLOGIES CORPORATION",
+"weight": 1.18,
+"ticker": "ZBRA"
+},
+{
+"name": "AUTODESK INC",
+"weight": 1.18,
+"ticker": "ADSK"
+},
+{
+"name": "ELEKTA AB",
+"weight": 1.17,
+"local": "EKTAB SS"
+},
+{
+"name": "OMRON CORP.",
+"weight": 1.15,
+"local": "6645 JP"
+},
+{
+"name": "AIRTAC INTERNATIONAL GROUP",
+"weight": 1.13,
+"local": "1590 TT"
+},
+{
+"name": "OUSTER INC",
+"weight": 1.12,
+"ticker": "OUST"
+},
+{
+"name": "COGNEX CORP",
+"weight": 1.11,
+"ticker": "CGNX"
+},
+{
+"name": "KALMAR OYJ",
+"weight": 1.11,
+"local": "KALMAR FH"
+},
+{
+"name": "SCHNEIDER ELECTRIC SE",
+"weight": 1.11,
+"local": "SU FP"
+},
+{
+"name": "THK CO LTD.",
+"weight": 1.1,
+"local": "6481 JP"
+},
+{
+"name": "SIEMENS AG",
+"weight": 1.09,
+"local": "SIE GR"
+},
+{
+"name": "DAIHEN CORP",
+"weight": 1.07,
+"local": "6622 JP"
+},
+{
+"name": "ONDAS INC.",
+"weight": 0.95,
+"ticker": "ONDS"
+},
+{
+"name": "AMBARELLA INC",
+"weight": 0.92,
+"ticker": "AMBA"
+},
+{
+"name": "DUERR AG",
+"weight": 0.91,
+"local": "DUE GR"
+},
+{
+"name": "SCHAEFFLER AG",
+"weight": 0.9,
+"local": "SHA0 GR"
+},
+{
+"name": "NVIDIA CORP",
+"weight": 0.87,
+"ticker": "NVDA"
+},
+{
+"name": "SOFTBANK GROUP CORP.",
+"weight": 0.86,
+"local": "9984 JP"
+},
+{
+"name": "DELTA ELECTRONICS INC.",
+"weight": 0.77,
+"local": "2308 TT"
+},
+{
+"name": "OPTEX GROUP COMPANY LTD",
+"weight": 0.77,
+"local": "6914 JP"
+},
+{
+"name": "JOBY AVIATION INC.",
+"weight": 0.76,
+"ticker": "JOBY"
+},
+{
+"name": "RASPBERRY PI HOLDINGS PLC",
+"weight": 0.73,
+"local": "RPI LN"
+},
+{
+"name": "KION GROUP AG",
+"weight": 0.68,
+"local": "KGX GR"
+},
+{
+"name": "STRATASYS LTD",
+"weight": 0.42,
+"ticker": "SSYS"
+},
+{
+"name": "ESTUN AUTOMATION CO LTD.",
+"weight": 0.41,
+"local": "002747 C2"
+},
+{
+"name": "SHENZHEN INOVANCE TECHNOLOGY CO LTD.",
+"weight": 0.38,
+"local": "300124 C2"
+},
+{
+"name": "HAN'S LASER TECHNOLOGY INDUSTRY GROUP CO LTD.",
+"weight": 0.26,
+"local": "002008 C2"
+},
+{
+"name": "SERVE ROBOTICS INC",
+"weight": 0.23,
+"ticker": "SERV"
+}
+]
+}
+},
+"updated": "2026-12-21",
+"news_names": {
+"Advanced Micro Devices": {
+"ticker": "AMD",
+"since": "2026-12-21",
+"last": "2026-12-21"
+},
+"Agility Robotics": {
+"ticker": "AGLT",
+"since": "2026-12-21",
+"last": "2026-12-21"
+},
+"Aktoria Robotics": {
+"ticker": null,
+"since": "2026-12-21",
+"last": "2026-12-21"
+},
+"Slip Robotics": {
+"ticker": null,
+"since": "2026-12-21",
+"last": "2026-12-21"
+},
+"XTEND AI Robotics": {
+"ticker": "XTND",
+"since": "2026-12-21",
+"last": "2026-12-21"
+},
+"Amazon": {
+"ticker": "AMZN",
+"since": "2026-12-21",
+"last": "2026-12-21"
+},
+"FF EAI Robotics": {
+"ticker": "FFR",
+"since": "2026-12-21",
+"last": "2026-12-21"
+},
+"T-Mobile US": {
+"ticker": "TMUS",
+"since": "2026-12-21",
+"last": "2026-12-21"
+},
+"Carnegie Robotics": {
+"ticker": null,
+"since": "2026-12-21",
+"last": "2026-12-21"
+},
+"Reflection Robotics": {
+"ticker": null,
+"since": "2026-12-21",
+"last": "2026-12-21"
+},
+"Mimic Robotics": {
+"ticker": null,
+"since": "2026-12-21",
+"last": "2026-12-21"
+},
+"ARX Robotics": {
+"ticker": null,
+"since": "2026-12-21",
+"last": "2026-12-21"
+}
+}
+}

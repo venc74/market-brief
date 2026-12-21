@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-21",
  "enter": 0.97,
  "stay": 0.94,
  "tickers": [
@@ -8,15 +8,15 @@
   "AHR",
   "AMGN",
   "ANET",
-  "AXTA",
   "BIIB",
-  "CCEP",
   "CDW",
   "CHD",
   "CPAY",
   "CR",
   "CTAS",
+  "CVLT",
   "DGX",
+  "DRI",
   "EW",
   "EXPO",
   "HAE",
@@ -29,6 +29,7 @@
   "NWE",
   "PAG",
   "PFGC",
+  "PLTR",
   "PTC",
   "REGN",
   "ROKU",
@@ -36,11 +37,8 @@
   "THC",
   "TMO",
   "V",
-  "VLTO",
   "VRSN",
   "WAT",
-  "WELL",
-  "WMG",
-  "WTRG"
+  "WELL"
  ]
 }
