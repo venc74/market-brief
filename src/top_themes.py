@@ -11,6 +11,7 @@
 """
 from __future__ import annotations
 
+import itertools
 import re
 
 import sys, pathlib
@@ -122,6 +123,43 @@ def events(title: str) -> set[str]:
     return {k for k, (_, rx) in config.THEME_EVENT_WORDS.items() if re.search(rx, t, re.I)}
 
 
+def _stems(title: str, names: set) -> set:
+    """22.12.2026 (Г1 „една история“): смислените думи на заглавието (4+ букви, без служебните и без имената), множественото число — към единственото. Чиста функция."""
+    out = set()
+    for w in _story_words(title, names):
+        w = re.sub(r"['’]s$", "", w).strip("'’-")
+        if len(w) > 4 and w.endswith("s") and not w.endswith("ss"):
+            w = w[:-1]
+        if len(w) >= 4 and w.upper() not in names:
+            out.add(w)
+    return out
+
+
+def story_group(idx: list, uniq: list, names: set) -> list | None:
+    """
+    22.12.2026 (Г1 „една история“): най-голямата група заглавия от idx, които споделят ≥ config.THEME_LONE_STORY_MIN_WORDS смислени думи освен имената
+    (всички в групата — едни и същи думи). Минава като другите теми (≥ THEME_MIN_PUBLISHERS издателя ИЛИ ≥ THEME_MIN_HEADLINES заглавия), но винаги
+    ≥ THEME_LONE_STORY_MIN_PUBLISHERS издателя. → индексите на групата или None. Чиста функция.
+    """
+    k = config.THEME_LONE_STORY_MIN_WORDS
+    words = {i: _stems(uniq[i]["title"], names) for i in idx}
+    by_set: dict = {}
+    for i in idx:
+        for combo in itertools.combinations(sorted(words[i]), k):
+            by_set.setdefault(combo, set()).add(i)
+    best = None
+    for combo, g in by_set.items():
+        if len(g) < 2:
+            continue
+        pubs = {publisher(uniq[i]["source"]) for i in g}
+        if len(pubs) < config.THEME_LONE_STORY_MIN_PUBLISHERS or not (len(pubs) >= config.THEME_MIN_PUBLISHERS or len(g) >= config.THEME_MIN_HEADLINES):
+            continue
+        rank = (len(pubs), len(g), combo)
+        if best is None or rank[:2] > best[0][:2]:
+            best = (rank, g)
+    return sorted(best[1]) if best else None
+
+
 def names_of(t: dict | None) -> set[str]:
     """22.12.2026 (Г3): имената на тема — от полето names; стар запис без него — от ключа („Senate–Trump“ → {SENATE, TRUMP}). Ред и главни букви не важат. Чиста функция."""
     t = t or {}
@@ -210,6 +248,17 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
                 cand.setdefault((pl, ev), set()).add(i)
     for ev, (label, _) in config.THEME_EVENT_WORDS.items() if rule else ():
         disp[ev] = label
+    # 22.12.2026 (Г1, вариант „една история“ — решение на Венци): самотно име (човек, държава, народност, институция) е тема, когато група от заглавията му споделя
+    # ≥ 2 смислени думи освен името (Senate + funding / shutdown, 10.12); прагът — като на другите теми, но винаги ≥ 2 издателя. Смесено име (Trump, 23 заглавия) —
+    # само групата с една история; представителното заглавие и броят — от нея. Без група — не е тема.
+    if rule and config.THEME_LONE_STORY:
+        lone = (pair_only | places) - _EMPTY - lower
+        for t in sorted({x for ts in toks for x in ts} & lone):
+            if freq[t] / n > config.THEME_SINGLE_MAX_SHARE:
+                continue
+            g = story_group([i for i, ts in enumerate(toks) if t in ts], uniq, {t})
+            if g:
+                cand[(t,)] = set(g)
     qual = []
     for key, idx in cand.items():
         pubs = {publisher(uniq[i]["source"]) for i in idx}

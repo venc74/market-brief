@@ -335,7 +335,8 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
   `EARNINGS_CACHE_*`, `ECON_FRED_CHECK_PREV`, `ECON_FRED_PREV_TOL_PP / PCT = 1 / 8`, `PREOPEN_FOREIGN_EMAIL_PCT = 5`, `ROBOTICS_LIST_MAX = 10`, `ROBOTICS_NON_EQUITY*`, `ROBOTICS_FOREIGN_SESSIONS`,
   `ROBOTICS_MOVE_MIN_PRICE_US = 1`, `ROBOTICS_MOVE_MIN_CAP_USD = 100e6`, `THEME_PAIR_ONLY`, `THEME_PERSON_TITLES`, `NEWS_JUNK_SOURCES`, `TRANSLATE_FALSE_FRIENDS`, `GROUP_WORDS`, `SECTOR_KIND`,
   `VOLUME_DAY_QUARTER_MONTHS`, `RUSSELL_RECON_DATES` (да се допълва всяка година), `THEME_NATIONALITIES`, `THEME_EVENT_WORDS` (държава + дума за събитието — тема), `THEME_LONE_NAME_RULE = 0`
-  (правилото за самотните имена — изключено до варианта „една история“; при 0 темите са както до 22.12),
+  (правилото за самотните имена — изключено; при 0 темите са както до 22.12), `THEME_LONE_STORY = 1`, `THEME_LONE_STORY_MIN_WORDS = 2`, `THEME_LONE_STORY_MIN_PUBLISHERS = 2`
+  (вариантът „една история“ — действа само при THEME_LONE_NAME_RULE = 1; измерен 22.12; решение 22.12 — правилото остава изключено, темата е приключена),
   `GROUP_MOVE_DAY2_*` = 5 / 6 / 0.6 (вторият праг на груповото движение на сесията, Д2 — избран от Венци)
 - Пакет 20.12: `BLS_KEY_REGISTERED = 2026-12-07`, `BLS_KEY_VALID_DAYS = 365`, `BLS_KEY_WARN_DAYS = 30` (подновен ключ → смени датата), `SCAN_FULL_SHARE = 0.95` (под него — „непълен: проверени N от M“)
 - Пакет 19.12: `ROBOTICS_*` (фондовете, речникът, праговете — в блока на config.py), `ENABLE_ROBOTICS = 1`, `ENABLE_RECOMPUTE = 1`, `PREOPEN_FOREIGN_REFRESH = 1`, `OVERNIGHT_GUIDANCE_GOOGLE = 1`,
