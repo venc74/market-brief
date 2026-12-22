@@ -483,6 +483,11 @@ ECON_FRED_SERIES = {"Initial Jobless Claims": ("ICSA", "week", "k"), "Housing St
                     "GDP": ("A191RL1Q225SBEA", "prev_quarter", "pct"), "GDP Price Index": ("GDPCTPI", "prev_quarter", "saar_q"),
                     "Core PCE Price Index": ("PCEPILFE", "prev_month", "mom"), "Durable Goods Orders": ("DGORDER", "prev_month", "mom"),
                     "Core Durable Goods Orders": ("ADXTNO", "prev_month", "mom"), "New Home Sales": ("HSN1F", "prev_month", "k_saar")}
+# 22.12.2026 (А4, указанието при „Push сега“): непроверените серии — числото само ако предишният месец по FRED съвпада с „предишно“ от календара (иначе „числото още
+# не е налично“); допускът е за ревизията на предишния месец. Проверка с публикуваните числа — на 23.12 след 16:00 Берлин.
+ECON_FRED_CHECK_PREV = ("Durable Goods Orders", "Core Durable Goods Orders", "New Home Sales")
+ECON_FRED_PREV_TOL_PP = float(os.getenv("ECON_FRED_PREV_TOL_PP", 1.0))
+ECON_FRED_PREV_TOL_PCT = float(os.getenv("ECON_FRED_PREV_TOL_PCT", 8.0))
 # Мярката на „консенсус“ / „предишно“ в календара (Nasdaq дава Retail Sales и Industrial Production по два пъти с едно име — м/м с консенсус и г/г без).
 ECON_EVENT_PERIOD = {"Retail Sales": "м/м", "Core Retail Sales": "м/м", "Industrial Production": "м/м", "Durable Goods Orders": "м/м", "Core Durable Goods Orders": "м/м",
                      "Pending Home Sales": "м/м", "Housing Starts": "млн. годишно", "Building Permits": "млн. годишно", "Existing Home Sales": "млн. годишно",

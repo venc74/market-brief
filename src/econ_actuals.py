@@ -425,8 +425,38 @@ def _expected_obs(period: str, day: dt.date) -> str:
     return dt.date(y, m, 1).isoformat()
 
 
-def fred_value(event: str, fred: dict | None, day: dt.date) -> dict:
-    """FRED → {"actual", "num", "period", "source"} или {"stale": причина}. Наблюдението трябва да е за очаквания период (иначе FRED още не е обновил)."""
+def prev_check(event: str, kind: str, rows: list, previous) -> str | None:
+    """
+    22.12.2026 (пакет 22.12, А4 — указанието на Венци при „Push сега“): сериите без проверена мярка (config.ECON_FRED_CHECK_PREV — DGORDER, ADXTNO, HSN1F; оттук FRED не отговаря,
+    Census иска ключ) се показват само ако предишният период по FRED съвпада с „предишно“ от календара: м/м — до ECON_FRED_PREV_TOL_PP п.п., нивото — до ECON_FRED_PREV_TOL_PCT %
+    (разликата е ревизията). Не съвпада / няма с какво да се сравни → причината (числото не се показва); съвпада → None. Чиста функция.
+    """
+    if event not in (getattr(config, "ECON_FRED_CHECK_PREV", ()) or ()):
+        return None
+    cal = _num(previous)
+    if cal is None:
+        return "без „предишно“ в календара — мярката не е потвърдена"
+    pct = str(previous).strip().endswith("%")
+    if kind in ("mom", "k_saar") and pct:
+        if len(rows) < 3 or not rows[-3][1]:
+            return "FRED няма месеца преди предишния — мярката не е потвърдена"
+        fp = (rows[-2][1] / rows[-3][1] - 1) * 100
+        if abs(fp - cal) > config.ECON_FRED_PREV_TOL_PP:
+            return f"предишният месец по FRED {_fmt_pct(fp)} м/м ≠ „предишно“ в календара {previous} — мярката не е потвърдена"
+        return None
+    if kind == "k_saar" and not pct:
+        fp = rows[-2][1] if len(rows) > 1 else None
+        if not fp or abs(fp / cal - 1) * 100 > config.ECON_FRED_PREV_TOL_PCT:
+            return f"предишният месец по FRED {fp:.0f}K ≠ „предишно“ в календара {previous} — мярката не е потвърдена" if fp else "FRED няма предишния месец"
+        return None
+    return f"„предишно“ в календара ({previous}) не е в мярката на FRED — мярката не е потвърдена"
+
+
+def fred_value(event: str, fred: dict | None, day: dt.date, previous=None) -> dict:
+    """
+    FRED → {"actual", "num", "period", "source"} или {"stale": причина}. Наблюдението трябва да е за очаквания период (иначе FRED още не е обновил).
+    previous — „предишно“ от календара (22.12.2026, А4: за config.ECON_FRED_CHECK_PREV — проверката на мярката, prev_check).
+    """
     spec = (config.ECON_FRED_SERIES or {}).get(event)
     if not spec:
         return {}
@@ -440,6 +470,9 @@ def fred_value(event: str, fred: dict | None, day: dt.date) -> dict:
                        else month_label((int(iso[:4]), int(iso[5:7]))))
     if last_d != exp:                                                              # 22.12.2026 (А4): → „излезе в 14:30, числото още не е налично (FRED …: последното е за …)“
         return {"stale": f"FRED {sid}: последното е за {lab(last_d)}", "late": True}
+    bad = prev_check(event, kind, rows, previous)                                   # 22.12.2026 (А4): непроверените серии — само при съвпадение с „предишно“
+    if bad:
+        return {"stale": f"FRED {sid}: {bad}", "late": True}
     if per == "prev_quarter":                                                      # второ / трето издание — същото тримесечие: само ако серията е обновена в деня
         upd = (fred or {}).get(sid + "@updated")
         if upd != day.isoformat():
@@ -508,7 +541,7 @@ def build(day: dt.date, now_hm: str, rows: list[dict] | None, bls: dict | None =
                 mom = r.get("mom") or (fred_value(ev, fred, day).get("mom") if fred else None)
                 x.update(**({"mom": mom} if mom else {}))
         else:
-            fv = fred_value(ev, fred, day) if fred is not None else {}                 # 17.12.2026 (Б8): третият източник — FRED
+            fv = fred_value(ev, fred, day, r.get("previous")) if fred is not None else {}      # 17.12.2026 (Б8): третият източник — FRED
             if fv.get("actual"):
                 x.update(actual=fv["actual"], period=fv["period"], source=fv["source"], vs=versus(fv["num"], r.get("consensus")), **({"mom": fv["mom"]} if fv.get("mom") else {}))
             elif fv.get("late"):                                                    # 22.12.2026 (пакет 22.12, А4): „излезе в 14:30, числото още не е налично“

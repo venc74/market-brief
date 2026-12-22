@@ -61,7 +61,7 @@ print("── 3. СИНТЕТИЧНО: ноемврийските точки (PC
 cs = copy.deepcopy(FX["fred_csv"])
 cs["PCEPILFE"] += "2026-11-01,131.575\n"                                                    # +0.20% м/м — изкуствено
 cs["DGORDER"] = "observation_date,DGORDER\n2026-09-01,310000\n2026-10-01,310620\n2026-11-01,309000\n"     # −0.52% — изкуствено
-cs["ADXTNO"] = "observation_date,ADXTNO\n2026-10-01,200000\n2026-11-01,200900\n"             # +0.45% — изкуствено
+cs["ADXTNO"] = "observation_date,ADXTNO\n2026-09-01,199005\n2026-10-01,200000\n2026-11-01,200900\n"     # окт. +0.50% (като „предишно“ 0.5%), ноем. +0.45% — изкуствено
 cs["HSN1F"] = "observation_date,HSN1F\n2026-10-01,701\n2026-11-01,662\n"                     # изкуствено
 r = ea.collect(D23, "10:05", FX["cal23"], None, None, fred_fn=fred_from(cs))
 by = {x["event"]: x for x in r["released"]}
@@ -78,6 +78,28 @@ assert _ec.econ_value_text(nh_cal) == "консенсус 655 хил. годиш
 assert _mp._event_text(nh_cal, config.ECON_EVENT_PERIOD["New Home Sales"]) == "консенсус 655 хил. годишно (предишно 701 хил. годишно)"
 assert ea.with_unit("1.380M", "млн. годишно") == "1.380 млн. годишно" and ea.with_unit("-7.4%", "млн. годишно") == "-7.4%"
 for e in ("Core PCE Price Index", "Durable Goods Orders", "Core Durable Goods Orders", "New Home Sales"):
+    print("   ", ea.line(by[e]))
+
+print("── 3б. Непроверените серии (DGORDER, ADXTNO, HSN1F): мярката не съвпада с „предишно“ → „числото още не е налично“ (указанието от 22.12; СИНТЕТИЧНИ нива, РЕАЛЕН календар) ──")
+bad = copy.deepcopy(cs)
+bad["DGORDER"] = "observation_date,DGORDER\n2026-09-01,300000\n2026-10-01,309000\n2026-11-01,309000\n"    # окт. +3.0% ≠ „предишно“ 0.2% — друга мярка
+bad["ADXTNO"] = "observation_date,ADXTNO\n2026-10-01,200000\n2026-11-01,200900\n"                         # няма септември — не може да се сравни
+bad["HSN1F"] = "observation_date,HSN1F\n2026-10-01,0.701\n2026-11-01,0.662\n"                              # милиони вместо хиляди
+r = ea.collect(D23, "10:05", FX["cal23"], None, None, fred_fn=fred_from(bad))
+b2 = {x["event"]: x for x in r["released"]}
+assert b2["Durable Goods Orders"]["actual"] is None and b2["Durable Goods Orders"]["note"] == (
+    "излезе в 14:30, числото още не е налично (FRED DGORDER: предишният месец по FRED +3.0% м/м ≠ „предишно“ в календара 0.2% — мярката не е потвърдена)"), b2["Durable Goods Orders"]["note"]
+assert b2["Core Durable Goods Orders"]["actual"] is None and "FRED няма месеца преди предишния — мярката не е потвърдена" in b2["Core Durable Goods Orders"]["note"]
+assert b2["New Home Sales"]["actual"] is None and "предишният месец по FRED 1K ≠ „предишно“ в календара 701K" in b2["New Home Sales"]["note"], b2["New Home Sales"]["note"]
+nocal = [dict(x, previous="") if x["event"] == "Durable Goods Orders" else x for x in FX["cal23"]]
+n = [x for x in ea.collect(D23, "10:05", nocal, None, None, fred_fn=fred_from(cs))["released"] if x["event"] == "Durable Goods Orders"][0]
+assert n["actual"] is None and "без „предишно“ в календара — мярката не е потвърдена" in n["note"]
+# ревизията на предишния месец в допуска (≤ 1 п.п. / ≤ 8%) — числото се показва
+rev = copy.deepcopy(cs); rev["HSN1F"] = "observation_date,HSN1F\n2026-10-01,690\n2026-11-01,662\n"          # 701K → ревизирано 690K (−1.6%)
+assert [x for x in ea.collect(D23, "10:05", FX["cal23"], None, None, fred_fn=fred_from(rev))["released"] if x["event"] == "New Home Sales"][0]["actual"] == "662K"
+# проверените (GDP, Core PCE и старите) — без тази проверка
+assert ea.prev_check("Core PCE Price Index", "mom", [], "") is None and ea.prev_check("Initial Jobless Claims", "k", [], None) is None
+for e in ("Durable Goods Orders", "Core Durable Goods Orders", "New Home Sales"):
     print("   ", ea.line(by[e]))
 
 print("── 4. Датата на обновяване от API-то (СИНТЕТИЧЕН отговор във формата на документацията на FRED: fred/series → seriess[0].last_updated) ──")
