@@ -1,23 +1,7 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "rows": [],
  "horizon": [
-  {
-   "ticker": "SMSI",
-   "company": "Smith Micro Software Inc",
-   "date": "2026-06-05",
-   "ratio": "1:5",
-   "split_type": "reverse",
-   "date_human": "Jun 05, 2026"
-  },
-  {
-   "ticker": "CETX",
-   "company": "Cemtrex Inc",
-   "date": "2026-06-05",
-   "ratio": "1:10",
-   "split_type": "reverse",
-   "date_human": "Jun 05, 2026"
-  },
   {
    "ticker": "ZCMD",
    "company": "Zhongchao Inc",
@@ -47,14 +31,6 @@
    "company": "Femasys Inc",
    "date": "2026-06-08",
    "ratio": "1:20",
-   "split_type": "reverse",
-   "date_human": "Jun 08, 2026"
-  },
-  {
-   "ticker": "CDLX",
-   "company": "Cardlytics Inc",
-   "date": "2026-06-08",
-   "ratio": "1:10",
    "split_type": "reverse",
    "date_human": "Jun 08, 2026"
   },
@@ -2548,7 +2524,7 @@
   },
   {
    "ticker": "AOMC",
-   "company": "Odyssey Marine Exploration Inc",
+   "company": "American Ocean Minerals Corp",
    "date": "2026-10-29",
    "ratio": "1:25",
    "split_type": "reverse",
@@ -3931,6 +3907,14 @@
    "date_human": "Dec 21, 2026"
   },
   {
+   "ticker": "KAPA",
+   "company": "Kairos Pharma Ltd.",
+   "date": "2026-12-21",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 21, 2026"
+  },
+  {
    "ticker": "IZM",
    "company": "Iczoom Group Inc",
    "date": "2026-12-21",
@@ -4001,6 +3985,22 @@
    "ratio": "1:30",
    "split_type": "reverse",
    "date_human": "Dec 22, 2026"
+  },
+  {
+   "ticker": "XXII",
+   "company": "22nd Century Group Inc",
+   "date": "2026-12-23",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 23, 2026"
+  },
+  {
+   "ticker": "FLD",
+   "company": "Fold Holdings Inc",
+   "date": "2026-12-23",
+   "ratio": "1:25",
+   "split_type": "reverse",
+   "date_human": "Dec 23, 2026"
   }
  ],
  "diag": {
@@ -4009,9 +4009,9 @@
    "Nasdaq: ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=15)"
   ],
   "source_rows": 500,
-  "horizon_from": "2026-06-05",
-  "horizon_to": "2026-12-22",
-  "in_week": 16,
+  "horizon_from": "2026-06-08",
+  "horizon_to": "2026-12-23",
+  "in_week": 19,
   "dropped_price": [
    "TRNR",
    "SXTC",
@@ -4020,6 +4020,7 @@
    "PWCM",
    "OLB",
    "MTEK",
+   "KAPA",
    "IZM",
    "CDT",
    "BTTC",
@@ -4028,7 +4029,9 @@
    "ZBAO",
    "IMTE",
    "FRGT",
-   "BOLD"
+   "BOLD",
+   "XXII",
+   "FLD"
   ],
   "dropped_cap": [],
   "dropped_no_data": [],
