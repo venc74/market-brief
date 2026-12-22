@@ -95,8 +95,16 @@ def _from_nasdaq(monday: dt.date) -> tuple[list[dict], str | None]:
     """Връща (редове, грешка). Грешката е None при успешна заявка, дори с 0 реда."""
     rows = []
     try:
-        r = requests.get(_NASDAQ, params={"date": monday.isoformat()},
-                         timeout=15, headers=_UA)
+        from src import econ_calendar as _ecn                              # 22.12.2026 (пакет 22.12, А5): общата спирачка за Nasdaq в пускането
+        if _ecn.NASDAQ_STATE["timeouts"] >= config.NASDAQ_MAX_TIMEOUTS:
+            _ecn.NASDAQ_STATE["skipped"] += 1
+            raise _ecn.NasdaqSkipped(_NASDAQ)
+        try:
+            r = requests.get(_NASDAQ, params={"date": monday.isoformat()},
+                             timeout=15, headers=_UA)
+        except requests.exceptions.Timeout:
+            _ecn.NASDAQ_STATE["timeouts"] += 1
+            raise
         r.raise_for_status()
         data = r.json() or {}
         records = (((data.get("data") or {}).get("rows")) or [])

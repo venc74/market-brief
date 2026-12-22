@@ -105,11 +105,42 @@ def dates_ok(econ_by_day: dict) -> str | None:
     return None
 
 
+class NasdaqSkipped(Exception):
+    """22.12.2026 (пакет 22.12, А5): Nasdaq не се пита повече в това пускане — config.NASDAQ_MAX_TIMEOUTS поредни таймаута."""
+
+
+NASDAQ_STATE = {"timeouts": 0, "skipped": 0, "lost_sec": 0.0}      # за едно пускане (процес); тестовете го нулират
+
+
+def err_name(e: Exception) -> str:
+    """Името на грешката за реда на страницата: „ReadTimeout“; пропуснатата заявка — „не е питан (2 таймаута по-рано)“."""
+    return f"не е питан ({config.NASDAQ_MAX_TIMEOUTS} таймаута по-рано)" if isinstance(e, NasdaqSkipped) else type(e).__name__
+
+
 def _get_json(url: str, get=None, headers: dict | None = None) -> dict:
+    """
+    22.12.2026 (пакет 22.12, А5): api.nasdaq.com — след NASDAQ_MAX_TIMEOUTS поредни таймаута в пускането следващите заявки не тръгват (NasdaqSkipped веднага).
+    Измерено: на 18, 21 и 22.12 всяка заявка висеше 20 с — сутрешният бриф губеше ~260 с (календарът ~200, „Данни вчера“ 40, „Нощта“ 20), карето в 15:05 — още 20.
+    Диагнозата (22.12, от компютъра на Венци): с пълния набор браузърни заглавки (Accept-Language, Accept-Encoding, Origin, Sec-Fetch-*) — 200 за 0.09 с, без тях — висене.
+    Това е филтър за ботове, не мрежата — не се заобикаля; резервите са Yahoo (отчетите), ForexFactory и FRED (данните).
+    """
     if get is not None:
         return get(url)
-    import requests
-    r = requests.get(url, headers=headers or _HDR, timeout=20)
+    import requests, time
+    nasdaq = "api.nasdaq.com" in url
+    if nasdaq and NASDAQ_STATE["timeouts"] >= config.NASDAQ_MAX_TIMEOUTS:
+        NASDAQ_STATE["skipped"] += 1
+        raise NasdaqSkipped(url)
+    t0 = time.monotonic()
+    try:
+        r = requests.get(url, headers=headers or _HDR, timeout=config.NASDAQ_TIMEOUT_SEC if nasdaq else 20)
+    except requests.exceptions.Timeout:
+        if nasdaq:
+            NASDAQ_STATE["timeouts"] += 1
+            NASDAQ_STATE["lost_sec"] += time.monotonic() - t0
+        raise
+    if nasdaq:
+        NASDAQ_STATE["timeouts"] = 0
     r.raise_for_status()
     return r.json()
 
@@ -343,9 +374,9 @@ def build_week(today: dt.date, big: dict | None, ours: dict | None, econ_fn=None
             if not rows:                                                       # 17.11.2026 (т. 8): празен ден от източника — видимо, не „нищо от следените“
                 day["econ_empty"] = True
         except Exception as e:
-            failed = type(e).__name__
+            failed = err_name(e)                                               # 22.12.2026 (А5): „не е питан (2 таймаута по-рано)“
             day["econ_error"] = failed                                         # 19.12.2026 (пакет 19.12, Б5): неизтеглен ден ≠ „нищо от следените“
-            out["errors"].append(f"данни {d:%d.%m}: {type(e).__name__}")
+            out["errors"].append(f"данни {d:%d.%m}: {failed}")
             print(f"[calendar] икономически данни {d}: {type(e).__name__}: {e}")
         ffr = (ff or {}).get(d.isoformat()) or []
         if ffr:                                                                # 04.12.2026 (А9): Nasdaq без основните / с други — ForexFactory (изричната дата)

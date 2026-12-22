@@ -400,7 +400,7 @@ def run_for_brief(today: str, prev_brief: dict, *, ours: dict | None = None, poo
     try:
         nd = econ_calendar.fetch_earnings(session)
     except Exception as e:
-        errors.append(f"Nasdaq (EPS) не отговори: {type(e).__name__}")
+        errors.append(f"Nasdaq (EPS) не отговори: {econ_calendar.err_name(e)}")           # 22.12.2026 (А5)
     cal_rows = companies(prev_brief, session.isoformat())
     old_cal = not ((prev_brief.get("week_calendar") or {}).get("cap_min_bn"))
     ours = ours or {}

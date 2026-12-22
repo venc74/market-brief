@@ -156,7 +156,8 @@ def collect(today: str, calendar_fn=None, fred_fn=None, bls_fn=None, rows: list[
             errors = []
             break
         except Exception as e:
-            errors = [f"Nasdaq: {type(e).__name__}"]
+            from src import econ_calendar as _ecn
+            errors = [f"Nasdaq: {_ecn.err_name(e)}"]                              # 22.12.2026 (А5): и „не е питан (2 таймаута по-рано)“
             print(f"[econ] календарът за {day} (опит {k + 1}): {type(e).__name__}: {e}")
     have = {r["event"] for r in from_preopen(pre)}
     want = [r for r in (expected_rows(day, pre) if rows is None else rows) if r.get("event") not in have and econ_calendar.key_kind(str(r.get("event") or ""))]

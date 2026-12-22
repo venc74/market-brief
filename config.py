@@ -495,6 +495,9 @@ FOMC_MEETINGS = (("2026-01-27", "2026-01-28"), ("2026-03-17", "2026-03-18"), ("2
 FOMC_MINUTES_DAYS = int(os.getenv("FOMC_MINUTES_DAYS", 21))
 ENABLE_WEEK_CALENDAR = os.getenv("ENABLE_WEEK_CALENDAR", "1") == "1"
 ECON_CAL_URL = "https://api.nasdaq.com/api/calendar/economicevents?date={date}"
+# 22.12.2026 (пакет 22.12, А5): след NASDAQ_MAX_TIMEOUTS поредни таймаута api.nasdaq.com не се пита повече в пускането (18, 21, 22.12 — ReadTimeout на всяка заявка, ~260 с на брифа)
+NASDAQ_MAX_TIMEOUTS = int(os.getenv("NASDAQ_MAX_TIMEOUTS", 2))
+NASDAQ_TIMEOUT_SEC = float(os.getenv("NASDAQ_TIMEOUT_SEC", 20))
 # 04.12.2026 (пакет 30.11–04.12, Б8): числата на данните след 08:30 Ню Йорк в карето в 15:05 — BLS API v1 (публичен, без ключ, лимит 25 заявки на ден; една заявка на пускане)
 BLS_API_URL = os.getenv("BLS_API_URL", "https://api.bls.gov/publicAPI/v1/timeseries/data/")
 ENABLE_ECON_ACTUALS = os.getenv("ENABLE_ECON_ACTUALS", "1") == "1"
