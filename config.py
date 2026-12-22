@@ -938,6 +938,8 @@ THEME_MIN_HEADLINES = int(os.getenv("THEME_MIN_HEADLINES", 6))        # загл
 THEME_SINGLE_MAX_SHARE = float(os.getenv("THEME_SINGLE_MAX_SHARE", 0.08))   # едно име е тема само ако е в до толкова от заглавията („Trump“, „China“ — твърде общи)
 THEME_MORE_MAX = int(os.getenv("THEME_MORE_MAX", 8))                  # 17.12.2026 (пакет 17.12, Б1): „Още теми“ — темите след първите THEME_MAX (Bank of England в 15:05 на 17.12 — 8-а)
 THEME_MAX = int(os.getenv("THEME_MAX", 3))
+# 22.12.2026 (пакет 22.12, Г6): издатели в Google News, които не са новини (YouTube: „You Look Happier Without Me - Harmonic Drive Gameplay“ на реда на 6324.T, 21.12)
+NEWS_JUNK_SOURCES = ("YouTube",)
 # 22.12.2026 (пакет 22.12, Г1): институция, народност или човек САМИ не са тема — само в двойка с друго име (Israeli, Vance, Congress, Americans, Trump на 21–22.12);
 # компаниите и съставните имена (Bank of Japan) — и сами. Човек — и всяко име след титла в пула („President Trump“, „PM Eisenkot“, „Senator Warren“, „Andy Burnham“ — не).
 THEME_PAIR_ONLY = {"CONGRESS", "SENATE", "PARLIAMENT", "KREMLIN", "PENTAGON", "GOP", "DEMOCRATS", "DEMOCRAT", "REPUBLICANS", "REPUBLICAN", "LABOUR", "TORIES",

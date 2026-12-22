@@ -298,11 +298,14 @@ def fetch_google_day(day: dt.date) -> list[dict]:
     """Заглавията на Google News за един ден (UTC) по заявката за темата → [{title, source, published, link}]. Вдига при провал."""
     import time
     import feedparser
+    from src import news_aggregator as na
     q = f"{config.ROBOTICS_QUERY} after:{day} before:{day + dt.timedelta(days=1)}"
     out = []
     for e in feedparser.parse(_get(config.WATCH_FOREIGN_NEWS_URL.format(q=quote_plus(q)))).entries:
         src = (e.get("source") or {}).get("title") or "Google News"
         p = e.get("published_parsed")
+        if na.is_junk(_clean(e.get("title"), src), src):                                  # 22.12.2026 (Г6): YouTube, котировки, рейтинги — не са новини
+            continue
         out.append({"title": _clean(e.get("title"), src), "source": src, "published": time.strftime("%Y-%m-%dT%H:%MZ", p) if p else "", "link": e.get("link")})
     return out
 

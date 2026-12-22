@@ -48,13 +48,25 @@ _CACHE = config.DATA_DIR / "news_cache.json"
 # 17.12.2026 (пакет 17.12, Г3): страницата на Reuters с котировката на компанията идва през Google News като „заглавие“ —
 # „Warner Music Group Corp. (WA4.MU) | Stock Price & Latest News - Reuters“ (14.12, сред значимите новини). Филтър по формата на заглавието.
 _QUOTE_PAGE_RE = re.compile(r"\|\s*Stock Price(?:\s*&\s*Latest News|\s*,?\s*(?:Quote|News|Chart))|Stock Price\s*&\s*Latest News|\bStock Quote\s*(?:&|and|\|)|"
-                            r"^\S[^|]{0,80}\([A-Z0-9.^-]{1,12}\)\s*\|\s*(?:Stock|Share) Price", re.I)
+                            r"^\S[^|]{0,80}\([A-Z0-9.^-]{1,12}\)\s*\|\s*(?:Stock|Share) Price|"
+                            # 22.12.2026 (пакет 22.12, Г6): рейтинги и профили, не новини — Barron's „Harmonic Drive Systems Inc. Stock Grades | HSYDF“ (6324.T, 21.12),
+                            # Yahoo „Agility Robotics, Inc. (AGLT) Stock Price, News, Quote & History“, MarketBeat „Top XTEND AI Robotics (XTND) Competitors 2026“ и
+                            # „Kraken Robotics (CVE:PNG) Stock Price Down 2.9% - Here's Why“. По 3739 записани заглавия + 274 от пула на роботиката: 9 попадения, 0 фалшиви.
+                            r"\bStock Grades\s*\||\(\s*[A-Z0-9.:-]{1,12}\s*\)\s+Competitors\s+20\d\d\b|^Top\s.{2,80}\sCompetitors\s+20\d\d\b|Stock Price,?\s+News,?\s+Quote|"
+                            r"Stock (?:Price )?Forecast\s*(?:&|and)\s*Price Target|\bStock Price Today\s*\||\bShare Price\s*(?:&|and)\s*News\b|\bStock Chart\s*\||"
+                            r"\b(?:Stock|Shares?)(?:\s+Price)?\s+(?:Up|Down|Gaps?\s+(?:Up|Down)|Trading\s+(?:Up|Down)|Rises?|Falls?)\s+[\d.]+%\s*[-–]\s*(?:Here'?’?s Why|Time to Buy\??|What'?’?s Next\??)", re.I)
 LAST_QUOTE_PAGES: list[dict] = []
 
 
 def is_quote_page(title: str | None) -> bool:
     """Заглавие на страница с котировка (не новина). Чиста функция."""
     return bool(_QUOTE_PAGE_RE.search(title or ""))
+
+
+def is_junk(title: str | None, source: str | None = None) -> bool:
+    """22.12.2026 (Г6): не е новина — страница с котировка / рейтинг (is_quote_page) или издател от config.NEWS_JUNK_SOURCES (YouTube: „… Harmonic Drive Gameplay“). Чиста функция."""
+    s = (source or "").strip().lower()
+    return is_quote_page(title) or any(s == j.lower() or s.endswith(" " + j.lower()) for j in config.NEWS_JUNK_SOURCES)
 
 
 def _fetch_rss(url: str, source: str, hours: float, limit: int = 15, since_ts: float | None = None, keep=None, keep_max: int = 0) -> list[dict]:

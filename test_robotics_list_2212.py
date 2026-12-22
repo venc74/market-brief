@@ -47,7 +47,7 @@ def fake(system, user):                                                        #
     items = json.loads(user[user.index("ЗАГЛАВИЯ:") + len("ЗАГЛАВИЯ:"):])
     return json.dumps({"bg": [x["t"] for x in items]}, ensure_ascii=False)
 rep = rb.finish_list(rows, names, translate_fn=fake)
-assert rep["ok"] >= 8, rep
+assert rep["ok"] + len(rep["skipped"]) == 10 and rep["ok"] >= 5, rep          # синтетичният „превод“ (оригиналът) не минава проверката на мащаба при „million“
 assert all("headline_bg" in r or "translation_note" in r for r in rows) and any(r.get("ours") == ["AGLT"] for r in rows)
 brief = {"robotics": {"members": [], "news": {"ok": True, "stories": [], "list": rows, "list_pool": len(pool)}, "basket": {}}}
 c = render.robotics_ctx(brief)

@@ -261,6 +261,15 @@ _FOREIGN_PAGE_RE = re.compile(r"\((?:[A-Z0-9]{1,6}\.[A-Z]{1,3}|[A-Z]{2,6}:\d{4})
                               r"|\([A-Z0-9]{1,8}\.[A-Z]{1,3}\)\s+recent insider transactions|Analyst Insights,\s*Price Targets", re.I)       # 19.12.2026 (т. 0.1): „THK Co., Ltd. Stock Price Today | 6481/JPY Live Chart & News“
 
 
+def _na_junk(title: str | None, source: str | None) -> bool:
+    """22.12.2026 (Г6): news_aggregator.is_junk; провал на вноса → False (както до 22.12)."""
+    try:
+        from src import news_aggregator
+        return news_aggregator.is_junk(title, source)
+    except Exception:
+        return False
+
+
 def is_foreign_page(title: str | None) -> bool:
     """Заглавие на страница с котировка / профил (не новина) — само за чуждите (Google News по името). Чиста функция."""
     return bool(_FOREIGN_PAGE_RE.search(title or ""))
@@ -301,7 +310,7 @@ def _gnews_news(ticker: str, hours: float, keys: set[str], fetch=None, now: floa
                 title = (e.get("title") or "").strip()
                 if pub and title.endswith(" - " + pub):
                     title = title[: -len(" - " + pub)].strip()
-                if not title or is_foreign_page(title) or title.lower()[:90] in seen or not about_company(ticker, keys, title):
+                if not title or is_foreign_page(title) or _na_junk(title, pub) or title.lower()[:90] in seen or not about_company(ticker, keys, title):   # 22.12.2026 (Г6): + YouTube, рейтинги
                     continue
                 seen.add(title.lower()[:90])
                 link = e.get("link") if isinstance(e.get("link"), str) and e["link"].startswith(("https://", "http://")) else None
