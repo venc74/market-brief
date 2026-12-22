@@ -46,6 +46,6 @@ print(f"  ✓ 67 дни: смени на цвета {flips(c_raw)} → {flips(c_
 print("── 3. СИНТЕТИЧНО: къса история — скрит; brief.market_put_call ползва средното ──")
 assert th._evaluate_put_call_avg(1.0, [1.0] * 10)["hide"]
 src = (ROOT / "src" / "thermometer.py").read_text(encoding="utf-8")
-assert "out = _evaluate_put_call_avg(pc, list(hist[k] for k in sorted(hist)))" in src
+assert "out = _evaluate_put_call_avg(pc, list(hist[k] for k in sorted(hist)), session=session)" in src   # 22.12.2026 (Е6): + сесията на стойността
 print("  ✓ под 30 дни история — скрит; market_put_call — по средното")
 print("\n✅ test_put_call_avg: всичко мина")

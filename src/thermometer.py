@@ -174,7 +174,7 @@ def _evaluate_put_call(pc: float, history: list[float]) -> dict:
             "label": f"P/C {pc:.2f} ({pct:.0f}-и перцентил от {len(history)} дни; {note})"}
 
 
-def _evaluate_put_call_avg(pc: float, history: list[float], days: int | None = None) -> dict:
+def _evaluate_put_call_avg(pc: float, history: list[float], days: int | None = None, session: str | None = None) -> dict:
     """
     16.11.2026 (пакет 16.11, т. 17 — решение на Венци): като _evaluate_put_call, но цветът е по средното за `days` дни (днешният P/C + предишните days−1 от историята), като percentile
     спрямо историята на СЪЩОТО средно (последните PUTCALL_LOOKBACK); "raw" — днешната стойност (видима до средното). Под PUTCALL_MIN_HISTORY → скрит. Чиста функция.
@@ -193,9 +193,15 @@ def _evaluate_put_call_avg(pc: float, history: list[float], days: int | None = N
         status, note = "red", "самодоволство — ниско за собствената история"
     else:
         status, note = "yellow", "в нормалния диапазон"
-    return {"name": "Put/Call (SPY)", "value": round(avg, 2), "raw": round(pc, 2), "avg_days": days, "percentile": pct, "history_days": len(hist_ma),
-            "status": status,
-            "label": f"P/C {pc:.2f} днес · {days}-дн. средно {avg:.2f} ({pct:.0f}-и перцентил на средното от {len(hist_ma)} дни; {note}) — цветът е по средното"}
+    # 22.12.2026 (пакет 22.12, Е6): брифът (07:30 CET) и преизчисляването (09:05 Ню Йорк) са преди отварянето — обемът на веригата е от последната сесия
+    # (в понеделник — петъчната): „P/C 0.78 на 18.12“, не „днес“; без сесия (стар вход) — както досега
+    when = f"на {session[8:10]}.{session[5:7]}" if session and len(str(session)) >= 10 else "днес"
+    out = {"name": "Put/Call (SPY)", "value": round(avg, 2), "raw": round(pc, 2), "avg_days": days, "percentile": pct, "history_days": len(hist_ma),
+           "status": status,
+           "label": f"P/C {pc:.2f} {when} · {days}-дн. средно {avg:.2f} ({pct:.0f}-и перцентил на средното от {len(hist_ma)} дни; {note}) — цветът е по средното"}
+    if session:
+        out["as_of"] = str(session)[:10]
+    return out
 
 
 def put_call_sentence(ind: dict | None) -> str | None:
@@ -207,7 +213,9 @@ def put_call_sentence(ind: dict | None) -> str | None:
         return None
     n = ind.get("history_days")
     if ind.get("avg_days") and ind.get("raw") is not None:                            # 16.11.2026 (т. 17): по средното, суровата стойност — до него
-        head = (f"Put/Call (SPY) {ind['avg_days']}-дн. средно {ind['value']:.2f} (днес {ind['raw']:.2f}) — {ind['percentile']:.0f}-и перцентил"
+        a = str(ind.get("as_of") or "")                                             # 22.12.2026 (Е6): стойността е от последната сесия
+        when = f"на {a[8:10]}.{a[5:7]}:" if len(a) >= 10 else "днес"
+        head = (f"Put/Call (SPY) {ind['avg_days']}-дн. средно {ind['value']:.2f} ({when} {ind['raw']:.2f}) — {ind['percentile']:.0f}-и перцентил"
                 + (f" от {n} дни" if n else "") + ": ")
     else:
         head = f"Put/Call (SPY) {ind['value']:.2f} — {ind['percentile']:.0f}-и перцентил" + (f" от {n} дни" if n else "") + ": "
@@ -240,7 +248,11 @@ def market_put_call(today: dt.date | None = None) -> dict:
     except Exception as e:
         return _put_call_hidden(f"{type(e).__name__}: {e}")
     hist = _load_put_call_history(today_iso)
-    out = _evaluate_put_call_avg(pc, list(hist[k] for k in sorted(hist)))         # 16.11.2026 (т. 17): цветът — по 3-дневното средно
+    try:
+        session = _sessions.prev_session(dt.date.fromisoformat(today_iso)).isoformat()   # 22.12.2026 (Е6): обемът — от последната сесия преди брифа
+    except Exception:
+        session = None
+    out = _evaluate_put_call_avg(pc, list(hist[k] for k in sorted(hist)), session=session)   # 16.11.2026 (т. 17): цветът — по 3-дневното средно
     _save_put_call_value(hist, today_iso, round(pc, 4))            # днешната стойност влиза в историята и при скрит индикатор
     return out
 
