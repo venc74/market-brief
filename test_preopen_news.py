@@ -36,7 +36,7 @@ print("── 1. РЕАЛНО 03.12 в 15:05 Берлин: новите загл
 nr = preopen.news_refresh(B03, pd.Timestamp("2026-12-03T14:05Z"), records=BOOKS, watched=NF["watched"], gather=gather)
 assert str(asked[-1]) == "2026-12-03 06:34:48+00:00" and nr["since"] == "2026-12-03T06:34Z", (asked[-1], nr["since"])     # краят на сутрешния прозорец: 02.12 06:30 + 24.08 ч
 assert nr["n_new"] == 9 and nr["by_source"] == {"AP Business": 7, "CNBC": 2}, (nr["n_new"], nr["by_source"])
-assert [t["key"] for t in nr["themes"]] == ["Nvidia", "China–Kim–North", "Buffett–Warren–Berkshire"] and not any(t["new_theme"] for t in nr["themes"])
+assert [t["key"] for t in nr["themes"]] == ["Nvidia", "China–Kim–North", "Warren–Buffett–Berkshire"] and not any(t["new_theme"] for t in nr["themes"])
 assert nr["ours"] == [] and len(nr["items"]) == 9 and all("06:34Z" < x[1] <= "2026-12-03T14:05Z" for x in nr["items"])
 ln = preopen.news_refresh_lines(nr)
 assert ln == ["Новините след сутрешния бриф (от 03.12 06:34 UTC): 9 нови заглавия (AP Business 7, CNBC 2). Дословно, без превод — обновяването в 15:05 е без AI."], ln
@@ -48,8 +48,7 @@ b2 = {**B03, "news_window": {"since": "2026-12-02T14:05:00+00:00", "hours": 24}}
 nr2 = preopen.news_refresh(b2, pd.Timestamp("2026-12-04T06:35Z"), records=BOOKS, watched=NF["watched"], gather=gather)
 assert nr2["n_new"] == 91, nr2["n_new"]
 th = {t["key"]: t for t in nr2["themes"]}
-nv = next(t for t in nr2["themes"] if "NVIDIA" in t["names"])                     # 22.12.2026 (Г1): ключът — „Huang–Jensen–Nvidia“ (Senate сам вече не е име на тема)
-assert th["Anthropic"]["new_theme"] and th["Anthropic"]["n_new"] == 6 and not nv["new_theme"], [(t["key"], t["new_theme"]) for t in nr2["themes"]]
+assert th["Anthropic"]["new_theme"] and th["Anthropic"]["n_new"] == 6 and not th["Huang–Jensen–Nvidia–Senate"]["new_theme"], [(t["key"], t["new_theme"]) for t in nr2["themes"]]
 ours = [(x["tickers"], x["title"]) for x in nr2["ours"]]
 assert all(t == ["ANT"] for t, _ in ours) and len(ours) == 6 and ("ANT", "OpenAI and Anthropic disclosures triggered US encryption warning") in [(t[0], x) for t, x in ours], ours
 print(f"  ✓ ANT: {len(ours)} заглавия (FT „OpenAI and Anthropic disclosures triggered US encryption warning“); тема „Anthropic“ — нова, 6 заглавия")
@@ -65,7 +64,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     page = render.render_dashboard(br, publish=False)
 txt = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", page)))
 assert "Топ теми · обновени в 15:05 Берлин (с новите заглавия след сутрешния бриф)" in txt
-assert "„Anthropic secures Nasdaq 100 spot after volatile post-IPO ride - Reuters“" in txt and "нова от сутринта" in txt and "+7 след сутринта" in txt      # 22.12.2026 (Г1): темата Nvidia — без заглавията за Сената (+9 → +7)
+assert "„Anthropic secures Nasdaq 100 spot after volatile post-IPO ride - Reuters“" in txt and "нова от сутринта" in txt and "+9 след сутринта" in txt
 assert "Нови заглавия за нашите тикъри · 6" in txt and "ANT „OpenAI and Anthropic disclosures triggered US encryption warning“ — Financial Times, 04.12 00:15 UTC" in txt
 assert "Новините след сутрешния бриф (от 03.12 14:05 UTC): 91 нови заглавия" in txt
 print("  ✓ темите горе — обновени; в карето — 91 нови заглавия и 6 за ANT")

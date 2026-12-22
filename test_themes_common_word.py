@@ -15,7 +15,7 @@ th = tt.themes(RAW, max_n=config.THEME_MAX + config.THEME_MORE_MAX)
 keys = [t["key"] for t in th]
 print("  теми:", " · ".join(keys))
 assert "Man" not in keys and "City" not in keys and not any("Man" in t["names"] or "MAN" in t["names"] for t in th), keys
-assert keys[0] == "Putin–Ukraine" and "G20–Xi–China–Trump" in keys[:3]     # 22.12.2026 (Г1): без „Burnham“ (човек, сам) в ключа
+assert keys[0] == "Putin–Ukraine–Burnham" and "Xi–G20–China–Trump" in keys[:3]
 assert not any("thriller" in t["headline"] for t in th)
 # правилото е само за единичната тема — „Fed“ / „Nvidia“ остават (не се срещат с малка буква)
 assert "Nvidia" in keys
@@ -26,11 +26,10 @@ P18 = json.loads((ROOT / "tests" / "fixtures" / "themes_pool_2026-12-18_1505.jso
 t18 = tt.themes(P18, max_n=config.THEME_MAX + config.THEME_MORE_MAX)
 k18 = [t["key"] for t in t18]
 print("  теми (18.12, 15:05):", " · ".join(k18))
-# 22.12.2026 (Г1): „Lutnick“ сам вече не е тема — историята се вижда като две двойки (Nvidia–Lutnick, Lutnick–Senate)
-assert "Department" not in k18 and k18[:4] == ["Epstein–Trump–Congress", "Nvidia–Lutnick", "House of Lords–Burnham", "Lutnick–Senate"], k18
+assert "Department" not in k18 and k18[:3] == ["Epstein–Trump–Congress", "Burnham–House of Lords", "Lutnick–Nvidia–Senate"], k18
 doj = [t["key"] for t in t18 if any("Justice Department sought to question Lutnick" in i["title"] for i in t["items"])]
-assert len(doj) == 1 and doj[0] in ("Nvidia–Lutnick", "Lutnick–Senate"), doj                                                     # едно заглавие — една тема
-assert not any(set(t["names"]) <= tt._EMPTY | tt._PLACES for t in th + t18)                     # никоя тема не е само от празни думи / места
+assert doj == ["Lutnick–Nvidia–Senate"], doj                                                     # едно заглавие — една тема
+assert not any(set(t["names"]) <= tt._EMPTY | tt._PLACES_BASE for t in th + t18)                # никоя тема не е само от празни думи / места (22.12: новите места на Г1 — само с правилото; „Serbia“ сама остава тема)
 # СИНТЕТИЧНО: две празни думи заедно („Court–Supreme“) — не; с име — да
 syn = [["Reuters Business", None, "Supreme Court rejects appeal on tariffs"], ["CNBC", None, "Why the Supreme Court matters for retailers"], ["AP Business", None, "Lawyers head to Supreme Court over housing"]]
 assert tt.themes(syn, max_n=5) == []

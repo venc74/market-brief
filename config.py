@@ -978,6 +978,9 @@ THEME_EVENT_WORDS = {
     "PROTEST": ("protests", r"\b(?:protest(?:s|ers|ed)?|riots?|unrest)\b"),
     "COUP": ("coup", r"\b(?:coup|junta)\b"),
 }
+# 22.12.2026 (решение на Венци след проверката върху 20 брифа): правилото за самотните имена (THEME_PAIR_ONLY, THEME_PERSON_TITLES, новите места, двойката място +
+# събитие) — ИЗКЛЮЧЕНО: отрязваше и теми с една история (Сенатът и бюджетът 10.12 / 14.12, пресконференцията на Путин 10–11.12). 0 → темите както до 22.12; 1 → правилото.
+THEME_LONE_NAME_RULE = int(os.getenv("THEME_LONE_NAME_RULE", 0))
 THEME_PERSON_TITLES = r"(?:President|PM|Prime Minister|Minister|Senator|Sen\.|Rep\.|Governor|Gov\.|Chancellor|Secretary|Speaker|Judge|Pope|King|Queen|Mayor|Ambassador|Vice President|VP|CEO|Commissioner)"   # без Leader / Chair / General — „AI Leader Nvidia“, „General Mills“ (22.12: MILLS)
 THEME_POOL_PER_THEME = int(os.getenv("THEME_POOL_PER_THEME", 4))      # колко заглавия от темата влизат първи в пула към подбора
 # 04.12.2026 (пакет 30.11–04.12, А1а): груповото движение на деня — от цените (src/group_moves.py). Нашата карта — темите, които GICS разпръсква (киберсигурността е в 4 подиндустрии;

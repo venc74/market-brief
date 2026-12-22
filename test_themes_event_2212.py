@@ -17,6 +17,13 @@ N = config.THEME_MAX + config.THEME_MORE_MAX
 P14 = json.loads((ROOT / "tests" / "fixtures" / "themes_pool_2026-12-14.json").read_text(encoding="utf-8"))["raw"]
 P21 = json.loads((ROOT / "tests" / "fixtures" / "themes_pool_2026-12-21_22.json").read_text(encoding="utf-8"))
 
+print("── 0. по подразбиране (правилото изключено, 22.12) — 14.12 както в стария код: „Serbian“ и „Serbia“ сами, без двойка със събитие ──")
+assert config.THEME_LONE_NAME_RULE == 0
+k0 = [t["key"] for t in tt.themes(P14, max_n=N)]
+assert {"Serbian", "Serbia"} <= set(k0) and not any("explosion" in k for k in k0), k0
+print("  ✓ " + " | ".join(k0[:6]))
+config.THEME_LONE_NAME_RULE = 1                                                   # т. 1–3 — правилото, пуснато изрично (за варианта с една история)
+
 print("── 1. РЕАЛНО 14.12: „Serbia–explosion“ — тема (Serbia и Serbian — едно място) ──")
 th = tt.themes(P14, max_n=N)
 s = next(t for t in th if t["key"] == "Serbia–explosion")

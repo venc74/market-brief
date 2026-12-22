@@ -1,11 +1,12 @@
 """
 22.12.2026 (пакет 22.12, Г1–Г3): темите.
 Г1 — институция, народност или човек САМИ не са тема (Congress, Senate, Americans, Israeli, Trump); компаниите и съставните имена остават.
+     От 22.12 (решение след проверката върху 20 брифа) — ИЗКЛЮЧЕНО по подразбиране (config.THEME_LONE_NAME_RULE = 0); т. 1 го пуска изрично.
 Г2 — две теми с едно и също заглавие — една (Israeli / Eisenkot, 21.12).
 Г3 — „ново“ в 15:05 по имената на темата спрямо сутрешните (горе И в „Още теми“), не по етикета (OpenAI 21.12; Senate–Trump ↔ Trump–Senate).
 
 РЕАЛНО: tests/fixtures/themes_pool_2026-12-21_22.json — пуловете и темите на 21–22.12 (сутрин и 15:05), извлечени от брифовете.
-СИНТЕТИЧНО (означено): изключването на Г1 в т. 2 (за да се види сливането на реалния случай).
+Т. 2 — по подразбиране (правилото изключено), без синтетично.
 Без мрежа, без data/. Пускане: python test_themes_2212.py
 """
 import sys as _nsys, pathlib as _npl; _nsys.path.insert(0, str(_npl.Path(__file__).resolve().parent / "tests" / "_nonet")); import nonet_guard  # noqa: E402,F401 — 23.11.2026: без мрежа и без тайни и при „python test_x.py“
@@ -23,7 +24,9 @@ N = config.THEME_MAX + config.THEME_MORE_MAX
 keys = lambda th: [t["key"] for t in th]
 single = lambda th: {t["names"][0] for t in th if len(t["names"]) == 1}
 
-print("── 1. Г1 — РЕАЛНО ──")
+assert config.THEME_LONE_NAME_RULE == 0, "22.12.2026: правилото за самотните имена — изключено по подразбиране"
+print("── 1. Г1 (правилото пуснато изрично) — РЕАЛНО ──")
+config.THEME_LONE_NAME_RULE = 1
 t21 = tt.themes(FX["raw21"], max_n=N)
 t22 = tt.themes(FX["raw22"], max_n=N)
 t22pm = tt.themes(FX["raw22"] + FX["pm22"], max_n=N)
@@ -40,13 +43,9 @@ for t in t21 + t22 + t22pm:
     assert not (len(t["names"]) == 1 and t["names"][0] in set(config.THEME_PAIR_ONLY) | tt._PLACES), t["key"]
 print("  ✓ без Israeli / Vance / Congress / Americans / Trump сами; Nvidia, SpaceX–Starship, Senate–Trump остават; „General Mills“ — не е човек")
 
-print("── 2. Г2 — РЕАЛНО (СИНТЕТИЧНО: без правилото на Г1, за да има двете теми) ──")
-saved = (config.THEME_PAIR_ONLY, tt.titled_names)
-config.THEME_PAIR_ONLY, tt.titled_names = set(), (lambda titles: set())
-try:
-    t21_off = tt.themes(FX["raw21"], max_n=N)
-finally:
-    config.THEME_PAIR_ONLY, tt.titled_names = saved
+config.THEME_LONE_NAME_RULE = 0
+print("── 2. Г2 — РЕАЛНО (по подразбиране — без правилото на Г1, двете теми се сливат) ──")
+t21_off = tt.themes(FX["raw21"], max_n=N)
 heads = [tt._SUFFIX.sub("", t["headline"]).lower() for t in t21_off]
 assert len(heads) == len(set(heads)), "едно заглавие — една тема"
 isr = [t for t in t21_off if t["headline"].startswith("Israeli PM Eisenkot prepares to meet")]
