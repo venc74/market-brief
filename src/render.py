@@ -603,7 +603,9 @@ def robotics_ctx(brief: dict | None) -> dict | None:
     return {"open": bool(stories or moves or new or hits), "line": quiet + (f" · ⚠ {'; '.join(notes)}" if notes else ""), "warn": bool(notes), "stories": stories,
             "moves": [m["text"].replace("Движение на деня: ", "").replace("Движение на предишната сесия: ", "") for m in moves], "new": new, "hits": hits, "notes": notes, "tags": tags,
             "basket": f"Кошница: {b.get('n', 0)} дружества, {b.get('n_us', 0)} от тях търгувани в САЩ" + (f", {b['n_yahoo']} — на чужди борси, с тикъра в Yahoo" if b.get("n_yahoo") else "")
-                      + f" ({asof or 'съставът още не е изтеглен'}), без NVDA и TSLA; само акции; опреснена {dm(b.get('updated'))}",          # 22.12.2026 (В2)
+                      + f" ({asof or 'съставът още не е изтеглен'}), без NVDA и TSLA; само акции; опреснена {dm(b.get('updated'))}"          # 22.12.2026 (В2)
+                      + (f"; груповото движение — с {r['move']['n_foreign']} чужди по последната им местна сесия" if (r.get("move") or {}).get("n_foreign") else "")   # В3
+                      ,
             "members": [{**m, "watched": (m.get("ticker") or m.get("yahoo")) in watched} for m in r.get("members") or []], "name_rule": f"≥ {config.ROBOTICS_NAME_MIN} заглавия за {config.ROBOTICS_NAME_DAYS} дни, ≥ {config.ROBOTICS_NAME_PUBLISHERS} издателя, "
                                                            f"≥ {config.ROBOTICS_NAME_MIN_DAYS} различни дни"}
 

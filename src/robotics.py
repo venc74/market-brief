@@ -480,6 +480,7 @@ def move(chg: dict | None, tickers: list[str], spy: float | None, kind: str, day
     """
     Груповото движение на кошницата (group_moves.detect — в една посока, и абсолютно, и спрямо SPY): kind "day" — ≥ ROBOTICS_MOVE_DAY_MIN_SHARE от имената на
     ≥ ROBOTICS_MOVE_DAY_MIN_PCT; "pm" — праговете на „Движение на деня“ за премаркета. → {"kind", "day", "n" (с цена), "of", "text" | None, "sign"}. Чиста функция.
+    22.12.2026 (В3): тикърите с „.“ са чужди (по последната им местна сесия — foreign_changes).
     """
     from src import group_moves as gm
     mv = {t: chg[t] for t in tickers if isinstance((chg or {}).get(t), (int, float))}
@@ -487,7 +488,48 @@ def move(chg: dict | None, tickers: list[str], spy: float | None, kind: str, day
                 (config.GROUP_MOVE_DAY_MIN_NAMES, config.ROBOTICS_MOVE_DAY_MIN_PCT, config.ROBOTICS_MOVE_DAY_MIN_SHARE))
     hit = next(iter(gm.detect(mv, {"Роботика": {"tickers": list(tickers), "kind": "theme"}}, min_names=n, min_pct=p, min_share=sh, spy=spy, max_n=1)), None)
     rule = f"≥ {n} имена{f' и ≥ {sh:.0%} от кошницата' if sh else ''} на ≥ {p:g}% в една посока, и спрямо SPY"
-    return {"kind": kind, "day": day, "n": len(mv), "of": len(tickers), "rule": rule, "sign": hit["sign"] if hit else None, "text": gm.text(hit, kind, day) if hit else None}
+    txt = gm.text(hit, kind, day) if hit else None
+    nf = sum(1 for t in mv if "." in t)
+    if txt and any("." in t for t, _ in hit["names"]):
+        txt += " · чуждите — по последната им местна сесия"
+    return {"kind": kind, "day": day, "n": len(mv), "of": len(tickers), "n_foreign": nf, "rule": rule, "sign": hit["sign"] if hit else None, "text": txt}
+
+
+def foreign_changes(symbols: list[str], now_utc, download=None) -> dict[str, dict]:
+    """
+    22.12.2026 (пакет 22.12, В3): дневната промяна на чуждите имена по ПОСЛЕДНАТА ИМ ЗАВЪРШЕНА местна сесия → {тикър: {"pct", "date", "close"}}. Днешният местен бар —
+    само след края на сесията + ROBOTICS_FOREIGN_DELAY_MIN (config.ROBOTICS_FOREIGN_SESSIONS по наставката); бар с Close = NaN — не; по-стар от
+    ROBOTICS_FOREIGN_MAX_AGE_DAYS — вън. download(тикъри) → DataFrame като yf.download(group_by="ticker") — за тестовете. Провал → {} (graceful).
+    """
+    out: dict = {}
+    if not symbols:
+        return out
+    try:
+        import pandas as pd
+        if download is None:
+            import yfinance as yf
+            download = lambda ts: yf.download(ts, period="10d", interval="1d", group_by="ticker", progress=False, threads=True, auto_adjust=False)
+        data = download(list(symbols))
+        now = pd.Timestamp(now_utc)
+        now = now.tz_localize("UTC") if now.tzinfo is None else now.tz_convert("UTC")
+        for t in symbols:
+            try:
+                df = data[t] if isinstance(data.columns, pd.MultiIndex) else data
+                c = df["Close"].dropna()
+                suf = "." + t.rsplit(".", 1)[-1]
+                tz, close = config.ROBOTICS_FOREIGN_SESSIONS.get(suf, (None, None))
+                loc = now.tz_convert(tz) if tz else now
+                if len(c) and c.index[-1].date() >= loc.date():
+                    end = pd.Timestamp(f"{loc.date()} {close}", tz=tz) + pd.Timedelta(minutes=config.ROBOTICS_FOREIGN_DELAY_MIN) if tz else None
+                    if end is None or loc < end:
+                        c = c[c.index.map(lambda x: x.date()) < loc.date()]
+                if len(c) >= 2 and c.iloc[-2] > 0 and (loc.date() - c.index[-1].date()).days <= config.ROBOTICS_FOREIGN_MAX_AGE_DAYS:
+                    out[t] = {"date": c.index[-1].date().isoformat(), "pct": round(float(c.iloc[-1] / c.iloc[-2] - 1) * 100, 2), "close": float(c.iloc[-1])}
+            except Exception:
+                continue
+    except Exception as e:
+        print(f"[robotics] чуждите имена — дневните бари: {type(e).__name__}: {e}")
+    return out
 
 
 # ── сглобяването ────────────────────────────────────────────────────────────

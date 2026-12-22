@@ -1005,6 +1005,17 @@ ROBOTICS_MOVE_DAY_MIN_SHARE = float(os.getenv("ROBOTICS_MOVE_DAY_MIN_SHARE", 0.2
 ROBOTICS_NON_EQUITY = r"(?i)\be-?mini\b|\bfutures?\b|\bfut\b|\bswap\b|money market|treasury bill|\bcash\b|\bcollateral\b"
 ROBOTICS_NON_EQUITY_SYM = r"(?i)\s(?:Index|Curncy|Comdty)$"
 ROBOTICS_BASKET_SCHEMA = 2                                               # 2 — с ISIN на чуждите редове (KOID дава символа без борса); по-стар запис → съставът се тегли пак
+# 22.12.2026 (пакет 22.12, В3): чуждите имена влизат в груповото движение по ПОСЛЕДНАТА СИ ЗАВЪРШЕНА местна сесия: днешният бар — само след края на сесията + закъснение;
+# бар по-стар от ROBOTICS_FOREIGN_MAX_AGE_DAYS — вън. Часовата зона и краят на сесията по наставката на Yahoo (непозната → днешният бар не се ползва).
+ROBOTICS_FOREIGN_SESSIONS = {".T": ("Asia/Tokyo", "15:30"), ".TW": ("Asia/Taipei", "13:30"), ".HK": ("Asia/Hong_Kong", "16:10"), ".SS": ("Asia/Shanghai", "15:00"),
+                             ".SZ": ("Asia/Shanghai", "15:00"), ".KS": ("Asia/Seoul", "15:30"), ".KQ": ("Asia/Seoul", "15:30"), ".AX": ("Australia/Sydney", "16:10"),
+                             ".DE": ("Europe/Berlin", "17:30"), ".PA": ("Europe/Paris", "17:30"), ".AS": ("Europe/Amsterdam", "17:30"), ".BR": ("Europe/Brussels", "17:30"),
+                             ".MI": ("Europe/Rome", "17:30"), ".SW": ("Europe/Zurich", "17:30"), ".ST": ("Europe/Stockholm", "17:30"), ".HE": ("Europe/Helsinki", "18:30"),
+                             ".OL": ("Europe/Oslo", "16:20"), ".CO": ("Europe/Copenhagen", "17:00"), ".L": ("Europe/London", "16:30"), ".MC": ("Europe/Madrid", "17:30"),
+                             ".TO": ("America/Toronto", "16:00"), ".TA": ("Asia/Jerusalem", "17:25")}
+ROBOTICS_FOREIGN_DELAY_MIN = int(os.getenv("ROBOTICS_FOREIGN_DELAY_MIN", 30))
+ROBOTICS_FOREIGN_MAX_AGE_DAYS = int(os.getenv("ROBOTICS_FOREIGN_MAX_AGE_DAYS", 5))
+ENABLE_ROBOTICS_FOREIGN_MOVE = int(os.getenv("ENABLE_ROBOTICS_FOREIGN_MOVE", 1))
 # борсата по Bloomberg (както я дават BOTZ / ROBO: „6134 JP“) → наставката на Yahoo
 ROBOTICS_YAHOO_SUFFIX = {"JP": ".T", "JT": ".T", "TT": ".TW", "TW": ".TW", "KS": ".KS", "KQ": ".KQ", "HK": ".HK", "C1": ".SS", "C2": ".SZ", "CH": "", "SW": ".SW", "SE": ".SW",
                          "CN": ".TO", "CT": ".TO", "NO": ".OL", "GR": ".DE", "GY": ".DE", "FP": ".PA", "SS": ".ST", "FH": ".HE", "LN": ".L", "IM": ".MI", "NA": ".AS", "SM": ".MC",

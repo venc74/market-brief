@@ -1212,7 +1212,12 @@ def run(recompute: dict | None = None) -> dict:
         chg = {t: v["pct"] for t, v in screener.LAST_DAY_CHG.items()}
         day = (screener.LAST_DAY_CHG.get("SPY") or {}).get("date")
         tk = [m["ticker"] for m in robotics_out["members"] if m.get("ticker") and ":" not in m["ticker"]]
-        chg.update({t: v["pct"] for t, v in group_moves.extra_closes([t for t in tk if t not in chg]).items() if v.get("date") == day})
+        extra = group_moves.extra_closes([t for t in tk if t not in chg])
+        chg.update({t: v["pct"] for t, v in extra.items() if v.get("date") == day})
+        if config.ENABLE_ROBOTICS_FOREIGN_MOVE:                                    # 22.12.2026 (В3): чуждите — по последната им местна сесия
+            fy = [m["yahoo"] for m in robotics_out["members"] if m.get("yahoo") and not m.get("ticker")]
+            chg.update({t: v["pct"] for t, v in robotics.foreign_changes(fy, dt.datetime.now(dt.timezone.utc)).items()})
+            tk += fy
         return robotics.move(chg, tk, chg.get("SPY"), "day", day)
     if robotics_out:
         robotics_out = {**robotics_out, "move": steps.step("robotics_move", _robotics_move, fallback=None, label="Движението на кошницата „Роботика“",
