@@ -968,6 +968,14 @@ GROUP_THEMES = {
                        "words": ["cyber", "cybersecurity", "cyberattack", "encryption", "post-quantum", "quantum-safe", "cryptography", "cryptographic"]},     # цели думи („Cybercab“ — не)
 }
 # прагове по данни (измерване 04.12, 23 сесии 03.11–04.12): премаркетът 09:05 — 7 от 23 сесии; предишната сесия — 7 от 23; 03.12 — и двата хващат само киберсигурността
+# 22.12.2026 (пакет 22.12, Д1): речникът на групите по GICS — заглавията „по темата“ под реда (не „причина“); на 22.12 (KLAC / LRCX / AMAT −6–7% в премаркета)
+# под групата пишеше „няма“, а законът за износа на чипове беше тема №2. Само групите, които са се задействали досега (16.12, 17.12, 22.12) — малко, но значимо.
+GROUP_WORDS = {
+    "Semiconductor Materials & Equipment": ["chip", "chipmaker", "chipmaking", "semiconductor", "chip equipment", "chip tool", "chipmaking tool", "wafer", "lithography",
+                                            "export control"],
+    "Semiconductors": ["chip", "chipmaker", "chipmaking", "semiconductor", "export control", "foundry", "HBM", "memory chip"],
+    "Technology Hardware, Storage & Peripherals": ["memory", "DRAM", "NAND", "HBM", "data storage", "hard drive", "hard-disk drive", "flash storage"],
+}
 GROUP_MOVE_PM_MIN_NAMES = int(os.getenv("GROUP_MOVE_PM_MIN_NAMES", 5))
 GROUP_MOVE_PM_MIN_PCT = float(os.getenv("GROUP_MOVE_PM_MIN_PCT", 5.0))         # и абсолютно, и спрямо SPY
 GROUP_MOVE_PM_MIN_SHARE = float(os.getenv("GROUP_MOVE_PM_MIN_SHARE", 0.0))

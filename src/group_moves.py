@@ -28,7 +28,7 @@ def groups(industry: dict | None, universe: list | None = None) -> dict[str, dic
     uni = set(universe) if universe else None
     for t, ind in (industry or {}).items():
         if ind and (uni is None or t in uni) and ind not in out:
-            out.setdefault(f"gics:{ind}", {"tickers": [], "kind": "gics", "words": [], "label": ind})["tickers"].append(t)
+            out.setdefault(f"gics:{ind}", {"tickers": [], "kind": "gics", "words": list((config.GROUP_WORDS or {}).get(ind) or []), "label": ind})["tickers"].append(t)   # 22.12.2026 (Д1): и речникът
     return out
 
 
@@ -91,7 +91,8 @@ def headlines(h: dict, items: list | None, names: dict | None = None, words: lis
             continue
         if hit or (wrx and wrx.search(title)):
             seen.add(k)
-            out.append({"title": title, "source": r.get("source"), "published": r.get("published"), "tickers": hit})
+            out.append({"title": title, "source": r.get("source"), "published": r.get("published"), "tickers": hit,
+                        "by": "names" if hit else "theme"})                                   # 22.12.2026 (Д1): „по темата“ — съвпадение по речника, не причина
     out.sort(key=lambda r: (len(r["tickers"]), r.get("published") or ""), reverse=True)            # първо с имената от движението, после най-новите
     return out[:max_n or config.GROUP_MOVE_HEADLINES]
 

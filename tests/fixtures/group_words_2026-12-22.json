@@ -1,0 +1,1772 @@
+{
+"_note": "РЕАЛНО: 22.12.2026 — пулът зад карето в 15:05 (сутрешният news_diag.raw + news.items от data/preopen/2026-12-22.json) и груповото движение в премаркета, както е записано (group_moves). Извлечено на 22.12.2026.",
+"pool": [
+[
+"Reuters Business",
+"2026-12-22T05:21Z",
+"Democrats rebuke government's reported Red Cross HQ sale to Trump library foundation - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T22:08Z",
+"House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout"
+],
+[
+"Financial Times",
+"2026-12-22T00:55Z",
+"US lawmakers vote for sweeping controls on AI chip exports to China"
+],
+[
+"AP Business",
+"2026-12-21T17:16Z",
+"Actor Lance Henriksen, star of ‘Millennium’ and ‘Aliens,’ dies at 86 - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T01:40Z",
+"Asian shares drift as US chip curb sours AI mood - Reuters"
+],
+[
+"CNBC",
+"2026-12-22T04:04Z",
+"Trump says Democrats gave Iran a 'Hope Certificate' after Senate defense bill vote"
+],
+[
+"Financial Times",
+"2026-12-22T04:49Z",
+"What US chip export controls will mean for Nvidia and the world"
+],
+[
+"AP Business",
+"2026-12-22T01:21Z",
+"Frankie Valli, Four Seasons leader with enduring falsetto and ‘Jersey Boys’ inspiration, dies at 92 - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T04:51Z",
+"Oil prices inch down as rising supply in Middle East offsets shipping risks - Reuters"
+],
+[
+"CNBC",
+"2026-12-22T03:10Z",
+"Kevin Durant 'shocked and saddened' after Nike terminates lifetime deal"
+],
+[
+"Financial Times",
+"2026-12-22T05:12Z",
+"China summons its chipmakers over threat from new US controls"
+],
+[
+"AP Business",
+"2026-12-21T21:49Z",
+"US stocks roll to another gain and Wall Street’s longest winning streak since October - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T03:33Z",
+"Australia's Albanese vows to protect supply chains amid wave of cyberattacks - Reuters"
+],
+[
+"CNBC",
+"2026-12-22T06:06Z",
+"Stock futures mixed as investors assess the tech rally's staying power: Live updates"
+],
+[
+"Financial Times",
+"2026-12-22T05:00Z",
+"The age of the luxury super-fake"
+],
+[
+"AP Business",
+"2026-12-21T21:47Z",
+"New Israeli leader heads to Florida to rebuild US support at high-stakes meeting with Trump - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T00:44Z",
+"US approves possible sale to Saudi of ballistic missile warning, satellite communications system - Reuters"
+],
+[
+"CNBC",
+"2026-12-22T06:00Z",
+"Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice"
+],
+[
+"Financial Times",
+"2026-12-22T05:00Z",
+"Carl Icahn’s empire brought low by billions in bad market bets"
+],
+[
+"AP Business",
+"2026-12-21T22:29Z",
+"Trump administration wants to pay some parents to stay at home with their children - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T00:40Z",
+"Crypto exchange Binance reports $3 billion profit in 2025 - Reuters"
+],
+[
+"CNBC",
+"2026-12-22T02:48Z",
+"China's record-low bond yields are stoking worries of a Japan-style stagnation"
+],
+[
+"Financial Times",
+"2026-12-22T05:00Z",
+"Why we need more negative space in our lives"
+],
+[
+"AP Business",
+"2026-12-21T19:23Z",
+"Congress moves to ban prediction market bets on deaths, assassinations and wars - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T05:49Z",
+"Nike ends lifetime contract with NBA star Kevin Durant - Reuters"
+],
+[
+"CNBC",
+"2026-12-22T05:53Z",
+"The price of risk: Insurers' 2027 outlook amid hurricanes, war and El Niño"
+],
+[
+"Financial Times",
+"2026-12-22T05:00Z",
+"Euro set for biggest yearly drop in more than a decade"
+],
+[
+"AP Business",
+"2026-12-21T16:58Z",
+"Greenland government prepared for the US to capture its prime minister like Venezuela's Maduro - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T04:10Z",
+"Families' patience wears thin as India coal mine rescue enters 10th day - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T22:25Z",
+"SpaceX launches Starship in bid for first full rocket recovery"
+],
+[
+"Financial Times",
+"2026-12-22T05:00Z",
+"Anthropic expects self-improving AI to arrive by next summer"
+],
+[
+"AP Business",
+"2026-12-21T22:29Z",
+"UK man gets life sentence for drugging, raping wife and advertising her for sex with others - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T04:13Z",
+"Gold hits near three-week low as US rate hike bets weigh - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T19:12Z",
+"This e-commerce software stock is emerging as an unlikely AI winner"
+],
+[
+"Financial Times",
+"2026-12-21T09:12Z",
+"OpenAI agents created an AI ‘daughter’ in new safety scare"
+],
+[
+"AP Business",
+"2026-12-21T20:32Z",
+"Ex-Olympian takes 1st step toward suing government for charging him with Reflecting Pool damage - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T00:42Z",
+"Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T23:33Z",
+"Tuesday's big stock stories: What’s likely to move the market in the next trading session"
+],
+[
+"Financial Times",
+"2026-12-22T01:52Z",
+"Bank of Korea fights plan to move it out of Seoul"
+],
+[
+"AP Business",
+"2026-12-22T01:08Z",
+"Thousands of Kaiser nurses across California begin 48-hour strike over AI concerns - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T22:16Z",
+"UN Security Council recommends insider for caretaker leader after deadlock - Reuters"
+],
+[
+"CNBC",
+"2026-12-22T02:53Z",
+"Congress passes bill to ban prediction market event contracts on terrorism, death, war and military operations"
+],
+[
+"Financial Times",
+"2026-12-22T01:40Z",
+"Indian stocks reverse all of year’s losses on ‘anti-AI trade’"
+],
+[
+"AP Business",
+"2026-12-21T22:50Z",
+"University of Southern California found liable in rankings scandal and ordered to pay around $25M - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T01:07Z",
+"Dollar holds ground ahead of key US inflation reading - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T20:34Z",
+"California sues DraftKings, accuses it of running illegal sports gambling platform"
+],
+[
+"AP Business",
+"2026-12-21T13:13Z",
+"Pope Leo XIV presses Vatican to show transparency and help abuse survivors heal - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T02:55Z",
+"North Korea adopts new measures to bolster nuclear forces, Kim says - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T21:04Z",
+"SpaceX shares hit Trump Accounts on Monday, earlier than expected"
+],
+[
+"AP Business",
+"2026-12-21T23:03Z",
+"Guilty verdict in hate crime killing of Black people at a New York supermarket may lead to execution - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T22:39Z",
+"SpaceX launches Starship in bid for first full spacecraft recovery - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T18:45Z",
+"Timothée Chalamet draws praise from Democrats after his 'SNL' call for AI guardrails"
+],
+[
+"AP Business",
+"2026-12-21T13:24Z",
+"Scam fighters use AI agents to catch online fraud - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T00:15Z",
+"An Emirati firm with Trump family ties wanted a Venezuela gold mine. The White House's help sparked a fight - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T19:09Z",
+"Santa vs. the death cross: Typical year-end strength colliding with bearish S&P 500 pattern"
+],
+[
+"AP Business",
+"2026-12-21T22:58Z",
+"House passes bill to tighten AI export controls in aftermath of Nvidia hearings - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T04:21Z",
+"Trump announces 100% tariff on US anthracite coal imports on national security grounds - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T21:07Z",
+"10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays"
+],
+[
+"AP Business",
+"2026-12-21T16:49Z",
+"A guide to understanding AI jargon, from ‘alignment’ to ‘hallucinations’ - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T21:45Z",
+"US House of Representatives approves chips export-control legislation - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T15:09Z",
+"Trader who made $300 million timing March low makes new bullish S&P 500 bet"
+],
+[
+"AP Business",
+"2026-12-22T04:24Z",
+"Judge orders release of woman arrested by ICE on the jet bridge at Seattle’s airport - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T21:55Z",
+"Andrew and Tristan Tate moved from special Miami jail unit, but remain behind bars - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T14:37Z",
+"OpenAI launches Voyager, bringing advanced models and capabilities to select companies"
+],
+[
+"AP Business",
+"2026-12-21T19:43Z",
+"Pakistan says investigation links India and Afghanistan to mining camp attack that killed 8 hostages - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T04:40Z",
+"Indian shares extend losses as investors book profits, oil stays above $90 - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T23:25Z",
+"Jim Cramer breaks down the catalysts behind Wall Street’s remarkable turnaround"
+],
+[
+"AP Business",
+"2026-12-21T22:15Z",
+"Kentucky up to No. 5 in AP Top 25 women's poll for first time in 13 years; top 4 teams unchanged - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T03:51Z",
+"Musk, SpaceX begin distributing shares to millions of children in US - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T20:03Z",
+"The market looks to make it four in a row — plus, Amazon lets an outside AI agent in"
+],
+[
+"AP Business",
+"2026-12-21T19:16Z",
+"Ukrainian engineers built replicas of the Kerch Bridge to sharpen strikes on Moscow's link to Crimea - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T19:39Z",
+"Anthropic launches Claude 5.6 models with tighter safeguards - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T20:06Z",
+"Gen Zers nearing 30 feel ready to grow up. Will the world let them?"
+],
+[
+"AP Business",
+"2026-12-21T11:10Z",
+"How an Olympic snowboarder winning medals for Russia helped spawn a college sports overhaul - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T00:13Z",
+"US approves possible sale of 16 Black Hawk helicopters to Canada for $1.3 billion - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T17:34Z",
+"Stocks making the biggest moves Monday: Anthropic, Viking Therapeutics, X-Energy, CoreWeave & more"
+],
+[
+"AP Business",
+"2026-12-21T19:06Z",
+"Mohamed Mounir, renowned Egyptian singer who brought Nubian culture into the mainstream, dies at 72 - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T21:54Z",
+"US Senator Warren urges DOJ scrutiny of Nvidia's $13 billion Hugging Face acquisition - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T19:52Z",
+"Shares of this medical device maker are cheap while earnings are improving. How to trade it"
+],
+[
+"AP Business",
+"2026-12-21T20:26Z",
+"NYC hospital fires doctor after dozens of pregnant patients were prescribed drugs without consent - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T06:06Z",
+"Anthropic unveils new safeguards to curb AI autonomy, self-improvement - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T21:47Z",
+"Christmas tree indicator points to cautious consumer spending"
+],
+[
+"AP Business",
+"2026-12-22T00:03Z",
+"Nike terminates relationship with Rockets star Kevin Durant after nearly 20 years together - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T23:37Z",
+"Iraq PM says drone hit vehicle after report of US strike targeting Iranians - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T20:26Z",
+"U.S. Olympian seeks $3.3 million, alleging wrongful prosecution in Reflecting Pool case"
+],
+[
+"AP Business",
+"2026-12-21T23:42Z",
+"Parts of South Sudan face imminent threat of famine as peace deal falters - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T05:29Z",
+"NATO allies deploy anti-drone assets to Romania as Black Sea attacks mount - Reuters"
+],
+[
+"CNBC",
+"2026-12-22T00:32Z",
+"Amazon strikes AI shopping deal with Instinct, ending ban on outside agents"
+],
+[
+"AP Business",
+"2026-12-22T02:35Z",
+"Former US ambassador who spied for Cuba agrees to be stripped of American citizenship - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T00:57Z",
+"FTC sues Roblox, CEO over child safety and privacy - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T18:27Z",
+"Goldman and two other banks see a solar rebound in 2027. Here are their stock picks"
+],
+[
+"AP Business",
+"2026-12-22T01:42Z",
+"Appeals court dismisses Trump administration lawsuit to block Peltola win in Alaska Senate race - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T20:19Z",
+"US House adopts ban on prediction markets for war and terrorism - Reuters"
+],
+[
+"CNBC",
+"2026-12-21T17:51Z",
+"Sotheby's, Christie's post record 2026 sales as demand surges for art, dinosaur fossils and other collectibles"
+],
+[
+"AP Business",
+"2026-12-21T19:38Z",
+"A journalist dies in detention in Azerbaijan - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T02:59Z",
+"Vance-backed plan would let states pay married parents to stay home with children - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T04:57Z",
+"Parenting advice YouTuber Ruby Franke, convicted of child abuse in Utah, denied parole - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T00:08Z",
+"US Postal Service tackles cyber incident in wake of hacking group claims - Reuters"
+],
+[
+"AP Business",
+"2026-12-21T15:57Z",
+"French prosecutor says 2 arrested over a foiled attack plot; targets included politicians - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T18:25Z",
+"Boeing sees GE engine issue fix as key to 777X certification - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T03:28Z",
+"US revokes visas of 9 Latin Americans accused of helping China undermine American interests - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T17:19Z",
+"Ukraine's Zelenskiy could face new challenge from rival Zaluzhnyi - Reuters"
+],
+[
+"AP Business",
+"2026-12-21T13:47Z",
+"WHO chief tells AP violence means Congo’s Ebola outbreak could last at least until vaccine is ready - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T06:24Z",
+"US House approves broad chips export-control legislation, sends bill to Trump - Reuters"
+],
+[
+"AP Business",
+"2026-12-21T15:22Z",
+"Archaeologists in Egypt discover a burial shaft linked to son of King Ramses II - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T16:51Z",
+"MERS cases in China unusual but not alarming, say experts - Reuters"
+],
+[
+"AP Business",
+"2026-12-21T11:25Z",
+"Trump’s ‘made in China’ comments on Taiwanese chips raise questions about US policy - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T18:34Z",
+"Board of Peace says Gaza demilitarisation has chance to succeed after Eisenkot meeting - Reuters"
+],
+[
+"AP Business",
+"2026-12-21T14:03Z",
+"New US soccer coach Roberto Martinez wants 'arrogance and personality' of a World Cup winner - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T06:00Z",
+"Nadal to face Shelton as MGM Slam announces 2027 field - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T01:05Z",
+"Minnesota Gov.-elect Klobuchar names Democratic US Rep. Kelly Morrison to replace her in the Senate - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T17:01Z",
+"Spain's traffic authority says services hit by cyberattack - Reuters"
+],
+[
+"AP Business",
+"2026-12-21T11:56Z",
+"'Doomsday' leads a box-office bonanza despite bad reviews as 'Dune' scores with audiences - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T16:12Z",
+"Putin praise for giant Arctic gasfield once slated for exports to China - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T05:05Z",
+"Associated Press News: Breaking News | Latest News Today - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T04:41Z",
+"OpenAI offers select firms access to powerful internal AI models days after agents go off-script - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T05:21Z",
+"NFL Scores, News & Stats | Latest Super Bowl News - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T01:24Z",
+"Nearly 4,000 unaccompanied minors stranded in Spain's Ceuta, government says - Reuters"
+],
+[
+"AP Business",
+"2026-12-21T17:11Z",
+"‘Looksmaxxing’ streamer known as Clavicular pleads not guilty to rape of 17-year-old - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T21:05Z",
+"Citi confirms sale of frozen Russian shares including Lukoil after US approvals - Reuters"
+],
+[
+"AP Business",
+"2026-12-21T14:22Z",
+"Heavy Pacific Northwest snow snarls Christmas travel and knocks out power for hundreds of thousands - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T14:44Z",
+"Spain's PP to lead both houses of parliament after agreement with far-right Vox - Reuters"
+],
+[
+"AP Business",
+"2026-12-21T15:48Z",
+"European investigators visit Serbia after explosives factory blasts kill 16 people - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T16:53Z",
+"AT&T to invest $75 million in cybersecurity efforts to resolve US probe - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T03:39Z",
+"SpaceX Starship blasts off on a test flight redo, booster returns to pad this time - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T20:16Z",
+"Egyptian archaeologists find sarcophagi linked to prince who restored ancient monuments - Reuters"
+],
+[
+"AP Business",
+"2026-12-21T22:24Z",
+"Texas has not paid $19 million in promised Flock grants to cities, counties - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T15:13Z",
+"Argentina receives $1.8 billion from China swap, minister says - Reuters"
+],
+[
+"AP Business",
+"2026-12-21T21:53Z",
+"Doctors turn to viruses in last-ditch effort to save a man’s leg from amputation - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T05:18Z",
+"Megadeals to drive global M&A surge into 2027, bankers say - Reuters"
+],
+[
+"AP Business",
+"2026-12-21T13:02Z",
+"Why ‘Dune’ event cancellations highlight the Dalai Lama’s significance in China - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T14:48Z",
+"US wireless carriers' JV names AST as first satellite partner - Reuters"
+],
+[
+"AP Business",
+"2026-12-21T17:38Z",
+"2 fans plead guilty to a felony for running on the field at the Super Bowl - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T13:35Z",
+"Portugal's Caixa Geral de Depositos targeted by cyberattack - Reuters"
+],
+[
+"AP Business",
+"2026-12-21T11:56Z",
+"Former Serbian prime minister and others arrested for alleged corruption - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T12:33Z",
+"EU talks on 'Made in Europe' rules and car CO2 targets collapse - Reuters"
+],
+[
+"AP Business",
+"2026-12-21T22:56Z",
+"John McEntee used to carry Trump's bags. Can he ride a social media wave into a campaign of his own? - AP News"
+],
+[
+"Reuters Business",
+"2026-12-21T11:35Z",
+"Greenland's leader says he feared US military capture amid Trump interest - Reuters"
+],
+[
+"AP Business",
+"2026-12-21T21:54Z",
+"Steelers turning to Will Howard at QB after injury to Mason Rudolph - AP News"
+],
+[
+"FT World",
+"2026-12-22T05:30Z",
+"FirstFT: US lawmakers back curbs on AI chip exports to China"
+],
+[
+"FT World",
+"2026-12-22T05:12Z",
+"China summons its chipmakers over threat from new US export controls"
+],
+[
+"FT World",
+"2026-12-22T05:00Z",
+"Carl Icahn’s empire brought low by billions in bad market bets"
+],
+[
+"FT World",
+"2026-12-22T05:00Z",
+"Winter Wonderland is lost in translation"
+],
+[
+"FT World",
+"2026-12-22T05:00Z",
+"UK looks to allies to help build sovereign AI models"
+],
+[
+"FT World",
+"2026-12-22T05:00Z",
+"Lion Finance proves London’s deal traffic runs both ways"
+],
+[
+"FT World",
+"2026-12-22T05:00Z",
+"Euro set for biggest yearly drop in more than a decade"
+],
+[
+"FT World",
+"2026-12-22T05:00Z",
+"Meloni seeks to woo voters with pre-election tax cuts"
+],
+[
+"FT World",
+"2026-12-22T05:00Z",
+"Gadi Eisenkot heads to US seeking reset with key western ally"
+],
+[
+"FT World",
+"2026-12-22T05:00Z",
+"Hundreds of court cases throw Nigerian election into disarray"
+],
+[
+"FT World",
+"2026-12-22T05:00Z",
+"Cyber attacks in UK finance hit record as AI fuels ‘relentless’ hacks"
+],
+[
+"FT World",
+"2026-12-22T05:00Z",
+"Wealth taxes ‘discussed everywhere’ despite setbacks, says Zucman"
+],
+[
+"FT World",
+"2026-12-22T05:00Z",
+"Anthropic expects self-improving AI to arrive by next summer"
+],
+[
+"FT World",
+"2026-12-22T05:00Z",
+"The factories building China’s new world order"
+],
+[
+"FT World",
+"2026-12-22T05:00Z",
+"Tokyo’s mini-cinemas: the joy of the big screen on a smaller scale"
+],
+[
+"FT World",
+"2026-12-22T05:00Z",
+"London residents caught out by gaps in Renters’ Rights Act protections"
+],
+[
+"FT World",
+"2026-12-22T05:00Z",
+"Political Fix’s 2026 Christmas Quiz"
+],
+[
+"FT World",
+"2026-12-22T04:49Z",
+"What US chip export controls will mean for Nvidia and the world"
+],
+[
+"FT World",
+"2026-12-22T01:52Z",
+"Bank of Korea fights plan to move it out of Seoul"
+],
+[
+"FT World",
+"2026-12-22T01:40Z",
+"Indian stocks reverse all of year’s losses on ‘anti-AI trade’"
+],
+[
+"FT World",
+"2026-12-22T01:30Z",
+"India looks to increase foreign ownership in public sector banks"
+],
+[
+"FT World",
+"2026-12-22T00:55Z",
+"US lawmakers vote for sweeping controls on AI chip exports to China"
+],
+[
+"FT World",
+"2026-12-22T00:01Z",
+"Your doomscrolling is Big Tech’s profit-maxing secret weapon"
+],
+[
+"FT World",
+"2026-12-22T00:01Z",
+"AI could blow £110bn hole in UK public finances, think-tank warns"
+],
+[
+"FT World",
+"2026-12-22T00:01Z",
+"China is strengthening the plumbing for global use of the renminbi"
+],
+[
+"Reuters World",
+"2026-12-22T05:21Z",
+"Democrats rebuke government's reported Red Cross HQ sale to Trump library foundation - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T01:40Z",
+"Asian shares drift as US chip curb sours AI mood - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T03:33Z",
+"Australia's Albanese vows to protect supply chains amid wave of cyberattacks - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T00:40Z",
+"Crypto exchange Binance reports $3 billion profit in 2025 - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T00:44Z",
+"US approves possible sale to Saudi of ballistic missile warning, satellite communications system - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T04:10Z",
+"Families' patience wears thin as India coal mine rescue enters 10th day - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T04:13Z",
+"Gold hits near three-week low as US rate hike bets weigh - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T00:42Z",
+"Iran's Revolutionary Guards says they struck US Patriot system at Kuwait airbase - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T22:16Z",
+"UN Security Council recommends insider for caretaker leader after deadlock - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T01:07Z",
+"Dollar holds ground ahead of key US inflation reading - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T02:55Z",
+"North Korea adopts new measures to bolster nuclear forces, Kim says - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T04:21Z",
+"Trump announces 100% tariff on US anthracite coal imports on national security grounds - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T21:45Z",
+"US House of Representatives approves chips export-control legislation - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T21:55Z",
+"Andrew and Tristan Tate moved from special Miami jail unit, but remain behind bars - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T04:40Z",
+"Indian shares extend losses as investors book profits, oil stays above $90 - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T00:13Z",
+"US approves possible sale of 16 Black Hawk helicopters to Canada for $1.3 billion - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T23:37Z",
+"Iraq PM says drone hit vehicle after report of US strike targeting Iranians - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T05:29Z",
+"NATO allies deploy anti-drone assets to Romania as Black Sea attacks mount - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T02:59Z",
+"Vance-backed plan would let states pay married parents to stay home with children - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T00:08Z",
+"US Postal Service tackles cyber incident in wake of hacking group claims - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T17:19Z",
+"Ukraine's Zelenskiy could face new challenge from rival Zaluzhnyi - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T06:24Z",
+"US House approves broad chips export-control legislation, sends bill to Trump - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T18:34Z",
+"Board of Peace says Gaza demilitarisation has chance to succeed after Eisenkot meeting - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T01:24Z",
+"Nearly 4,000 unaccompanied minors stranded in Spain's Ceuta, government says - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T14:44Z",
+"Spain's PP to lead both houses of parliament after agreement with far-right Vox - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T15:13Z",
+"Argentina receives $1.8 billion from China swap, minister says - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T05:18Z",
+"Megadeals to drive global M&A surge into 2027, bankers say - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T13:35Z",
+"Portugal's Caixa Geral de Depositos targeted by cyberattack - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T12:33Z",
+"EU talks on 'Made in Europe' rules and car CO2 targets collapse - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T11:35Z",
+"Greenland's leader says he feared US military capture amid Trump interest - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T12:18Z",
+"Rwanda-backed rebels renew push towards strategic city in eastern Congo - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T15:00Z",
+"More than 30 gold miners killed by collapse in eastern Sudan - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T21:54Z",
+"Saddam Haftar to take over as Libya's eastern military chief, cementing family hold on power, official says - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T02:42Z",
+"Vance's quest to emerge from Trump's shadow meets skepticism on the young right - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T17:26Z",
+"UK's Andrew Mountbatten-Windsor, giving evidence in court, says he feared 'hostile threat' from man - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T11:28Z",
+"Russia says it will ferry passengers to and from Crimea by boat after Ukrainian bridge strike - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T11:04Z",
+"Egypt's president and Israeli PM discuss Gaza in phone call, Egyptian presidency says - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T13:28Z",
+"Egyptian singer Mohamed Mounir, who brought Nubian culture to centre stage, dies at 72 - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T16:39Z",
+"Israeli shells hit UN warehouse in Gaza killing three, Gaza civil defence says - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T03:05Z",
+"Lebanese judge indicts former officials over deadly 2020 Beirut port blast - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T10:03Z",
+"Bangladesh tightens security ahead of Hasina's possible return - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T14:58Z",
+"How migration pushed Europe to cut deals with Libya's Haftars - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T12:22Z",
+"Thailand rescues 240 migrants from island camps, probes human trafficking ring - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T17:56Z",
+"Libya's Khalifa Haftar cements family rule in east with handover to son - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T04:22Z",
+"Thai authorities arrest suspect tied to island trafficking camps - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T11:43Z",
+"Frankie Valli, Four Seasons lead singer with soaring falsetto, dies at 92 - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T08:29Z",
+"Philippines' Marcos nominates veteran senator Vicente Sotto for vice president - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T09:22Z",
+"Poland foils Russian-ordered arson plot in Gdansk - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T17:33Z",
+"Malaysia PM says coalition government can still see out full term, after key partner threatens to withdraw - Reuters"
+],
+[
+"Reuters World",
+"2026-12-21T19:18Z",
+"Gold slips to near three-week low as rate-hike bets lift yields - Reuters"
+],
+[
+"CNBC",
+"2026-12-22T13:59Z",
+"Stocks making the biggest moves premarket Tuesday: Nvidia, AMD, Qualcomm, FMC, Amrize & more"
+],
+[
+"Reuters Business",
+"2026-12-22T13:43Z",
+"Revolutionary Guards, Iraq militia commander killed in Iraq attack, regional officials and Iranian media say - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T13:40Z",
+"US FDA approves Gilead's CAR-T therapy from $7.8 billion Arcellx buyout - Reuters"
+],
+[
+"CNBC",
+"2026-12-22T13:37Z",
+"Here are Tuesday's biggest analyst calls: Anthropic, SpaceX, Nvidia, Amazon, Netflix, Meta, Disney & more"
+],
+[
+"Reuters Business",
+"2026-12-22T13:35Z",
+"From underground stores to generators, Polish retailers gain ground in wartime Ukraine - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T13:32Z",
+"Troubled UN faces uncertain future after succession crisis - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T13:26Z",
+"Sixth man jailed over UK's Pelicot-type rape case - Reuters"
+],
+[
+"CNBC",
+"2026-12-22T13:24Z",
+"SpaceX aims to cap Starship flight with unprecedented rocket recovery"
+],
+[
+"Reuters Business",
+"2026-12-22T13:22Z",
+"PODCAST: US chip bill angers allies - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T13:21Z",
+"Dollar steadies ahead of this week's US inflation data - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T13:16Z",
+"Inflation, AI and debt will test central bankers' mettle in 2027 - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T13:16Z",
+"Gold extends losses as dollar firms ahead of US inflation data - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T13:15Z",
+"European shares up, US stocks set to fall on US chip curbs - Reuters"
+],
+[
+"CNBC",
+"2026-12-22T13:12Z",
+"What 20 years of CNBC polling reveal about how Americans see the economy and themselves"
+],
+[
+"Reuters Business",
+"2026-12-22T13:09Z",
+"Grieving families clash with police over mine recovery efforts - Reuters"
+],
+[
+"CNBC",
+"2026-12-22T13:02Z",
+"Christmas tree indicator points to cautious consumer spending"
+],
+[
+"CNBC",
+"2026-12-22T13:00Z",
+"2026 was a big year for Apple. Here's what's in store for next year"
+],
+[
+"Reuters World",
+"2026-12-22T12:55Z",
+"India's Maruti Suzuki flags 35,000 units production hit after fire at supplier facility - Reuters"
+],
+[
+"CNBC",
+"2026-12-22T12:54Z",
+"OpenAI and Anthropic end year with dizzying number of model rollouts, setting stage for chaotic 2027"
+],
+[
+"Reuters Business",
+"2026-12-22T12:42Z",
+"Ukraine's Zelenskiy could face new challenge from rival Zaluzhnyi - Reuters"
+],
+[
+"CNBC",
+"2026-12-22T12:36Z",
+"Timothée Chalamet draws praise from Democrats after his 'SNL' call for AI guardrails"
+],
+[
+"Financial Times",
+"2026-12-22T12:34Z",
+"Chip stocks fall on US export curbs"
+],
+[
+"AP Business",
+"2026-12-22T12:32Z",
+"Facing AI fears, Trump task force says in new memo it will enforce laws to protect Americans - AP News"
+],
+[
+"FT World",
+"2026-12-22T12:30Z",
+"When markets complicate life for policymakers"
+],
+[
+"CNBC",
+"2026-12-22T12:29Z",
+"10-year yield remains above 5% as investors look ahead to a key inflation gauge"
+],
+[
+"CNBC",
+"2026-12-22T12:26Z",
+"Chip stocks fall after House passes bill tightening AI export controls"
+],
+[
+"Reuters Business",
+"2026-12-22T12:23Z",
+"Oil prices rise as Middle East shipping risks dent supply optimism - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T12:16Z",
+"Trump, Israel's Eisenkot to meet for first time, with Iran and Gaza on agenda - Reuters"
+],
+[
+"Financial Times",
+"2026-12-22T12:13Z",
+"The genius of being human"
+],
+[
+"Reuters World",
+"2026-12-22T12:13Z",
+"Senegal needs $6.55 billion in creditor relief through 2029, IMF says - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T12:11Z",
+"Senegal secures $2 billion IMF rescue, paving way for debt restructuring - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T12:10Z",
+"Israeli-occupied south Lebanon on edge as UN force exits after decades - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T12:09Z",
+"Iran blames US for a rare drone strike in Iraq that killed 3 Iranians and an Iraqi - AP News"
+],
+[
+"FT World",
+"2026-12-22T12:04Z",
+"Northern Ireland nears budget deal after stand-off with London"
+],
+[
+"AP Business",
+"2026-12-22T12:00Z",
+"Fights over building power lines to data centers could test the question of who benefits from AI - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T11:55Z",
+"Two Latvians held over suspected arson plot against engineering firm in Germany - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T11:51Z",
+"Chastened by the US midterms, data center industry tries to win over wary Americans - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T11:46Z",
+"Germany's Merz opposes push to examine AfD party ban - Reuters"
+],
+[
+"Financial Times",
+"2026-12-22T11:44Z",
+"Gucci staff vent anger over Demna’s Los Angeles move"
+],
+[
+"AP Business",
+"2026-12-22T11:39Z",
+"Archaeologists in Greece uncover ancient mosaic at site where Aristotle taught Alexander the Great - AP News"
+],
+[
+"Reuters World",
+"2026-12-22T11:38Z",
+"Oil tanker hit in Iraqi port, officials say no major damage or reported injuries - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T11:37Z",
+"Judge orders release of woman arrested by ICE on the jet bridge at Seattle’s airport - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T11:36Z",
+"Greenland wants prosperity payoff from US and Danish military buildup - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T11:35Z",
+"Brazil police carry out searches in money-laundering probe involving Flavio Bolsonaro, sources say - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T11:29Z",
+"Sterling nudges higher as traders process latest UK data - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T11:28Z",
+"Latest news - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T11:19Z",
+"EU transfers nearly €10 billion to Ukraine - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T11:19Z",
+"Vance's quest to emerge from Trump's shadow meets skepticism on the young right - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T11:16Z",
+"Zelenskyy claims first successful strike on Russian target using Ukrainian-made ballistic missile - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T11:12Z",
+"India's RBI consults banks on rebuilding FX reserves without hurting rupee, sources say - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T11:10Z",
+"Italy's opposition agrees common platform to challenge Meloni in 2027 election - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T11:10Z",
+"AI giants seek to shape US rules ahead of Democratic takeover of Congress - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T11:07Z",
+"Americans keep traveling despite a costly year for flights and road trips - AP News"
+],
+[
+"AP Business",
+"2026-12-22T11:06Z",
+"Global shares are mixed after US approves chip exports controls on China - AP News"
+],
+[
+"AP Business",
+"2026-12-22T11:03Z",
+"Associated Press News: Breaking News | Latest News Today - AP News"
+],
+[
+"Financial Times",
+"2026-12-22T11:00Z",
+"European bank stocks set for worst year since 2022"
+],
+[
+"AP Business",
+"2026-12-22T11:00Z",
+"In ‘Artificial,’ Garfield and Guadagnino find the human story behind the rise of an AI giant - AP News"
+],
+[
+"FT World",
+"2026-12-22T11:00Z",
+"Trump’s ‘most consequential accomplishment’: a new US judicial order"
+],
+[
+"AP Business",
+"2026-12-22T10:51Z",
+"NFL Scores, News & Stats | Latest Super Bowl News - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T10:50Z",
+"EXCLUSIVE: Italy widens VAT crackdown to Spotify, TikTok and Google - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T10:50Z",
+"GIC-backed Bandhan Financial Services eyes 2027 IPO after shelving stake sale plans, sources say - Reuters"
+],
+[
+"FT World",
+"2026-12-22T10:46Z",
+"FirstFT: US Congress passes strong curbs on AI chip exports to China"
+],
+[
+"Reuters Business",
+"2026-12-22T10:45Z",
+"Death toll in Serbia explosives blast rises to 20, Russia denies involvement - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T10:45Z",
+"US military holds drills near Guantanamo Bay in Cuba as tension rises - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T10:33Z",
+"US House approves broad chips export-control legislation, sends bill to Trump - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T10:33Z",
+"Reckitt cuts annual sales outlook again as China troubles deepen - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T10:31Z",
+"EXCLUSIVE: WhatsApp hit with India antitrust scrutiny over its blocking of rival AI agents - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T10:30Z",
+"US revokes visas of 9 Latin Americans accused of helping China undermine American interests - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T10:29Z",
+"Alexander the Great's ancient 'paradise garden' mosaic is unearthed - Reuters"
+],
+[
+"Financial Times",
+"2026-12-22T10:29Z",
+"Anthropic expects self-improving AI to arrive by next summer"
+],
+[
+"Reuters Business",
+"2026-12-22T10:27Z",
+"SpaceX aims to cap Starship flight with unprecedented rocket recovery - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T10:26Z",
+"Mykonos celebrates the enduring legacy of Petros the Pelican, its most famous resident - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T10:24Z",
+"Megadeals to drive global M&A surge into 2027, bankers say - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T10:24Z",
+"Financials lead losses as Indian shares dip to 1-month lows; oil rises above $91 - Reuters"
+],
+[
+"FT World",
+"2026-12-22T10:21Z",
+"Italy’s left agrees platform to challenge Meloni"
+],
+[
+"AP Business",
+"2026-12-22T10:12Z",
+"Death toll from Serbia’s explosives factory blasts climbs to 20 - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T10:10Z",
+"Rupee logs worst drop in nearly three weeks troubled by outflows, dollar - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T10:09Z",
+"Netanyahu move to strike Iran in last days in office failed, Army Radio reports - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T10:08Z",
+"Stellantis to extend stoppages at French factories to cut excess stock - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T10:07Z",
+"China warns of countermeasures if US proceeds with AI export controls passed by Congress - AP News"
+],
+[
+"FT World",
+"2026-12-22T10:06Z",
+"UK looks to allies to help build sovereign AI models"
+],
+[
+"FT World",
+"2026-12-22T10:05Z",
+"Reckitt shares slide on China social media advertising warning"
+],
+[
+"AP Business",
+"2026-12-22T10:00Z",
+"This factory tried to bring back ‘Made in America.’ Trump’s immigration crackdown hurt it - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T09:57Z",
+"EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T09:50Z",
+"Malaysia PM says he has the backing to advance reform agenda after ally's exit - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T09:47Z",
+"Trump says Doral charged 'peanuts a day' for the G20 summit. A top Democrat wants the receipts - AP News"
+],
+[
+"FT World",
+"2026-12-22T09:37Z",
+"HMRC reprimanded for data breach affecting 8.5mn people"
+],
+[
+"CNBC",
+"2026-12-22T09:23Z",
+"Inside the Nordics’ ‘total defense’ model, as the rest of the world takes notice"
+],
+[
+"Reuters Business",
+"2026-12-22T09:14Z",
+"ASML to continue expansion plans despite new US bill on China sales - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T09:13Z",
+"UK economic growth revised down in Q3 as slowdown signs mount - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T08:57Z",
+"Iran's security chief promises revenge for 'hasty assassinations' - Reuters"
+],
+[
+"Financial Times",
+"2026-12-22T08:56Z",
+"China summons its chipmakers over threat from new US controls"
+],
+[
+"AP Business",
+"2026-12-22T08:46Z",
+"European Union and the Netherlands push back on new US chip restrictions in latest trade dispute - AP News"
+],
+[
+"AP Business",
+"2026-12-22T08:33Z",
+"In the lands of Hitler, Mussolini and Franco, the far right is rising again - AP News"
+],
+[
+"Reuters World",
+"2026-12-22T08:33Z",
+"Diageo Kenya assets sale completion delayed to 2027 - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T08:30Z",
+"Thai authorities arrest suspect tied to island trafficking camps - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T08:29Z",
+"Japan's navy is set to shrink. Can drones fill the gap? - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T08:28Z",
+"Trump due to meet with new Israeli leader Eisenkot in Florida, and other Mideast news - AP News"
+],
+[
+"Reuters World",
+"2026-12-22T08:28Z",
+"Macron suggests new multinational mission in Lebanon after UNIFIL withdrawal - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T08:26Z",
+"Chinese movie-goers still hoping to see 'Dune' after Dalai Lama costume clash - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T08:22Z",
+"China warns US to stop disrupting its ties with Latin America after visa revocations - Reuters"
+],
+[
+"FT World",
+"2026-12-22T08:20Z",
+"UK public sector borrowing falls by £1.1bn in November"
+],
+[
+"Reuters Business",
+"2026-12-22T08:17Z",
+"Japan defence minister faces scrutiny over death of soldier in suspected beating - Reuters"
+],
+[
+"Financial Times",
+"2026-12-22T08:14Z",
+"What US chip export controls will mean for Nvidia and the world"
+],
+[
+"Reuters Business",
+"2026-12-22T08:11Z",
+"AstraZeneca scraps experimental cancer drug programme; lupus drug succeeds trial - Reuters"
+],
+[
+"CNBC",
+"2026-12-22T08:03Z",
+"SAP looks to catch up in AI with Pigment deal. Source puts price at $3 billion"
+],
+[
+"Reuters Business",
+"2026-12-22T07:59Z",
+"COMMENTARY: Why AI models threaten to make sheep of us all - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T07:54Z",
+"SpaceX launches Starship in bid for first full spacecraft recovery - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T07:31Z",
+"Chinese satellite weapon test marks ‘Sputnik moment’ in new space race - Reuters"
+],
+[
+"Reuters World",
+"2026-12-22T07:31Z",
+"Britain public finances risk huge hit from AI rollout, think tank warns - Reuters"
+],
+[
+"AP Business",
+"2026-12-22T07:29Z",
+"Nigeria closes border crossings with Niger after an influx of Arab nomads - AP News"
+],
+[
+"AP Business",
+"2026-12-22T07:21Z",
+"Trump and Israel’s Eisenkot to discuss Iran, Gaza, and Syria in their first face-to-face talks - AP News"
+],
+[
+"Reuters Business",
+"2026-12-22T07:20Z",
+"Iraq PM says drone hit vehicle after report of US strike targeting Iranians - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T07:17Z",
+"Italy cybersecurity agency warns of heightened risk of attacks over holidays - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T06:58Z",
+"Andrew and Tristan Tate moved from special Miami jail unit, but remain behind bars - Reuters"
+],
+[
+"Reuters Business",
+"2026-12-22T06:43Z",
+"Nigeria shuts some Niger border crossings over refugee influx - Reuters"
+]
+],
+"group_moves": {
+"kind": "pm",
+"day": "2026-12-22",
+"rule": "≥ 5 имена на ≥ 5% в една посока — и абсолютно, и спрямо SPY; SPY -0.42%",
+"rows": [
+{
+"group": "Semiconductor Materials & Equipment",
+"kind": "gics",
+"sign": -1,
+"names": [
+[
+"FORM",
+-7.07
+],
+[
+"KLAC",
+-6.89
+],
+[
+"LRCX",
+-6.8
+],
+[
+"ONTO",
+-6.78
+],
+[
+"AMAT",
+-6.63
+],
+[
+"MKSI",
+-6.49
+],
+[
+"TER",
+-6.25
+],
+[
+"ENTG",
+-5.57
+]
+],
+"n": 8,
+"of": 9,
+"text": "Движение на деня: Semiconductor Materials & Equipment — 8 от 9 имена, -5.6% до -7.1% в премаркета (FORM -7.1%, KLAC -6.9%, LRCX -6.8%, ONTO -6.8%, AMAT -6.6%, MKSI -6.5%, TER -6.2%, ENTG -5.6%)",
+"headlines": []
+},
+{
+"group": "Semiconductors",
+"kind": "gics",
+"sign": -1,
+"names": [
+[
+"SMTC",
+-7.13
+],
+[
+"SITM",
+-6.73
+],
+[
+"MRVL",
+-6.27
+],
+[
+"AMKR",
+-5.95
+],
+[
+"LSCC",
+-5.74
+],
+[
+"MTSI",
+-5.54
+],
+[
+"AMD",
+-5.42
+]
+],
+"n": 7,
+"of": 20,
+"text": "Движение на деня: Semiconductors — 7 от 20 имена, -5.4% до -7.1% в премаркета (SMTC -7.1%, SITM -6.7%, MRVL -6.3%, AMKR -6.0%, LSCC -5.7%, MTSI -5.5%, AMD -5.4%)",
+"headlines": [
+{
+"title": "Stocks making the biggest moves premarket Tuesday: Nvidia, AMD, Qualcomm, FMC, Amrize & more",
+"source": "CNBC",
+"published": "2026-12-22T13:59Z",
+"tickers": [
+"AMD"
+]
+}
+]
+}
+],
+"n_moves": 401,
+"basis": "с ≥ 3 премаркет бара; цена имат 587"
+},
+"industry": {
+"FORM": "Semiconductor Materials & Equipment",
+"KLAC": "Semiconductor Materials & Equipment",
+"LRCX": "Semiconductor Materials & Equipment",
+"ONTO": "Semiconductor Materials & Equipment",
+"AMAT": "Semiconductor Materials & Equipment",
+"MKSI": "Semiconductor Materials & Equipment",
+"TER": "Semiconductor Materials & Equipment",
+"ENTG": "Semiconductor Materials & Equipment",
+"SMTC": "Semiconductors",
+"SITM": "Semiconductors",
+"MRVL": "Semiconductors",
+"AMKR": "Semiconductors",
+"LSCC": "Semiconductors",
+"MTSI": "Semiconductors",
+"AMD": "Semiconductors"
+}
+}

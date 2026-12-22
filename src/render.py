@@ -553,7 +553,8 @@ def group_moves_ctx(brief: dict | None) -> dict | None:
             hs = []
             for h in r.get("headlines") or []:
                 p = h.get("published") or ""
-                hs.append({"title": h.get("title"), "source": h.get("source"), "when": f"{p[8:10]}.{p[5:7]} {p[11:16]} UTC" if len(p) >= 16 else ""})
+                hs.append({"title": h.get("title"), "source": h.get("source"), "when": f"{p[8:10]}.{p[5:7]} {p[11:16]} UTC" if len(p) >= 16 else "",
+                           "by": h.get("by")})                                               # 22.12.2026 (Д1): „по темата“
             rows.append({"text": r.get("text"), "headlines": hs, "sign": r.get("sign")})
     return {"rows": rows, "rules": rules, "all_none": all(r.get("none") for r in rows)} if rows else None
 
