@@ -22,15 +22,15 @@ from src import top_themes as tt, news_aggregator as na, render, ai_brief
 
 FX = json.loads((ROOT / "tests" / "fixtures" / "themes_2026-11-18_19.json").read_text(encoding="utf-8"))
 
-print("── 1. РЕАЛНО: 19.11 — Anthropic IPO, срещата Тръмп–Си–Путин, Мъск ──")
+print("── 1. РЕАЛНО: 19.11 — Anthropic IPO, срещата Тръмп–Си–Путин (Мъск сам — не е тема от 22.12) ──")
 T19 = tt.themes(FX["items19"])
 assert [set(t["names"]) for t in T19][:2] == [{"ANTHROPIC", "IPO"}, {"PUTIN", "TRUMP", "XI", "CHINA"}], [t["names"] for t in T19]
 a, s = T19[0], T19[1]
 assert a["n_publishers"] == 4 and a["n_headlines"] == 13 and a["front"] and a["headline"].startswith("Anthropic raises record $81 billion in IPO")      # 17.12.2026 (Г4): историята с най-много издатели (Reuters, FT, CNBC), не EXCLUSIVE само при Reuters
-assert s["n_publishers"] == 4 and s["n_headlines"] == 11 and s["front"] and "Putin" in s["headline"] and "Xi" in s["headline"] and s["key"].startswith("Putin–Trump–Xi")
-assert T19[2]["names"] == ["MUSK"] and len(T19) == 3
+assert s["n_publishers"] == 4 and s["n_headlines"] == 9 and s["front"] and "Putin" in s["headline"] and "Xi" in s["headline"] and s["key"].startswith("Putin–Trump–Xi")
+assert len(T19) == 2 and not any(t["names"] == ["MUSK"] for t in T19)      # 22.12.2026 (Г1): човек сам („Musk“, 3 издателя) — не е тема
 assert not any(set(t["names"]) & {"INDIA", "BANK", "UKRAINE"} and len(t["names"]) == 1 for t in tt.themes(FX["items19"], max_n=10))     # държава / „Bank“ сами — не са тема
-print(f"  ✓ «{a['headline'][:60]}…» (4 издателя, 13); «{s['headline'][:60]}…» (4, 11); Мъск (3, 5); без „India“ и „Bank“")
+print(f"  ✓ «{a['headline'][:60]}…» (4 издателя, 13); «{s['headline'][:60]}…» (4, 9); без „Musk“ сам (Г1); без „India“ и „Bank“")
 
 print("── 2. РЕАЛНО (приблизителен пул): 18.11 ──")
 T18 = tt.themes(FX["items18"])
@@ -40,7 +40,7 @@ print("  ✓ Nvidia–Хуанг (9), изборите в Аляска (6), ср
 
 print("── 3. заглавията на темите — първи в пула, различни издатели първо ──")
 first = tt.pool_items(T19)
-assert len(first) == 3 * config.THEME_POOL_PER_THEME - (config.THEME_POOL_PER_THEME - min(config.THEME_POOL_PER_THEME, T19[2]["n_headlines"]))
+assert len(first) == sum(min(config.THEME_POOL_PER_THEME, t["n_headlines"]) for t in T19)       # 22.12.2026 (Г1): две теми (без „Musk“)
 assert first[0]["title"] == a["headline"] and len({tt.publisher(x["source"]) for x in first[:4]}) == 4
 print(f"  ✓ {len(first)} заглавия, по {config.THEME_POOL_PER_THEME} на тема; първите 4 — от 4 издателя")
 
@@ -70,8 +70,8 @@ with contextlib.redirect_stdout(io.StringIO()):
     page = render.render_dashboard(b, publish=False)
     mail = render.render_email(b)
 txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))
-assert "Топ теми" in txt and f"„{s['headline']}“" in txt and "4 източника: AP, CNBC, FT, Reuters · 11 заглавия" in txt and txt.index("Топ теми") < txt.index("Пазарен термометър")
-assert "Топ теми" in mail and "4 изд." in mail and "11 заглавия" not in mail
+assert "Топ теми" in txt and f"„{s['headline']}“" in txt and "4 източника: AP, CNBC, FT, Reuters · 9 заглавия" in txt and txt.index("Топ теми") < txt.index("Пазарен термометър")
+assert "Топ теми" in mail and "4 изд." in mail and "9 заглавия" not in mail
 p = ai_brief.macro_user_prompt({}, [], {"indicators": []}, themes=T19)
 assert "ТОП ТЕМИ НА ДЕНЯ" in p and "САМО факти" in p
 print("  ✓ „Топ теми“ над термометъра, в имейла и в промпта на разказа (само факти от заглавията)")

@@ -35,7 +35,11 @@ _PLACES = {"CHINA", "INDIA", "JAPAN", "RUSSIA", "UKRAINE", "IRAN", "ISRAEL", "GA
            "TURKEY", "SAUDI", "ARABIA", "GULF", "MIDDLE", "EAST", "WEST", "WASHINGTON", "BEIJING", "MOSCOW", "LONDON", "TOKYO", "PARIS", "BERLIN", "AMERICA", "AMERICAN",
            "CHINESE", "RUSSIAN", "JAPANESE", "INDIAN", "KOREAN", "VENEZUELA", "ARGENTINA", "INDONESIA", "VIETNAM", "SWITZERLAND", "SWISS", "NETHERLANDS", "POLAND", "SWEDEN",
            "NORWAY", "DENMARK", "IRELAND", "SCOTLAND", "SCOTCH", "APEC", "G7", "G20", "NATO", "UN",
-           "AUSTRALIAN", "YORK", "TEXAS", "FLORIDA", "CALIFORNIA"}                # 19.12.2026 (пакет 19.12, В2): „Texas“ (TSMC, Texas Tech, Венецуела), „York“ (New York)
+           "AUSTRALIAN", "YORK", "TEXAS", "FLORIDA", "CALIFORNIA",
+           # 22.12.2026 (пакет 22.12, Г1): още държави (Singapore 21.12 — Megaspeed, аукцион на чанти: несвързани; Serbia 14.12)
+           "SINGAPORE", "SERBIA", "PHILIPPINES", "THAILAND", "MALAYSIA", "NIGERIA", "EGYPT", "SYRIA", "LEBANON", "IRAQ", "YEMEN", "QATAR", "UAE", "CHILE", "PERU",
+           "COLOMBIA", "CUBA", "GREECE", "BELGIUM", "AUSTRIA", "PORTUGAL", "FINLAND", "HUNGARY", "ROMANIA", "CZECH", "NEPAL", "AFGHANISTAN", "KENYA", "ETHIOPIA",
+           "SUDAN", "LIBYA", "GREENLAND", "NEW ZEALAND", "ZEALAND"}                # 19.12.2026 (пакет 19.12, В2): „Texas“ (TSMC, Texas Tech, Венецуела), „York“ (New York)
 # 19.12.2026 (пакет 19.12, В2): празни думи — институция / дума от съставно име, сама (или две такива заедно) не е тема, независимо дали я има в пула с малка буква (правилото от 17.12
 # пропускаше „Department“ на 18.12 — Justice, State и Labor Department, 4 несвързани заглавия; едното беше от историята Lutnick – Nvidia и я цепеше на две; „House“ 10.12 и 11.12).
 _EMPTY = {"DEPARTMENT", "DEPARTMENTS", "MINISTRY", "COMMITTEE", "COMMISSION", "AGENCY", "OFFICE", "BUREAU", "AUTHORITY", "COUNCIL", "JUSTICE", "LABOR", "HOUSE", "WHITE", "CITY", "MAN", "WOMAN",
@@ -104,6 +108,12 @@ def tokens(title: str, later_caps: set | None = None, known: set | None = None, 
     return out
 
 
+def titled_names(titles: list[str]) -> set[str]:
+    """22.12.2026 (Г1): имената след титла в пула („President Trump“, „PM Eisenkot“, „Senator Warren“) — хора; сами не са тема. Чиста функция."""
+    rx = re.compile(r"\b" + config.THEME_PERSON_TITLES + r"\s+(?:[A-Z][a-z]+\s+)?([A-Z][A-Za-z'’-]+)")
+    return {_norm(m.group(1)) for t in titles for m in rx.finditer(_SUFFIX.sub("", t or ""))}
+
+
 def _later_caps(titles: list[str]) -> set[str]:
     s = set()
     for t in titles:
@@ -154,11 +164,12 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
     # 17.12.2026 (пакет 17.12, Г1): обща дума с главна буква („Man City“, „Man killed …“, „Mexico City“) — сама не е тема: думата се среща в пула и с малка буква
     # („man“, „city“, „house“). 14.12: „Man“ и „City“ (футбол + несвързани) → вън; по всички пулове 19.11–17.12 падат само City, Man (14.12) и House (08.12, 14.12).
     lower = {w.upper() for r in uniq for w in re.findall(r"\b[a-z][a-z'’-]+\b", _SUFFIX.sub("", r["title"]))}
+    pair_only = set(config.THEME_PAIR_ONLY) | titled_names([r["title"] for r in uniq])          # 22.12.2026 (пакет 22.12, Г1)
     cand: dict = {}
     for i, ts in enumerate(toks):
         lst = sorted(ts)
         for t in lst:
-            if freq[t] / n <= config.THEME_SINGLE_MAX_SHARE and t not in _PLACES and t not in _EMPTY and t not in lower:
+            if freq[t] / n <= config.THEME_SINGLE_MAX_SHARE and t not in _PLACES and t not in _EMPTY and t not in lower and t not in pair_only:
                 cand.setdefault((t,), set()).add(i)
         for a in range(len(lst)):
             for b in range(a + 1, len(lst)):

@@ -16,7 +16,7 @@ P14 = json.loads((ROOT / "tests" / "fixtures" / "themes_pool_2026-12-14.json").r
 t15 = {t["key"]: t for t in tt.themes(P15, max_n=config.THEME_MAX + config.THEME_MORE_MAX)}
 assert t15["Nvidia"]["headline"].startswith("EXCLUSIVE: Nvidia halts China shipments of AI chips"), t15["Nvidia"]["headline"]
 t14 = {t["key"]: t for t in tt.themes(P14, max_n=config.THEME_MAX + config.THEME_MORE_MAX)}
-assert t14["Senate"]["headline"].startswith("US Senate passes stopgap bill"), t14["Senate"]["headline"]
+assert "Senate" not in t14, "22.12.2026 (Г1): институция сама не е тема — до 22.12 тук беше „US Senate passes stopgap bill …“"
 print("  ✓ 15.12 Nvidia:", t15["Nvidia"]["headline"][:90])
-print("  ✓ 14.12 Senate:", t14["Senate"]["headline"][:90])
+print("  ✓ 14.12: „Senate“ сам — не е тема (Г1, 22.12)")
 print("ВСИЧКО МИНА")

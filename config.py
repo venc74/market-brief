@@ -938,6 +938,19 @@ THEME_MIN_HEADLINES = int(os.getenv("THEME_MIN_HEADLINES", 6))        # загл
 THEME_SINGLE_MAX_SHARE = float(os.getenv("THEME_SINGLE_MAX_SHARE", 0.08))   # едно име е тема само ако е в до толкова от заглавията („Trump“, „China“ — твърде общи)
 THEME_MORE_MAX = int(os.getenv("THEME_MORE_MAX", 8))                  # 17.12.2026 (пакет 17.12, Б1): „Още теми“ — темите след първите THEME_MAX (Bank of England в 15:05 на 17.12 — 8-а)
 THEME_MAX = int(os.getenv("THEME_MAX", 3))
+# 22.12.2026 (пакет 22.12, Г1): институция, народност или човек САМИ не са тема — само в двойка с друго име (Israeli, Vance, Congress, Americans, Trump на 21–22.12);
+# компаниите и съставните имена (Bank of Japan) — и сами. Човек — и всяко име след титла в пула („President Trump“, „PM Eisenkot“, „Senator Warren“, „Andy Burnham“ — не).
+THEME_PAIR_ONLY = {"CONGRESS", "SENATE", "PARLIAMENT", "KREMLIN", "PENTAGON", "GOP", "DEMOCRATS", "DEMOCRAT", "REPUBLICANS", "REPUBLICAN", "LABOUR", "TORIES",
+                   "CONSERVATIVES", "LAWMAKERS", "SENATORS", "JUDGE", "POPE", "KING", "QUEEN", "PALACE", "ARMY", "MILITARY", "POLICE", "VATICAN", "HAMAS", "HEZBOLLAH",
+                   "AMERICANS", "ISRAELI", "ISRAELIS", "PALESTINIAN", "PALESTINIANS", "UKRAINIANS", "RUSSIANS", "IRANIAN", "IRANIANS", "EUROPEANS", "BRITONS",
+                   "CANADIANS", "MEXICANS", "TAIWANESE", "LEBANESE", "SYRIAN", "SYRIANS", "TURKISH", "EGYPTIAN", "SOUTH KOREAN", "FILIPINO", "VENEZUELAN", "COLOMBIAN",
+                   "SERBIAN", "THAI", "GREEK", "CUBAN", "NIGERIAN", "EMIRATI", "QATARI", "JORDANIAN", "IRAQI", "AFGHAN", "PAKISTANI", "BANGLADESHI", "VIETNAMESE",
+                   "INDONESIAN", "MALAYSIAN", "SINGAPOREAN", "DUTCH", "BELGIAN", "AUSTRIAN", "HUNGARIAN", "ROMANIAN", "DANISH", "NORWEGIAN", "SWEDISH", "FINNISH",
+                   "IRISH", "SCOTTISH", "WELSH", "BRAZILIAN", "ARGENTINE", "CHILEAN", "PERUVIAN", "NEPALESE", "NEPALI", "PHILIPPINE", "KURDISH",
+                   "TRUMP", "BIDEN", "VANCE", "PUTIN", "XI", "ZELENSKIY", "ZELENSKY", "NETANYAHU", "EISENKOT", "MUSK", "POWELL", "BESSENT", "LUTNICK", "HASSETT",
+                   "WARSH", "STARMER", "MACRON", "MERZ", "MODI", "LULA", "MILEI", "ERDOGAN", "CARNEY", "TAKAICHI", "DUTERTE", "BURNHAM", "REEVES", "LAGARDE", "UEDA",
+                   "WARREN", "SCHUMER", "JOHNSON", "NEWSOM", "BONTA", "RUBIO", "HEGSETH", "MAMDANI", "ALTMAN", "HUANG", "DIMON", "BUFFETT"}
+THEME_PERSON_TITLES = r"(?:President|PM|Prime Minister|Minister|Senator|Sen\.|Rep\.|Governor|Gov\.|Chancellor|Secretary|Speaker|Judge|Pope|King|Queen|Mayor|Ambassador|Vice President|VP|CEO|Commissioner)"   # без Leader / Chair / General — „AI Leader Nvidia“, „General Mills“ (22.12: MILLS)
 THEME_POOL_PER_THEME = int(os.getenv("THEME_POOL_PER_THEME", 4))      # колко заглавия от темата влизат първи в пула към подбора
 # 04.12.2026 (пакет 30.11–04.12, А1а): груповото движение на деня — от цените (src/group_moves.py). Нашата карта — темите, които GICS разпръсква (киберсигурността е в 4 подиндустрии;
 # NET, ZS, CHKP, S, TENB, RPD, VRNS са извън универса — теглят се отделно). „words“ — думите на темата в заглавията (малки букви не стават ключ в Топ темите).

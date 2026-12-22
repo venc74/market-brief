@@ -45,7 +45,7 @@ assert b["key"] == "Bank of England" and b["n_publishers"] == 2 and b["n_headlin
 assert sorted(b["publishers"]) == ["FT", "Reuters"]
 pos = th.index(b)
 assert config.THEME_MAX <= pos < config.THEME_MAX + config.THEME_MORE_MAX, pos
-assert [t["key"] for t in th[:3]] == ["Nvidia–Lutnick–Senate–Huang", "Senate–Duterte", "Epstein–Trump"], [t["key"] for t in th[:3]]
+assert [t["key"] for t in th[:3]] == ["Nvidia–Lutnick–Senate–Commerce", "Epstein–Trump", "Fed"], [t["key"] for t in th[:3]]   # 22.12.2026 (Г1): „Senate–Duterte“ (китайските коли, Lutnick, Филипините) — вън
 more = tt.more_summary(th[config.THEME_MAX:])
 assert any(m["key"] == "Bank of England" for m in more) and all("items" not in m for m in more)
 print(f"  ✓ тема №{pos + 1}: 2 издатели (FT, Reuters), 6 заглавия — в „Още теми“; първите три — без промяна")
