@@ -92,17 +92,17 @@ def col(days):
     asked.append(sorted(days))
     return {d.isoformat(): rows.get(d.isoformat(), []) for d in days}, [], {}
 fnd = lambda f, day, known: {"as_of": F[f][0], "rows": F[f][1]}
-r = rb.build("2026-12-19", SINCE, {}, [], now=NOW, collect_fn=col, fund_fn=fnd, yahoo_fn=YCHK)
+r = rb.build("2026-12-19", SINCE, {}, [], now=NOW, collect_fn=col, fund_fn=fnd, yahoo_fn=YCHK, cap_fn=False)
 assert len(asked[0]) == 15 and r["history_days"] == 14 and not r["history_missing"] and "Agility Robotics" in [x["name"] for x in r["new_names"]]
 assert next(m for m in r["members"] if m["name"] == "Agility Robotics") == {"name": "Agility Robotics", "src": ["новини"], "ticker": "AGLT"} and "AGLT" in rb.us_tickers()
-r2 = rb.build("2026-12-19", SINCE, {}, [], now=NOW, collect_fn=col, fund_fn=fnd, yahoo_fn=YCHK)
+r2 = rb.build("2026-12-19", SINCE, {}, [], now=NOW, collect_fn=col, fund_fn=fnd, yahoo_fn=YCHK, cap_fn=False)
 assert [s["key"] for s in r2["news"]["stories"]] == [s["key"] for s in r["news"]["stories"]] and "words" not in json.dumps(r["news"])
 assert [x["name"] for x in r2["new_names"]] == [x["name"] for x in r["new_names"]] and len(asked[1]) == 2, "повторното пускане: същите нови; теглят се само дните от прозореца"
-r3 = rb.build("2026-12-21", NOW, {}, [], now=NOW + dt.timedelta(days=2), collect_fn=col, fund_fn=fnd, yahoo_fn=YCHK)
+r3 = rb.build("2026-12-21", NOW, {}, [], now=NOW + dt.timedelta(days=2), collect_fn=col, fund_fn=fnd, yahoo_fn=YCHK, cap_fn=False)
 assert not [x for x in r3["new_names"] if x["name"] == "Agility Robotics"] and "AGLT" in rb.us_tickers(), "на другия ден името вече е в кошницата"
-late = rb.build("2027-03-15", dt.datetime(2027, 3, 12, 6, tzinfo=dt.timezone.utc), {}, [], now=dt.datetime(2027, 3, 15, 6, tzinfo=dt.timezone.utc), collect_fn=col, fund_fn=fnd, yahoo_fn=YCHK)
+late = rb.build("2027-03-15", dt.datetime(2027, 3, 12, 6, tzinfo=dt.timezone.utc), {}, [], now=dt.datetime(2027, 3, 15, 6, tzinfo=dt.timezone.utc), collect_fn=col, fund_fn=fnd, yahoo_fn=YCHK, cap_fn=False)
 assert "AGLT" not in rb.us_tickers() and late["basket"]["n_us"] == 59, "45 дни без повторение — излиза"
-bad = rb.build("2026-12-22", SINCE, {}, [], now=dt.datetime(2026, 12, 22, 6, tzinfo=dt.timezone.utc), collect_fn=lambda d: ({}, [], {**{f"Google News {x:%d.%m}": "ReadTimeout" for x in d}, **{f: "HTTP 503" for f in config.ROBOTICS_FEEDS}}), fund_fn=fnd, yahoo_fn=YCHK)
+bad = rb.build("2026-12-22", SINCE, {}, [], now=dt.datetime(2026, 12, 22, 6, tzinfo=dt.timezone.utc), collect_fn=lambda d: ({}, [], {**{f"Google News {x:%d.%m}": "ReadTimeout" for x in d}, **{f: "HTTP 503" for f in config.ROBOTICS_FEEDS}}), fund_fn=fnd, yahoo_fn=YCHK, cap_fn=False)
 assert bad["news"]["ok"] is False and bad["history_missing"]
 
 # 7. груповото движение (РЕАЛНО)

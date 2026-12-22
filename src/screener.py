@@ -375,7 +375,7 @@ def technical_screen(universe: list[str], batch_size: int = 100, held: set[str] 
         spy = spy.dropna()
         LAST_DAY_CHG.clear()
         if len(spy) >= 2:                                                                            # 04.12.2026 (А1а): SPY за същия ден
-            LAST_DAY_CHG["SPY"] = {"date": spy.index[-1].date().isoformat(), "pct": round((float(spy.iloc[-1]) / float(spy.iloc[-2]) - 1) * 100, 2)}
+            LAST_DAY_CHG["SPY"] = {"date": spy.index[-1].date().isoformat(), "pct": round((float(spy.iloc[-1]) / float(spy.iloc[-2]) - 1) * 100, 2), "close": float(spy.iloc[-1])}
         if len(spy) == 0:
             raise ValueError("Yahoo върна празна история за SPY")
     except Exception as e:
@@ -407,7 +407,7 @@ def technical_screen(universe: list[str], batch_size: int = 100, held: set[str] 
                     LAST_TREND[sym] = {"above_50": last > float(c.iloc[-50:].mean()), "above_200": last > float(c.iloc[-200:].mean()),
                                        "chg_1m_pct": round((last / float(c.iloc[-22]) - 1) * 100, 1)}          # 1 месец = 21 сесии (както карето „Контекст“)
                 if len(c) >= 2 and float(c.iloc[-2]) > 0:                                                # 04.12.2026 (А1а): дневната промяна — за груповото движение
-                    LAST_DAY_CHG[sym] = {"date": c.index[-1].date().isoformat(), "pct": round((float(c.iloc[-1]) / float(c.iloc[-2]) - 1) * 100, 2)}
+                    LAST_DAY_CHG[sym] = {"date": c.index[-1].date().isoformat(), "pct": round((float(c.iloc[-1]) / float(c.iloc[-2]) - 1) * 100, 2), "close": float(c.iloc[-1])}   # 22.12.2026 (В4): + close
                 score = rs_score(df["Close"])
                 if score is not None:
                     rs_scores[sym] = score

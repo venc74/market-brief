@@ -1,0 +1,163 @@
+{
+"_note": "РЕАЛНО: Yahoo quoteSummary (модул price; полетата currency, marketCap, regularMarketPrice, symbol, exchangeName, quoteType), свалени 2026-12-22T15:35:54Z през overnight.fetch_quote_summary. RPI.L — цената в пенсове (GBp), капитализацията в паунди.",
+"qs": {
+"RR": {
+"price": {
+"currency": "USD",
+"marketCap": {
+"raw": 171054960,
+"fmt": "171.05M",
+"longFmt": "171,054,960.00"
+},
+"regularMarketPrice": {
+"raw": 0.7599,
+"fmt": "0.7599"
+},
+"symbol": "RR",
+"exchangeName": "NasdaqCM",
+"quoteType": "EQUITY"
+}
+},
+"FFR": {
+"price": {
+"currency": "USD",
+"marketCap": {
+"raw": 16031303,
+"fmt": "16.03M",
+"longFmt": "16,031,303.00"
+},
+"regularMarketPrice": {
+"raw": 0.564,
+"fmt": "0.5640"
+},
+"symbol": "FFR",
+"exchangeName": "NasdaqCM",
+"quoteType": "EQUITY"
+}
+},
+"SERV": {
+"price": {
+"currency": "USD",
+"marketCap": {
+"raw": 193935296,
+"fmt": "193.94M",
+"longFmt": "193,935,296.00"
+},
+"regularMarketPrice": {
+"raw": 2.2067,
+"fmt": "2.2067"
+},
+"symbol": "SERV",
+"exchangeName": "NasdaqCM",
+"quoteType": "EQUITY"
+}
+},
+"2431.HK": {
+"price": {
+"currency": "HKD",
+"marketCap": {
+"raw": 547954624,
+"fmt": "547.95M",
+"longFmt": "547,954,624.00"
+},
+"regularMarketPrice": {
+"raw": 1.26,
+"fmt": "1.260"
+},
+"symbol": "2431.HK",
+"exchangeName": "HKSE",
+"quoteType": "EQUITY"
+}
+},
+"9660.HK": {
+"price": {
+"currency": "HKD",
+"marketCap": {
+"raw": 58176327680,
+"fmt": "58.18B",
+"longFmt": "58,176,327,680.00"
+},
+"regularMarketPrice": {
+"raw": 3.665,
+"fmt": "3.665"
+},
+"symbol": "9660.HK",
+"exchangeName": "HKSE",
+"quoteType": "EQUITY"
+}
+},
+"RPI.L": {
+"price": {
+"currency": "GBp",
+"marketCap": {
+"raw": 1107460224,
+"fmt": "1.11B",
+"longFmt": "1,107,460,224.00"
+},
+"regularMarketPrice": {
+"raw": 571.5,
+"fmt": "571.50"
+},
+"symbol": "RPI.L",
+"exchangeName": "LSE",
+"quoteType": "EQUITY"
+}
+},
+"6324.T": {
+"price": {
+"currency": "JPY",
+"marketCap": {
+"raw": 599019552768,
+"fmt": "599.02B",
+"longFmt": "599,019,552,768.00"
+},
+"regularMarketPrice": {
+"raw": 6327.0,
+"fmt": "6,327.00"
+},
+"symbol": "6324.T",
+"exchangeName": "Tokyo",
+"quoteType": "EQUITY"
+}
+},
+"HKDUSD=X": {
+"price": {
+"currency": "USD",
+"marketCap": {},
+"regularMarketPrice": {
+"raw": 0.12765294,
+"fmt": "0.1277"
+},
+"symbol": "HKDUSD=X",
+"exchangeName": "CCY",
+"quoteType": "CURRENCY"
+}
+},
+"GBPUSD=X": {
+"price": {
+"currency": "USD",
+"marketCap": {},
+"regularMarketPrice": {
+"raw": 1.2794268,
+"fmt": "1.2794"
+},
+"symbol": "GBPUSD=X",
+"exchangeName": "CCY",
+"quoteType": "CURRENCY"
+}
+},
+"JPYUSD=X": {
+"price": {
+"currency": "USD",
+"marketCap": {},
+"regularMarketPrice": {
+"raw": 0.006189689,
+"fmt": "0.0062"
+},
+"symbol": "JPYUSD=X",
+"exchangeName": "CCY",
+"quoteType": "CURRENCY"
+}
+}
+}
+}

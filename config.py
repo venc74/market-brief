@@ -1016,6 +1016,13 @@ ROBOTICS_FOREIGN_SESSIONS = {".T": ("Asia/Tokyo", "15:30"), ".TW": ("Asia/Taipei
 ROBOTICS_FOREIGN_DELAY_MIN = int(os.getenv("ROBOTICS_FOREIGN_DELAY_MIN", 30))
 ROBOTICS_FOREIGN_MAX_AGE_DAYS = int(os.getenv("ROBOTICS_FOREIGN_MAX_AGE_DAYS", 5))
 ENABLE_ROBOTICS_FOREIGN_MOVE = int(os.getenv("ENABLE_ROBOTICS_FOREIGN_MOVE", 1))
+# 22.12.2026 (В4): праг за размер в груповото движение — търгуваните в САЩ под $1 (RR $0.78) и всички под $100 млн капитализация — вън; липсващи данни → остават.
+# Измерено на 22.12 (161 имена, 252 сесии): режат се само RR и 2431.HK ($70 млн); $300 млн би рязал и SERV, EH, KDK, Cyberdyne (7779.T) — малките имена на темата.
+# Цената в САЩ — от дневния бар; капитализацията — Yahoo (quoteSummary price), в долари, опреснявана на ROBOTICS_CAP_MAX_DAYS дни в data/robotics_basket.json.
+ROBOTICS_MOVE_MIN_PRICE_US = float(os.getenv("ROBOTICS_MOVE_MIN_PRICE_US", 1.0))
+ROBOTICS_MOVE_MIN_CAP_USD = float(os.getenv("ROBOTICS_MOVE_MIN_CAP_USD", 100e6))
+ROBOTICS_CAP_MAX_DAYS = int(os.getenv("ROBOTICS_CAP_MAX_DAYS", 30))
+ROBOTICS_CAP_BUDGET_SEC = int(os.getenv("ROBOTICS_CAP_BUDGET_SEC", 90))
 # борсата по Bloomberg (както я дават BOTZ / ROBO: „6134 JP“) → наставката на Yahoo
 ROBOTICS_YAHOO_SUFFIX = {"JP": ".T", "JT": ".T", "TT": ".TW", "TW": ".TW", "KS": ".KS", "KQ": ".KQ", "HK": ".HK", "C1": ".SS", "C2": ".SZ", "CH": "", "SW": ".SW", "SE": ".SW",
                          "CN": ".TO", "CT": ".TO", "NO": ".OL", "GR": ".DE", "GY": ".DE", "FP": ".PA", "SS": ".ST", "FH": ".HE", "LN": ".L", "IM": ".MI", "NA": ".AS", "SM": ".MC",

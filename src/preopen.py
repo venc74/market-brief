@@ -1464,7 +1464,8 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
             pts_all = {**{t: p for t, df in (frames_add or {}).items() if (p := premarket_point(df, now))}, **pts}
             mv = {t: (p["pm_price"] / p["prev_close"] - 1) * 100 for t, p in pts_all.items() if p.get("prev_close") and p.get("pm_bars", 0) >= config.PREOPEN_MIN_PM_BARS}
             if rob:
-                res["robotics_move"] = _rb.move(mv, rob, mv.get("SPY"), "pm", res["date"])
+                res["robotics_move"] = _rb.move(mv, rob, mv.get("SPY"), "pm", res["date"], caps=_rb.caps(),               # 22.12.2026 (В4): праговете за размер
+                                                prices={t: p["pm_price"] for t, p in pts_all.items() if p.get("pm_price")})
             if industry is None:
                 from src import screener as _sc
                 industry = dict(_sc.LAST_UNIVERSE_INDUSTRY)

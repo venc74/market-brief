@@ -476,23 +476,45 @@ def new_names(days: dict, today: dt.date, known: set[str], known_tickers: set[st
 
 # ── цените (Д3) ─────────────────────────────────────────────────────────────
 
-def move(chg: dict | None, tickers: list[str], spy: float | None, kind: str, day: str | None = None) -> dict:
+def size_cut(tickers: list[str], caps: dict | None, prices: dict | None = None) -> dict[str, str]:
+    """
+    22.12.2026 (пакет 22.12, В4): кои имена не влизат в груповото движение по размер → {тикър: причина}. Търгуваните в САЩ под ROBOTICS_MOVE_MIN_PRICE_US (цената — от prices
+    {тикър: цена} на деня, иначе от кеша) и всички под ROBOTICS_MOVE_MIN_CAP_USD капитализация (кешът caps {тикър: {"cap_usd", "price_usd"}}). Липсващи данни → остава. Чиста функция.
+    """
+    out = {}
+    for t in tickers:
+        c = (caps or {}).get(t) or {}
+        p = (prices or {}).get(t)
+        p = p if isinstance(p, (int, float)) else c.get("price_usd")
+        if "." not in t and isinstance(p, (int, float)) and p < config.ROBOTICS_MOVE_MIN_PRICE_US:
+            out[t] = f"под ${config.ROBOTICS_MOVE_MIN_PRICE_US:g} (${p:.2f})"
+        elif isinstance(c.get("cap_usd"), (int, float)) and c["cap_usd"] < config.ROBOTICS_MOVE_MIN_CAP_USD:
+            out[t] = f"капитализация ${c['cap_usd'] / 1e6:.0f} млн"
+    return out
+
+
+def move(chg: dict | None, tickers: list[str], spy: float | None, kind: str, day: str | None = None, caps: dict | None = None, prices: dict | None = None) -> dict:
     """
     Груповото движение на кошницата (group_moves.detect — в една посока, и абсолютно, и спрямо SPY): kind "day" — ≥ ROBOTICS_MOVE_DAY_MIN_SHARE от имената на
     ≥ ROBOTICS_MOVE_DAY_MIN_PCT; "pm" — праговете на „Движение на деня“ за премаркета. → {"kind", "day", "n" (с цена), "of", "text" | None, "sign"}. Чиста функция.
-    22.12.2026 (В3): тикърите с „.“ са чужди (по последната им местна сесия — foreign_changes).
+    22.12.2026 (В3 / В4): тикърите с „.“ са чужди (по последната им местна сесия — foreign_changes); caps / prices — праговете за размер (size_cut) → "cut".
     """
     from src import group_moves as gm
+    cut = size_cut(tickers, caps, prices) if caps is not None or prices is not None else {}
+    tickers = [t for t in tickers if t not in cut]
     mv = {t: chg[t] for t in tickers if isinstance((chg or {}).get(t), (int, float))}
     n, p, sh = ((config.GROUP_MOVE_PM_MIN_NAMES, config.GROUP_MOVE_PM_MIN_PCT, config.GROUP_MOVE_PM_MIN_SHARE) if kind == "pm" else
                 (config.GROUP_MOVE_DAY_MIN_NAMES, config.ROBOTICS_MOVE_DAY_MIN_PCT, config.ROBOTICS_MOVE_DAY_MIN_SHARE))
     hit = next(iter(gm.detect(mv, {"Роботика": {"tickers": list(tickers), "kind": "theme"}}, min_names=n, min_pct=p, min_share=sh, spy=spy, max_n=1)), None)
     rule = f"≥ {n} имена{f' и ≥ {sh:.0%} от кошницата' if sh else ''} на ≥ {p:g}% в една посока, и спрямо SPY"
+    if cut:
+        rule += f"; без имената под ${config.ROBOTICS_MOVE_MIN_PRICE_US:g} (в САЩ) и под ${config.ROBOTICS_MOVE_MIN_CAP_USD / 1e6:.0f} млн капитализация"
     txt = gm.text(hit, kind, day) if hit else None
     nf = sum(1 for t in mv if "." in t)
     if txt and any("." in t for t, _ in hit["names"]):
         txt += " · чуждите — по последната им местна сесия"
-    return {"kind": kind, "day": day, "n": len(mv), "of": len(tickers), "n_foreign": nf, "rule": rule, "sign": hit["sign"] if hit else None, "text": txt}
+    return {"kind": kind, "day": day, "n": len(mv), "of": len(tickers), "n_foreign": nf, "rule": rule, "sign": hit["sign"] if hit else None, "text": txt,
+            "cut": [f"{t} ({w})" for t, w in cut.items()]}
 
 
 def foreign_changes(symbols: list[str], now_utc, download=None) -> dict[str, dict]:
@@ -532,11 +554,81 @@ def foreign_changes(symbols: list[str], now_utc, download=None) -> dict[str, dic
     return out
 
 
+_MINOR = {"GBp": ("GBP", 100), "GBX": ("GBP", 100), "ZAc": ("ZAR", 100), "ILA": ("ILS", 100)}     # дребните единици на Yahoo: цената в тях, капитализацията — в основната
+
+
+def refresh_caps(basket: dict, tickers: list[str], today: str, qs_fn=None, budget_sec: float | None = None) -> dict:
+    """
+    22.12.2026 (пакет 22.12, В4): капитализацията и цената в долари за праговете на груповото движение → basket["caps"] {тикър: {"cap_usd", "price_usd", "currency", "fetched"}}.
+    Yahoo quoteSummary (price: marketCap, regularMarketPrice, currency) + курсът към долара (XXXUSD=X; GBp — пенсове). Опреснява се на ROBOTICS_CAP_MAX_DAYS дни; таван
+    на времето budget_sec; паднал тикър — старият запис остава. Мутира basket; → {"fetched", "failed", "left"}.
+    """
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    if qs_fn is None:
+        from src import overnight
+        qs_fn = lambda t: overnight.fetch_quote_summary(t, "price")
+    caps = basket.setdefault("caps", {})
+    day = dt.date.fromisoformat(today)
+    todo = [t for t in dict.fromkeys(tickers) if not caps.get(t) or (day - dt.date.fromisoformat(caps[t].get("fetched") or "2000-01-01")).days > config.ROBOTICS_CAP_MAX_DAYS]
+    stat = {"fetched": 0, "failed": [], "left": 0}
+    if not todo:
+        return stat
+    fx: dict = {}
+    t0, budget = time.time(), budget_sec if budget_sec is not None else config.ROBOTICS_CAP_BUDGET_SEC
+
+    def module(j):                                                             # overnight.fetch_quote_summary → result[0]; суровият отговор — и той
+        j = j or {}
+        if "quoteSummary" in j:
+            j = ((j.get("quoteSummary") or {}).get("result") or [{}])[0] or {}
+        return j.get("price") or {}
+
+    def price_of(t):
+        if time.time() - t0 > budget:
+            return t, None
+        try:
+            return t, module(qs_fn(t))
+        except Exception:
+            return t, {}
+
+    def raw(x):
+        return x.get("raw") if isinstance(x, dict) else x
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        got = list(ex.map(price_of, todo))
+    for t, pr in got:
+        if pr is None:
+            stat["left"] += 1
+            continue
+        cur, cap, px = pr.get("currency"), raw(pr.get("marketCap")), raw(pr.get("regularMarketPrice"))
+        if not cur or not isinstance(px, (int, float)):
+            stat["failed"].append(t)
+            continue
+        base, minor = _MINOR.get(cur, (cur, 1))                                  # Лондон: цената в пенсове (GBp), капитализацията — в паунди
+        if base != "USD" and base not in fx:
+            try:
+                fx[base] = raw(module(qs_fn(f"{base}USD=X")).get("regularMarketPrice"))
+            except Exception:
+                fx[base] = None
+        r = 1.0 if base == "USD" else fx.get(base)
+        if not r:
+            stat["failed"].append(t)
+            continue
+        caps[t] = {"cap_usd": round(cap * r) if isinstance(cap, (int, float)) else None, "price_usd": round(px * r / minor, 4), "currency": cur, "fetched": today}
+        stat["fetched"] += 1
+    return stat
+
+
 # ── сглобяването ────────────────────────────────────────────────────────────
 
 def us_tickers(basket: dict | None = None) -> list[str]:
     """Търгуваните в САЩ от кошницата (data/robotics_basket.json) — за цените и белега; без файл → []."""
     return [m["ticker"] for m in members(basket if basket is not None else _load(BASKET_NAME)) if m.get("ticker") and ":" not in m["ticker"]]
+
+
+def caps(basket: dict | None = None) -> dict:
+    """22.12.2026 (В4): кешът на капитализацията от data/robotics_basket.json (за премаркета в 15:05); без файл → {}."""
+    return (basket if basket is not None else _load(BASKET_NAME)).get("caps") or {}
 
 
 def _sec_names() -> dict:
@@ -545,7 +637,7 @@ def _sec_names() -> dict:
 
 
 def build(today: str, since: dt.datetime, names: dict | None = None, pool: list | None = None, *, now: dt.datetime | None = None, collect_fn=None, fund_fn=None,
-          yahoo_fn=None) -> dict:
+          yahoo_fn=None, cap_fn=None) -> dict:
     """
     Блокът на деня (без цените — те са отделна стъпка: move). since — началото на прозореца на новините (като на „Значими новини“); pool — нашият пазарен пул.
     Пише data/robotics_basket.json и data/robotics_news.json (само броят по име и ден, последните ROBOTICS_NAME_DAYS дни).
@@ -557,6 +649,12 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
     us_known = (set(sec.values()) | set(names or {})) if sec else None
     basket = refresh_funds(_load(BASKET_NAME), day, us_known, fund_fn)
     ystat = resolve_yahoo(basket, yahoo_fn) if yahoo_fn is not False else {}          # 22.12.2026 (В2): чуждите тикъри като в Yahoo
+    if cap_fn is not False:                                                            # 22.12.2026 (В4): капитализацията за праговете на груповото движение
+        try:
+            ms = members(basket)
+            ystat["caps"] = refresh_caps(basket, [m.get("ticker") or m.get("yahoo") for m in ms if m.get("ticker") or m.get("yahoo")], today, cap_fn)
+        except Exception as e:
+            print(f"[robotics] капитализацията: {type(e).__name__}: {e}")
 
     # новините: дните от прозореца + пълните дни без запис (първото пускане — 14 дни назад)
     saved = _load(NEWS_NAME)
@@ -607,5 +705,5 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
     return {"basket": {"updated": basket.get("updated"), "funds": {f: {k: d.get(k) for k in ("as_of", "fetched", "error", "error_on") if d.get(k)} | {"n": len(d.get("rows") or [])}
                                                                         for f, d in basket["funds"].items()}, "n": len(mem), "n_us": sum(1 for m in mem if m.get("ticker") and ":" not in m["ticker"]),
                        "n_yahoo": sum(1 for m in mem if m.get("yahoo")), "yahoo_check": ystat},
-            "members": mem, "new_names": fresh, "history_days": len(state), "history_missing": [d.isoformat() for d in sorted(back) if d.isoformat() not in state and d < now.date()],
+            "members": mem, "caps": {t: {k: v for k, v in c.items() if k in ("cap_usd", "price_usd")} for t, c in (basket.get("caps") or {}).items()}, "new_names": fresh, "history_days": len(state), "history_missing": [d.isoformat() for d in sorted(back) if d.isoformat() not in state and d < now.date()],
             "news": {"ok": ok, "n": len(items), "stories": slim(fresh_st), "repeated": [s["key"] for s in repeat_st], "errors": {k: v for k, v in errs.items() if k in win or k in config.ROBOTICS_FEEDS}}}

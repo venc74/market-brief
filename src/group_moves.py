@@ -166,7 +166,7 @@ def extra_closes(tickers: list[str], download=None) -> dict[str, dict]:
             df = data[t] if isinstance(data.columns, pd.MultiIndex) else data
             c = sessions.cut_today(df)["Close"].dropna()
             if len(c) >= 2 and c.iloc[-2] > 0:
-                out[t] = {"date": c.index[-1].date().isoformat(), "pct": round(float(c.iloc[-1] / c.iloc[-2] - 1) * 100, 2)}
+                out[t] = {"date": c.index[-1].date().isoformat(), "pct": round(float(c.iloc[-1] / c.iloc[-2] - 1) * 100, 2), "close": float(c.iloc[-1])}   # 22.12.2026 (В4): + close
     except Exception as e:
         print(f"[group_moves] дневните бари на картата: {type(e).__name__}: {e}")
     return out
