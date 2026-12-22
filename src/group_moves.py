@@ -61,6 +61,27 @@ def detect(moves: dict | None, grps: dict, *, min_names: int, min_pct: float, mi
     return out[:max_n or config.GROUP_MOVE_MAX]
 
 
+def detect_rules(moves: dict | None, grps: dict, rules: list[tuple], spy: float | None = None, max_n: int | None = None) -> list[dict]:
+    """
+    22.12.2026 (пакет 22.12, Д2): няколко прага — група / посока се задейства по ПЪРВИЯ, който мине (rules — [(имена, %, дял), …]); редът по втория носи "rule": 2.
+    Подиндустрия, наполовина в вече избрана тема със същата посока, не се повтаря (както в detect). Чиста функция.
+    """
+    hits, seen = [], set()
+    for k, (n, p, sh) in enumerate(rules, 1):
+        for h in detect(moves, grps, min_names=n, min_pct=p, min_share=sh, spy=spy, max_n=10 ** 6):
+            if (h["group"], h["sign"]) not in seen:
+                seen.add((h["group"], h["sign"]))
+                hits.append({**h, **({"rule": k} if k > 1 else {})})
+    hits.sort(key=lambda h: (h["kind"] != "theme", -h["n"]))
+    out: list[dict] = []
+    for h in hits:
+        mine = {t for t, _ in h["names"]}
+        if h["kind"] == "gics" and any(o["kind"] == "theme" and o["sign"] == h["sign"] and len(mine & {t for t, _ in o["names"]}) >= len(mine) / 2 for o in out):
+            continue
+        out.append(h)
+    return out[:max_n or config.GROUP_MOVE_MAX]
+
+
 def text(h: dict, kind: str, day: str | None = None) -> str:
     """„Движение на деня: Киберсигурност — 8 от 15 имена, +7.0% до +9.2% в премаркета (PANW +9.2%, NET +8.8%, …)“. kind — "pm" (премаркетът) / "day" (предишната сесия). Чиста функция."""
     vals = [p for _, p in h["names"]]
@@ -104,10 +125,14 @@ def build(moves: dict | None, kind: str, *, spy: float | None, industry: dict | 
                 (config.GROUP_MOVE_DAY_MIN_NAMES, config.GROUP_MOVE_DAY_MIN_PCT, config.GROUP_MOVE_DAY_MIN_SHARE))
     grps = groups(industry, universe)
     rows = []
-    for h in detect(moves, grps, min_names=n, min_pct=p, min_share=sh, spy=spy):
+    rules = [(n, p, sh)]
+    if kind != "pm" and config.ENABLE_GROUP_MOVE_DAY2:                             # 22.12.2026 (Д2): вторият праг — само за сесията
+        rules.append((config.GROUP_MOVE_DAY2_MIN_NAMES, config.GROUP_MOVE_DAY2_MIN_PCT, config.GROUP_MOVE_DAY2_MIN_SHARE))
+    for h in detect_rules(moves, grps, rules, spy=spy):
         g = next((x for k, x in grps.items() if (x.get("label") or k) == h["group"]), {})
         rows.append({**h, "text": text(h, kind, day), "headlines": headlines(h, pool, names, g.get("words"))})
     rule = (f"≥ {n} имена на ≥ {p:g}% в една посока — и абсолютно, и спрямо SPY" + (f", ≥ {sh:.0%} от групата" if sh else "")
+            + "".join(f" (или ≥ {n2} имена на ≥ {p2:g}%, ≥ {sh2:.0%} от групата)" for n2, p2, sh2 in rules[1:])
             + (f"; SPY {spy:+.2f}%" if isinstance(spy, (int, float)) else ""))
     out = {"kind": kind, "day": day, "rule": rule, "rows": rows, "n_moves": len(moves or {})}
     if basis:                                                                      # 17.12.2026 (Д8): откъде е броят — „925“ до „универсът 915“, „395“ до „Премаркет за 541“

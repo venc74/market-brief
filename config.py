@@ -1009,6 +1009,12 @@ GROUP_MOVE_PM_MIN_SHARE = float(os.getenv("GROUP_MOVE_PM_MIN_SHARE", 0.0))
 GROUP_MOVE_DAY_MIN_NAMES = int(os.getenv("GROUP_MOVE_DAY_MIN_NAMES", 5))
 GROUP_MOVE_DAY_MIN_PCT = float(os.getenv("GROUP_MOVE_DAY_MIN_PCT", 8.0))
 GROUP_MOVE_DAY_MIN_SHARE = float(os.getenv("GROUP_MOVE_DAY_MIN_SHARE", 0.4))  # ≥ 40% от имената на групата с данни
+# 22.12.2026 (пакет 22.12, Д2 — решение на Венци след измерването): ВТОРИ праг за сесията — ≥ 5 имена на ≥ 6% и ≥ 60% от групата (сегашният остава). За 250 сесии
+# (23.12.2025–21.12.2026): сегашният — 28 задействания в 21 сесии; вторият добавя 29 в 19 сесии (предимно оборудване за чипове, EMS, хардуер). 0 → само сегашният.
+GROUP_MOVE_DAY2_MIN_NAMES = int(os.getenv("GROUP_MOVE_DAY2_MIN_NAMES", 5))
+GROUP_MOVE_DAY2_MIN_PCT = float(os.getenv("GROUP_MOVE_DAY2_MIN_PCT", 6.0))
+GROUP_MOVE_DAY2_MIN_SHARE = float(os.getenv("GROUP_MOVE_DAY2_MIN_SHARE", 0.6))
+ENABLE_GROUP_MOVE_DAY2 = int(os.getenv("ENABLE_GROUP_MOVE_DAY2", 1))
 GROUP_MOVE_MAX = int(os.getenv("GROUP_MOVE_MAX", 3))                           # най-много групи в реда
 GROUP_MOVE_HEADLINES = int(os.getenv("GROUP_MOVE_HEADLINES", 4))               # заглавия от пазарния пул под реда
 
