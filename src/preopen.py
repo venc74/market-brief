@@ -867,7 +867,8 @@ def fetch_weights(day: str | None = None, get=None, folder=None) -> dict:
         else:
             data = get(config.SPY_HOLDINGS_URL)
         p = parse_spy_holdings(data)
-        return {"as_of": p["as_of"], "source": "позициите на SPY от SSGA", "companies": company_weights(p["rows"])}
+        return {"as_of": p["as_of"], "source": "позициите на SPY от SSGA", "companies": company_weights(p["rows"]),
+                "heavy": [c["ticker"] for c in company_weights(p["rows"], min_pct=config.EARNINGS_FALLBACK_MIN_WEIGHT_PCT)]}   # 22.12.2026 (А2): кандидатите за ≥ $100 млрд
     except Exception as e:
         why = f"SSGA: {type(e).__name__}"
         print(f"[preopen] теглата в S&P 500 не се изтеглиха: {type(e).__name__}: {e}")

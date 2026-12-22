@@ -506,6 +506,20 @@ ECON_CAL_URL = "https://api.nasdaq.com/api/calendar/economicevents?date={date}"
 # 22.12.2026 (пакет 22.12, А5): след NASDAQ_MAX_TIMEOUTS поредни таймаута api.nasdaq.com не се пита повече в пускането (18, 21, 22.12 — ReadTimeout на всяка заявка, ~260 с на брифа)
 NASDAQ_MAX_TIMEOUTS = int(os.getenv("NASDAQ_MAX_TIMEOUTS", 2))
 NASDAQ_TIMEOUT_SEC = float(os.getenv("NASDAQ_TIMEOUT_SEC", 20))
+# 22.12.2026 (пакет 22.12, А2–А3): резервата за отчетите — Yahoo quoteSummary (price, calendarEvents), когато Nasdaq не отговаря. Кандидатите за капитализация ≥ $100 млрд —
+# позициите на SPY с тегло ≥ EARNINGS_FALLBACK_MIN_WEIGHT_PCT (ИЗМЕРЕНО 22.12: 198 компании; най-малкото тегло с ≥ $100 млрд по Yahoo — 0.11%) + известните големи от Nasdaq
+# (BABA, BHP, BMO, BNS, PDD, RY, SNOW, TD — извън S&P 500). Кешът — data/earnings_cache.json (публични данни); датите до EARNINGS_CACHE_NEAR_DAYS напред и миналите — всеки ден.
+ENABLE_EARNINGS_FALLBACK = int(os.getenv("ENABLE_EARNINGS_FALLBACK", 1))
+EARNINGS_FALLBACK_MIN_WEIGHT_PCT = float(os.getenv("EARNINGS_FALLBACK_MIN_WEIGHT_PCT", 0.1))
+EARNINGS_FALLBACK_BUDGET_SEC = float(os.getenv("EARNINGS_FALLBACK_BUDGET_SEC", 120))
+EARNINGS_CACHE_NAME = "earnings_cache.json"           # в config.DATA_DIR
+EARNINGS_CACHE_FRESH_DAYS = int(os.getenv("EARNINGS_CACHE_FRESH_DAYS", 7))
+EARNINGS_CACHE_NEAR_DAYS = int(os.getenv("EARNINGS_CACHE_NEAR_DAYS", 10))
+EARNINGS_SEED_BRIEFS = int(os.getenv("EARNINGS_SEED_BRIEFS", 60))       # празен кеш → големите (≥ $100 млрд) от календарите на последните N брифа
+# Чуждите компании, листвани в САЩ, които календарът на Nasdaq показваше по капитализацията си, а не са в S&P 500 и не се отчетоха в месеца, в който Nasdaq работеше
+# (TSM, ASML, SAP …) — само кандидати: в календара влизат само при капитализация ≥ WEEK_CAL_MIN_MARKET_CAP по Yahoo (както при Nasdaq).
+EARNINGS_FALLBACK_EXTRA = [t.strip() for t in os.getenv("EARNINGS_FALLBACK_EXTRA", "TSM,ASML,SAP,NVO,AZN,NVS,TM,SONY,SHEL,TTE,BP,HSBC,UBS,SAN,BBVA,MUFG,HDB,IBN,INFY,"
+                           "RY,TD,BMO,BNS,ENB,CNQ,CP,CNI,SHOP,BHP,RIO,UL,BUD,BTI,GSK,SNY,ARM,SPOT,MELI,SE,NU,BABA,PDD,TCEHY,PBR").split(",") if t.strip()]
 # 04.12.2026 (пакет 30.11–04.12, Б8): числата на данните след 08:30 Ню Йорк в карето в 15:05 — BLS API v1 (публичен, без ключ, лимит 25 заявки на ден; една заявка на пускане)
 BLS_API_URL = os.getenv("BLS_API_URL", "https://api.bls.gov/publicAPI/v1/timeseries/data/")
 ENABLE_ECON_ACTUALS = os.getenv("ENABLE_ECON_ACTUALS", "1") == "1"

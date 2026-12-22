@@ -342,11 +342,13 @@ def market_day_notes(today: dt.date) -> list[str]:
     return out
 
 
-def build_week(today: dt.date, big: dict | None, ours: dict | None, econ_fn=None, earnings_fn=None, ff_fn=None) -> dict:
+def build_week(today: dt.date, big: dict | None, ours: dict | None, econ_fn=None, earnings_fn=None, ff_fn=None, earnings_fallback=None) -> dict:
     """
     → {"ok", "source", "days": [{date, weekday, earnings, fed, econ}], "errors": [...], "big_n", "ours_n"}. big — {тикър: етикет} (компаниите > 2% в S&P 500), ours — {тикър: къде}
     (18.11.2026, т. 6: + капитализация ≥ config.WEEK_CAL_MIN_MARKET_CAP по Nasdaq "marketCap")
     (картите, книгите, наблюдаваните). Отчетите — само за тях; Fed — речи, протоколи, решения; данните — KEY_EVENTS с консенсуса. Провал на ден → в "errors", останалото минава.
+    22.12.2026 (пакет 22.12, А2): earnings_fallback(ден) — резервата за отчетите (earnings_fallback.Fallback.day — Yahoo), когато Nasdaq за деня не отговори; дава редовете вече
+    филтрирани (big / ours / капитализация ≥ прага по Yahoo); денят — "earnings_source": "Yahoo" и бележка, без "earnings_error". И резервата падне → както досега.
     """
     econ_fn, earnings_fn = econ_fn or fetch_econ, earnings_fn or fetch_earnings
     big, ours = big or {}, ours or {}
@@ -403,9 +405,22 @@ def build_week(today: dt.date, big: dict | None, ours: dict | None, econ_fn=None
                 if r["ticker"] in big or r["ticker"] in ours or cap:
                     day["earnings"].append({**r, "why": big.get(r["ticker"]) or ours.get(r["ticker"]) or cap})
         except Exception as e:
-            day["earnings_error"] = type(e).__name__                           # 19.12.2026 (Б5)
-            out["errors"].append(f"отчети {d:%d.%m}: {type(e).__name__}")
+            failed_e, fb_rows, fb_err = err_name(e), None, None
             print(f"[calendar] отчети {d}: {type(e).__name__}: {e}")
+            if earnings_fallback is not None:                                  # 22.12.2026 (пакет 22.12, А2): резервата — Yahoo
+                try:
+                    fb_rows = list(earnings_fallback(d) or [])
+                except Exception as fe:
+                    fb_err = str(fe)[:80] or type(fe).__name__
+                    print(f"[calendar] отчети {d} — резервата: {type(fe).__name__}: {fe}")
+            if fb_rows is not None:
+                day["earnings"] = fb_rows
+                day["earnings_source"] = "Yahoo"
+                day["earnings_note"] = f"Nasdaq не се изтегли ({failed_e}) — отчетите са по Yahoo (датата, часът, очакваната EPS и капитализацията)"
+                out.setdefault("earnings_fallback_days", []).append(d.isoformat())
+            else:
+                day["earnings_error"] = failed_e                               # 19.12.2026 (Б5)
+                out["errors"].append(f"отчети {d:%d.%m}: {failed_e}" + (f" (резервата Yahoo: {fb_err})" if fb_err else ""))
         add_fed_schedule(day)                                                  # 17.11.2026 (т. 8): FOMC по графика, когато Nasdaq го няма
         if opex_note(d):                                                       # 20.11.2026 (пакет 20.11, т. 5): месечният опционен падеж
             day["opex"] = opex_note(d)
@@ -598,7 +613,8 @@ def day_lines(day: dict) -> list[str]:
     if day.get("opex"):                                                        # 20.11.2026 (т. 5)
         lines.append(f"опции: {day['opex']}")
     for e in day.get("earnings") or []:
-        lines.append(f"отчет: {e['ticker']} · {e['name']} — {e['when']}" + (f" (EPS очаквана {e['eps_forecast']}, Nasdaq)" if e.get("eps_forecast") else "")      # 17.11.2026: с източника
+        lines.append(f"отчет: {e['ticker']} · {e['name']} — {e['when']}" + (f" (EPS очаквана {e['eps_forecast']}, {e.get('source') or 'Nasdaq'})" if e.get("eps_forecast") else "")      # 17.11.2026: с източника
+                     + (" · прогнозна дата (Yahoo)" if e.get("estimate") else "")          # 22.12.2026 (А2): Yahoo isEarningsDateEstimate
                      + (f" · {e['why']}" if e.get("why") else "") + (f" · {e['date_note']}" if e.get("date_note") else ""))
     for f in group_events(day.get("fed") or []):
         lines.append(f"Fed: {f['event']} — {f['time_ny']} Ню Йорк" + (f" ({f['rows'][0]['source']})" if (f.get("rows") or [{}])[0].get("source") else ""))
@@ -611,6 +627,8 @@ def day_lines(day: dict) -> list[str]:
         lines.append("данните на Nasdaq за деня още не са публикувани — Fed е по графика; останалото — в следващия бриф")
     if day.get("econ_note"):                                                   # 04.12.2026 (А9): основните данни — по ForexFactory
         lines.append(f"източник: {day['econ_note']}")
+    if day.get("earnings_note"):                                               # 22.12.2026 (пакет 22.12, А2): отчетите — по Yahoo
+        lines.append(f"източник: {day['earnings_note']}" + ("" if day.get("earnings") else " — от следените няма отчет в този ден"))
     for g in group_events(day.get("econ") or []):
         r0 = (g.get("rows") or [{}])[0]
         lines.append(f"{g['event']} — {g['time_ny']} Ню Йорк: {econ_value_text(g['rows'])}" + (f" (от {r0['stale_from'][8:10]}.{r0['stale_from'][5:7]})" if r0.get("stale_from") else "")

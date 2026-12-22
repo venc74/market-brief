@@ -1,0 +1,828 @@
+{
+"_note": "РЕАЛНО: Yahoo quoteSummary (query2, модули price и calendarEvents) през сесията на yfinance — както overnight.fetch_quote_summary; свалено на 22.12.2026 ~15:40 CET. От price са оставени само marketCap, longName, shortName, exchangeName, quoteType, currency; calendarEvents — цял. MU и CTAS — отчет на 17.12 (earningsCallDate); PAYX — 22.12; JPM / BLK — 14.01.2027 (BLK — прогнозна дата, isEarningsDateEstimate); BNY — под $100 млрд; TSM, RY — извън S&P 500. week_day_2026-12-22 — РЕАЛНО: денят 22.12 от календара на седмицата в брифа от 22.12 (data/2026-12-22.json; отчетите — ReadTimeout).",
+"fetched": "2026-12-22",
+"qs": {
+"MU": {
+"price": {
+"marketCap": {
+"raw": 865697333248,
+"fmt": "865.70B",
+"longFmt": "865,697,333,248.00"
+},
+"longName": "Micron Technology, Inc.",
+"shortName": "Micron Technology, Inc.",
+"exchangeName": "NasdaqGS",
+"quoteType": "EQUITY",
+"currency": "USD"
+},
+"calendarEvents": {
+"maxAge": 1,
+"earnings": {
+"earningsDate": [
+{
+"raw": 1805918400,
+"fmt": "2027-03-24"
+}
+],
+"earningsCallDate": [
+{
+"raw": 1797548400,
+"fmt": "2026-12-17"
+}
+],
+"isEarningsDateEstimate": true,
+"earningsAverage": {
+"raw": 43.59166,
+"fmt": "43.59"
+},
+"earningsLow": {
+"raw": 43.01,
+"fmt": "43.01"
+},
+"earningsHigh": {
+"raw": 44.5,
+"fmt": "44.50"
+},
+"revenueAverage": {
+"raw": 68548971780,
+"fmt": "68.55B",
+"longFmt": "68,548,971,780"
+},
+"revenueLow": {
+"raw": 67268000000,
+"fmt": "67.27B",
+"longFmt": "67,268,000,000"
+},
+"revenueHigh": {
+"raw": 70826000000,
+"fmt": "70.83B",
+"longFmt": "70,826,000,000"
+}
+},
+"exDividendDate": {
+"raw": 1791936000,
+"fmt": "2026-10-14"
+},
+"dividendDate": {
+"raw": 1799798400,
+"fmt": "2027-01-13"
+}
+}
+},
+"NKE": {
+"price": {
+"marketCap": {
+"raw": 48183414784,
+"fmt": "48.18B",
+"longFmt": "48,183,414,784.00"
+},
+"longName": "NIKE, Inc.",
+"shortName": "Nike, Inc.",
+"exchangeName": "NYSE",
+"quoteType": "EQUITY",
+"currency": "USD"
+},
+"calendarEvents": {
+"maxAge": 1,
+"earnings": {
+"earningsDate": [
+{
+"raw": 1806436800,
+"fmt": "2027-03-30"
+}
+],
+"earningsCallDate": [
+{
+"raw": 1797544800,
+"fmt": "2026-12-17"
+}
+],
+"isEarningsDateEstimate": true,
+"earningsAverage": {
+"raw": 0.24115,
+"fmt": "0.24"
+},
+"earningsLow": {
+"raw": 0.14,
+"fmt": "0.14"
+},
+"earningsHigh": {
+"raw": 0.29,
+"fmt": "0.29"
+},
+"revenueAverage": {
+"raw": 10101860900,
+"fmt": "10.1B",
+"longFmt": "10,101,860,900"
+},
+"revenueLow": {
+"raw": 9746550000,
+"fmt": "9.75B",
+"longFmt": "9,746,550,000"
+},
+"revenueHigh": {
+"raw": 10434000000,
+"fmt": "10.43B",
+"longFmt": "10,434,000,000"
+}
+},
+"exDividendDate": {
+"raw": 1796083200,
+"fmt": "2026-12-01"
+},
+"dividendDate": {
+"raw": 1799020800,
+"fmt": "2027-01-04"
+}
+}
+},
+"FDX": {
+"price": {
+"marketCap": {
+"raw": 70936649728,
+"fmt": "70.94B",
+"longFmt": "70,936,649,728.00"
+},
+"longName": "FedEx Corporation",
+"shortName": "FedEx Corporation",
+"exchangeName": "NYSE",
+"quoteType": "EQUITY",
+"currency": "USD"
+},
+"calendarEvents": {
+"maxAge": 1,
+"earnings": {
+"earningsDate": [
+{
+"raw": 1801602000,
+"fmt": "2027-02-02"
+}
+],
+"earningsCallDate": [],
+"isEarningsDateEstimate": false,
+"earningsAverage": {
+"raw": 6.4605,
+"fmt": "6.46"
+},
+"earningsLow": {
+"raw": 6.3,
+"fmt": "6.30"
+},
+"earningsHigh": {
+"raw": 7.35,
+"fmt": "7.35"
+},
+"revenueAverage": {
+"raw": 25442661400,
+"fmt": "25.44B",
+"longFmt": "25,442,661,400"
+},
+"revenueLow": {
+"raw": 24049500000,
+"fmt": "24.05B",
+"longFmt": "24,049,500,000"
+},
+"revenueHigh": {
+"raw": 25936000000,
+"fmt": "25.94B",
+"longFmt": "25,936,000,000"
+}
+},
+"exDividendDate": {
+"raw": 1789344000,
+"fmt": "2026-09-14"
+},
+"dividendDate": {
+"raw": 1790812800,
+"fmt": "2026-10-01"
+}
+}
+},
+"COST": {
+"price": {
+"marketCap": {
+"raw": 462851047424,
+"fmt": "462.85B",
+"longFmt": "462,851,047,424.00"
+},
+"longName": "Costco Wholesale Corporation",
+"shortName": "Costco Wholesale Corporation",
+"exchangeName": "NasdaqGS",
+"quoteType": "EQUITY",
+"currency": "USD"
+},
+"calendarEvents": {
+"maxAge": 1,
+"earnings": {
+"earningsDate": [
+{
+"raw": 1804194000,
+"fmt": "2027-03-04"
+}
+],
+"earningsCallDate": [
+{
+"raw": 1796940000,
+"fmt": "2026-12-10"
+}
+],
+"isEarningsDateEstimate": false,
+"earningsAverage": {
+"raw": 4.93238,
+"fmt": "4.93"
+},
+"earningsLow": {
+"raw": 4.62,
+"fmt": "4.62"
+},
+"earningsHigh": {
+"raw": 5.27,
+"fmt": "5.27"
+},
+"revenueAverage": {
+"raw": 75015550110,
+"fmt": "75.02B",
+"longFmt": "75,015,550,110"
+},
+"revenueLow": {
+"raw": 71201000000,
+"fmt": "71.2B",
+"longFmt": "71,201,000,000"
+},
+"revenueHigh": {
+"raw": 76291800000,
+"fmt": "76.29B",
+"longFmt": "76,291,800,000"
+}
+},
+"exDividendDate": {
+"raw": 1795478400,
+"fmt": "2026-11-24"
+},
+"dividendDate": {
+"raw": 1796342400,
+"fmt": "2026-12-04"
+}
+}
+},
+"JPM": {
+"price": {
+"marketCap": {
+"raw": 812191645696,
+"fmt": "812.19B",
+"longFmt": "812,191,645,696.00"
+},
+"longName": "JPMorgan Chase & Co.",
+"shortName": "JP Morgan Chase & Co.",
+"exchangeName": "NYSE",
+"quoteType": "EQUITY",
+"currency": "USD"
+},
+"calendarEvents": {
+"maxAge": 1,
+"earnings": {
+"earningsDate": [
+{
+"raw": 1799933400,
+"fmt": "2027-01-14"
+}
+],
+"earningsCallDate": [
+{
+"raw": 1799933400,
+"fmt": "2027-01-14"
+}
+],
+"isEarningsDateEstimate": false,
+"earningsAverage": {
+"raw": 5.81466,
+"fmt": "5.81"
+},
+"earningsLow": {
+"raw": 5.53,
+"fmt": "5.53"
+},
+"earningsHigh": {
+"raw": 6.21,
+"fmt": "6.21"
+},
+"revenueAverage": {
+"raw": 50963147590,
+"fmt": "50.96B",
+"longFmt": "50,963,147,590"
+},
+"revenueLow": {
+"raw": 49905000000,
+"fmt": "49.91B",
+"longFmt": "49,905,000,000"
+},
+"revenueHigh": {
+"raw": 52382225000,
+"fmt": "52.38B",
+"longFmt": "52,382,225,000"
+}
+},
+"exDividendDate": {
+"raw": 1799193600,
+"fmt": "2027-01-06"
+},
+"dividendDate": {
+"raw": 1801353600,
+"fmt": "2027-01-31"
+}
+}
+},
+"BLK": {
+"price": {
+"marketCap": {
+"raw": 172736495616,
+"fmt": "172.74B",
+"longFmt": "172,736,495,616.00"
+},
+"longName": "BlackRock, Inc.",
+"shortName": "BlackRock, Inc.",
+"exchangeName": "NYSE",
+"quoteType": "EQUITY",
+"currency": "USD"
+},
+"calendarEvents": {
+"maxAge": 1,
+"earnings": {
+"earningsDate": [
+{
+"raw": 1799933400,
+"fmt": "2027-01-14"
+}
+],
+"earningsCallDate": [
+{
+"raw": 1791977400,
+"fmt": "2026-10-14"
+}
+],
+"isEarningsDateEstimate": true,
+"earningsAverage": {
+"raw": 15.28019,
+"fmt": "15.28"
+},
+"earningsLow": {
+"raw": 13.53,
+"fmt": "13.53"
+},
+"earningsHigh": {
+"raw": 16.09,
+"fmt": "16.09"
+},
+"revenueAverage": {
+"raw": 7918348570,
+"fmt": "7.92B",
+"longFmt": "7,918,348,570"
+},
+"revenueLow": {
+"raw": 7767000000,
+"fmt": "7.77B",
+"longFmt": "7,767,000,000"
+},
+"revenueHigh": {
+"raw": 8010000000,
+"fmt": "8.01B",
+"longFmt": "8,010,000,000"
+}
+},
+"exDividendDate": {
+"raw": 1796688000,
+"fmt": "2026-12-08"
+},
+"dividendDate": {
+"raw": 1797897600,
+"fmt": "2026-12-22"
+}
+}
+},
+"TSM": {
+"price": {
+"marketCap": {
+"raw": 1782409330688,
+"fmt": "1.78T",
+"longFmt": "1,782,409,330,688.00"
+},
+"longName": "Taiwan Semiconductor Manufacturing Company Limited",
+"shortName": "Taiwan Semiconductor Manufactur",
+"exchangeName": "NYSE",
+"quoteType": "EQUITY",
+"currency": "USD"
+},
+"calendarEvents": {
+"maxAge": 1,
+"earnings": {
+"earningsDate": [
+{
+"raw": 1799933400,
+"fmt": "2027-01-14"
+}
+],
+"earningsCallDate": [
+{
+"raw": 1792044000,
+"fmt": "2026-10-15"
+}
+],
+"isEarningsDateEstimate": true,
+"earningsAverage": {
+"raw": 5.1641,
+"fmt": "5.16"
+},
+"earningsLow": {
+"raw": 5.102,
+"fmt": "5.10"
+},
+"earningsHigh": {
+"raw": 5.28,
+"fmt": "5.28"
+},
+"revenueAverage": {
+"raw": 1711868195920,
+"fmt": "1.71T",
+"longFmt": "1,711,868,195,920"
+},
+"revenueLow": {
+"raw": 1647305000000,
+"fmt": "1.65T",
+"longFmt": "1,647,305,000,000"
+},
+"revenueHigh": {
+"raw": 1778198000000,
+"fmt": "1.78T",
+"longFmt": "1,778,198,000,000"
+}
+},
+"exDividendDate": {
+"raw": 1804723200,
+"fmt": "2027-03-11"
+},
+"dividendDate": {
+"raw": 1807142400,
+"fmt": "2027-04-08"
+}
+}
+},
+"PAYX": {
+"price": {
+"marketCap": {
+"raw": 39690043392,
+"fmt": "39.69B",
+"longFmt": "39,690,043,392.00"
+},
+"longName": "Paychex, Inc.",
+"shortName": "Paychex, Inc.",
+"exchangeName": "NasdaqGS",
+"quoteType": "EQUITY",
+"currency": "USD"
+},
+"calendarEvents": {
+"maxAge": 1,
+"earnings": {
+"earningsDate": [
+{
+"raw": 1797946200,
+"fmt": "2026-12-22"
+}
+],
+"earningsCallDate": [
+{
+"raw": 1797949800,
+"fmt": "2026-12-22"
+}
+],
+"isEarningsDateEstimate": false,
+"earningsAverage": {
+"raw": 1.27626,
+"fmt": "1.28"
+},
+"earningsLow": {
+"raw": 1.24,
+"fmt": "1.24"
+},
+"earningsHigh": {
+"raw": 1.3,
+"fmt": "1.30"
+},
+"revenueAverage": {
+"raw": 1621348600,
+"fmt": "1.62B",
+"longFmt": "1,621,348,600"
+},
+"revenueLow": {
+"raw": 1617958780,
+"fmt": "1.62B",
+"longFmt": "1,617,958,780"
+},
+"revenueHigh": {
+"raw": 1625900000,
+"fmt": "1.63B",
+"longFmt": "1,625,900,000"
+}
+},
+"exDividendDate": {
+"raw": 1792972800,
+"fmt": "2026-10-26"
+},
+"dividendDate": {
+"raw": 1795564800,
+"fmt": "2026-11-25"
+}
+}
+},
+"CTAS": {
+"price": {
+"marketCap": {
+"raw": 89200369664,
+"fmt": "89.20B",
+"longFmt": "89,200,369,664.00"
+},
+"longName": "Cintas Corporation",
+"shortName": "Cintas Corporation",
+"exchangeName": "NasdaqGS",
+"quoteType": "EQUITY",
+"currency": "USD"
+},
+"calendarEvents": {
+"maxAge": 1,
+"earnings": {
+"earningsDate": [
+{
+"raw": 1805891400,
+"fmt": "2027-03-24"
+}
+],
+"earningsCallDate": [
+{
+"raw": 1797519600,
+"fmt": "2026-12-17"
+}
+],
+"isEarningsDateEstimate": true,
+"earningsAverage": {
+"raw": 1.34866,
+"fmt": "1.35"
+},
+"earningsLow": {
+"raw": 1.3,
+"fmt": "1.30"
+},
+"earningsHigh": {
+"raw": 1.37,
+"fmt": "1.37"
+},
+"revenueAverage": {
+"raw": 3032783190,
+"fmt": "3.03B",
+"longFmt": "3,032,783,190"
+},
+"revenueLow": {
+"raw": 3012000000,
+"fmt": "3.01B",
+"longFmt": "3,012,000,000"
+},
+"revenueHigh": {
+"raw": 3049519710,
+"fmt": "3.05B",
+"longFmt": "3,049,519,710"
+}
+},
+"exDividendDate": {
+"raw": 1794528000,
+"fmt": "2026-11-13"
+},
+"dividendDate": {
+"raw": 1797292800,
+"fmt": "2026-12-15"
+}
+}
+},
+"BNY": {
+"price": {
+"marketCap": {
+"raw": 94239432704,
+"fmt": "94.24B",
+"longFmt": "94,239,432,704.00"
+},
+"longName": "The Bank of New York Mellon Corporation",
+"shortName": "The Bank of New York Mellon Cor",
+"exchangeName": "NYSE",
+"quoteType": "EQUITY",
+"currency": "USD"
+},
+"calendarEvents": {
+"maxAge": 1,
+"earnings": {
+"earningsDate": [
+{
+"raw": 1800019800,
+"fmt": "2027-01-15"
+}
+],
+"earningsCallDate": [
+{
+"raw": 1800028800,
+"fmt": "2027-01-15"
+}
+],
+"isEarningsDateEstimate": false,
+"earningsAverage": {
+"raw": 2.35308,
+"fmt": "2.35"
+},
+"earningsLow": {
+"raw": 2.3,
+"fmt": "2.30"
+},
+"earningsHigh": {
+"raw": 2.45,
+"fmt": "2.45"
+},
+"revenueAverage": {
+"raw": 5750546260,
+"fmt": "5.75B",
+"longFmt": "5,750,546,260"
+},
+"revenueLow": {
+"raw": 5647985360,
+"fmt": "5.65B",
+"longFmt": "5,647,985,360"
+},
+"revenueHigh": {
+"raw": 5838931000,
+"fmt": "5.84B",
+"longFmt": "5,838,931,000"
+}
+},
+"exDividendDate": {
+"raw": 1792972800,
+"fmt": "2026-10-26"
+},
+"dividendDate": {
+"raw": 1794182400,
+"fmt": "2026-11-09"
+}
+}
+},
+"AAPL": {
+"price": {
+"marketCap": {
+"raw": 4986064338944,
+"fmt": "4.99T",
+"longFmt": "4,986,064,338,944.00"
+},
+"longName": "Apple Inc.",
+"shortName": "Apple Inc.",
+"exchangeName": "NasdaqGS",
+"quoteType": "EQUITY",
+"currency": "USD"
+},
+"calendarEvents": {
+"maxAge": 1,
+"earnings": {
+"earningsDate": [
+{
+"raw": 1801170000,
+"fmt": "2027-01-28"
+}
+],
+"earningsCallDate": [
+{
+"raw": 1793656800,
+"fmt": "2026-11-02"
+}
+],
+"isEarningsDateEstimate": true,
+"earningsAverage": {
+"raw": 2.91638,
+"fmt": "2.92"
+},
+"earningsLow": {
+"raw": 2.84,
+"fmt": "2.84"
+},
+"earningsHigh": {
+"raw": 3.18,
+"fmt": "3.18"
+},
+"revenueAverage": {
+"raw": 156576228620,
+"fmt": "156.58B",
+"longFmt": "156,576,228,620"
+},
+"revenueLow": {
+"raw": 155078500000,
+"fmt": "155.08B",
+"longFmt": "155,078,500,000"
+},
+"revenueHigh": {
+"raw": 158132000000,
+"fmt": "158.13B",
+"longFmt": "158,132,000,000"
+}
+},
+"exDividendDate": {
+"raw": 1794441600,
+"fmt": "2026-11-12"
+},
+"dividendDate": {
+"raw": 1794787200,
+"fmt": "2026-11-16"
+}
+}
+},
+"RY": {
+"price": {
+"marketCap": {
+"raw": 247666491392,
+"fmt": "247.67B",
+"longFmt": "247,666,491,392.00"
+},
+"longName": "Royal Bank of Canada",
+"shortName": "Royal Bank Of Canada",
+"exchangeName": "NYSE",
+"quoteType": "EQUITY",
+"currency": "USD"
+},
+"calendarEvents": {
+"maxAge": 1,
+"earnings": {
+"earningsDate": [
+{
+"raw": 1803562200,
+"fmt": "2027-02-25"
+}
+],
+"earningsCallDate": [
+{
+"raw": 1796304600,
+"fmt": "2026-12-03"
+}
+],
+"isEarningsDateEstimate": true,
+"earningsAverage": {
+"raw": 4.33936,
+"fmt": "4.34"
+},
+"earningsLow": {
+"raw": 4.13,
+"fmt": "4.13"
+},
+"earningsHigh": {
+"raw": 4.48801,
+"fmt": "4.49"
+},
+"revenueAverage": {
+"raw": 18879135280,
+"fmt": "18.88B",
+"longFmt": "18,879,135,280"
+},
+"revenueLow": {
+"raw": 18659000000,
+"fmt": "18.66B",
+"longFmt": "18,659,000,000"
+},
+"revenueHigh": {
+"raw": 19143946980,
+"fmt": "19.14B",
+"longFmt": "19,143,946,980"
+}
+},
+"exDividendDate": {
+"raw": 1800921600,
+"fmt": "2027-01-26"
+},
+"dividendDate": {
+"raw": 1803427200,
+"fmt": "2027-02-24"
+}
+}
+}
+},
+"week_day_2026-12-22": {
+"date": "2026-12-22",
+"weekday": "вторник",
+"earnings": [],
+"fed": [],
+"econ": [
+{
+"date": "2026-12-22",
+"time_ny": "10:00",
+"event": "CB Consumer Confidence",
+"actual": "",
+"consensus": "101.6",
+"previous": "103.3",
+"source": "ForexFactory",
+"kind": "потребители"
+}
+],
+"econ_error": "ReadTimeout",
+"econ_nasdaq": [],
+"econ_source": "ForexFactory",
+"econ_note": "Nasdaq не се изтегли (ReadTimeout) — основните данни са по ForexFactory (прогноза и предишно, без факта)",
+"earnings_error": "ReadTimeout"
+}
+}

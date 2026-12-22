@@ -382,7 +382,8 @@ def calendar(brief: dict) -> dict | None:
             own = "" if str(e.get("why") or "").startswith(("капитализация", "тегло")) or not e.get("why") else f" · {e['why']}"
             conflict = re.search(r"⚠ Yahoo: \d\d\.\d\d", str(e.get("date_note") or ""))
             lines.append(f"отчет {e.get('ticker')}" + (f" · {e['name']}" if e.get("name") else "") + (f" — {e['when']}" if e.get("when") and e["when"] != "неизвестен час" else "")
-                         + (f" (очаквана EPS {e['eps_forecast']})" if e.get("eps_forecast") else "") + own + (f" · {conflict.group(0)}" if conflict else ""))
+                         + (f" (очаквана EPS {e['eps_forecast']})" if e.get("eps_forecast") else "") + (" · прогнозна дата" if e.get("estimate") else "")   # 22.12.2026 (А2)
+                         + own + (f" · {conflict.group(0)}" if conflict else ""))
         timed = []
         for fed, rows in ((True, d.get("fed")), (False, d.get("econ"))):
             for g in econ_calendar.group_events(rows or []):

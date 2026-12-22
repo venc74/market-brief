@@ -76,7 +76,9 @@ with contextlib.redirect_stdout(io.StringIO()):
     none = preopen.fetch_weights("2026-11-11", get=boom)
 assert st["stale"] and st["as_of"] == "2026-11-11" and st["error"] == "SSGA: ConnectionError" and len(st["companies"]) == 7
 assert "днешните не се изтеглиха — SSGA: ConnectionError" in preopen.market_block(FRAMES, st, NOW)["text"][1]
-assert ok == W and none == {"error": "SSGA: ConnectionError"}
+assert {k: v for k, v in ok.items() if k != "heavy"} == W and none == {"error": "SSGA: ConnectionError"}
+# 22.12.2026 (пакет 22.12, А2): и кандидатите за резервата на отчетите — компаниите с тегло ≥ 0.1% (РЕАЛНО: същият файл на SSGA към 11.11)
+assert ok["heavy"][:7] == [c["ticker"] for c in W["companies"]] and 150 < len(ok["heavy"]) < 260 and "BRK-B" in ok["heavy"], (len(ok["heavy"]), ok["heavy"][:10])
 print("  ✓ без фючърси / без тегла / без бар за компания / теглата от предишния ден")
 
 print("── 4. СИНТЕТИЧНО: гап нагоре и няма гап ──")
