@@ -19,16 +19,18 @@ TXT = {"KOID": rd("robotics_koid_2026-12-18.csv"), "BOTZ": rd("robotics_botz_202
 DAYS = json.loads(rd("robotics_news_2026-12-14_18.json"))["days"]
 MOV = json.loads(rd("robotics_moves_2026-12.json"))
 D18, D24 = "2026-12-18", "2026-11-24"
+YCHECK = json.loads(rd("robotics_yahoo_check_2026-12-22.json"))["check"]                    # 22.12.2026 (В2): РЕАЛНАТА проверка срещу Yahoo
+YCHK = lambda syms: {x: YCHECK.get(x, False) for x in syms}
 KNOWN = set(MOV[D18]) | {"NVDA", "TSLA"}                                                     # търгуваните в САЩ (живо — картата на SEC и универсът)
 
 # 1. съставът (РЕАЛНО)
 F = {f: rb.PARSERS[f](TXT[f], KNOWN) for f in TXT}
-assert {f: (a, len(r)) for f, (a, r) in F.items()} == {"KOID": ("2026-12-18", 50), "BOTZ": ("2026-12-18", 81), "ROBO": ("2026-12-17", 79)}, {f: (a, len(r)) for f, (a, r) in F.items()}
+assert {f: (a, len(r)) for f, (a, r) in F.items()} == {"KOID": ("2026-12-18", 50), "BOTZ": ("2026-12-18", 80), "ROBO": ("2026-12-17", 79)}, {f: (a, len(r)) for f, (a, r) in F.items()}   # 22.12.2026 (В2): BOTZ без „Nasdaq 100 E-mini Mar27“
 koid = {r["name"]: r for r in F["KOID"][1]}
-assert koid["COGNEX CORP"]["ticker"] == "CGNX" and koid["HARMONIC DRIVE SYSTEMS INC"] == {"name": "HARMONIC DRIVE SYSTEMS INC", "weight": 1.97, "local": "6324"}
+assert koid["COGNEX CORP"]["ticker"] == "CGNX" and koid["HARMONIC DRIVE SYSTEMS INC"] == {"name": "HARMONIC DRIVE SYSTEMS INC", "weight": 1.97, "local": "6324", "isin": "JP3765150002"}
 assert koid["INFINEON TECHNOLOGIES AG"].get("local") == "IFX" and koid["MOOG INC-CLASS A"]["ticker"] == "MOG-A", "голият европейски символ не е американски тикър"
 assert not any(re.search(r"\b(?:YEN|RENMINBI|DOLLAR|EURO|KRONE|CASH)\b", r["name"].upper()) for f in F for r in F[f][1]), "парите и валутите не са в кошницата"
-B = {"updated": "2026-12-19", "funds": {f: {"as_of": a, "fetched": "2026-12-19", "rows": r} for f, (a, r) in F.items()}}
+B = {"updated": "2026-12-19", "funds": {f: {"as_of": a, "fetched": "2026-12-19", "rows": r, "schema": 2} for f, (a, r) in F.items()}}   # 22.12.2026 (В2): schema 2 — с ISIN
 M = rb.members(B); by = {m["name"]: m for m in M}
 us = [m["ticker"] for m in M if m.get("ticker")]
 assert len(us) == 59 and set(us) == set(MOV[D18]) - {"SPY"} and not {"NVDA", "TSLA"} & set(us) and not any(m["name"] in ("Nvidia", "Tesla") for m in M)
@@ -90,17 +92,17 @@ def col(days):
     asked.append(sorted(days))
     return {d.isoformat(): rows.get(d.isoformat(), []) for d in days}, [], {}
 fnd = lambda f, day, known: {"as_of": F[f][0], "rows": F[f][1]}
-r = rb.build("2026-12-19", SINCE, {}, [], now=NOW, collect_fn=col, fund_fn=fnd)
+r = rb.build("2026-12-19", SINCE, {}, [], now=NOW, collect_fn=col, fund_fn=fnd, yahoo_fn=YCHK)
 assert len(asked[0]) == 15 and r["history_days"] == 14 and not r["history_missing"] and "Agility Robotics" in [x["name"] for x in r["new_names"]]
 assert next(m for m in r["members"] if m["name"] == "Agility Robotics") == {"name": "Agility Robotics", "src": ["новини"], "ticker": "AGLT"} and "AGLT" in rb.us_tickers()
-r2 = rb.build("2026-12-19", SINCE, {}, [], now=NOW, collect_fn=col, fund_fn=fnd)
+r2 = rb.build("2026-12-19", SINCE, {}, [], now=NOW, collect_fn=col, fund_fn=fnd, yahoo_fn=YCHK)
 assert [s["key"] for s in r2["news"]["stories"]] == [s["key"] for s in r["news"]["stories"]] and "words" not in json.dumps(r["news"])
 assert [x["name"] for x in r2["new_names"]] == [x["name"] for x in r["new_names"]] and len(asked[1]) == 2, "повторното пускане: същите нови; теглят се само дните от прозореца"
-r3 = rb.build("2026-12-21", NOW, {}, [], now=NOW + dt.timedelta(days=2), collect_fn=col, fund_fn=fnd)
+r3 = rb.build("2026-12-21", NOW, {}, [], now=NOW + dt.timedelta(days=2), collect_fn=col, fund_fn=fnd, yahoo_fn=YCHK)
 assert not [x for x in r3["new_names"] if x["name"] == "Agility Robotics"] and "AGLT" in rb.us_tickers(), "на другия ден името вече е в кошницата"
-late = rb.build("2027-03-15", dt.datetime(2027, 3, 12, 6, tzinfo=dt.timezone.utc), {}, [], now=dt.datetime(2027, 3, 15, 6, tzinfo=dt.timezone.utc), collect_fn=col, fund_fn=fnd)
+late = rb.build("2027-03-15", dt.datetime(2027, 3, 12, 6, tzinfo=dt.timezone.utc), {}, [], now=dt.datetime(2027, 3, 15, 6, tzinfo=dt.timezone.utc), collect_fn=col, fund_fn=fnd, yahoo_fn=YCHK)
 assert "AGLT" not in rb.us_tickers() and late["basket"]["n_us"] == 59, "45 дни без повторение — излиза"
-bad = rb.build("2026-12-22", SINCE, {}, [], now=dt.datetime(2026, 12, 22, 6, tzinfo=dt.timezone.utc), collect_fn=lambda d: ({}, [], {**{f"Google News {x:%d.%m}": "ReadTimeout" for x in d}, **{f: "HTTP 503" for f in config.ROBOTICS_FEEDS}}), fund_fn=fnd)
+bad = rb.build("2026-12-22", SINCE, {}, [], now=dt.datetime(2026, 12, 22, 6, tzinfo=dt.timezone.utc), collect_fn=lambda d: ({}, [], {**{f"Google News {x:%d.%m}": "ReadTimeout" for x in d}, **{f: "HTTP 503" for f in config.ROBOTICS_FEEDS}}), fund_fn=fnd, yahoo_fn=YCHK)
 assert bad["news"]["ok"] is False and bad["history_missing"]
 
 # 7. груповото движение (РЕАЛНО)

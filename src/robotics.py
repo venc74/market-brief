@@ -44,6 +44,7 @@ def name_key(name: str | None) -> str:
 def nice_name(name: str | None) -> str:
     """Името от файла на фонда за показване: без правната форма, с главни първи букви („REGAL REXNORD CORP“ → „Regal Rexnord“). Чиста функция."""
     s = re.sub(r"(?i)\s*-\s*(?:SPON.*|CLASS \w|CL \w|SPS ADR|ADR|REG|[A-H](?: SHS)?)$", "", re.sub(r"\s+", " ", re.sub(r"\(.*?\)", " ", str(name or ""))).strip(" ."))
+    s = re.sub(r"(?i)\b(CORP|CO|LTD|INC)\s*/\s*[A-Z]+$", r"\1", s)                 # 22.12.2026 (В2): „FUJI CORP/AICHI“ → Fuji
     ws = s.split(" ")
     while len(ws) > 1 and re.sub(r"[^A-Z]", "", re.sub(r"-.*$", "", ws[-1].upper())) in _CORP | {""}:
         ws.pop()
@@ -55,13 +56,15 @@ def _row(sym: str, name: str, weight, us_known: set | None, isin: str = "") -> d
     sym, name = str(sym or "").strip(), str(name or "").strip()
     if not sym or not name or re.match(r"(?i)cash\b", sym) or re.search(r"(?i)^cash\b", name):
         return None
+    if re.search(config.ROBOTICS_NON_EQUITY, name) or re.search(config.ROBOTICS_NON_EQUITY_SYM, sym):      # 22.12.2026 (В2): само акции
+        return None
     base = re.sub(r"\s+(?:US|UW|UN|UQ)$", "", sym)
     us = bool(_US.fullmatch(base)) and (base.replace("/", "-") in us_known if us_known else isin[:2] in ("", "US"))
     try:
         w = float(str(weight).rstrip("%") or 0)
     except ValueError:
         w = None
-    return {"name": name, "weight": w, **({"ticker": base.replace("/", "-")} if us else {"local": sym})}
+    return {"name": name, "weight": w, **({"ticker": base.replace("/", "-")} if us else {"local": sym, **({"isin": isin} if isin else {})})}
 
 
 def parse_koid(text: str, us_known: set | None = None) -> tuple[str, list[dict]]:
@@ -142,27 +145,108 @@ def refresh_funds(basket: dict, today: dt.date, us_known: set | None = None, fet
     funds, month = basket.setdefault("funds", {}), today.isoformat()[:7]
     for f in config.ROBOTICS_FUNDS:
         old = funds.get(f) or {}
-        if old.get("rows") and str(old.get("fetched"))[:7] == month:
+        if old.get("rows") and str(old.get("fetched"))[:7] == month and old.get("schema", 1) >= config.ROBOTICS_BASKET_SCHEMA:   # 22.12.2026 (В2): стар запис — пак
             continue
         r = (fetch or fetch_fund)(f, today, us_known)
         if r.get("rows"):
-            funds[f] = {"as_of": r["as_of"], "fetched": today.isoformat(), "rows": r["rows"]}
+            funds[f] = {"as_of": r["as_of"], "fetched": today.isoformat(), "rows": r["rows"], "schema": config.ROBOTICS_BASKET_SCHEMA}
             basket["updated"] = today.isoformat()
         else:
             funds[f] = {**old, "error": r.get("error") or "празен отговор", "error_on": today.isoformat()}
     return basket
 
 
+def yahoo_candidates(local: str | None, isin: str | None = None, name: str | None = None) -> list[str]:
+    """
+    22.12.2026 (пакет 22.12, В2): чуждият символ от фонда → възможните тикъри в Yahoo, по ред. „6134 JP“ → 6134.T; „2395 TT“ → 2395.TW; „688297 C1“ → 688297.SS;
+    „EKTAB SS“ → EKTA-B.ST; „2590 HK“ → 2590.HK. Без борса (KOID) — по държавата от ISIN (6324 + JP… → 6324.T; китайски „-H“ → Хонконг; „-A“ — Шанхай / Шенжен по кода;
+    Корея — .KS, после .KQ). Без ISIN и без борса — [] (по-добре без тикър, отколкото грешен). Кой е верният — решава проверката срещу Yahoo (resolve_yahoo). Чиста функция.
+    """
+    parts = str(local or "").strip().split()
+    if not parts:
+        return []
+    code, ex, cc = parts[0].upper(), (parts[1].upper() if len(parts) > 1 else ""), str(isin or "")[:2].upper()
+    hk = lambda c: [c.lstrip("0").zfill(4) + ".HK"] if c.isdigit() else []
+    cn = lambda c: [c + (".SS" if c[0] in "69" else ".SZ")] if c.isdigit() and len(c) == 6 else []
+    st = lambda c: [re.sub(r"(?<=\w{2})([AB])$", r"-\1", c) + ".ST"]
+    if ex:
+        if ex == "HK":
+            return hk(code)
+        if ex in ("C1", "C2", "CH"):
+            return cn(code)
+        if ex == "SS":
+            return st(code)
+        if ex in ("KS", "KQ"):
+            return [code + ".KS", code + ".KQ"] if ex == "KS" else [code + ".KQ", code + ".KS"]
+        suf = config.ROBOTICS_YAHOO_SUFFIX.get(ex)
+        return [code.replace("/", "-") + suf] if suf else []
+    if cc == "CN":
+        return hk(code) if re.search(r"-H\b|\bH SHS?\b", str(name or "").upper()) or len(code) < 6 else cn(code)
+    if cc == "SE":
+        return st(code)
+    if cc in ("HK", "KY", "BM"):
+        return hk(code)
+    return [code + suf for suf in config.ROBOTICS_ISIN_SUFFIX.get(cc, [])]
+
+
+def _yahoo_has_bars(symbols: list[str]) -> dict[str, bool]:
+    """Кои от тикърите имат дневни бари в Yahoo за последните 10 дни (едно теглене). Провал → вдига (resolve_yahoo го хваща)."""
+    import yfinance as yf
+    df = yf.download(symbols, period="10d", interval="1d", auto_adjust=False, progress=False, threads=True, group_by="column")
+    c = df["Close"] if "Close" in df else df
+    if hasattr(c, "columns"):
+        return {s: bool(s in c.columns and c[s].notna().any()) for s in symbols}
+    return {symbols[0]: bool(c.notna().any())} if symbols else {}
+
+
+def resolve_yahoo(basket: dict, check=None) -> dict:
+    """
+    22.12.2026 (В2): тикърът в Yahoo за всеки чужд ред — първият кандидат с дневни бари; пази се в basket["yahoo"] {„символ|ISIN“: тикър | None} и не се проверява
+    пак (новите символи — веднъж, при опресняването на състава). check(тикъри) → {тикър: има ли бари} — за тестовете. Провал на проверката → нищо не се записва
+    (следващото пускане опитва пак). Мутира и връща basket; → {"checked", "resolved", "unresolved", "error"}.
+    """
+    ym = basket.setdefault("yahoo", {})
+    todo = {}
+    for d in (basket.get("funds") or {}).values():
+        for r in d.get("rows") or []:
+            if r.get("local"):
+                k = f"{r['local']}|{r.get('isin') or ''}"
+                if k not in ym:
+                    todo[k] = yahoo_candidates(r["local"], r.get("isin"), r.get("name"))
+    stat = {"checked": len(todo), "resolved": 0, "unresolved": [], "error": None}
+    if not todo:
+        return stat
+    cands = sorted({c for v in todo.values() for c in v})
+    try:
+        ok = (check or _yahoo_has_bars)(cands) if cands else {}
+    except Exception as e:
+        stat["error"] = type(e).__name__
+        print(f"[robotics] Yahoo тикърите на чуждите не се провериха: {type(e).__name__}: {e}")
+        return stat
+    for k, v in todo.items():
+        ym[k] = next((c for c in v if ok.get(c)), None)
+        if ym[k]:
+            stat["resolved"] += 1
+        else:
+            stat["unresolved"].append(k.split("|")[0])
+    return stat
+
+
 def members(basket: dict | None, names: dict | None = None) -> list[dict]:
     """Кошницата, слята по дружество: [{"name", "ticker" | "local", "src": ["KOID", …, "новини"]}] — без NVDA / TSLA. names — {тикър: име} за показване. Чиста функция."""
     out: dict[str, dict] = {}
     by_t: dict[str, str] = {}
+    ym = (basket or {}).get("yahoo") or {}
     for f, d in ((basket or {}).get("funds") or {}).items():
         for r in d.get("rows") or []:
             t = r.get("ticker")
             if t in config.ROBOTICS_EXCLUDE or name_key(r["name"]) in config.ROBOTICS_EXCLUDE_NAMES:
                 continue
-            k = by_t.get(t) if t else None
+            if not t and (re.search(config.ROBOTICS_NON_EQUITY, r["name"]) or re.search(config.ROBOTICS_NON_EQUITY_SYM, str(r.get("local") or ""))):   # 22.12.2026 (В2): записаният състав
+                continue
+            y = ym.get(f"{r.get('local')}|{r.get('isin') or ''}") if not t else None               # 22.12.2026 (В2): чуждият тикър като в Yahoo
+            lk = "L:" + (y or re.sub(r"\s+", " ", str(r.get("local") or "")).upper()) if not t and r.get("local") else None   # един символ — едно дружество (Fuji 6134)
+            k = (by_t.get(t) if t else None) or (by_t.get(lk) if lk else None)
             k = k or name_key(r["name"])
             m = out.setdefault(k, {"name": (names or {}).get(t) or nice_name(r["name"]), "src": []})
             if t:
@@ -170,6 +254,10 @@ def members(basket: dict | None, names: dict | None = None) -> list[dict]:
                 m["ticker"] = t
             elif not m.get("ticker"):
                 m.setdefault("local", r.get("local"))
+                if y:
+                    m.setdefault("yahoo", y)
+            if lk:
+                by_t.setdefault(lk, k)
             if f not in m["src"]:
                 m["src"].append(f)
     for n, d in ((basket or {}).get("news_names") or {}).items():
@@ -414,7 +502,8 @@ def _sec_names() -> dict:
     return _load("sec_tickers.json").get("map") or {}
 
 
-def build(today: str, since: dt.datetime, names: dict | None = None, pool: list | None = None, *, now: dt.datetime | None = None, collect_fn=None, fund_fn=None) -> dict:
+def build(today: str, since: dt.datetime, names: dict | None = None, pool: list | None = None, *, now: dt.datetime | None = None, collect_fn=None, fund_fn=None,
+          yahoo_fn=None) -> dict:
     """
     Блокът на деня (без цените — те са отделна стъпка: move). since — началото на прозореца на новините (като на „Значими новини“); pool — нашият пазарен пул.
     Пише data/robotics_basket.json и data/robotics_news.json (само броят по име и ден, последните ROBOTICS_NAME_DAYS дни).
@@ -425,6 +514,7 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
     sec = _sec_names()
     us_known = (set(sec.values()) | set(names or {})) if sec else None
     basket = refresh_funds(_load(BASKET_NAME), day, us_known, fund_fn)
+    ystat = resolve_yahoo(basket, yahoo_fn) if yahoo_fn is not False else {}          # 22.12.2026 (В2): чуждите тикъри като в Yahoo
 
     # новините: дните от прозореца + пълните дни без запис (първото пускане — 14 дни назад)
     saved = _load(NEWS_NAME)
@@ -473,6 +563,7 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
     win = [f"Google News {d:%d.%m}" for d in window]
     ok = any(d.isoformat() in by_day for d in window) or any(f not in errs for f in config.ROBOTICS_FEEDS)
     return {"basket": {"updated": basket.get("updated"), "funds": {f: {k: d.get(k) for k in ("as_of", "fetched", "error", "error_on") if d.get(k)} | {"n": len(d.get("rows") or [])}
-                                                                        for f, d in basket["funds"].items()}, "n": len(mem), "n_us": sum(1 for m in mem if m.get("ticker") and ":" not in m["ticker"])},
+                                                                        for f, d in basket["funds"].items()}, "n": len(mem), "n_us": sum(1 for m in mem if m.get("ticker") and ":" not in m["ticker"]),
+                       "n_yahoo": sum(1 for m in mem if m.get("yahoo")), "yahoo_check": ystat},
             "members": mem, "new_names": fresh, "history_days": len(state), "history_missing": [d.isoformat() for d in sorted(back) if d.isoformat() not in state and d < now.date()],
             "news": {"ok": ok, "n": len(items), "stories": slim(fresh_st), "repeated": [s["key"] for s in repeat_st], "errors": {k: v for k, v in errs.items() if k in win or k in config.ROBOTICS_FEEDS}}}

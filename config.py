@@ -1000,6 +1000,19 @@ ROBOTICS_NAME_STOP = {"AI", "US", "U.S", "THE", "A", "CHINA", "CHINESE", "PHYSIC
 # премаркетът — същите 5 имена / 5% (3 от 33 сесии)
 ROBOTICS_MOVE_DAY_MIN_PCT = float(os.getenv("ROBOTICS_MOVE_DAY_MIN_PCT", 5.0))
 ROBOTICS_MOVE_DAY_MIN_SHARE = float(os.getenv("ROBOTICS_MOVE_DAY_MIN_SHARE", 0.20))
+# 22.12.2026 (пакет 22.12, В2): кошницата — само акции (вън фючърси / индекси / пари: „Nasdaq 100 E-mini Mar27“ в BOTZ), едно дружество веднъж (Fuji 6134 беше два пъти —
+# различни имена в BOTZ и ROBO, един символ), чуждите — с тикъра като в Yahoo (6324.T, 2049.TW), проверен срещу Yahoo (има дневни бари) и пазен в data/robotics_basket.json.
+ROBOTICS_NON_EQUITY = r"(?i)\be-?mini\b|\bfutures?\b|\bfut\b|\bswap\b|money market|treasury bill|\bcash\b|\bcollateral\b"
+ROBOTICS_NON_EQUITY_SYM = r"(?i)\s(?:Index|Curncy|Comdty)$"
+ROBOTICS_BASKET_SCHEMA = 2                                               # 2 — с ISIN на чуждите редове (KOID дава символа без борса); по-стар запис → съставът се тегли пак
+# борсата по Bloomberg (както я дават BOTZ / ROBO: „6134 JP“) → наставката на Yahoo
+ROBOTICS_YAHOO_SUFFIX = {"JP": ".T", "JT": ".T", "TT": ".TW", "TW": ".TW", "KS": ".KS", "KQ": ".KQ", "HK": ".HK", "C1": ".SS", "C2": ".SZ", "CH": "", "SW": ".SW", "SE": ".SW",
+                         "CN": ".TO", "CT": ".TO", "NO": ".OL", "GR": ".DE", "GY": ".DE", "FP": ".PA", "SS": ".ST", "FH": ".HE", "LN": ".L", "IM": ".MI", "NA": ".AS", "SM": ".MC",
+                         "AU": ".AX", "AT": ".AX", "DC": ".CO", "BB": ".BR", "IT": ".TA", "IN": ".NS", "IB": ".BO", "SP": ".SI", "AV": ".VI", "PL": ".LS", "NZ": ".NZ", "ID": ".IR"}
+# без борса (KOID) — по държавата от ISIN; Европа — основната борса първо, после другите (STMMI с NL ISIN е в Милано)
+ROBOTICS_ISIN_SUFFIX = {"JP": [".T"], "TW": [".TW"], "KR": [".KS", ".KQ"], "HK": [".HK"], "KY": [".HK"], "BM": [".HK"], "DE": [".DE"], "FR": [".PA"], "NL": [".AS", ".MI", ".PA"],
+                        "BE": [".BR"], "IT": [".MI"], "CH": [".SW"], "SE": [".ST"], "AU": [".AX"], "GB": [".L"], "FI": [".HE"], "NO": [".OL"], "DK": [".CO"], "CA": [".TO"],
+                        "IL": [".TA"], "ES": [".MC"], "AT": [".VI"], "IE": [".IR", ".L"], "LU": [".AS", ".PA", ".DE"]}
 # 02.11.2026 (поправки след брифа, т. 4): прозорците на новините (главните, наблюдаваните, крипто) започват от ПРЕДИШНИЯ бриф — часът на брифа в деня на последната
 # NYSE сесия (sessions.news_window_start): понеделник 72 ч, след празник 48 ч, иначе 24 ч; крипто — не по-малко от CRYPTO_NEWS_HOURS. До 02.11 — фиксирани 24 / 24 / 30 ч.
 BRIEF_TIME_BERLIN = os.getenv("BRIEF_TIME_BERLIN", "07:30")         # часът на брифа (cron-job.org, Europe/Berlin) — началото на прозореца е този час в деня на последната сесия
