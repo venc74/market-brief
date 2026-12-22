@@ -1049,10 +1049,11 @@ def has_news(res: dict) -> bool:
     Повод за имейл: нещо, което карето показва на главната страница — ниво или гап при днешните карти, гап при наблюдавани, гап ≥ +10% (EP), сутрешните EP кандидати
     (10.11.2026), груповото движение (04.12.2026) или излезли данни. Новините и големите имена от S&P 500 сами — не (12.11 и 04.12.2026).
     20.12.2026 (пакет 20.12): данните са числата (econ_today), не заглавията — те са в одита; върху 32-те записани карета (04.11–18.12) поводът е същият без 13.11.
+    22.12.2026 (пакет 22.12, Б1): и име с тегло > 2% в S&P 500 с гап ≥ ±3% само по себе си (отменя правилото от 12.11 / 04.12; GOOGL +3.8% на 21.12 — без имейл).
     """
     from src import main_page
     return bool(any(res.get(k) for k in ("gaps", "watch", "cards", "ep_morning")) or main_page.card_levels(res) or (res.get("econ_today") or {}).get("released")
-                or (res.get("group_moves") or {}).get("rows"))
+                or (res.get("group_moves") or {}).get("rows") or (res.get("market") or {}).get("mega"))
 
 
 def qm_ep_sector_bounce(gaps: list[dict]) -> list[dict]:
@@ -1085,7 +1086,8 @@ def email_subject(res: dict) -> str:
     if rc:
         return f"Режимът е сменен в {rc['at']}: {rc['from']} → {rc['to']}"
     parts = [x for x in (f"{len(res['gaps'])} гапа" if res["gaps"] else "", f"{len(lv)} нива" if lv else "", f"{len(res['cards'])} карти" if res.get("cards") else "",
-                         f"{len(res['watch'])} наблюдавани" if res["watch"] else "") if x]
+                         f"{len(res['watch'])} наблюдавани" if res["watch"] else "",
+                         f"{len((res.get('market') or {}).get('mega'))} от > 2% в S&P" if (res.get("market") or {}).get("mega") else "") if x]          # 22.12.2026 (Б1)
     return f"Преди отварянето · {day[8:10]}.{day[5:7]}" + (" — " + ", ".join(parts) if parts else "")
 
 

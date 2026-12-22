@@ -98,7 +98,8 @@ with contextlib.redirect_stdout(io.StringIO()):
     resx = preopen.run(NOW, frames5={}, brief={}, records=[], watched=[], universe=[], market_fn=lambda syms: 1 / 0, weights_fn=lambda day: W)
 assert res["market"]["text"] == T and "market" not in res0
 assert resx["market"]["futures_missing"] and "без цена в премаркета (Yahoo: ZeroDivisionError)" in resx["market"]["text"][0]
-assert not preopen.has_news(res)                                                      # фючърсите не пращат имейл сами
+assert not preopen.has_news({**res, "market": {**res["market"], "mega": []}})          # фючърсите не пращат имейл сами
+assert preopen.has_news(res) and "1 от > 2% в S&P" in preopen.email_subject(res)      # 22.12.2026 (Б1): NVDA −10.8% (тегло > 2%) — вече повод сам по себе си
 src = (ROOT / "src" / "preopen.py").read_text(encoding="utf-8")
 assert "market_fn=fetch_market, weights_fn=fetch_weights," in src                   # main() тегли и двете (16.11: + calendar_fn)
 day = {**FX["preopen"], "market": res["market"]}
