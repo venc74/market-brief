@@ -62,7 +62,7 @@ b = copy.deepcopy(B19); b["watch"] = rows
 with q():
     page = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", render.render_dashboard(b, publish=False))))
 assert "Тикър Цена · ден 50 / 200DMA RS спрямо S&P 4 / 12 седм. Отчет ADR · 52-седм. връх В брифа · събития" in page and "Short interest" not in page
-assert "TDOC Teladoc Health, Inc. $8.63" in page and "ADR 5.5% под 52-седм. връх -12.7%" in page and "ADR 3.4% под 52-седм. връх -1.3%" in page
+assert "TDOC Teladoc Health $8.63" in page and "ADR 5.5% под 52-седм. връх -12.7%" in page and "ADR 3.4% под 52-седм. връх -1.3%" in page   # 22.12.2026 (Е6): едно име — по общата карта (render.unified_names)
 src = (ROOT / "src" / "main.py").read_text(encoding="utf-8") + (ROOT / "src" / "data_warnings.py").read_text(encoding="utf-8")
 assert "watch_info" not in src and "LAST_INFO" not in src and "_watch_info_warning" not in src
 assert data_warnings.collect({}, {}) == []

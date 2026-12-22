@@ -62,6 +62,7 @@ def _neglect_label(ret63_pct, neglect):
 env.globals["neglect_label"] = _neglect_label
 env.filters["cname"] = names.display_name            # 08.10: име на компания за показване — без правни окончания, рязане по граница на дума с «…»
 _NAME_LOGGED: set = set()
+_NAME_MAP: dict = {}                     # 22.12.2026 (Е6): общата карта на имената за текущото рендиране (unified_names; задава се в render_dashboard / render_email)
 
 
 def cname_t(company, ticker, limit=None, strip=True) -> str:
@@ -69,6 +70,8 @@ def cname_t(company, ticker, limit=None, strip=True) -> str:
     17.11.2026 (пакет 1, т. 5): името на компанията за показване до тикъра — никога тикърът втори път („CSX CSX“: „CSX Corporation“ → „CSX“). Името = тикъра или
     липсва → "" (само тикърът) и ред в лога (веднъж на тикър).
     """
+    if ticker and _NAME_MAP.get(ticker):                                          # 22.12.2026 (Е6): едно име навсякъде — по общата карта
+        company = _NAME_MAP[ticker]
     out = names.display_name(company, limit, strip) if company else ""
     if not out or out.strip().upper() == str(ticker or "").upper():
         if ticker and ticker not in _NAME_LOGGED:
@@ -168,6 +171,60 @@ def short_name(ticker: str | None, company: str | None = None, name_map: dict | 
     out = names.cut_words(n, limit) if limit else n
     if out.upper() == str(ticker or "").upper():
         return ""
+    return out
+
+
+_NAME_CARD_KEYS = ("action", "watchlist", "glb_candidates", "qm_breakouts", "qm_ep", "trend_no_growth")
+
+
+def unified_names(brief: dict | None) -> dict:
+    """
+    22.12.2026 (пакет 22.12, Е6): едно име на компания навсякъде в едно пускане — тикър с карта (Yahoo, полето company) носи името от картата и в таблиците
+    без company (книгите, „Тренд без ръст“, радарът), иначе — brief["names"] (Wikipedia / наблюдаваните). До 22.12: „THC · Tenet Healthcare“ на главната и
+    „THC · Tenet Health“ в одита; „CVLT · Commvault Systems“ / „CommVault Systems“; „CSCO · Cisco Systems“ (картата) / „CSCO · Cisco“ (книгата). Първо — картите
+    (config-редът на _NAME_CARD_KEYS), после наблюдаваните (полето name), после всеки друг запис с ticker и company. → нов речник; входът не се мени. Чиста функция.
+    """
+    b = brief or {}
+    base = dict(b.get("names") or {})
+    out = dict(base)
+    seen = set()
+
+    def take(o, field="company"):
+        t, c = o.get("ticker"), o.get(field)
+        if not t or not isinstance(t, str) or t in seen or not isinstance(c, str) or not c.strip():
+            return
+        n = short_name(t, c, None, limit=0)                                    # пълното — съкращава се при показването
+        if not n:
+            return
+        seen.add(t)
+        old = short_name(t, None, base, limit=0) if base.get(t) else ""
+        ow, nw = old.lower().split(), n.lower().split()
+        if old and len(ow) < len(nw) and nw[:len(ow)] == ow:                   # краткото е цяло начало на дългото („Cisco“ ⊂ „Cisco Systems“) — остава краткото, без „…“
+            return
+        if old and len(n) > 26 >= len(old) and ow[:1] == nw[:1]:               # дългото би се рязало („Science Applications…“), краткото се събира — краткото
+            return
+        out[t] = n
+
+    def walk(o, depth=0):
+        if depth > 8:
+            return
+        if isinstance(o, dict):
+            take(o)
+            for k, v in o.items():
+                if k != "names":
+                    walk(v, depth + 1)
+        elif isinstance(o, list):
+            for x in o:
+                walk(x, depth + 1)
+    try:
+        for k in _NAME_CARD_KEYS:
+            walk(b.get(k))
+        for w in b.get("watch") or []:                                             # наблюдаваните — ръчно подбраното име от списъка (DOCU „DocuSign, Inc.“, не „Docusign“)
+            if isinstance(w, dict):
+                take(w, "name")
+        walk({k: v for k, v in b.items() if k not in _NAME_CARD_KEYS})
+    except Exception as e:
+        print(f"[render] unified_names: {type(e).__name__}: {e}")
     return out
 
 
@@ -773,7 +830,10 @@ def qm_position_note(pos: dict | None) -> str | None:
 
 def _tile_name(c: dict, name_map: dict | None, limit: int) -> str:
     """10.12.2026 (пакет 10.12, В1): името в „Нови днес“ — short_name (картата, иначе brief["names"]); „BMRN · BMRN“ (QM картата носи company = тикъра) → „BMRN · BioMarin Pharmaceutical“."""
-    return short_name(c.get("ticker"), c.get("company") or c.get("name"), name_map, limit)
+    t = c.get("ticker")
+    if t and (name_map or {}).get(t):                                             # 22.12.2026 (Е6): името от общата карта (render.unified_names) — едно навсякъде
+        return short_name(t, None, name_map, limit)
+    return short_name(t, c.get("company") or c.get("name"), name_map, limit)
 
 
 def novelty_tile(screener: str, c: dict, name_map: dict | None = None) -> dict:
@@ -1344,8 +1404,12 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
     """
     today = as_of or dt.date.today()
     tpl = env.get_template("dashboard.html.j2")
+    data_brief = brief                                                            # 22.12.2026 (Е6): данните (огледалото в docs/data) — без промяна
+    brief = {**brief, "names": unified_names(brief)}                              # едно име на компания на двете страници (картата, иначе Wikipedia)
     _nm = brief.get("names") or {}
-    env.globals["tname"] = lambda t, company=None: short_name(t, company, _nm)          # 16.11.2026 (т. 14): „R · Ryder“ — името след тикъра
+    global _NAME_MAP
+    _NAME_MAP = _nm
+    env.globals["tname"] = lambda t, company=None: short_name(t, None if _nm.get(t) else company, _nm)   # 16.11.2026 (т. 14): „R · Ryder“; 22.12 (Е6): по общата карта
     gen_time, gen_tz = generated or berlin_clock()         # един вик — часът и етикетът са от един и същи момент
     ctx = dict(
         closed_notice=closed_notice,
@@ -1485,7 +1549,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
     day = today.isoformat()
     (archive / f"{day}.html").write_text(main_html.replace('href="audit.html"', f'href="{day}-audit.html"'), encoding="utf-8")
     (archive / f"{day}-audit.html").write_text(audit.replace('href="index.html"', f'href="{day}.html"'), encoding="utf-8")
-    _publish_history(brief)
+    _publish_history(data_brief)
     return audit
 
 
@@ -1536,6 +1600,9 @@ def render_email(brief: dict) -> str:
     """
     from markupsafe import Markup
     today = dt.date.today()
+    brief = {**brief, "names": unified_names(brief)}                              # 22.12.2026 (Е6): едно име — както на страниците
+    global _NAME_MAP
+    _NAME_MAP = brief["names"]
     mp = main_page.for_template(brief)
     regime = brief["thermometer"]["regime"]
     # v2 · компактна секция „Сигнали днес" (Секции 3.3 + 3.4) — само ако има данни

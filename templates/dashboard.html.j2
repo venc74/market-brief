@@ -1008,7 +1008,7 @@
   {% endif %}
   {# 29.10.2026 (разходката, т. 6): ред с факти от кода (без AI); тикър със събития (новини / Form 4) се разгъва с клик; без събития — само редът #}
   {% macro wt_cells(w) %}{% set f = w.facts or {} %}{% set p = f.price or {} %}{% set e = f.earnings or {} %}
-    <span class="wt-t">{{ w.ticker }}{% if w.name %}<span class="wt-name">{{ w.name }}</span>{% endif %}</span>
+    {% set wn = (w.name|cname_t(w.ticker)) if w.name else "" %}<span class="wt-t">{{ w.ticker }}{% if wn %}<span class="wt-name">{{ wn }}</span>{% endif %}</span>{# 22.12.2026 (Е6): по общата карта на имената #}
     {# 17.12.2026 (watch-1712): чужда борса — цената във валутата ѝ и местният ден на сесията („Токио, днес“); без RS, премаркет, Form 4 и 8-K #}
     {% if w.foreign %}<span data-l="Цена · ден" class="wt-num">{% if p.close is defined %}{{ money_local(p.close, (p.foreign or {}).currency or w.foreign.currency) }}{% if p.chg_1d_pct is defined %} <span class="{{ 'wt-up' if p.chg_1d_pct > 0 else ('wt-dn' if p.chg_1d_pct < 0 else 'wt-mu') }}">{{ "%+.1f"|format(p.chg_1d_pct) }}%</span>{% endif %}{% if watch_session_label(p.foreign) %}<span class="wt-name">{{ watch_session_label(p.foreign) }}{% if w.foreign_refresh %} · {{ w.foreign_refresh }}{% endif %}</span>{% endif %}{% else %}—{% endif %}</span>
     {% else %}

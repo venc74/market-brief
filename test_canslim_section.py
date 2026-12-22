@@ -92,7 +92,7 @@ t = flat(sec)
 order = [t.index(x) for x in ("CANSLIM", "Купува се днес · 1", "EXPD", "Чака пробив · 1", "ZBRA", "На радара (8)", "Излязоха от")]
 assert order == sorted(order) and "<h2>Action" not in page and "<h2>Watchlist" not in page
 assert '<details class="cs-radar">' in sec and '<details class="cs-radar" open' not in sec                           # сгънат
-assert "Тикър Сектор Цена Спрямо pivot Причина RS Дни HUM SECT✓" in t and "Здравеопазване (XLV) $432.20 +0.8% широк стоп · 13.9% · отчет 06.11 94 3 WSM" in t   # маркерът — с подсказката
+assert "Тикър Сектор Цена Спрямо pivot Причина RS Дни HUM · Humana SECT✓" in t and "Здравеопазване (XLV) $432.20 +0.8% широк стоп · 13.9% · отчет 06.11 94 3 WSM" in t   # маркерът — с подсказката   # 22.12.2026 (Е6): едно име — по общата карта (render.unified_names)
 assert page.index('<section id="canslim">') < page.index("Track Record v2") and page.index("Track Record v2") < page.index("Buy-stop кандидати — измерване")
 empty = copy.deepcopy(B16); empty["action"] = []; empty["watchlist"] = []                                            # СИНТЕТИЧНО: празен ден
 with q():

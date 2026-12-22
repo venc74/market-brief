@@ -95,7 +95,7 @@ sec = page[page.index("<h2>🔎 Наблюдавани тикъри"):]; sec = s
 assert sec.count('<div class="wt-row wt-head">') == 1 and sec.count('<span class="wt-t">') == 14
 assert sec.count('<details class="wt-item">') == sum(1 for r in rows if not r["quiet"]) and sec.count('<div class="wt-row wt-plain">') == sum(1 for r in rows if r["quiet"])
 t_tdoc = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", sec[sec.index('<span class="wt-t">TDOC'):sec.index("</details>", sec.index('<span class="wt-t">TDOC'))])))
-assert "TDOC Teladoc Health, Inc. $6.88 +6.7% над / над +17.4 / +2.4 води пазара 24.02 (след 118 дни) ADR —" in t_tdoc, t_tdoc[:300]     # 03.11.2026: само затваряния → без ADR
+assert "TDOC Teladoc Health $6.88 +6.7% над / над +17.4 / +2.4 води пазара 24.02 (след 118 дни) ADR —" in t_tdoc, t_tdoc[:300]     # 03.11.2026: само затваряния → без ADR   # 22.12.2026 (Е6): едно име — по общата карта (render.unified_names)
 assert "Catapano Joseph Ronald" in t_tdoc and "Teladoc" in t_tdoc
 elf = sec[sec.index('<span class="wt-t">ELF'):]; elf = elf[:elf.index("</summary>")]
 assert '<span class="wt-mark">QM</span><span class="wt-mark">книга QM</span>' in elf
