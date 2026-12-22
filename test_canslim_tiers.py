@@ -43,7 +43,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     mail = render.render_email(b)
 txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))
 sec = txt[txt.index("Тренд без ръст (1)"):]
-assert sec.split("Тикър Състояние EPS Защо е тук")[1].strip().startswith(t0) and "EPS: няма данни" in sec
+assert sec.split("Тикър Цена Спрямо pivot Състояние EPS Защо е тук")[1].strip().startswith(t0) and "EPS: няма данни" in sec   # 22.12.2026 (Е1): + цената и спрямо pivot
 radar_block = txt[txt.index("На радара ("):txt.index("Тренд без ръст (1)")]
 assert f" {t0} " not in radar_block[:60]
 from src import main_page                                                                             # 20.12.2026: главната — ред с причината, не карта

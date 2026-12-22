@@ -36,6 +36,25 @@ def page(d: str, box: bool, publish: bool = False) -> str:
 
 # Умишлените промени на текста след 20.12 — старият ред, както би изглеждал сега (всяка с датата и точката си)
 INTENDED = lambda x: __import__("re").sub(r"(\d+)K млн\. годишно", r"\1 хил. годишно", x)                  # 22.12.2026 (Е6): „649K млн. годишно“ → „649 хил. годишно“
+TREND_HEAD = "| Тикър | Състояние | EPS | Защо е тук"
+
+
+def intended(lines: list[str], brief: dict) -> list[str]:
+    """Старите редове, както биха изглеждали сега: Е6 (хил.) и Е1 (22.12) — в „Тренд без ръст“ на одита цената и спрямо pivot след тикъра (като на главната)."""
+    tr = {c.get("ticker"): c for c in (brief.get("action") or []) + (brief.get("watchlist") or []) if render.is_trend(c)}
+    out, inside = [], False
+    for x in map(INTENDED, lines):
+        if x == TREND_HEAD:
+            inside, x = True, "| Тикър | Цена | Спрямо pivot | Състояние | EPS | Защо е тук"
+        elif inside and x.startswith("| "):
+            head, rest = x[2:].split(" | ", 1)
+            c = tr.get(head.split(" · ")[0].strip()) or {}
+            pr, pv = c.get("price"), c.get("pct_from_pivot")
+            x = f"| {head} | {'$%.2f' % pr if isinstance(pr, (int, float)) else '—'} | {'%+.1f%%' % pv if isinstance(pv, (int, float)) else '—'} | {rest}"
+        else:
+            inside = False
+        out.append(x)
+    return out
 print("── 1. целият текст на сегашната страница е в одитната (РЕАЛНО: 4 дни × 07:30 и 15:05) ──")
 assert page_text.missing(["а", "б", "а"], ["а", "нов", "б", "а"]) == [] and page_text.missing(["а", "б", "а"], ["а", "б"]) == ["а"]      # СИНТЕТИЧНО: повторенията се броят
 assert page_text.missing(["а", "б"], ["б", "а"]) == ["б"]                                                # и редът се пази
@@ -44,10 +63,11 @@ for d in DAYS:
     for when, box in (("07:30", False), ("15:05", True)):
         html = page(d, box)
         assert html == doc("audit.html"), "render_dashboard връща одитната"
-        old, new, main = [INTENDED(x) for x in FX[d]["lines"][when]], page_text.lines(html), page_text.lines(doc("index.html"))
+        old, new, main = intended(FX[d]["lines"][when], FX[d]["brief"]), page_text.lines(html), page_text.lines(doc("index.html"))
         miss = page_text.missing(old, new)
         assert not miss, (d, when, len(miss), miss[:5])
-        assert len(new) - len(old) <= 4, (d, when, [x for x in new if x not in old][:8])                # одитната е сегашната + редът най-горе и вчерашният дневник на EP, не друга страница
+        e1 = [x for x in new if x not in old and (x.startswith(("Днешният сетъп без позицията в книгите", "Прозорец:", "Към подбора:")) or x == "Значими новини · последните 72ч")]
+        assert len(new) - len(old) - len(e1) <= 4, (d, when, [x for x in new if x not in old][:8])     # 22.12.2026 (Е1): + числата от главната (радарът, паднал подбор на 23.11)                # одитната е сегашната + редът най-горе и вчерашният дневник на EP, не друга страница
         assert len(main) < 0.65 * len(old), (d, when, len(main), len(old))
         print(f"  ✓ {d} {when}: всичките {len(old)} реда са в одита; главната — {len(main)}")
 

@@ -1232,14 +1232,35 @@ def trend_rows(action: list[dict] | None, watchlist: list[dict] | None) -> list[
     for c in (action or []):
         if is_trend(c):                                                               # стар бриф (до 04.12 — „Купува се днес“); от 04.12 нивото не стига до Action
             st = "пробив — само наблюдение, не е вход"
-            out.append({"ticker": c.get("ticker"), "company": c.get("company"), "state": st, "label": c["tier"].get("label"), "why": why_here(c)})
+            out.append({"ticker": c.get("ticker"), "company": c.get("company"), "state": st, "label": c["tier"].get("label"), "why": why_here(c),
+                        "price": c.get("price"), "pct_from_pivot": c.get("pct_from_pivot")})      # 22.12.2026 (Е1): цената и спрямо pivot — като на главната
     for c in (watchlist or []):
         if is_trend(c):
             s = c.get("setup") or {}
             st = (f"Чака пробив: аларма над ${s['buy_stop']:.2f}" + (f" до {_dm(s['valid_through'])}" if s.get("valid_through") else "")
                   if s.get("kind") == "below_pivot" and s.get("buy_stop") and not s.get("triggered") else radar_reason(c))
-            out.append({"ticker": c.get("ticker"), "company": c.get("company"), "state": st, "label": c["tier"].get("label"), "why": why_here(c)})
+            out.append({"ticker": c.get("ticker"), "company": c.get("company"), "state": st, "label": c["tier"].get("label"), "why": why_here(c),
+                        "price": c.get("price"), "pct_from_pivot": c.get("pct_from_pivot")})      # 22.12.2026 (Е1): цената и спрямо pivot — като на главната
     return out
+
+
+def radar_setup_note(watchlist: list[dict] | None) -> str | None:
+    """
+    22.12.2026 (пакет 22.12, Е1): редовете на „На радара“, където одитът показва състоянието в книгите („Запис в книгата Action v2 … — не е нов вход“),
+    а главната — днешния сетъп без книгите (main_page._reason: „широк стоп · 12.3%“, EXPD 01.12). Числото на главната трябва да е и тук. → ред или None.
+    """
+    from src import main_page
+    out = []
+    for c in watchlist or []:
+        if is_trend(c):
+            continue
+        try:
+            mine, aud = main_page._reason(c), radar_reason(c)
+        except Exception:
+            continue
+        if mine and aud and mine != aud and mine not in ("—", "потвърден пробив"):
+            out.append(f"{c.get('ticker')} — {mine}")
+    return ("Днешният сетъп без позицията в книгите (така е на главната): " + " · ".join(out)) if out else None
 
 
 def split_canslim(watchlist: list[dict]) -> tuple[list[dict], list[dict]]:
@@ -1363,6 +1384,8 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         qm_first_bar_from=config.QM_FIRST_BAR_RULE_FROM,                       # 17.11.2026 (пакет 2, т. 3): за стар бриф без полето
         watchlist=brief["watchlist"],                                          # 30.10.2026 (т. 9–10): целият Watchlist (за „наш“ при QM / GLB — до 30.10 без компактните редове)
         waiting=split_canslim([c for c in brief["watchlist"] if not is_trend(c)])[0],                         # 30.10.2026 (т. 9–10): „Чака пробив“ — карти с buy-stop
+        radar_setup_note=radar_setup_note([c for c in brief["watchlist"]                                       # 22.12.2026 (Е1): причината от главната — и в одита
+                                           if c.get("ticker") in {r["ticker"] for r in split_canslim([x for x in brief["watchlist"] if not is_trend(x)])[1]}]),
         radar=split_canslim([c for c in brief["watchlist"] if not is_trend(c)])[1],                           # „На радара (N)“ — сгъната таблица, причината от кода
         watchlist_exits=brief.get("watchlist_exits") or {}, watchlist_exits_label=watchlist_exits.label(brief.get("watchlist_exits") or {}, brief.get("date") or ""),
         watchlist_exits_short=watchlist_exits.label(brief.get("watchlist_exits") or {}, brief.get("date") or "", short=True),       # 17.12.2026 (Д1)

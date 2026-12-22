@@ -122,7 +122,8 @@ def moves(brief: dict) -> list[str]:
 # ── 3. Нощта ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 def _money(x: float) -> str:
-    return f"${x / 1e9:.1f} млрд" if abs(x) >= 1e9 else f"${x / 1e6:.0f} млн"
+    from src import overnight as _on                                                 # 22.12.2026 (Е1): като одита — „$63.61 млрд“ (до 22.12 тук „$63.6 млрд“)
+    return _on.money(x) or "—"
 
 
 def overnight(brief: dict) -> dict | None:
@@ -323,9 +324,12 @@ def gap_rows(p: dict) -> list[dict]:
 
 # ── 6. Термометърът ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-_VALUE = (("SPY тренд", lambda v: f"{v:,.0f}".replace(",", " ")), ("VIX Term", lambda v: f"{v:.2f}"), ("VIX", lambda v: f"{v:.1f}"), ("2Y/10Y", lambda v: f"{v:+.2f}%"),
-          ("Fed Net Liquidity", lambda v: f"${v:,.0f} млрд".replace(",", " ")), ("SOFR", lambda v: f"{v:+.0f} б.п."), ("RSP", lambda v: f"{v:+.1f} п."), ("MOVE", lambda v: f"{v:.0f}"),
-          ("IEI/HYG", lambda v: f"{v:.3f}"), ("HY / IG OAS", lambda v: f"{v:.2f}%"), ("Market Breadth", lambda v: f"{v:.0f}%"))
+# 22.12.2026 (пакет 22.12, Е1): числото на плочката — със същата точност като в одита от същото пускане (до 22.12: VIX TS „0.75“ при „0.746“ в одита,
+# breadth „38%“ при „38.5%“, SOFR „+3 б.п.“ при „+3.0 б.п.“, IEI/HYG „1.504“ при „1.5035“); VIX TS и IEI/HYG — стойността както е (като плочката в одита);
+# test_main_numbers_2212 пази „всяко число на главната е и в одита“
+_VALUE = (("SPY тренд", lambda v: f"{v:,.0f}".replace(",", " ")), ("VIX Term", lambda v: str(v)), ("VIX", lambda v: f"{v:.1f}"), ("2Y/10Y", lambda v: f"{v:+.2f}%"),
+          ("Fed Net Liquidity", lambda v: f"${v:,.0f} млрд".replace(",", " ")), ("SOFR", lambda v: f"{v:+.1f} б.п."), ("RSP", lambda v: f"{v:+.1f} п."), ("MOVE", lambda v: f"{v:.0f}"),
+          ("IEI/HYG", lambda v: str(v)), ("HY / IG OAS", lambda v: f"{v:.2f}%"), ("Market Breadth", lambda v: f"{v:.1f}%"))
 
 
 def tile_value(ind: dict) -> str:

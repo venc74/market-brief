@@ -58,7 +58,7 @@ assert "Движение на" not in T["2026-12-18"] and "няма група �
 print("  ✓ 16.12 — един ред; 18.12 — нищо")
 
 print("── 3. нощта: движението първо, един ред фючърси ──")
-assert "MU −6.9% след отчета · EPS $39.93 срещу $38.44 · приходи $63.6 млрд" in T["2026-12-18"] and "S&P −0.55% · Nasdaq −1.07% · долар −0.18%" in T["2026-12-18"]
+assert "MU −6.9% след отчета · EPS $39.93 срещу $38.44 · приходи $63.61 млрд" in T["2026-12-18"] and "S&P −0.55% · Nasdaq −1.07% · долар −0.18%" in T["2026-12-18"]   # 22.12.2026 (Е1): като одита — „$63.61 млрд“
 night = T["2026-12-18"][T["2026-12-18"].index("MU −6.9%"):T["2026-12-18"].index("Топ теми")]
 assert not any(x in night for x in ("10Y", "ZN", "Yahoo", "UTC", "Източник", "договор", "премаркетът започва"))
 print("  ✓ без 10Y, ZN, часове и източници")
@@ -120,7 +120,7 @@ h = H["2026-12-18"][H["2026-12-18"].index("<body"):]; s = h[h.index("Пазар�
 assert s.count('<details class="t-exp"') >= 12 and "open" not in re.findall(r'<details class="t-exp"[^>]*>', s)[0]
 out = flat(re.sub(r"(?s)<details.*?</details>", " ", s))
 assert "Put/Call" not in s and not any(x in out for x in ("WTI", "Злато", "Мед", "Trimmed", "перцентил"))
-assert "SPY тренд 719" in out and "VIX 20.4" in out and "SOFR − IORB (финансиране) +3 б.п." in out and "Fed Net Liquidity $5 815 млрд" in out, out[:600]
+assert "SPY тренд 719" in out and "VIX 20.4" in out and "SOFR − IORB (финансиране) +3.0 б.п." in out and "Fed Net Liquidity $5 815 млрд" in out, out[:600]   # 22.12.2026 (Е1): „+3.0 б.п.“ — като одита
 assert mp.thermo(B["2026-12-16"]) == ["без данни днес: SPY тренд, IEI/HYG"] and mp.thermo(B["2026-12-18"]) == []
 print("  ✓ име, число, цвят; обясненията — свити; Put/Call и суровините ги няма; уред без данни — кратко предупреждение")
 

@@ -475,7 +475,7 @@
 {# 20.12.2026 (пакет 20.12): от едно изчисление — две страници. main=True → docs/index.html (само сигналът; данните — src/main_page.py, mp); иначе docs/audit.html = досегашната
    страница дума по дума + редът най-горе (test_audit_page.py). Промяна на секция тук минава в одита; на главната — templates/main/ или клоновете {% if main %}. #}
 {% macro mp_warn(key) %}{% if main %}{% for w in mp.warn[key] %}<div class="mp-warn">⚠ {{ w }}</div>{% endfor %}{% endif %}{% endmacro %}
-{% macro mp_how() %}<details class="mp-how"><summary>какво измерва</summary><div>{{ caller() }}</div></details>{% endmacro %}
+{% macro mp_how() %}<details class="mp-how"><summary>какво измерва</summary><div class="mp-method">{{ caller() }}</div></details>{% endmacro %}{# 22.12.2026 (Е1): mp-method — методиката (праговете от config), не числа от пускането #}
 {% if not main %}<div class="audit-line"><b>Одитна версия — пълни детайли</b> · <a href="index.html">главната</a></div>{% endif %}
 {# 16.11.2026 (пакет 16.11, т. 14): краткото име на компанията след тикъра — „R · Ryder“ (render.short_name: картата, иначе таблиците на Wikipedia) #}
 {% macro tn(t, company=None) %}{% set nm = tname(t, company) if tname is defined else "" %}{% if nm %}<span class="tk-name" style="font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:.85em;color:var(--muted)"> · {{ nm }}</span>{% endif %}{% endmacro %}
@@ -829,7 +829,7 @@
 {% macro news_head(n) %}{% if n.link and (n.link.startswith('https://') or n.link.startswith('http://')) %}<a class="news-head" href="{{ n.link }}" target="_blank" rel="noopener noreferrer">{{ n.headline }}</a>{% else %}<span class="news-head">{{ n.headline }}</span>{% endif %}{% endmacro %}
 {# 29.10.2026 (разходката, т. 3–4, решение 2): една история — една новина; 30.10.2026 (поправки от брифа, т. 5): другите източници — само „+N източника“, без линкове #}
 {% macro news_also(n) %}{% if n.also %} <span class="news-why" style="font-size:12px" title="{% for a in n.also %}{{ a.source }}{{ ', ' if not loop.last else '' }}{% endfor %}">· {{ also_text(n) }}</span>{% endif %}{% endmacro %}{# 17.12.2026 (Д8): издателите, не броят заглавия #}
-{% if news or news_sources_alert or (main and mp.warn.news) %}
+{% if news or news_sources_alert or news_pool_note or (main and mp.warn.news) %}{# 22.12.2026 (Е1): паднал подбор (23.11) — прозорецът и „Към подбора“ и в одита #}
 <section>
   <h2>Значими новини · последните {{ news_h }}ч</h2>
   {# 18.11.2026 (спешно, т. 1): празен / паднал източник — видим ред, никога тихо #}
@@ -1571,6 +1571,7 @@
         {% endfor %}
       </table>
     </div>
+    {% if radar_setup_note %}<div class="small" style="font-size:12px;color:var(--muted);margin:4px 0">{{ radar_setup_note }}</div>{% endif %}{# 22.12.2026 (Е1): причината на главната (без книгите) — и тук #}
   </details>
   {% endif %}
   {# 17.11.2026 (пакет 2, т. 1 — А5): второто ниво — минали сегашния филтър, но без C (EPS от отчета под прага или без данни) #}
@@ -1579,9 +1580,9 @@
     <summary>Тренд без ръст ({{ trend|length }}) <span class="cs-hint">трендът и фундаментите минават, но EPS от отчета е под {{ '%g'|format(canslim_c_min) }}% г/г, няма данни или ръстът е от придобиване — не е CANSLIM{# 19.12.2026 (пакет 19.12, Г5): CPAY (+32%, от придобиване) беше под заглавие „под 25% или няма данни“ #}</span></summary>
     <div class="cs-radar-wrap">
       <table class="ctx-table">
-        <tr><th>Тикър</th><th>Състояние</th><th>EPS</th><th>Защо е тук</th></tr>
+        <tr><th>Тикър</th><th class="num">Цена</th><th class="num">Спрямо pivot</th><th>Състояние</th><th>EPS</th><th>Защо е тук</th></tr>{# 22.12.2026 (Е1): цената и спрямо pivot — като на главната #}
         {% for r in trend %}
-        <tr><td class="mono">{{ r.ticker }}{{ tn(r.ticker, r.company) }}{{ rob_tag(r.ticker) }}</td><td>{{ r.state }}</td><td{% if r.label == "EPS: няма данни" %} style="color:var(--yellow)"{% endif %}>{{ r.label }}</td><td class="small">{{ r.why or "—" }}</td></tr>
+        <tr><td class="mono">{{ r.ticker }}{{ tn(r.ticker, r.company) }}{{ rob_tag(r.ticker) }}</td><td class="num">{{ "$%.2f"|format(r.price) if r.price is number else "—" }}</td><td class="num">{{ "%+.1f%%"|format(r.pct_from_pivot) if r.pct_from_pivot is number else "—" }}</td><td>{{ r.state }}</td><td{% if r.label == "EPS: няма данни" %} style="color:var(--yellow)"{% endif %}>{{ r.label }}</td><td class="small">{{ r.why or "—" }}</td></tr>
         {% endfor %}
       </table>
     </div>
