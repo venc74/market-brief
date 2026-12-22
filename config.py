@@ -953,16 +953,31 @@ THEME_MAX = int(os.getenv("THEME_MAX", 3))
 NEWS_JUNK_SOURCES = ("YouTube",)
 # 22.12.2026 (пакет 22.12, Г1): институция, народност или човек САМИ не са тема — само в двойка с друго име (Israeli, Vance, Congress, Americans, Trump на 21–22.12);
 # компаниите и съставните имена (Bank of Japan) — и сами. Човек — и всяко име след титла в пула („President Trump“, „PM Eisenkot“, „Senator Warren“, „Andy Burnham“ — не).
-THEME_PAIR_ONLY = {"CONGRESS", "SENATE", "PARLIAMENT", "KREMLIN", "PENTAGON", "GOP", "DEMOCRATS", "DEMOCRAT", "REPUBLICANS", "REPUBLICAN", "LABOUR", "TORIES",
-                   "CONSERVATIVES", "LAWMAKERS", "SENATORS", "JUDGE", "POPE", "KING", "QUEEN", "PALACE", "ARMY", "MILITARY", "POLICE", "VATICAN", "HAMAS", "HEZBOLLAH",
-                   "AMERICANS", "ISRAELI", "ISRAELIS", "PALESTINIAN", "PALESTINIANS", "UKRAINIANS", "RUSSIANS", "IRANIAN", "IRANIANS", "EUROPEANS", "BRITONS",
+# народностите — отделно: с обща дума за събитието („Serbian … blast“) са тема (THEME_EVENT_WORDS по-долу)
+THEME_NATIONALITIES = {"AMERICANS", "ISRAELI", "ISRAELIS", "PALESTINIAN", "PALESTINIANS", "UKRAINIANS", "RUSSIANS", "IRANIAN", "IRANIANS", "EUROPEANS", "BRITONS",
                    "CANADIANS", "MEXICANS", "TAIWANESE", "LEBANESE", "SYRIAN", "SYRIANS", "TURKISH", "EGYPTIAN", "SOUTH KOREAN", "FILIPINO", "VENEZUELAN", "COLOMBIAN",
                    "SERBIAN", "THAI", "GREEK", "CUBAN", "NIGERIAN", "EMIRATI", "QATARI", "JORDANIAN", "IRAQI", "AFGHAN", "PAKISTANI", "BANGLADESHI", "VIETNAMESE",
                    "INDONESIAN", "MALAYSIAN", "SINGAPOREAN", "DUTCH", "BELGIAN", "AUSTRIAN", "HUNGARIAN", "ROMANIAN", "DANISH", "NORWEGIAN", "SWEDISH", "FINNISH",
-                   "IRISH", "SCOTTISH", "WELSH", "BRAZILIAN", "ARGENTINE", "CHILEAN", "PERUVIAN", "NEPALESE", "NEPALI", "PHILIPPINE", "KURDISH",
+                   "IRISH", "SCOTTISH", "WELSH", "BRAZILIAN", "ARGENTINE", "CHILEAN", "PERUVIAN", "NEPALESE", "NEPALI", "PHILIPPINE", "KURDISH"}
+THEME_PAIR_ONLY = {"CONGRESS", "SENATE", "PARLIAMENT", "KREMLIN", "PENTAGON", "GOP", "DEMOCRATS", "DEMOCRAT", "REPUBLICANS", "REPUBLICAN", "LABOUR", "TORIES",
+                   "CONSERVATIVES", "LAWMAKERS", "SENATORS", "JUDGE", "POPE", "KING", "QUEEN", "PALACE", "ARMY", "MILITARY", "POLICE", "VATICAN", "HAMAS", "HEZBOLLAH"} | THEME_NATIONALITIES | {
                    "TRUMP", "BIDEN", "VANCE", "PUTIN", "XI", "ZELENSKIY", "ZELENSKY", "NETANYAHU", "EISENKOT", "MUSK", "POWELL", "BESSENT", "LUTNICK", "HASSETT",
                    "WARSH", "STARMER", "MACRON", "MERZ", "MODI", "LULA", "MILEI", "ERDOGAN", "CARNEY", "TAKAICHI", "DUTERTE", "BURNHAM", "REEVES", "LAGARDE", "UEDA",
                    "WARREN", "SCHUMER", "JOHNSON", "NEWSOM", "BONTA", "RUBIO", "HEGSETH", "MAMDANI", "ALTMAN", "HUANG", "DIMON", "BUFFETT"}
+# 22.12.2026 (пакет 22.12, Г1 — допълнение по решение на Венци): държава / народност + обща дума за събитието е тема — експлозията в Сърбия (14.12: „Blasts at Serbian
+# explosives plant …“, „Explosion at Serbia defence facility …“) не е несвързани заглавия. Близките думи са една (explosion / blast / bomb …). Сама думата — не; с човек или
+# институция — не (само с място). Етикетът — за ключа на темата („Serbia–explosion“).
+THEME_EVENT_WORDS = {
+    "EXPLOSION": ("explosion", r"\b(?:explos\w*|explod\w*|blasts?|bomb(?:s|ed|ing|ings)?|detonat\w*)\b"),
+    "ATTACK": ("attack", r"\b(?:attack(?:s|ed|er|ers)?|assault(?:s|ed)?|shootings?|gunm[ae]n|stabbings?|massacre)\b"),
+    "QUAKE": ("earthquake", r"\b(?:earthquakes?|quakes?|tsunami)\b"),
+    "FLOOD": ("flood", r"\b(?:flood(?:s|ing|ed)?|landslides?|mudslides?)\b"),
+    "STORM": ("hurricane", r"\b(?:hurricanes?|typhoons?|cyclones?)\b"),
+    "FIRE": ("wildfire", r"\b(?:wildfires?|blazes?)\b"),
+    "CRASH": ("crash", r"\b(?:crash(?:es|ed)?|derail\w*)\b"),
+    "PROTEST": ("protests", r"\b(?:protest(?:s|ers|ed)?|riots?|unrest)\b"),
+    "COUP": ("coup", r"\b(?:coup|junta)\b"),
+}
 THEME_PERSON_TITLES = r"(?:President|PM|Prime Minister|Minister|Senator|Sen\.|Rep\.|Governor|Gov\.|Chancellor|Secretary|Speaker|Judge|Pope|King|Queen|Mayor|Ambassador|Vice President|VP|CEO|Commissioner)"   # без Leader / Chair / General — „AI Leader Nvidia“, „General Mills“ (22.12: MILLS)
 THEME_POOL_PER_THEME = int(os.getenv("THEME_POOL_PER_THEME", 4))      # колко заглавия от темата влизат първи в пула към подбора
 # 04.12.2026 (пакет 30.11–04.12, А1а): груповото движение на деня — от цените (src/group_moves.py). Нашата карта — темите, които GICS разпръсква (киберсигурността е в 4 подиндустрии;

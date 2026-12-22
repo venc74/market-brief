@@ -114,6 +114,12 @@ def titled_names(titles: list[str]) -> set[str]:
     return {_norm(m.group(1)) for t in titles for m in rx.finditer(_SUFFIX.sub("", t or ""))}
 
 
+def events(title: str) -> set[str]:
+    """22.12.2026 (Г1, допълнение): общите думи за събитие в заглавието → групите им (config.THEME_EVENT_WORDS; „blasts“, „explosion“ → EXPLOSION). Чиста функция."""
+    t = _SUFFIX.sub("", title or "")
+    return {k for k, (_, rx) in config.THEME_EVENT_WORDS.items() if re.search(rx, t, re.I)}
+
+
 def names_of(t: dict | None) -> set[str]:
     """22.12.2026 (Г3): имената на тема — от полето names; стар запис без него — от ключа („Senate–Trump“ → {SENATE, TRUMP}). Ред и главни букви не важат. Чиста функция."""
     t = t or {}
@@ -184,6 +190,21 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
                 if {lst[a], lst[b]} <= _EMPTY | _PLACES and {lst[a], lst[b]} & _EMPTY:      # 19.12.2026 (В2): „Court–Supreme“, „York–Times“, „Department–US“ — без собствено име
                     continue
                 cand.setdefault((lst[a], lst[b]), set()).add(i)
+    # 22.12.2026 (пакет 22.12, Г1 — допълнение): държава / народност + обща дума за събитието — двойка (14.12: „Serbia–explosion“, 2 издателя, 11 заглавия). Държавата и
+    # народността ѝ — едно място (първите 4 букви: SERBIA / SERBIAN, ISRAEL / ISRAELI, IRAN / IRANIAN; FRANCE / FRENCH остават отделно); показва се държавата.
+    place_like = _PLACES | set(config.THEME_NATIONALITIES)
+    grp: dict = {}
+    for ts in toks:
+        for t in ts & place_like:
+            grp.setdefault(t[:4], set()).add(t)
+    place_of = {t: min(g, key=lambda x: (x not in _PLACES, -freq.get(x, 0), len(x), x)) for g in grp.values() for t in g}
+    for i, r in enumerate(uniq):
+        evs = events(r["title"])
+        for pl in {place_of[t] for t in toks[i] & place_like} if evs else ():
+            for ev in evs:
+                cand.setdefault((pl, ev), set()).add(i)
+    for ev, (label, _) in config.THEME_EVENT_WORDS.items():
+        disp[ev] = label
     qual = []
     for key, idx in cand.items():
         pubs = {publisher(uniq[i]["source"]) for i in idx}
