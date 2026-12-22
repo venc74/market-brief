@@ -1,0 +1,103 @@
+{
+"_note": "РЕАЛНО: econ_today от карето в 15:05 (data/preopen/ДАТА.json) и week_calendar.errors от сутрешния бриф (data/ДАТА.json) — 18.12, 21.12, 22.12.2026; извлечено на 22.12.2026.",
+"2026-12-18": {
+"econ_today": {
+"released": [],
+"upcoming": [
+{
+"time_ny": "10:00",
+"time_berlin": "16:00",
+"event": "Michigan Consumer Sentiment",
+"consensus": "55.8",
+"previous": "55.7"
+},
+{
+"time_ny": "10:00",
+"time_berlin": "16:00",
+"event": "Michigan 1-Year Inflation Expectations",
+"consensus": "",
+"previous": "3.5%"
+}
+],
+"bls_error": null,
+"rows_source": "Nasdaq",
+"calendar_error": "ReadTimeout",
+"calendar_source": "сутрешният бриф",
+"fed_past": []
+},
+"date": "2026-12-18",
+"time_ny": "09:05",
+"time_berlin": "15:05",
+"week_errors": [
+"отчети 18.12: ReadTimeout",
+"данни 21.12: ReadTimeout",
+"отчети 21.12: ReadTimeout",
+"данни 22.12: ReadTimeout",
+"отчети 22.12: ReadTimeout",
+"данни 23.12: ReadTimeout",
+"отчети 23.12: ReadTimeout",
+"данни 24.12: ReadTimeout",
+"отчети 24.12: ReadTimeout"
+]
+},
+"2026-12-21": {
+"econ_today": {
+"released": [],
+"upcoming": [],
+"bls_error": null,
+"rows_source": "Nasdaq",
+"calendar_error": "ReadTimeout",
+"calendar_source": "сутрешният бриф",
+"fed_past": []
+},
+"date": "2026-12-21",
+"time_ny": "09:05",
+"time_berlin": "15:05",
+"week_errors": [
+"данни 21.12: ReadTimeout",
+"отчети 21.12: ReadTimeout",
+"данни 22.12: ReadTimeout (основните — по ForexFactory)",
+"отчети 22.12: ReadTimeout",
+"данни 23.12: ReadTimeout (основните — по ForexFactory)",
+"отчети 23.12: ReadTimeout",
+"данни 24.12: ReadTimeout (основните — по ForexFactory)",
+"отчети 24.12: ReadTimeout",
+"данни 28.12: ReadTimeout",
+"отчети 28.12: ReadTimeout"
+]
+},
+"2026-12-22": {
+"econ_today": {
+"released": [],
+"upcoming": [
+{
+"time_ny": "10:00",
+"time_berlin": "16:00",
+"event": "CB Consumer Confidence",
+"consensus": "101.6",
+"previous": "103.3"
+}
+],
+"bls_error": null,
+"rows_source": "Nasdaq",
+"calendar_error": "ReadTimeout",
+"calendar_source": "сутрешният бриф",
+"fed_past": []
+},
+"date": "2026-12-22",
+"time_ny": "09:05",
+"time_berlin": "15:05",
+"week_errors": [
+"данни 22.12: ReadTimeout (основните — по ForexFactory)",
+"отчети 22.12: ReadTimeout",
+"данни 23.12: ReadTimeout (основните — по ForexFactory)",
+"отчети 23.12: ReadTimeout",
+"данни 24.12: ReadTimeout (основните — по ForexFactory)",
+"отчети 24.12: ReadTimeout",
+"данни 28.12: ReadTimeout",
+"отчети 28.12: ReadTimeout",
+"данни 29.12: ReadTimeout",
+"отчети 29.12: ReadTimeout"
+]
+}
+}

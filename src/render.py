@@ -1341,6 +1341,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         calendar_note=None if closed_notice else brief.get("market_calendar_note"),      # 16.10.2026 (В2б): утре / в понеделник борсата не работи или затваря рано; 27.11.2026 (т. 2): в затворен ден бележката от предишния бриф („Утре (26.11)…“) е остаряла — без нея
         ep_yesterday=ep_yesterday_lines(brief),                                             # 20.12.2026: до днес — само в имейла
         preopen_news_lines=_preopen_news_lines(brief.get("preopen")), utc_hm=_utc_hm,       # 04.12.2026 (А1в)
+        preopen_econ_missing=main_page.econ_missing(brief.get("preopen"), brief.get("week_calendar")) if brief.get("preopen") else None,   # 22.12.2026 (Е3)
         bls_key_line=_econ_actuals.key_line(brief),                                          # 07.12.2026: „BLS ключ: валиден / невалиден / липсва“ — без самия ключ
         trend_excluded_text=backtest_mod_trend_text(brief.get("backtest")),                  # 04.12.2026 (А2)
         preopen=brief.get("preopen"), preopen_gap=config.PREOPEN_GAP_PCT, preopen_watch_gap=config.PREOPEN_WATCH_GAP_PCT,    # 03.11.2026 (т. 10): карето преди отварянето

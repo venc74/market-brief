@@ -228,6 +228,31 @@ def events(p: dict, regime: dict | None = None) -> list[dict]:
     return out
 
 
+def morning_econ_error(week: dict | None, day) -> str | None:
+    """22.12.2026 (пакет 22.12, Е3): сутрешният календар не изтегли данните за деня → причината („ReadTimeout“) от week["errors"] („данни 21.12: ReadTimeout“); иначе None."""
+    dm = f"{day.day:02d}.{day.month:02d}" if hasattr(day, "day") else f"{str(day)[8:10]}.{str(day)[5:7]}"
+    for e in (week or {}).get("errors") or []:
+        m = re.match(rf"данни {re.escape(dm)}: (.+)$", str(e))
+        if m:
+            return m.group(1)
+    return None
+
+
+def econ_missing(p: dict | None, week: dict | None = None) -> str | None:
+    """
+    22.12.2026 (пакет 22.12, Е3): „Данни днес“ в 15:05 без нито един ред, защото календарът не се изтегли нито в 09:05 Ню Йорк, нито сутринта → редът
+    „календарът не се изтегли (…) — празното не значи, че няма данни“ (21.12: и двете ReadTimeout, страницата мълчеше). Сутрешният календар е минал → None. Чиста функция.
+    """
+    et = (p or {}).get("econ_today") or {}
+    if not et.get("calendar_error") or et.get("released") or et.get("upcoming") or et.get("fed_past"):
+        return None
+    mm = et.get("morning_missing") or morning_econ_error(week, (p or {}).get("date") or "")
+    if not mm:
+        return None
+    return (f"календарът не се изтегли (Nasdaq в {(p or {}).get('time_ny') or '09:05'} Ню Йорк: {et['calendar_error']}; сутрешният календар — също: {mm})"
+            " — празното не значи, че няма данни")
+
+
 def data_today(p: dict) -> dict:
     """„Данни днес“ — {"rows": [...], "warn": [...]}: излезлите с числото срещу консенсуса, предстоящите с часа в Берлин. Излязло без число (и резервата не го даде) → warn."""
     from src.econ_actuals import with_unit
@@ -258,7 +283,7 @@ def preopen_box(brief: dict) -> dict | None:
     p = brief.get("preopen")
     if not p:
         return None
-    return box(p, _regime_change(brief, p))
+    return box(p, _regime_change(brief, p), week=brief.get("week_calendar"))
 
 
 def _regime_change(brief: dict, p: dict) -> dict | None:
@@ -271,9 +296,10 @@ def _regime_change(brief: dict, p: dict) -> dict | None:
         return None
 
 
-def box(p: dict, regime: dict | None = None) -> dict:
+def box(p: dict, regime: dict | None = None, week: dict | None = None) -> dict:
     """Чистата част на preopen_box — и за имейла в 15:05 (preopen.email_html)."""
     d = data_today(p)
+    em = econ_missing(p, week)                                                        # 22.12.2026 (Е3)
     warn = []
     cov, mk = p.get("coverage") or {}, p.get("market") or {}
     if p.get("late"):
@@ -286,7 +312,7 @@ def box(p: dict, regime: dict | None = None) -> dict:
         warn.append(p["recompute_note"])
     if not p.get("late") and (mk.get("error") or (mk and not (mk.get("weights") or {}).get("companies"))):
         warn.append("имената с тегло > 2% в S&P 500 не се провериха")
-    return {"time": p.get("time_berlin"), "events": events(p, regime), "data": d["rows"], "warn": warn + d["warn"], "gaps": gap_rows(p),
+    return {"time": p.get("time_berlin"), "events": events(p, regime), "data": d["rows"], "data_missing": em, "warn": warn + d["warn"], "gaps": gap_rows(p),
             "bounce": bounce_short(p.get("sector_bounce")), "ep_morning": {x.get("ticker"): x.get("text") for x in p.get("ep_morning") or [] if x.get("text")}}
 
 

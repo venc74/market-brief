@@ -1138,6 +1138,8 @@ def email_html(res: dict) -> str:
         parts.append("<div style='margin-top:8px'></div>")
         parts += [row((f"<b>{e(x['ticker'])}</b> " if x["ticker"] else "") + f"<span style='color:{'#991b1b' if x['bad'] else '#166534'}'>{e(x['text'])}</span>") for x in b["events"]]
     parts += [f"<div style='margin:6px 0;padding:4px 8px;border-left:3px solid #ca8a04'><b>📊 {e(r['text'])}</b></div>" for r in res.get("watch_earnings") or []]
+    if b.get("data_missing"):                                                       # 22.12.2026 (Е3): календарът не се изтегли — казва се
+        parts += [head("Данни днес"), f"<div style='margin:4px 0;color:#92400e'>⚠ {e(b['data_missing'])}</div>"]
     if b["data"]:
         parts.append(head("Данни днес"))
         parts += [row(f"<b>{e(d['name'])}</b> {e(d['text'])}" if d["out"] else f"{e(d['time'] or '—')} · {e(d['name'])}" + (f" ({e(d['text'])})" if d["text"] else "")) for d in b["data"]]
@@ -1502,6 +1504,13 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
             except Exception as e:
                 res["econ_today"] = {"released": [], "upcoming": [], "bls_error": f"{type(e).__name__}"}
                 print(f"[preopen] числата на данните: {type(e).__name__}: {e}")
+            try:                                                                       # 22.12.2026 (пакет 22.12, Е3): и сутрешният календар без днешните данни?
+                from src import main_page as _mp
+                mm = _mp.morning_econ_error(brief.get("week_calendar"), now.date())
+                if mm and isinstance(res.get("econ_today"), dict):
+                    res["econ_today"]["morning_missing"] = mm
+            except Exception:
+                pass
         if econ_fn is not None:                                                        # 10.11.2026 (т. 3): заглавията за данните; main подава fetch_econ, тестовете — готови
             try:
                 res["econ"], err = econ_block(econ_fn(now.tz_convert("UTC").to_pydatetime()), now)
