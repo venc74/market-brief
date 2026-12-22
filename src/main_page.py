@@ -586,12 +586,25 @@ def trend(brief: dict) -> list[dict]:
 
 # ── Наблюдаваните след 15:05 ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
+def card_tickers(brief: dict) -> set[str]:
+    """22.12.2026 (Г5): тикърите на днешните карти — preopen.today_cards („купува се днес“, „Чака пробив“, Kullamägi, GLB) + EP. Провал → празно."""
+    try:
+        from src import preopen, render
+        waiting, _ = render.split_canslim(brief.get("watchlist") or [])
+        out = set(preopen.today_cards(brief, waiting, brief.get("qm_breakout") or []))
+        return out | {r.get("ticker") for r in (brief.get("qm_ep") or {}).get("rows") or [] if r.get("ticker")}
+    except Exception:
+        return set()
+
+
 def late_news(brief: dict) -> dict:
     """
     Заглавията за нашите тикъри след сутрешния бриф → {"by": {тикър: [{"title", "source"}]}, "other": [{"tickers", "title", "source"}]} — под тикъра в „Наблюдавани“;
-    other — за картите и книгите, които не са в списъка (един ред под таблицата, нищо не се губи).
+    other — за днешните карти, които не са в списъка (един ред под таблицата). 22.12.2026 (пакет 22.12, Г5): само наблюдаваните и днешните карти (CANSLIM,
+    „Чака пробив“, Kullamägi, GLB, EP); тикър само от книгите (AAPL на 21 и 22.12) — само в одита (карето в 15:05 там е цялото).
     """
     watch = {w.get("ticker") for w in brief.get("watch") or []}
+    cards = card_tickers(brief)
     by: dict = {}
     other = []
     for x in ((brief.get("preopen") or {}).get("news") or {}).get("ours") or []:
@@ -599,7 +612,7 @@ def late_news(brief: dict) -> dict:
         hit = [t for t in x.get("tickers") or [] if t in watch]
         for t in hit:
             by.setdefault(t, []).append(row)
-        rest = [t for t in x.get("tickers") or [] if t not in watch]
+        rest = [t for t in x.get("tickers") or [] if t not in watch and t in cards]
         if rest:
             other.append({**row, "tickers": rest})
     return {"by": by, "other": other, "earnings": [r.get("text") for r in (brief.get("preopen") or {}).get("watch_earnings") or [] if r.get("text")]}
