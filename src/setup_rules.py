@@ -169,6 +169,16 @@ def half_session(c: dict, today=None) -> dict | None:
         return None
 
 
+def volume_day_of(c: dict, today=None) -> dict | None:
+    """22.12.2026 (пакет 22.12, Е5): последният бар на картата (както half_session) е в ден с надут обем — sessions.volume_day; иначе None."""
+    from src import sessions
+    try:
+        d = dt.date.fromisoformat(str(c.get("bar_date"))[:10]) if c.get("bar_date") else sessions.prev_session(today if isinstance(today, dt.date) else dt.date.fromisoformat(str(today)[:10]))
+        return sessions.volume_day(d)
+    except Exception:
+        return None
+
+
 def classify_setup(c: dict, today=None) -> dict:
     """
     Връща {kind, eligible, gate, pct_from_pivot, volume_ok, buy_stop, max_chase,
@@ -218,6 +228,10 @@ def classify_setup(c: dict, today=None) -> dict:
             out.update(kind="confirmed", eligible=True, gate=None, trigger_text=(
                 f"Потвърден пробив: close ${price:.2f} над pivot ${pivot:.2f} ({pct:+.1f}%), "
                 f"обем {vol_txt} ≥ {mult:g}× — купува се до ${chase:.2f}."))
+            vd = volume_day_of(c, today)                                              # 22.12.2026 (пакет 22.12, Е5): CSCO 18.12 — 3.8× в деня на тримесечния падеж
+            if vd:
+                out["volume_day"] = vd
+                out["trigger_text"] += f" ⚠ {_dm(vd['date'])} е {vd['text']} — {config.VOLUME_DAY_NOTE}."
         else:
             hs = half_session(c, today)                                               # 10.12.2026 (пакет 10.12, Б6): OMC 30.11 — 0.45× от 27.11 до 13:00
             if hs:

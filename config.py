@@ -980,6 +980,14 @@ GROUP_WORDS = {
     "Semiconductors": ["chip", "chipmaker", "chipmaking", "semiconductor", "export control", "foundry", "HBM", "memory chip"],
     "Technology Hardware, Storage & Peripherals": ["memory", "DRAM", "NAND", "HBM", "data storage", "hard drive", "hard-disk drive", "flash storage"],
 }
+# 22.12.2026 (пакет 22.12, Е5): дни с надут обем — етикет до обема на пробива (като при съкратената сесия), без промяна на правилата. Тримесечният падеж
+# (третият петък на март / юни / септември / декември; при празник — сесията преди него; вечерта — и ребалансирането на S&P 500 / Nasdaq-100) и Russell.
+# Измерване 22.12 (универсът 918, 250 сесии, обемът ÷ средния за предишните 50): тримесечен падеж — медианата 1.73–2.06×, 67–84% от универса над 1.5×
+# (20.03, 18.06 — четвъртък, 19.06 е празник, 18.09, 18.12); Russell 26.06 — 1.54×, 52%; месечен падеж — 0.98× (без етикет); обикновен ден — 0.90×, 8%.
+VOLUME_DAY_QUARTER_MONTHS = (3, 6, 9, 12)
+RUSSELL_RECON_DATES = ["2026-06-26"]          # ребалансирането на Russell (FTSE Russell) — да се допълва
+VOLUME_DAY_TEXT = {"quarter": "тримесечен падеж (опции и фючърси) и ребалансиране на индексите", "russell": "ребалансиране на Russell"}
+VOLUME_DAY_NOTE = "тогава обемът е надут за повечето акции (2026: медианата 1.5–2.1× средния за 50 сесии) — „обем ≥ 1.5×“ е слабо потвърждение"
 GROUP_MOVE_PM_MIN_NAMES = int(os.getenv("GROUP_MOVE_PM_MIN_NAMES", 5))
 GROUP_MOVE_PM_MIN_PCT = float(os.getenv("GROUP_MOVE_PM_MIN_PCT", 5.0))         # и абсолютно, и спрямо SPY
 GROUP_MOVE_PM_MIN_SHARE = float(os.getenv("GROUP_MOVE_PM_MIN_SHARE", 0.0))

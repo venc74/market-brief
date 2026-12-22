@@ -1302,6 +1302,17 @@ def watch_since_label(rows: list | None) -> str | None:
     return watch_monitor.since_label(r["since_utc"], r.get("since_src"))
 
 
+def volume_day_prev(day: str | None) -> dict | None:
+    """22.12.2026 (пакет 22.12, Е5): сесията преди брифа е с надут обем (sessions.volume_day) → {"date", "kind", "text"}; иначе None (21.12 → 18.12)."""
+    if not day:
+        return None
+    try:
+        from src import sessions
+        return sessions.volume_day(sessions.prev_session(dt.date.fromisoformat(str(day)[:10])))
+    except Exception:
+        return None
+
+
 def half_session_prev(day: str | None) -> dict | None:
     """04.12.2026 (пакет 30.11–04.12, Б2): сесията преди брифа е съкратена → {"date", "close"} (30.11: 27.11, „13:00“); иначе None. Чиста функция."""
     if not day:
@@ -1370,7 +1381,8 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         offering_lines=offering_lines(brief), offering_days=config.OFFERING_LOOKBACK_DAYS,   # 16.11.2026 (т. 13): книгите и наблюдаваните без карта
         macro_paragraphs=_paragraphs(brief["ai_macro"].get("macro_brief") or ""),   # 29.10.2026: разказът по абзаци; regime_comment е махнат
         macro_lines=brief["ai_macro"].get("lines") or None,                     # 04.12.2026 (Б1): един факт на ред, ключовите числа — удебелени
-        half_session_prev=half_session_prev(brief.get("date")),                 # 04.12.2026 (Б2): последната сесия е съкратена — обемът за деня е непълен
+        half_session_prev=half_session_prev(brief.get("date")),
+        volume_day_prev=volume_day_prev(brief.get("date")), volume_day_note=config.VOLUME_DAY_NOTE,   # 22.12.2026 (Е5): тримесечен падеж / Russell                 # 04.12.2026 (Б2): последната сесия е съкратена — обемът за деня е непълен
         sector_logic=brief["ai_macro"].get("sector_logic", []),
         fundamentals_note=fundamentals_note(brief.get("screener_status")),   # 06.11.2026 (т. 2)
         excluded_deals=excluded_deals(brief.get("deals_closed")),            # 09.11.2026 (ROKU)

@@ -47,6 +47,28 @@ def early_close(d) -> str | None:
     return config.NYSE_EARLY_CLOSES.get(as_date(d).isoformat())
 
 
+def volume_day(d) -> dict | None:
+    """
+    22.12.2026 (пакет 22.12, Е5): денят е с надут обем → {"date", "kind": "quarter" | "russell", "text"}; иначе None. Тримесечният падеж — третият петък на
+    config.VOLUME_DAY_QUARTER_MONTHS (при празник — сесията преди него: 18.06.2026, четвъртък); Russell — config.RUSSELL_RECON_DATES. Чиста функция.
+    """
+    try:
+        day = as_date(d)
+    except Exception:
+        return None
+    if day.isoformat() in set(config.RUSSELL_RECON_DATES or ()):
+        return {"date": day.isoformat(), "kind": "russell", "text": config.VOLUME_DAY_TEXT["russell"]}
+    if day.month in config.VOLUME_DAY_QUARTER_MONTHS:
+        first = day.replace(day=1)
+        fri = first + dt.timedelta(days=(4 - first.weekday()) % 7 + 14)            # третият петък
+        exp = fri
+        while is_holiday(exp) or exp.weekday() >= 5:
+            exp -= dt.timedelta(days=1)
+        if day == exp:
+            return {"date": day.isoformat(), "kind": "quarter", "text": config.VOLUME_DAY_TEXT["quarter"]}
+    return None
+
+
 def close_minute(d) -> int:
     """
     27.11.2026 (уикенд пакет, т. 1): минутата на затварянето в Ню Йорк — 13:00 в ден с ранно затваряне (config.NYSE_EARLY_CLOSES), иначе 16:00. До 27.11 кодът приемаше 16:00

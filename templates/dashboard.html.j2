@@ -1208,8 +1208,9 @@
 {% macro cash_fills_line(cf, unit) %}{% if cf %}<div class="small" style="font-size:12.5px;color:var(--yellow);margin-top:6px">Вход в режим Cash — отделна статистика, извън основната ({{ cf.n }}): {% for x in cf.rows %}<b>{{ x.ticker }}</b> {{ x.fill_date[8:10] }}.{{ x.fill_date[5:7] }}{% if x.value is not none %} ({{ ("%+.2f"|format(x.value)) if unit == "R" else ("%+.1f"|format(x.value)) }}{{ unit }}{% if x.status in ("open", "trailing", "pending") %}, отворен{% endif %}){% elif x.status in ("open", "trailing", "pending") %} (отворен){% endif %}{{ ", " if not loop.last else "" }}{% endfor %}{% if cf.n_result %}. {{ "Затворени" if unit == "R" else "С резултат (отворените — по текущата цена)" }} {{ cf.n_result }}: средно {{ ("%+.2f"|format(cf.avg)) if unit == "R" else ("%+.2f"|format(cf.avg)) }}{{ unit }}, печеливши {{ cf.wins }}{% else %}. Затворени — още няма{% endif %}.</div>{% endif %}{% endmacro %}
 {% macro fill_risk_line(fr) %}{% if fr %}<div class="small" style="font-size:12.5px;color:var(--muted);margin-top:6px">Реален риск при входа: средно {{ "%.1f"|format(fr.avg) }}% ({{ fr.n }} {{ "вход" if fr.n == 1 else "входа" }}){% if fr.over %} · над {{ "%g"|format(fr.limit) }}%: {% for x in fr.over %}<b>{{ x.ticker }}</b> {{ "%.1f"|format(x.pct) }}%{% if x.target_r is not none %} (цел {{ "%.1f"|format(x.target_r) }}R){% endif %}{{ ", " if not loop.last else "" }}{% endfor %}{% endif %}.</div>{% endif %}{% endmacro %}
 {# 17.11.2026 (пакет 2, т. 2 — А4): етикетът на всеки запис — „обемът потвърди“ (≥ BREAKOUT_VOLUME_MULT при затварянето на деня на входа) / „не потвърди“; статистиката по двата #}
-{% macro vol_label(r, mult) %}{% if r.entry_volume_ratio is defined and r.entry_volume_ratio is not none %}{% if r.entry_volume_half %}половин сесия (до {{ r.entry_volume_half }}) — обемът не се сравнява{% elif r.entry_volume_ratio >= mult %}обемът потвърди{% else %}обемът не потвърди{% endif %} ({{ "%.2f"|format(r.entry_volume_ratio) }}×){% endif %}{% endmacro %}{# 04.12.2026 (Б2): вход в съкратена сесия #}
+{% macro vol_label(r, mult) %}{% if r.entry_volume_ratio is defined and r.entry_volume_ratio is not none %}{% if r.entry_volume_half %}половин сесия (до {{ r.entry_volume_half }}) — обемът не се сравнява{% elif r.entry_volume_ratio >= mult %}обемът потвърди{% else %}обемът не потвърди{% endif %} ({{ "%.2f"|format(r.entry_volume_ratio) }}×){% if r.entry_volume_vday %} · {{ r.entry_volume_vday }} — обемът е надут{% endif %}{% endif %}{% endmacro %}{# 04.12.2026 (Б2): вход в съкратена сесия #}
 {# 04.12.2026 (пакет 30.11–04.12, Б2): последната сесия е съкратена (27.11 до 13:00) — обемът за деня на картите е непълен (CROX 0.36×, USFD 0.24×, GLB 0.2–0.7× на 30.11) #}
+{% macro volume_day_line(v) %}{% if v %}<div class="small" style="font-size:12.5px;color:var(--yellow);margin:0 0 8px">⚠ Последната сесия ({{ v.date[8:10] }}.{{ v.date[5:7] }}) беше {{ v.text }} — {{ volume_day_note }}.</div>{% endif %}{% endmacro %}{# 22.12.2026 (пакет 22.12, Е5) #}
 {% macro half_session_line(h) %}{% if h %}<div class="small" style="font-size:12.5px;color:var(--yellow);margin:0 0 8px">⚠ Последната сесия ({{ h.date[8:10] }}.{{ h.date[5:7] }}) беше съкратена до {{ h.close }} Ню Йорк — обемът за деня (× средния за 50 сесии) е от половин сесия и не се сравнява: „обемът не потвърди“ и обемът на пробива от нея не са сигнал.</div>{% endif %}{% endmacro %}
 {% macro entry_vol_line(ev) %}{% if ev and (ev.high + ev.low + ev.unknown) %}<div class="small" style="font-size:12.5px;color:var(--muted);margin-top:6px">По обема при затварянето на деня на входа (≥ {{ ev.mult|round(1) }}× средния за 50 сесии): <b>обемът потвърди</b> — {{ ev.high }}{% if ev.high_avg_r is not none %} ({{ ev.high_closed }} затворени: среден R {{ "%+.2f"|format(ev.high_avg_r) }}, печеливши {{ ev.high_wins }}){% endif %} · <b>не потвърди</b> — {{ ev.low }}{% if ev.low_avg_r is not none %} ({{ ev.low_closed }} затворени: среден R {{ "%+.2f"|format(ev.low_avg_r) }}, печеливши {{ ev.low_wins }}){% endif %}{% if ev.unknown %} · без данни за обема — {{ ev.unknown }}{% endif %}{% if ev.half %} · половин сесия — {{ ev.half }} ({% for x in ev.half_tickers %}{{ x.ticker }} {{ x.fill_date[8:10] }}.{{ x.fill_date[5:7] }}{% if x.ratio is not none %} {{ "%.2f"|format(x.ratio) }}×{% endif %}{{ ", " if not loop.last else "" }}{% endfor %}; извън „потвърди / не потвърди“ — обемът на половин ден не се сравнява със средния за пълен){% endif %}{% if ev.excluded %} · без {{ ev.excluded }} с етикет deal / събитие{% endif %}. Записът е при докосване на нивото (както досега); етикетът е за статистиката.</div>{% endif %}{% endmacro %}
 {# 26.10.2026 (етап 4б, т. 2): записите с етикет deal / „събитие/M&A“ и статистиката с тях и без тях (backtest.events_block) #}
@@ -1428,7 +1429,7 @@
 <section id="canslim">
   <h2>CANSLIM</h2>
   {% if main %}{% include "main/canslim.html.j2" %}{% else %}
-  {{ half_session_line(half_session_prev) }}
+  {{ half_session_line(half_session_prev) }}{{ volume_day_line(volume_day_prev) }}
   {# 16.11.2026 (пакет 16.11, т. 13): емисии на акции при тикърите в книгите и наблюдаваните (картите го носят сами) #}
   {% if offering_lines %}<div class="small" style="color:var(--red);margin:0 0 8px">{% for l in offering_lines %}<div>{{ l }}</div>{% endfor %}<span style="color:var(--muted)">(EDGAR: 424B / S-1 / S-3 за последните {{ offering_days }} дни — книгите и наблюдаваните)</span></div>{% endif %}
   {{ corp_excluded_line(corp_excluded.get("screener")) }}
@@ -1815,7 +1816,7 @@
 {% if main %}{% include "main/qm.html.j2" %}{% elif qm_cards or qm_diag or (qb and qb.enabled) %}
 <section id="qm">
   <h2>Пробиви по Kullamägi (Breakout)</h2>
-  {{ half_session_line(half_session_prev) }}
+  {{ half_session_line(half_session_prev) }}{{ volume_day_line(volume_day_prev) }}
   {{ deals_pending_line(deals_pending_scan) }}
   <div class="qm-banner">
     <b>Измерване, не препоръка. Реплеят е с survivorship (днешният универс) и резултатът зависи от малко големи печалби. Алфата не е статистически значима.</b>
@@ -2083,7 +2084,7 @@
     <tr><td class="mono">{{ p.ticker }}{{ tn(p.ticker, p.company) }}{{ cash_tag(p) }}{% if p.also_action %}{{ markers_html([{"tag": "и Action", "title": "Тикърът е и в Action книгата в застъпващ се период — две независими книги, статистиките не се сумират."}]) }}{% endif %}{% if p.also_buystop %}{{ markers_html([{"tag": "и buy-stop", "title": "Тикърът е и в buy-stop книгата в застъпващ се период — две независими книги, статистиките не се сумират."}]) }}{% endif %}{% if p.also_qm %}{{ markers_html([{"tag": "и QM", "title": "Тикърът е и в книгата qm_breakout в застъпващ се период — две независими книги, статистиките не се сумират."}]) }}{% endif %}{{ spinoff_note_html(p) }}</td>
       {% set sd = p.signal_date or p.entry_date %}<td>{{ sd[8:10] }}.{{ sd[5:7] }}{% if p.repeat %}<div class="cs-mu" style="font-size:11px" title="Повторен пробив на същия тикър в книгата — в статистиката „първи пробив на тикър“ е отделно">№ {{ p.repeat.n }} (първият {{ p.repeat.first[8:10] }}.{{ p.repeat.first[5:7] }})</div>{% endif %}</td>
       <td>{{ {"classic": "Classic", "momentum": "Momentum", "insufficient_history": "без тип"}.get(p.glb_type, p.glb_type or "н/д") }}</td>
-      <td class="num">{% if p.breakout_volume_ratio is number %}{{ "%.1f"|format(p.breakout_volume_ratio) }}×{% if p.breakout_half %}<div class="cs-mu" style="font-size:11px" title="Пробивът е в съкратена сесия (до {{ p.breakout_half }} Ню Йорк) — обемът на половин ден не се сравнява със средния за пълен">½ сесия</div>{% endif %}{% else %}—{% endif %}</td>
+      <td class="num">{% if p.breakout_volume_ratio is number %}{{ "%.1f"|format(p.breakout_volume_ratio) }}×{% if p.breakout_half %}<div class="cs-mu" style="font-size:11px" title="Пробивът е в съкратена сесия (до {{ p.breakout_half }} Ню Йорк) — обемът на половин ден не се сравнява със средния за пълен">½ сесия</div>{% endif %}{% if p.get("breakout_vday") %}<div class="cs-mu" style="font-size:11px">{{ p.breakout_vday }} — обемът е надут</div>{% endif %}{# 22.12.2026 (Е5) #}{% else %}—{% endif %}</td>
       <td class="num">{% if p.line is number %}${{ "%.2f"|format(p.line) }}{% else %}—{% endif %}</td>
       <td class="num">{% if p.fill_exec_price is number %}${{ "%.2f"|format(p.fill_exec_price) }}{% else %}<span class="cs-mu">{{ "чака" if p.status in ("pending", "open") else "—" }}</span>{% endif %}</td>
       <td class="num">{% if p.return_pct_exec is number %}<span class="{{ 'pos' if p.return_pct_exec > 0 else ('neg' if p.return_pct_exec < 0 else '') }}">{{ "%+.1f"|format(p.return_pct_exec) }}%</span>{% elif p.exec_note %}<span class="cs-mu" title="exec: изход по отварянето на следващата сесия след затварянето под линията — брифът е преди нея">{{ p.exec_note.text }}</span>{% else %}—{% endif %}</td>
@@ -2126,7 +2127,7 @@
 {% if main %}{% include "main/glb.html.j2" %}{% elif glb_candidates or glb_status or (gwh and gwh.enabled) %}
 <section id="glb">
   <h2>GLB Watchlist · Green Line Breakout</h2>
-  {{ half_session_line(half_session_prev) }}
+  {{ half_session_line(half_session_prev) }}{{ volume_day_line(volume_day_prev) }}
   {{ deals_pending_line(deals_pending_scan) }}
   <div class="small" style="font-size:12px;color:var(--muted);margin-bottom:10px">
     {% set g0 = glb_candidates[0] if glb_candidates else {} %}
