@@ -612,12 +612,15 @@ def _robotics_email(brief: dict) -> str:
     if not c or not c["open"]:
         return ""
     ln = lambda s: f'<div style="margin:3px 0">{s}</div>'
-    body = "".join(ln(_e(m)) for m in c["moves"])
+    top = str(((brief.get("robotics") or {}).get("move") or {}).get("text") or "").replace("Движение на предишната сесия: ", "")   # 22.12.2026 (Б3): вече е най-горе
+    body = "".join(ln(_e(m)) for m in c["moves"] if m != top)
     body += "".join(ln(f'„{_e(s["headline"])}“ <span style="color:#6b7280">({_e(s.get("source") or "")} · {s["n_publishers"]} издателя)</span>') for s in c["stories"])
     if c["new"]:
         body += ln("Ново име в темата: " + "; ".join(_e(f"{x['name']} ({x.get('ticker') or 'без тикър'})") for x in c["new"]))
     if c["hits"]:
         body += ln("В скенерите: " + "; ".join(_e(f"{h['ticker']} · {h['name']} — {h['where']}") for h in c["hits"]))
+    if not body:                                                                    # 22.12.2026 (Б3): само движението — то е най-горе в имейла
+        return ""
     if c["notes"]:
         body += f'<div style="color:#b45309;font-size:11px">⚠ {_e("; ".join(c["notes"]))}</div>'
     return (f'<tr><td style="padding:12px 28px;border-bottom:1px solid #e5e7eb;font-size:13px;color:#111827"><div style="font-weight:bold;margin-bottom:4px">Тема: Роботика</div>{body}</td></tr>')

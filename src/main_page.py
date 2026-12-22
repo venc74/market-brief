@@ -113,6 +113,9 @@ def moves(brief: dict) -> list[str]:
                 out.append(f"{head}: {r['group']} — {r.get('n')} от {r.get('of')} имена (" + ", ".join(f"{t} {pct(p)}" for t, p, *_ in names[:8]) + (", …" if len(names) > 8 else "") + ")")
             elif r.get("text"):
                 out.append(r["text"])
+    rm = (brief.get("robotics") or {}).get("move") or {}                            # 22.12.2026 (пакет 22.12, Б3): роботиката по правилото за СЕСИЯТА (≥ 20% от кошницата
+    if rm.get("kind") == "day" and rm.get("text"):                                 # на ≥ 5%) — най-горе, и в сутрешния имейл; премаркетът (≥ 5 имена) — не
+        out.append(rm["text"])
     return out
 
 
