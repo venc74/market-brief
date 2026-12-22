@@ -494,6 +494,7 @@ ECON_EVENT_PERIOD = {"Retail Sales": "м/м", "Core Retail Sales": "м/м", "Ind
                      "New Home Sales": "млн. годишно"}
 PREOPEN_MEGA_WEIGHT_PCT = float(os.getenv("PREOPEN_MEGA_WEIGHT_PCT", 2.0))
 PREOPEN_MEGA_GAP_PCT = float(os.getenv("PREOPEN_MEGA_GAP_PCT", 3.0))
+PREOPEN_FOREIGN_EMAIL_PCT = float(os.getenv("PREOPEN_FOREIGN_EMAIL_PCT", 5.0))   # 22.12.2026 (Б2): чужд наблюдаван, затворил днес на ≥ ±5% → имейл в 15:05
 SPY_HOLDINGS_URL = "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx"
 # 16.11.2026 (пакет 16.11, т. 8–9): календарът на седмицата (сутрешният бриф) и очакванията към икономическите заглавия (карето в 15:05) — публичният календар на Nasdaq (src/econ_calendar.py).
 # ИЗМЕРЕНО 16.11: икономическият календар връща събитията на деня ПРЕДИ подадената дата → заявката е за деня + ECON_CAL_DAY_SHIFT (пазач: Initial Jobless Claims трябва да е в четвъртък).

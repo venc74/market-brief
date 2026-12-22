@@ -77,3 +77,17 @@ for x, want in ((b, ("5,980 JPY +0.1% Токио, днес · обновено �
         assert w in page, w
 print("  ✓ редът и карето казват обновеното; при провал — причината")
 print("\nВсички проверки минаха.")
+
+print("── 22.12.2026 (пакет 22.12, Б2): чужд наблюдаван, затворил ДНЕС на ≥ ±5% → повод за имейл в 15:05 (РЕАЛНО 18.12: 2049.TW +8.6%, 6324.T +0.1%) ──")
+b5 = morning()
+r5 = preopen.refresh_foreign(b5, NOW, fetch=lambda t: PM[t])
+fm = preopen.foreign_moves(r5)
+assert [(x["ticker"], x["chg_pct"], x["close_text"], x["place"]) for x in fm] == [("2049.TW", 8.58, "348.00 TWD", "Тайван, днес")], fm
+assert preopen.has_news({"foreign_refresh": r5})
+from src import main_page
+ev = main_page.events({"foreign_refresh": r5})
+assert ev == [{"ticker": "2049.TW", "text": "+8.6% — затваряне 348.00 TWD (Тайван, днес) · наблюдаван", "bad": False}], ev
+# без днешно затваряне (Yahoo още показва вчера) — не е повод, колкото и да е голямо
+old = {"rows": [dict(fm[0], today=False)]}
+assert preopen.foreign_moves(old) == [] and not preopen.has_news({"foreign_refresh": old})
+print("  ✓ 2049.TW +8.6% (Тайван, днес) — повод и ред в карето; 6324.T +0.1% — не; вчерашно затваряне — не")

@@ -214,6 +214,12 @@ def events(p: dict, regime: dict | None = None) -> list[dict]:
         if x["ticker"] not in seen:
             out.append({"ticker": x["ticker"], "text": f"{pct(x['gap_pct'])} — премаркет ${x['pm_price']:.2f} · {x['weight']:.1f}% от S&P 500", "bad": x["gap_pct"] < 0})
             seen.add(x["ticker"])
+    from src import preopen as _po                                              # 22.12.2026 (пакет 22.12, Б2): чужд наблюдаван, затворил днес на ≥ ±5%
+    for x in _po.foreign_moves(p.get("foreign_refresh")):
+        if x["ticker"] not in seen:
+            out.append({"ticker": x["ticker"], "text": f"{pct(x['chg_pct'])} — затваряне {x.get('close_text') or ''} ({x.get('place') or 'днес'}) · наблюдаван".replace("  ", " "),
+                        "bad": x["chg_pct"] < 0})
+            seen.add(x["ticker"])
     return out
 
 

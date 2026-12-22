@@ -1,0 +1,177 @@
+{
+"date": "2026-12-21",
+"time_ny": "09:05",
+"time_berlin": "15:05",
+"gaps": [],
+"watch": [],
+"cards": [],
+"ep_morning": [],
+"levels": [],
+"held": [],
+"econ_today": {
+"released": [],
+"upcoming": [],
+"bls_error": null,
+"rows_source": "Nasdaq",
+"calendar_error": "ReadTimeout",
+"calendar_source": "сутрешният бриф",
+"fed_past": []
+},
+"group_moves": {
+"kind": "pm",
+"day": "2026-12-21",
+"rule": "≥ 5 имена на ≥ 5% в една посока — и абсолютно, и спрямо SPY; SPY +0.51%",
+"rows": [],
+"n_moves": 407,
+"basis": "с ≥ 3 премаркет бара; цена имат 601",
+"closest": {
+"group": "Electric Utilities",
+"sign": 1,
+"n": 1,
+"of": 5
+}
+},
+"foreign_refresh": {
+"rows": [
+{
+"ticker": "6324.T",
+"ok": true,
+"from": "2026-12-18",
+"to": "2026-12-21",
+"today": true,
+"text": "6324.T 6,593 JPY +10.2% (Токио, днес)"
+},
+{
+"ticker": "2049.TW",
+"ok": true,
+"from": "2026-12-21",
+"to": "2026-12-21",
+"today": true,
+"text": "2049.TW 382.50 TWD +9.9% (Тайван, днес)"
+},
+{
+"ticker": "6481.T",
+"ok": true,
+"from": "2026-12-18",
+"to": "2026-12-21",
+"today": true,
+"text": "6481.T 5,374 JPY +4.6% (Токио, днес)"
+}
+],
+"text": "Чужди борси, обновени: 6324.T 6,593 JPY +10.2% (Токио, днес) · 2049.TW 382.50 TWD +9.9% (Тайван, днес) · 6481.T 5,374 JPY +4.6% (Токио, днес)."
+},
+"market": {
+"mega": [
+{
+"ticker": "GOOGL",
+"tickers": [
+"GOOGL",
+"GOOG"
+],
+"name": "ALPHABET INC CL A",
+"weight": 4.77,
+"gap_pct": 3.84,
+"pm_price": 293.44,
+"prev_close": 282.58,
+"pm_last_ny": "09:05"
+}
+],
+"mega_quiet": [
+{
+"ticker": "AAPL",
+"tickers": [
+"AAPL"
+],
+"name": "APPLE INC",
+"weight": 7.8,
+"gap_pct": 0.15,
+"pm_price": 338.53,
+"prev_close": 338.03,
+"pm_last_ny": "09:05"
+},
+{
+"ticker": "NVDA",
+"tickers": [
+"NVDA"
+],
+"name": "NVIDIA CORP",
+"weight": 5.41,
+"gap_pct": 1.54,
+"pm_price": 143.4,
+"prev_close": 141.23,
+"pm_last_ny": "09:05"
+},
+{
+"ticker": "MSFT",
+"tickers": [
+"MSFT"
+],
+"name": "MICROSOFT CORP",
+"weight": 5.34,
+"gap_pct": 1.67,
+"pm_price": 460.32,
+"prev_close": 452.74,
+"pm_last_ny": "09:05"
+},
+{
+"ticker": "AMZN",
+"tickers": [
+"AMZN"
+],
+"name": "AMAZON.COM INC",
+"weight": 4.14,
+"gap_pct": 1.58,
+"pm_price": 268.88,
+"prev_close": 264.71,
+"pm_last_ny": "09:05"
+},
+{
+"ticker": "AVGO",
+"tickers": [
+"AVGO"
+],
+"name": "BROADCOM INC",
+"weight": 2.96,
+"gap_pct": -0.49,
+"pm_price": 389.45,
+"prev_close": 391.36,
+"pm_last_ny": "09:05"
+},
+{
+"ticker": "META",
+"tickers": [
+"META"
+],
+"name": "META PLATFORMS INC CLASS A",
+"weight": 2.51,
+"gap_pct": 1.89,
+"pm_price": 726.02,
+"prev_close": 712.54,
+"pm_last_ny": "09:05"
+}
+],
+"mega_missing": [],
+"futures": [
+{
+"symbol": "ES=F",
+"label": "ES (S&P 500)",
+"price": 7408.0,
+"prev_close": 7375.0,
+"chg_pct": 0.45,
+"last_ny": "08:55",
+"source": "bars"
+},
+{
+"symbol": "NQ=F",
+"label": "NQ (Nasdaq-100)",
+"price": 28210.75,
+"prev_close": 28130.0,
+"chg_pct": 0.29,
+"last_ny": "08:55",
+"source": "bars"
+}
+],
+"session": "2026-12-18"
+},
+"_note": "РЕАЛНО: карето в 15:05 на 21.12.2026 (data/preopen/2026-12-21.json) — полетата за повода за имейл: гаповете, наблюдаваните, картите, нивата, данните, груповото движение, големите имена в S&P 500 (GOOGL +3.84%) и чуждите наблюдавани (foreign_refresh: 6324.T +10.2%, 2049.TW +9.9%, 6481.T +4.6% — днешната сесия). Имейл тогава НЕ тръгна (email.sent = false)."
+}
