@@ -115,7 +115,7 @@ def when_problems(orig: str, bg: str) -> list[str]:
         if en in ("May", "March"):
             if any((m.group(1) or m.group(2)) == en for m in _WHEN_CTX.finditer(o)):              # само с главна (месецът), предлогът — без значение на регистъра
                 found.append(en)
-        elif re.search(rf"\b{en}s?\b", o) or re.search(rf"\b{en[:3]}{'t' if en == 'September' else ''}?\.(?=\s*\d)", o):   # 17.12.2026 (Г7): „Dec. 21“, „Sept. 30“
+        elif re.search(rf"\b{en}s?\b", o) or re.search(rf"\b{en[:3]}{'t?' if en == 'September' else ''}\.(?=\s*\d)", o):   # 17.12.2026 (Г7): „Dec. 21“, „Sept. 30“; 22.12.2026 (Г7): до 22.12 „Nov?\.“ хващаше и „No. 2“
             found.append(en)
     miss = [en for en in found if not re.search(_WHEN[en], b, re.I)]
     extra = [rx for en, rx in _WHEN.items() if en not in found and re.search(rf"(?<![а-яА-Я])(?:{rx})", b, re.I) and not (en == "May" and re.search(r"(?<![а-яА-Я])май(?![а-яА-Я])", b) is None)]
@@ -278,6 +278,46 @@ QUALIFIERS = [
 _QUAL = [(lab, re.compile(en, re.I), re.compile(bgx, re.I)) for lab, en, bgx in QUALIFIERS]
 
 
+# 22.12.2026 (пакет 22.12, Г7): число с думи + мярка („three-week low“ → „тригодишен минимум“, 22.12, приет) — и числото, и мярката трябва да са в превода.
+# По 596 записани превода 10–12.2026: 29 с „число + мярка“, 1 проблем (този), 0 фалшиви.
+_NUM_WORD = {"one": r"едн|един|една|едно|1", "two": r"дв[аеуо]|двой|2", "three": r"три|3", "four": r"четир|4", "five": r"пет(?!рол)|5", "six": r"шест|6",
+             "seven": r"седем|7", "eight": r"осем|8", "nine": r"девет|9", "ten": r"десет|10", "eleven": r"единадесет|единайсет|11", "twelve": r"дванадесет|дванайсет|12",
+             "fifteen": r"петнадесет|петнайсет|15", "twenty": r"двадесет|двайсет|20", "thirty": r"тридесет|трийсет|30"}
+_UNIT_WORD = {"day": r"ден|дне|дни|дневн", "week": r"седмиц|седмич", "month": r"месец|месеч", "year": r"годин|годиш|г\.", "quarter": r"тримесеч|квартал",
+              "decade": r"десетилет", "session": r"сесия|сесии|сесион", "hour": r"час", "minute": r"минут"}
+_NUM_UNIT = re.compile(r"\b(" + "|".join(_NUM_WORD) + r"|\d+)[-\s](" + "|".join(_UNIT_WORD) + r")s?\b", re.I)
+# редните: „No. 2 spot“ → „второто място“ (21.12 — „липсва: 2“), „22nd package“ → „22-ри пакет“
+_ORDINAL_BG = {1: r"перв", 2: r"втор", 3: r"трет", 4: r"четвърт", 5: r"пет", 6: r"шест", 7: r"седм", 8: r"осм", 9: r"девет", 10: r"десет"}
+# съкращение, което е и тикър от универса: „Israeli PM Eisenkot“ (21.12 — „липсва: PM“, PM = Philip Morris) — българската форма го приема
+_ABBR_BG = {"PM": r"премиер|министър-председател|Philip Morris|Филип Морис"}
+
+
+def number_word_problems(orig: str, bg: str) -> list[str]:
+    """22.12.2026 (Г7): „three-week“, „five-month“, „10-year“ … — числото (с думи или цифри) И мярката са в превода. → ["three-week"] / []. Чиста функция."""
+    out = []
+    for m in _NUM_UNIT.finditer(_SUFFIX.sub("", orig or "")):
+        n, u = m.group(1).lower(), m.group(2).lower()
+        if not re.search(_UNIT_WORD[u], bg or "", re.I) or not re.search(_NUM_WORD.get(n, rf"(?<!\d){re.escape(n)}(?!\d)"), bg or "", re.I):
+            out.append(m.group(0))
+    return out
+
+
+def ordinal_ok(orig: str, v: float, bg: str) -> bool:
+    """22.12.2026 (Г7): числото v е в оригинала като редно („No. 2“, „#2“, „2nd“) и преводът има редната дума („второто“) или „№ 2“. Чиста функция."""
+    if v != int(v) or not 1 <= v <= 10:
+        return False
+    n = int(v)
+    if not re.search(rf"\bNo\.\s*{n}\b|#{n}\b|\b{n}(?:st|nd|rd|th)\b", orig or ""):
+        return False
+    return bool(re.search(rf"(?<![а-яА-Я]){_ORDINAL_BG[n]}|№\s*{n}\b", bg or "", re.I))
+
+
+def false_friend_problems(orig: str, bg: str) -> list[str]:
+    """22.12.2026 (Г7): дума в превода, която иска определен корен в оригинала (config.TRANSLATE_FALSE_FRIENDS: „хекъри“ без „hack…“ — „hecklers“, 21.12). Чиста функция."""
+    o = _SUFFIX.sub("", orig or "")
+    return [f"„{lab}“ без „{hint}“ в оригинала" for lab, bgx, en, hint in config.TRANSLATE_FALSE_FRIENDS if re.search(bgx, bg or "", re.I) and not re.search(en, o, re.I)]
+
+
 def glossary_problems(orig: str, bg: str) -> list[str]:
     """17.12.2026 (пакет 17.12, Г7): термините от config.TRANSLATE_GLOSSARY — в оригинала → задължителната форма е в превода, забранената — не. Чиста функция."""
     o, out = _SUFFIX.sub("", orig or ""), []
@@ -315,7 +355,7 @@ def problems(orig: str, bg: str | None, caps: set | None = None, must: list | No
     miss = []
     nb = numbers(bg, bg=True)
     for v in numbers(o):
-        if not any(abs(v - x) < 1e-9 for x in nb):
+        if not any(abs(v - x) < 1e-9 for x in nb) and not ordinal_ok(o, v, bg):          # 22.12.2026 (Г7): „No. 2“ → „второто“
             miss.append(f"{v:g}")
     bg_suffix = {sc for _, sc in _matches(bg, True) if sc}
     en_suffix = {sc for _, sc in _matches(o, False) if sc}
@@ -333,13 +373,15 @@ def problems(orig: str, bg: str | None, caps: set | None = None, must: list | No
                 continue
             if not (is_ticker or (n in kn and raw[0].isupper())) or n in miss:              # „bitcoin“ с малка — съществително, не име
                 continue
-            if n.lower() in low.replace("'", "").replace("’", "") or (n in _PLACES and re.search(_PLACES[n], bg, re.I)) or translit_found(n, bg):   # 04.12.2026 (Б3)
+            if n.lower() in low.replace("'", "").replace("’", "") or (n in _PLACES and re.search(_PLACES[n], bg, re.I)) or translit_found(n, bg) \
+                    or (n in _ABBR_BG and re.search(_ABBR_BG[n], bg, re.I)):        # 04.12.2026 (Б3); 22.12.2026 (Г7): PM → „премиерът“
                 continue
             miss.append(n)
         for w in must or []:
             if w and w.lower() in (orig or "").lower() and w.lower() not in low and w.upper() not in miss:
                 miss.append(w.upper())
-        return miss + when_problems(orig, bg) + qualifier_problems(orig, bg) + glossary_problems(orig, bg)          # 10.12.2026 (А6): и условностите; 17.12 (Г7): термините
+        return (miss + when_problems(orig, bg) + qualifier_problems(orig, bg) + glossary_problems(orig, bg)          # 10.12.2026 (А6): и условностите; 17.12 (Г7): термините
+                + number_word_problems(orig, bg) + false_friend_problems(orig, bg))                                # 22.12.2026 (Г7)
     for n in names(o, caps):
         plain = n.replace("'", "").lower()
         if plain and plain in low.replace("'", "").replace("’", ""):
@@ -354,7 +396,7 @@ def problems(orig: str, bg: str | None, caps: set | None = None, must: list | No
     for w in must or []:
         if w and w.lower() in (orig or "").lower() and w.lower() not in low and w.upper() not in miss:
             miss.append(w.upper())
-    return miss + qualifier_problems(orig, bg) + glossary_problems(orig, bg)       # 10.12.2026 (А6); 17.12.2026 (Г7)
+    return miss + qualifier_problems(orig, bg) + glossary_problems(orig, bg) + number_word_problems(orig, bg) + false_friend_problems(orig, bg)       # 10.12.2026 (А6); 17.12 / 22.12 (Г7)
 
 
 def translation_call(system: str, user: str) -> str:

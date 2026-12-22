@@ -54,7 +54,7 @@ for n in FX["news"]:
     assert tr.problems(n["headline"], BG[n["headline"]], CAPS) == [], (n["headline"], tr.problems(n["headline"], BG[n["headline"]], CAPS))
 H900 = "US signed off on sales of nearly 900,000 AI chips to China in six months, House committee says - Reuters"
 assert tr.problems(H900, "САЩ са одобрили продажбата на близо 90 000 AI чипа на Китай за шест месеца, твърди комисия на Камарата", CAPS) == ["900000"]
-assert tr.problems(H900, "САЩ одобриха продажба на AI чипове на Китай, твърди комисия", CAPS) == ["900000", "HOUSE"]
+assert tr.problems(H900, "САЩ одобриха продажба на AI чипове на Китай, твърди комисия", CAPS) == ["900000", "HOUSE", "six months"]   # 22.12.2026 (Г7): и „six months“
 assert tr.problems("Anthropic IPO takeaways: ANT debuts with $1.8 trillion market cap in landmark moment for AI",                    # 27.11.2026: ANT — наш (наблюдаван) тикър
                    "Изводи от IPO-то: дебют с пазарна капитализация от $1,8 в повратен момент за AI", CAPS, known=tr.known_names(extra_tickers=["ANT"])) == ["trillion", "ANTHROPIC", "ANT"]
 print("  ✓ 7 от 7 приети (вкл. „nearly 900,000“ → „близо 900 000“); „90 000“ → липсва 900000; без мащаба / имената → изброени")
