@@ -1203,7 +1203,10 @@ def run(recompute: dict | None = None) -> dict:
     # 19.12.2026 (пакет 19.12, Д): темата „Роботика“ — кошницата (KOID / BOTZ / ROBO + имената от новините), новините и новите имена; без AI (src/robotics.py)
     def _robotics():
         from src import robotics
-        return robotics.build(today, news_since, _display_names(), list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT))
+        out = robotics.build(today, news_since, _display_names(), list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT))
+        out["news"]["translation"] = robotics.finish_list((out.get("news") or {}).get("list") or [],              # 22.12.2026 (В1): видимият списък — с превод
+                                                          news_aggregator.priority_matchers(news_priority))
+        return out
     robotics_out = steps.step("robotics", _robotics, fallback=None, enabled=bool(config.ENABLE_ROBOTICS), label="Темата „Роботика“",
                               consequence="кошницата, новините и белегът „Роботика“ липсват днес")
 

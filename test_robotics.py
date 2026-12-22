@@ -124,7 +124,7 @@ b, p1, e1 = page(robotics=full)
 assert "Slip Robotics без тикър" in p1 or "Slip Robotics (без тикър)" in p1, "частна компания — с белег „без тикър“"
 assert "Slip Robotics (без тикър)" in e1 and "Agility Robotics (AGLT)" in e1
 assert "Тема: Роботика" in p1 and "Движение: Роботика — " in p1 and "Ново име в темата:" in p1 and "Agility Robotics (AGLT)" in p1 and "KOID 18.12, BOTZ 18.12, ROBO 17.12" in p1 and "Тема: Роботика" in e1
-quiet = {**r, "new_names": [], "move": m18, "news": {**r["news"], "stories": []}, "members": [m for m in r["members"] if m.get("ticker") == "CGNX"]}
+quiet = {**r, "new_names": [], "move": m18, "news": {**r["news"], "stories": [], "list": []}, "members": [m for m in r["members"] if m.get("ticker") == "CGNX"]}   # 22.12.2026 (В1): и без списък
 _, p2, e2 = page(robotics=quiet)
 assert "Роботика: нищо ново" in p2 and "Тема: Роботика" not in p2 and "Роботика" not in e2
 _, p3, _ = page(robotics={**quiet, "news": bad["news"]})

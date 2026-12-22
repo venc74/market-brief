@@ -978,8 +978,13 @@ ROBOTICS_NOT = [r"black friday", r"cyber monday", r"christmas (?:deal|sale|gift)
                 r"stock price(?: and|,) (?:news|holdings|trades|quote|data)", r"stock analysis report", r"analyst forecasts$", r"stock forecast (?:&|and) analyst", r"short interest (?:&|and) short float",
                 r"^[\w .&-]{3,45}\b(?:inc|corp|ltd)\.?$"]
 ROBOTICS_QUERY = ("(humanoid OR robotics OR robot OR cobot) (stock OR shares OR orders OR contract OR raises OR acquires OR IPO OR deal OR recall OR ban OR layoffs)")
-ROBOTICS_FEEDS = {"The Robot Report": "https://www.therobotreport.com/feed/", "TechCrunch Robotics": "https://techcrunch.com/category/robotics/feed/",
-                  "Robotics & Automation News": "https://roboticsandautomationnews.com/feed/"}
+# 22.12.2026 (пакет 22.12, В1): фийдът на The Robot Report връща HTTP 403 на скрипт (Cloudflare) — без заобикаляне: заглавията му през Google News (site:); + IEEE Spectrum Robotics
+ROBOTICS_FEEDS = {"The Robot Report": "https://news.google.com/rss/search?q=site:therobotreport.com+when:3d&hl=en-US&gl=US&ceid=US:en",
+                  "TechCrunch Robotics": "https://techcrunch.com/category/robotics/feed/",
+                  "Robotics & Automation News": "https://roboticsandautomationnews.com/feed/",
+                  "IEEE Spectrum Robotics": "https://spectrum.ieee.org/feeds/topic/robotics.rss"}
+ROBOTICS_LIST_MAX = int(os.getenv("ROBOTICS_LIST_MAX", 10))               # В1: видимият списък с новини в блока (по една на ред, с превод)
+ROBOTICS_LIST_SAME_STORY = float(os.getenv("ROBOTICS_LIST_SAME_STORY", 0.6))   # една история: ≥ 60% общи думи (от по-краткото заглавие) — един ред
 ROBOTICS_STORY_PUBLISHERS = int(os.getenv("ROBOTICS_STORY_PUBLISHERS", 5))   # издатели за едно име, за да е „тема в новините“
 ROBOTICS_STORY_REPEAT_DAYS = int(os.getenv("ROBOTICS_STORY_REPEAT_DAYS", 5))   # същата история от предишен бриф не отваря блока пак:
 ROBOTICS_STORY_REPEAT_SHARE = float(os.getenv("ROBOTICS_STORY_REPEAT_SHARE", 0.25))   # общо име и ≥ 25% общи думи (19.12: 4 повторения — 0.29–1.0; 2 различни истории — 0.0)

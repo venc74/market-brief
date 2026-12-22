@@ -314,7 +314,9 @@ def fetch_feed(name: str, url: str) -> list[dict]:
     out = []
     for e in feedparser.parse(_get(url)).entries:
         p = e.get("published_parsed") or e.get("updated_parsed")
-        out.append({"title": _clean(e.get("title"), None), "source": name, "published": time.strftime("%Y-%m-%dT%H:%MZ", p) if p else "", "link": e.get("link")})
+        gsrc = (e.get("source") or {}).get("title")                                 # 22.12.2026 (В1): през Google News — „… - The Robot Report“ накрая
+        out.append({"title": _clean(e.get("title"), gsrc), "source": name, "published": time.strftime("%Y-%m-%dT%H:%MZ", p) if p else "", "link": e.get("link"),
+                    "feed": True})
     return out
 
 
@@ -350,6 +352,61 @@ def _uniq(items: list[dict]) -> list[dict]:
         if k and k not in seen:
             seen.add(k); out.append(r)
     return out
+
+
+def _words(title: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", (title or "").lower()) if len(w) > 2 and w not in ("the", "and", "for", "with", "from", "its", "new", "into", "over")}
+
+
+def news_list(rows: list[dict], first: list[str] | None = None, names: list | None = None, max_n: int | None = None) -> list[dict]:
+    """
+    22.12.2026 (пакет 22.12, В1): видимият списък с новини в блока, както при крипто — до ROBOTICS_LIST_MAX, по една на ред, без дубликати (същото заглавие или
+    ≥ ROBOTICS_LIST_SAME_STORY общи думи — един ред, другите издатели — „+N“). Ред: заглавията на темите в новините (first); после поред — специализиран фийд,
+    Google News с име от кошницата (names — matchers), …, най-новите първи във всяка група; накрая останалите от Google News. rows — [{title, source, published, link,
+    feed}] (вече в прозореца). → [{headline, source, published, link, also}]. Чиста функция.
+    """
+    from src import news_aggregator as na
+    first_k = [re.sub(r"\W+", "", (t or "").lower())[:90] for t in first or []]
+    key = lambda r: re.sub(r"\W+", "", (r.get("title") or "").lower())[:90]
+    new = lambda L: sorted(L, key=lambda r: r.get("published") or "", reverse=True)
+    rows = [r for r in _uniq(rows) if len((r.get("title") or "").split()) >= 4]          # „Sherpa Mobile Robotics“ — страница на компания, не новина
+    top = sorted([r for r in rows if key(r) in first_k], key=lambda r: first_k.index(key(r)))
+    rest = [r for r in rows if key(r) not in first_k]
+    fd = new([r for r in rest if r.get("feed")])
+    gn = new([r for r in rest if not r.get("feed") and names and na.priority_hits(r.get("title") or "", names)])
+    other = new([r for r in rest if not r.get("feed") and r not in gn])
+    mix = [x for pair in zip(fd, gn) for x in pair] + fd[len(gn):] + gn[len(fd):]
+    out: list[dict] = []
+    for r in top + mix + other:
+        w = _words(r.get("title"))
+        same = next((o for o in out if w and o["_w"] and len(w & o["_w"]) / min(len(w), len(o["_w"])) >= config.ROBOTICS_LIST_SAME_STORY), None)
+        if same:
+            if r.get("source") and r["source"] != same["source"] and r["source"] not in [a["source"] for a in same["also"]]:
+                same["also"].append({"source": r["source"], "headline": r.get("title")})
+            continue
+        if len(out) < (max_n or config.ROBOTICS_LIST_MAX):
+            out.append({"headline": r.get("title"), "source": r.get("source"), "published": r.get("published") or "", "link": r.get("link"), "also": [], "_w": w})
+    for o in out:
+        o.pop("_w", None)
+    return out
+
+
+def finish_list(rows: list[dict], matchers: list | None = None, translate_fn=None) -> dict:
+    """22.12.2026 (В1): „наши тикъри“ и преводът (src/translate.py — същата проверка като на „Значими новини“). Провал на превода → оригиналът с бележка. Мутира rows."""
+    from src import news_aggregator as na
+    for r in rows:
+        r["ours"] = sorted({t for x in [r.get("headline") or ""] + [a.get("headline") or "" for a in r.get("also") or []] for t in na.priority_hits(x, matchers or [])})
+    if not rows or not config.NEWS_TRANSLATE:
+        return {}
+    try:
+        from src import translate
+        caps = translate.proper_caps([r.get("headline") or "" for r in rows])
+        return translate.apply(rows, caps, call=translate_fn, known=translate.known_names(extra_tickers=[t for t, _ in matchers or []]))
+    except Exception as e:
+        print(f"[robotics] преводът на списъка: {type(e).__name__}: {e}")
+        for r in rows:
+            r.setdefault("translation_note", "преводът не се получи")
+        return {"error": type(e).__name__}
 
 
 def stories(items: list[dict], min_publishers: int | None = None, max_n: int | None = None) -> list[dict]:
@@ -697,6 +754,11 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
         nn.pop(n)
     _save(BASKET_NAME, basket)
     fresh_st, repeat_st, shown = split_repeats(stories(items), saved.get("shown") or [], today)
+    # 22.12.2026 (В1): видимият списък — специализираните фийдове (всичко по темата, без страниците с котировки) и Google News (по речника); нашият пазарен пул — не
+    pool_list = [r for r in [x for v in by_day.values() for x in v] + feeds if lo <= (r.get("published") or "") <= hi
+                 and (is_theme(r.get("title")) or (r.get("feed") and not _NOT.search(r.get("title") or "") and not na.is_quote_page(r.get("title") or "")))]
+    vis = news_list(pool_list, [s["headline"] for s in fresh_st + repeat_st], na.priority_matchers([{"ticker": m.get("ticker") or m.get("yahoo"), "name": m["name"]}
+                                                                                                    for m in members(basket, names) if m.get("ticker") or m.get("yahoo")]))
     _save(NEWS_NAME, {"days": state, "shown": shown})
     slim = lambda L: [{k: v for k, v in s.items() if k not in ("names", "words")} for s in L]
     mem = members(basket, names)
@@ -706,4 +768,4 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
                                                                         for f, d in basket["funds"].items()}, "n": len(mem), "n_us": sum(1 for m in mem if m.get("ticker") and ":" not in m["ticker"]),
                        "n_yahoo": sum(1 for m in mem if m.get("yahoo")), "yahoo_check": ystat},
             "members": mem, "caps": {t: {k: v for k, v in c.items() if k in ("cap_usd", "price_usd")} for t, c in (basket.get("caps") or {}).items()}, "new_names": fresh, "history_days": len(state), "history_missing": [d.isoformat() for d in sorted(back) if d.isoformat() not in state and d < now.date()],
-            "news": {"ok": ok, "n": len(items), "stories": slim(fresh_st), "repeated": [s["key"] for s in repeat_st], "errors": {k: v for k, v in errs.items() if k in win or k in config.ROBOTICS_FEEDS}}}
+            "news": {"ok": ok, "n": len(items), "list": vis, "list_pool": len(pool_list), "stories": slim(fresh_st), "repeated": [s["key"] for s in repeat_st], "errors": {k: v for k, v in errs.items() if k in win or k in config.ROBOTICS_FEEDS}}}

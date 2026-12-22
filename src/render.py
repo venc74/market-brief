@@ -586,6 +586,8 @@ def robotics_ctx(brief: dict | None) -> dict | None:
     news, funds = r.get("news") or {}, (r.get("basket") or {}).get("funds") or {}
     when = lambda p: f"{p[8:10]}.{p[5:7]} {p[11:16]} UTC" if len(p or "") >= 16 else ""
     stories = [{**s, "when": when(s.get("published"))} for s in news.get("stories") or [] if str(s.get("headline") or "").lower() not in seen]
+    shown = {str(s.get("headline") or "").lower() for s in stories} | seen
+    vis = [n for n in news.get("list") or [] if str(n.get("headline") or "").lower() not in seen]                    # 22.12.2026 (В1): видимият списък, както при крипто
     moves = [m for m in (((brief.get("preopen") or {}).get("robotics_move")), r.get("move")) if m and m.get("text")]
     new = [x for x in r.get("new_names") or [] if x.get("ticker") not in watched]
     hits = [{"ticker": t, "name": src[t].get("name"), "where": " и ".join(w), "src": ", ".join(src[t].get("src") or [])} for t, w in where.items()]
@@ -600,7 +602,7 @@ def robotics_ctx(brief: dict | None) -> dict | None:
     b = r.get("basket") or {}
     asof = ", ".join(f"{f} {dm(d.get('as_of'))}" for f, d in funds.items() if d.get("as_of"))
     quiet = "Роботика: нищо ново" if news.get("ok", True) else "Роботика: новините не се изтеглиха; в скенерите и цените — нищо"
-    return {"open": bool(stories or moves or new or hits), "line": quiet + (f" · ⚠ {'; '.join(notes)}" if notes else ""), "warn": bool(notes), "stories": stories,
+    return {"open": bool(stories or moves or new or hits or vis), "list": vis, "list_pool": news.get("list_pool"), "line": quiet + (f" · ⚠ {'; '.join(notes)}" if notes else ""), "warn": bool(notes), "stories": stories,
             "moves": [m["text"].replace("Движение на деня: ", "").replace("Движение на предишната сесия: ", "") for m in moves], "new": new, "hits": hits, "notes": notes, "tags": tags,
             "basket": f"Кошница: {b.get('n', 0)} дружества, {b.get('n_us', 0)} от тях търгувани в САЩ" + (f", {b['n_yahoo']} — на чужди борси, с тикъра в Yahoo" if b.get("n_yahoo") else "")
                       + f" ({asof or 'съставът още не е изтеглен'}), без NVDA и TSLA; само акции; опреснена {dm(b.get('updated'))}"          # 22.12.2026 (В2)
@@ -623,6 +625,10 @@ def _robotics_email(brief: dict) -> str:
         body += ln("Ново име в темата: " + "; ".join(_e(f"{x['name']} ({x.get('ticker') or 'без тикър'})") for x in c["new"]))
     if c["hits"]:
         body += ln("В скенерите: " + "; ".join(_e(f"{h['ticker']} · {h['name']} — {h['where']}") for h in c["hits"]))
+    for n in c.get("list") or []:                                                   # 22.12.2026 (В1): новините — по една на ред, с превода
+        lk = n.get("link") or ""
+        head = f'<a href="{_e(lk)}" style="color:#111827">{_e(n["headline"])}</a>' if lk.startswith("https://") else _e(n["headline"])
+        body += f'<div style="margin:6px 0 2px">{head}</div>' + news_meta_email(n)
     if not body:                                                                    # 22.12.2026 (Б3): само движението — то е най-горе в имейла
         return ""
     if c["notes"]:
