@@ -149,7 +149,8 @@ def _count_distribution_days(sym: str, lookback: int) -> int | None:
     pct_chg = close.pct_change() * 100
     is_dd = (pct_chg <= -config.DISTRIBUTION_DAYS_MIN_DECLINE_PCT) & (volume > volume.shift(1))
     try:
-        LAST_DD[sym] = dd_window(close, volume, lookback, missed=MISSED_SESSIONS)     # 10.12.2026 (пакет 10.12, В2): кои дни влязоха / излязоха; 17.12 (А6): и пропуснатите
+        LAST_DD[sym] = dd_window(close, volume, lookback, missed=MISSED_SESSIONS,     # 10.12.2026 (пакет 10.12, В2): кои дни влязоха / излязоха; 17.12 (А6): и пропуснатите
+                                 divs=hist["Dividends"] if "Dividends" in hist.columns else None)      # 22.12.2026 (Е2): ex-дивидент — етикет
     except Exception:
         LAST_DD.pop(sym, None)
     return int(is_dd.iloc[-lookback:].sum())
@@ -162,7 +163,7 @@ LAST_ASSEMBLED: dict[str, list[str]] = {}     # 17.12.2026 (А5): {sym: [дат�
 MISSED_SESSIONS: list[str] = []       # 17.12.2026 (пакет 17.12, А6): сесиите, които предишният бриф нямаше (застоял бар) — main ги задава (bar_freshness.missed_sessions)
 
 
-def dd_window(close, volume, lookback: int, missed: list | None = None) -> dict:
+def dd_window(close, volume, lookback: int, missed: list | None = None, divs=None) -> dict:
     """
     10.12.2026 (пакет 10.12, В2): distribution days в прозореца и промяната с последната сесия — {"count", "dates", "last": {"date", "pct", "vol_up", "dd"}, "dropped": дата | None}.
     04.12: SPY −1.50% при обем 54.1 млн. > 36.8 млн. — distribution day, но същия ден 29.10 (също такъв) излезе от 25-те сесии → броят остана 9. Чиста функция.
@@ -176,6 +177,13 @@ def dd_window(close, volume, lookback: int, missed: list | None = None) -> dict:
     out = {"count": int(win.sum()), "dates": [d(x) for x in win[win].index],
            "last": {"date": d(dd.index[-1]), "pct": round(float(pct.iloc[-1]), 2), "vol_up": bool(up.iloc[-1]), "dd": bool(dd.iloc[-1])},
            "dropped": d(out_ts) if out_ts is not None and bool(dd.loc[out_ts]) else None}
+    # 22.12.2026 (пакет 22.12, Е2): distribution days остават по коригираната цена — дивидентът (SPY ~0.3% на всеки трети петък от тримесечието, при падежа
+    # с висок обем) не е разпродажба; в ден на дивидент процентът е „с дивидента“, а не движението по цената от останалата страница
+    try:
+        if divs is not None and float(divs.iloc[-1] or 0) > 0:
+            out["last"]["div"] = True
+    except Exception:
+        pass
     # 17.12.2026 (пакет 17.12, А6): пропуснатите сесии (17.12: 15.12 — брифът от 16.12 нямаше бара) — и техният +1 / −1; без тях 9/9 на 17.12 нямаше ред кой ден го добави
     ms = [i for i, x in enumerate(dd.index) if d(x) in set(missed or ())]
     if ms:
@@ -196,10 +204,11 @@ def dd_change_text(changes: dict) -> str:
             continue
         last, gone = w["last"], w.get("dropped")
         bits = []
+        dv = " с дивидента (ex-дивидент)" if last.get("div") else ""          # 22.12.2026 (Е2)
         if last["dd"]:
-            bits.append(f"+1 ({last['pct']:+.2f}% при по-висок обем)")
+            bits.append(f"+1 ({last['pct']:+.2f}%{dv} при по-висок обем)")
         elif last["pct"] <= -config.DISTRIBUTION_DAYS_MIN_DECLINE_PCT:
-            bits.append(f"{last['pct']:+.2f}%, но обемът е под предходния — не е distribution day")
+            bits.append(f"{last['pct']:+.2f}%{dv}, но обемът е под предходния — не е distribution day")
         if gone:
             bits.append(f"−1 ({_dm(gone)} излезе от {config.DISTRIBUTION_DAYS_LOOKBACK}-те сесии)")
         pre = ""

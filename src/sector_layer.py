@@ -153,7 +153,38 @@ def lag_12w_only(r: dict) -> bool:
     return r.get("word") == "в крак с пазара" and word_12w(r.get("rs_4w"), r.get("rs_12w")) == "за 12 седм. изостава"
 
 
-def board_rows(data, spy, etfs: dict, lag: int | None = None) -> list[dict]:
+def dividend_note(divs, sym: str, raw, adj, n: int = 5) -> dict | None:
+    """
+    22.12.2026 (пакет 22.12, Е2): дивидент на sym в последните n сесии (Yahoo „Dividends“) → {"date", "amount", "chg_1d_total_pct", "chg_5d_total_pct", "last_day"};
+    движението на страницата е по суровата цена, а сметката с дивидента — само в етикета. Без данни / без дивидент → None. Чиста функция.
+    """
+    try:
+        if divs is None or sym not in getattr(divs, "columns", []):
+            return None
+        d = divs[sym].dropna()
+        d = d[d > 0]
+        win = list(raw.dropna().index[-n:])
+        hit = [ts for ts in d.index if ts in win]
+        if not hit:
+            return None
+        ts = hit[-1]
+        a = adj.dropna()
+        return {"date": ts.date().isoformat(), "amount": round(float(d.loc[ts]), 4), "last_day": bool(ts == win[-1]),
+                "chg_1d_total_pct": round((float(a.iloc[-1]) / float(a.iloc[-2]) - 1) * 100, 2), "chg_5d_total_pct": _chg_n(a, n)}
+    except Exception:
+        return None
+
+
+def div_label(div: dict | None, which: str = "1d") -> str:
+    """„ex-дивидент $2.43 на 18.12 — с него +1.48%“ (which: "1d" / "5d"; за деня — само ако дивидентът е последната сесия). Нищо → "". Чиста функция."""
+    if not div or (which == "1d" and not div.get("last_day")):
+        return ""
+    tot = div.get("chg_1d_total_pct" if which == "1d" else "chg_5d_total_pct")
+    d = div.get("date") or ""
+    return f"ex-дивидент ${div['amount']:.2f} на {d[8:10]}.{d[5:7]}" + (f" — с него {tot:+.2f}%" if isinstance(tot, (int, float)) else "")
+
+
+def board_rows(data, spy, etfs: dict, lag: int | None = None, raw=None) -> list[dict]:
     """
     Затварянията (DataFrame, колона на ETF) и SPY → редове за картата, подредени по сила: RS 4 / 12 седм. (RS линията ETF/SPY — промяна за 21 и 63 сесии, както
     sector_rotation), думата, RS на 6-месечен връх, силата = средното на двете RS и мястото преди `lag` сесии (същата сметка) → rank_change (+ = нагоре). Чиста функция.
@@ -169,7 +200,7 @@ def board_rows(data, spy, etfs: dict, lag: int | None = None) -> list[dict]:
                 continue
             chg = lambda i, n: (float(rs.iloc[i]) / float(rs.iloc[i - n]) - 1) * 100
             r4, r12, p4, p12 = chg(-1, 20), chg(-1, 62), chg(-1 - lag, 20), chg(-1 - lag, 62)
-            px = data[sym].dropna()
+            px = (raw[sym] if raw is not None and sym in raw.columns else data[sym]).dropna()   # 22.12.2026 (Е2): денят и седмицата — по суровата цена; RS — по коригираната
             day = round((float(px.iloc[-1]) / float(px.iloc[-2]) - 1) * 100, 2)          # 06.11.2026 (пакет 05–06.11, т. 6): промяната за деня (абсолютна)
             wk = round((float(px.iloc[-1]) / float(px.iloc[-6]) - 1) * 100, 2) if len(px) > 5 else None    # 18.11.2026 (спешно, т. 4): за 5 сесии (абсолютна)
             rows.append({"etf": sym, "sector": name, "chg_1d_pct": day, "chg_5d_pct": wk, "rs_4w": round(r4, 2), "rs_12w": round(r12, 2), "word": rs_word(r4, r12),
@@ -386,7 +417,7 @@ def board_summary(rows: list[dict], spy_1d: float | None = None, spy_5d: float |
 
 
 def sector_board(download=None, universe_sector: dict | None = None, trend: dict | None = None, ratings: dict | None = None,
-                 earnings_fn=None, today: dt.date | None = None, rotation: list[dict] | None = None, exclude=None) -> dict:
+                 earnings_fn=None, today: dt.date | None = None, rotation: list[dict] | None = None, exclude=None, download_raw=None) -> dict:
     """
     30.10.2026 (т. 7): {"sectors": [...редове + leaders], "subsectors": [...], "top_sub": 5, "bottom_sub": 3, "summary", "as_of"} — едно теглене (11-те секторни ETF-а,
     подсекторите и SPY, 6 месеца). Лидерите — от последния скрийнинг (screener.LAST_UNIVERSE_SECTOR / LAST_TREND / rs_ratings), подадени отвън; следващият отчет — next_earnings
@@ -394,12 +425,22 @@ def sector_board(download=None, universe_sector: dict | None = None, trend: dict
     """
     etfs = {e: config.SECTOR_ETFS.get(e, e) for e in config.SECTOR_BOARD_ETFS}
     subs = dict(config.SUBSECTOR_ETFS)
+    divs = None
     try:
         from src import sessions as _sessions
-        dl = download or (lambda syms: yf.download(syms, period="6mo", progress=False, auto_adjust=True)["Close"])
-        data = _sessions.cut_today(dl(list(etfs) + list(subs) + ["SPY"]))                 # без днешния частичен бар (сутрин няма такъв — повторен run в сесията)
+        # 22.12.2026 (пакет 22.12, Е2): едно теглене — „Adj Close“ (с дивидентите) за RS, „Close“ (суровата цена) за деня и седмицата; до 22.12 всичко беше
+        # коригирано и на 18.12 (ex-дивидент на SPY) картата и макрото казваха SPY +1.48%, а груповото движение — +1.15% (суровата цена)
+        if download is None:
+            def fetch(syms):
+                d = yf.download(syms, period="6mo", progress=False, auto_adjust=False, actions=True)
+                return d["Adj Close"], d["Close"], (d["Dividends"] if "Dividends" in d.columns.get_level_values(0) else None)
+        else:
+            fetch = lambda syms: (download(syms), (download_raw or download)(syms), None)
+        adj, raw, divs = fetch(list(etfs) + list(subs) + ["SPY"])
+        data, rawd = _sessions.cut_today(adj), _sessions.cut_today(raw)                   # без днешния частичен бар (сутрин няма такъв — повторен run в сесията)
         spy = data["SPY"].dropna()
-        sectors, subsectors = mark_leaders(board_rows(data, spy, etfs), rotation), board_rows(data, spy, subs)      # 04.11.2026 (Н2): водещите по is_leader
+        spy_raw = rawd["SPY"].dropna() if "SPY" in rawd.columns else spy
+        sectors, subsectors = mark_leaders(board_rows(data, spy, etfs, raw=rawd), rotation), board_rows(data, spy, subs, raw=rawd)      # 04.11.2026 (Н2): водещите по is_leader
     except Exception as e:
         print(f"[sector] секторната карта не е изчислена: {type(e).__name__}: {e}")
         return {}
@@ -408,16 +449,18 @@ def sector_board(download=None, universe_sector: dict | None = None, trend: dict
         r["leaders"] = sector_leaders(r["etf"], universe_sector or {}, trend or {}, ratings or {}, exclude=exclude)       # 17.12.2026 (Д5): без висящите сделки
         for l in r["leaders"]:
             l.update((earnings_fn or next_earnings)(l["ticker"], today) or {})
-    spy_1d = round((float(spy.iloc[-1]) / float(spy.iloc[-2]) - 1) * 100, 2) if len(spy) > 1 else None      # 06.11.2026 (т. 6)
-    spy_5d = _chg_n(spy, 5)                                                      # 18.11.2026 (спешно, т. 4): седмицата — за заглавието
+    spy_1d = round((float(spy_raw.iloc[-1]) / float(spy_raw.iloc[-2]) - 1) * 100, 2) if len(spy_raw) > 1 else None      # 06.11.2026 (т. 6); 22.12 (Е2): по цената
+    spy_5d = _chg_n(spy_raw, 5)                                                  # 18.11.2026 (спешно, т. 4): седмицата — за заглавието
+    spy_div = dividend_note(divs, "SPY", spy_raw, spy)                           # 22.12.2026 (Е2): дивидент в последните 5 сесии → етикет със сметката с него
     try:                                                                         # 18.11.2026 (т. 4): RSP (равнопретегленият S&P 500) — отделно; провал → без него
         from src import sessions as _sessions
-        r = _sessions.cut_today(dl(["RSP"]))
+        r = _sessions.cut_today(fetch(["RSP"])[1])
         rsp_5d = _chg_n(r["RSP"] if hasattr(r, "columns") and "RSP" in r.columns else r, 5)
     except Exception as e:
         print(f"[sector] RSP за седмицата не се изтегли: {type(e).__name__}: {e}")
         rsp_5d = None
     return {"sectors": sectors, "subsectors": subsectors, "summary": board_summary(sectors, spy_1d, spy_5d, rsp_5d), "as_of": spy.index[-1].date().isoformat(), "spy_1d_pct": spy_1d,
+            **({"spy_div": spy_div} if spy_div else {}),
             "spy_5d_pct": spy_5d, "rsp_5d_pct": rsp_5d, "rotation_days": rotation_days(sectors, spy_1d, spy_5d, rsp_5d),
             "top_sub": subsectors[:config.SECTOR_BOARD_SUB_TOP], "bottom_sub": subsectors[-config.SECTOR_BOARD_SUB_BOTTOM:][::-1] if len(subsectors) > config.SECTOR_BOARD_SUB_TOP else []}
 
@@ -434,8 +477,15 @@ def market_day(board: dict | None, download=None, missed: list | None = None) ->
     try:
         from src import sessions as _sessions
         syms = list(config.MARKET_DAY_INDEXES)
-        dl = download or (lambda s: yf.download(s, period="1y", progress=False, auto_adjust=True)["Close"])
-        data = _sessions.cut_today(dl(syms))
+        # 22.12.2026 (пакет 22.12, Е2): по суровата цена (до 22.12 — коригираната: SPY 18.12 „+1.48%“ при +1.15% по цената); дивидентът — етикет (div)
+        divs = adjd = None
+        if download is None:
+            d0 = yf.download(syms, period="1y", progress=False, auto_adjust=False, actions=True)
+            raw0, adjd = d0["Close"], _sessions.cut_today(d0["Adj Close"])
+            divs = d0["Dividends"] if "Dividends" in d0.columns.get_level_values(0) else None
+        else:
+            raw0 = download(syms)
+        data = _sessions.cut_today(raw0)
         for s in syms:
             c = data[s].dropna() if s in data.columns else None
             if c is not None:
@@ -448,6 +498,9 @@ def market_day(board: dict | None, download=None, missed: list | None = None) ->
             if c is None or len(c) < 2:
                 continue
             out["indexes"][s] = {"chg_1d_pct": round((float(c.iloc[-1]) / float(c.iloc[-2]) - 1) * 100, 2), "from_high_pct": round((float(c.iloc[-1]) / float(c.max()) - 1) * 100, 2)}
+            dv = dividend_note(divs, s, c, adjd[s]) if adjd is not None and s in adjd.columns and not c.attrs.get("assembled") else None
+            if dv and dv.get("last_day"):
+                out["indexes"][s]["div"] = dv                                   # 22.12.2026 (Е2): ex-дивидент днес — „с него +1.48%“ в етикета
             for m in missed or []:                                              # 17.12.2026 (пакет 17.12, А6): пропуснатата сесия (брифът след нея нямаше бара)
                 ix = [i for i, x in enumerate(c.index) if x.date().isoformat() == m]
                 if ix and ix[0] >= 1:

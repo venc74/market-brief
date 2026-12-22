@@ -33,6 +33,7 @@ env = Environment(loader=FileSystemLoader(config.ROOT / "templates"),
                   autoescape=True)
 env.filters["field_words"] = sector_claims.field_words     # 19.10.2026 (т. 18): сурови имена на полета в прозата на модела → думи
 env.filters["horizon_text"] = sector_claims.horizon_text   # 19.10.2026 (т. 18): хоризонтът на модела ([4, 12], "2-6", 4) → текст
+env.globals["sector_div_label"] = sector_layer.div_label            # 22.12.2026 (пакет 22.12, Е2): „ex-дивидент $2.43 на 18.12 — с него +1.48%“
 env.globals["book_plan_note"] = setup_rules.book_plan_note   # 19.10.2026 (т. 18б): планът на книгата, когато се различава от днешния на картата
 def _red_8k(filings):
     """10.11.2026 (т. 1, AAON 09.11): червеното предупреждение за 8-K т. 4.02 — qm_ep.red_8k (вносът е тук, без цикъл при зареждането)."""

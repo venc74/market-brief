@@ -21,7 +21,9 @@ def sentences(day: dict | None, board: dict | None, macro: dict | None) -> list[
     idx = (day or {}).get("indexes") or {}
     spy, qqq = idx.get("SPY") or {}, idx.get("QQQ") or {}
     when = _dm((day or {}).get("as_of"))
-    parts = [f"{n} {x['chg_1d_pct']:+.2f}%" for n, x in (("SPY", spy), ("QQQ", qqq)) if isinstance(x.get("chg_1d_pct"), (int, float))]
+    from src.sector_layer import div_label                                       # 22.12.2026 (Е2): ex-дивидент — по цената, с дивидента в скоби
+    parts = [f"{n} {x['chg_1d_pct']:+.2f}%" + (f" ({div_label(x['div'])})" if div_label(x.get("div")) else "") for n, x in (("SPY", spy), ("QQQ", qqq))
+             if isinstance(x.get("chg_1d_pct"), (int, float))]
     if parts:
         s = (f"На {when} " if when else "") + ", ".join(parts) + " за сесията"
         hi = [f"{n} е {abs(x['from_high_pct']):.1f}% под 52-седм. връх" if x["from_high_pct"] < 0 else f"{n} е на 52-седм. връх"
@@ -105,6 +107,9 @@ def lines(day: dict | None, board: dict | None, macro: dict | None, today: str |
         if not isinstance(x.get("chg_1d_pct"), (int, float)):
             continue
         ln = [[f"{name} ", False], [_n(x["chg_1d_pct"], "+.2f") + "%", True]]
+        from src.sector_layer import div_label
+        if div_label(x.get("div")):
+            ln.append([f" ({div_label(x['div'])})", False])                    # 22.12.2026 (Е2): „SPY +1.15% (ex-дивидент $2.43 на 18.12 — с него +1.48%)“
         if isinstance(x.get("from_high_pct"), (int, float)):
             ln.append([f" · {abs(x['from_high_pct']):.1f}% под 52-седм. връх" if x["from_high_pct"] < 0 else " · на 52-седм. връх", False])
         out.append(ln)
