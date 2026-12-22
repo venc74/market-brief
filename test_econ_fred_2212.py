@@ -70,6 +70,13 @@ assert by["Durable Goods Orders"]["actual"] == "−0.5% м/м" and by["Durable G
 assert by["Core Durable Goods Orders"]["actual"] == "+0.4% м/м" and by["Core Durable Goods Orders"]["vs"] == "колкото консенсуса"
 nh = by["New Home Sales"]
 assert (nh["actual"], nh["mom"], nh["vs"], nh["period"]) == ("662K", "−5.6% м/м", "над консенсуса", "ноември 2026"), nh
+assert ea.line(nh) == ("10:00 · New Home Sales (ноември 2026): 662 хил. годишно (−5.6% м/м) · консенсус 655 хил. годишно · предишно 701 хил. годишно — над консенсуса · FRED HSN1F"), ea.line(nh)
+# Е6 (22.12): РЕАЛНО — календарът за 23.12 (ForexFactory: консенсус 655K, предишно 701K) → без „655K млн. годишно“
+from src import econ_calendar as _ec, main_page as _mp
+nh_cal = [x for x in FX["cal23"] if x["event"] == "New Home Sales"]
+assert _ec.econ_value_text(nh_cal) == "консенсус 655 хил. годишно (предишно 701 хил. годишно)", _ec.econ_value_text(nh_cal)
+assert _mp._event_text(nh_cal, config.ECON_EVENT_PERIOD["New Home Sales"]) == "консенсус 655 хил. годишно (предишно 701 хил. годишно)"
+assert ea.with_unit("1.380M", "млн. годишно") == "1.380 млн. годишно" and ea.with_unit("-7.4%", "млн. годишно") == "-7.4%"
 for e in ("Core PCE Price Index", "Durable Goods Orders", "Core Durable Goods Orders", "New Home Sales"):
     print("   ", ea.line(by[e]))
 

@@ -341,6 +341,8 @@ def with_unit(value, unit: str | None) -> str:
             return f"{v[:-1]} {unit}"
         if v.endswith("%"):                                                       # Building Permits 23.11: и ред с процент („−7.4%“) — мярката за ниво не е за него
             return v
+        if v[-1:] in ("K", "k"):                                                  # 22.12.2026 (пакет 22.12, Е6): New Home Sales „655K“ → „655 хил. годишно“ (беше „655K млн. годишно“)
+            return f"{v[:-1]} хил." + unit[len("млн."):]
     return f"{v} {unit}"
 
 

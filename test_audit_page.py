@@ -34,6 +34,8 @@ def page(d: str, box: bool, publish: bool = False) -> str:
         return render.render_dashboard(b, publish=publish, as_of=dt.date.fromisoformat(d), generated=("07:43", "CET"))
 
 
+# Умишлените промени на текста след 20.12 — старият ред, както би изглеждал сега (всяка с датата и точката си)
+INTENDED = lambda x: __import__("re").sub(r"(\d+)K млн\. годишно", r"\1 хил. годишно", x)                  # 22.12.2026 (Е6): „649K млн. годишно“ → „649 хил. годишно“
 print("── 1. целият текст на сегашната страница е в одитната (РЕАЛНО: 4 дни × 07:30 и 15:05) ──")
 assert page_text.missing(["а", "б", "а"], ["а", "нов", "б", "а"]) == [] and page_text.missing(["а", "б", "а"], ["а", "б"]) == ["а"]      # СИНТЕТИЧНО: повторенията се броят
 assert page_text.missing(["а", "б"], ["б", "а"]) == ["б"]                                                # и редът се пази
@@ -42,7 +44,7 @@ for d in DAYS:
     for when, box in (("07:30", False), ("15:05", True)):
         html = page(d, box)
         assert html == doc("audit.html"), "render_dashboard връща одитната"
-        old, new, main = FX[d]["lines"][when], page_text.lines(html), page_text.lines(doc("index.html"))
+        old, new, main = [INTENDED(x) for x in FX[d]["lines"][when]], page_text.lines(html), page_text.lines(doc("index.html"))
         miss = page_text.missing(old, new)
         assert not miss, (d, when, len(miss), miss[:5])
         assert len(new) - len(old) <= 4, (d, when, [x for x in new if x not in old][:8])                # одитната е сегашната + редът най-горе и вчерашният дневник на EP, не друга страница
