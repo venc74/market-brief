@@ -114,6 +114,14 @@ def titled_names(titles: list[str]) -> set[str]:
     return {_norm(m.group(1)) for t in titles for m in rx.finditer(_SUFFIX.sub("", t or ""))}
 
 
+def names_of(t: dict | None) -> set[str]:
+    """22.12.2026 (Г3): имената на тема — от полето names; стар запис без него — от ключа („Senate–Trump“ → {SENATE, TRUMP}). Ред и главни букви не важат. Чиста функция."""
+    t = t or {}
+    if t.get("names"):
+        return {_norm(x) for x in t["names"]}
+    return {_norm(x) for x in (t.get("key") or "").split("–") if x.strip()}            # само тирето между имената; „Ocasio-Cortez“ е едно име
+
+
 def _later_caps(titles: list[str]) -> set[str]:
     s = set()
     for t in titles:
@@ -253,7 +261,7 @@ def _story_words(title: str, names: set) -> set:
 
 def more_summary(themes_: list[dict]) -> list[dict]:
     """17.12.2026 (пакет 17.12, Б1): темите след първите THEME_MAX — за реда „Още теми“ (без заглавията им). Чиста функция."""
-    return [{k: t.get(k) for k in ("key", "headline", "source", "published", "publishers", "n_publishers", "n_headlines", "front")} for t in themes_ or []]
+    return [{k: t.get(k) for k in ("key", "names", "headline", "source", "published", "publishers", "n_publishers", "n_headlines", "front")} for t in themes_ or []]   # 22.12.2026 (Г3): + names
 
 
 def pool_items(themes_: list[dict], per_theme: int | None = None) -> list[dict]:

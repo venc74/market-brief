@@ -176,10 +176,11 @@ def themes(brief: dict) -> dict | None:
     more = render.themes_more_now(brief)
     if not top:
         return None
-    was = [set(x.get("names") or [x.get("key")]) for x in (brief.get("top_themes") or []) + (brief.get("top_themes_more") or [])]
+    from src import top_themes as _tt
+    was = [_tt.names_of(x) for x in (brief.get("top_themes") or []) + (brief.get("top_themes_more") or [])]     # 22.12.2026 (Г3): имената, не етикетът
 
     def row(t: dict) -> dict:
-        names = set(t.get("names") or [t.get("key")])
+        names = _tt.names_of(t)
         return {"label": t.get("key") or "", "headline": strip_tail(t.get("headline"), t.get("source")), "n": t.get("n_publishers"),
                 "new": bool(at and t.get("new_theme") and not any(names & w for w in was))}
     return {"top": [row(t) for t in top], "more": [row(t) for t in more or []]}
