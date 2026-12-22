@@ -1025,7 +1025,8 @@ def run(recompute: dict | None = None) -> dict:
         # 04.12.2026 (Б5): „ново“ — ЕДНО правило: публикуваното / подаденото след часа на предишния бриф (brief["generated_utc"]; по-старите брифове — 07:30 Берлин по график)
         since_utc, since_src = watch_monitor.since_previous(prev_for_regime, news_since)
         rows = watch_monitor.collect(window_hours=news_hours, since_utc=since_utc, since_src=since_src,      # 02.11.2026: от предишния бриф
-                                     pool=list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT),     # 04.12.2026 (А1г): и пазарният пул
+                                     pool=list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT)      # 04.12.2026 (А1г): и пазарният пул
+                                          + crypto_news.watch_pool(crypto),                                      # 22.12.2026 (Г4): и крипто пулът (BLSH)
                                      themes=list(news_aggregator.LAST_THEMES))
         # 29.10.2026 (разходката, т. 6): маркер, ако тикърът е и в наш скрийнър / книга (Action, Watchlist, QM, GLB, EP, отворените записи в книгите)
         watch_monitor.attach_markers(rows, {"Action": action, "Watchlist": watchlist, "QM": qm_cards, "GLB": glb_candidates, "EP": (qm_ep_out or {}).get("rows")},

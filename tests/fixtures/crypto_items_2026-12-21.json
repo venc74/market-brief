@@ -1,0 +1,44 @@
+{
+"_note": "РЕАЛНО: крипто блокът на брифа от 21.12.2026 (data/2026-12-21.json, crypto.items — подбраните заглавия от Cointelegraph / CoinDesk) и часът на предишния бриф (18.12, generated_utc); извлечено на 22.12.2026.",
+"items": [
+{
+"headline": "SEC staff grants relief for Bullish, Equiniti stock tokenization",
+"source": "Cointelegraph",
+"link": "https://cointelegraph.com/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+"why": "",
+"published": "2026-12-18T20:42Z",
+"ours": [],
+"headline_bg": "Персоналът на SEC предоставя облекчение за токенизацията на акции на Bullish и Equiniti"
+},
+{
+"headline": "French Parliament passes 2027 budget without stablecoin swap tax",
+"source": "Cointelegraph",
+"link": "https://cointelegraph.com/news/france-adopts-2027-budget-stablecoin-tax-crypto-wallet-obligations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+"why": "",
+"published": "2026-12-18T20:49Z",
+"ours": [],
+"headline_bg": "Френският парламент приема бюджет за 2027 г. без данък върху размяната на stablecoin"
+},
+{
+"headline": "Binance restricts KuCoin transactions following EU sanctions",
+"source": "Cointelegraph",
+"link": "https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+"why": "",
+"published": "2026-12-18T22:05Z",
+"ours": [],
+"headline_bg": "Binance ограничава транзакциите с KuCoin след санкции на ЕС"
+},
+{
+"headline": "Ether reclaims No. 2 spot from USDT as Bitcoin slips below $45K",
+"source": "Cointelegraph",
+"link": "https://cointelegraph.com/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+"why": "",
+"published": "2026-12-18T07:24Z",
+"ours": [],
+"translation_note": "преводът е пропуснат — несъответствие (липсва: 2, November)",
+"translation_rejected": "Ether си възвръща второто място от USDT, докато Bitcoin пада под 45 000 долара"
+}
+],
+"prev_generated_utc": "2026-12-18T06:31:04+00:00",
+"blsh_news_on_brief": 0
+}

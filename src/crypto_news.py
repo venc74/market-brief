@@ -16,6 +16,7 @@ import json
 import config
 
 LAST_STATUS: dict = {}
+LAST_POOL: list = []          # 22.12.2026 (пакет 22.12, Г4): целият крипто пул на това пускане — и за наблюдаваните (BLSH 21.12: „SEC staff grants relief for Bullish …“)
 
 _SYSTEM = ("Ти си редактор на крипто новини за суинг търговец. Връщаш САМО валиден JSON. Избираш по индекс от дадените заглавия; не пишеш и не превеждаш заглавия, "
            "не измисляш факти и не добавяш числа, които ги няма в заглавието или резюмето. Не даваш препоръка за покупка или продажба.")
@@ -130,6 +131,26 @@ def fetch_pool(hours: float | None = None) -> list[dict]:
     return pool
 
 
+def watch_pool(out: dict | None) -> list[dict]:
+    """
+    22.12.2026 (пакет 22.12, Г4): крипто заглавията за наблюдаваните тикъри — целият пул на това пускане (LAST_POOL); второ пускане в деня (кешът — без нов пул) →
+    подбраните (items, с „също“). → [{title, source, published, link}]. Провал → []. На 21.12 „SEC staff grants relief for Bullish, Equiniti stock tokenization“
+    (Cointelegraph) беше в крипто блока, а редът на BLSH — без него: пулът на наблюдаваните беше само Reuters / CNBC / AP / FT.
+    """
+    try:
+        if LAST_POOL:
+            return list(LAST_POOL)
+        rows = []
+        for x in (out or {}).get("items") or []:
+            rows.append({"title": x.get("headline"), "source": x.get("source"), "published": x.get("published"), "link": x.get("link")})
+            rows += [{"title": a.get("headline"), "source": a.get("source"), "published": a.get("published") or x.get("published"), "link": a.get("link")}
+                     for a in x.get("also") or [] if isinstance(a, dict)]
+        return [r for r in rows if r.get("title")]
+    except Exception as e:
+        print(f"[crypto] пулът за наблюдаваните: {type(e).__name__}: {e}")
+        return []
+
+
 def pool_sources(pool: list[dict]) -> dict:
     """{източник: {"count", "oldest"}} — oldest е най-старото заглавие в пула (UTC), за да се види дали фийдът покрива прозореца (CRYPTO_NEWS_HOURS). Чиста функция."""
     out = {name: {"count": 0, "oldest": None} for name in config.CRYPTO_RSS_FEEDS}
@@ -185,6 +206,7 @@ def build(today: str, fetch=None, ai_call=None, download=None, cache_path=None, 
         else:
             from src import news_aggregator
             pool = fetch() if fetch else fetch_pool(hours)                    # 02.11.2026: прозорецът — от main
+            LAST_POOL[:] = [{k: r.get(k) for k in ("title", "source", "published", "link")} for r in pool or [] if isinstance(r, dict) and r.get("title")]
             out["pool"] = len(pool)
             out["pool_sources"] = pool_sources(pool)                            # 29.10.2026: колко заглавия и колко назад — по източник
             if not pool:
