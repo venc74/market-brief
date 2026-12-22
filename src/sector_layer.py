@@ -359,7 +359,12 @@ def rotation_basis(rows: list[dict]) -> str | None:
     def one(k):
         top = sorted((r for r in rows if isinstance(r.get(k), (int, float)) and r[k] > 0), key=lambda r: -r[k])[:3]
         g = next((m for m, etfs in config.SECTOR_GROUPS.items() if sum(r["etf"] in etfs for r in top) >= 2), None)
-        return g, ", ".join(f"{r['etf']} {r[k]:+.1f}" for r in top)
+        if not g:
+            return g, ", ".join(f"{r['etf']} {r[k]:+.1f}" for r in top)
+        inn = [r for r in top if r["etf"] in config.SECTOR_GROUPS[g]]                  # 22.12.2026 (Е4): в скобите — само групата; извън нея — с вида си
+        out = [r for r in top if r["etf"] not in config.SECTOR_GROUPS[g]]
+        return g, ", ".join(f"{r['etf']} {r[k]:+.1f}" for r in inn) + "".join(
+            f"; сред първите три и {r['etf']} {r[k]:+.1f} — {(config.SECTOR_KIND or {}).get(r['etf'], 'друг вид')}" for r in out)
     if not any(isinstance(r.get("rs_4w"), (int, float)) or isinstance(r.get("rs_12w"), (int, float)) for r in rows):      # стар ред без числа — по подредбата, както до 19.12
         return next((m for m, etfs in config.SECTOR_GROUPS.items() if len({r["etf"] for r in rows[:3]} & set(etfs)) >= 2), None)
     (g4, t4), (g12, t12) = one("rs_4w"), one("rs_12w")

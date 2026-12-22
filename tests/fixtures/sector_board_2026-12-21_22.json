@@ -1,0 +1,227 @@
+{
+"_note": "РЕАЛНО: sector_board.sectors (etf, sector, rs_4w, rs_12w, word, leader) от data/2026-12-21.json и data/2026-12-22.json; извлечено на 22.12.2026.",
+"2026-12-21": [
+{
+"etf": "XLC",
+"sector": "Комуникации",
+"rs_4w": 8.82,
+"rs_12w": 6.41,
+"word": "води пазара",
+"leader": true,
+"chg_1d_pct": 2.58,
+"chg_5d_pct": 2.71
+},
+{
+"etf": "XLRE",
+"sector": "Недвижими имоти",
+"rs_4w": 1.34,
+"rs_12w": 10.47,
+"word": "води пазара",
+"leader": true,
+"chg_1d_pct": 0.2,
+"chg_5d_pct": 1.68
+},
+{
+"etf": "XLP",
+"sector": "Потребителски (защитни)",
+"rs_4w": -2.69,
+"rs_12w": 14.19,
+"word": "отслабва",
+"leader": false,
+"chg_1d_pct": 1.27,
+"chg_5d_pct": -0.16
+},
+{
+"etf": "XLY",
+"sector": "Потребителски (циклични)",
+"rs_4w": -0.39,
+"rs_12w": 11.02,
+"word": "в крак с пазара",
+"leader": false,
+"chg_1d_pct": 2.0,
+"chg_5d_pct": 2.08
+},
+{
+"etf": "XLU",
+"sector": "Комунални услуги",
+"rs_4w": -1.99,
+"rs_12w": 12.36,
+"word": "отслабва",
+"leader": false,
+"chg_1d_pct": 0.59,
+"chg_5d_pct": 2.77
+},
+{
+"etf": "XLV",
+"sector": "Здравеопазване",
+"rs_4w": -1.58,
+"rs_12w": 11.06,
+"word": "отслабва",
+"leader": false,
+"chg_1d_pct": 0.13,
+"chg_5d_pct": -0.79
+},
+{
+"etf": "XLI",
+"sector": "Индустрия",
+"rs_4w": 0.91,
+"rs_12w": 3.31,
+"word": "в крак с пазара",
+"leader": true,
+"chg_1d_pct": 1.43,
+"chg_5d_pct": 1.5
+},
+{
+"etf": "XLF",
+"sector": "Финанси",
+"rs_4w": -3.09,
+"rs_12w": 6.19,
+"word": "отслабва",
+"leader": false,
+"chg_1d_pct": 1.22,
+"chg_5d_pct": 1.1
+},
+{
+"etf": "XLB",
+"sector": "Материали",
+"rs_4w": -2.82,
+"rs_12w": 2.68,
+"word": "отслабва",
+"leader": false,
+"chg_1d_pct": 1.01,
+"chg_5d_pct": -1.81
+},
+{
+"etf": "XLE",
+"sector": "Енергетика",
+"rs_4w": -3.26,
+"rs_12w": 3.01,
+"word": "отслабва",
+"leader": false,
+"chg_1d_pct": 2.32,
+"chg_5d_pct": 2.09
+},
+{
+"etf": "XLK",
+"sector": "Технологии",
+"rs_4w": 2.72,
+"rs_12w": -9.14,
+"word": "набира сила",
+"leader": false,
+"chg_1d_pct": 1.69,
+"chg_5d_pct": 7.82
+}
+],
+"2026-12-22": [
+{
+"etf": "XLC",
+"sector": "Комуникации",
+"rs_4w": 8.63,
+"rs_12w": 7.46,
+"word": "води пазара",
+"leader": true,
+"chg_1d_pct": 1.42,
+"chg_5d_pct": 6.21
+},
+{
+"etf": "XLY",
+"sector": "Потребителски (циклични)",
+"rs_4w": -1.53,
+"rs_12w": 11.4,
+"word": "отслабва",
+"leader": false,
+"chg_1d_pct": 0.12,
+"chg_5d_pct": 2.06
+},
+{
+"etf": "XLRE",
+"sector": "Недвижими имоти",
+"rs_4w": -1.78,
+"rs_12w": 10.95,
+"word": "отслабва",
+"leader": false,
+"chg_1d_pct": 0.15,
+"chg_5d_pct": 1.9
+},
+{
+"etf": "XLU",
+"sector": "Комунални услуги",
+"rs_4w": -4.9,
+"rs_12w": 13.68,
+"word": "отслабва",
+"leader": false,
+"chg_1d_pct": 0.52,
+"chg_5d_pct": 2.47
+},
+{
+"etf": "XLV",
+"sector": "Здравеопазване",
+"rs_4w": -5.19,
+"rs_12w": 10.81,
+"word": "отслабва",
+"leader": false,
+"chg_1d_pct": 0.41,
+"chg_5d_pct": 0.21
+},
+{
+"etf": "XLP",
+"sector": "Потребителски (защитни)",
+"rs_4w": -8.41,
+"rs_12w": 11.87,
+"word": "отслабва",
+"leader": false,
+"chg_1d_pct": -1.12,
+"chg_5d_pct": -1.02
+},
+{
+"etf": "XLI",
+"sector": "Индустрия",
+"rs_4w": 0.57,
+"rs_12w": 2.9,
+"word": "в крак с пазара",
+"leader": true,
+"chg_1d_pct": 0.79,
+"chg_5d_pct": 3.18
+},
+{
+"etf": "XLF",
+"sector": "Финанси",
+"rs_4w": -4.98,
+"rs_12w": 5.82,
+"word": "отслабва",
+"leader": false,
+"chg_1d_pct": 0.46,
+"chg_5d_pct": 2.8
+},
+{
+"etf": "XLB",
+"sector": "Материали",
+"rs_4w": -4.23,
+"rs_12w": 2.49,
+"word": "отслабва",
+"leader": false,
+"chg_1d_pct": 0.6,
+"chg_5d_pct": 0.31
+},
+{
+"etf": "XLK",
+"sector": "Технологии",
+"rs_4w": 6.51,
+"rs_12w": -9.56,
+"word": "набира сила",
+"leader": false,
+"chg_1d_pct": 0.34,
+"chg_5d_pct": 10.22
+},
+{
+"etf": "XLE",
+"sector": "Енергетика",
+"rs_4w": -5.31,
+"rs_12w": 2.25,
+"word": "отслабва",
+"leader": false,
+"chg_1d_pct": 1.51,
+"chg_5d_pct": 4.59
+}
+]
+}
