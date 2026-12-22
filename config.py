@@ -474,7 +474,15 @@ ENABLE_ECON_FRED = os.getenv("ENABLE_ECON_FRED", "1") == "1"
 ECON_FRED_URL = os.getenv("ECON_FRED_URL", "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}")
 ECON_FRED_SERIES = {"Initial Jobless Claims": ("ICSA", "week", "k"), "Housing Starts": ("HOUST", "prev_month", "m_saar"),
                     "Building Permits": ("PERMIT", "prev_month", "m_saar"), "Retail Sales": ("RSAFS", "prev_month", "mom"),
-                    "Industrial Production": ("INDPRO", "prev_month", "mom"), "Philadelphia Fed Manufacturing Index": ("GACDFSA066MSFRBPHI", "this_month", "level")}
+                    "Industrial Production": ("INDPRO", "prev_month", "mom"), "Philadelphia Fed Manufacturing Index": ("GACDFSA066MSFRBPHI", "this_month", "level"),
+                    # 22.12.2026 (пакет 22.12, А4): данните за 23.12. Проверени с минали стойности (BEA през DBnomics, 22.12): БВП Q3 2026 = 4.3% (A191RL — Табл. 1.1.1, ред 1),
+                    # ценовият индекс на БВП Q3 = 1.94% годишен темп от нивото (GDPCTPI — Табл. 1.1.4, ред 1: 133.416 → 134.057), базовият PCE окт. = +0.29% м/м (PCEPILFE —
+                    # Табл. 2.8.4, ред 25) — и трите като „предишно“ в календара (4.3%, 1.9%, 0.3%). DGORDER / ADXTNO / HSN1F — Census M3 и продажбите на нови жилища; оттук
+                    # не се провериха (FRED не отговаря, API-то на Census иска ключ) — мярката е като на Census (млн. $ SA → м/м; хиляди, годишен темп).
+                    # Michigan (UMCSENT) — не: FRED го дава със закъснение от месец по искане на източника.
+                    "GDP": ("A191RL1Q225SBEA", "prev_quarter", "pct"), "GDP Price Index": ("GDPCTPI", "prev_quarter", "saar_q"),
+                    "Core PCE Price Index": ("PCEPILFE", "prev_month", "mom"), "Durable Goods Orders": ("DGORDER", "prev_month", "mom"),
+                    "Core Durable Goods Orders": ("ADXTNO", "prev_month", "mom"), "New Home Sales": ("HSN1F", "prev_month", "k_saar")}
 # Мярката на „консенсус“ / „предишно“ в календара (Nasdaq дава Retail Sales и Industrial Production по два пъти с едно име — м/м с консенсус и г/г без).
 ECON_EVENT_PERIOD = {"Retail Sales": "м/м", "Core Retail Sales": "м/м", "Industrial Production": "м/м", "Durable Goods Orders": "м/м", "Core Durable Goods Orders": "м/м",
                      "Pending Home Sales": "м/м", "Housing Starts": "млн. годишно", "Building Permits": "млн. годишно", "Existing Home Sales": "млн. годишно",

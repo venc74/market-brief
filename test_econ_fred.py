@@ -39,7 +39,7 @@ print("── 3. СИНТЕТИЧНО: FRED още без новото набл�
 fx = copy.deepcopy(FX["fred_csv"]); fx["ICSA"] = "\n".join(fx["ICSA"].strip().splitlines()[:-1])
 r = ea.collect(D17, "09:05", FX["cal17"], None, None, fred_fn=lambda ids, day: ea.fetch_fred(ids, day, get=lambda u: fx[u.split("id=")[1].split("&")[0]]))
 c = [x for x in r["released"] if x["event"] == "Initial Jobless Claims"][0]
-assert c["actual"] is None and c["note"] == "FRED ICSA още няма 12.12 (последно — 05.12) — виж заглавията", c
+assert c["actual"] is None and c["note"] == "излезе в 14:30, числото още не е налично (FRED ICSA: последното е за седмицата до 05.12)", c      # 22.12.2026 (А4): новият текст
 assert ea.collect(D17, "09:05", FX["cal17"], None, None)["released"][0]["actual"] is None      # без fred_fn — както досега
 # 17.12.2026 (реплеят): мярката — веднъж; календарът на седмицата — същото (РЕАЛНО: Nasdaq 18.11 — Building Permits консенсус 1.380M, предишно 1.398M)
 from src import econ_actuals as _ea, econ_calendar as _ec

@@ -345,11 +345,32 @@ def with_unit(value, unit: str | None) -> str:
 
 
 def fetch_fred(series: list[str], day: dt.date, get=None) -> dict:
-    """{серия: [(дата, стойност)]} от fredgraph.csv (мрежа; всяка серия в try). Провал на серия → липсва в отговора."""
+    """
+    {серия: [(дата, стойност)]} от fredgraph.csv (мрежа; всяка серия в try). Провал на серия → липсва в отговора.
+    22.12.2026 (пакет 22.12, А4): с ключа на FRED (config.FRED_API_KEY — тайната, която брифът вече ползва за термометъра) — първо официалният API
+    (macro_layer._fred_series; от Actions работи всеки ден), fredgraph.csv — резервата (от компютъра на Венци на 22.12 — HTTP/2 INTERNAL_ERROR веднага, както на 30.10).
+    От 150 на 400 дни назад — тримесечните серии (БВП) искат две наблюдения.
+    Тримесечните (период "prev_quarter" в config.ECON_FRED_SERIES): второто и третото издание на БВП са за СЪЩОТО тримесечие като предишното — наблюдението
+    за Q3 вече е там преди 14:30. Затова и датата на обновяване на серията (API-то: fred/series → last_updated) → out["<серия>@updated"]; без нея числото не се показва.
+    """
     import urllib.request
     out = {}
-    start = (day - dt.timedelta(days=150)).isoformat()
+    start = (day - dt.timedelta(days=400)).isoformat()
+    quarterly = {v[0] for v in (config.ECON_FRED_SERIES or {}).values() if v[1] == "prev_quarter"}
     for s in dict.fromkeys(series):
+        if get is None and getattr(config, "FRED_API_KEY", ""):
+            try:
+                from src import macro_layer
+                rows = macro_layer._fred_series(s, days=(dt.date.today() - dt.date.fromisoformat(start)).days)
+                if rows:
+                    out[s] = rows
+                    if s in quarterly:
+                        upd = fred_updated(s)
+                        if upd:
+                            out[s + "@updated"] = upd
+                    continue
+            except Exception as e:
+                print(f"[econ] FRED API {s}: {type(e).__name__}")                     # без съобщението — в него може да е адресът с ключа
         try:
             url = config.ECON_FRED_URL.format(series=s, start=start)
             txt = get(url) if get else urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "market-brief/1.0"}), timeout=20).read().decode()
@@ -366,11 +387,38 @@ def fetch_fred(series: list[str], day: dt.date, get=None) -> dict:
     return out
 
 
+def parse_updated(payload: dict | None) -> str | None:
+    """fred/series (JSON) → датата на последното обновяване: „2026-12-23 07:31:05-06“ → „2026-12-23“ (часът е на FRED — Сейнт Луис). Чиста функция."""
+    try:
+        v = str(((payload or {}).get("seriess") or [{}])[0].get("last_updated") or "")[:10]
+        dt.date.fromisoformat(v)
+        return v
+    except (ValueError, IndexError, AttributeError, TypeError):
+        return None
+
+
+def fred_updated(series: str, get=None) -> str | None:
+    """Мрежа: датата на последното обновяване на серията (официалният API, config.FRED_API_KEY); провал → None. Ключът не се печата."""
+    try:
+        if get is not None:
+            return parse_updated(get(series))
+        import requests
+        r = requests.get("https://api.stlouisfed.org/fred/series", params={"series_id": series, "api_key": config.FRED_API_KEY, "file_type": "json"}, timeout=20)
+        r.raise_for_status()
+        return parse_updated(r.json())
+    except Exception as e:
+        print(f"[econ] FRED обновяването на {series}: {type(e).__name__}")
+        return None
+
+
 def _expected_obs(period: str, day: dt.date) -> str:
     if period == "week":
         return (day - dt.timedelta(days=(day.weekday() - 5) % 7)).isoformat()      # съботата преди изданието (четвъртък 17.12 → 12.12)
     if period == "this_month":
         return day.replace(day=1).isoformat()
+    if period == "prev_quarter":                                                   # 22.12.2026 (А4): БВП — изданията в окт.–дек. са за 3-то тримесечие (23.12 → 01.07)
+        q = (day.month - 1) // 3
+        return (dt.date(day.year - 1, 10, 1) if q == 0 else dt.date(day.year, 3 * (q - 1) + 1, 1)).isoformat()
     y, m = _prev((day.year, day.month))
     return dt.date(y, m, 1).isoformat()
 
@@ -386,14 +434,31 @@ def fred_value(event: str, fred: dict | None, day: dt.date) -> dict:
         return {"stale": f"FRED {sid}: не се изтегли"}
     exp = _expected_obs(per, day)
     last_d, last_v = rows[-1]
-    if last_d != exp:
-        return {"stale": f"FRED {sid} още няма {exp[8:10]}.{exp[5:7]} (последно — {last_d[8:10]}.{last_d[5:7]}) — виж заглавията"}
-    plabel = f"седмицата до {exp[8:10]}.{exp[5:7]}" if per == "week" else month_label((int(exp[:4]), int(exp[5:7])))
+    lab = lambda iso: (f"седмицата до {iso[8:10]}.{iso[5:7]}" if per == "week" else f"Q{(int(iso[5:7]) - 1) // 3 + 1} {iso[:4]}" if per == "prev_quarter"
+                       else month_label((int(iso[:4]), int(iso[5:7]))))
+    if last_d != exp:                                                              # 22.12.2026 (А4): → „излезе в 14:30, числото още не е налично (FRED …: последното е за …)“
+        return {"stale": f"FRED {sid}: последното е за {lab(last_d)}", "late": True}
+    if per == "prev_quarter":                                                      # второ / трето издание — същото тримесечие: само ако серията е обновена в деня
+        upd = (fred or {}).get(sid + "@updated")
+        if upd != day.isoformat():
+            return {"stale": f"FRED {sid}: " + (f"последно обновена на {upd[8:10]}.{upd[5:7]}" if upd else "не се потвърди, че е обновена днес")
+                             + f" — {lab(last_d)} още е предишното издание", "late": True}
+    plabel = lab(exp)
     if kind == "k":
         return {"actual": f"{last_v / 1000:.0f}K", "num": last_v / 1000, "period": plabel, "source": f"FRED {sid}"}
     if kind == "m_saar":
         mom = _mom_text((last_v / rows[-2][1] - 1) * 100) if len(rows) > 1 and rows[-2][1] else None       # 19.12.2026 (Б6): ниво и % м/м (спрямо ревизирания предишен месец)
         return {"actual": f"{last_v / 1000:.3f}M", "num": last_v / 1000, "period": plabel, "source": f"FRED {sid}", **({"mom": mom} if mom else {})}
+    if kind == "pct":                                                              # 22.12.2026 (А4): БВП — FRED дава процента (к/к, годишен темп)
+        return {"actual": f"{last_v:.1f}%", "num": last_v, "period": plabel, "source": f"FRED {sid} (к/к, годишен темп)"}
+    if kind == "saar_q":                                                           # ценовият индекс на БВП — от нивото: ((I / I₋₁)⁴ − 1) · 100
+        if len(rows) < 2 or not rows[-2][1]:
+            return {"stale": f"FRED {sid}: няма предишното тримесечие"}
+        ch = ((last_v / rows[-2][1]) ** 4 - 1) * 100
+        return {"actual": f"{ch:.1f}%", "num": ch, "period": plabel, "source": f"FRED {sid} (к/к, годишен темп от индекса)"}
+    if kind == "k_saar":                                                           # продажбите на нови жилища — хиляди, годишен темп; + % м/м
+        mom = _mom_text((last_v / rows[-2][1] - 1) * 100) if len(rows) > 1 and rows[-2][1] else None
+        return {"actual": f"{last_v:.0f}K", "num": last_v, "period": plabel, "source": f"FRED {sid}", **({"mom": mom} if mom else {})}
     if kind == "mom":
         if len(rows) < 2 or not rows[-2][1]:
             return {"stale": f"FRED {sid}: няма предишния месец"}
@@ -444,6 +509,8 @@ def build(day: dt.date, now_hm: str, rows: list[dict] | None, bls: dict | None =
             fv = fred_value(ev, fred, day) if fred is not None else {}                 # 17.12.2026 (Б8): третият източник — FRED
             if fv.get("actual"):
                 x.update(actual=fv["actual"], period=fv["period"], source=fv["source"], vs=versus(fv["num"], r.get("consensus")), **({"mom": fv["mom"]} if fv.get("mom") else {}))
+            elif fv.get("late"):                                                    # 22.12.2026 (пакет 22.12, А4): „излезе в 14:30, числото още не е налично“
+                x["note"] = f"излезе в {base['time_berlin'] or hm + ' Ню Йорк'}, числото още не е налично ({fv['stale']})"
             else:
                 x["note"] = fv.get("stale") or ("DoL: изданието не е достъпно за скрипт, а календарът още няма факта — виж заглавията" if ev == "Initial Jobless Claims"
                                                 else "числото не се чете от първоизточника, а календарът още няма факта — виж заглавията")
