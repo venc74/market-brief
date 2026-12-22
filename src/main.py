@@ -1123,7 +1123,8 @@ def run(recompute: dict | None = None) -> dict:
     def _overnight():
         from src import overnight
         pool = list(news_aggregator.LAST_RAW) or [[x[0], x[1], x[2]] for x in (news_aggregator.LAST_DIAG.get("pool") or [])]
-        return overnight.run_for_brief(today, data_rhythm.previous_brief(today) or {}, ours=_cal_sets.get("ours") or {}, pool=pool)
+        return overnight.run_for_brief(today, data_rhythm.previous_brief(today) or {}, ours=_cal_sets.get("ours") or {}, pool=pool,
+                                       fallback=_cal_sets.get("earnings_fb"))       # 22.12.2026 (А3): резервата Yahoo, когато календарът на предишния бриф не се изтегли
     overnight_block = steps.step("overnight", _overnight, fallback={}, enabled=config.ENABLE_OVERNIGHT, label="Блокът „Нощта“ (отчетите и фючърсите)",
                                  consequence="блокът „Нощта“ липсва днес — отчетите от снощи и фючърсите не са показани от кода")
     # 17.11.2026 (пакет 2, т. 2 — А4): „Чака пробив“ → аларма с обем (нужният обем по часове по собствения профил на акцията; иначе по общия, с етикет)

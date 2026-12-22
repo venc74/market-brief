@@ -271,21 +271,26 @@ def market_rows(frames: dict | None, now_utc, session: str, quotes: dict | None 
 
 
 def build(today: str, prev_brief: dict | None, *, frames: dict | None, now_utc, nasdaq_rows: list | None = None, qs: dict | None = None, pool: list | None = None, quotes: dict | None = None,
-          fallback_rows: list | None = None, pool_checked: bool = True, errors: list | None = None, guide: dict | None = None) -> dict:
+          fallback_rows: list | None = None, pool_checked: bool = True, errors: list | None = None, guide: dict | None = None, unchecked: str | None = None,
+          src_label: str | None = None) -> dict:
     """
     → {"session", "companies": [...], "market": [...], "notes": [...], "source"}. Компаниите — от календара на предишния бриф (companies) или — без него — fallback_rows
     (Nasdaq за сесията по прага). nasdaq_rows — Nasdaq за сесията (EPS факт); qs — {тикър: quoteSummary}; frames — 5-мин. бари (компаниите, ES=F, NQ=F, DX-Y.NYB, ZN=F, ^TNX). Чиста функция.
+    22.12.2026 (пакет 22.12, А3): unchecked — защо отчетите на сесията не са проверени (календарът на предишния бриф не се изтегли и резервата не даде) → „отчетите снощи:
+    не се изтеглиха (…)“ вместо „няма“ и "companies_unchecked" (и за главната); src_label — откъде са компаниите (резервата — „Yahoo …“).
     """
     from src import sessions
     session = sessions.prev_session(dt.date.fromisoformat(today)).isoformat()
     rows = companies(prev_brief, session)
     notes = list(errors or [])
-    src_note = "календарът на предишния бриф"
+    src_note = src_label or "календарът на предишния бриф"
     if not rows and fallback_rows is not None:
         rows, src_note = [dict(r) for r in fallback_rows], "Nasdaq за сесията (предишният бриф е без календар)"
     by_nd = {r.get("ticker"): r for r in nasdaq_rows or []}
     out_c = [company_row(c, by_nd.get(c.get("ticker")), (qs or {}).get(c.get("ticker")), (frames or {}).get(c.get("ticker")), pool, session, pool_checked, (guide or {}).get(c.get("ticker"))) for c in rows]
-    if not rows:
+    if not rows and unchecked:                                                 # 22.12.2026 (А3): „няма“ — само когато е проверено (22.12: одитът казваше „няма“, главната мълчеше)
+        notes.append(f"отчетите снощи: не се изтеглиха ({unchecked})")
+    elif not rows:
         notes.append(f"отчети след затварянето на {session[8:10]}.{session[5:7]} от следените компании няма ({src_note})")
     notes.append("премаркетът на акциите започва в 04:00 Ню Йорк (10:00 Берлин) — в 07:30 се вижда само движението след затварянето")
     try:                                                                       # 23.11.2026 (пакет 23.11, т. 6): празник / съкратена сесия — първи
@@ -294,6 +299,7 @@ def build(today: str, prev_brief: dict | None, *, frames: dict | None, now_utc, 
     except Exception as e:
         print(f"[overnight] бележката за празниците пропусната: {type(e).__name__}: {e}")
     return {"session": session, "companies": out_c, "market": market_rows(frames, now_utc, session, quotes), "notes": notes,
+            **({"companies_unchecked": unchecked} if unchecked and not rows else {}),
             "source": f"компаниите — {src_note} (тегло > 2% в S&P 500, капитализация ≥ ${config.WEEK_CAL_MIN_MARKET_CAP / 1e9:.0f} млрд, нашите); EPS — Nasdaq, приходи — Yahoo, "
                       "цени — Yahoo (5-мин. бари), прогноза — само дословно заглавие"}
 
@@ -388,7 +394,7 @@ def capture_safe(week: dict | None, today: str, prev_week: dict | None = None) -
         return 0
 
 
-def run_for_brief(today: str, prev_brief: dict, *, ours: dict | None = None, pool: list | None = None, now_utc=None) -> dict:
+def run_for_brief(today: str, prev_brief: dict, *, ours: dict | None = None, pool: list | None = None, now_utc=None, fallback=None) -> dict:
     """
     Сутрешният бриф (main): компаниите от календара на предишния бриф; ако той е отпреди 18.11 (без капитализацията) — + Nasdaq за сесията по прага / нашите, без отчетите
     преди отварянето (Nasdaq губи часа след отчета — yahoo_when го пази). Мрежа: Nasdaq (EPS), Yahoo quoteSummary, 5-мин. бари. Провал на източник → ред в "notes".
@@ -408,6 +414,27 @@ def run_for_brief(today: str, prev_brief: dict, *, ours: dict | None = None, poo
     extra = [dict(r, why=econ_calendar.cap_label(r.get("market_cap")) or ours.get(r["ticker"]))
              for r in nd if r.get("ticker") not in have and r.get("when") in NIGHT_WHEN
              and (econ_calendar.cap_label(r.get("market_cap")) or r.get("ticker") in ours)] if old_cal else []
+    unchecked, src_label = None, None                                          # 22.12.2026 (пакет 22.12, А3): денят на сесията в календара на предишния бриф не се изтегли
+    pday = next((d for d in (prev_brief.get("week_calendar") or {}).get("days") or [] if isinstance(d, dict) and d.get("date") == session.isoformat()), None)
+    if not old_cal and (pday is None or pday.get("earnings_error")) and not nd:
+        why_cal = "календарът на предишния бриф: " + (f"Nasdaq — {pday['earnings_error']}" if pday else "без този ден")
+        if fallback is None:
+            unchecked = why_cal
+        else:
+            try:
+                from src import earnings_fallback
+                fallback.ready()
+                if fallback.ok():
+                    fb = [dict(r) for r in earnings_fallback.reported(session.isoformat(), fallback.cache, fallback.big, {**fallback.ours, **ours})
+                          if r["ticker"] not in have and r.get("when") in NIGHT_WHEN]
+                    extra += fb
+                    src_label = "Yahoo — календарът на предишния бриф не се изтегли"
+                else:
+                    unchecked = f"{why_cal}; Yahoo: {fallback.error or 'нито един тикър не се изтегли'}"
+            except Exception as e:
+                unchecked = f"{why_cal}; Yahoo: {type(e).__name__}"
+    elif not old_cal and pday is not None and pday.get("earnings_source") == "Yahoo":
+        src_label = "календарът на предишния бриф (отчетите — по Yahoo)"
     qs = {r["ticker"]: fetch_quote_summary(r["ticker"], "earnings,calendarEvents") for r in cal_rows + extra if r.get("ticker")}
     extra = [r for r in extra if yahoo_when(qs.get(r["ticker"]), session.isoformat()) != "преди отварянето"]
     tickers = [r.get("ticker") for r in cal_rows + extra if r.get("ticker")]
@@ -429,7 +456,7 @@ def run_for_brief(today: str, prev_brief: dict, *, ours: dict | None = None, poo
         guide = {r["ticker"]: google_guidance(r.get("name"), r["ticker"], session.isoformat(), now_utc) for r in (cal_rows + extra)[:8]
                  if r.get("ticker") and not guidance_headline(r.get("name"), r["ticker"], pool)}
     res = build(today, {"week_calendar": {"days": [{"date": session.isoformat(), "earnings": cal_rows + extra}]}}, frames=frames, now_utc=now_utc,
-                nasdaq_rows=nd, qs=qs, pool=pool, pool_checked=bool(pool), errors=errors, quotes=quotes, guide=guide)
-    if extra:
+                nasdaq_rows=nd, qs=qs, pool=pool, pool_checked=bool(pool), errors=errors, quotes=quotes, guide=guide, unchecked=unchecked, src_label=src_label)
+    if extra and old_cal:
         res["notes"].append("часът на отчета за " + ", ".join(r["ticker"] for r in extra) + " — по Yahoo (Nasdaq го губи след отчета); календарът на предишния бриф е отпреди 18.11")
     return res

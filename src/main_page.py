@@ -154,8 +154,10 @@ def overnight(brief: dict) -> dict | None:
         else:
             miss.append(name)
     days = [n for n in o.get("notes") or [] if "NYSE" in n or "съкратена" in n]
-    return {"rows": rows, "futures": fut, "days": [berlin_text(n, str(brief.get("date") or o["session"])[:10]) for n in days],
-            "warn": (["фючърсите не се изтеглиха"] if not fut else [f"{', '.join(miss)} — не се изтегли"] if miss else [])}
+    warn = ["фючърсите не се изтеглиха"] if not fut else [f"{', '.join(miss)} — не се изтегли"] if miss else []
+    if o.get("companies_unchecked") and not rows:                              # 22.12.2026 (пакет 22.12, А3): и на главната — не мълчание
+        warn = ["отчетите снощи: не се изтеглиха"] + warn
+    return {"rows": rows, "futures": fut, "days": [berlin_text(n, str(brief.get("date") or o["session"])[:10]) for n in days], "warn": warn}
 
 
 def _usd(x: float) -> str:
