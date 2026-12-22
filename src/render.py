@@ -1521,7 +1521,8 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         pivot_below_max=config.MAX_PCT_BELOW_PIVOT, pivot_below_stay=config.MAX_PCT_BELOW_PIVOT_STAY,                 # 10.12.2026 (Б7): хистерезисът на pivot и на RS rating
         rs_rating_min=config.RS_RATING_MIN, rs_rating_stay=config.RS_RATING_STAY,
         crypto_window_note=crypto_window_note(brief.get("news_window"), (brief.get("crypto") or {}).get("pool_sources")),     # 04.11.2026 (С5)
-        crypto=brief.get("crypto") or {},                              # 22.10.2026 (етап 4): крипто секцията
+        crypto=brief.get("crypto") or {},
+        money_tile=brief.get("money_tile") or {},                      # 22.12.2026 (пакет 22.12, Ж): неутралната плочка най-горе в „Крипто“                              # 22.10.2026 (етап 4): крипто секцията
         correlation_flags=brief.get("correlation_flags", []),
         distribution_days=brief.get("distribution_days"),
         distribution_days_status=brief.get("distribution_days_status"),

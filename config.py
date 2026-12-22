@@ -1126,6 +1126,19 @@ NEWS_SOURCE_PRIORITY = ["Reuters Business", "AP Business", "Financial Times", "C
 ENABLE_CRYPTO_SECTION = os.getenv("ENABLE_CRYPTO_SECTION", "1") == "1"
 CRYPTO_RSS_URL = os.getenv("CRYPTO_RSS_URL", "https://cointelegraph.com/rss")      # „?format=rss“ връща HTML страницата; фийдът държи 30 заглавия ≈ 25 часа
 CRYPTO_NEWS_HOURS = int(os.getenv("CRYPTO_NEWS_HOURS", 30))     # 02.11.2026: минимумът — прозорецът е от предишния бриф (sessions.news_window_hours), не по-малко от 30 ч
+# 22.12.2026 (пакет 22.12, Ж — решение на Венци): неутрална плочка най-горе в „Крипто“ (src/money_tile.py) — BTC, лихвата на Fed, 2-годишната, разликата и кой я мести.
+# Без цвят и режим: режимите по разликата не минаха проверката назад (tools/money_price, 22.12) — изречението MONEY_TILE_CHECK_TEXT, в „какво измерва“.
+ENABLE_MONEY_TILE = int(os.getenv("ENABLE_MONEY_TILE", 1))
+MONEY_TILE_WINDOW_SESSIONS = int(os.getenv("MONEY_TILE_WINDOW_SESSIONS", 20))   # „кой я мести“ — за 20 сесии с данни и за двете серии (W20 в проверката)
+MONEY_TILE_MOVE_MIN_PP = float(os.getenv("MONEY_TILE_MOVE_MIN_PP", 0.05))       # под 0.05 п.п. и за двете — „почти без промяна“ (прагът на проверката)
+MONEY_TILE_FRED_DAYS = int(os.getenv("MONEY_TILE_FRED_DAYS", 60))
+MONEY_TILE_BTC_STALE_HOURS = int(os.getenv("MONEY_TILE_BTC_STALE_HOURS", 6))   # последният часови бар на BTC по-стар → датата и часът на главната
+MONEY_TILE_SMA_WEEKS = int(os.getenv("MONEY_TILE_SMA_WEEKS", 30))               # 30-седмичната средна — седмичните затваряния (неделя UTC)
+MONEY_TILE_SMA_SLOPE_WEEKS = int(os.getenv("MONEY_TILE_SMA_SLOPE_WEEKS", 4))    # наклонът — средната днес срещу преди 4 седмици
+MONEY_TILE_SMA_FLAT_PCT = float(os.getenv("MONEY_TILE_SMA_FLAT_PCT", 1.0))     # под ±1% за 4 седмици — „равна“
+MONEY_TILE_NOTE = ("Разликата = ефективната лихва на Fed минус 2-годишната доходност (както в проверката назад); 30-седмичната средна — от седмичните затваряния на BTC (неделя UTC), наклонът — за 4 седмици („равна“ под ±1%). Числата — без оценка.")
+MONEY_TILE_CHECK_TEXT = ("Проверката назад (22.12.2026; EFFR и 2-годишната — H.15 от 1976, BTC — Yahoo от 2014) не намери надежден сигнал: разлика, върнала се над "
+                         "−0.10 п.п. след ≥ 10 сесии под нея, е в ±180 дни от дъно при 12 от 73 случая за S&P 500 и при 6 от 8 за BTC (твърде малко случаи).")
 # 29.10.2026 (разходката, т. 4б): втори източник — RSS на CoinDesk (https://www.coindesk.com/arc/outboundfeeds/rss/ → 308 към адреса без наклонената черта, requests го следва).
 # Проверено 29.10 в 16:16 UTC: достъпен, 25 заглавия за 12.8 часа (29.10 03:21 → 16:11 UTC), без резюме, с директни линкове; ?size= не дава повече, секционните фийдове са 404.
 # 25 заглавия може да не покриват 30-те часа преди сутрешния run — покритието се пише в brief["crypto"]["pool_sources"] (брой и най-старото заглавие). Google News

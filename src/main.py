@@ -27,6 +27,7 @@ from src import trade_levels
 from src import data_rhythm
 from src import watch_earnings
 from src import crypto_news
+from src import money_tile
 from src import sessions
 from src import ai_brief
 from src import macro_template
@@ -687,6 +688,11 @@ def run(recompute: dict | None = None) -> dict:
     crypto = steps.step("crypto", lambda: crypto_news.build(today, hours=crypto_hours), fallback={},
                         enabled=config.ENABLE_CRYPTO_SECTION, label="Крипто секцията", consequence="крипто новините и цените на COIN / HOOD липсват днес",
                         failed_if=lambda v: (v.get("reason") or "не се изпълни") if not v.get("ok") else None)
+    # 22.12.2026 (пакет 22.12, Ж): неутралната плочка най-горе в „Крипто“ — BTC, лихвата на Fed, 2-годишната, разликата (src/money_tile.py)
+    money = steps.step("money_tile", money_tile.collect, fallback={"hide": True, "reason": "не се изпълни"}, enabled=bool(config.ENABLE_MONEY_TILE),
+                       label="Плочката BTC · цената на парите", consequence="плочката най-горе в „Крипто“ липсва днес",
+                       failed_if=lambda v: v.get("reason") if v.get("hide") else None,
+                       partial=lambda v: (f"не се изтеглиха: {', '.join(v['missing'])}", {}) if v.get("missing") and not v.get("hide") else None)
     # 06.11.2026 (пакет 05–06.11, т. 8): дневната промяна на 11-те сектора, SPY, RSP, Russell и Nasdaq и спадът от 52-седмичния връх — за разказа и проверката на думите му
     market_day = steps.step("market_day", lambda: sector_layer.market_day(sector_board, missed=missed_sessions), fallback={}, label="Денят на пазара за макро разказа",
                             consequence="разказът е без дневните промени и спада от върха; думите „корекция“ и „мечи пазар“ се проверяват само срещу процента в изречението")
@@ -1299,6 +1305,7 @@ def run(recompute: dict | None = None) -> dict:
         "qm_ep": qm_ep_out,
         "news": news,
         "news_window": {**dict(news_aggregator.LAST_WINDOW), "since": news_since.isoformat(), "hours": news_hours, "crypto_hours": crypto_hours},   # 02.11.2026 (т. 4)
+        "money_tile": money,                                           # 22.12.2026 (пакет 22.12, Ж): неутралната плочка в „Крипто“
         "crypto": crypto,                                              # 22.10.2026 (етап 4): крипто секцията   # 21.10 (етап 4): цялата секция само в първия бриф след нов отчет
         "correlation_flags": correlation_flags,
         "distribution_days": distribution_days,
