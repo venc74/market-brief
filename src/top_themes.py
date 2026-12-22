@@ -220,6 +220,23 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
         out.append({"key": "–".join(disp.get(n, n) for n in c["names"]), "names": c["names"], "headline": rep["title"], "source": rep["source"],
                     "published": last or rep.get("published"), "publishers": pubs, "n_publishers": len(pubs), "n_headlines": len(its), "front": bool(front),
                     "items": [{"title": r["title"], "source": r["source"], "published": r.get("published")} for r in its]})
+    # 22.12.2026 (пакет 22.12, Г2): две теми с едно и също заглавие — една (21.12: „Israeli“ и „Eisenkot“, и двете „Israeli PM Eisenkot prepares to meet with US President Trump“)
+    merged: list[dict] = []
+    for t in out:
+        k = _SUFFIX.sub("", t["headline"] or "").lower()[:90]
+        m = next((x for x in merged if _SUFFIX.sub("", x["headline"] or "").lower()[:90] == k), None)
+        if not m:
+            merged.append(t)
+            continue
+        seen_t = {(x["title"], x["source"]) for x in m["items"]}
+        m["items"] += [x for x in t["items"] if (x["title"], x["source"]) not in seen_t]
+        m["names"] = list(dict.fromkeys(m["names"] + t["names"]))[:4]
+        m["key"] = "–".join(disp.get(x, x) for x in m["names"])
+        m["publishers"] = sorted({publisher(x["source"]) for x in m["items"]})
+        m["n_publishers"], m["n_headlines"] = len(m["publishers"]), len(m["items"])
+        m["front"] = m["front"] or t["front"]
+        m["published"] = max(m.get("published") or "", t.get("published") or "")
+    out = merged
     out.sort(key=lambda t: (not t["front"], -t["n_publishers"], -t["n_headlines"]))
     return out[:max_n or config.THEME_MAX]
 
