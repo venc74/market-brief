@@ -1353,6 +1353,22 @@ def split_canslim(watchlist: list[dict]) -> tuple[list[dict], list[dict]]:
 # 30.10.2026 (т. 9–10): split_watchlist (карти / компактни редове, 10.10) → split_canslim (Чака пробив / На радара).
 
 
+def watch_expected(brief: dict | None) -> str | None:
+    """
+    23.12.2026 (пакет 23.12, В1): сесията, за която цената на наблюдаван тикър (САЩ) трябва да е — bar_freshness["expected"], иначе последната сесия преди брифа. Цена от
+    по-ранен ден → „⚠ към ДД.ММ“ до цената (23.12: KLAR и BLSH показваха 21.12 без предупреждение — Yahoo без цена за 22.12). Чиста функция.
+    """
+    b = brief or {}
+    e = (b.get("bar_freshness") or {}).get("expected")
+    if e:
+        return str(e)[:10]
+    try:
+        from src import sessions as _ss
+        return _ss.prev_session(str(b.get("date"))[:10]).isoformat() if b.get("date") else None
+    except Exception:
+        return None
+
+
 def watch_since_label(rows: list | None) -> str | None:
     """04.12.2026 (Б5): „03.12 06:38 UTC (07:38 Берлин)“ — часът на предишния бриф от редовете на наблюдаваните (since_utc); стар бриф без него → None."""
     r = next((x for x in rows or [] if isinstance(x, dict) and x.get("since_utc")), None)
@@ -1516,6 +1532,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         market_gap=market_gap_day(brief),                                    # 23.11.2026 (т. 4): ден на пазарен гап (след 15:05)     # 18.11.2026 (т. 1): какво стигна до подбора и какво падна
         news_h=news_window_hours(brief.get("news_window")), crypto_h=news_window_hours(brief.get("news_window"), "crypto_hours"),
         watch_since=watch_since_label(brief.get("watch")),                     # 04.12.2026 (Б5): прагът на „ново“ при наблюдаваните
+        watch_expected=watch_expected(brief),                                 # 23.12.2026 (В1): цена от по-ранна сесия → „⚠ към ДД.ММ“
         base_depth_max=config.BASE_DEPTH_MAX_PCT, base_depth_stay=config.BASE_DEPTH_STAY_PCT,                       # 04.12.2026 (Б7): хистерезисът на базата и на дъното
         low52_min=config.TT_MIN_ABOVE_52W_LOW_PCT, low52_stay=config.TT_STAY_ABOVE_52W_LOW_PCT,
         pivot_below_max=config.MAX_PCT_BELOW_PIVOT, pivot_below_stay=config.MAX_PCT_BELOW_PIVOT_STAY,                 # 10.12.2026 (Б7): хистерезисът на pivot и на RS rating

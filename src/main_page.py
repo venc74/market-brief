@@ -508,6 +508,14 @@ def scan_warnings(brief: dict) -> dict[str, list[str]]:
         txt = f"по бара от {_dm(bf['data_from'])} — Yahoo не даде {_dm(bf['expected'])}"
         for k in ("canslim", "qm", "glb"):
             out[k].append(txt)
+    # 23.12.2026 (пакет 23.12, В1 / В2): секторната карта и наблюдаваните (САЩ) — с датата на цената, когато е преди очакваната сесия (до 23.12: картата „Днес“ и KLAR / BLSH
+    # с 21.12 без предупреждение на главната)
+    exp = bf.get("expected")
+    old = [w.get("ticker") for w in brief.get("watch") or [] if not w.get("foreign") and isinstance(((w.get("facts") or {}).get("price") or {}).get("date"), str)
+           and exp and w["facts"]["price"]["date"] < exp]
+    if old:
+        dates = sorted({w["facts"]["price"]["date"] for w in brief.get("watch") or [] if w.get("ticker") in old})
+        out.setdefault("watch", []).append(f"цената на {', '.join(old)} — към {', '.join(_dm(d) for d in dates)} (Yahoo не даде {_dm(exp)})")
     return out
 
 
