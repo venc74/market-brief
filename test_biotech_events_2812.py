@@ -31,8 +31,12 @@ kind, dirn = C
 cases = [  # (заглавие, вид, посока) — дословно от fixture-а
     ("ANNX Stock Falls 37% as Eye Drug Misses Goal in Phase III Study", "phase3", "провал"),
     ("Xenon Pharma: X-NOVA2 Phase 3 Trial For Azetukalner Meets Primary Endpoint", "phase3", "успех"),
-    ("Incyte’s Opzelura meets primary endpoint in one of two HS Phase 3 trials", "phase3", None),               # смесен — „резултат от фаза 3“
-    ("BioAge answers ‘key question’ in mid-stage NLRP3 inhibitor trial win", "phase2", "успех"),                  # mid-stage = фаза 2
+    ("Incyte’s Opzelura meets primary endpoint in one of two HS Phase 3 trials", "phase3", "смесен"),           # 28.12-б (т. 1): „Фаза 3 — смесен резултат“
+    ("BioAge answers ‘key question’ in mid-stage NLRP3 inhibitor trial win", "trial", "успех"),                   # 28.12-б (т. 2): без номер → „резултат от изпитване“
+    ("Alkermes scores mid-stage sleep disorder win for OX2R agonist", "trial", "успех"),
+    ("BioAge meets cardio endpoint but stock falls; Incyte skin data are uneven", "trial", "смесен"),          # цялото заглавие („uneven“ е за Incyte); event_of — по клаузи
+    ("Vir Biotech ECLIPSE 1 meets primary endpoint in hepatitis delta trial", "trial", "успех"),
+    ("Daré Bioscience Expects Topline Results from Pivotal Phase 3 Study of Ovaprene® in Summer 2027 as Enrollment Completes by Year-End", None, None),   # очаквано, не резултат
     ("Praxis ‘deeply disappointed’ as FDA rejects epilepsy drug over trial design", "crl", "провал"),
     ("Novavax stock rises 6.2% after FDA approves updated 2026-2027 vaccine", "approval", "успех"),
     ("Amylyx Pharmaceuticals Announces Submission of New Drug Application to the U.S. FDA for Avexitide for Adults with Post-Bariatric Hypoglycemia", "filing", None),
@@ -65,6 +69,13 @@ assert bt.classify("Acme Phase 3 trial fails to show benefit")["dir"] == "про
 assert bt.classify("Acme Phase 3 trial results announced")["text"] == "резултат от фаза 3"
 assert bt.classify("Acme reports positive preclinical data") is not None and bt.classify("Acme reports positive preclinical data")["kind"] == "early"
 print("  ✓ СИНТЕТИЧНО: отрицание, неясно → „резултат от фаза 3“, ранна фаза")
+# 28.12-б (т. 1): смесен резултат (СИНТЕТИЧНО — в реалните заглавия от 16–23.12 „continues“ след провал няма; ANNX има само „Misses Goal in Phase III“)
+for t in ("Acme misses primary endpoint in Phase 3 trial, continues development", "Acme misses one of two co-primary endpoints in phase 3",
+          "Acme Phase 3 study meets one co-primary endpoint"):
+    assert bt.classify(t)["text"] == "Фаза 3 — смесен резултат", (t, bt.classify(t))
+assert bt.classify("Acme meets both co-primary endpoints in Phase 3 study")["text"] == "Фаза 3 — успех", "и двете — успех"
+assert bt.classify("BioAge answers ‘key question’ in mid-stage NLRP3 inhibitor trial win")["text"] == "резултат от изпитване"
+print("  ✓ 28.12-б: смесен резултат; изпитване без номер — „резултат от изпитване“")
 
 print("── чие е събитието (РЕАЛНИ заглавия; картата на SEC — извадката) ──")
 basket = {t for t, p in prof.items() if p.get("src") and not bt.exclusion(p) and not bt.size_cut(t, p)}
@@ -96,17 +107,31 @@ print(f"  заглавия {len(rows)} → събития {len(ev['rows'])}: {di
 for e in ev["rows"]:
     print("   ", bt.event_line(e)[:150])
 want = {("PRAX", "crl"), ("ANNX", "phase3"), ("XENE", "phase3"), ("RYTM", "deal"), ("VRXA", "deal"), ("MGNX", "stop"), ("AMLX", "filing"), ("KOD", "offering"),
-        ("ARWR", "filing"), ("NVAX", "approval"), ("BIOA", "phase2"), ("MRNA", "filing")}
+        ("ARWR", "filing"), ("NVAX", "approval"), ("BIOA", "trial"), ("MRNA", "filing"), ("GILD", "approval"), ("INCY", "phase3")}
 assert want <= got, want - got
-for t in ("GRAL", "IVBXF", "HLN", "LEGN", "MDT", "TXG", "CSBR", "FCUV", "OPCH", "RC", "GANX"):
+for t in ("GRAL", "IVBXF", "HLN", "LEGN", "MDT", "TXG", "CSBR", "FCUV", "OPCH", "RC", "GANX", "BMY"):
     assert t not in {x for x, _ in got}, f"{t} — не е събитие на темата"
 assert ("VKTX", "deal") not in got and ("PROK", "deal") not in got
 assert 20 <= len(ev["rows"]) <= 45
+# 28.12-б: т. 12 — Gilead (решение на FDA за голям фармацевт) с партньора от „Arcellx-developed“; т. 6 — без тикър в САЩ; т. 10 — „MSD“ и „Merck“ — един партньор
+gi = next(e for e in ev["rows"] if e.get("ticker") == "GILD")
+assert gi["big"] and "Arcellx" in " ".join(gi["partners"]) and bt.event_line(gi).startswith("Одобрение · Gilead (GILD)"), bt.event_line(gi)
+no_us = {e["name"] for e in ev["rows"] if e["no_us"]}
+assert {"Zealand", "Camurus"} <= no_us and any(n.startswith("Hansa") for n in no_us), no_us
+assert not {"Zenddmya", "Issues", "Approval", "VENCLEXTA", "JW Pharmaceutical"} & no_us, no_us
+assert all(bt.event_line(e).endswith("без тикър в САЩ") or " · без тикър в САЩ" in bt.event_line(e) for e in ev["rows"] if e["no_us"])
+mr = [e for e in ev["rows"] if e.get("ticker") == "MRNA" and e["kind"] == "phase2"]
+assert mr and len([x for x in mr[0]["partners"] if x in ("MSD", "Merck")]) == 1, mr
+inc = next(e for e in ev["rows"] if e.get("ticker") == "INCY")
+assert inc["text"] == "Фаза 3 — смесен резултат", inc["text"]
+assert len({(e.get("ticker") or e["name"]) for e in ev["rows"] if e["kind"] in bt.RESULT_KINDS}) == sum(1 for e in ev["rows"] if e["kind"] in bt.RESULT_KINDS), "една история — един ред"
 assert ev["skipped"].get("само голям фармацевт", 0) >= 40 and ev["skipped"].get("индустрия извън темата", 0) >= 3
 an = next(e for e in ev["rows"] if e["ticker"] == "ANNX")
 assert bt.event_line(an).startswith("Фаза 3 — провал · ") and "−37% (22.12)" in bt.event_line(an), bt.event_line(an)
 assert sum(1 for e in ev["rows"] if e["dir"] == "провал") >= 3 and sum(1 for e in ev["rows"] if e["dir"] == "успех") >= 3, "провалите — наравно с успехите"
 assert ev["rows"][0]["kind"] in ("approval", "crl"), "редът по стълбата"
+kinds = [e["kind"] for e in ev["rows"]]
+assert kinds == sorted(kinds, key=bt.ORDER.index) and bt.ORDER.index("phase3") < bt.ORDER.index("filing") < bt.ORDER.index("deal") < bt.ORDER.index("offering"), "т. 3: FDA → резултати → заявления → сделки → емисии"
 print("  ✓ хванати: " + ", ".join(sorted(f"{t} {k}" for t, k in want)))
 
 print("── В3: „Предстои решение на FDA“ — само с дата в заглавието ──")

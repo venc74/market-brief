@@ -722,13 +722,15 @@ def biotech_ctx(brief: dict | None) -> dict | None:
     for e in r.get("events") or []:
         if str(e.get("headline") or "").lower() in seen:
             continue
-        mv, p = e.get("move") or {}, pm.get(e["ticker"]) or {}
+        mv, p = e.get("move") or {}, pm.get(e.get("ticker")) or {}
         lab = str(e.get("text") or "")
-        evs.append({**e, "label": lab[:1].upper() + lab[1:], "name": names.get(e["ticker"]) or _bt.nice_name(e.get("name")) or e["ticker"],
+        evs.append({**e, "label": lab[:1].upper() + lab[1:], "name": names.get(e.get("ticker")) or _bt.nice_name(e.get("name")) or e.get("ticker"),
                     "move_txt": f"{pct(mv['pct'])} ({dm(mv.get('date'))})" if isinstance(mv.get("pct"), (int, float)) else "",
                     "pm_txt": f"премаркет {pct(p['pct'])} ({dm(p.get('date'))})" if isinstance(p.get("pct"), (int, float)) else "",
-                    "partners_txt": ("с " + ", ".join(e["partners"][:2])) if e.get("partners") else "", "n_more": max(0, len(e.get("publishers") or []) - 1)})
-        tags.setdefault(e["ticker"], f"Тема „Биотехнологии“ — {e.get('text')} ({dm(e.get('published'))})")
+                    "partners_txt": ("с " + ", ".join(e["partners"][:2])) if e.get("partners") else "", "n_more": max(0, len(e.get("publishers") or []) - 1),
+                    "no_us_txt": "без тикър в САЩ" if not e.get("ticker") else ""})          # 28.12-б (т. 6): Zealand, Camurus — като при роботиката
+        if e.get("ticker"):
+            tags.setdefault(e["ticker"], f"Тема „Биотехнологии“ — {e.get('text')} ({dm(e.get('published'))})")
     places = {"CANSLIM": list(brief.get("action") or []) + list(brief.get("watchlist") or []), "Kullamägi": brief.get("qm_breakout") or [], "GLB": brief.get("glb_candidates") or [],
               "EP": (brief.get("qm_ep") or {}).get("rows") or []}
     where: dict = {}
@@ -749,7 +751,9 @@ def biotech_ctx(brief: dict | None) -> dict | None:
         notes.append("новините не се изтеглиха (" + "; ".join(f"{k}: {v}" for k, v in list(errs.items())[:4]) + ")")
     elif errs:
         notes.append(f"част от новините не се изтеглиха ({len(errs)} заявки: " + "; ".join(f"{k}: {v}" for k, v in list(errs.items())[:3]) + (" …" if len(errs) > 3 else "") + ")")
-    if "move" in r and (r["move"] is None or (r.get("move") or {}).get("n") == 0):
+    if (r.get("move") or {}).get("unchecked"):                                     # 28.12-б (т. 5): денят след дупка (gap-2312)
+        notes.append(f"движението на кошницата не е проверено — {r['move']['unchecked']}")
+    elif "move" in r and (r["move"] is None or (r.get("move") or {}).get("n") == 0):
         notes.append("движението на кошницата не се провери — няма цени")
     left = ((r.get("basket") or {}).get("profiles") or {}).get("left")
     if left:
@@ -758,8 +762,22 @@ def biotech_ctx(brief: dict | None) -> dict | None:
     asof = ", ".join(f"{f} {dm(d.get('as_of'))}" for f, d in funds.items() if d.get("as_of"))
     sk = r.get("skipped") or {}
     fda = [{**f, "when": f"{f['date'][8:10]}.{f['date'][5:7]}.{f['date'][:4]}"} for f in r.get("fda") or []]
+    if r.get("crl_note"):
+        notes.append(r["crl_note"])
     quiet = "Биотехнологии: нищо ново" if news.get("ok", True) else "Биотехнологии: новините не се изтеглиха; в скенерите и цените — нищо"
+    # 28.12-б (т. 9 / т. 3): главната — най-много BIOTECH_MAIN_ROWS реда: събитията първи (емисиите — най-много BIOTECH_MAIN_OFFERINGS), новините допълват; останалото — в одита
+    m_ev, n_off = [], 0
+    for e in evs:
+        if e.get("kind") == "offering":
+            n_off += 1
+            if n_off > config.BIOTECH_MAIN_OFFERINGS:
+                continue
+        if len(m_ev) < config.BIOTECH_MAIN_ROWS:
+            m_ev.append(e)
+    m_list = vis[:max(0, config.BIOTECH_MAIN_ROWS - len(m_ev))]
+    m_more = (len(evs) - len(m_ev)) + (r.get("events_more") or 0) + (len(vis) - len(m_list))
     return {"open": bool(evs or moves or new or hits or vis or fda), "events": evs, "events_more": r.get("events_more") or 0, "list": vis, "moves": moves, "new": new, "hits": hits,
+            "main_events": m_ev, "main_list": m_list, "main_more": m_more,
             "fda": fda, "notes": notes, "warn": bool(notes), "tags": tags, "line": quiet + (f" · ⚠ {'; '.join(notes)}" if notes else ""),
             "members": [{**m, "watched": m["ticker"] in watched} for m in members.values()], "excluded": r.get("excluded") or [],
             "basket": f"Кошница: {b.get('n', len(members))} дружества ({asof or 'съставът още не е изтеглен'}) + имената, които се повтарят в събитията; опреснена {dm(b.get('updated'))}",
@@ -769,6 +787,8 @@ def biotech_ctx(brief: dict | None) -> dict | None:
                       "Вън от темата: апаратура, лаборатории и услуги по договор, устройства, диагностика (по индустрията и описанието в Yahoo — освен при собствен кандидат в "
                       f"клиниката); големите фармацевти — само като купувач / партньор; под ${config.BIOTECH_MIN_PRICE_US:g}, под ${config.BIOTECH_MIN_CAP_USD / 1e6:.0f} млн и извънборсовите",
                       "Предстои решение на FDA — само с дата в заглавието (безплатен надежден календар няма); днес — " + ("виж по-горе" if fda else "няма"),
+                      "Решение на FDA за лекарство на голям фармацевт — събитие с името му (и партньора, ако заглавието го казва); дружество без тикър в САЩ — с белега, само от ≥ 2 издателя; "
+                      "движението до името — само от сесия, отворила след първото заглавие; отказите — и от openFDA (писмата излизат там с дни закъснение)",
                       "ИИ — по заглавието или описанието в Yahoo (artificial intelligence / machine learning / AI)",
                       f"Ново име: ≥ {config.BIOTECH_NAME_MIN} заглавия за {config.BIOTECH_NAME_DAYS} дни, ≥ {config.BIOTECH_NAME_PUBLISHERS} издателя, ≥ {config.BIOTECH_NAME_MIN_DAYS} различни дни",
                       "Групово движение: " + (move.get("rule") or f"≥ {config.BIOTECH_MOVE_DAY_MIN_NAMES} имена и ≥ {config.BIOTECH_MOVE_DAY_MIN_SHARE:.0%} от кошницата на ≥ {config.BIOTECH_MOVE_DAY_MIN_PCT:g}%")

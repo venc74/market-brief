@@ -36,12 +36,13 @@ now = dt.datetime(2026, 12, 23, 6, 30, tzinfo=dt.timezone.utc)
 since = dt.datetime(2026, 12, 22, 6, 30, tzinfo=dt.timezone.utc)
 with contextlib.redirect_stdout(io.StringIO()):
     out = bt.build("2026-12-23", since, B.get("names") or {}, now=now, collect_fn=lambda w: (rows, {}, days), fund_fn=fund, qs_fn=False, move_fn=moves, sec=sec,
-                   shown=shown + ["AstraZeneca axes bispecific cancer drug in research setback"])      # + едно заглавие „от Значими новини“ (СИНТЕТИЧНО)
+                   shown=shown + ["AstraZeneca axes bispecific cancer drug in research setback"], crl_fn=False)      # + едно заглавие „от Значими новини“ (СИНТЕТИЧНО); отказите от openFDA — в test_biotech_fixes_2812b
 print(f"  кошница {out['basket']['n']} ({', '.join(f'{f} {d.get(chr(97) + "s_of")}' for f, d in out['basket']['funds'].items())}) · вън {len(out['excluded'])} · "
       f"събития {len(out['events'])} · списък {len(out['news']['list'])} от {out['news']['list_pool']} · вън от събитията {out['skipped']}")
 for e in out["events"]:
     print("   ", bt.event_line(e)[:140])
-assert out["basket"]["n"] == 142 and out["basket"]["funds"]["ARKG"]["as_of"] == "2026-12-23" and out["basket"]["funds"]["XBI"]["as_of"] == "2026-12-22"
+assert [m["ticker"] for m in out["members"] if m["ticker"] == "XENE"] == ["XENE"], "28.12-б: и заглавията без номер на фаза се броят — XENE (фаза 3, 16.12) е ново име"
+assert out["basket"]["n"] == 143 and out["basket"]["funds"]["ARKG"]["as_of"] == "2026-12-23" and out["basket"]["funds"]["XBI"]["as_of"] == "2026-12-22"
 assert 4 <= len(out["events"]) <= config.BIOTECH_EVENTS_MAX and len(out["news"]["list"]) == config.BIOTECH_LIST_MAX
 ev_h = {h for e in out["events"] for h in e["all"]}
 lh = [n["headline"] for n in out["news"]["list"]]
@@ -49,7 +50,11 @@ assert not ev_h & set(lh), "заглавие на събитие и в спис�
 assert not set(shown) & (ev_h | set(lh)), "заглавие от „Значими новини“ / „Роботика“ — повторено"
 assert "AstraZeneca axes bispecific cancer drug in research setback" not in lh
 assert all(not re.search(bt._LIST_SKIP, h, re.I) for h in lh), "класация / мнение в списъка"
-assert all(e["move"] == {"pct": 4.4, "date": "2026-12-22"} for e in out["events"])
+# 28.12-б (т. 11): движението — само от сесия, отворила след първото заглавие (22.12 09:30 Ню Йорк = 14:30 UTC); по-късните — без число
+for e in out["events"]:
+    after = (e.get("first_published") or "9") <= "2026-12-22T14:30Z"
+    assert (e["move"] == {"pct": 4.4, "date": "2026-12-22"}) == after and e["move_before"] == (not after), (e["ticker"], e.get("first_published"), e["move"])
+assert any(e["move"] for e in out["events"]) and any(e["move_before"] for e in out["events"]), "и двата случая в реалния прозорец"
 saved = json.loads((config.DATA_DIR / bt.NEWS_NAME).read_text(encoding="utf-8"))
 assert saved["days"] and all("2026-12-09" <= d < "2026-12-23" for d in saved["days"]), ("броят по ден — само пълните дни, до 14 дни назад", sorted(saved["days"]))
 assert json.loads((config.DATA_DIR / bt.BASKET_NAME).read_text(encoding="utf-8"))["funds"]["XBI"]["fetched"] == "2026-12-23"
@@ -82,7 +87,16 @@ for page in (main, audit):
     assert i_news < i_rob < i_bio < i_cr, (i_news, i_rob, i_bio, i_cr)
     assert ">Биотех<" in page or "Биотех<span" in page, "белегът „Биотех“ на картата"
     blk = page[i_bio:i_cr]
-    assert blk.count('class="news-item"') == len(c["events"]) + len(c["list"]) and "Съставът на кошницата (142)" in blk and "Вън от темата по правилото (" in blk
+    if page is audit:
+        assert blk.count('class="news-item"') == len(c["events"]) + len(c["list"]) and "Съставът на кошницата (143)" in blk and "Вън от темата по правилото (" in blk
+        assert "какво измерва" in blk and "robotics-basket" in page
+    else:                                                                          # 28.12-б (т. 8 / 9 / 3): главната — до 8 реда, без състава и методиката; емисии — до 2
+        n_main = blk.count('class="news-item"')
+        assert n_main == len(c["main_events"]) + len(c["main_list"]) <= config.BIOTECH_MAIN_ROWS, n_main
+        assert c["main_events"] == c["events"][:len(c["main_events"])] or sum(1 for e in c["events"] if e["kind"] == "offering") > config.BIOTECH_MAIN_OFFERINGS
+        assert sum(1 for e in c["main_events"] if e["kind"] == "offering") <= config.BIOTECH_MAIN_OFFERINGS
+        assert "Съставът на кошницата" not in blk and "Вън от темата по правилото" not in blk and "какво измерва" not in blk and "robotics-basket" not in page
+        assert (f"още {c['main_more']} — в одита" in blk) == bool(c["main_more"])
     assert c["events"][0]["headline"].replace("’", "&#39;")[:25] in blk or c["events"][0]["headline"][:25] in blk
 with contextlib.redirect_stdout(io.StringIO()):
     em = render.render_email(br)

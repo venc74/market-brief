@@ -1277,7 +1277,7 @@ def run(recompute: dict | None = None) -> dict:
         from src import group_moves
         out = {t: {"pct": v["pct"], "date": v["date"]} for t, v in screener.LAST_DAY_CHG.items() if t in set(ts)}
         out.update({t: {"pct": v["pct"], "date": v["date"]} for t, v in group_moves.extra_closes([t for t in ts if t not in out]).items()})
-        return out
+        return {t: v for t, v in out.items() if not day_fill.unchecked(v.get("date"))}   # 28.12-б (т. 5): денят след дупка — без число (gap-2312)
 
     def _biotech():
         from src import biotech, robotics
@@ -1295,6 +1295,8 @@ def run(recompute: dict | None = None) -> dict:
         from src import biotech, group_moves
         chg = {t: v["pct"] for t, v in screener.LAST_DAY_CHG.items()}
         day = (screener.LAST_DAY_CHG.get("SPY") or {}).get("date")
+        if day_fill.unchecked(day):                                              # 28.12-б (т. 5): денят след дупка в средата — не е проверен (gap-2312)
+            return {"kind": "day", "day": day, "text": None, "unchecked": day_fill.unchecked(day), "n": None, "of": len(biotech_out.get("members") or [])}
         tk = [m["ticker"] for m in biotech_out["members"] if m.get("ticker")]
         extra = group_moves.extra_closes([t for t in tk if t not in chg])
         chg.update({t: v["pct"] for t, v in extra.items() if v.get("date") == day})

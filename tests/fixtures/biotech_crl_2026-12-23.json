@@ -1,0 +1,50 @@
+{
+ "meta": {
+  "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+  "terms": "https://open.fda.gov/terms/",
+  "license": "https://open.fda.gov/license/",
+  "last_updated": "2026-12-18",
+  "results": {
+   "skip": 0,
+   "limit": 100,
+   "total": 2
+  }
+ },
+ "results": [
+  {
+   "letter_date": "12/07/2026",
+   "approver_title": null,
+   "file_name": "CRL_NDA220045_20261207.pdf",
+   "letter_year": "2026",
+   "approval_status": "Unapproved",
+   "approver_name": "Center for Drug Evaluation and Research",
+   "approver_center": [],
+   "company_rep": "Janis A. Picurro",
+   "company_address": "50 Tice Boulevard, Suite 315\nWoodcliff Lake, NJ 07677",
+   "company_name": "Eagle Pharmaceuticals, Inc.",
+   "text": "¢ yy U.S. FOOD & DRUG\n\nADMINISTRATION\n\nNDA 220045\nCOMPLETE RESPONSE\n\nEagle Pharmaceuticals, Inc.\n\nAttention: Janis A. Picurro\n\nSenior Vice President, Regulatory Affairs\n50 Tice Boulevard, Suite 315\n\nWoodcliff Lake, NJ 07677\n\nDear Janis A. Picurro:\n\nPlease refer to your new drug application (NDA) dat … (съкратено в fixture-а)",
+   "application_number": [
+    "NDA 220045"
+   ],
+   "letter_type": "COMPLETE RESPONSE"
+  },
+  {
+   "letter_date": "12/14/2026",
+   "approver_title": null,
+   "file_name": "CRL_NDA221226_20261214.pdf",
+   "letter_year": "2026",
+   "approval_status": "Unapproved",
+   "approver_name": "Center for Drug Evaluation and Research",
+   "approver_center": [],
+   "company_rep": "William C. Motel, PhD",
+   "company_address": "99 High Street, 30th Floor\nBoston, MA 02110",
+   "company_name": "Praxis Precision Medicines",
+   "text": "¢ yy U.S. FOOD & DRUG\n\nADMINISTRATION\n\nNDA 221226\nCOMPLETE RESPONSE\n\nPraxis Precision Medicines\nAttention: William C. Motel, PhD\nSenior Director, Regulatory Affairs\n99 High Street, 30th Floor\nBoston, MA 02110\n\nDear Dr. Motel:\n\nPlease refer to your new drug application (NDA) dated and received Januar … (съкратено в fixture-а)",
+   "application_number": [
+    "NDA 221226"
+   ],
+   "letter_type": "COMPLETE RESPONSE"
+  }
+ ],
+ "_note": "РЕАЛНО: openFDA transparency/crl.json?search=letter_date:[20261201+TO+20261231]&limit=100, свалено на 23.12.2026 ~21:00 Берлин (meta.last_updated 2026-12-18): 2 писма — Eagle Pharmaceuticals (07.12, NDA 220045) и Praxis Precision Medicines (14.12, NDA 221226). Полето text е съкратено до 300 знака; другото — дословно. Писмата за Hansa / Camurus (21.12) ги още няма — openFDA ги публикува с дни закъснение."
+}

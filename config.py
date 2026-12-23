@@ -1137,6 +1137,8 @@ BIOTECH_BIG_PHARMA = {"AbbVie": "ABBV", "Amgen": "AMGN", "AstraZeneca": "AZN", "
                       "Haleon": "HLN", "Kenvue": "KVUE"}      # потребителско здраве (23.12: „Haleon Wins FDA Approval For Two New OTC Pain Relief Products“) — само партньор
 # В1: дружество с услуги по договор (лаборатория под наем, профилиране) — вън, освен със собствен кандидат в клиниката. Измерено 23.12 върху 172-те имена от фондовете:
 # хваща CAI (Caris — молекулярно профилиране) и CSBR (Champions Oncology — изследвания по договор), които Yahoo води като „Biotechnology“; ALMR, PACB — вече вън по индустрия.
+# 28.12-б (т. 12): решение на FDA за голям фармацевт — събитие с името му; без потребителското здраве (Haleon, Kenvue — само партньор)
+BIOTECH_BIG_FDA_SKIP = ("Haleon", "Kenvue")
 BIOTECH_SERVICE_RE = (r"\bcontract research\b|\bCROs?\b|\bCDMO\b|\bcontract development and manufacturing\b|\bresearch services\b|"
                       r"\bservices to (?:the )?(?:biopharma\w*|pharmaceutical)\b|\bpreclinical services\b|\bdiscovery services\b|\bprofiling services\b")
 # В2: име извън кошницата (от новините / картата на SEC) е в темата само с тези индустрии в Yahoo
@@ -1163,6 +1165,12 @@ BIOTECH_GOOGLE_PAUSE_SEC = float(os.getenv("BIOTECH_GOOGLE_PAUSE_SEC", 1.0))
 BIOTECH_GOOGLE_RETRY_SEC = (3, 10)                                        # паузите преди повторните опити при 429 / провал
 BIOTECH_LIST_MAX = int(os.getenv("BIOTECH_LIST_MAX", 10))                # В6: до 10 новини с превод, по една на ред
 BIOTECH_EVENTS_MAX = int(os.getenv("BIOTECH_EVENTS_MAX", 12))
+BIOTECH_MAIN_ROWS = int(os.getenv("BIOTECH_MAIN_ROWS", 8))               # 28.12-б (т. 9): на главната — най-много 8 реда (събитията първи, новините допълват); останалото — в одита
+BIOTECH_MAIN_OFFERINGS = int(os.getenv("BIOTECH_MAIN_OFFERINGS", 2))     # 28.12-б (т. 3): емисиите на главната — най-много 2
+# 28.12-б (т. 4): отказите на FDA (complete response letters) — официалният източник openFDA; писмата излизат там с дни закъснение (PRAX: писмо 14.12, в openFDA до 18.12)
+ENABLE_BIOTECH_CRL = int(os.getenv("ENABLE_BIOTECH_CRL", 1))
+BIOTECH_CRL_URL = "https://api.fda.gov/transparency/crl.json"
+BIOTECH_CRL_DAYS = int(os.getenv("BIOTECH_CRL_DAYS", 30))
 # В2: предклинични / фаза 1 — само при голямо движение или ≥ 3 издателя
 BIOTECH_EARLY_MOVE_PCT = float(os.getenv("BIOTECH_EARLY_MOVE_PCT", 20))
 BIOTECH_EARLY_PUBLISHERS = int(os.getenv("BIOTECH_EARLY_PUBLISHERS", 3))
