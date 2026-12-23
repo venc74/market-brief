@@ -306,7 +306,29 @@ def data_today(p: dict) -> dict:
         if names:
             warn.append(f"{', '.join(names)} — {'излязло' if len(names) == 1 else 'излезли'}, {tail}")
     warn += [f"{m} — {note}" for m, (k, note) in miss.items() if k == "gap"]
-    return {"rows": rows, "warn": warn}
+    return {"rows": rows, "warn": warn, "heads": miss_headlines(p, list(miss))}
+
+
+def miss_headlines(p: dict, events: list[str]) -> list[dict]:
+    """
+    23.12.2026 (пакет 23.12-б, т. 5): числото липсва → заглавието за събитието от карето (econ — дословно, след 08:30 Ню Йорк), ако го има: видът на заглавието
+    (preopen.econ_kind — по заглавието наново: записите отпреди 23.12 имат стария вид, 23.12 CNBC за PCE е „CPI“) = видът на събитието (econ_calendar.key_kind);
+    едно заглавие на вид, първото по време. → [{"title", "source", "time", "link", "events"}]; нищо → []. Измерено 23.12 върху 35-те записани карета: 5 дни с липсващо
+    число, заглавие за същия вид — само 23.12 (PCE); ако всяко излязло число липсваше — още 2 (CPI → CPI, PPI → PPI), 0 чужди съвпадения.
+    """
+    if not events or not p.get("econ"):
+        return []
+    from src import econ_calendar, preopen as _po
+    out: dict = {}
+    for ev in events:
+        k = econ_calendar.key_kind(ev)
+        h = next((x for x in p["econ"] if k and (_po.econ_kind(x.get("title") or "") or x.get("kind")) == k), None)
+        if h is None:
+            continue
+        o = out.setdefault(h.get("title"), {"title": h.get("title"), "source": h.get("source") or "", "time": h.get("time_berlin") or "", "link": h.get("link"), "events": []})
+        if ev not in o["events"]:                                                    # м/м и г/г на едно име — веднъж
+            o["events"].append(ev)
+    return list(out.values())
 
 
 def preopen_box(brief: dict) -> dict | None:
@@ -343,7 +365,7 @@ def box(p: dict, regime: dict | None = None, week: dict | None = None) -> dict:
         warn.append(p["recompute_note"])
     if not p.get("late") and (mk.get("error") or (mk and not (mk.get("weights") or {}).get("companies"))):
         warn.append("имената с тегло > 2% в S&P 500 не се провериха")
-    return {"time": p.get("time_berlin"), "events": events(p, regime), "data": d["rows"], "data_missing": em, "warn": warn + d["warn"], "gaps": gap_rows(p),
+    return {"time": p.get("time_berlin"), "events": events(p, regime), "data": d["rows"], "data_heads": d["heads"], "data_missing": em, "warn": warn + d["warn"], "gaps": gap_rows(p),
             "bounce": bounce_short(p.get("sector_bounce")), "ep_morning": {x.get("ticker"): x.get("text") for x in p.get("ep_morning") or [] if x.get("text")}}
 
 

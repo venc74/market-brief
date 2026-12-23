@@ -73,4 +73,22 @@ for t, k in [("US economy grew a solid 2.2% in the second quarter, government sa
              ("Fed’s preferred inflation gauge lands with a December rate increase already priced in", "PCE")]:
     assert preopen.econ_kind(t) == k, (t, preopen.econ_kind(t), k)
 
+# 6. (т. 5) Числото липсва → на главната и в имейла заглавието за събитието (реално: CNBC в 15:10 за базовия PCE; видът — по заглавието наново, записът е „CPI“)
+from src import main_page as _mp                                                         # noqa: E402
+P = {"econ_today": FX["econ_today"], "econ": FX["econ"]}
+hd = _mp.data_today(P)["heads"]
+assert hd == [{"title": "Core inflation accelerated to a three-year high, Fed’s preferred measure shows", "source": "CNBC", "time": "15:10",
+               "link": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html", "events": ["Core PCE Price Index"]}], hd
+assert _mp.data_today({"econ_today": res, "econ": FX["econ"]})["heads"] == []                         # с числата от FRED — PCE го има, заглавие няма; БВП — без заглавие
+assert _mp.data_today({"econ_today": FX["econ_today"]})["heads"] == []                                 # без заглавия — нищо
+two = {"econ_today": {"released": [{"event": "CPI", "actual": None}, {"event": "Core CPI", "actual": None}]},
+       "econ": [{"title": "U.S. consumer prices dip in November, but annual rate still 3.7%", "source": "AP", "time_berlin": "14:45", "kind": "CPI"}]}   # СИНТЕТИЧНО (заглавието — реално, 10.12)
+assert _mp.data_today(two)["heads"][0]["events"] == ["CPI", "Core CPI"]
+bx = _mp.box({**P, "ok": True})
+assert bx["data_heads"] == hd
+html = preopen.email_html({"date": "2026-12-23", "time_berlin": "15:05", "gaps": [], "watch": [], "levels": [], "held": [], "cards": [], "ep_morning": [], **P, "ok": True})
+assert "„Core inflation accelerated to a three-year high, Fed’s preferred measure shows“" in html and "за Core PCE Price Index" in html
+tpl = (ROOT / "templates" / "main" / "preopen.html.j2").read_text(encoding="utf-8")
+assert "mp.preopen.data_heads" in tpl and "{% if mp.preopen.data or mp.preopen.data_heads %}" in tpl
+
 print("test_econ_missing_2312: OK — грешка ≠ закъснение (реалното каре от 23.12 и числата от FRED), очакванията от ForexFactory, PCE / БВП в заглавията")

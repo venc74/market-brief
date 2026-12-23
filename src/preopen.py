@@ -1170,9 +1170,12 @@ def email_html(res: dict) -> str:
     parts += [f"<div style='margin:6px 0;padding:4px 8px;border-left:3px solid #ca8a04'><b>📊 {e(r['text'])}</b></div>" for r in res.get("watch_earnings") or []]
     if b.get("data_missing"):                                                       # 22.12.2026 (Е3): календарът не се изтегли — казва се
         parts += [head("Данни днес"), f"<div style='margin:4px 0;color:#92400e'>⚠ {e(b['data_missing'])}</div>"]
-    if b["data"]:
+    if b["data"] or b.get("data_heads"):
         parts.append(head("Данни днес"))
         parts += [row(f"<b>{e(d['name'])}</b> {e(d['text'])}" if d["out"] else f"{e(d['time'] or '—')} · {e(d['name'])}" + (f" ({e(d['text'])})" if d["text"] else "")) for d in b["data"]]
+        parts += [row("📰 " + (f"<a href='{e(h['link'])}'>„{e(h['title'])}“</a>" if h.get("link") else f"„{e(h['title'])}“")       # 23.12.2026 (т. 5): числото липсва — заглавието
+                      + f" <span style='color:#6b7280'>· {e(h['source'])}" + (f" · {e(h['time'])}" if h.get("time") else "") + f" · за {e(', '.join(h['events']))}</span>")
+                  for h in b.get("data_heads") or []]
     if b["gaps"] or b["ep_morning"]:
         parts.append(head("EP — гапове в премаркета"))
         parts += [f"<div style='margin:4px 0;color:#92400e'>{e(x)}</div>" for x in b["bounce"] if b["gaps"]]
