@@ -61,9 +61,36 @@ def from_calendar(rows: list[dict] | None, have: set) -> list[dict]:
 _NOT_YET = "източниците още нямат числото"
 
 
+def fred_late(misses: list[dict]) -> str | None:
+    """
+    23.12.2026 (пакет 28.12, Г2): кои липсващи числа са закъснение на FRED (серията още не е обновена) → „FRED още не е обновил серията за GDP (последно 25.11)“;
+    няма такива → None. По бележката от econ_actuals („FRED A191RL1Q225SBEA: последно обновена на 25.11 …“ / „FRED X: последното е за октомври 2026“). Чиста функция.
+    """
+    late, dates = _late(misses)
+    if not late:
+        return None
+    names = ", ".join(dict.fromkeys(late))
+    return f"FRED още не е обновил серията за {names}" + (f" (последно {', '.join(dict.fromkeys(dates))})" if dates else "")
+
+
+def _late(misses: list[dict] | None) -> tuple[list[str], list[str]]:
+    """([събитията, които FRED още не е обновил], [датите на последното обновяване])."""
+    import re
+    late, dates = [], []
+    for m in misses or []:
+        note = str(m.get("note") or "")
+        mm = re.search(r"FRED \S+: последно обновена на (\d\d\.\d\d)", note)
+        if mm or re.search(r"FRED \S+: последното е за ", note):
+            late.append(m["event"])
+            if mm:
+                dates.append(mm.group(1))
+    return late, dates
+
+
 def _why_missing(misses: list[dict], errors: list[str] | None) -> str:
-    """Причината, кратко: грешките на източниците + „FRED: не се изтегли“; без грешка — източниците още нямат числото."""
-    why = list(errors or [])
+    """Причината, кратко: грешките на източниците + „FRED: не се изтегли“; без грешка — източниците още нямат числото.
+    23.12.2026 (пакет 28.12, Г2): закъснението на FRED — първо (на 24.12 щеше да е „без число: GDP (Nasdaq: TimeoutError)“, а причината е FRED)."""
+    why = ([fred_late(misses)] if fred_late(misses) else []) + list(errors or [])
     if any("не се изтегли" in str(m.get("note") or "") and "FRED" in str(m.get("note") or "") for m in misses):
         why.append("FRED: не се изтегли")
     return "; ".join(dict.fromkeys(why)) or _NOT_YET
@@ -101,6 +128,8 @@ def build(day: str, preopen_doc: dict | None, calendar_rows: list[dict] | None =
         text = f"{head}: " + "; ".join(parts) + (f" — {', '.join(srcs)}" if srcs else "") + (f" · без число: {names} ({_why_missing(miss, errors)})" if miss else "")
     elif miss and _why_missing(miss, errors) == _NOT_YET:
         text = f"{head}: без число: {names} ({_NOT_YET})"
+    elif miss and set(m["event"] for m in miss) <= set(_late(miss)[0]):                 # 23.12.2026 (Г2): само закъснение на FRED — не „не се изтеглиха“
+        text = f"{head}: без число: {names} ({_why_missing(miss, errors)})"
     elif miss or (errors and not no_key):
         text = f"{head}: не се изтеглиха ({_why_missing(miss, errors)})" + (f" — по календара: {names}" if names else "")
     elif no_key:

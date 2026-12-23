@@ -66,6 +66,12 @@ assert "Durable Goods Orders −1.6% м/м (консенсус -0.7%; преди
 assert "Core PCE Price Index +0.2% м/м (консенсус 0.2%)" in y["text"] and "GDP Price Index 2.1% (консенсус 1.9%)" in y["text"]
 assert "още не е налично" not in y["text"] and y["missing"] == ["GDP"], (y["missing"], y["text"])
 print("   ", y["text"])
+# 23.12.2026 (пакет 28.12, Г2): причината за GDP — закъснението на FRED, първо (преди: „без число: GDP (Nasdaq: TimeoutError)“)
+assert y["text"].endswith("· без число: GDP (FRED още не е обновил серията за GDP (последно 25.11); Nasdaq: TimeoutError)"), y["text"]
+from src import econ_yesterday as _ey
+only = _ey.build("2026-12-23", None, None, missing=[{"event": "GDP", "note": by["GDP"]["note"]}], errors=["Nasdaq: ReadTimeout"], today="2026-12-24")
+assert only["text"] == "Данни вчера (23.12): без число: GDP (FRED още не е обновил серията за GDP (последно 25.11); Nasdaq: ReadTimeout)", only["text"]   # не „не се изтеглиха“
+assert _ey.fred_late([{"event": "X", "note": "BLS: не се провери"}]) is None
 
 print("── 4. СИНТЕТИЧНО: revised_from — мярката, точността, тримесечните ──")
 assert ea.revised_from("k_saar", "prev_month", [("2026-10-01", 632.0), ("2026-11-01", 562.0)], "701K") == "632K"
