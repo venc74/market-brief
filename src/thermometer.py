@@ -359,16 +359,24 @@ def vix_term_structure() -> dict:
         hist3m = _sessions.cut_today(yf.Ticker("^VIX3M").history(period="5d"))
         if hist9d.empty or hist_mid.empty or hist3m.empty:
             raise ValueError("insufficient VIX9D/VIX/VIX3M data")
-        if _is_stale(hist9d.index[-1]) or _is_stale(hist3m.index[-1]):
-            raise ValueError(f"stale data — VIX9D {hist9d.index[-1].date()} / "
-                             f"VIX3M {hist3m.index[-1].date()}")
-        vix9d = float(hist9d["Close"].iloc[-1])
-        vix_mid = float(hist_mid["Close"].iloc[-1])
-        vix3m = float(hist3m["Close"].iloc[-1])
+        # 23.12.2026 (пакет 23.12-б, т. 7): стойностите — от ЕДИН ден. До 23.12 всяка серия даваше последния си ред: след преизчисляването в 15:05 VIX беше
+        # от 21.12 (Yahoo без бар за 22.12, day_fill — „missing“), VIX9D и VIX3M — от 22.12 (попълнени), а датата на уреда — 21.12 (най-старата). Сега ratio-то —
+        # от последния общ ден на VIX9D и VIX3M (по дата — ^VIX е в часовата зона на Чикаго, другите — на Ню Йорк; редът без Close не е ден); VIX — същия
+        # ден или „VIX не е проверен за ДД.ММ“; as_of — денят на ratio-то.
+        by_day = lambda h: {i.date(): float(v) for i, v in h["Close"].items() if v == v}
+        d9, dm, d3 = by_day(hist9d), by_day(hist_mid), by_day(hist3m)
+        common = sorted(set(d9) & set(d3))
+        if not common:
+            raise ValueError("insufficient VIX9D/VIX3M data (няма общ ден)")
+        day = common[-1]
+        if _is_stale(day):
+            raise ValueError(f"stale data — VIX9D / VIX3M {day}")
+        vix9d, vix3m = d9[day], d3[day]
+        vix_mid = dm.get(day)
         # FIX 2026-09-23: `not vix9d` НЕ хваща NaN — NaN е truthy. Без тази
         # проверка ratio=NaN пада в else-клона → "backwardation — остър стрес",
         # фалшив червен, който влиза в броенето за режима (виж move_index).
-        if any(math.isnan(v) for v in (vix9d, vix_mid, vix3m)):
+        if any(math.isnan(v) for v in (vix9d, vix3m)):
             raise ValueError(f"NaN Close — VIX9D {vix9d} / VIX {vix_mid} / VIX3M {vix3m}")
         if not vix9d or not vix3m:
             raise ValueError("insufficient VIX9D/VIX3M data")
@@ -378,9 +386,9 @@ def vix_term_structure() -> dict:
 
         return {
             "name": "VIX Term Structure", "value": round(ratio, 3), "status": status,
-            "as_of": min(h.index[-1].date() for h in (hist9d, hist_mid, hist3m)).isoformat(),     # 17.12.2026 (А2): най-старата от трите
-            "label": f"VIX9D {vix9d:.1f} / VIX {vix_mid:.1f} / VIX3M {vix3m:.1f} "
-                     f"→ ratio {ratio_text(ratio)} ({note})",
+            "as_of": day.isoformat(),                                                      # 23.12.2026 (т. 7): денят на трите (до 23.12 — най-старата от трите)
+            "label": f"VIX9D {vix9d:.1f} / " + (f"VIX {vix_mid:.1f}" if vix_mid is not None else f"VIX не е проверен за {day.strftime('%d.%m')}")
+                     + f" / VIX3M {vix3m:.1f} → ratio {ratio_text(ratio)} ({note})",
         }
     except Exception as e:
         print(f"[thermo] VIX term structure failed: {e}")
