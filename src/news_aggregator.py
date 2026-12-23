@@ -54,7 +54,11 @@ _QUOTE_PAGE_RE = re.compile(r"\|\s*Stock Price(?:\s*&\s*Latest News|\s*,?\s*(?:Q
                             # „Kraken Robotics (CVE:PNG) Stock Price Down 2.9% - Here's Why“. По 3739 записани заглавия + 274 от пула на роботиката: 9 попадения, 0 фалшиви.
                             r"\bStock Grades\s*\||\(\s*[A-Z0-9.:-]{1,12}\s*\)\s+Competitors\s+20\d\d\b|^Top\s.{2,80}\sCompetitors\s+20\d\d\b|Stock Price,?\s+News,?\s+Quote|"
                             r"Stock (?:Price )?Forecast\s*(?:&|and)\s*Price Target|\bStock Price Today\s*\||\bShare Price\s*(?:&|and)\s*News\b|\bStock Chart\s*\||"
-                            r"\b(?:Stock|Shares?)(?:\s+Price)?\s+(?:Up|Down|Gaps?\s+(?:Up|Down)|Trading\s+(?:Up|Down)|Rises?|Falls?)\s+[\d.]+%\s*[-–]\s*(?:Here'?’?s Why|Time to Buy\??|What'?’?s Next\??)", re.I)
+                            r"\b(?:Stock|Shares?)(?:\s+Price)?\s+(?:Up|Down|Gaps?\s+(?:Up|Down)|Trading\s+(?:Up|Down)|Rises?|Falls?)\s+[\d.]+%\s*[-–]\s*(?:Here'?’?s Why|Time to Buy\??|What'?’?s Next\??)|"
+                            # 23.12.2026 (пакет 23.12, В5): страниците с данни на TradingView — „THK Co., Ltd. Market Cap – TSE:6481“, „Harmonic Drive Systems Inc. Market Cap – MUN:K3R“
+                            # (23.12, при наблюдаваните). По 4102 записани заглавия (170 файла в data/): 2 попадения, 0 фалшиви; в реалния пул на роботиката 21–22.12
+                            # (tests/fixtures) — още 3 такива страници, 0 фалшиви.
+                            r"\b(?:Market Cap(?:italization)?|Revenue|Earnings|Dividends?|Net Income|EBITDA|P/E Ratio|Financials|Balance Sheet|Cash Flow)\s*[–—-]\s*[A-Z]{2,8}:[A-Z0-9.]{1,12}\s*$", re.I)
 LAST_QUOTE_PAGES: list[dict] = []
 
 

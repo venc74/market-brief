@@ -40,7 +40,9 @@ junk = sorted({r["title"] for r in rows if na.is_junk(r["title"], r.get("source"
 print("  вън:", junk)
 assert junk == sorted(["Agility Robotics Inc. Wt Stock Grades | AGLTW", "Agility Robotics, Inc. (AGLT) Stock Price, News, Quote & History",
                        "Agility Robotics, Inc. (AGLT) stock price, news, quote and history", "FF EAI Robotics Ecosystem Inc. (FFR) stock price, news, quote and history",
-                       "Kraken Robotics (CVE:PNG) Stock Price Down 2.9% - Here's Why", "Top XTEND AI Robotics (XTND) Competitors 2026"]), junk
+                       "Kraken Robotics (CVE:PNG) Stock Price Down 2.9% - Here's Why", "Top XTEND AI Robotics (XTND) Competitors 2026",
+                       # 23.12.2026 (пакет 23.12, В5): страниците с данни на TradingView („… Market Cap – БОРСА:ТИКЪР“) — 3 в същия реален пул
+                       "Humanoid Global Holdings Corp. Market Cap – HAN:0XM1", "Hyulim ROBOT Co., Ltd. Market Cap – KRX:090710", "Kraken Robotics Inc Market Cap – TSXV:PNG"]), junk
 for t in ("What’s Behind Agility Robotics’ (AGLT) Eye-Popping 57% Rally in Just 3 Days?", "Is a Short Squeeze Brewing in Agility Robotics Stock?",
           "DCVC funds sell $5.03 million in Agility Robotics stock By Investing.com", "Agility Robotics Stock Hits New High as Morgan Stanley Puts Humanoids in Focus: What's Going On?"):
     assert t in {r["title"] for r in rows} and not na.is_junk(t, "Yahoo Finance"), t
