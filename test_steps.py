@@ -50,7 +50,7 @@ print("── 2. main.run: местата 'само лог' са в обвивк
 src = (ROOT / "src" / "main.py").read_text(encoding="utf-8")
 run = next(n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.FunctionDef) and n.name == "run")
 names = [ast.literal_eval(c.args[0]) for c in ast.walk(run) if isinstance(c, ast.Call) and ast.unparse(c.func) == "steps.step"]
-STEP1 = {"model", "bar_freshness", "distribution_cap", "news", "earnings_warnings", "earnings_warnings_qm", "book_buystop", "book_qm",
+STEP1 = {"model", "bar_freshness", "bar_gaps", "distribution_cap", "news", "earnings_warnings", "earnings_warnings_qm", "book_buystop", "book_qm",
          "book_glb_wish", "book_glb_wish_high", "qm_positions", "watch", "splits_report", "sector_board"}
 STEP2 = {"qm_universe", "qm_scan", "qm_ep", "ins_positions", "health"}            # стъпка 2: локалният статус (qm_diag, qm_ep_out, ins_pos_status, health) — собственият банер остава
 STEP3 = {"thermometer", "distribution_days", "sector_rotation", "screener", "glb", "spinoff"}       # 17.11.2026 (т. 2а): без narratives / narratives_merge    # стъпка 3: модулният статус (LAST_STATUS / LAST_DIAG)

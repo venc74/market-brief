@@ -527,8 +527,16 @@ def run(recompute: dict | None = None) -> dict:
     # от нея (src/day_fill.py — обвивка около yfinance TickerBase.history само в застоял ден; в обикновен ден — нищо)
     _bf_m = dict(bar_freshness.LAST_DIAG) if config.ENABLE_BAR_FRESHNESS else {}
     day_fill.reset()
-    if _bf_m.get("expected") and (_bf_m.get("second") or _bf_m.get("ok") is False):
-        day_fill.install(_bf_m["expected"], bool(_bf_m.get("second")))
+    # 23.12.2026 вечерта (gap-2312): и дупките В СРЕДАТА (Yahoo: 21.12 → 23.12 без 22.12; probe гледа само последния бар) — последните BAR_GAP_SESSIONS сесии, всяка
+    # липсваща — с отделна заявка за деня; ненамерена → редът се маха, а денят и следващата сесия са „не е проверен“ (distribution days, дневното движение) + банер
+    bar_gaps = steps.step("bar_gaps", lambda: bar_freshness.gap_check(dt.date.fromisoformat(today)), fallback={},
+                          enabled=bool(config.ENABLE_BAR_FRESHNESS and config.BAR_GAP_CHECK), label="Проверката за липсващи сесии в историята",
+                          consequence="липсваща сесия в средата на историята не е проверена — промяната за деня след нея може да обхваща две сесии") or {}
+    _gap_map = {g["day"]: bool(g.get("fill")) for g in bar_gaps.get("gaps") or [] if g.get("day")}
+    _stale = bool(_bf_m.get("expected") and (_bf_m.get("second") or _bf_m.get("ok") is False))
+    if _stale or _gap_map:
+        day_fill.install(_bf_m["expected"] if _stale else None, bool(_bf_m.get("second")), gaps=_gap_map)
+    day_fill.set_unchecked(bar_gaps.get("gaps"), _bf_m.get("expected"))
     # 17.12.2026 (пакет 17.12, А6): сесиите, които предишният бриф нямаше (застоял бар) — distribution days, макрото и книгите по Уиш ги описват / наваксват
     missed_sessions = bar_freshness.missed_sessions(data_rhythm.previous_brief(today) or {}, today, _bf_m.get("data_from") if _bf_m.get("ok") is False else None)
     entry_timing.MISSED_SESSIONS = list(missed_sessions)
@@ -1194,6 +1202,8 @@ def run(recompute: dict | None = None) -> dict:
                                        news_status=dict(news_aggregator.LAST_STATUS) if config.ENABLE_NEWS else None,
                                        fred_key_missing=not config.FRED_API_KEY, universe_sources=dict(screener.LAST_UNIVERSE_SOURCES),   # 30.10.2026: Nasdaq-100 липсваше тихо от 10.07
                                        breadth=next((i for i in thermo.get("indicators") or [] if str(i.get("name", "")).startswith("Market Breadth")), None))   # 20.10.2026: частичен провал
+    if (_gt := bar_freshness.gap_text(bar_gaps)):                                # 23.12.2026 вечерта (gap-2312): дупка в средата, която отделната заявка не попълни
+        data_warns.append({"source": "bar_gaps", "level": "warn", "message": _gt})
     data_warns += steps.warnings({w.get("source") for w in data_warns})          # 20.10.2026 (етап 3б): провалена стъпка без собствен банер → един ред
     print(steps.log_line())
     # 20.11.2026 (пакет 20.11, т. 2): „Нови днес“ — първа поява или промяна на статуса спрямо записаните брифове (src/novelty.py); картите получават card["novelty"]

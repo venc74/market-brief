@@ -110,6 +110,92 @@ def probe_both(today, fetch=None, fetch2=None) -> dict:
     return {**p, "second_tried": {"basket_fresh": s.get("basket_fresh"), "spy_last": s.get("spy_last")}}
 
 
+def _download_gap(tickers):
+    import yfinance as yf
+    return yf.download(list(tickers), period=config.BAR_GAP_PERIOD, progress=False, auto_adjust=config.SCREENER_AUTO_ADJUST, group_by="ticker", threads=True)
+
+
+def gap_check(today, fetch=None, fetch2=None, n: int | None = None) -> dict:
+    """
+    23.12.2026 вечерта (gap-2312): липсващите сесии В СРЕДАТА — последните n (config.BAR_GAP_SESSIONS) сесии на NYSE преди очакваната (празниците не са сесии; самата
+    очаквана — wait_for_fresh). Ден без Close за SPY или за повече от (1 − BAR_FRESHNESS_MIN_SHARE) от кошницата = дупка; за всяка — отделна заявка само за деня
+    (fetch2(тикъри, ден, следващ ден)), намерен (SPY + дела) → "fill". fetch(тикъри) — във формата на yf.download (period); тестовете подменят и двете.
+    → {"checked", "from", "to", "gaps": [{"day", "spy", "have", "n", "fill", "second_have" | "second_error"}]}; провал на първата заявка → {"error"} (без дупки).
+    Реално (23.12, 20:46 Берлин): period=3mo — 21.12 → 23.12 (22.12 липсва за SPY, QQQ, AAPL); start=22.12 / end=23.12 — празно.
+    """
+    from src.screener import _frame_for
+    exp = expected_session(today)
+    n = n or config.BAR_GAP_SESSIONS
+    days, d = [], dt.date.fromisoformat(exp)
+    for _ in range(n):
+        d = _sessions.prev_session(d)
+        days.append(d.isoformat())
+    days.sort()
+    basket = list(dict.fromkeys(("SPY",) + tuple(config.BAR_FRESHNESS_PROBE)))
+
+    def have_dates(data, day=None):
+        out = {}
+        for t in basket:
+            try:
+                c = _frame_for(data, t, len(basket))["Close"].dropna()
+                out[t] = {x.date().isoformat() for x in c.index}
+            except Exception:
+                out[t] = set()
+        return out
+    try:
+        have = have_dates((fetch or _download_gap)(basket))
+    except Exception as e:
+        print(f"[bars] проверката за дупки в историята — пропусната: {type(e).__name__}: {e}")
+        return {"checked": 0, "error": f"{type(e).__name__}: {e}", "gaps": []}
+    first = min((min(v) for v in have.values() if v), default=None)
+    gaps = []
+    for day in days:
+        if not first or day < first:
+            continue
+        k = sum(1 for t in basket if day in have[t])
+        spy = day in have.get("SPY", set())
+        if spy and k >= config.BAR_FRESHNESS_MIN_SHARE * len(basket):
+            continue
+        g = {"day": day, "spy": spy, "have": k, "n": len(basket), "fill": False}
+        if fetch2 is None and fetch is not None:
+            gaps.append(g)                                                       # тест само с първата заявка — без втора
+            continue
+        nxt = (dt.date.fromisoformat(day) + dt.timedelta(days=1)).isoformat()
+        try:
+            if fetch2 is None:
+                import yfinance as yf
+                fetch2 = lambda ts, a, b: yf.download(list(ts), start=a, end=b, progress=False, auto_adjust=config.SCREENER_AUTO_ADJUST, group_by="ticker", threads=True)
+            h2 = have_dates(fetch2(basket, day, nxt))
+            k2 = sum(1 for t in basket if day in h2[t])
+            g.update(second_have=k2, fill=bool(day in h2.get("SPY", set()) and k2 >= config.BAR_FRESHNESS_MIN_SHARE * len(basket)))
+        except Exception as e:
+            g["second_error"] = f"{type(e).__name__}: {e}"
+        gaps.append(g)
+        print(f"[bars] дупка в историята: {_dm(day)} — SPY {'има' if spy else 'няма'} бар, кошницата {k}/{len(basket)}; отделната заявка за деня: "
+              + (f"{g.get('second_have')}/{len(basket)} — {'попълва се' if g['fill'] else 'не стига — денят и следващият: „не е проверен“'}" if "second_have" in g else g.get("second_error", "—")))
+    out = {"checked": len(days), "from": days[0], "to": days[-1], "gaps": gaps}
+    LAST_DIAG["gaps"] = out
+    return out
+
+
+def gap_text(gaps: dict | None) -> str | None:
+    """gap-2312: банерът за дупка в средата, която отделната заявка НЕ попълни — „Yahoo няма дневния бар за 22.12 (…) — distribution days за 22.12 и 23.12 и дневното
+    движение за 23.12 не са проверени.“; всички попълнени / няма дупки → None. Чиста функция."""
+    from src import sessions as _ss
+    bad = [g for g in (gaps or {}).get("gaps") or [] if not g.get("fill")]
+    if not bad:
+        return None
+    parts = []
+    for g in bad:
+        nx = _ss.next_session(dt.date.fromisoformat(g["day"])).isoformat()
+        why = ("отделната заявка за деня — празна" if "second_have" in g and not g.get("second_have") else
+               f"отделната заявка за деня — {g['second_have']} от {g['n']}" if "second_have" in g else
+               f"отделната заявка за деня не мина ({g['second_error']})" if g.get("second_error") else "отделната заявка — не е пускана")
+        parts.append(f"{_dm(g['day'])} (SPY {'с бар' if g.get('spy') else 'без бар'}, кошницата {g['have']} от {g['n']}; {why}) — distribution days за {_dm(g['day'])} и "
+                     f"{_dm(nx)} и дневното движение за {_dm(nx)} не са проверени")
+    return "Yahoo няма дневния бар за " + "; ".join(parts) + ". Средните и скрийнърът са по наличните сесии (с една по-малко)."
+
+
 def wait_for_fresh(today, fetch=None, sleep=time.sleep, clock=time.monotonic, fetch2=None) -> dict:
     """
     Пресни ли са дневните барове за последната сесия; ако не — нов опит на BAR_FRESHNESS_RETRY_SEC до BAR_FRESHNESS_MAX_WAIT_SEC. Връща (и пише в LAST_DIAG)

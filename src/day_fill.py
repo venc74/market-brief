@@ -16,6 +16,12 @@ yfinance TickerBase.history (през него минават и yf.download, и
   apply(df, sym, day, fill_row) — чиста функция върху един дневен DataFrame;
   install(day, fill) / reset() / active();
   summary() — {"day", "fill", "filled": [...], "missing": [...], "dropped": [...]} за brief["bar_freshness"]["day_fill"] и одита.
+
+23.12.2026 вечерта (gap-2312): дупка В СРЕДАТА. Реално (23.12, 20:46 Берлин): заявката с period= връща 17, 18, 21, 23.12 — 22.12 го НЯМА; start=19.12 — 22.12 без Close;
+отделната заявка само за 22.12 (start / end) — празна („possibly delisted“), а 60-мин. и 5-мин. бари за 22.12 има. probe гледа само последния бар → „ok“, скрийнърът
+маха реда с dropna() и промяната за 23.12 обхваща две сесии. bar_freshness.gap_check намира липсващите сесии в последните BAR_GAP_SESSIONS (без празниците)
+и пита за всяка отделна заявка за деня; install(..., gaps={ден: намерен ли е}) попълва и тях (липсващ ред в средата — вмъкнат), а ненамереният ден — махнат.
+UNCHECKED {дата: причина} — денят без бар и следващата сесия: distribution days и дневното движение за тях са „не е проверен“ (main го задава).
 """
 from __future__ import annotations
 
@@ -26,6 +32,8 @@ import threading
 ACTIVE: dict = {}
 CACHE: dict = {}
 STATS: dict = {"filled": set(), "dropped": set()}
+GSTATS: dict = {}                       # gap-2312: {ден в средата: {"filled": set(), "dropped": set()}}
+UNCHECKED: dict = {}                    # gap-2312: {дата: причина} — сесиите, за които дневната промяна не е проверена (денят без бар и следващата)
 _LOCK = threading.Lock()
 _ORIG = None
 PRICE_COLS = ("Open", "High", "Low", "Close", "Adj Close", "Volume")
@@ -80,13 +88,14 @@ def apply(df, sym: str, day: str, fill_row=None, covers: bool = True):
                         out.iloc[i, out.columns.get_loc(c)] = row[c]
                 out.attrs.update(df.attrs)
                 return priced(out), "filled"
-            if covers and days and days[-1] < day:
+            if covers and days and (days[-1] < day or days[0] < day):              # gap-2312: и липсващ ред в средата (days[0] < day < days[-1])
                 ts = pd.Timestamp(day)
                 ts = ts.tz_localize(idx.tz) if idx.tz is not None else ts
                 new = {c: (row.get(c) if c in PRICE_COLS else (0.0 if c in ("Dividends", "Stock Splits", "Capital Gains") else float("nan"))) for c in out.columns}
                 out.loc[ts] = [new[c] for c in out.columns]
+                out = out.sort_index()
                 out.attrs.update(df.attrs)
-                return out, "filled"
+                return priced(out), "filled"
             return priced(df), None
         before = len(df)
         out = priced(df)
@@ -97,7 +106,31 @@ def apply(df, sym: str, day: str, fill_row=None, covers: bool = True):
 
 
 def active() -> bool:
-    return bool(ACTIVE.get("day"))
+    return bool(ACTIVE.get("day") or ACTIVE.get("gaps"))
+
+
+def unchecked(day) -> str | None:
+    """gap-2312: причината, ако дневната промяна за `day` (ISO или дата) не е проверена — денят без бар или следващата сесия; иначе None."""
+    try:
+        return UNCHECKED.get(str(day)[:10])
+    except Exception:
+        return None
+
+
+def set_unchecked(gaps: list | None, expected: str | None = None) -> dict:
+    """gap-2312: от bar_freshness.gap_check()["gaps"] — ненамереният ден и следващата сесия (до очакваната) → UNCHECKED. → UNCHECKED."""
+    from src import sessions as _ss
+    UNCHECKED.clear()
+    for g in gaps or []:
+        if g.get("fill"):
+            continue
+        d = g["day"]
+        why = f"Yahoo няма дневния бар за {d[8:10]}.{d[5:7]}"
+        UNCHECKED[d] = why
+        nx = _ss.next_session(dt.date.fromisoformat(d)).isoformat()
+        if not expected or nx <= expected:
+            UNCHECKED.setdefault(nx, f"{why} — промяната за {nx[8:10]}.{nx[5:7]} би обхванала две сесии")
+    return dict(UNCHECKED)
 
 
 def _covers(args, kwargs, day: str) -> bool:
@@ -115,22 +148,30 @@ def _interval(args, kwargs) -> str:
     return str(kwargs.get("interval", args[1] if len(args) > 1 else "1d"))
 
 
-def install(day: str, fill: bool) -> None:
-    """Обвивката около TickerBase.history за застоял ден. fill — втората заявка е намерила деня (попълване по тикър); иначе — само махане на редовете без цена."""
+def install(day: str | None, fill: bool, gaps: dict | None = None) -> None:
+    """
+    Обвивката около TickerBase.history за застоял ден. fill — втората заявка е намерила деня (попълване по тикър); иначе — само махане на редовете без цена.
+    gap-2312: gaps — {ден в средата: намерен ли е от отделната заявка} (bar_freshness.gap_check); същото правило за всеки от тях. day None — само дупките.
+    """
     global _ORIG
     reset()
+    gaps = {g: bool(f) for g, f in (gaps or {}).items() if g and g != day}
+    if not day and not gaps:
+        return
     try:
         from yfinance.base import TickerBase
     except Exception as e:
         print(f"[day_fill] обвивката не се сложи: {type(e).__name__}: {e}")
         return
-    ACTIVE.update(day=day, fill=bool(fill))
+    ACTIVE.update(day=day, fill=bool(fill), gaps=gaps)
+    for g in gaps:
+        GSTATS[g] = {"filled": set(), "dropped": set()}
     _ORIG = TickerBase.history
     orig = _ORIG
-    nxt = (dt.date.fromisoformat(day) + dt.timedelta(days=1)).isoformat()
 
-    def one(tkr, adj):
-        key = (tkr.ticker, bool(adj))
+    def one(tkr, adj, day):
+        key = (tkr.ticker, bool(adj)) if day == ACTIVE.get("day") else (tkr.ticker, bool(adj), day)
+        nxt = (dt.date.fromisoformat(day) + dt.timedelta(days=1)).isoformat()
         with _LOCK:
             if key in CACHE:
                 return CACHE[key]
@@ -147,17 +188,27 @@ def install(day: str, fill: bool) -> None:
 
     def history(self, *args, **kwargs):
         df = orig(self, *args, **kwargs)
-        if not ACTIVE.get("day") or _interval(args, kwargs) != "1d":
+        if not active() or _interval(args, kwargs) != "1d":
             return df
         adj = kwargs.get("auto_adjust", args[6] if len(args) > 6 else True)
-        out, what = apply(df, self.ticker, day, (lambda s: one(self, adj)) if ACTIVE.get("fill") else None, covers=_covers(args, kwargs, day))
-        if what:
-            with _LOCK:
-                STATS[what].add(self.ticker)
+        out = df
+        for g, gf in sorted((ACTIVE.get("gaps") or {}).items()):                 # gap-2312: дупките в средата — първо, по реда на датите
+            out, what = apply(out, self.ticker, g, (lambda s, g=g: one(self, adj, g)) if gf else None, covers=_covers(args, kwargs, g))
+            if what:
+                with _LOCK:
+                    GSTATS[g][what].add(self.ticker)
+        if ACTIVE.get("day"):
+            out, what = apply(out, self.ticker, day, (lambda s: one(self, adj, day)) if ACTIVE.get("fill") else None, covers=_covers(args, kwargs, day))
+            if what:
+                with _LOCK:
+                    STATS[what].add(self.ticker)
         return out
 
     TickerBase.history = history
-    print(f"[day_fill] застоял ден: редовете без цена за {day} — {'попълват се от отделна заявка за деня' if fill else 'се махат (денят е липсващ)'}")
+    if day:
+        print(f"[day_fill] застоял ден: редовете без цена за {day} — {'попълват се от отделна заявка за деня' if fill else 'се махат (денят е липсващ)'}")
+    for g, gf in sorted(gaps.items()):
+        print(f"[day_fill] дупка в историята: {g} — {'попълва се от отделна заявка за деня' if gf else 'отделната заявка е празна — редът се маха, денят и следващият: „не е проверен“'}")
 
 
 def reset() -> None:
@@ -172,13 +223,21 @@ def reset() -> None:
     _ORIG = None
     ACTIVE.clear()
     CACHE.clear()
+    GSTATS.clear()
+    UNCHECKED.clear()
     for v in STATS.values():
         v.clear()
 
 
 def summary() -> dict:
     """За brief["bar_freshness"]["day_fill"]: денят, режимът и тикърите (попълнени / без цена и във втората заявка / махнат ред)."""
-    if not ACTIVE.get("day"):
+    if not active():
         return {}
-    missing = sorted({k[0] for k, v in CACHE.items() if v is None})                       # втората заявка за тикъра — без цена (23.12: MO, TTWO)
-    return {"day": ACTIVE["day"], "fill": ACTIVE.get("fill", False), "filled": sorted(STATS["filled"]), "missing": missing, "dropped": sorted(STATS["dropped"])}
+    missing = sorted({k[0] for k, v in CACHE.items() if v is None and len(k) == 2})        # втората заявка за тикъра — без цена (23.12: MO, TTWO)
+    out = {"day": ACTIVE.get("day"), "fill": ACTIVE.get("fill", False), "filled": sorted(STATS["filled"]), "missing": missing, "dropped": sorted(STATS["dropped"])}
+    if ACTIVE.get("gaps"):                                                                # gap-2312: дупките в средата
+        out["gaps"] = [{"day": g, "fill": gf, "filled": len(GSTATS[g]["filled"]), "dropped": len(GSTATS[g]["dropped"]),
+                        "missing": sorted({k[0] for k, v in CACHE.items() if v is None and len(k) == 3 and k[2] == g})[:30]} for g, gf in sorted(ACTIVE["gaps"].items())]
+    if UNCHECKED:
+        out["unchecked"] = dict(sorted(UNCHECKED.items()))
+    return out
