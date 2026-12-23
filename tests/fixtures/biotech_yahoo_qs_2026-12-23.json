@@ -1,0 +1,149 @@
+{
+"_note": "РЕАЛНО: Yahoo quoteSummary (modules assetProfile,price) през overnight.fetch_quote_summary, свалено 23.12.2026 вечерта (Берлин). Извадка по вида: кандидат в клиниката по описанието (SDGR, CMPS), услуги по договор (CSBR, CAI), диагностика (GRAL), голям фармацевт (ABBV). Запазени само полетата, които biotech.profile_from чете (assetProfile: industry, sector, longBusinessSummary, country; price: marketCap, regularMarketPrice, currency, exchangeName, longName, shortName, symbol) — без companyOfficers.",
+"responses": {
+"SDGR": {
+"assetProfile": {
+"country": "United States",
+"industry": "Health Information Services",
+"sector": "Healthcare",
+"longBusinessSummary": "Schrödinger, Inc., together with its subsidiaries, develops physics-based computational platform that enables discovery of novel molecules for drug development and materials applications in the United States, the Asia-Pacific, Europe, Middle East, Africa, and internationally. The company operates in two segments, Software and Drug Discovery. The Software segment sells its software to transform molecular discovery for life sciences and materials science industries. The Drug Discovery segment focuses on building a portfolio of preclinical and clinical programs, internally and through collaborations. The company also provides a digital platform that unifies data, automates analysis, and integrates AI into scientists daily workflows helping life sciences organizations develop medicines. It has a research collaboration and license agreement with Novartis Pharma AG to advance multiple development candidates. Schrödinger, Inc. was incorporated in 1990 and is based in New York, New York."
+},
+"price": {
+"regularMarketPrice": {
+"raw": 24.18,
+"fmt": "24.18"
+},
+"exchangeName": "NasdaqGS",
+"symbol": "SDGR",
+"shortName": "Schrodinger, Inc.",
+"longName": "Schrödinger, Inc.",
+"currency": "USD",
+"marketCap": {
+"raw": 1815380992,
+"fmt": "1.82B",
+"longFmt": "1,815,380,992.00"
+}
+}
+},
+"CSBR": {
+"assetProfile": {
+"country": "United States",
+"industry": "Biotechnology",
+"sector": "Healthcare",
+"longBusinessSummary": "Champions Oncology, Inc., a technology-enabled research company, provides technology solutions for drug discovery and development in the United States. The company provides personalized cancer care based upon the implantation of human tumors in immune-deficient mice through TumorGraft Technology Platform. It also offers translational oncology solutions that utilizes its technology platform to provide research services that assist in the drug development process of pharmaceutical and biotechnology companies. In addition, the company offers Lumin Bioinformatics, an oncology data-driven software program which contains comprehensive information derived from research services and clinical studies. It markets its products through internet and sales force to pharmaceutical and biotechnology companies. The company was formerly known as Champions Biotechnology, Inc. and changed its name to Champions Oncology, Inc. in April 2011. Champions Oncology, Inc. was incorporated in 1985 and is headquartered in Hackensack, New Jersey."
+},
+"price": {
+"regularMarketPrice": {
+"raw": 9.85,
+"fmt": "9.85"
+},
+"exchangeName": "NasdaqCM",
+"symbol": "CSBR",
+"shortName": "Champions Oncology, Inc.",
+"longName": "Champions Oncology, Inc.",
+"currency": "USD",
+"marketCap": {
+"raw": 140535280,
+"fmt": "140.54M",
+"longFmt": "140,535,280.00"
+}
+}
+},
+"GRAL": {
+"assetProfile": {
+"country": "United States",
+"industry": "Diagnostics & Research",
+"sector": "Healthcare",
+"longBusinessSummary": "GRAIL, Inc., a commercial-stage healthcare company, provides multi-cancer early detection testing and services in the United States and internationally. It offers Galleri, a cancer screening test for asymptomatic individuals over 50 years of age; and a diagnostic aid for cancer tests to accelerate diagnostic resolution for patients with clinical suspicion of cancer. The company also provides development services, including support for ongoing clinical studies, pilot testing, research, and therapy development. In addition, its precision oncology portfolio consists of n RUO-targeted methylation-based platform that enables applications for disease prognostication, risk stratification, minimal residual disease detection, and recurrence and relapse monitoring. The company was incorporated in 2015 and is headquartered in Sunnyvale, California."
+},
+"price": {
+"regularMarketPrice": {
+"raw": 88.22,
+"fmt": "88.22"
+},
+"exchangeName": "NasdaqGS",
+"symbol": "GRAL",
+"shortName": "GRAIL, Inc.",
+"longName": "GRAIL, Inc.",
+"currency": "USD",
+"marketCap": {
+"raw": 4209000192,
+"fmt": "4.21B",
+"longFmt": "4,209,000,192.00"
+}
+}
+},
+"CMPS": {
+"assetProfile": {
+"country": "United Kingdom",
+"industry": "Medical Care Facilities",
+"sector": "Healthcare",
+"longBusinessSummary": "COMPASS Pathways plc operates as a biotechnology company that focuses on mental health in the United Kingdom and the United States. The company develops COMP360, a psilocybin therapy, which is in Phase III clinical trial for the treatment of treatment-resistant depression; and is in Phase II clinical trial for treating post-traumatic stress disorder and anorexia nervosa. The company was formerly known as COMPASS Rx Limited and changed its name to COMPASS Pathways plc in August 2020. The company was incorporated in 2020 and is headquartered in London, the United Kingdom."
+},
+"price": {
+"regularMarketPrice": {
+"raw": 11.33,
+"fmt": "11.33"
+},
+"exchangeName": "NasdaqGS",
+"symbol": "CMPS",
+"shortName": "COMPASS Pathways Plc - American",
+"longName": "COMPASS Pathways plc",
+"currency": "USD",
+"marketCap": {
+"raw": 1605578240,
+"fmt": "1.61B",
+"longFmt": "1,605,578,240.00"
+}
+}
+},
+"ABBV": {
+"assetProfile": {
+"country": "United States",
+"industry": "Drug Manufacturers - General",
+"sector": "Healthcare",
+"longBusinessSummary": "AbbVie Inc., a research-based biopharmaceutical company, engages in the research and development, manufacturing, commercializing, and sale of medicines and therapies worldwide. The company offers Skyrizi to treat autoimmune diseases; Rinvoq to treat inflammatory diseases; Imbruvica for the treatment of adult patients with blood cancers; Venclexta to treat blood cancers; Elahere to treat various cancer; and Epkinly to treat lymphoma; and Emrelis for the treatment of lung cancer. It also provides facial injectables, plastics and regenerative medicine, body contouring, and skincare products; botox Cosmetic for the treatment of glabellar lines, crow's feet, forehead lines, and platysma bands; Juvederm Collection to treat volume loss in the temples, undereye, cheeks, chin, lips and lower face; Vraylar to treat schizophrenia, bipolar disorder, and depressive disorder; Duodopa to treat Parkinson's disease; Ubrelvy to treat migraine; Qulipta for episodic and chronic migraine; and Vyalev for the treatment of motor fluctuations, as well as Botox Therapeutic to treat chronic migraine, overactive bladder, spasticity, cervical dystonia, and other conditions. In addition, the company offers Ozurdex for visual impairment; Lumigan/Ganfort and Alphagan/Combigan for the reduction of elevated intraocular pressure in patients with open angle glaucoma or ocular hypertension; and other eye care products, including Refresh/Optive, Xen, Durysta, and Restasis. Further, it provides Mavyret to treat chronic hepatitis C virus genotype 1-6 infection; Creon, a pancreatic enzyme therapy; and Linzess/Constella to treat irritable bowel syndrome with constipation and chronic idiopathic constipation. The company was incorporated in 2012 and is headquartered in North Chicago, Illinois."
+},
+"price": {
+"regularMarketPrice": {
+"raw": 291.03,
+"fmt": "291.03"
+},
+"exchangeName": "NYSE",
+"symbol": "ABBV",
+"shortName": "AbbVie Inc.",
+"longName": "AbbVie Inc.",
+"currency": "USD",
+"marketCap": {
+"raw": 514429353984,
+"fmt": "514.43B",
+"longFmt": "514,429,353,984.00"
+}
+}
+},
+"CAI": {
+"assetProfile": {
+"country": "United States",
+"industry": "Biotechnology",
+"sector": "Healthcare",
+"longBusinessSummary": "Caris Life Sciences, Inc., an artificial intelligence TechBio company, provides molecular profiling services in the United States and internationally. It develops and commercializes solutions to transform healthcare using molecular information, and artificial intelligence/machine learning algorithms. The company's molecular intelligence product portfolio includes MI Profile Platform, a whole exome sequencing (WES)/ whole transcriptome sequencing (WTS) tissue-based molecular profiling solutions; Caris Assure Platform WES/WTS blood-based molecular profiling solutions; Precision Whole Genome Platform, a whole genome sequencing (WGS) blood- and tissue-based profiling solutions; and Caris Detect, a WGS-based multi-cancer early detection solution; Caris WGS MRD a WGS and digital droplet polymerase reaction-based minimal residual disease solution; and Caris ChromoSeq, a WGS and WTS based assay for therapy selection in hematological cancers. It also offers pharma research and development services comprising laboratory delivery, strategic data, and research services to biopharmaceutical customers. The company provides its precision oncology solutions to customers, such as hospitals, institutions and patients. The company was founded in 2008 and is headquartered in Irving, Texas."
+},
+"price": {
+"regularMarketPrice": {
+"raw": 17.42,
+"fmt": "17.42"
+},
+"exchangeName": "NasdaqGS",
+"symbol": "CAI",
+"shortName": "Caris Life Sciences, Inc.",
+"longName": "Caris Life Sciences, Inc.",
+"currency": "USD",
+"marketCap": {
+"raw": 4995786240,
+"fmt": "5.00B",
+"longFmt": "4,995,786,240.00"
+}
+}
+}
+}
+}

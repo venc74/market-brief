@@ -1,0 +1,2971 @@
+{
+"_note": "РЕАЛНО (производно): профилите от Yahoo, свалени 23.12.2026 — 172-те имена от ARKG (23.12) и XBI (22.12) с 12-те за проверката на покритието (src — във кой фонд) и тикърите от събитията в новините 16–23.12 извън кошницата. Полетата keep / ai / service — изразите, които BIOTECH_KEEP_RE / BIOTECH_AI_RE / BIOTECH_SERVICE_RE намират в описанието (самото описание не е записано); cap_usd / price — в USD (извънборсовите — както Yahoo ги дава).",
+"profiles": {
+"ORKA": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 9335319552,
+"price": 118.95,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Oruka Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"ALKS": {
+"industry": "Drug Manufacturers - Specialty & Generic",
+"keep": "product candidates",
+"ai": null,
+"service": null,
+"cap_usd": 11100955648,
+"price": 66.06,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Alkermes plc",
+"src": [
+"XBI"
+]
+},
+"TWST": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 8509381632,
+"price": 124.81,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Twist Bioscience Corporation",
+"src": [
+"XBI",
+"ARKG"
+]
+},
+"NTRA": {
+"industry": "Diagnostics & Research",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 45286363136,
+"price": 312.31,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Natera, Inc.",
+"src": [
+"XBI",
+"ARKG"
+]
+},
+"RYTM": {
+"industry": "Biotechnology",
+"keep": "product candidate",
+"ai": null,
+"service": null,
+"cap_usd": 8900262912,
+"price": 128.1,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Rhythm Pharmaceuticals, Inc.",
+"src": [
+"XBI"
+]
+},
+"TVTX": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 5667376640,
+"price": 59.04,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Travere Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"SYRE": {
+"industry": "Biotechnology",
+"keep": "clinical stage",
+"ai": null,
+"service": null,
+"cap_usd": 9812215808,
+"price": 103.32,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Spyre Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"HALO": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 11697425408,
+"price": 102.6,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Halozyme Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"UTHR": {
+"industry": "Drug Manufacturers - Specialty & Generic",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 23893555200,
+"price": 561.03,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "United Therapeutics Corporation",
+"src": [
+"XBI"
+]
+},
+"INSM": {
+"industry": "Biotechnology",
+"keep": "phase 3",
+"ai": "AI",
+"service": null,
+"cap_usd": 37356527616,
+"price": 169.995,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Insmed Incorporated",
+"src": [
+"XBI"
+]
+},
+"MRNA": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 100477501440,
+"price": 248.325,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Moderna, Inc.",
+"src": [
+"XBI"
+]
+},
+"PTGX": {
+"industry": "Biotechnology",
+"keep": "Phase 3",
+"ai": null,
+"service": null,
+"cap_usd": 9702402048,
+"price": 148.65,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Protagonist Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"ABBV": {
+"industry": "Drug Manufacturers - General",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 514977300480,
+"price": 291.34,
+"currency": "USD",
+"exchange": "NYSE",
+"name": "AbbVie Inc.",
+"src": [
+"XBI"
+]
+},
+"BBIO": {
+"industry": "Biotechnology",
+"keep": "Phase 3",
+"ai": null,
+"service": null,
+"cap_usd": 17331425280,
+"price": 88.97,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "BridgeBio Pharma, Inc.",
+"src": [
+"XBI"
+]
+},
+"BIIB": {
+"industry": "Drug Manufacturers - General",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 44495368192,
+"price": 301.01,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Biogen Inc.",
+"src": [
+"XBI"
+]
+},
+"REGN": {
+"industry": "Biotechnology",
+"keep": "product candidates",
+"ai": null,
+"service": null,
+"cap_usd": 107993866240,
+"price": 1043.945,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Regeneron Pharmaceuticals, Inc.",
+"src": [
+"XBI"
+]
+},
+"EXEL": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 16429253632,
+"price": 67.33,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Exelixis, Inc.",
+"src": [
+"XBI"
+]
+},
+"AMGN": {
+"industry": "Drug Manufacturers - General",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 256267632640,
+"price": 473.77,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Amgen Inc.",
+"src": [
+"XBI"
+]
+},
+"DNTH": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 6156602368,
+"price": 101.285,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Dianthus Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"ERAS": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 7275530240,
+"price": 19.205,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Erasca, Inc.",
+"src": [
+"XBI"
+]
+},
+"INCY": {
+"industry": "Biotechnology",
+"keep": "clinical stage",
+"ai": null,
+"service": null,
+"cap_usd": 23298054144,
+"price": 114.3,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Incyte Corporation",
+"src": [
+"XBI"
+]
+},
+"KRYS": {
+"industry": "Biotechnology",
+"keep": "Phase 1",
+"ai": null,
+"service": null,
+"cap_usd": 10422536192,
+"price": 351.715,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Krystal Biotech, Inc.",
+"src": [
+"XBI"
+]
+},
+"NBIX": {
+"industry": "Drug Manufacturers - Specialty & Generic",
+"keep": "product candidates",
+"ai": null,
+"service": null,
+"cap_usd": 16697027584,
+"price": 164.96,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Neurocrine Biosciences, Inc.",
+"src": [
+"XBI"
+]
+},
+"VRTX": {
+"industry": "Biotechnology",
+"keep": "Phase 1",
+"ai": null,
+"service": null,
+"cap_usd": 132426530816,
+"price": 522.315,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Vertex Pharmaceuticals Incorporated",
+"src": [
+"XBI"
+]
+},
+"ALNY": {
+"industry": "Biotechnology",
+"keep": "Phase 3",
+"ai": null,
+"service": null,
+"cap_usd": 23064049664,
+"price": 172.2,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Alnylam Pharmaceuticals, Inc.",
+"src": [
+"XBI"
+]
+},
+"RVMD": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 39076450304,
+"price": 180.665,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Revolution Medicines, Inc.",
+"src": [
+"XBI"
+]
+},
+"KOD": {
+"industry": "Biotechnology",
+"keep": "clinical stage",
+"ai": null,
+"service": null,
+"cap_usd": 7909705216,
+"price": 113.98,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Kodiak Sciences Inc.",
+"src": [
+"XBI"
+]
+},
+"TGTX": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 9992382464,
+"price": 66.11,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "TG Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"CYTK": {
+"industry": "Biotechnology",
+"keep": "Phase 1",
+"ai": null,
+"service": null,
+"cap_usd": 7047356416,
+"price": 50.59,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Cytokinetics, Incorporated",
+"src": [
+"XBI"
+]
+},
+"GILD": {
+"industry": "Drug Manufacturers - General",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 200848015360,
+"price": 161.93,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Gilead Sciences, Inc.",
+"src": [
+"XBI"
+]
+},
+"MDGL": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 10558415872,
+"price": 454.525,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Madrigal Pharmaceuticals, Inc.",
+"src": [
+"XBI"
+]
+},
+"BMRN": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 12342228992,
+"price": 63.72,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "BioMarin Pharmaceutical Inc.",
+"src": [
+"XBI"
+]
+},
+"KYMR": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 15014231040,
+"price": 152.035,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Kymera Therapeutics, Inc.",
+"src": [
+"XBI",
+"ARKG"
+]
+},
+"PCVX": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 7036434432,
+"price": 44.45,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Vaxcyte, Inc.",
+"src": [
+"XBI"
+]
+},
+"ROIV": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 31279316992,
+"price": 43.17,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Roivant Sciences Ltd.",
+"src": [
+"XBI"
+]
+},
+"RLAY": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 5742736384,
+"price": 25.99,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Relay Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"PRAX": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 9357340672,
+"price": 334.77,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Praxis Precision Medicines, Inc.",
+"src": [
+"XBI"
+]
+},
+"PTCT": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 5069049856,
+"price": 60.675,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "PTC Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"ARWR": {
+"industry": "Biotechnology",
+"keep": "Phase 3",
+"ai": null,
+"service": null,
+"cap_usd": 6158696960,
+"price": 43.565,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Arrowhead Pharmaceuticals, Inc.",
+"src": [
+"XBI"
+]
+},
+"IONS": {
+"industry": "Biotechnology",
+"keep": "Phase 3",
+"ai": null,
+"service": null,
+"cap_usd": 4421772288,
+"price": 26.55,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Ionis Pharmaceuticals, Inc.",
+"src": [
+"XBI",
+"ARKG"
+]
+},
+"SRRK": {
+"industry": "Biotechnology",
+"keep": "Phase 2",
+"ai": null,
+"service": null,
+"cap_usd": 5447500288,
+"price": 44.65,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Scholar Rock Holding Corporation",
+"src": [
+"XBI"
+]
+},
+"CGON": {
+"industry": "Biotechnology",
+"keep": "product candidate",
+"ai": null,
+"service": null,
+"cap_usd": 6832897024,
+"price": 76.5,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "CG Oncology, Inc.",
+"src": [
+"XBI"
+]
+},
+"CDNA": {
+"industry": "Diagnostics & Research",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 4305534464,
+"price": 81.9434,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "CareDx, Inc.",
+"src": [
+"XBI",
+"ARKG"
+]
+},
+"COGT": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 4572574208,
+"price": 26.28,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Cogent Biosciences, Inc.",
+"src": [
+"XBI"
+]
+},
+"MIRM": {
+"industry": "Biotechnology",
+"keep": "product candidate",
+"ai": null,
+"service": null,
+"cap_usd": 7129125888,
+"price": 109.205,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Mirum Pharmaceuticals, Inc.",
+"src": [
+"XBI"
+]
+},
+"GRAL": {
+"industry": "Diagnostics & Research",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 4178823424,
+"price": 87.5875,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "GRAIL, Inc.",
+"src": [
+"XBI"
+]
+},
+"ARQT": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 4248888832,
+"price": 33.6,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Arcutis Biotherapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"TNGX": {
+"industry": "Biotechnology",
+"keep": "Phase 1",
+"ai": null,
+"service": null,
+"cap_usd": 4541398528,
+"price": 26.8,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Tango Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"CRSP": {
+"industry": "Biotechnology",
+"keep": "product candidate",
+"ai": null,
+"service": null,
+"cap_usd": 3842687488,
+"price": 39.615,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "CRISPR Therapeutics AG",
+"src": [
+"XBI",
+"ARKG"
+]
+},
+"VKTX": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 3570621440,
+"price": 28.0,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Viking Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"VRDN": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 4620692992,
+"price": 40.69,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Viridian Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"IRON": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 3768048896,
+"price": 82.74,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Disc Medicine, Inc.",
+"src": [
+"XBI"
+]
+},
+"DYN": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 3431055104,
+"price": 18.31,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Dyne Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"SMMT": {
+"industry": "Biotechnology",
+"keep": "phase III",
+"ai": null,
+"service": null,
+"cap_usd": 17914712064,
+"price": 22.4,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Summit Therapeutics Inc.",
+"src": [
+"XBI"
+]
+},
+"IMVT": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 7484265984,
+"price": 36.165,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Immunovant, Inc.",
+"src": [
+"XBI"
+]
+},
+"IOVA": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 2868461824,
+"price": 6.2,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Iovance Biotherapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"CELC": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 2973370112,
+"price": 60.525,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Celcuity Inc.",
+"src": [
+"XBI"
+]
+},
+"VCYT": {
+"industry": "Diagnostics & Research",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 2794887936,
+"price": 34.635,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Veracyte, Inc.",
+"src": [
+"XBI",
+"ARKG"
+]
+},
+"BEAM": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 2706411264,
+"price": 26.15,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Beam Therapeutics Inc.",
+"src": [
+"XBI",
+"ARKG"
+]
+},
+"ACAD": {
+"industry": "Biotechnology",
+"keep": "phase 2",
+"ai": null,
+"service": null,
+"cap_usd": 3263010816,
+"price": 18.88,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Acadia Pharmaceuticals Inc.",
+"src": [
+"XBI"
+]
+},
+"PVLA": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 2434923264,
+"price": 166.565,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Palvella Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"CAI": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": "artificial intelligence",
+"service": "profiling services",
+"cap_usd": 5007257088,
+"price": 17.46,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Caris Life Sciences, Inc.",
+"src": [
+"XBI"
+]
+},
+"XNCR": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 2708557568,
+"price": 36.095,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Xencor, Inc.",
+"src": [
+"XBI"
+]
+},
+"ADMA": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 2952881920,
+"price": 13.31,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "ADMA Biologics, Inc.",
+"src": [
+"XBI"
+]
+},
+"DNLI": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 3559251456,
+"price": 22.205,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Denali Therapeutics Inc.",
+"src": [
+"XBI"
+]
+},
+"VERA": {
+"industry": "Biotechnology",
+"keep": "clinical stage",
+"ai": null,
+"service": null,
+"cap_usd": 2147996416,
+"price": 29.71,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Vera Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"CLDX": {
+"industry": "Biotechnology",
+"keep": "drug candidates",
+"ai": null,
+"service": null,
+"cap_usd": 2495838976,
+"price": 28.52,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Celldex Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"IDYA": {
+"industry": "Biotechnology",
+"keep": "Phase 1",
+"ai": "machine-learning",
+"service": null,
+"cap_usd": 2609786624,
+"price": 26.99,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "IDEAYA Biosciences, Inc.",
+"src": [
+"XBI"
+]
+},
+"REPL": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 2228283392,
+"price": 23.505,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Replimune Group, Inc.",
+"src": [
+"XBI"
+]
+},
+"RARE": {
+"industry": "Biotechnology",
+"keep": "Phase 3",
+"ai": null,
+"service": null,
+"cap_usd": 1934518656,
+"price": 18.98,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Ultragenyx Pharmaceutical Inc.",
+"src": [
+"XBI"
+]
+},
+"SLS": {
+"industry": "Biotechnology",
+"keep": "product candidate",
+"ai": null,
+"service": null,
+"cap_usd": 2192996864,
+"price": 10.1,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "SELLAS Life Sciences Group, Inc.",
+"src": [
+"XBI"
+]
+},
+"IBRX": {
+"industry": "Biotechnology",
+"keep": "product candidates",
+"ai": null,
+"service": null,
+"cap_usd": 4143602432,
+"price": 3.895,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "ImmunityBio, Inc.",
+"src": [
+"XBI"
+]
+},
+"RXRX": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 1798416256,
+"price": 2.885,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Recursion Pharmaceuticals, Inc.",
+"src": [
+"XBI",
+"ARKG"
+]
+},
+"AGIO": {
+"industry": "Biotechnology",
+"keep": "phase 3",
+"ai": null,
+"service": null,
+"cap_usd": 1805653376,
+"price": 30.19,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Agios Pharmaceuticals, Inc.",
+"src": [
+"XBI"
+]
+},
+"BCRX": {
+"industry": "Drug Manufacturers - Specialty & Generic",
+"keep": "phase 1",
+"ai": null,
+"service": null,
+"cap_usd": 1848695168,
+"price": 7.185,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "BioCryst Pharmaceuticals, Inc.",
+"src": [
+"XBI"
+]
+},
+"TRAX": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 2068331008,
+"price": 49.225,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "First Tracks Biotherapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"BHVN": {
+"industry": "Biotechnology",
+"keep": "Phase 2",
+"ai": null,
+"service": null,
+"cap_usd": 1946392448,
+"price": 12.885,
+"currency": "USD",
+"exchange": "NYSE",
+"name": "Biohaven Ltd.",
+"src": [
+"XBI"
+]
+},
+"VCEL": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 3219468032,
+"price": 63.09,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Vericel Corporation",
+"src": [
+"XBI"
+]
+},
+"RCUS": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 2244093696,
+"price": 15.585,
+"currency": "USD",
+"exchange": "NYSE",
+"name": "Arcus Biosciences, Inc.",
+"src": [
+"XBI"
+]
+},
+"STOK": {
+"industry": "Biotechnology",
+"keep": "product candidates",
+"ai": null,
+"service": null,
+"cap_usd": 2164293376,
+"price": 33.09,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Stoke Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"NRIX": {
+"industry": "Biotechnology",
+"keep": "clinical stage",
+"ai": null,
+"service": null,
+"cap_usd": 1737072000,
+"price": 15.9,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Nurix Therapeutics, Inc.",
+"src": [
+"XBI",
+"ARKG"
+]
+},
+"SRPT": {
+"industry": "Biotechnology",
+"keep": "Phase 1",
+"ai": null,
+"service": null,
+"cap_usd": 1440177408,
+"price": 13.43,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Sarepta Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"PBLS": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": "artificial intelligence",
+"service": null,
+"cap_usd": 4723472384,
+"price": 37.71,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Parabilis Medicines, Inc.",
+"src": [
+"XBI"
+]
+},
+"QURE": {
+"industry": "Biotechnology",
+"keep": "product candidate",
+"ai": null,
+"service": null,
+"cap_usd": 1358589824,
+"price": 19.37,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "uniQure N.V.",
+"src": [
+"XBI"
+]
+},
+"NVAX": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 1244993024,
+"price": 7.545,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Novavax, Inc.",
+"src": [
+"XBI"
+]
+},
+"NTLA": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 1317966464,
+"price": 9.39,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Intellia Therapeutics, Inc.",
+"src": [
+"XBI",
+"ARKG"
+]
+},
+"ABSI": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 1472657920,
+"price": 8.525,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Absci Corporation",
+"src": [
+"XBI",
+"ARKG"
+]
+},
+"IMNM": {
+"industry": "Biotechnology",
+"keep": "Phase 3",
+"ai": null,
+"service": null,
+"cap_usd": 1628225920,
+"price": 13.79,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Immunome, Inc.",
+"src": [
+"XBI"
+]
+},
+"NKTR": {
+"industry": "Biotechnology",
+"keep": "Phase 2b",
+"ai": null,
+"service": null,
+"cap_usd": 935942656,
+"price": 27.355,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Nektar Therapeutics",
+"src": [
+"XBI"
+]
+},
+"VIR": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 1647565056,
+"price": 8.845,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Vir Biotechnology, Inc.",
+"src": [
+"XBI"
+]
+},
+"ANAB": {
+"industry": "Biotechnology",
+"keep": "Phase 3",
+"ai": null,
+"service": null,
+"cap_usd": 1459438208,
+"price": 49.09,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "AnaptysBio, Inc.",
+"src": [
+"XBI"
+]
+},
+"VSTM": {
+"industry": "Biotechnology",
+"keep": "product candidates",
+"ai": null,
+"service": null,
+"cap_usd": 1030801088,
+"price": 8.18,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Verastem, Inc.",
+"src": [
+"XBI"
+]
+},
+"MLYS": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 1199505920,
+"price": 13.545,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Mineralys Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"TYRA": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 1719469440,
+"price": 24.89,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Tyra Biosciences, Inc.",
+"src": [
+"XBI"
+]
+},
+"DMRA": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 2429880064,
+"price": 33.99,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Damora Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"TSHA": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 1282989184,
+"price": 3.935,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Taysha Gene Therapies, Inc.",
+"src": [
+"XBI"
+]
+},
+"ZBIO": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 1660857728,
+"price": 24.49,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Zenas BioPharma, Inc.",
+"src": [
+"XBI"
+]
+},
+"COAG": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 2265733632,
+"price": 48.485,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Hemab Therapeutics Holdings, Inc.",
+"src": [
+"XBI"
+]
+},
+"PGEN": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 1590169216,
+"price": 4.435,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Precigen, Inc.",
+"src": [
+"XBI"
+]
+},
+"MNKD": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 1384660736,
+"price": 4.305,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "MannKind Corporation",
+"src": [
+"XBI"
+]
+},
+"ARDX": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 813190208,
+"price": 3.235,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Ardelyx, Inc.",
+"src": [
+"XBI"
+]
+},
+"JBIO": {
+"industry": "Biotechnology",
+"keep": "phase 1",
+"ai": null,
+"service": null,
+"cap_usd": 1147161088,
+"price": 16.58,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Jade Biosciences, Inc.",
+"src": [
+"XBI"
+]
+},
+"ORIC": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 914598080,
+"price": 8.8,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "ORIC Pharmaceuticals, Inc.",
+"src": [
+"XBI"
+]
+},
+"SVRA": {
+"industry": "Biotechnology",
+"keep": "clinical stage",
+"ai": null,
+"service": null,
+"cap_usd": 933237440,
+"price": 4.23,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Savara Inc.",
+"src": [
+"XBI"
+]
+},
+"INBX": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 1088776320,
+"price": 73.72,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Inhibrx Biosciences, Inc.",
+"src": [
+"XBI"
+]
+},
+"SNDX": {
+"industry": "Biotechnology",
+"keep": "product candidate",
+"ai": null,
+"service": null,
+"cap_usd": 728328576,
+"price": 8.09,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Syndax Pharmaceuticals, Inc.",
+"src": [
+"XBI"
+]
+},
+"VOR": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 1301171072,
+"price": 20.32,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Vor Biopharma Inc.",
+"src": [
+"XBI"
+]
+},
+"KURA": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 645482240,
+"price": 6.945,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Kura Oncology, Inc.",
+"src": [
+"XBI"
+]
+},
+"SGMT": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 707612544,
+"price": 9.915,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Sagimet Biosciences Inc.",
+"src": [
+"XBI"
+]
+},
+"FRNM": {
+"industry": "Diagnostics & Research",
+"keep": null,
+"ai": "artificial intelligence",
+"service": null,
+"cap_usd": 1151247360,
+"price": 10.325,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Freenome, Inc.",
+"src": [
+"XBI",
+"ARKG"
+]
+},
+"CRVS": {
+"industry": "Biotechnology",
+"keep": "clinical stage",
+"ai": null,
+"service": null,
+"cap_usd": 848592512,
+"price": 10.06,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Corvus Pharmaceuticals, Inc.",
+"src": [
+"XBI"
+]
+},
+"GLUE": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 782295808,
+"price": 9.155,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Monte Rosa Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"PRME": {
+"industry": "Biotechnology",
+"keep": "product candidate",
+"ai": null,
+"service": null,
+"cap_usd": 904235904,
+"price": 4.055,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Prime Medicine, Inc.",
+"src": [
+"XBI",
+"ARKG"
+]
+},
+"RIGL": {
+"industry": "Biotechnology",
+"keep": "Phase 1b",
+"ai": null,
+"service": null,
+"cap_usd": 719116608,
+"price": 38.19,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Rigel Pharmaceuticals, Inc.",
+"src": [
+"XBI"
+]
+},
+"IRWD": {
+"industry": "Drug Manufacturers - Specialty & Generic",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 1050419456,
+"price": 6.345,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Ironwood Pharmaceuticals, Inc.",
+"src": [
+"XBI"
+]
+},
+"GERN": {
+"industry": "Biotechnology",
+"keep": "Phase 3",
+"ai": null,
+"service": null,
+"cap_usd": 642757056,
+"price": 0.9977,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Geron Corporation",
+"src": [
+"XBI"
+]
+},
+"KLRA": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 1838734848,
+"price": 14.1604,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Kailera Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"MYGN": {
+"industry": "Diagnostics & Research",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 573135104,
+"price": 5.975,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Myriad Genetics, Inc.",
+"src": [
+"XBI"
+]
+},
+"OLMA": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 669749888,
+"price": 7.645,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Olema Oncology, Inc.",
+"src": [
+"XBI"
+]
+},
+"JANX": {
+"industry": "Biotechnology",
+"keep": "clinical stage",
+"ai": null,
+"service": null,
+"cap_usd": 601432960,
+"price": 9.83,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Janux Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"AVBP": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 547488704,
+"price": 10.585,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "ArriVent BioPharma, Inc.",
+"src": [
+"XBI"
+]
+},
+"FDMT": {
+"industry": "Biotechnology",
+"keep": "product candidate",
+"ai": null,
+"service": null,
+"cap_usd": 528274976,
+"price": 9.37,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "4D Molecular Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"ABUS": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 610871936,
+"price": 3.985,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Arbutus Biopharma Corporation",
+"src": [
+"XBI"
+]
+},
+"QUIT": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 556224128,
+"price": 5.055,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Achieve Life Sciences, Inc.",
+"src": [
+"XBI"
+]
+},
+"RGNX": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 446327552,
+"price": 6.75,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "REGENXBIO Inc.",
+"src": [
+"XBI"
+]
+},
+"SLDB": {
+"industry": "Biotechnology",
+"keep": "product candidate",
+"ai": null,
+"service": null,
+"cap_usd": 763416000,
+"price": 6.84,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Solid Biosciences Inc.",
+"src": [
+"XBI"
+]
+},
+"IMMX": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 513770368,
+"price": 6.13,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Immix Biopharma, Inc.",
+"src": [
+"XBI"
+]
+},
+"SANA": {
+"industry": "Biotechnology",
+"keep": "phase 1",
+"ai": null,
+"service": null,
+"cap_usd": 815007040,
+"price": 2.72,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Sana Biotechnology, Inc.",
+"src": [
+"XBI"
+]
+},
+"CTMX": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 448000128,
+"price": 2.055,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "CytomX Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"IRD": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 571807040,
+"price": 5.916,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Opus Genetics, Inc.",
+"src": [
+"XBI"
+]
+},
+"AVTX": {
+"industry": "Biotechnology",
+"keep": "clinical stage",
+"ai": null,
+"service": null,
+"cap_usd": 427601696,
+"price": 7.395,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Avalo Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"SRZN": {
+"industry": "Biotechnology",
+"keep": "product candidates",
+"ai": null,
+"service": null,
+"cap_usd": 672465280,
+"price": 32.09,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Surrozen, Inc.",
+"src": [
+"XBI"
+]
+},
+"ANNX": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 319529664,
+"price": 1.675,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Annexon, Inc.",
+"src": [
+"XBI"
+]
+},
+"CGEM": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 481064032,
+"price": 7.41,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Cullinan Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"AKTS": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 952469184,
+"price": 17.07,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Aktis Oncology, Inc.",
+"src": [
+"XBI"
+]
+},
+"CLYM": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 662272896,
+"price": 11.275,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Climb Bio Inc",
+"src": [
+"XBI"
+]
+},
+"BCAX": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 601468032,
+"price": 9.06,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Bicara Therapeutics Inc.",
+"src": [
+"XBI"
+]
+},
+"RCEL": {
+"industry": "Medical Devices",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 613791808,
+"price": 19.37,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "AVITA Medical, Inc.",
+"src": [
+"XBI"
+]
+},
+"MNPR": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 510087680,
+"price": 75.27,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Monopar Therapeutics Inc.",
+"src": [
+"XBI"
+]
+},
+"STTK": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 414499200,
+"price": 4.07,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Shattuck Labs, Inc.",
+"src": [
+"XBI"
+]
+},
+"ASMB": {
+"industry": "Biotechnology",
+"keep": "therapeutic candidates",
+"ai": null,
+"service": null,
+"cap_usd": 468314592,
+"price": 22.87,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Assembly Biosciences, Inc.",
+"src": [
+"XBI"
+]
+},
+"OBX": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 985913792,
+"price": 15.96,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Obsidian Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"NGNE": {
+"industry": "Biotechnology",
+"keep": "clinical stage",
+"ai": null,
+"service": null,
+"cap_usd": 388452448,
+"price": 18.765,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Neurogene Inc.",
+"src": [
+"XBI"
+]
+},
+"DSGN": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 550712064,
+"price": 8.6,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Design Therapeutics, Inc.",
+"src": [
+"XBI"
+]
+},
+"MDXG": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 528250592,
+"price": 3.62,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "MiMedx Group, Inc.",
+"src": [
+"XBI"
+]
+},
+"AURA": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 734764608,
+"price": 7.06,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Aura Biosciences, Inc.",
+"src": [
+"XBI"
+]
+},
+"CBIO": {
+"industry": "Biotechnology",
+"keep": "Phase 3",
+"ai": null,
+"service": null,
+"cap_usd": 1244080256,
+"price": 22.68,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Crescent Biopharma, Inc.",
+"src": [
+"XBI"
+]
+},
+"OVID": {
+"industry": "Biotechnology",
+"keep": "Phase 1",
+"ai": null,
+"service": null,
+"cap_usd": 487872032,
+"price": 2.585,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Ovid Therapeutics Inc.",
+"src": [
+"XBI"
+]
+},
+"KRSA": {
+"industry": "Biotechnology",
+"keep": "product candidate",
+"ai": null,
+"service": null,
+"cap_usd": 1836683136,
+"price": 40.33,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Korsana Biosciences, Inc.",
+"src": [
+"XBI"
+]
+},
+"PRTA": {
+"industry": "Biotechnology",
+"keep": "Phase 3",
+"ai": null,
+"service": null,
+"cap_usd": 383326240,
+"price": 7.465,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Prothena Corporation plc",
+"src": [
+"XBI"
+]
+},
+"TEM": {
+"industry": "Health Information Services",
+"keep": null,
+"ai": "AI",
+"service": null,
+"cap_usd": 13339400192,
+"price": 66.71,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Tempus AI, Inc.",
+"src": [
+"ARKG"
+]
+},
+"TXG": {
+"industry": "Medical Devices",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 9158725632,
+"price": 69.63,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "10x Genomics, Inc.",
+"src": [
+"ARKG"
+]
+},
+"GH": {
+"industry": "Diagnostics & Research",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 23647987712,
+"price": 174.8,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Guardant Health, Inc.",
+"src": [
+"ARKG"
+]
+},
+"ILMN": {
+"industry": "Diagnostics & Research",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 34924175360,
+"price": 230.98,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Illumina, Inc.",
+"src": [
+"ARKG"
+]
+},
+"LLY": {
+"industry": "Drug Manufacturers - General",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 1185439154176,
+"price": 1330.8401,
+"currency": "USD",
+"exchange": "NYSE",
+"name": "Eli Lilly and Company",
+"src": [
+"ARKG"
+]
+},
+"CMPS": {
+"industry": "Medical Care Facilities",
+"keep": "Phase III",
+"ai": null,
+"service": null,
+"cap_usd": 1592115712,
+"price": 11.235,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "COMPASS Pathways plc",
+"src": [
+"ARKG"
+]
+},
+"ADPT": {
+"industry": "Diagnostics & Research",
+"keep": null,
+"ai": "machine learning",
+"service": null,
+"cap_usd": 5121778176,
+"price": 31.64,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Adaptive Biotechnologies Corporation",
+"src": [
+"ARKG"
+]
+},
+"SDGR": {
+"industry": "Health Information Services",
+"keep": "clinical programs",
+"ai": "AI",
+"service": null,
+"cap_usd": 1809374848,
+"price": 24.1,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Schrödinger, Inc.",
+"src": [
+"ARKG"
+]
+},
+"ALMR": {
+"industry": "Medical Devices",
+"keep": null,
+"ai": null,
+"service": "contract research",
+"cap_usd": 2364807936,
+"price": 34.035,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Alamar Biosciences, Inc.",
+"src": [
+"ARKG"
+]
+},
+"ANT": {
+"industry": "Software - Application",
+"keep": null,
+"ai": "artificial intelligence",
+"service": null,
+"cap_usd": 2028187549696,
+"price": 151.735,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Anthropic, PBC",
+"src": [
+"ARKG"
+]
+},
+"IAM": {
+"industry": "Biotechnology",
+"keep": "drug candidates",
+"ai": "AI",
+"service": null,
+"cap_usd": 1010973952,
+"price": 20.66,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Iambic Therapeutics, Inc.",
+"src": [
+"ARKG"
+]
+},
+"WGS": {
+"industry": "Diagnostics & Research",
+"keep": null,
+"ai": "AI",
+"service": null,
+"cap_usd": 1602329344,
+"price": 53.46,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "GeneDx Holdings Corp.",
+"src": [
+"ARKG"
+]
+},
+"BFLY": {
+"industry": "Medical Devices",
+"keep": null,
+"ai": "AI",
+"service": null,
+"cap_usd": 1501798656,
+"price": 5.615,
+"currency": "USD",
+"exchange": "NYSE",
+"name": "Butterfly Network, Inc.",
+"src": [
+"ARKG"
+]
+},
+"MASS": {
+"industry": "Medical Devices",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 428090784,
+"price": 10.295,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "908 Devices Inc.",
+"src": [
+"ARKG"
+]
+},
+"CERS": {
+"industry": "Medical Devices",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 502865888,
+"price": 2.49,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Cerus Corporation",
+"src": [
+"ARKG"
+]
+},
+"PACB": {
+"industry": "Medical Devices",
+"keep": null,
+"ai": null,
+"service": "contract research",
+"cap_usd": 519427040,
+"price": 1.6599,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Pacific Biosciences of California, Inc.",
+"src": [
+"ARKG"
+]
+},
+"GENB": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": "machine learning",
+"service": null,
+"cap_usd": 1611126272,
+"price": 12.48,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Generate Biomedicines, Inc.",
+"src": [
+"ARKG"
+]
+},
+"SCTX": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 227439616,
+"price": 12.01,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Scribe Therapeutics Inc.",
+"src": [
+"ARKG"
+]
+},
+"QSI": {
+"industry": "Medical Devices",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 238925920,
+"price": 1.0873,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Quantum-Si incorporated",
+"src": [
+"ARKG"
+]
+},
+"ABCL": {
+"industry": "Biotechnology",
+"keep": "Phase 2",
+"ai": null,
+"service": null,
+"cap_usd": 3615660032,
+"price": 11.07,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "AbCellera Biologics Inc.",
+"src": []
+},
+"WVE": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 522656768,
+"price": 2.65,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Wave Life Sciences, Inc.",
+"src": []
+},
+"BNTX": {
+"industry": "Biotechnology",
+"keep": "Phase III",
+"ai": null,
+"service": null,
+"cap_usd": 20678449152,
+"price": 83.405,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "BioNTech SE",
+"src": []
+},
+"AAP": {
+"industry": "Auto Parts",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 2152957952,
+"price": 35.645,
+"currency": "USD",
+"exchange": "NYSE",
+"name": "Advance Auto Parts, Inc."
+},
+"ALOIS": {
+"industry": null,
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": null,
+"price": 8.8,
+"currency": "USD",
+"exchange": "OTC Markets OTCPK",
+"name": "Arrived Homes 5, LLC"
+},
+"AMLX": {
+"industry": "Drug Manufacturers - Specialty & Generic",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 4189864960,
+"price": 32.59,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Amylyx Pharmaceuticals, Inc."
+},
+"AYTU": {
+"industry": "Drug Manufacturers - Specialty & Generic",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 29344162,
+"price": 2.7,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Aytu BioPharma, Inc."
+},
+"BBLG": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 882510,
+"price": 0.2604,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Bone Biologics Corporation"
+},
+"BCTX": {
+"industry": "Biotechnology",
+"keep": "clinical stage",
+"ai": null,
+"service": null,
+"cap_usd": 20586672,
+"price": 2.35,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "BriaCell Therapeutics Corp."
+},
+"BFST": {
+"industry": "Banks - Regional",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 898209216,
+"price": 27.86,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Business First Bancshares, Inc."
+},
+"BIOA": {
+"industry": "Drug Manufacturers - Specialty & Generic",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 234158592,
+"price": 5.095,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "BioAge Labs, Inc."
+},
+"CAQ": {
+"industry": "Shell Companies",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 317230880,
+"price": 10.18,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Cambridge Acquisition Corp."
+},
+"CDIO": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 4675961,
+"price": 1.58,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Cardio Diagnostics Holdings, Inc."
+},
+"CFSU": {
+"industry": "Conglomerates",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 198245056,
+"price": 0.075,
+"currency": "USD",
+"exchange": "OTC Markets OTCID",
+"name": "Complete Financial Solutions, Inc."
+},
+"CLNN": {
+"industry": "Packaged Foods",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 68400832,
+"price": 4.75,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Clene Inc."
+},
+"CSBR": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": "research services",
+"cap_usd": 140301280,
+"price": 9.8336,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Champions Oncology, Inc."
+},
+"ELDN": {
+"industry": "Biotechnology",
+"keep": "clinical stage",
+"ai": null,
+"service": null,
+"cap_usd": 102196256,
+"price": 1.21,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Eledon Pharmaceuticals, Inc."
+},
+"EXE": {
+"industry": "Oil & Gas E&P",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 19629064192,
+"price": 84.99,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Expand Energy Corporation"
+},
+"FCPT": {
+"industry": "REIT - Retail",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 2490225664,
+"price": 22.665,
+"currency": "USD",
+"exchange": "NYSE",
+"name": "Four Corners Property Trust, Inc."
+},
+"GANX": {
+"industry": "Biotechnology",
+"keep": "drug candidate",
+"ai": null,
+"service": null,
+"cap_usd": 35166120,
+"price": 0.7898,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Gain Therapeutics, Inc."
+},
+"GLSI": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 232353088,
+"price": 15.8298,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Greenwich LifeSciences, Inc."
+},
+"GYRE": {
+"industry": "Biotechnology",
+"keep": "Phase 3",
+"ai": null,
+"service": null,
+"cap_usd": 392011744,
+"price": 3.5816,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Gyre Therapeutics, Inc."
+},
+"HMELF": {
+"industry": "Software - Application",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 14833806,
+"price": 6.5,
+"currency": "USD",
+"exchange": "OTC Markets OTCPK",
+"name": "Hold Me Ltd"
+},
+"HMY": {
+"industry": "Gold",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 9110797312,
+"price": 14.53,
+"currency": "USD",
+"exchange": "NYSE",
+"name": "Harmony Gold Mining Company Limited"
+},
+"HRMY": {
+"industry": "Biotechnology",
+"keep": "Phase 3",
+"ai": null,
+"service": null,
+"cap_usd": 2424387328,
+"price": 41.285,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Harmony Biosciences Holdings, Inc."
+},
+"IMCC": {
+"industry": "Drug Manufacturers - Specialty & Generic",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 204002,
+"price": 0.3127,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "IM Cannabis Corp."
+},
+"IVBXF": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 19262728192,
+"price": 11.046,
+"currency": "USD",
+"exchange": "OTC Markets OTCPK",
+"name": "Innovent Biologics, Inc."
+},
+"JUNS": {
+"industry": "Biotechnology",
+"keep": "clinical stage",
+"ai": null,
+"service": null,
+"cap_usd": 4695117,
+"price": 2.9699,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Jupiter Neurosciences, Inc."
+},
+"KYTX": {
+"industry": "Biotechnology",
+"keep": "product candidate",
+"ai": null,
+"service": null,
+"cap_usd": 318954848,
+"price": 5.045,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Kyverna Therapeutics, Inc."
+},
+"LCCC": {
+"industry": "Shell Companies",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 41706604,
+"price": 10.91,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Lakeshore Acquisition III Corp."
+},
+"LFMD": {
+"industry": "Health Information Services",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 106817776,
+"price": 2.21,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "LifeMD, Inc."
+},
+"LONA": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 28767966,
+"price": 2.2,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "LeonaBio, Inc."
+},
+"LTGR": {
+"industry": "Shell Companies",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 231150000,
+"price": 10.05,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Long Table Growth Corp."
+},
+"MAIN": {
+"industry": "Asset Management",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 5566042112,
+"price": 59.31,
+"currency": "USD",
+"exchange": "NYSE",
+"name": "Main Street Capital Corporation"
+},
+"MDT": {
+"industry": "Medical Devices",
+"keep": null,
+"ai": "AI",
+"service": null,
+"cap_usd": 114042503168,
+"price": 92.99,
+"currency": "USD",
+"exchange": "NYSE",
+"name": "Medtronic plc"
+},
+"MENS": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 98835960,
+"price": 1.3,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Jyong Biotech Ltd."
+},
+"MGNX": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 114397008,
+"price": 1.79,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "MacroGenics, Inc."
+},
+"MNOV": {
+"industry": "Biotechnology",
+"keep": "Phase 2",
+"ai": null,
+"service": null,
+"cap_usd": 31272422,
+"price": 0.6104,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "MediciNova, Inc."
+},
+"MTNB": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 946498,
+"price": 0.85,
+"currency": "USD",
+"exchange": "NYSE American",
+"name": "Matinas BioPharma Holdings, Inc."
+},
+"OPCH": {
+"industry": "Medical Care Facilities",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 4716444160,
+"price": 31.485,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Option Care Health, Inc."
+},
+"PGR": {
+"industry": "Insurance - Property & Casualty",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 131266469888,
+"price": 227.38,
+"currency": "USD",
+"exchange": "NYSE",
+"name": "The Progressive Corporation"
+},
+"PRLD": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 378084512,
+"price": 4.38,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Prelude Therapeutics Incorporated"
+},
+"PROK": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 593167232,
+"price": 1.215,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "ProKidney Corp."
+},
+"RYES": {
+"industry": "Gold",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 5464226,
+"price": 0.0428,
+"currency": "USD",
+"exchange": "OTC Markets OTCQB",
+"name": "Rise Gold Corp."
+},
+"SPRS": {
+"industry": "Electronics & Computer Distribution",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 19866424,
+"price": 3.4,
+"currency": "USD",
+"exchange": "OTC Markets OTCPK",
+"name": "Surge Components, Inc."
+},
+"SWZ": {
+"industry": "Asset Management",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 67139736,
+"price": 5.175,
+"currency": "USD",
+"exchange": "NYSE",
+"name": "Total Return Securities, Inc."
+},
+"SYBT": {
+"industry": "Banks - Regional",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 2023617024,
+"price": 65.14,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Stock Yards Bancorp, Inc."
+},
+"TARA": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 185560064,
+"price": 2.095,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Protara Therapeutics, Inc."
+},
+"TCBX": {
+"industry": "Banks - Regional",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 559573888,
+"price": 33.315,
+"currency": "USD",
+"exchange": "NYSE",
+"name": "Third Coast Bancshares, Inc."
+},
+"TLAC": {
+"industry": "Shell Companies",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 137802048,
+"price": 9.8901,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Three Lions Acquisition Corp."
+},
+"TLX": {
+"industry": "Biotechnology",
+"keep": "product candidate",
+"ai": null,
+"service": null,
+"cap_usd": 2923645952,
+"price": 8.63,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Telix Pharmaceuticals Limited"
+},
+"VRXA": {
+"industry": "Biotechnology",
+"keep": "drug candidates",
+"ai": null,
+"service": null,
+"cap_usd": 300661280,
+"price": 2.1262,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Veraxa Biotech AG"
+},
+"XENE": {
+"industry": "Biotechnology",
+"keep": "product candidates",
+"ai": null,
+"service": null,
+"cap_usd": 5199262720,
+"price": 52.9,
+"currency": "USD",
+"exchange": "NasdaqGM",
+"name": "Xenon Pharmaceuticals Inc."
+}
+}
+}

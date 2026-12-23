@@ -1111,6 +1111,73 @@ ROBOTICS_YAHOO_SUFFIX = {"JP": ".T", "JT": ".T", "TT": ".TW", "TW": ".TW", "KS":
 ROBOTICS_ISIN_SUFFIX = {"JP": [".T"], "TW": [".TW"], "KR": [".KS", ".KQ"], "HK": [".HK"], "KY": [".HK"], "BM": [".HK"], "DE": [".DE"], "FR": [".PA"], "NL": [".AS", ".MI", ".PA"],
                         "BE": [".BR"], "IT": [".MI"], "CH": [".SW"], "SE": [".ST"], "AU": [".AX"], "GB": [".L"], "FI": [".HE"], "NO": [".OL"], "DK": [".CO"], "CA": [".TO"],
                         "IL": [".TA"], "ES": [".MC"], "AT": [".VI"], "IE": [".IR", ".L"], "LU": [".AS", ".PA", ".DE"]}
+# ──────────────────────────────────────────────────────────────────
+# 23.12.2026 (пакет 28.12, В): ТЕМА „БИОТЕХНОЛОГИИ“ (src/biotech.py) — без AI. Фирми със СОБСТВЕНО лекарство / терапия по пътя към пазара. Жив състав: фондовете
+# (месечно) + повтарящите се имена от новините; вън — апаратура, лаборатории, устройства, диагностика (по индустрията в Yahoo) и големите фармацевти (само като
+# купувач / партньор в чужда новина). Източниците — проверени на 23.12 и от GitHub Actions (В0): ARKG (ARK csv) и XBI (SSGA xlsx) — да; IBB (iShares) — HTML вместо
+# csv → отпада (без заобикаляне); STAT и BioPharma Dive — RSS; Fierce Biotech, Endpoints (RSS → 403) и BioSpace (RSS — стар) — през Google News по сайта;
+# FDA прессъобщенията (RSS) → страница на филтъра за ботове → не; одобренията — от новините (openFDA — само проверка назад).
+# ──────────────────────────────────────────────────────────────────
+ENABLE_BIOTECH = int(os.getenv("ENABLE_BIOTECH", 1))
+BIOTECH_FUNDS = {"ARKG": "https://assets.ark-funds.com/fund-documents/funds-etf-csv/ARK_GENOMIC_REVOLUTION_ETF_ARKG_HOLDINGS.csv",
+                 "XBI": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xbi.xlsx"}
+BIOTECH_FUND_MIN_ROWS = 20                                               # под толкова реда съставът не е пълен — остава старият
+# В1: индустриите в Yahoo, които НЕ са темата. Изключение: описанието в Yahoo казва, че дружеството има собствен кандидат в клиниката (BIOTECH_KEEP_RE) —
+# измерено 23.12 върху ARKG + XBI (172 имена): правилото вади 25 (диагностика 10, устройства 8, големи фармацевти 5, TEM, ANT) и задържа CMPS (Medical Care
+# Facilities — COMP360 във фаза 3) и SDGR (Health Information Services — „preclinical and clinical programs“); 118 от 145-те биотех описания имат израза.
+BIOTECH_EXCLUDE_INDUSTRIES = ("Diagnostics & Research", "Medical Devices", "Medical Instruments & Supplies", "Health Information Services", "Medical Care Facilities",
+                              "Medical Distribution", "Software - Application", "Software - Infrastructure", "Scientific & Technical Instruments")
+BIOTECH_BIG_PHARMA_INDUSTRIES = ("Drug Manufacturers - General",)       # ABBV, AMGN, BIIB, GILD, LLY (23.12) — само като купувач / партньор
+BIOTECH_KEEP_RE = r"(?i)\bphase\s+(?:[123]|I{1,3})(?:[ab])?\b|\bclinical[- ]stage\b|\b(?:drug|product|therapeutic|clinical) candidates?\b|\bclinical programs?\b"
+# Големите фармацевти в заглавията — само за разпознаване на партньора (НЕ е съставът на кошницата; той е жив): името → тикърът в САЩ (None — без американски)
+BIOTECH_BIG_PHARMA = {"AbbVie": "ABBV", "Amgen": "AMGN", "AstraZeneca": "AZN", "Bayer": None, "Biogen": "BIIB", "Boehringer": None, "Bristol Myers": "BMY", "Bristol-Myers": "BMY",
+                      "BMS": "BMY", "Eli Lilly": "LLY", "Lilly": "LLY", "Gilead": "GILD", "GSK": "GSK", "J&J": "JNJ", "Johnson & Johnson": "JNJ", "Janssen": "JNJ", "Merck": "MRK",
+                      "MSD": "MRK", "Novartis": "NVS", "Novo Nordisk": "NVO", "Novo": "NVO", "Pfizer": "PFE", "Roche": None, "Genentech": None, "Sanofi": "SNY", "Takeda": "TAK",
+                      "Astellas": None, "Daiichi": None, "Eisai": None, "Otsuka": None, "Teva": "TEVA", "Viatris": "VTRS", "Bausch": "BHC",
+                      "Haleon": "HLN", "Kenvue": "KVUE"}      # потребителско здраве (23.12: „Haleon Wins FDA Approval For Two New OTC Pain Relief Products“) — само партньор
+# В1: дружество с услуги по договор (лаборатория под наем, профилиране) — вън, освен със собствен кандидат в клиниката. Измерено 23.12 върху 172-те имена от фондовете:
+# хваща CAI (Caris — молекулярно профилиране) и CSBR (Champions Oncology — изследвания по договор), които Yahoo води като „Biotechnology“; ALMR, PACB — вече вън по индустрия.
+BIOTECH_SERVICE_RE = (r"\bcontract research\b|\bCROs?\b|\bCDMO\b|\bcontract development and manufacturing\b|\bresearch services\b|"
+                      r"\bservices to (?:the )?(?:biopharma\w*|pharmaceutical)\b|\bpreclinical services\b|\bdiscovery services\b|\bprofiling services\b")
+# В2: име извън кошницата (от новините / картата на SEC) е в темата само с тези индустрии в Yahoo
+BIOTECH_ALLOWED_INDUSTRIES = ("Biotechnology", "Drug Manufacturers - Specialty & Generic")
+# Първата дума на име от картата на SEC, която не стига за разпознаване (обща / място) — „China SXT Pharmaceuticals“, „First …“, „United …“ (23.12: SXTC във всяко заглавие с China)
+BIOTECH_SEC_FIRST_STOP = ("First", "United", "General", "Global", "International", "National", "New", "Applied", "Advanced", "Precision", "Pacific", "Atlantic", "North", "South",
+                          "East", "West", "Western", "Eastern", "Great", "Royal", "Standard", "Universal", "Alpha", "Omega", "Next", "Bio", "Pharma", "Medical", "Clinical", "Life",
+                          "Health", "Cell", "Gene", "Genetic", "Molecular", "Innovative", "Integrated", "Prime", "Pure", "Smart", "Blue", "Green", "Red", "Gold", "Silver")
+# В4: белегът „ИИ“ — по заглавието или по описанието в Yahoo (думите на Венци: artificial intelligence / machine learning; и „AI“ като дума)
+BIOTECH_AI_RE = r"\b(?:[Aa]rtificial [Ii]ntelligence|[Mm]achine[- ][Ll]earning|AI|AI-\w+|[Dd]eep [Ll]earning)\b"
+# В1: праг за размер — измерено 23.12: в кошницата (147 имена) под $1 — GERN, под $300 млн — SCTX, под $100 млн — никой. В събитията от 16–23.12 под $100 млн са
+# шумът (AYTU — страници на подавания в SEC, PTN „spotlight“, JUNS $5 млн, BOLD $0.43, ACET $14 млн); между $100 и $300 млн — истински (ELDN и TARA емисии, VRXA $1.1 млрд
+# сделка с J&J, MENS фаза 2) → $100 млн (както в роботиката). Еднакъв за кошницата, събитията, новите имена и груповото движение.
+BIOTECH_MIN_PRICE_US = float(os.getenv("BIOTECH_MIN_PRICE_US", 1.0))
+BIOTECH_MIN_CAP_USD = float(os.getenv("BIOTECH_MIN_CAP_USD", 100e6))
+BIOTECH_PROFILE_MAX_DAYS = int(os.getenv("BIOTECH_PROFILE_MAX_DAYS", 30))   # индустрията, описанието (ИИ / собствен кандидат), капитализацията — опресняване
+BIOTECH_PROFILE_BUDGET_SEC = int(os.getenv("BIOTECH_PROFILE_BUDGET_SEC", 120))
+# Новините: два RSS директно; Google News — по ден и по заявка, ПОСЛЕДОВАТЕЛНО (23.12: 40 заявки по 4 наведнъж → 429 на 17 от тях), с пауза и повторен опит
+BIOTECH_FEEDS = {"STAT": "https://www.statnews.com/category/biotech/feed/", "BioPharma Dive": "https://www.biopharmadive.com/feeds/news/"}
+BIOTECH_GOOGLE_QUERIES = {"Fierce Biotech": "site:fiercebiotech.com", "BioSpace": "site:biospace.com", "Endpoints News": "site:endpoints.news",
+                          "резултати": '(biotech OR biopharma) ("phase 3" OR "phase 2" OR "phase III" OR "phase II" OR topline OR "primary endpoint" OR "clinical hold")',
+                          "регулатор и сделки": '(biotech OR biopharma) ("FDA approves" OR "FDA approval" OR "complete response letter" OR acquire OR licensing OR "public offering")'}
+BIOTECH_GOOGLE_PAUSE_SEC = float(os.getenv("BIOTECH_GOOGLE_PAUSE_SEC", 1.0))
+BIOTECH_GOOGLE_RETRY_SEC = (3, 10)                                        # паузите преди повторните опити при 429 / провал
+BIOTECH_LIST_MAX = int(os.getenv("BIOTECH_LIST_MAX", 10))                # В6: до 10 новини с превод, по една на ред
+BIOTECH_EVENTS_MAX = int(os.getenv("BIOTECH_EVENTS_MAX", 12))
+# В2: предклинични / фаза 1 — само при голямо движение или ≥ 3 издателя
+BIOTECH_EARLY_MOVE_PCT = float(os.getenv("BIOTECH_EARLY_MOVE_PCT", 20))
+BIOTECH_EARLY_PUBLISHERS = int(os.getenv("BIOTECH_EARLY_PUBLISHERS", 3))
+# В5: нови имена — като роботиката (≥ N заглавия за X дни от ≥ K издателя в ≥ M различни дни), но по тикър (събитие с американски тикър над прага за размер)
+BIOTECH_NAME_MIN = int(os.getenv("BIOTECH_NAME_MIN", 4))
+BIOTECH_NAME_DAYS = int(os.getenv("BIOTECH_NAME_DAYS", 14))
+BIOTECH_NAME_PUBLISHERS = int(os.getenv("BIOTECH_NAME_PUBLISHERS", 3))
+BIOTECH_NAME_MIN_DAYS = int(os.getenv("BIOTECH_NAME_MIN_DAYS", 2))
+BIOTECH_NAME_KEEP_DAYS = int(os.getenv("BIOTECH_NAME_KEEP_DAYS", 45))
+# В5: груповото движение на сесията — измерено 23.12 върху кошницата (147 имена, 250 сесии 24.12.2025–23.12.2026): правилото на роботиката (≥ 5 имена, ≥ 20%,
+# ≥ 5%) би сработило 34 пъти (биотехът е по-нервен); ≥ 25% — 19; ≥ 30% — 11 (↑7 ↓4; напр. 24.11 — 105 имена нагоре при XBI +6.6%). Избрано: ≥ 30% на ≥ 5%.
+BIOTECH_MOVE_DAY_MIN_NAMES = int(os.getenv("BIOTECH_MOVE_DAY_MIN_NAMES", 5))
+BIOTECH_MOVE_DAY_MIN_PCT = float(os.getenv("BIOTECH_MOVE_DAY_MIN_PCT", 5.0))
+BIOTECH_MOVE_DAY_MIN_SHARE = float(os.getenv("BIOTECH_MOVE_DAY_MIN_SHARE", 0.30))
+
 # 02.11.2026 (поправки след брифа, т. 4): прозорците на новините (главните, наблюдаваните, крипто) започват от ПРЕДИШНИЯ бриф — часът на брифа в деня на последната
 # NYSE сесия (sessions.news_window_start): понеделник 72 ч, след празник 48 ч, иначе 24 ч; крипто — не по-малко от CRYPTO_NEWS_HOURS. До 02.11 — фиксирани 24 / 24 / 30 ч.
 BRIEF_TIME_BERLIN = os.getenv("BRIEF_TIME_BERLIN", "07:30")         # часът на брифа (cron-job.org, Europe/Berlin) — началото на прозореца е този час в деня на последната сесия
