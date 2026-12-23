@@ -1533,6 +1533,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         news_h=news_window_hours(brief.get("news_window")), crypto_h=news_window_hours(brief.get("news_window"), "crypto_hours"),
         watch_since=watch_since_label(brief.get("watch")),                     # 04.12.2026 (Б5): прагът на „ново“ при наблюдаваните
         watch_expected=watch_expected(brief),                                 # 23.12.2026 (В1): цена от по-ранна сесия → „⚠ към ДД.ММ“
+        news_books_note=main_page.books_only_note(main_page.news_books_only(brief)),   # 23.12.2026 (В3)
         base_depth_max=config.BASE_DEPTH_MAX_PCT, base_depth_stay=config.BASE_DEPTH_STAY_PCT,                       # 04.12.2026 (Б7): хистерезисът на базата и на дъното
         low52_min=config.TT_MIN_ABOVE_52W_LOW_PCT, low52_stay=config.TT_STAY_ABOVE_52W_LOW_PCT,
         pivot_below_max=config.MAX_PCT_BELOW_PIVOT, pivot_below_stay=config.MAX_PCT_BELOW_PIVOT_STAY,                 # 10.12.2026 (Б7): хистерезисът на pivot и на RS rating
@@ -1650,7 +1651,8 @@ def render_email(brief: dict) -> str:
         f'border-top:1px solid #f3f4f6">{signals_rows}</td></tr>' if signals_rows else "")
 
     # Значими новини (news_aggregator) — преди останалия макро анализ
-    news = brief.get("news", [])[:8]
+    _skip = set((mp.get("news_books") or {}).get("skip") or [])                    # 23.12.2026 (В3): тикър само от книгите — само в одита
+    news = [n for n in brief.get("news", []) if n.get("headline") not in _skip][:8]
     news_block = ""
     if news:
         link = lambda n: n.get("link") if isinstance(n.get("link"), str) and n["link"].startswith(("https://", "http://")) else None

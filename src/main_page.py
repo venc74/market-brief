@@ -642,6 +642,33 @@ def card_tickers(brief: dict) -> set[str]:
         return set()
 
 
+def news_books_only(brief: dict) -> dict:
+    """
+    23.12.2026 (пакет 23.12, В3): заглавията, добавени от кода само заради „наш тикър“, когато нито един от тикърите им не е наблюдаван или в днешните карти (тикър
+    само от книгите — AAPL и SN в 23.12 сутринта) → {"skip": [заглавия], "tickers": [...]} — на главната и в имейла не се показват; в одита остават. Правилото е това на Г5
+    (late_news). Заглавие, избрано от подбора по съдържание, остава. Чиста функция; провал → нищо не се маха.
+    """
+    try:
+        keep = {w.get("ticker") for w in brief.get("watch") or []} | card_tickers(brief)
+        skip, tick = [], []
+        for n in brief.get("news") or []:
+            ours = [t for t in n.get("ours") or [] if t]
+            if isinstance(n, dict) and n.get("forced") == "ours" and ours and not any(t in keep for t in ours):
+                skip.append(n.get("headline"))
+                tick += [t for t in ours if t not in tick]
+        return {"skip": skip, "tickers": tick}
+    except Exception:
+        return {"skip": [], "tickers": []}
+
+
+def books_only_note(nb: dict | None) -> str | None:
+    """„2 заглавия — за тикъри само от книгите (AAPL, SN): само в одитната страница.“ (един и същ ред на двете страници). Чиста функция."""
+    k = len((nb or {}).get("skip") or [])
+    if not k:
+        return None
+    return f"{k} {'заглавие' if k == 1 else 'заглавия'} — за тикъри само от книгите ({', '.join(nb['tickers'])}): само в одитната страница."
+
+
 def late_news(brief: dict) -> dict:
     """
     Заглавията за нашите тикъри след сутрешния бриф → {"by": {тикър: [{"title", "source"}]}, "other": [{"tickers", "title", "source"}]} — под тикъра в „Наблюдавани“;
@@ -743,6 +770,7 @@ def for_template(brief: dict) -> dict:
     from src import render
     out = build(brief)
     out["new_canslim"] = {t["ticker"]: t for t in out["scan"]["canslim"]["tiles"]}
+    out["news_books"] = news_books_only(brief)                                         # 23.12.2026 (В3)
     try:
         act = [c for c in brief.get("action") or [] if not render.is_trend(c)]
         wait = render.split_canslim([c for c in brief.get("watchlist") or [] if not render.is_trend(c)])[0]
