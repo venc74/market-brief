@@ -614,9 +614,9 @@ def facts(tickers: list[str], download=None, earnings_fn=None, names: dict | Non
                 try:
                     out[t]["price"] = price_facts(df[t]["Close"], spy)
                     from src import day_fill as _df
-                    if (out[t]["price"] or {}).get("date") and _df.unchecked(out[t]["price"]["date"]) and "chg_1d_pct" in out[t]["price"]:
-                        out[t]["price"].pop("chg_1d_pct")                           # 23.12.2026 вечерта (gap-2312): денят след дупка — без промяна за деня
-                        out[t]["price"]["chg_unchecked"] = _df.unchecked(out[t]["price"]["date"])
+                    if (out[t]["price"] or {}).get("date") and _df.unchecked(out[t]["price"]["date"], t) and "chg_1d_pct" in out[t]["price"]:
+                        out[t]["price"].pop("chg_1d_pct")                           # 23.12.2026 вечерта (gap-2312): денят след дупка — без промяна за деня; 24.12 (gap-2412): по тикър
+                        out[t]["price"]["chg_unchecked"] = _df.unchecked(out[t]["price"]["date"], t)
                     if out[t]["price"] and "High" in df[t] and "Low" in df[t]:
                         out[t]["price"].update(range_facts(df[t]["High"], df[t]["Low"], df[t]["Close"]))
                 except Exception as e:

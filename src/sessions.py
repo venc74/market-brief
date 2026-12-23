@@ -113,6 +113,20 @@ def prev_session(d) -> dt.date:
     return d
 
 
+def one_session(a, b) -> bool:
+    """
+    24.12.2026 (gap-2412): a и b — съседни сесии на NYSE, т.е. промяната b спрямо a е за ЕДНА сесия (Yahoo без 22.12: 23.12 спрямо 21.12 — две). Ден извън календара
+    (чужда борса, бар в празник) или грешка → True (не се съди).
+    """
+    try:
+        a, b = as_date(a), as_date(b)
+        if not is_session(a) or not is_session(b):
+            return True
+        return prev_session(b) == a
+    except Exception:
+        return True
+
+
 def roll_forward(d) -> dt.date:
     """d, ако е сесия; иначе следващата (срок, паднал в почивен ден → следващият работен ден)."""
     d = as_date(d)

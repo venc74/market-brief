@@ -151,7 +151,14 @@ def _count_distribution_days(sym: str, lookback: int) -> int | None:
     is_dd = (pct_chg <= -config.DISTRIBUTION_DAYS_MIN_DECLINE_PCT) & (volume > volume.shift(1))
     try:
         LAST_DD[sym] = dd_window(close, volume, lookback, missed=MISSED_SESSIONS,     # 10.12.2026 (пакет 10.12, В2): кои дни влязоха / излязоха; 17.12 (А6): и пропуснатите
-                                 divs=hist["Dividends"] if "Dividends" in hist.columns else None)      # 22.12.2026 (Е2): ex-дивидент — етикет
+                                 divs=hist["Dividends"] if "Dividends" in hist.columns else None,      # 22.12.2026 (Е2): ex-дивидент — етикет
+                                 known=KNOWN_DD.get(sym))                                              # 24.12.2026 (gap-2412, т. 2): присъдата от нашия запис
+        from src import day_fill as _df
+        rec = sorted(d for d in (KNOWN_DD.get(sym) or {}) if _df.filled_from_record(d, sym)) or \
+              sorted(d for d in _df.GSTATS if _df.filled_from_record(d, sym))
+        if rec:
+            LAST_DD[sym]["from_record"] = {"days": rec, "label": _df.record_label(rec[0])}
+        return int(LAST_DD[sym]["count"])
     except Exception:
         LAST_DD.pop(sym, None)
     return int(is_dd.iloc[-lookback:].sum())
@@ -161,6 +168,7 @@ LAST_DD: dict[str, dict] = {}
 
 
 LAST_ASSEMBLED: dict[str, list[str]] = {}     # 17.12.2026 (А5): {sym: [дати]} — сглобените от 5-мин. бари в distribution days
+KNOWN_DD: dict = {}                   # 24.12.2026 (gap-2412, т. 2): {тикър: {ден: {"pct", "vol_up", "dd", "from"}}} — присъдата от брифа, проверил деня на дупката (main я задава)
 MISSED_SESSIONS: list[str] = []       # 17.12.2026 (пакет 17.12, А6): сесиите, които предишният бриф нямаше (застоял бар) — main ги задава (bar_freshness.missed_sessions)
 EXPECTED_SESSION: str | None = None   # 23.12.2026 (пакет 23.12, А2): очакваната сесия (bar_freshness) — main я задава; без бар за нея → ред „не е проверена“
 
@@ -199,15 +207,26 @@ def pad_sessions(hist, expected: str | None):
         return hist
 
 
-def dd_window(close, volume, lookback: int, missed: list | None = None, divs=None) -> dict:
+def dd_window(close, volume, lookback: int, missed: list | None = None, divs=None, known: dict | None = None) -> dict:
     """
     10.12.2026 (пакет 10.12, В2): distribution days в прозореца и промяната с последната сесия — {"count", "dates", "last": {"date", "pct", "vol_up", "dd"}, "dropped": дата | None}.
     04.12: SPY −1.50% при обем 54.1 млн. > 36.8 млн. — distribution day, но същия ден 29.10 (също такъв) излезе от 25-те сесии → броят остана 9. Чиста функция.
+    24.12.2026 (gap-2412, т. 2): known — {ден: {"pct", "vol_up", "dd"}} — присъдата от брифа, проверил деня (дупка, попълнена от нашия запис без обема); и денят с цена
+    днес и вчера, но без обем, е проверен, когато цената сама решава: над −DISTRIBUTION_DAYS_MIN_DECLINE_PCT не е distribution day при какъвто и да е обем.
     """
     pct = close.pct_change(fill_method=None) * 100
     up = volume > volume.shift(1)
     dd = (pct <= -config.DISTRIBUTION_DAYS_MIN_DECLINE_PCT) & up
     chk = close.notna() & close.shift(1).notna() & volume.notna() & volume.shift(1).notna()      # 23.12.2026 (А2): без цена или обем (днес / вчера) — „не е проверен“
+    chk = chk | (close.notna() & close.shift(1).notna() & (pct > -config.DISTRIBUTION_DAYS_MIN_DECLINE_PCT))     # gap-2412 (т. 2): цената решава и без обема
+    d0 = lambda ts: ts.date().isoformat() if hasattr(ts, "date") else str(ts)[:10]
+    for i, ts in enumerate(close.index):
+        v = (known or {}).get(d0(ts))
+        if v and close.notna().iloc[i]:
+            chk.iloc[i], dd.iloc[i] = True, bool(v.get("dd"))
+            up.iloc[i] = bool(v.get("vol_up")) if v.get("vol_up") is not None else up.iloc[i]
+            if v.get("pct") is not None:
+                pct.iloc[i] = float(v["pct"])
     win = dd.iloc[-lookback:]
     d = lambda ts: ts.date().isoformat() if hasattr(ts, "date") else str(ts)[:10]
     out_ts = dd.index[-lookback - 1] if len(dd) > lookback else None
@@ -382,11 +401,17 @@ def evaluate_distribution_days() -> dict | None:
         days = sorted({d for v in LAST_ASSEMBLED.values() for d in v})
         label += (f" · {' и '.join(sorted(LAST_ASSEMBLED))}: бар {', '.join(d[8:10] + '.' + d[5:7] for d in days)} — сглобен от 5-мин. "
                   f"(обемът — 5-мин. срещу 5-мин. на предишната сесия)")
+    fr = {s: LAST_DD[s]["from_record"] for s in ("SPY", "QQQ") if (LAST_DD.get(s) or {}).get("from_record")}
+    if fr:                                                                       # 24.12.2026 (gap-2412, т. 1–2): денят на дупката — от нашия запис (Yahoo вече го няма)
+        days = sorted({d for v in fr.values() for d in v["days"]})
+        label += (f" · {', '.join(d[8:10] + '.' + d[5:7] for d in days)} ({' и '.join(sorted(fr))}) — от {next(iter(fr.values()))['label']}: Yahoo вече няма деня")
     changes = {s: LAST_DD[s] for s in ("SPY", "QQQ") if s in LAST_DD}                 # 10.12.2026 (В2): +1 / −1 с последната сесия
     change_text = dd_change_text(changes)
     out = {"count": gate_count, "spy_count": spy_count, "qqq_count": qqq_count, "changes": changes, "change_text": change_text,
            "status": status, "label": label, "methodology_note": METHODOLOGY_NOTE,
            "as_of": LAST_BAR.get("SPY") or LAST_BAR.get("QQQ"), "fetch_status": LAST_STATUS["status"], "missing": missing}
+    if fr:
+        out["from_record"] = {s: v for s, v in fr.items()}
     if unc:                                                                      # 23.12.2026 (А2): непроверените дни — статусът е по проверените, горната граница — отделно
         out.update(unchecked=sorted({x for v in unc.values() for x in v}), unchecked_n={s: len(v) for s, v in unc.items()},
                    count_max=max((c or 0) + len(unc.get(s) or []) for s, c in (("SPY", spy_count), ("QQQ", qqq_count)) if c is not None))

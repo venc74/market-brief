@@ -115,13 +115,15 @@ def _download_gap(tickers):
     return yf.download(list(tickers), period=config.BAR_GAP_PERIOD, progress=False, auto_adjust=config.SCREENER_AUTO_ADJUST, group_by="ticker", threads=True)
 
 
-def gap_check(today, fetch=None, fetch2=None, n: int | None = None) -> dict:
+def gap_check(today, fetch=None, fetch2=None, n: int | None = None, record=None) -> dict:
     """
     23.12.2026 вечерта (gap-2312): липсващите сесии В СРЕДАТА — последните n (config.BAR_GAP_SESSIONS) сесии на NYSE преди очакваната (празниците не са сесии; самата
     очаквана — wait_for_fresh). Ден без Close за SPY или за повече от (1 − BAR_FRESHNESS_MIN_SHARE) от кошницата = дупка; за всяка — отделна заявка само за деня
     (fetch2(тикъри, ден, следващ ден)), намерен (SPY + дела) → "fill". fetch(тикъри) — във формата на yf.download (period); тестовете подменят и двете.
     → {"checked", "from", "to", "gaps": [{"day", "spy", "have", "n", "fill", "second_have" | "second_error"}]}; провал на първата заявка → {"error"} (без дупки).
     Реално (23.12, 20:46 Берлин): period=3mo — 21.12 → 23.12 (22.12 липсва за SPY, QQQ, AAPL); start=22.12 / end=23.12 — празно.
+    24.12.2026 (gap-2412, т. 1): за всяка дупка — ПЪРВО нашият запис (record(ден) → bar_record.load; тестовете го подменят): g["record"] = {"label", "spy", "have", "n",
+    "tickers"}; записът с SPY и дела от кошницата → "fill" (източник "record"). Отделната заявка към Yahoo се пуска и тогава — за тикърите извън записа.
     """
     from src.screener import _frame_for
     exp = expected_session(today)
@@ -157,6 +159,21 @@ def gap_check(today, fetch=None, fetch2=None, n: int | None = None) -> dict:
         if spy and k >= config.BAR_FRESHNESS_MIN_SHARE * len(basket):
             continue
         g = {"day": day, "spy": spy, "have": k, "n": len(basket), "fill": False}
+        if config.BAR_RECORD:                                                    # gap-2412 (т. 1): първо нашият запис на проверените дни
+            try:
+                from src import bar_record
+                rec = (record or bar_record.load)(day)
+                if rec:
+                    kr = sum(1 for t in basket if bar_record.has(rec, t))
+                    names = sorted({x for m in ("any", "adj", "raw", "raw_pct") for x in (rec.get(m) or {})})
+                    g["record"] = {"label": bar_record.label(rec), "spy": bar_record.has(rec, "SPY"), "have": kr, "n": len(basket), "tickers": len(names),
+                                   "names": names[:40], "verdict": sorted(rec.get("verdict") or {})}
+                    if g["record"]["spy"] and kr >= config.BAR_FRESHNESS_MIN_SHARE * len(basket):
+                        g.update(fill=True, fill_src="record")
+                    print(f"[bars] дупка {_dm(day)}: {g['record']['label']} — SPY {'има' if g['record']['spy'] else 'няма'}, кошницата {kr}/{len(basket)}, "
+                          f"всичко {len(names)} тикъра{' — попълва се от него' if g.get('fill') else ''}")
+            except Exception as e:
+                g["record_error"] = f"{type(e).__name__}: {e}"
         if fetch2 is None and fetch is not None:
             gaps.append(g)                                                       # тест само с първата заявка — без втора
             continue
@@ -167,24 +184,52 @@ def gap_check(today, fetch=None, fetch2=None, n: int | None = None) -> dict:
                 fetch2 = lambda ts, a, b: yf.download(list(ts), start=a, end=b, progress=False, auto_adjust=config.SCREENER_AUTO_ADJUST, group_by="ticker", threads=True)
             h2 = have_dates(fetch2(basket, day, nxt))
             k2 = sum(1 for t in basket if day in h2[t])
-            g.update(second_have=k2, fill=bool(day in h2.get("SPY", set()) and k2 >= config.BAR_FRESHNESS_MIN_SHARE * len(basket)))
+            y_ok = bool(day in h2.get("SPY", set()) and k2 >= config.BAR_FRESHNESS_MIN_SHARE * len(basket))
+            g.update(second_have=k2, yahoo=y_ok, fill=bool(g.get("fill") or y_ok))
+            if y_ok and not g.get("fill_src"):
+                g["fill_src"] = "yahoo"
         except Exception as e:
             g["second_error"] = f"{type(e).__name__}: {e}"
         gaps.append(g)
         print(f"[bars] дупка в историята: {_dm(day)} — SPY {'има' if spy else 'няма'} бар, кошницата {k}/{len(basket)}; отделната заявка за деня: "
-              + (f"{g.get('second_have')}/{len(basket)} — {'попълва се' if g['fill'] else 'не стига — денят и следващият: „не е проверен“'}" if "second_have" in g else g.get("second_error", "—")))
+              + (f"{g.get('second_have')}/{len(basket)} — {'попълва се' if g.get('yahoo') else 'попълва се от нашия запис' if g['fill'] else 'не стига — денят и следващият: „не е проверен“'}"
+                 if "second_have" in g else g.get("second_error", "—")))
     out = {"checked": len(days), "from": days[0], "to": days[-1], "gaps": gaps}
     LAST_DIAG["gaps"] = out
     return out
 
 
-def gap_text(gaps: dict | None) -> str | None:
+def gap_text(gaps: dict | None, fills: list | None = None, dd: dict | None = None) -> str | None:
     """gap-2312: банерът за дупка в средата, която отделната заявка НЕ попълни — „Yahoo няма дневния бар за 22.12 (…) — distribution days за 22.12 и 23.12 и дневното
-    движение за 23.12 не са проверени.“; всички попълнени / няма дупки → None. Чиста функция."""
+    движение за 23.12 не са проверени.“; всички попълнени / няма дупки → None. Чиста функция.
+    24.12.2026 (gap-2412): fills — day_fill.summary()["gaps"] (кои тикъри са от нашия запис), dd — distribution days след попълването: „Yahoo няма дневния бар за 22.12 —
+    SPY, QQQ и 13 ETF-а са от нашия запис на 23.12; движението на акциите за 23.12 не е проверено.“ (първото изречение — кратко: то стига до главната)."""
     from src import sessions as _ss
     bad = [g for g in (gaps or {}).get("gaps") or [] if not g.get("fill")]
     if not bad:
         return None
+    by_day = {f.get("day"): f for f in fills or [] if isinstance(f, dict)}
+    rec = [(g, (by_day.get(g["day"]) or {}).get("record") or {}) for g in bad]
+    if any(r.get("n") for _, r in rec):
+        heads, tails = [], []
+        unc = set((dd or {}).get("unchecked") or [])
+        for g, r in rec:
+            nx = _ss.next_session(dt.date.fromisoformat(g["day"])).isoformat()
+            why = ("отделната заявка: празна" if "second_have" in g and not g.get("second_have") else
+                   f"отделната заявка: {g['second_have']} от {g['n']}" if "second_have" in g else "отделната заявка не мина")
+            if r.get("n"):
+                tk = [t for t in ("SPY", "QQQ") if t in (r.get("tickers") or [])]
+                rest = r["n"] - len(tk)
+                who = (", ".join(tk) + (f" и още {rest} тикъра" if rest else "")) if tk else f"{r['n']} тикъра"
+                heads.append(f"Yahoo няма дневния бар за {_dm(g['day'])} — {who} {'е' if r['n'] == 1 else 'са'} от {r.get('label') or 'нашия запис'}; "
+                             f"движението на акциите за {_dm(nx)} не е проверено")
+            else:
+                heads.append(f"Yahoo няма дневния бар за {_dm(g['day'])} — движението за {_dm(nx)} не е проверено")
+            dd_bad = sorted(x for x in unc if x in (g["day"], nx))
+            tails.append(f"Кошницата за {_dm(g['day'])}: {g['have']} от {g['n']}, {why}; distribution days за {_dm(g['day'])} и {_dm(nx)} — "
+                         + ("не са проверени (" + ", ".join(_dm(x) for x in dd_bad) + ")" if dd_bad else "проверени по нашия запис")
+                         + (f"; {len(r['skipped'])} тикъра — не от записа (сплит / дивидент след деня)" if r.get("skipped") else ""))
+        return "; ".join(heads) + ". " + "; ".join(tails) + ". Средните и скрийнърът са по наличните сесии."
     parts = []
     for g in bad:
         nx = _ss.next_session(dt.date.fromisoformat(g["day"])).isoformat()

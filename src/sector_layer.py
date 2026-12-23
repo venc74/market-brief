@@ -203,7 +203,7 @@ def board_rows(data, spy, etfs: dict, lag: int | None = None, raw=None, divs=Non
             px = (raw[sym] if raw is not None and sym in raw.columns else data[sym]).dropna()   # 22.12.2026 (Е2): денят и седмицата — по суровата цена; RS — по коригираната
             day = round((float(px.iloc[-1]) / float(px.iloc[-2]) - 1) * 100, 2)          # 06.11.2026 (пакет 05–06.11, т. 6): промяната за деня (абсолютна)
             from src import day_fill as _df
-            if _df.unchecked(px.index[-1]):                                       # 23.12.2026 вечерта (gap-2312): денят след дупка — промяната би обхванала две сесии
+            if _df.unchecked(px.index[-1], sym):                                  # 23.12.2026 вечерта (gap-2312): денят след дупка — промяната би обхванала две сесии; 24.12 (gap-2412): освен ако редът е попълнен
                 day = None
             wk = round((float(px.iloc[-1]) / float(px.iloc[-6]) - 1) * 100, 2) if len(px) > 5 else None    # 18.11.2026 (спешно, т. 4): за 5 сесии (абсолютна)
             rows.append({"etf": sym, "sector": name, "chg_1d_pct": day, "chg_5d_pct": wk, "rs_4w": round(r4, 2), "rs_12w": round(r12, 2), "word": rs_word(r4, r12),
@@ -462,7 +462,7 @@ def sector_board(download=None, universe_sector: dict | None = None, trend: dict
             l.update((earnings_fn or next_earnings)(l["ticker"], today) or {})
     spy_1d = round((float(spy_raw.iloc[-1]) / float(spy_raw.iloc[-2]) - 1) * 100, 2) if len(spy_raw) > 1 else None      # 06.11.2026 (т. 6); 22.12 (Е2): по цената
     from src import day_fill as _df
-    if len(spy_raw) and _df.unchecked(spy_raw.index[-1]):                        # 23.12.2026 вечерта (gap-2312)
+    if len(spy_raw) and _df.unchecked(spy_raw.index[-1], "SPY"):                 # 23.12.2026 вечерта (gap-2312); 24.12 (gap-2412): по тикър
         spy_1d = None
     spy_5d = _chg_n(spy_raw, 5)                                                  # 18.11.2026 (спешно, т. 4): седмицата — за заглавието
     spy_div = dividend_note(divs, "SPY", spy_raw, spy)                           # 22.12.2026 (Е2): дивидент в последните 5 сесии → етикет със сметката с него
@@ -513,8 +513,8 @@ def market_day(board: dict | None, download=None, missed: list | None = None) ->
                 continue
             out["indexes"][s] = {"chg_1d_pct": round((float(c.iloc[-1]) / float(c.iloc[-2]) - 1) * 100, 2), "from_high_pct": round((float(c.iloc[-1]) / float(c.max()) - 1) * 100, 2)}
             from src import day_fill as _df
-            if _df.unchecked(c.index[-1]):                                       # 23.12.2026 вечерта (gap-2312): денят след дупка — „не е проверен“, без число
-                out["indexes"][s] = {**out["indexes"][s], "chg_1d_pct": None, "unchecked": _df.unchecked(c.index[-1])}
+            if _df.unchecked(c.index[-1], s):                                    # 23.12.2026 вечерта (gap-2312): денят след дупка — „не е проверен“, без число; 24.12 (gap-2412): по тикър
+                out["indexes"][s] = {**out["indexes"][s], "chg_1d_pct": None, "unchecked": _df.unchecked(c.index[-1], s)}
             dv = dividend_note(divs, s, c, adjd[s]) if adjd is not None and s in adjd.columns and not c.attrs.get("assembled") else None
             if dv and dv.get("last_day"):
                 out["indexes"][s]["div"] = dv                                   # 22.12.2026 (Е2): ex-дивидент днес — „с него +1.48%“ в етикета

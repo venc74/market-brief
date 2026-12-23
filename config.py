@@ -1400,6 +1400,20 @@ BAR_SECOND_REQUEST = int(os.getenv("BAR_SECOND_REQUEST", 1))      # 23.12.2026 (
 BAR_GAP_CHECK = int(os.getenv("BAR_GAP_CHECK", 1))
 BAR_GAP_SESSIONS = int(os.getenv("BAR_GAP_SESSIONS", 30))
 BAR_GAP_PERIOD = os.getenv("BAR_GAP_PERIOD", "3mo")                     # ≈ 63 сесии ≥ BAR_GAP_SESSIONS; period= — както скрийнърът (2y) и distribution days
+# 24.12.2026 (gap-2412, т. 1): НАШИЯТ запис на проверените дни — всяко пускане пази дневните бари от Yahoo (с цена и обем) за последните BAR_RECORD_BACK сесии
+# (data/bar_record/<ден>.json, поотделно с и без корекцията за дивидентите; първият проверен запис остава); дупка в средата се попълва ПЪРВО от него, после от
+# отделната заявка към Yahoo. Ден отпреди записа — от брифа, който го е проверил (SPY / QQQ — затварянето и присъдата за distribution day; индексите и секторите —
+# промяната за деня). Пазят се BAR_RECORD_KEEP_SESSIONS сесии (≥ BAR_GAP_SESSIONS). 0 — както до 24.12 (само Yahoo).
+BAR_RECORD = int(os.getenv("BAR_RECORD", 1))
+BAR_RECORD_DIR = DATA_DIR / "bar_record"
+BAR_RECORD_BACK = int(os.getenv("BAR_RECORD_BACK", 3))
+BAR_RECORD_KEEP_SESSIONS = int(os.getenv("BAR_RECORD_KEEP_SESSIONS", 35))
+# т. 4: сплит / дивидент СЛЕД деня — нашето предишно затваряне срещу днешното на Yahoo за същия ден: до BAR_RECORD_SAME_PCT — същото; до BAR_RECORD_DIV_MAX_PCT — корекция
+# за дивидент (цените × съотношението, обемът — както е); повече — сплит или друго: записът НЕ се ползва за тикъра (остава Yahoo / „не е проверен“). Следващото затваряне
+# на Yahoo срещу нашето — над BAR_RECORD_NEXT_MAX_X пъти в коя да е посока → също не се ползва (неуловен сплит).
+BAR_RECORD_SAME_PCT = float(os.getenv("BAR_RECORD_SAME_PCT", 0.05))
+BAR_RECORD_DIV_MAX_PCT = float(os.getenv("BAR_RECORD_DIV_MAX_PCT", 10))
+BAR_RECORD_NEXT_MAX_X = float(os.getenv("BAR_RECORD_NEXT_MAX_X", 1.8))
 # след скрийнъра: банер, ако повече от този дял от универса е с бар отпреди последната сесия. Фон на обикновен ден (15.10): 2 от 519 (EA делистната, WBD) = 0.4%.
 BAR_FRESHNESS_UNIVERSE_WARN_SHARE = float(os.getenv("BAR_FRESHNESS_UNIVERSE_WARN_SHARE", 0.02))
 # втори преглед (10.10.2026): дневните FRED серии (T10Y2Y) — допуск 2 NYSE сесии: облигационният пазар не работи в част от дните, в които NYSE работи

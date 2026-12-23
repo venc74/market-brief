@@ -55,7 +55,7 @@ first = multi(FX["gap_period_3mo"])
 empty = lambda ts, a, b: multi({})
 r = bf.gap_check(TODAY, fetch=lambda ts: first, fetch2=empty)
 assert r["checked"] == config.BAR_GAP_SESSIONS == 30 and r["to"] == G and r["from"] == "2026-11-10", r                          # 30 сесии без Деня на благодарността (26.11)
-assert [g["day"] for g in r["gaps"]] == [G] and r["gaps"][0] == {"day": G, "spy": False, "have": 0, "n": 20, "fill": False, "second_have": 0}, r["gaps"]
+assert [g["day"] for g in r["gaps"]] == [G] and r["gaps"][0] == {"day": G, "spy": False, "have": 0, "n": 20, "fill": False, "second_have": 0, "yahoo": False}, r["gaps"]     # 24.12 (gap-2412): + "yahoo"
 txt = bf.gap_text(r)
 assert txt == ("Yahoo няма дневния бар за 22.12 (SPY без бар, кошницата 0 от 20; отделната заявка: празна) — distribution days за 22.12 и 23.12 и движението "
                "за 23.12 не са проверени. Средните и скрийнърът са по наличните сесии (с една по-малко)."), txt

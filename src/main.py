@@ -21,6 +21,7 @@ from src.sector_layer import sector_rotation, leading_sectors
 from src.screener import run_screen
 from src import screener, sector_layer, data_warnings
 from src import day_fill                                    # 23.12.2026 (пакет 23.12, А1 / А5)
+from src import bar_record                                  # 24.12.2026 (gap-2412): нашият запис на проверените дни
 from src.enrich import enrich
 from src import enrich as enrich_mod
 from src.sizing import position_plan_v2, buy_stop_preview
@@ -527,16 +528,26 @@ def run(recompute: dict | None = None) -> dict:
     # от нея (src/day_fill.py — обвивка около yfinance TickerBase.history само в застоял ден; в обикновен ден — нищо)
     _bf_m = dict(bar_freshness.LAST_DIAG) if config.ENABLE_BAR_FRESHNESS else {}
     day_fill.reset()
+    bar_record.reset()                                                            # 24.12.2026 (gap-2412): записът и кешът — наново за пускането
     # 23.12.2026 вечерта (gap-2312): и дупките В СРЕДАТА (Yahoo: 21.12 → 23.12 без 22.12; probe гледа само последния бар) — последните BAR_GAP_SESSIONS сесии, всяка
     # липсваща — с отделна заявка за деня; ненамерена → редът се маха, а денят и следващата сесия са „не е проверен“ (distribution days, дневното движение) + банер
     bar_gaps = steps.step("bar_gaps", lambda: bar_freshness.gap_check(dt.date.fromisoformat(today)), fallback={},
                           enabled=bool(config.ENABLE_BAR_FRESHNESS and config.BAR_GAP_CHECK), label="Проверката за липсващи сесии в историята",
                           consequence="липсваща сесия в средата на историята не е проверена — промяната за деня след нея може да обхваща две сесии") or {}
-    _gap_map = {g["day"]: bool(g.get("fill")) for g in bar_gaps.get("gaps") or [] if g.get("day")}
+    # 24.12.2026 (gap-2412, т. 1): ПЪРВО нашият запис на проверените дни (src/bar_record.py), после отделната заявка към Yahoo — по тикър; Yahoo се пита по тикър само ако
+    # отделната заявка за кошницата е намерила деня. Обвивката се слага и в обикновен ден — само за записа на проверените бари (BAR_RECORD)
+    _gap_map = {g["day"]: bool(g.get("yahoo", g.get("fill") and g.get("fill_src") != "record")) for g in bar_gaps.get("gaps") or [] if g.get("day")}
+    _gap_rec = {g["day"]: bar_record.load(g["day"]) for g in bar_gaps.get("gaps") or [] if g.get("day") and g.get("record")} if config.BAR_RECORD else {}
     _stale = bool(_bf_m.get("expected") and (_bf_m.get("second") or _bf_m.get("ok") is False))
-    if _stale or _gap_map:
-        day_fill.install(_bf_m["expected"] if _stale else None, bool(_bf_m.get("second")), gaps=_gap_map)
+    if config.BAR_RECORD:
+        bar_record.set_days(_bf_m.get("expected") or bar_freshness.expected_session(dt.date.fromisoformat(today)))
+    if _stale or _gap_map or config.BAR_RECORD:
+        day_fill.install(_bf_m["expected"] if _stale else None, bool(_bf_m.get("second")), gaps=_gap_map, records=_gap_rec, capture=bool(config.BAR_RECORD))
     day_fill.set_unchecked(bar_gaps.get("gaps"), _bf_m.get("expected"))
+    entry_timing.KNOWN_DD = {}                                                    # gap-2412 (т. 2): присъдата от брифа, проверил деня (за деня на дупката)
+    for _d, _r in _gap_rec.items():
+        for _s, _v in ((_r or {}).get("verdict") or {}).items():
+            entry_timing.KNOWN_DD.setdefault(_s, {})[_d] = {**_v, "from": bar_record.label(_r)}
     # 17.12.2026 (пакет 17.12, А6): сесиите, които предишният бриф нямаше (застоял бар) — distribution days, макрото и книгите по Уиш ги описват / наваксват
     missed_sessions = bar_freshness.missed_sessions(data_rhythm.previous_brief(today) or {}, today, _bf_m.get("data_from") if _bf_m.get("ok") is False else None)
     entry_timing.MISSED_SESSIONS = list(missed_sessions)
@@ -1202,7 +1213,7 @@ def run(recompute: dict | None = None) -> dict:
                                        news_status=dict(news_aggregator.LAST_STATUS) if config.ENABLE_NEWS else None,
                                        fred_key_missing=not config.FRED_API_KEY, universe_sources=dict(screener.LAST_UNIVERSE_SOURCES),   # 30.10.2026: Nasdaq-100 липсваше тихо от 10.07
                                        breadth=next((i for i in thermo.get("indicators") or [] if str(i.get("name", "")).startswith("Market Breadth")), None))   # 20.10.2026: частичен провал
-    if (_gt := bar_freshness.gap_text(bar_gaps)):                                # 23.12.2026 вечерта (gap-2312): дупка в средата, която отделната заявка не попълни
+    if (_gt := bar_freshness.gap_text(bar_gaps, (day_fill.summary() or {}).get("gaps"), distribution_days)):     # 23.12.2026 вечерта (gap-2312); 24.12 (gap-2412): и нашият запис
         data_warns.append({"source": "bar_gaps", "level": "warn", "message": _gt})
     data_warns += steps.warnings({w.get("source") for w in data_warns})          # 20.10.2026 (етап 3б): провалена стъпка без собствен банер → един ред
     print(steps.log_line())
@@ -1305,7 +1316,11 @@ def run(recompute: dict | None = None) -> dict:
     if biotech_out:
         biotech_out = {**biotech_out, "move": steps.step("biotech_move", _biotech_move, fallback=None, label="Движението на кошницата „Биотехнологии“",
                                                          consequence="груповото движение в биотеха не е проверено днес")}
+    # 24.12.2026 (gap-2412, т. 1): проверените бари от това пускане → data/bar_record/<ден>.json (първият проверен запис остава; пазят се BAR_RECORD_KEEP_SESSIONS сесии)
+    bar_record_out = steps.step("bar_record", bar_record.save, fallback=None, enabled=bool(config.BAR_RECORD), label="Записът на проверените дневни бари",
+                                consequence="дупка в историята на Yahoo за днешните сесии ще се попълва само от брифа и от Yahoo")
     brief = {
+        "bar_record": bar_record_out,                                    # 24.12.2026 (gap-2412): {"days": {ден: {"added", "total"}}, "removed", "bytes"}
         "robotics": robotics_out,                                        # 19.12.2026 (Д)
         "biotech": biotech_out,                                          # 23.12.2026 (пакет 28.12, В)
         "group_moves": group_moves_out,                                  # 04.12.2026 (А1а): най-горе на страницата
