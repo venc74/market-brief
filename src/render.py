@@ -915,11 +915,34 @@ def novelty_row(screener: str, c: dict, today: str, name_map: dict | None = None
             "earnings": (c.get("earnings_gate") or {}).get("text") if (c.get("earnings_gate") or {}).get("soon") else None}
 
 
-def next_pio_release(today) -> str | None:
-    """27.11.2026 (уикенд пакет, т. 7): следващата дата на BEA „Personal Income and Outlays“ (PCE) от config.BEA_PIO_RELEASES — „23.12“; няма бъдеща → None. Чиста функция."""
+def next_pio_release(today, week: dict | None = None) -> str | None:
+    """
+    27.11.2026 (уикенд пакет, т. 7): следващата дата на BEA „Personal Income and Outlays“ (PCE) от config.BEA_PIO_RELEASES — „23.12 (BEA)“; няма → None. Чиста функция.
+    23.12.2026 (пакет 23.12, В4): първо календарът на седмицата (Nasdaq / ForexFactory — събитие PCE от днес нататък, с часа по Берлин), после графикът на BEA — и ДНЕС се брои
+    (до 23.12: „> днес“ и календарът не се четеше → „следващо публикуване: няма в графика“, а базовият PCE излизаше същия ден в 14:30 Берлин, по ForexFactory).
+    """
     d = str(today)[:10]
-    nxt = sorted(x for x in config.BEA_PIO_RELEASES if x > d)
-    return f"{nxt[0][8:10]}.{nxt[0][5:7]}" if nxt else None
+    try:
+        wsrc = (str((week or {}).get("source") or "").split(" ") or [""])[0] or "календара"     # „Nasdaq (api.nasdaq.com …)“ → „Nasdaq“
+        evs = sorted((str(e.get("date") or day.get("date"))[:10], e.get("time_ny") or "", e.get("source") or wsrc)
+                     for day in (week or {}).get("days") or [] for e in day.get("econ") or []
+                     if (e.get("kind") == "PCE" or "PCE" in str(e.get("event") or "")) and str(e.get("date") or day.get("date"))[:10] >= d)
+    except Exception:
+        evs = []
+    if evs:
+        dd, t, src = evs[0]
+        when = "днес" if dd == d else f"{dd[8:10]}.{dd[5:7]}"
+        try:
+            import datetime as _d
+            from zoneinfo import ZoneInfo
+            hh, mm = (int(x) for x in t.split(":"))
+            b = _d.datetime(int(dd[:4]), int(dd[5:7]), int(dd[8:10]), hh, mm, tzinfo=ZoneInfo("America/New_York")).astimezone(ZoneInfo("Europe/Berlin"))
+            when += f", {b:%H:%M} Берлин"
+        except Exception:
+            pass
+        return f"{when} ({src})"
+    nxt = sorted(x for x in config.BEA_PIO_RELEASES if x >= d)
+    return (("днес" if nxt[0] == d else f"{nxt[0][8:10]}.{nxt[0][5:7]}") + " (BEA)") if nxt else None
 
 
 def market_gap_day(brief: dict | None) -> dict | None:
@@ -1547,7 +1570,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         core_inflation=(brief.get("macro") or {}).get("core_inflation"), core_inflation_series=config.CORE_PCE_SERIES,      # 10.12.2026 (В5): серията — на плочката
         pce_core=(brief.get("macro") or {}).get("pce_core"),                  # 30.10.2026 (поправки от брифа, т. 6): базов PCE — в „Информативни“
         pce_pair=_pce_pair((brief.get("macro") or {}).get("core_inflation"), (brief.get("macro") or {}).get("pce_core")),     # 11.12.2026 (пакет 11.12, Б5)
-        pio_next=next_pio_release(brief.get("date") or today),               # 27.11.2026 (т. 7): следващото публикуване (BEA)
+        pio_next=next_pio_release(brief.get("date") or today, brief.get("week_calendar")),   # 27.11.2026 (т. 7); 23.12 (В4): и календарът (ForexFactory / Nasdaq)
         backtest=brief.get("backtest", {}),
         mp_tile_value=main_page.tile_value,
     )

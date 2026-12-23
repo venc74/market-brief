@@ -57,6 +57,6 @@ print("  ✓ червеният ред; „… календарът очаква
 print("── 4. РЕАЛНО: следващото публикуване на PCE — по графика на BEA ──")
 bea = (ROOT / "tests" / "fixtures" / "bea_schedule_2026-11-27.txt").read_text(encoding="utf-8")
 assert re.search(r"December 23 8:30 AM N ?ews Personal Income and Outlays, November 2026", bea) and config.BEA_PIO_RELEASES == ["2026-12-23"]
-assert render.next_pio_release("2026-11-27") == "23.12" and render.next_pio_release("2026-12-23") is None
+assert render.next_pio_release("2026-11-27") == "23.12 (BEA)" and render.next_pio_release("2026-12-23") == "днес (BEA)" and render.next_pio_release("2026-12-24") is None   # 23.12 (В4): днес се брои
 print("  ✓ 23.12 (BEA, Personal Income and Outlays за ноември)")
 print("\n✅ test_calendar_carry: всичко мина")

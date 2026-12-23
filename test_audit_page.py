@@ -75,7 +75,10 @@ def intended(lines: list[str], brief: dict, new: list[str] | None = None) -> lis
     tr = {c.get("ticker"): c for c in (brief.get("action") or []) + (brief.get("watchlist") or []) if render.is_trend(c)}
     out, inside = [], False
     fixes, have = name_fixes(brief), set(new or [])
+    pio = render.next_pio_release(brief.get("date"), brief.get("week_calendar"))           # 23.12.2026 (В4): и календарът — на 23.11 Core PCE беше 25.11 (Nasdaq), не 23.12
     for x in map(INTENDED, lines):
+        if pio:
+            x = re.sub(r"следващо публикуване: \d\d\.\d\d \(BEA\)", "следващо публикуване: " + pio, x)
         exp = render.watch_expected(brief)                                                     # 23.12.2026 (В1): наблюдаван тикър (САЩ) с цена от по-ранна сесия — „⚠ към ДД.ММ“
         for w in brief.get("watch") or []:
             wd = ((w.get("facts") or {}).get("price") or {}).get("date")
