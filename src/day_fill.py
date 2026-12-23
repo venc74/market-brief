@@ -105,6 +105,50 @@ def apply(df, sym: str, day: str, fill_row=None, covers: bool = True):
         return df, None
 
 
+def apply_gap(df, sym: str, day: str, fill_row=None, covers: bool = True):
+    """
+    gap-2312: дупка В СРЕДАТА — пипа се само редът за `day`: без Close → попълнен от fill_row(sym) или махнат; липсващ ред между първата и последната дата → добавен от fill_row.
+    Другите редове остават както са (последният дневен бар на Токио / Тайван идва с Close = NaN, а цената е в метаданните — 23.12 вечерта обвивката го махаше
+    и наблюдаваните 6324.T / 2049.TW паднаха на 22.12). → (df, "filled" | "dropped" | None). Чиста функция.
+    """
+    import pandas as pd
+    if df is None or len(df) == 0 or "Close" not in df.columns:
+        return df, None
+    try:
+        idx = pd.DatetimeIndex(df.index)
+        days = [_day_of(t) for t in idx]
+        at = [i for i, d in enumerate(days) if d == day]
+        if at and all(not _isnan(df["Close"].iloc[i]) for i in at):
+            return df, None
+        if not at and not (covers and days and days[0] < day < days[-1]):
+            return df, None
+        row = fill_row(sym) if fill_row else None
+        out = df.copy()
+        if row and not _isnan(row.get("Close")):
+            if at:
+                for i in at:
+                    for c in PRICE_COLS:
+                        if c in out.columns and c in row and _isnan(out[c].iloc[i]):
+                            out.iloc[i, out.columns.get_loc(c)] = row[c]
+            else:
+                ts = pd.Timestamp(day)
+                ts = ts.tz_localize(idx.tz) if idx.tz is not None else ts
+                new = {c: (row.get(c) if c in PRICE_COLS else (0.0 if c in ("Dividends", "Stock Splits", "Capital Gains") else float("nan"))) for c in out.columns}
+                out.loc[ts] = [new[c] for c in out.columns]
+                out = out.sort_index()
+            out.attrs.update(df.attrs)
+            return out, "filled"
+        if not at:
+            return df, None
+        keep = [i for i in range(len(days)) if not (days[i] == day and _isnan(df["Close"].iloc[i]))]
+        out = df.iloc[keep].copy()
+        out.attrs.update(df.attrs)
+        return out, "dropped"
+    except Exception as e:
+        print(f"[day_fill] {sym}: {type(e).__name__}: {e}")
+        return df, None
+
+
 def active() -> bool:
     return bool(ACTIVE.get("day") or ACTIVE.get("gaps"))
 
@@ -193,7 +237,7 @@ def install(day: str | None, fill: bool, gaps: dict | None = None) -> None:
         adj = kwargs.get("auto_adjust", args[6] if len(args) > 6 else True)
         out = df
         for g, gf in sorted((ACTIVE.get("gaps") or {}).items()):                 # gap-2312: дупките в средата — първо, по реда на датите
-            out, what = apply(out, self.ticker, g, (lambda s, g=g: one(self, adj, g)) if gf else None, covers=_covers(args, kwargs, g))
+            out, what = apply_gap(out, self.ticker, g, (lambda s, g=g: one(self, adj, g)) if gf else None, covers=_covers(args, kwargs, g))
             if what:
                 with _LOCK:
                     GSTATS[g][what].add(self.ticker)

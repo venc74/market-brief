@@ -53,9 +53,12 @@ r = bf.gap_check(TODAY, fetch=lambda ts: first, fetch2=empty)
 assert r["checked"] == config.BAR_GAP_SESSIONS == 30 and r["to"] == G and r["from"] == "2026-11-10", r                          # 30 сесии без Деня на благодарността (26.11)
 assert [g["day"] for g in r["gaps"]] == [G] and r["gaps"][0] == {"day": G, "spy": False, "have": 0, "n": 20, "fill": False, "second_have": 0}, r["gaps"]
 txt = bf.gap_text(r)
-assert txt == ("Yahoo няма дневния бар за 22.12 (SPY без бар, кошницата 0 от 20; отделната заявка за деня — празна) — distribution days за 22.12 и 23.12 и дневното "
-               "движение за 23.12 не са проверени. Средните и скрийнърът са по наличните сесии (с една по-малко)."), txt
-print("  ✓", txt)
+assert txt == ("Yahoo няма дневния бар за 22.12 (SPY без бар, кошницата 0 от 20; отделната заявка: празна) — distribution days за 22.12 и 23.12 и движението "
+               "за 23.12 не са проверени. Средните и скрийнърът са по наличните сесии (с една по-малко)."), txt
+# симулацията на 24.12 (23.12 вечерта): с „ — празна)“ главната режеше банера по средата на скобата
+sw = main_page.short_warning(txt)
+assert sw.count("(") == sw.count(")") and sw.endswith("не са проверени") and not sw.endswith("…"), sw
+print("  ✓", txt, "\n  главната:", sw)
 # СИНТЕТИЧНО: отделната заявка намира деня → попълва се, без банер
 spy_morning = {c: ST["explicit_2212"]["SPY|0"][c][0] for c in ("Open", "High", "Low", "Close", "Volume")}      # РЕАЛНО: отделната заявка сутринта на 23.12 (SPY 728.70)
 found = lambda ts, a, b: multi({t: [{"date": G, **spy_morning}] for t in ts})
@@ -74,6 +77,18 @@ d = [x.date().isoformat() for x in ins.index]
 assert what == "filled" and d[-3:] == ["2026-12-21", G, NX] and float(ins["Close"].iloc[-2]) == spy_morning["Close"] and ins.index.is_monotonic_increasing
 same, w2 = day_fill.apply(spy, "SPY", G, None)
 assert w2 is None and len(same) == len(spy) and same["Close"].notna().all(), "без попълване — нищо не се добавя (редът без цена — махнат, ако има)"
+# дупката пипа САМО своя ден (симулацията на 24.12: 6324.T / 2049.TW — последният бар с Close = NaN, а цената в метаданните; обвивката го махаше → „Токио, 22.12“)
+ins2, w3 = day_fill.apply_gap(spy, "SPY", G, lambda s: dict(spy_morning))
+assert w3 == "filled" and [x.date().isoformat() for x in ins2.index][-3:] == ["2026-12-21", G, NX]
+tok = spy.copy()
+tok.iloc[-1, tok.columns.get_loc("Close")] = float("nan")                                  # СИНТЕТИЧНО: последният бар без Close (както Токио след затварянето)
+kept, w4 = day_fill.apply_gap(tok, "6324.T", G, None)
+assert w4 is None and len(kept) == len(tok) and pd.isna(kept["Close"].iloc[-1]), "редът на друг ден остава"
+g_nan = frame(FX["gap_period_3mo"]["SPY"][:-1] + [{**FX["gap_period_3mo"]["SPY"][-1], "date": G, "Close": float("nan")}, FX["gap_period_3mo"]["SPY"][-1]])
+cut, w5 = day_fill.apply_gap(g_nan, "X", G, None)
+assert w5 == "dropped" and G not in [x.date().isoformat() for x in cut.index] and len(cut) == len(g_nan) - 1, "редът за деня на дупката без Close — махнат"
+end_before = frame([r for r in FX["gap_period_3mo"]["SPY"] if r["date"] < G])
+assert day_fill.apply_gap(end_before, "X", G, lambda s: dict(spy_morning))[1] is None, "серия, свършила преди дупката — не се дописва в края"
 day_fill.reset()
 u = day_fill.set_unchecked(r["gaps"], NX)
 assert u == {G: "Yahoo няма дневния бар за 22.12", NX: "Yahoo няма дневния бар за 22.12 — промяната за 23.12 би обхванала две сесии"}, u
@@ -98,10 +113,19 @@ try:
     h = yf.Ticker("SPY").history(period="40d")
     assert G not in [x.date().isoformat() for x in h.index] and day_fill.active()
     day_fill.reset()
-    assert TickerBase.history is fake and not day_fill.active()
+    def fake2(self, *a, **k):
+        f = frame(FX["dd_history_40d"]["SPY"])
+        f.iloc[-1, f.columns.get_loc("Close")] = float("nan")                              # СИНТЕТИЧНО: чужд тикър след затварянето
+        return f
+    TickerBase.history = fake2
+    day_fill.install(None, False, gaps={G: False})
+    h = yf.Ticker("6324.T").history(period="40d")
+    assert len(h) == len(FX["dd_history_40d"]["SPY"]) and pd.isna(h["Close"].iloc[-1]), "обвивката за дупка не маха последния бар на чужд тикър"
+    day_fill.reset()
+    assert TickerBase.history is fake2 and not day_fill.active()
 finally:
     TickerBase.history = real_orig
-print("  ✓ вмъкнат между 21.12 и 23.12; без отделна заявка — нищо; UNCHECKED = 22.12 и 23.12")
+print("  ✓ вмъкнат между 21.12 и 23.12; без отделна заявка — нищо; UNCHECKED = 22.12 и 23.12; последният бар без Close на друг ден — остава")
 
 
 print("── 3. distribution days (РЕАЛНО SPY / QQQ, period=40d): преди — 23.12 спрямо 21.12; след — 22.12 и 23.12 „не е проверен“ ──")

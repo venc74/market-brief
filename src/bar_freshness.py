@@ -188,11 +188,11 @@ def gap_text(gaps: dict | None) -> str | None:
     parts = []
     for g in bad:
         nx = _ss.next_session(dt.date.fromisoformat(g["day"])).isoformat()
-        why = ("отделната заявка за деня — празна" if "second_have" in g and not g.get("second_have") else
-               f"отделната заявка за деня — {g['second_have']} от {g['n']}" if "second_have" in g else
+        why = ("отделната заявка: празна" if "second_have" in g and not g.get("second_have") else           # без „ — “ в скобата: главната реже по нея
+               f"отделната заявка: {g['second_have']} от {g['n']}" if "second_have" in g else
                f"отделната заявка за деня не мина ({g['second_error']})" if g.get("second_error") else "отделната заявка — не е пускана")
         parts.append(f"{_dm(g['day'])} (SPY {'с бар' if g.get('spy') else 'без бар'}, кошницата {g['have']} от {g['n']}; {why}) — distribution days за {_dm(g['day'])} и "
-                     f"{_dm(nx)} и дневното движение за {_dm(nx)} не са проверени")
+                     f"{_dm(nx)} и движението за {_dm(nx)} не са проверени")
     return "Yahoo няма дневния бар за " + "; ".join(parts) + ". Средните и скрийнърът са по наличните сесии (с една по-малко)."
 
 
