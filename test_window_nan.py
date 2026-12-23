@@ -53,7 +53,7 @@ assert (last, wk, d) == (4.806, 4.796, dt.date(2026, 9, 8))                     
 assert s.iloc[-6] == 4.758 and round((last - s.iloc[-6]) * 100, 1) == 4.8 and round((last - wk) * 100, 1) == 1.0
 print("  ✓ РЕАЛНО ^TNX на 08.09.2026 (07.09 няма бар): котва 01.09 = 4.796 → +1.0 б.п.; позиционната (31.08 = 4.758) даваше +4.8 б.п.")
 g, _ = quiet(lambda: (patch({"^TNX": s}), ml.global_market_signals())[1])
-assert g["US10Y"] == {"value": 4.81, "chg_5d_bp": 1.0, "chg_1d_bp": 2.2, "chg_1d_date": "2026-09-08"}, g     # 03.11.2026: + последната завършена сесия
+assert g["US10Y"] == {"value": 4.81, "chg_5d_bp": 1.0, "chg_1d_bp": 2.2, "chg_1d_date": "2026-09-08", "bar_date": "2026-09-08"}, g     # 03.11.2026: + последната завършена сесия; 23.12.2026 (пакет 28.12, Г1): + датата на стойността
 print("  ✓ global_market_signals() през същия случай: US10Y {'value': 4.81, 'chg_5d_bp': 1.0}")
 
 v = real("^VIX", "2026-10-01")
@@ -115,7 +115,9 @@ nanv = real("^VIX", "2026-10-01"); nanv.iloc[-1] = float("nan")
 nant = real("^TNX", "2026-10-01"); nant.iloc[-1] = float("nan")
 patch({"^VIX": nanv, "^TNX": nant, "GC=F": real("GC=F", "2026-10-01")})
 g, log = quiet(ml.global_market_signals)
-assert "VIX" not in g and "US10Y" not in g and "Gold" in g
+assert "VIX" not in g and "Gold" in g
+# 23.12.2026 (пакет 28.12, Г1): доходността — редът без цена се маха (правилото от 23.12); стойността е от предишната завършена сесия С ДАТАТА ѝ, не „nan“ и не тихо
+assert g["US10Y"]["bar_date"] == str(nant.index[-2].date()) and g["US10Y"]["value"] == round(float(nant.iloc[-2]), 2), g["US10Y"]
 assert "nan" not in json.dumps(g).lower()
 assert "[macro] VIX failed" in log and "NaN Close" in log
 vi, log2 = quiet(th.vix_level)

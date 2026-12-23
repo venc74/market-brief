@@ -144,12 +144,19 @@ def lines(day: dict | None, board: dict | None, macro: dict | None, today: str |
     g = (macro or {}).get("global_signals") or {}
     vix, y10 = g.get("VIX") or {}, g.get("US10Y") or {}
     ln = []
+    def _at(x):                                                                    # 23.12.2026 (пакет 28.12, Г1): стойност не от сесията на брифа — с датата ѝ
+        bd = str(x.get("bar_date") or "")[:10]
+        return [f" (към {_dm(bd)})", False] if bd and as_of and bd != str(as_of)[:10] else None
     if isinstance(vix.get("value"), (int, float)):
         ln += [["VIX ", False], [f"{vix['value']:.2f}", True]]
         if isinstance(vix.get("chg_1d_pct"), (int, float)):
             ln.append([f" ({_n(vix['chg_1d_pct'], '+.1f')}%)", False])
+        if _at(vix):
+            ln.append(_at(vix))
     if isinstance(y10.get("value"), (int, float)):
         ln += [[" · " if ln else "", False], ["10Y ", False], [f"{y10['value']:.2f}%", True]]
+        if _at(y10):
+            ln.append(_at(y10))
         if isinstance(y10.get("chg_5d_bp"), (int, float)):
             ln.append([f" ({_n(y10['chg_5d_bp'], '+.1f')} б.п. за 5 сесии)", False])
     if ln:

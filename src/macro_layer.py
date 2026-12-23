@@ -545,6 +545,24 @@ def last_session_change(close, today: dt.date | None = None, bp: bool = False) -
     return {"chg_1d_bp": round((last - prev) * 100, 1), "chg_1d_date": d} if bp else {"chg_1d_pct": round((last / prev - 1) * 100, 2), "chg_1d_date": d}
 
 
+def yield_signal(close, today: dt.date | None = None) -> dict:
+    """
+    23.12.2026 (пакет 28.12, Г1): доходността (^TNX) от ЗАВЪРШЕНИТЕ сесии — {"value", "chg_5d_bp", "chg_1d_bp", "chg_1d_date", "bar_date"}; без тях → {}.
+    На 23.12 в 15:05 (преизчисляването) „10Y 5.02%“ беше частичната днешна стойност, а промяната — до 21.12 (Yahoo без бара от 22.12); страницата — без дата.
+    Чиста функция (today — за теста).
+    """
+    from src import sessions
+    try:
+        c = sessions.complete_bars(close.dropna(), today or dt.date.today())
+        if c is None or len(c) < 6:
+            return {}
+        last, wk, _ = last_and_week_ago(c)
+    except Exception:
+        return {}
+    return {"value": round(last, 2), "chg_5d_bp": round((last - wk) * 100, 1), **last_session_change(c, today, bp=True),
+            "bar_date": pd.Timestamp(c.index[-1]).date().isoformat()}
+
+
 def global_market_signals() -> dict:
     """
     DXY, VIX, gold, oil, copper, 10Y yield, MOVE — снимка + 5-дневна промяна.
@@ -584,6 +602,11 @@ def global_market_signals() -> dict:
                 # липсващ бар мести прозореца, NaN в последния бар стигаше до AI като "nan". Сега: последният бар
                 # на или преди 7 календарни дни назад (като MOVE от 25.09) и ValueError при NaN/липса → сигналът
                 # се пропуска с ред в лога (виж series_utils.last_and_week_ago).
+                if name in _YIELD_SIGNALS:                                   # 23.12.2026 (пакет 28.12, Г1): само завършените сесии и датата на стойността
+                    ys = yield_signal(hist["Close"])
+                    if ys:
+                        out[name] = ys
+                        continue
                 last, wk, _ = last_and_week_ago(hist["Close"])
                 if name in _YIELD_SIGNALS:
                     # FIX 2026-10-03 (пакет 2 т.5): доходностите се движат в БАЗИСНИ ПУНКТОВЕ, не в относителен %
