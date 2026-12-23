@@ -597,13 +597,14 @@ def group_moves_ctx(brief: dict | None) -> dict | None:
     04.12.2026 (пакет 30.11–04.12, А1а): редът „Движение на деня“ най-горе — премаркетът от карето в 15:05 (brief["preopen"]["group_moves"]) и предишната сесия от сутрешния
     бриф (brief["group_moves"]); под всеки — заглавията от пазарния пул с часа (UTC). Без движение / стар бриф → None. Чиста функция.
     """
-    blocks = [((brief or {}).get("preopen") or {}).get("group_moves"), (brief or {}).get("group_moves")]
+    blocks = [((brief or {}).get("preopen") or {}).get("group_moves"), *((brief or {}).get("group_moves_missed") or []), (brief or {}).get("group_moves")]   # 23.12.2026 (А6)
     rows, rules = [], []
     from src import group_moves as _gm
     for b in blocks:
         if not isinstance(b, dict):
             continue
-        rules.append(("премаркетът в 09:05 Ню Йорк" if b.get("kind") == "pm" else "предишната сесия") + ": " + (b.get("rule") or ""))
+        if b.get("kind") != "missed":                                             # пропуснатата сесия — по правилото на сесията (същият ред)
+            rules.append(("премаркетът в 09:05 Ню Йорк" if b.get("kind") == "pm" else "предишната сесия") + ": " + (b.get("rule") or ""))
         if not b.get("rows"):                                                     # 10.12.2026 (пакет 10.12, А2): правилото е минало, група няма — ред, не тишина
             rows.append({"text": _gm.none_text(b), "headlines": [], "sign": 0, "none": True})
             continue

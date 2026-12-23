@@ -58,7 +58,7 @@ STEP4 = {"crypto", "merger_pre", "event_labels", "pre_reaction_labels", "market_
 STEP5 = {"qm_market", "ins_watch"}                                                                                                               # 03.11.2026 (разходката, т. 11): QQQ спрямо SMA10 / SMA20 — банерът е на обвивката
 STEP6 = {"week_calendar", "deal_buyers", "offering", "volume_alarm", "market_rule", "overnight", "earnings_glb", "novelty", "market_gap_labels",
          "group_moves", "inorganic", "earnings_gap_labels", "bls_key", "glb_card_earnings_gap", "bar_assembly", "econ_yesterday", "fundamentals_third",
-         "robotics", "robotics_move", "money_tile"}                                                    # 04.12.2026 (пакет 30.11–04.12, А1а): груповото движение; А2: ръстът от придобиване; А10: пробив с гап от отчета                                                                                                    # 16.11.2026 (пакет 16.11, т. 8, 15, 13): календарът, купувачите, емисиите
+         "robotics", "robotics_move", "money_tile", "group_moves_missed"}                                                    # 04.12.2026 (пакет 30.11–04.12, А1а): груповото движение; А2: ръстът от придобиване; А10: пробив с гап от отчета                                                                                                    # 16.11.2026 (пакет 16.11, т. 8, 15, 13): календарът, купувачите, емисиите
 # 07.12.2026: bls_key — проверката на ключа за BLS API v2 (редът „BLS ключ: …“), в STEP6
 ALL = STEP1 | STEP2 | STEP3 | STEP4 | STEP5 | STEP6
 assert set(names) == ALL and len(names) == len(ALL), sorted(set(names) ^ ALL)

@@ -204,9 +204,24 @@ RS_LINE_STAY = config.RS_LINE_STAY                       # 09.10: оставан
 LAST_RS_HELD: set[str] = set()                           # тикърите със състояние от предишния run (за explain_exclusion) в последния run_screen
 LAST_RS_EVALUATED: set[str] = set()                      # тикърите с данни в последния technical_screen (останалите пазят състоянието си)
 LAST_BAR_DATES: dict[str, str] = {}                      # 16.10.2026: последната дата с бар на всеки тикър в последния technical_screen (bar_freshness.universe — застоял бар)
+MISSED_SESSIONS: list[str] = []                             # 23.12.2026 (пакет 23.12, А6): сесиите, които предишният бриф не видя (main ги задава) — промяната им за груповото движение
+LAST_MISSED_CHG: dict[str, dict] = {}                       # {сесия: {тикър: %}} (и SPY) — по същите дневни бари като LAST_DAY_CHG
 LAST_DAY_CHG: dict[str, dict] = {}                        # 04.12.2026 (пакет 30.11–04.12, А1а): {тикър: {"date", "pct"}} — последното затваряне спрямо предишното (груповото движение; и "SPY")
 LAST_TREND: dict[str, dict] = {}                          # 30.10.2026 (т. 7): над / под 50DMA и 200DMA и промяната за 1 месец на всеки тикър в последния technical_screen — за лидерите в секторната карта
 
+
+
+def _missed_chg(close, sym: str) -> None:
+    """23.12.2026 (пакет 23.12, А6): промяната на sym за всяка пропусната сесия (затварянето ѝ спрямо предишния бар) → LAST_MISSED_CHG[сесия][sym]. Без бар за сесията — нищо."""
+    for m in MISSED_SESSIONS:
+        try:
+            dates = [d.date().isoformat() for d in close.index]
+            if m in dates:
+                k = dates.index(m)
+                if k >= 1 and float(close.iloc[k - 1]) > 0 and close.iloc[k] == close.iloc[k]:
+                    LAST_MISSED_CHG.setdefault(m, {})[sym] = round((float(close.iloc[k]) / float(close.iloc[k - 1]) - 1) * 100, 2)
+        except Exception:
+            pass
 
 def load_rs_state(path=None) -> set[str]:
     """Тикърите, преминали техническия списък при предишния успешен run (data/screener_rs_state.json); липсващ/повреден файл → празно множество (чист старт), никога изключение."""
@@ -374,6 +389,8 @@ def technical_screen(universe: list[str], batch_size: int = 100, held: set[str] 
             spy = spy.iloc[:, 0]
         spy = spy.dropna()
         LAST_DAY_CHG.clear()
+        LAST_MISSED_CHG.clear()
+        _missed_chg(spy, "SPY")
         if len(spy) >= 2:                                                                            # 04.12.2026 (А1а): SPY за същия ден
             LAST_DAY_CHG["SPY"] = {"date": spy.index[-1].date().isoformat(), "pct": round((float(spy.iloc[-1]) / float(spy.iloc[-2]) - 1) * 100, 2), "close": float(spy.iloc[-1])}
         if len(spy) == 0:
@@ -406,6 +423,7 @@ def technical_screen(universe: list[str], batch_size: int = 100, held: set[str] 
                     last = float(c.iloc[-1])
                     LAST_TREND[sym] = {"above_50": last > float(c.iloc[-50:].mean()), "above_200": last > float(c.iloc[-200:].mean()),
                                        "chg_1m_pct": round((last / float(c.iloc[-22]) - 1) * 100, 1)}          # 1 месец = 21 сесии (както карето „Контекст“)
+                _missed_chg(c, sym)                                                                      # 23.12.2026 (А6): и пропуснатите сесии
                 if len(c) >= 2 and float(c.iloc[-2]) > 0:                                                # 04.12.2026 (А1а): дневната промяна — за груповото движение
                     LAST_DAY_CHG[sym] = {"date": c.index[-1].date().isoformat(), "pct": round((float(c.iloc[-1]) / float(c.iloc[-2]) - 1) * 100, 2), "close": float(c.iloc[-1])}   # 22.12.2026 (В4): + close
                 score = rs_score(df["Close"])

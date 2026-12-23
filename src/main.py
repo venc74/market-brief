@@ -532,6 +532,7 @@ def run(recompute: dict | None = None) -> dict:
     # 17.12.2026 (пакет 17.12, А6): сесиите, които предишният бриф нямаше (застоял бар) — distribution days, макрото и книгите по Уиш ги описват / наваксват
     missed_sessions = bar_freshness.missed_sessions(data_rhythm.previous_brief(today) or {}, today, _bf_m.get("data_from") if _bf_m.get("ok") is False else None)
     entry_timing.MISSED_SESSIONS = list(missed_sessions)
+    screener.MISSED_SESSIONS = list(missed_sessions)                              # 23.12.2026 (А6): промяната на пропуснатата сесия — за груповото движение
     entry_timing.EXPECTED_SESSION = _bf_m.get("expected")                         # 23.12.2026 (А2): без бар за нея → „не е проверен“ (а не „не е distribution day“)
     # 17.12.2026 (пакет 17.12, А5): застоял бар и след изчакването → липсващите сесии от 5-мин. за режима, distribution days и макрото (bar_assembly)
     assembled_bars = {}
@@ -1214,6 +1215,18 @@ def run(recompute: dict | None = None) -> dict:
                                  pool=list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT), names=_display_names(), day=day, basis=basis)
     group_moves_out = steps.step("group_moves", _group_moves, fallback=None, label="Груповото движение на предишната сесия",
                                  consequence="редът „Движение на предишната сесия“ липсва днес — груповите ходове не са проверени")
+
+    def _group_moves_missed():                                                   # 23.12.2026 (пакет 23.12, А6): сесията, която предишният бриф не видя (застоял бар) — същото правило
+        from src import group_moves
+        out = []
+        for m in screener.MISSED_SESSIONS:
+            chg = dict(screener.LAST_MISSED_CHG.get(m) or {})
+            spy = chg.pop("SPY", None)
+            out.append(group_moves.build(chg, "missed", spy=spy, industry=screener.LAST_UNIVERSE_INDUSTRY, universe=list(screener.LAST_UNIVERSE_INDUSTRY),
+                                         pool=list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT), names=_display_names(), day=m, basis=f"универсът {len(chg)}"))
+        return out
+    group_moves_missed = steps.step("group_moves_missed", _group_moves_missed, fallback=[], enabled=bool(missed_sessions), label="Груповото движение на пропуснатата сесия",
+                                    consequence="пропуснатата сесия не е проверена за групово движение")
     # 19.12.2026 (пакет 19.12, Д): темата „Роботика“ — кошницата (KOID / BOTZ / ROBO + имената от новините), новините и новите имена; без AI (src/robotics.py)
     def _robotics():
         from src import robotics
@@ -1243,6 +1256,7 @@ def run(recompute: dict | None = None) -> dict:
     brief = {
         "robotics": robotics_out,                                        # 19.12.2026 (Д)
         "group_moves": group_moves_out,                                  # 04.12.2026 (А1а): най-горе на страницата
+        "group_moves_missed": group_moves_missed or [],                  # 23.12.2026 (А6): „Пропусната сесия (ДД.ММ): …“
         "date": today,
         "generated_utc": run_started_utc.isoformat(timespec="seconds"),  # 04.12.2026 (Б5): часът на брифа (за „ново“ в следващия)
         "macro": macro,

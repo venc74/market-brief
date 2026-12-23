@@ -109,9 +109,11 @@ def header(brief: dict) -> dict:
 def moves(brief: dict) -> list[str]:
     """Само групите над праговете, по един ред: „Движение на деня: Semiconductor Materials & Equipment — 5 от 9 имена (ONTO +7.1%, KLAC +6.3%, …)“; без група — []."""
     out = []
-    for b in (((brief.get("preopen") or {}).get("group_moves")), brief.get("group_moves")):
+    for b in (((brief.get("preopen") or {}).get("group_moves")), *(brief.get("group_moves_missed") or []), brief.get("group_moves")):     # 23.12.2026 (А6): + пропуснатата сесия
         for r in (b or {}).get("rows") or []:
-            head = "Движение на деня" if (b or {}).get("kind") == "pm" else "Движение на предишната сесия"
+            d = str((b or {}).get("day") or "")
+            head = ("Движение на деня" if (b or {}).get("kind") == "pm" else f"Пропусната сесия ({d[8:10]}.{d[5:7]})" if (b or {}).get("kind") == "missed" and len(d) >= 10
+                    else "Движение на предишната сесия")
             names = [x for x in r.get("names") or [] if len(x) >= 2]
             if r.get("group") and names:
                 out.append(f"{head}: {r['group']} — {r.get('n')} от {r.get('of')} имена (" + ", ".join(f"{t} {pct(p)}" for t, p, *_ in names[:8]) + (", …" if len(names) > 8 else "") + ")")
