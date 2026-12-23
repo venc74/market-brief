@@ -312,7 +312,7 @@ def main(now_utc=None, run_fn=None, probe_fn=None) -> int:
         print(f"[recompute] не е нужно: {'няма сутрешен бриф' if not old else 'вече е преизчислен' if old.get('recomputed') else 'сутрешният бриф е по пресен дневен бар'}")
         return 0
     try:
-        pr = (probe_fn or bar_freshness.probe)(dt.date.fromisoformat(day))
+        pr = (probe_fn or bar_freshness.probe_both)(dt.date.fromisoformat(day))       # 23.12.2026 (А5): и отделната заявка само за деня
     except Exception as e:
         pr = {"ok": None, "error": type(e).__name__}
     if not pr.get("ok"):

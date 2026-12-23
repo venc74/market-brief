@@ -110,6 +110,6 @@ assert screener.LAST_BAR_DATES == {"QQQ": "2026-09-25", "AAPL": "2026-09-25", "M
 print("  ✓ LAST_BAR_DATES = 25.09 за трите")
 src = (ROOT / "src" / "main.py").read_text(encoding="utf-8")
 assert src.index("bar_freshness.wait_for_fresh(dt.date.fromisoformat(today))") < src.index("macro = collect_macro_layer()")
-assert src.index("bar_freshness.universe(screener.LAST_BAR_DATES") < src.index("health = health_monitor.check(") and '"bar_freshness": dict(bar_freshness.LAST_DIAG)' in src
+assert src.index("bar_freshness.universe(screener.LAST_BAR_DATES") < src.index("health = health_monitor.check(") and '"bar_freshness": {**dict(bar_freshness.LAST_DIAG)' in src
 print("  ✓ main: изчакването е преди първото теглене (макро), делът на универса — преди здравната проверка; brief['bar_freshness']")
 print("\n✅ test_bar_freshness: всичко мина")

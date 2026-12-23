@@ -12,7 +12,10 @@
   • expected_session(today) — последната NYSE сесия преди деня на брифа (брифът е преди отварянето);
   • last_bar_dates(tickers, fetch) — последната дата с Close за всеки тикър (един yf.download, period 10d); fetch(tickers) → DataFrame във формата на yf.download (тестовете го подменят);
   • probe(today, fetch) — SPY + config.BAR_FRESHNESS_PROBE: пресни ли са (SPY задължително, кошницата ≥ BAR_FRESHNESS_MIN_SHARE);
-  • wait_for_fresh(today, fetch, sleep, clock) — нов опит на BAR_FRESHNESS_RETRY_SEC до BAR_FRESHNESS_MAX_WAIT_SEC; резултатът е в LAST_DIAG;
+  • second_request(today, fetch2) / probe_both(today, fetch, fetch2) — 23.12.2026 (пакет 23.12, А5): обичайната заявка (period=10d) връщаше за 22.12 ред с обем и без Close
+    (916 от 917), а отделна заявка САМО за деня (start / end) — пълния бар (915 от 917). Затова при застоял резултат — веднага втората заявка, ПРЕДИ изчакването;
+    намерила деня → ok (second: True) и main.run попълва редовете от нея (src/day_fill.py);
+  • wait_for_fresh(today, fetch, sleep, clock, fetch2) — нов опит на BAR_FRESHNESS_RETRY_SEC до BAR_FRESHNESS_MAX_WAIT_SEC; резултатът е в LAST_DIAG;
   • universe(last_dates, card_tickers, today) — след скрийнъра: колко от универса са със стар бар и кои карти са засегнати (LAST_DIAG["universe"]);
   • message(diag) — текстът за здравната проверка (един банер: "Здравна проверка: дневните данни са от ДД.ММ (Yahoo не е обновил) …") или None.
 Graceful: провал на тегленето → не чака безкрайно и не вдига; без резултат → без банер от този модул (провалът на Yahoo има свои банери).
@@ -75,7 +78,39 @@ def probe(today, fetch=None) -> dict:
             "stale": sorted(t for t in basket if t not in fresh), "data_from": data_from}
 
 
-def wait_for_fresh(today, fetch=None, sleep=time.sleep, clock=time.monotonic) -> dict:
+def second_request(today, fetch2=None) -> dict:
+    """
+    23.12.2026 (А5): отделна заявка само за очаквания ден (start = денят, end = следващият) за SPY + кошницата → същият формат като probe(). fetch2(tickers, start, end) — за
+    тестовете. Провал → вдига (probe_both го хваща).
+    """
+    exp = expected_session(today)
+    nxt = (dt.date.fromisoformat(exp) + dt.timedelta(days=1)).isoformat()
+    if fetch2 is None:
+        import yfinance as yf
+        fetch2 = lambda ts, a, b: yf.download(list(ts), start=a, end=b, progress=False, auto_adjust=config.SCREENER_AUTO_ADJUST, group_by="ticker", threads=True)
+    return probe(today, lambda ts: fetch2(ts, exp, nxt))
+
+
+def probe_both(today, fetch=None, fetch2=None) -> dict:
+    """
+    probe() и, ако денят липсва (или е без цена), веднага second_request() — преди изчакването (А5). Намерен във втората → {**втората, ok: True, second: True,
+    first: {spy_last, basket_fresh, data_from}}; иначе — първата с "second_tried" (колко от кошницата имаше втората). Тестове с fetch и без fetch2 — без втора заявка (както до 23.12).
+    """
+    p = probe(today, fetch)
+    if p.get("ok") or (fetch is not None and fetch2 is None) or not config.BAR_SECOND_REQUEST:
+        return p
+    try:
+        s = second_request(today, fetch2)
+    except Exception as e:
+        print(f"[bars] втората заявка за {_dm(p['expected'])}: {type(e).__name__}: {e}")
+        return {**p, "second_tried": {"error": type(e).__name__}}
+    if s.get("ok"):
+        print(f"[bars] обичайната заявка няма цена за {_dm(p['expected'])} (SPY: {_dm(p.get('spy_last'))}); отделната заявка само за деня я има — {s['basket_fresh']}/{s['basket_n']}")
+        return {**s, "ok": True, "second": True, "first": {"spy_last": p.get("spy_last"), "basket_fresh": p.get("basket_fresh"), "data_from": p.get("data_from")}}
+    return {**p, "second_tried": {"basket_fresh": s.get("basket_fresh"), "spy_last": s.get("spy_last")}}
+
+
+def wait_for_fresh(today, fetch=None, sleep=time.sleep, clock=time.monotonic, fetch2=None) -> dict:
     """
     Пресни ли са дневните барове за последната сесия; ако не — нов опит на BAR_FRESHNESS_RETRY_SEC до BAR_FRESHNESS_MAX_WAIT_SEC. Връща (и пише в LAST_DIAG)
     {ok, expected, attempts, waited_sec, spy_last, basket_fresh, basket_n, stale, data_from, error}. Провал на тегленето (изключение, не стар бар) → най-много
@@ -86,7 +121,7 @@ def wait_for_fresh(today, fetch=None, sleep=time.sleep, clock=time.monotonic) ->
     while True:
         attempts += 1
         try:
-            last = probe(today, fetch)
+            last = probe_both(today, fetch, fetch2)                               # 23.12.2026 (А5): и отделната заявка за деня — преди изчакването
             last["error"] = None
         except Exception as e:
             errors += 1
@@ -99,7 +134,8 @@ def wait_for_fresh(today, fetch=None, sleep=time.sleep, clock=time.monotonic) ->
         sleep(config.BAR_FRESHNESS_RETRY_SEC)
     LAST_DIAG.update(last, attempts=attempts, waited_sec=int(round(clock() - t0)))
     if LAST_DIAG.get("ok"):
-        print(f"[bars] дневните барове са за {_dm(LAST_DIAG['expected'])}" + (f" (след {LAST_DIAG['waited_sec'] // 60} мин изчакване)" if attempts > 1 else ""))
+        print(f"[bars] дневните барове са за {_dm(LAST_DIAG['expected'])}" + (f" (след {LAST_DIAG['waited_sec'] // 60} мин изчакване)" if attempts > 1 else "")
+              + (" — от отделната заявка за деня (обичайната връща ред без цена)" if LAST_DIAG.get("second") else ""))
     elif LAST_DIAG.get("ok") is False:
         print(f"[bars] ⚠ дневните данни са от {_dm(LAST_DIAG.get('data_from'))}, очаквана сесия {_dm(LAST_DIAG['expected'])} — брифът тръгва с банер")
     return dict(LAST_DIAG)

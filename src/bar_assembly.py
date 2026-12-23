@@ -81,8 +81,11 @@ def prepare(days: list[str], symbols=None, fetch=None) -> dict:
 def patch(hist, sym: str):
     """
     Дневните бари на sym + сглобените след последния им ден (hist.attrs["assembled"] = [дати]). Обемът — мащабиран по „дневен / 5-мин.“ на предишната
-    сесия (без него — NaN: обемът на сглобения бар не се сравнява). Без сглобено или грешка → hist както е.
+    сесия (без него — NaN: обемът на сглобения бар не се сравнява). Без сглобено или грешка → hist както е. 23.12.2026 (А1): редовете без Close се махат ВИНАГИ
+    (до 23.12 ред с обем и без цена за 22.12 „беше“ последният ден → сглобеният бар не се слагаше: SPY тренд „без данни“, distribution days — NaN).
     """
+    from src.day_fill import priced
+    hist = priced(hist)                                                           # 23.12.2026 (А1): ред без Close (22.12 — обем без цена) е липсващ ден, не „денят го има“
     rows = PATCHES.get(sym) or []
     if hist is None or not rows or len(hist) == 0:
         return hist

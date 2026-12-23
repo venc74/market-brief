@@ -1310,6 +1310,7 @@ BAR_FRESHNESS_PROBE = ("SPY", "QQQ", "IWM", "AAPL", "MSFT", "NVDA", "AMZN", "GOO
 BAR_FRESHNESS_MIN_SHARE = float(os.getenv("BAR_FRESHNESS_MIN_SHARE", 0.95))     # дял от кошницата с пресен бар (SPY — задължително)
 BAR_FRESHNESS_RETRY_SEC = int(os.getenv("BAR_FRESHNESS_RETRY_SEC", 300))
 BAR_FRESHNESS_MAX_WAIT_SEC = int(os.getenv("BAR_FRESHNESS_MAX_WAIT_SEC", 1500))
+BAR_SECOND_REQUEST = int(os.getenv("BAR_SECOND_REQUEST", 1))      # 23.12.2026 (пакет 23.12, А5): денят без цена в обичайната заявка → отделна заявка само за деня, преди изчакването; редовете — от нея (src/day_fill.py)
 # след скрийнъра: банер, ако повече от този дял от универса е с бар отпреди последната сесия. Фон на обикновен ден (15.10): 2 от 519 (EA делистната, WBD) = 0.4%.
 BAR_FRESHNESS_UNIVERSE_WARN_SHARE = float(os.getenv("BAR_FRESHNESS_UNIVERSE_WARN_SHARE", 0.02))
 # втори преглед (10.10.2026): дневните FRED серии (T10Y2Y) — допуск 2 NYSE сесии: облигационният пазар не работи в част от дните, в които NYSE работи

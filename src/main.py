@@ -20,6 +20,7 @@ from src.thermometer import build_thermometer, thermometer_unavailable, apply_di
 from src.sector_layer import sector_rotation, leading_sectors
 from src.screener import run_screen
 from src import screener, sector_layer, data_warnings
+from src import day_fill                                    # 23.12.2026 (пакет 23.12, А1 / А5)
 from src.enrich import enrich
 from src import enrich as enrich_mod
 from src.sizing import position_plan_v2, buy_stop_preview
@@ -522,8 +523,13 @@ def run(recompute: dict | None = None) -> dict:
     steps.step("bar_freshness", lambda: bar_freshness.wait_for_fresh(dt.date.fromisoformat(today)), enabled=config.ENABLE_BAR_FRESHNESS,
                label="Проверката за свеж дневен бар", consequence="ако Yahoo не е обновил последната сесия, картите може да са върху стария бар без предупреждение")
 
-    # 17.12.2026 (пакет 17.12, А6): сесиите, които предишният бриф нямаше (застоял бар) — distribution days, макрото и книгите по Уиш ги описват / наваксват
+    # 23.12.2026 (пакет 23.12, А1 / А5): ред без Close (22.12 — обем без цена) е липсващ ден навсякъде; отделната заявка за деня го е намерила → редовете се попълват
+    # от нея (src/day_fill.py — обвивка около yfinance TickerBase.history само в застоял ден; в обикновен ден — нищо)
     _bf_m = dict(bar_freshness.LAST_DIAG) if config.ENABLE_BAR_FRESHNESS else {}
+    day_fill.reset()
+    if _bf_m.get("expected") and (_bf_m.get("second") or _bf_m.get("ok") is False):
+        day_fill.install(_bf_m["expected"], bool(_bf_m.get("second")))
+    # 17.12.2026 (пакет 17.12, А6): сесиите, които предишният бриф нямаше (застоял бар) — distribution days, макрото и книгите по Уиш ги описват / наваксват
     missed_sessions = bar_freshness.missed_sessions(data_rhythm.previous_brief(today) or {}, today, _bf_m.get("data_from") if _bf_m.get("ok") is False else None)
     entry_timing.MISSED_SESSIONS = list(missed_sessions)
     # 17.12.2026 (пакет 17.12, А5): застоял бар и след изчакването → липсващите сесии от 5-мин. за режима, distribution days и макрото (bar_assembly)
@@ -1255,7 +1261,7 @@ def run(recompute: dict | None = None) -> dict:
         "screener_status": dict(screener.LAST_STATUS),                  # 19.10.2026 (т. 12): с история / универс / партиди — нормата за прага на банера
         "news_diag": dict(news_aggregator.LAST_DIAG) if config.ENABLE_NEWS else None,     # 29.10.2026: какво махнаха проверките на новините (празното "защо" на 29.10 не се виждаше)
         "market_calendar_note": setup_rules.market_calendar_note(dt.date.fromisoformat(today)),     # 16.10.2026 (В2б): утре / в понеделник NYSE не работи или затваря рано
-        "bar_freshness": dict(bar_freshness.LAST_DIAG),                 # 16.10.2026: застоял дневен бар (изчакване, дял на универса, засегнати карти)
+        "bar_freshness": {**dict(bar_freshness.LAST_DIAG), **({"day_fill": day_fill.summary()} if day_fill.active() else {})},     # 16.10.2026; 23.12 (А5) — и попълнените от отделната заявка
         "data_canary": canary,                                           # С5: split корекцията на Yahoo (NVDA 07.06.2024)
         "glb_status": dict(glb_screener.LAST_STATUS) if config.ENABLE_GLB_SCREENER else None,     # С3: изпълнен ли е, колко партиди/тикъра
         "corp_actions": corp_diag,
