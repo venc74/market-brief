@@ -169,6 +169,8 @@ def none_text(block: dict) -> str:
     head = "Движение на деня (премаркетът)" if kind == "pm" else (f"Движение на предишната сесия ({day[8:10]}.{day[5:7]})" if len(day) >= 10 else "Движение на предишната сесия")
     if kind == "missed" and len(day) >= 10:                                        # 23.12.2026 (А6)
         head = f"Пропусната сесия ({day[8:10]}.{day[5:7]})"
+    if block.get("unchecked"):                                                     # 23.12.2026 вечерта (gap-2312): денят след дупка в средата
+        return f"{head}: не е проверено — {block['unchecked']}"
     if not block.get("n_moves"):
         return f"{head}: не се провери — няма цени"
     c = block.get("closest")

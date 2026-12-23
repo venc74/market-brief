@@ -1216,6 +1216,8 @@ def run(recompute: dict | None = None) -> dict:
         from src import group_moves
         chg = {t: v["pct"] for t, v in screener.LAST_DAY_CHG.items()}
         spy, day = chg.pop("SPY", None), (screener.LAST_DAY_CHG.get("SPY") or {}).get("date")
+        if day_fill.unchecked(day):                                              # 23.12.2026 вечерта (gap-2312): денят след дупка — промяната обхваща две сесии
+            return {**group_moves.build({}, "day", spy=None, industry={}, day=day), "unchecked": day_fill.unchecked(day)}
         extra = [t for t in group_moves.theme_tickers() if t not in chg]                         # NET, ZS и др. — извън универса
         n_univ = len(chg)
         chg.update({t: v["pct"] for t, v in group_moves.extra_closes(extra).items() if v.get("date") == day})
@@ -1230,6 +1232,9 @@ def run(recompute: dict | None = None) -> dict:
         from src import group_moves
         out = []
         for m in screener.MISSED_SESSIONS:
+            if day_fill.unchecked(m):                                            # gap-2312
+                out.append({**group_moves.build({}, "missed", spy=None, industry={}, day=m), "unchecked": day_fill.unchecked(m)})
+                continue
             chg = dict(screener.LAST_MISSED_CHG.get(m) or {})
             spy = chg.pop("SPY", None)
             out.append(group_moves.build(chg, "missed", spy=spy, industry=screener.LAST_UNIVERSE_INDUSTRY, universe=list(screener.LAST_UNIVERSE_INDUSTRY),
@@ -1251,6 +1256,8 @@ def run(recompute: dict | None = None) -> dict:
         from src import group_moves, robotics
         chg = {t: v["pct"] for t, v in screener.LAST_DAY_CHG.items()}
         day = (screener.LAST_DAY_CHG.get("SPY") or {}).get("date")
+        if day_fill.unchecked(day):                                              # 23.12.2026 вечерта (gap-2312)
+            return {"kind": "day", "day": day, "text": None, "unchecked": day_fill.unchecked(day), "n": None, "of": len(robotics_out.get("members") or [])}
         tk = [m["ticker"] for m in robotics_out["members"] if m.get("ticker") and ":" not in m["ticker"]]
         extra = group_moves.extra_closes([t for t in tk if t not in chg])
         chg.update({t: v["pct"] for t, v in extra.items() if v.get("date") == day})

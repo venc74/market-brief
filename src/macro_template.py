@@ -102,6 +102,9 @@ def lines(day: dict | None, board: dict | None, macro: dict | None, today: str |
         except Exception:
             pass
     idx = (day or {}).get("indexes") or {}
+    unc = next((x.get("unchecked") for x in idx.values() if isinstance(x, dict) and x.get("unchecked")), None)
+    if unc:                                                                      # 23.12.2026 вечерта (gap-2312): денят след дупка — изрично, не тихо липсващ ред
+        out.append([["Денят", True], [f" ({_dm((day or {}).get('as_of'))}): не е проверен — {unc}", False]])
     for name in ("SPY", "QQQ"):
         x = idx.get(name) or {}
         if not isinstance(x.get("chg_1d_pct"), (int, float)):

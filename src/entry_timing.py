@@ -171,19 +171,27 @@ def pad_sessions(hist, expected: str | None):
     25 сесии пак се мести (23.12: 16.11 излиза от прозореца, а 22.12 е без цена — броят е 7 или 8). Без expected / нищо липсващо → hist. Чиста функция.
     """
     try:
-        if hist is None or hist.empty or not expected:
+        if hist is None or hist.empty:
             return hist
         import pandas as pd
         idx = pd.DatetimeIndex(hist.index)
-        last = (idx.tz_localize(None) if idx.tz is not None else idx)[-1].date()
+        have = [x.date() for x in (idx.tz_localize(None) if idx.tz is not None else idx)]
+        last = have[-1]
         add, d = [], _sessions.next_session(last)
-        while d.isoformat() <= expected:
+        while expected and d.isoformat() <= expected:
             add.append(d)
+            d = _sessions.next_session(d)
+        # 23.12.2026 вечерта (gap-2312): и липсващите сесии В СРЕДАТА (Yahoo: 21.12 → 23.12 без 22.12) — празен ред, т.е. денят и следващият — „не е проверен“,
+        # а не промяната за 23.12 спрямо 21.12 (две сесии)
+        hs, d = set(have), _sessions.next_session(have[0])
+        while d < last:
+            if d not in hs:
+                add.append(d)
             d = _sessions.next_session(d)
         if not add:
             return hist
         ts = [pd.Timestamp(x).tz_localize(idx.tz) if idx.tz is not None else pd.Timestamp(x) for x in add]
-        out = pd.concat([hist, pd.DataFrame(index=pd.DatetimeIndex(ts), columns=hist.columns, dtype=float)])
+        out = pd.concat([hist, pd.DataFrame(index=pd.DatetimeIndex(ts), columns=hist.columns, dtype=float)]).sort_index()
         out.attrs.update(hist.attrs)
         return out
     except Exception as e:
@@ -237,7 +245,8 @@ def dd_change_text(changes: dict) -> str:
         bits = []
         dv = " с дивидента (ex-дивидент)" if last.get("div") else ""          # 22.12.2026 (Е2)
         if last.get("unchecked"):                                               # 23.12.2026 (А2): без цена или обем — не е „не е distribution day“
-            bits.append("не е проверен (Yahoo — без цена или обем за деня)")
+            from src import day_fill as _df
+            bits.append(f"не е проверен ({_df.unchecked(last['date']) or 'Yahoo — без цена или обем за деня'})")     # gap-2312: и денят след дупка в средата
         elif last["dd"]:
             bits.append(f"+1 ({last['pct']:+.2f}%{dv} при по-висок обем)")
         elif last["pct"] <= -config.DISTRIBUTION_DAYS_MIN_DECLINE_PCT:
@@ -362,11 +371,13 @@ def evaluate_distribution_days() -> dict | None:
     if missing:
         label += f" · {missing[0]} не се изтегли днес — само по {'QQQ' if missing[0] == 'SPY' else 'SPY'}"
     unc = {s: list((LAST_DD.get(s) or {}).get("unchecked") or []) for s in ("SPY", "QQQ") if (LAST_DD.get(s) or {}).get("unchecked")}
+    from src import day_fill as _df
     if unc:                                                                      # 23.12.2026 (А2): „SPY 7 или 8“ — денят без цена не е броен като чист
         rng = lambda c, n: f"{c} или {c + n}" if n == 1 else f"от {c} до {c + n}"
         label = " / ".join(f"{s} {rng(c, len(unc.get(s) or [])) if unc.get(s) else c}" for s, c in (("SPY", spy_count), ("QQQ", qqq_count)) if c is not None) \
             + f" (последни {config.DISTRIBUTION_DAYS_LOOKBACK} сесии) · не е проверен: " + ", ".join(sorted({x[8:10] + "." + x[5:7] for v in unc.values() for x in v})) \
-            + " (Yahoo — без цена или обем)" + label.split(" сесии)", 1)[1]
+            + " (" + "; ".join(sorted({(_df.unchecked(x) or "").split(" — ")[0] or "Yahoo — без цена или обем" for v in unc.values() for x in v})) + ")" \
+            + label.split(" сесии)", 1)[1]                                      # gap-2312: дупката в средата — „Yahoo няма дневния бар за 22.12“
     if LAST_ASSEMBLED:                                                           # 17.12.2026 (А5)
         days = sorted({d for v in LAST_ASSEMBLED.values() for d in v})
         label += (f" · {' и '.join(sorted(LAST_ASSEMBLED))}: бар {', '.join(d[8:10] + '.' + d[5:7] for d in days)} — сглобен от 5-мин. "

@@ -976,7 +976,8 @@ def market_day_block(day: dict | None) -> str:
     names = config.MARKET_DAY_INDEXES
     lines = [f"ДЕНЯТ НА ПАЗАРА (от кода, последната сесия{' — ' + d['as_of'] if d.get('as_of') else ''}):"]
     if ix:
-        lines.append("Индексите за деня: " + " · ".join(f"{names.get(k, k)} {v['chg_1d_pct']:+.2f}%" for k, v in ix.items()))
+        lines.append("Индексите за деня: " + " · ".join(f"{names.get(k, k)} {v['chg_1d_pct']:+.2f}%" if isinstance(v.get("chg_1d_pct"), (int, float))
+                                                       else f"{names.get(k, k)} не е проверен" for k, v in ix.items()))      # gap-2312: денят след дупка — без число
         lines.append("Спад от 52-седмичния връх (по затварянията): " + " · ".join(f"{k} {v['from_high_pct']:+.2f}%" for k, v in ix.items()))
     if sec:
         lines.append(f"Секторите за деня (надолу {d.get('down')} от {d.get('total')}): " + " · ".join(f"{x['etf']} {x['sector']} {x['chg_1d_pct']:+.2f}%" for x in sec))

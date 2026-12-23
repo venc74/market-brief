@@ -657,7 +657,9 @@ def robotics_ctx(brief: dict | None) -> dict | None:
         notes.append(("новините не се изтеглиха" if not news.get("ok") else "част от новините не се изтеглиха") + " (" + "; ".join(f"{k}: {v}" for k, v in errs.items()) + ")")
     if r.get("history_missing"):
         notes.append("новите имена — без заглавията за " + ", ".join(dm(d) for d in r["history_missing"]))
-    if (r.get("move") or {}).get("n") == 0 or ("move" in r and r["move"] is None):
+    if (r.get("move") or {}).get("unchecked"):                                     # 23.12.2026 вечерта (gap-2312)
+        notes.append(f"движението на кошницата не е проверено — {r['move']['unchecked']}")
+    elif (r.get("move") or {}).get("n") == 0 or ("move" in r and r["move"] is None):
         notes.append("движението на кошницата не се провери — няма цени")
     b = r.get("basket") or {}
     asof = ", ".join(f"{f} {dm(d.get('as_of'))}" for f, d in funds.items() if d.get("as_of"))
