@@ -41,7 +41,8 @@ def from_preopen(doc: dict | None) -> list[dict]:
     out = []
     for x in ((doc or {}).get("econ_today") or {}).get("released") or []:
         if x.get("actual"):
-            out.append({k: x.get(k) for k in ("event", "actual", "consensus", "source", "period", "time_ny") + tuple(k for k in ("unit", "mom") if x.get(k))})
+            out.append({k: x.get(k) for k in ("event", "actual", "consensus", "source", "period", "time_ny") + tuple(k for k in ("unit", "mom") if x.get(k))
+                        + (("previous", "previous_from") if x.get("previous_from") else ())})        # 23.12.2026 (пакет 23.12-б, т. 1): ревизираното предишно
     return out
 
 
@@ -86,7 +87,10 @@ def build(day: str, preopen_doc: dict | None, calendar_rows: list[dict] | None =
     parts = []
     for r in rows:
         u = r.get("unit") if str(r.get("unit") or "").startswith("млн.") else None
-        c = f" (консенсус {econ_actuals.with_unit(r['consensus'], u)})" if r.get("consensus") else ""
+        inner = [f"консенсус {econ_actuals.with_unit(r['consensus'], u)}"] if r.get("consensus") else []
+        if r.get("previous_from"):                                                  # 23.12.2026 (пакет 23.12-б, т. 1): „предишно 632, ревизирано от 701“
+            inner.append(f"предишно {econ_actuals.bare(r.get('previous'))}, ревизирано от {econ_actuals.bare(r['previous_from'])}")
+        c = f" ({'; '.join(inner)})" if inner else ""
         parts.append(f"{r['event']} {econ_actuals.with_unit(r['actual'], u)}" + (f", {r['mom']}" if r.get("mom") else "") + c)
     srcs = sorted({str(r.get("source") or "").split(" ")[0] for r in rows if r.get("source")})
     d = dt.date.fromisoformat(day)
@@ -165,7 +169,8 @@ def collect(today: str, calendar_fn=None, fred_fn=None, bls_fn=None, rows: list[
     if want:
         try:
             res = econ_actuals.collect(d0, "23:59", want, (lambda _: cal) if cal is not None else None, bls_fn, fred_fn=fred_fn)
-            extra = [{k: x.get(k) for k in ("event", "actual", "consensus", "source", "period", "time_ny") + tuple(k for k in ("unit", "mom") if x.get(k))} for x in res.get("released") or [] if x.get("actual")]
+            extra = [{k: x.get(k) for k in ("event", "actual", "consensus", "source", "period", "time_ny") + tuple(k for k in ("unit", "mom") if x.get(k))
+                      + (("previous", "previous_from") if x.get("previous_from") else ())} for x in res.get("released") or [] if x.get("actual")]
             missing = [{"event": x["event"], "note": x.get("note")} for x in res.get("released") or [] if not x.get("actual")]
             if res.get("bls_error"):
                 errors.append(f"BLS: {str(res['bls_error']).split(':')[0]}")

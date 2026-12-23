@@ -452,7 +452,66 @@ def prev_check(event: str, kind: str, rows: list, previous) -> str | None:
     return f"„предишно“ в календара ({previous}) не е в мярката на FRED — мярката не е потвърдена"
 
 
+def bare(v) -> str:
+    """„701K“ → „701“, „1.330M“ → „1.330“, „0.5%“ → „0.5%“ — числото без мярката (тя е до числото преди него). Чиста функция. 23.12.2026 (пакет 23.12-б, т. 1)."""
+    s = str(v if v is not None else "").strip()
+    return s[:-1] if s[-1:] in ("K", "k", "M", "m") else s
+
+
+def revised_from(kind: str, per: str, rows: list | None, previous) -> str | None:
+    """
+    23.12.2026 (пакет 23.12-б, т. 1): предишният период по FRED (вече ревизиран), когато се различава от „предишно“ в календара (публикуваното преди) — в мярката
+    на календара („632K“, „0.7%“, „1.307M“); иначе None. Само месечните и седмичните серии: при тримесечните „предишно“ е предишното издание на СЪЩОТО тримесечие.
+    Различна мярка (процент срещу ниво) → None. Сравнението — до знака, с който календарът пише числото. Чиста функция.
+    Реално (23.12): HSN1F октомври 632 срещу „предишно“ 701K → „632K“.
+    """
+    if per not in ("prev_month", "week", "this_month") or len(rows or []) < 2:
+        return None
+    cal, p = _num(previous), str(previous or "").strip()
+    if cal is None:
+        return None
+    m = re.search(r"\d+(?:[.,](\d+))?", p.replace(",", ""))
+    n = len((m.group(1) or "") if m else "")                                       # знаците след точката в календара: „1.30M“ → 2 (FRED 1.297 → 1.30 — не е ревизия)
+    try:
+        if kind == "mom" and p.endswith("%"):
+            if len(rows) < 3 or not rows[-3][1]:
+                return None
+            fp = (rows[-2][1] / rows[-3][1] - 1) * 100
+            suf = "%"
+        elif kind in ("k_saar", "k") and p[-1:] in ("K", "k"):
+            fp, suf = rows[-2][1] / (1000 if kind == "k" else 1), "K"
+        elif kind == "m_saar" and p[-1:] in ("M", "m"):
+            fp, suf = rows[-2][1] / 1000, "M"
+        elif kind == "level" and not p.endswith("%") and p[-1:] not in ("K", "k", "M", "m"):
+            fp, suf = rows[-2][1], ""
+        else:
+            return None
+        if round(fp, n) == round(cal, n):
+            return None
+        txt = f"{fp:.{n}f}"
+        return ("0" + txt[2:] if txt.startswith("-0") and float(txt) == 0 else txt) + suf
+    except (TypeError, ValueError, ZeroDivisionError, IndexError):
+        return None
+
+
 def fred_value(event: str, fred: dict | None, day: dt.date, previous=None) -> dict:
+    """
+    FRED → {"actual", "num", "period", "source"} (+ "previous_revised" — ревизираното предишно, revised_from) или {"stale": причина}.
+    23.12.2026 (пакет 23.12-б, т. 1): обвивка около _fred_value — числото + ревизираното предишно.
+    """
+    out = _fred_value(event, fred, day, previous)
+    if out.get("actual") and previous:
+        try:
+            sid, per, kind = config.ECON_FRED_SERIES[event]
+            rev = revised_from(kind, per, (fred or {}).get(sid), previous)
+            if rev:
+                out["previous_revised"] = rev
+        except Exception:
+            pass
+    return out
+
+
+def _fred_value(event: str, fred: dict | None, day: dt.date, previous=None) -> dict:
     """
     FRED → {"actual", "num", "period", "source"} или {"stale": причина}. Наблюдението трябва да е за очаквания период (иначе FRED още не е обновил).
     previous — „предишно“ от календара (22.12.2026, А4: за config.ECON_FRED_CHECK_PREV — проверката на мярката, prev_check).
@@ -546,6 +605,8 @@ def build(day: dt.date, now_hm: str, rows: list[dict] | None, bls: dict | None =
             fv = fred_value(ev, fred, day, r.get("previous")) if fred is not None else {}      # 17.12.2026 (Б8): третият източник — FRED
             if fv.get("actual"):
                 x.update(actual=fv["actual"], period=fv["period"], source=fv["source"], vs=versus(fv["num"], r.get("consensus")), **({"mom": fv["mom"]} if fv.get("mom") else {}))
+                if fv.get("previous_revised"):                                      # 23.12.2026 (пакет 23.12-б, т. 1): „предишно 632, ревизирано от 701“
+                    x.update(previous=fv["previous_revised"], previous_from=x.get("previous"))
             elif fv.get("late"):                                                    # 22.12.2026 (пакет 22.12, А4): „излезе в 14:30, числото още не е налично“
                 x["note"] = f"излезе в {base['time_berlin'] or hm + ' Ню Йорк'}, числото още не е налично ({fv['stale']})"
                 x["missing"] = "late"
@@ -583,7 +644,8 @@ def line(x: dict) -> str:
     rest = [f"консенсус {with_unit(x['consensus'], u)}" if x.get("consensus") else "консенсус: няма данни"]
     if x.get("previous"):
         same = x.get("revised_prev") and _num(x["revised_prev"]) == _num(x["previous"])                  # календарът вече е с ревизираното — без повторение
-        rest.append(f"предишно {with_unit(x['previous'], u)}" + (f" (ревизирано {x['revised_prev']})" if x.get("revised_prev") and not same else "")
+        rest.append(f"предишно {with_unit(x['previous'], u)}" + (f", ревизирано от {bare(x['previous_from'])}" if x.get("previous_from") else "")   # 23.12.2026 (т. 1)
+                    + (f" (ревизирано {x['revised_prev']})" if x.get("revised_prev") and not same else "")
                     + (f" (г/г {x['previous_other']})" if x.get("previous_other") and x.get("unit") == "м/м" else ""))
     tail = (f" — {x['vs']}" if x.get("vs") else "") + (f" · {x['source']}" if x.get("source") else "") + (f" · {x['note']}" if x.get("note") else "")
     return head + body + " · " + " · ".join(rest) + tail

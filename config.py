@@ -484,8 +484,11 @@ ECON_FRED_SERIES = {"Initial Jobless Claims": ("ICSA", "week", "k"), "Housing St
                     "Core PCE Price Index": ("PCEPILFE", "prev_month", "mom"), "Durable Goods Orders": ("DGORDER", "prev_month", "mom"),
                     "Core Durable Goods Orders": ("ADXTNO", "prev_month", "mom"), "New Home Sales": ("HSN1F", "prev_month", "k_saar")}
 # 22.12.2026 (А4, указанието при „Push сега“): непроверените серии — числото само ако предишният месец по FRED съвпада с „предишно“ от календара (иначе „числото още
-# не е налично“); допускът е за ревизията на предишния месец. Проверка с публикуваните числа — на 23.12 след 16:00 Берлин.
-ECON_FRED_CHECK_PREV = ("Durable Goods Orders", "Core Durable Goods Orders", "New Home Sales")
+# не е налично“); допускът е за ревизията на предишния месец.
+# 23.12.2026 (пакет 23.12-б, т. 1 — решение на Венци): HSN1F, DGORDER и ADXTNO съвпаднаха с Census (562K; −1.6% / −0.2% м/м) → проверката за тях е махната (празно = без
+# проверка; econ_actuals.prev_check остава за нова непроверена серия). Проверката за периода остава. Тя щеше да скрие верните 562K: Census ревизира октомври 701K → 632K (−9.8%).
+# Ревизираното предишно се показва („предишно 632, ревизирано от 701“ — econ_actuals.revised_from).
+ECON_FRED_CHECK_PREV = ()
 ECON_FRED_PREV_TOL_PP = float(os.getenv("ECON_FRED_PREV_TOL_PP", 1.0))
 ECON_FRED_PREV_TOL_PCT = float(os.getenv("ECON_FRED_PREV_TOL_PCT", 8.0))
 # Мярката на „консенсус“ / „предишно“ в календара (Nasdaq дава Retail Sales и Industrial Production по два пъти с едно име — м/м с консенсус и г/г без).

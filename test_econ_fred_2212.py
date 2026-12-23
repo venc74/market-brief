@@ -80,7 +80,10 @@ assert ea.with_unit("1.380M", "млн. годишно") == "1.380 млн. год
 for e in ("Core PCE Price Index", "Durable Goods Orders", "Core Durable Goods Orders", "New Home Sales"):
     print("   ", ea.line(by[e]))
 
-print("── 3б. Непроверените серии (DGORDER, ADXTNO, HSN1F): мярката не съвпада с „предишно“ → „числото още не е налично“ (указанието от 22.12; СИНТЕТИЧНИ нива, РЕАЛЕН календар) ──")
+print("── 3б. Механизмът на проверката (prev_check) — за нова непроверена серия; от 23.12 config.ECON_FRED_CHECK_PREV е празно (тук — временно старият списък; СИНТЕТИЧНИ нива, РЕАЛЕН календар) ──")
+assert config.ECON_FRED_CHECK_PREV == (), config.ECON_FRED_CHECK_PREV            # 23.12.2026 (пакет 23.12-б, т. 1): трите серии съвпаднаха с Census — проверката е махната
+_old_check = config.ECON_FRED_CHECK_PREV
+config.ECON_FRED_CHECK_PREV = ("Durable Goods Orders", "Core Durable Goods Orders", "New Home Sales")
 bad = copy.deepcopy(cs)
 bad["DGORDER"] = "observation_date,DGORDER\n2026-09-01,300000\n2026-10-01,309000\n2026-11-01,309000\n"    # окт. +3.0% ≠ „предишно“ 0.2% — друга мярка
 bad["ADXTNO"] = "observation_date,ADXTNO\n2026-10-01,200000\n2026-11-01,200900\n"                         # няма септември — не може да се сравни
@@ -99,6 +102,8 @@ rev = copy.deepcopy(cs); rev["HSN1F"] = "observation_date,HSN1F\n2026-10-01,690\
 assert [x for x in ea.collect(D23, "10:05", FX["cal23"], None, None, fred_fn=fred_from(rev))["released"] if x["event"] == "New Home Sales"][0]["actual"] == "662K"
 # проверените (GDP, Core PCE и старите) — без тази проверка
 assert ea.prev_check("Core PCE Price Index", "mom", [], "") is None and ea.prev_check("Initial Jobless Claims", "k", [], None) is None
+config.ECON_FRED_CHECK_PREV = _old_check
+assert ea.prev_check("New Home Sales", "k_saar", [], "701K") is None             # без проверката — нищо не спира числото
 for e in ("Durable Goods Orders", "Core Durable Goods Orders", "New Home Sales"):
     print("   ", ea.line(by[e]))
 

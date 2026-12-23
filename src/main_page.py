@@ -279,7 +279,7 @@ def econ_missing(p: dict | None, week: dict | None = None) -> str | None:
 
 def data_today(p: dict) -> dict:
     """„Данни днес“ — {"rows": [...], "warn": [...]}: излезлите с числото срещу консенсуса, предстоящите с часа в Берлин. Излязло без число (и резервата не го даде) → warn."""
-    from src.econ_actuals import with_unit, missing_kind
+    from src.econ_actuals import with_unit, missing_kind, bare
     et = p.get("econ_today") or {}
     rows, miss = [], {}                                                             # 23.12.2026 (пакет 23.12-б, т. 2): {събитие: "error" / "late" / "gap"}
     for x in et.get("released") or []:
@@ -289,6 +289,8 @@ def data_today(p: dict) -> dict:
                 miss[x.get("event")] = (missing_kind(x), x.get("note") or "")
             continue
         txt = with_unit(x["actual"], u) + (f" ({x['mom']})" if x.get("mom") else "") + (f" срещу {with_unit(x['consensus'], u)}" if x.get("consensus") else "")
+        if x.get("previous_from"):                                                  # 23.12.2026 (пакет 23.12-б, т. 1): ревизираното предишно
+            txt += f" · предишно {bare(x.get('previous'))}, ревизирано от {bare(x['previous_from'])}"
         rows.append({"name": x["event"], "text": re.sub(r"(?<!\w)-(?=\d)", MINUS, txt), "out": True})
     up = et.get("upcoming") or []
     with_c = {(x.get("event"), x.get("time_berlin")) for x in up if x.get("consensus")}

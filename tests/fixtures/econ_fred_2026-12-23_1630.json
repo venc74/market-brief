@@ -1,0 +1,149 @@
+{
+ "_note": "РЕАЛНО: fredgraph.csv на FRED за HSN1F, DGORDER, ADXTNO, PCEPILFE, GDPCTPI, A191RL1Q225SBEA — свалени на 23.12.2026 в 16:30 Берлин (след новите жилища в 16:00; HSN1F: ноември 562, октомври 632 — ревизиран от 701); датите на обновяване от страниците на FRED в 16:17 (GDPCTPI — 23.12, A191RL1Q225SBEA — 25.11); календарът за 23.12 от сутрешния бриф (data/2026-12-23.json → week_calendar, econ; ForexFactory) и econ_today от карето в 15:05 (data/preopen/2026-12-23.json, commit 0c60259 — числата липсват: стъпката без ключа за FRED). Пакет 23.12-б, т. 1.",
+ "fred_csv": {
+  "HSN1F": "observation_date,HSN1F\n2025-11-01,757\n2025-12-01,723\n2026-01-01,576\n2026-02-01,630\n2026-03-01,659\n2026-04-01,641\n2026-05-01,636\n2026-06-01,680\n2026-07-01,644\n2026-08-01,665\n2026-09-01,615\n2026-10-01,632\n2026-11-01,562\n",
+  "DGORDER": "observation_date,DGORDER\n2025-11-01,324305\n2025-12-01,321342\n2026-01-01,319975\n2026-02-01,316233\n2026-03-01,320485\n2026-04-01,347767\n2026-05-01,333842\n2026-06-01,335779\n2026-07-01,338700\n2026-08-01,339185\n2026-09-01,346022\n2026-10-01,346253\n2026-11-01,340567\n",
+  "ADXTNO": "observation_date,ADXTNO\n2025-11-01,204436\n2025-12-01,206966\n2026-01-01,207738\n2026-02-01,210330\n2026-03-01,212716\n2026-04-01,215845\n2026-05-01,219729\n2026-06-01,222226\n2026-07-01,223813\n2026-08-01,224569\n2026-09-01,225716\n2026-10-01,226865\n2026-11-01,226313\n",
+  "PCEPILFE": "observation_date,PCEPILFE\n2025-11-01,127.363\n2025-12-01,127.765\n2026-01-01,128.270\n2026-02-01,128.701\n2026-03-01,129.030\n2026-04-01,129.395\n2026-05-01,129.796\n2026-06-01,129.969\n2026-07-01,130.153\n2026-08-01,130.516\n2026-09-01,130.977\n2026-10-01,131.387\n2026-11-01,131.710\n",
+  "GDPCTPI": "observation_date,GDPCTPI\n2025-10-01,130.425\n2026-01-01,131.456\n2026-04-01,133.416\n2026-07-01,134.113\n",
+  "A191RL1Q225SBEA": "observation_date,A191RL1Q225SBEA\n2025-10-01,0.2\n2026-01-01,2.5\n2026-04-01,2.2\n2026-07-01,4.3\n"
+ },
+ "updated": {
+  "GDPCTPI": "2026-12-23",
+  "A191RL1Q225SBEA": "2026-11-25"
+ },
+ "cal23": [
+  {
+   "date": "2026-12-23",
+   "time_ny": "08:30",
+   "event": "Core PCE Price Index",
+   "actual": "",
+   "consensus": "0.2%",
+   "previous": "0.3%",
+   "source": "ForexFactory",
+   "kind": "PCE"
+  },
+  {
+   "date": "2026-12-23",
+   "time_ny": "08:30",
+   "event": "GDP",
+   "actual": "",
+   "consensus": "4.3%",
+   "previous": "4.3%",
+   "source": "ForexFactory",
+   "kind": "БВП"
+  },
+  {
+   "date": "2026-12-23",
+   "time_ny": "08:30",
+   "event": "GDP Price Index",
+   "actual": "",
+   "consensus": "1.9%",
+   "previous": "1.9%",
+   "source": "ForexFactory",
+   "kind": "БВП"
+  },
+  {
+   "date": "2026-12-23",
+   "time_ny": "08:30",
+   "event": "Core Durable Goods Orders",
+   "actual": "",
+   "consensus": "0.4%",
+   "previous": "0.5%",
+   "source": "ForexFactory",
+   "kind": "поръчки"
+  },
+  {
+   "date": "2026-12-23",
+   "time_ny": "08:30",
+   "event": "Durable Goods Orders",
+   "actual": "",
+   "consensus": "-0.7%",
+   "previous": "0.2%",
+   "source": "ForexFactory",
+   "kind": "поръчки"
+  },
+  {
+   "date": "2026-12-23",
+   "time_ny": "10:00",
+   "event": "New Home Sales",
+   "actual": "",
+   "consensus": "655K",
+   "previous": "701K",
+   "source": "ForexFactory",
+   "kind": "жилища"
+  }
+ ],
+ "econ_today_1505": {
+  "released": [
+   {
+    "time_ny": "08:30",
+    "time_berlin": "14:30",
+    "event": "Core PCE Price Index",
+    "consensus": "0.2%",
+    "previous": "0.3%",
+    "actual": null,
+    "source": null,
+    "note": "FRED PCEPILFE: не се изтегли"
+   },
+   {
+    "time_ny": "08:30",
+    "time_berlin": "14:30",
+    "event": "GDP",
+    "consensus": "4.3%",
+    "previous": "4.3%",
+    "actual": null,
+    "source": null,
+    "note": "FRED A191RL1Q225SBEA: не се изтегли"
+   },
+   {
+    "time_ny": "08:30",
+    "time_berlin": "14:30",
+    "event": "GDP Price Index",
+    "consensus": "1.9%",
+    "previous": "1.9%",
+    "actual": null,
+    "source": null,
+    "note": "FRED GDPCTPI: не се изтегли"
+   },
+   {
+    "time_ny": "08:30",
+    "time_berlin": "14:30",
+    "event": "Core Durable Goods Orders",
+    "consensus": "0.4%",
+    "previous": "0.5%",
+    "unit": "м/м",
+    "actual": null,
+    "source": null,
+    "note": "FRED ADXTNO: не се изтегли"
+   },
+   {
+    "time_ny": "08:30",
+    "time_berlin": "14:30",
+    "event": "Durable Goods Orders",
+    "consensus": "-0.7%",
+    "previous": "0.2%",
+    "unit": "м/м",
+    "actual": null,
+    "source": null,
+    "note": "FRED DGORDER: не се изтегли"
+   }
+  ],
+  "upcoming": [
+   {
+    "time_ny": "10:00",
+    "time_berlin": "16:00",
+    "event": "New Home Sales",
+    "consensus": "655K",
+    "previous": "701K",
+    "unit": "млн. годишно"
+   }
+  ],
+  "bls_error": null,
+  "rows_source": "Nasdaq",
+  "calendar_error": "ReadTimeout",
+  "calendar_source": "сутрешният бриф",
+  "fed_past": [],
+  "morning_missing": "не е питан (2 таймаута по-рано) (основните — по ForexFactory)"
+ }
+}

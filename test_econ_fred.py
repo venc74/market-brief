@@ -23,7 +23,10 @@ assert calls == [["GACDFSA066MSFRBPHI", "PERMIT", "HOUST", "ICSA"]], calls
 assert L[0] == "08:30 · Philadelphia Fed Manufacturing Index (декември 2026): 2.3 · консенсус 12.3 · предишно 6.3 — под консенсуса · FRED GACDFSA066MSFRBPHI", L[0]
 assert L[1] == "08:30 · Building Permits (ноември 2026): 1.191 млн. годишно (−8.2% м/м) · консенсус 1.31 млн. годишно · предишно 1.30 млн. годишно — под консенсуса · FRED PERMIT", L[1]   # без „1.31M млн.“ (реплеят)
 assert L[2].startswith("08:30 · Housing Starts (ноември 2026): 1.191 млн. годишно (−7.1% м/м) · консенсус 1.26 млн. годишно") and "под консенсуса" in L[2]
-assert L[3] == "08:30 · Initial Jobless Claims (седмицата до 12.12): 181K · консенсус 195K · предишно 193K — под консенсуса · FRED ICSA", L[3]
+# 23.12.2026 (пакет 23.12-б, т. 1): ревизираното предишно — РЕАЛНО: Census 17.12 — октомври 1,309K → 1,282K (FRED HOUST); молбите 193K → 195K (FRED ICSA);
+# разрешителните 1.30M → 1.297 — в точността на календара същото, без „ревизирано“
+assert "· предишно 1.28 млн. годишно, ревизирано от 1.31 —" in L[2], L[2]
+assert L[3] == "08:30 · Initial Jobless Claims (седмицата до 12.12): 181K · консенсус 195K · предишно 195K, ревизирано от 193 — под консенсуса · FRED ICSA", L[3]
 for l in L:
     print("   ", l)
 
@@ -32,7 +35,8 @@ r = ea.collect(D16, "09:05", FX["cal16"], None, None, fred_fn=lambda ids, day: e
 ev = [x["event"] for x in r["released"]] + [x["event"] for x in r["upcoming"]]
 assert ev.count("Retail Sales") == 1 and ev.count("Industrial Production") == 1, ev
 rs = [x for x in r["released"] if x["event"] == "Retail Sales"][0]
-assert ea.line(rs) == "08:30 · Retail Sales (ноември 2026): +0.0% м/м · консенсус 0.0% м/м · предишно 0.2% м/м (г/г 6.82%) — колкото консенсуса · FRED RSAFS (м/м от нивото)", ea.line(rs)
+# 23.12.2026 (пакет 23.12-б, т. 1): РЕАЛНО — Census 16.12: октомври ревизиран от +0.2% на +0.3% (FRED RSAFS: +0.29%)
+assert ea.line(rs) == "08:30 · Retail Sales (ноември 2026): +0.0% м/м · консенсус 0.0% м/м · предишно 0.3% м/м, ревизирано от 0.2% (г/г 6.82%) — колкото консенсуса · FRED RSAFS (м/м от нивото)", ea.line(rs)
 print("   ", ea.line(rs))
 
 print("── 3. СИНТЕТИЧНО: FRED още без новото наблюдение ──")

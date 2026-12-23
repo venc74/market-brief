@@ -52,7 +52,8 @@ def nasdaq(d):
 get = lambda u: F2["fred_csv"][u.split("id=")[1].split("&")[0]]
 r = ey.collect("2026-12-18", calendar_fn=nasdaq, fred_fn=lambda ids, d: ea.fetch_fred(ids, d, get=get))
 assert r["text"] == ("Данни вчера (17.12): Philadelphia Fed Manufacturing Index 2.3 (консенсус 12.3); Building Permits 1.191 млн. годишно, −8.2% м/м (консенсус 1.31 млн. годишно); "
-                     "Housing Starts 1.191 млн. годишно, −7.1% м/м (консенсус 1.26 млн. годишно); Initial Jobless Claims 181K (консенсус 195K) — FRED · "
+                     "Housing Starts 1.191 млн. годишно, −7.1% м/м (консенсус 1.26 млн. годишно; предишно 1.28, ревизирано от 1.31); "     # 23.12.2026 (т. 1): ревизираното предишно
+                     "Initial Jobless Claims 181K (консенсус 195K; предишно 195, ревизирано от 193) — FRED · "
                      "без число: Pending Home Sales (Nasdaq: ReadTimeout)"), r["text"]
 assert len(calls) == 2                                                              # повторен опит
 print("  ✓", r["text"])
