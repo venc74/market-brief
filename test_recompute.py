@@ -123,7 +123,7 @@ print("── 7. карето и имейлът: преизчислен / защ
 for k in ("RECOMPUTE_WHY", "RECOMPUTE_OUTCOME"):
     os.environ.pop(k, None)
 assert rc.note(PM) is None and rc.note(m) is None
-assert rc.note(AM) == "Сутрешният бриф е по стар бар (няма дневния за 15.12) и в 15:05 не е преизчислен: преизчисляването не тръгна. Режимът, картите и книгите са сутрешните."
+assert rc.note(AM) == "Сутрешният бриф е по стар бар (няма дневния за 15.12) и преди отварянето не е преизчислен: преизчисляването не тръгна. Режимът, картите и книгите са сутрешните."
 os.environ["RECOMPUTE_OUTCOME"] = "failure"; assert "преизчисляването пропадна или не стигна времето" in rc.note(AM)
 os.environ["RECOMPUTE_WHY"] = "Yahoo още няма дневния бар за 15.12"; assert "не е преизчислен: Yahoo още няма дневния бар за 15.12." in rc.note(AM)
 note = rc.note(AM)
@@ -224,7 +224,8 @@ emailer.send_brief = lambda html, subj: (sent.append((subj, html)), True)[1]
 rb = {**copy.deepcopy(PM), "recomputed": {**m["recomputed"]}}
 rch = preopen.regime_change(rb, DAY)
 assert (rch["from"], rch["to"], rch["at"]) == ("Defensive", "Cash", "15:05") and "под 50DMA" in rch["line"], rch
-assert preopen.regime_change(rb, "2027-03-15")["at"] == "14:05"                              # Ню Йорк вече е с лятно време, Берлин — не
+assert preopen.regime_change({**rb, "recomputed": {k: v for k, v in rb["recomputed"].items() if k != "at"}}, "2027-03-15")["at"] == "14:05"   # запис без часа: 09:05 Ню Йорк (разминаване)
+assert preopen.regime_change({**rb, "recomputed": {**rb["recomputed"], "at": "14:05"}}, DAY)["at"] == "14:05"   # 23.12.2026 (т. 3): часът на самото преизчисляване
 same = {**rb, "recomputed": {**rb["recomputed"], "morning_regime": "Cash"}}
 assert preopen.regime_change(same, DAY) is None and preopen.regime_change(AM, DAY) is None and preopen.regime_change(None, DAY) is None
 empty = {"date": DAY, "gaps": [], "levels": [], "watch": [], "recomputed": tx}

@@ -1304,6 +1304,11 @@ ENABLE_BAR_FRESHNESS = os.getenv("ENABLE_BAR_FRESHNESS", "1") == "1"
 # (SPY тренд), distribution days и макрото; цените — до центове, обемът — мащабиран по предишната сесия (5-мин. е 62–91% от дневния). Под MIN_SHARE от баровете — не.
 ENABLE_BAR_ASSEMBLY = os.getenv("ENABLE_BAR_ASSEMBLY", "1") == "1"
 BAR_ASSEMBLY_SYMBOLS = [s.strip() for s in os.getenv("BAR_ASSEMBLY_SYMBOLS", "SPY,QQQ").split(",") if s.strip()]
+# 23.12.2026 (пакет 23.12-б, т. 3): прозорецът на преизчисляването — от RECOMPUTE_START_NY до отварянето (PREOPEN_OPEN_NY), в ден със сесия. cron-job.org пуска
+# options_record.yml в 14:05 и 15:05 Берлин: в обикновените седмици 14:05 = 08:05 Ню Йорк — преизчисляването (карето прескача), 15:05 = 09:05 — карето, а преизчисляването
+# само ако в 14:05 не е станало; в седмиците с разминаване на лятното време 14:05 = 09:05 — двете в едно пускане (както до 23.12), 15:05 = 10:05 — нищо (след отварянето).
+# До 23.12 прозорецът беше този на карето (09:00–09:30) — 23.12 карето излезе в 15:13–15:17, защото преизчисляването беше преди него в същото пускане.
+RECOMPUTE_START_NY = os.getenv("RECOMPUTE_START_NY", "08:00")
 ENABLE_RECOMPUTE = int(os.getenv("ENABLE_RECOMPUTE", 1))      # 19.12.2026 (пакет 19.12, Б3): сутрин без дневния бар → в 15:05 пълно преизчисляване (src/recompute.py, стъпка преди карето)
 BAR_ASSEMBLY_MIN_SHARE = float(os.getenv("BAR_ASSEMBLY_MIN_SHARE", 0.9))
 BAR_FRESHNESS_PROBE = ("SPY", "QQQ", "IWM", "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "JPM", "XOM", "UNH", "HD", "CAT", "LIN", "NEE", "PLD", "PG", "V", "BRK-B")

@@ -15,7 +15,7 @@
   needed(brief)   — сутрешният бриф е по застоял бар и още не е преизчислен;
   begin_morning(day, stale) — от main.run сутринта, преди резолюцията на книгите: save_base в застоял ден, иначе остатъкът се маха;
   merge(new, old) — сутрешните части в новия бриф, цените на наблюдаваните и brief["recomputed"] (кога, защо, какво се промени);
-  main()          — отделна стъпка в options_record.yml ПРЕДИ карето: прозорецът (preopen.skip_reason) → барът дойде ли → main.run(recompute=…). Провал → стъпката в workflow-а връща
+  main()          — отделна стъпка в options_record.yml ПРЕДИ карето: прозорецът (window_reason; от 23.12 — 08:00–09:30 Ню Йорк, т.е. 14:05 Берлин) → барът дойде ли → main.run(recompute=…). Провал → стъпката в workflow-а връща
                     data/ и docs/ както са били, а карето казва, че брифът е останал по сглобения бар (note()).
 """
 from __future__ import annotations
@@ -249,7 +249,7 @@ def note(brief: dict | None) -> str | None:
     if not why:
         oc = (os.getenv("RECOMPUTE_OUTCOME") or "").strip()
         why = "преизчисляването пропадна или не стигна времето" if oc and oc != "success" else "преизчисляването не тръгна"
-    return (f"Сутрешният бриф е по {'сглобен' if n['assembled'] else 'стар'} бар (няма дневния за {_dm(n['expected'])}) и в 15:05 не е преизчислен: {why}. "
+    return (f"Сутрешният бриф е по {'сглобен' if n['assembled'] else 'стар'} бар (няма дневния за {_dm(n['expected'])}) и преди отварянето не е преизчислен: {why}. "
             "Режимът, картите и книгите са сутрешните.")
 
 
@@ -291,14 +291,36 @@ def prepare(old: dict, day: str, now) -> dict:
     return {"brief": old, "day": day, "now": now, "books": books, "generated": gen}
 
 
+def window_reason(now_utc) -> str | None:
+    """
+    23.12.2026 (пакет 23.12-б, т. 3): прозорецът на преизчисляването — ден със сесия, от config.RECOMPUTE_START_NY (08:00) до отварянето (PREOPEN_OPEN_NY, 09:30
+    Ню Йорк). Пусканията на cron-job.org (14:05 и 15:05 Берлин): в обикновените седмици 14:05 = 08:05 Ню Йорк — тогава (карето прескача, излиза навреме в 15:05);
+    15:05 = 09:05 — само ако в 14:05 не е станало (needed() вижда brief["recomputed"]; барът още го нямаше; пускането пропадна). В седмиците с разминаване на лятното
+    време 14:05 = 09:05 — преизчисляването и карето в едно пускане (както до 23.12), 15:05 = 10:05 — след отварянето, нищо. None — в прозореца; иначе защо не.
+    """
+    import pandas as pd
+    from src import sessions
+    t = pd.Timestamp(now_utc)
+    ny = (t.tz_localize("UTC") if t.tzinfo is None else t).tz_convert("America/New_York")
+    if not sessions.is_session(ny.date()):
+        return f"{ny.strftime('%d.%m')} не е сесия на NYSE"
+    hm = (ny.hour, ny.minute)
+    if hm >= tuple(map(int, config.PREOPEN_OPEN_NY.split(":"))):
+        return f"{ny.strftime('%H:%M')} Ню Йорк — след отварянето ({config.PREOPEN_OPEN_NY})"
+    if hm < tuple(map(int, config.RECOMPUTE_START_NY.split(":"))):
+        return f"{ny.strftime('%H:%M')} Ню Йорк — преди прозореца ({config.RECOMPUTE_START_NY}–{config.PREOPEN_OPEN_NY})"
+    return None
+
+
 def main(now_utc=None, run_fn=None, probe_fn=None) -> int:
     """Входната точка (options_record.yml, преди карето). 0 — готово или няма нужда; 1 — провал (workflow-ът връща data/ и docs/)."""
     from src import preopen, bar_freshness
     now = now_utc or dt.datetime.now(dt.timezone.utc)
     if not config.ENABLE_RECOMPUTE:
         return 0
-    if preopen.skip_reason(now):
-        print("[recompute] извън прозореца на обновяването — пропуска се")
+    why_not = window_reason(now)                                                     # 23.12.2026 (т. 3): до 23.12 — preopen.skip_reason (прозорецът на карето)
+    if why_not:
+        print(f"[recompute] извън прозореца — {why_not}; пропуска се")
         return 0
     day = preopen._ny(now).date().isoformat()
     bp = config.DATA_DIR / f"{day}.json"

@@ -1104,7 +1104,7 @@ def regime_change(brief: dict | None, day: str) -> dict | None:
     a, b = r.get("morning_regime"), t.get("regime")
     if not (a and b) or a == b:
         return None
-    at = pd.Timestamp(f"{day} 09:05", tz=NY).tz_convert("Europe/Berlin").strftime("%H:%M")
+    at = r.get("at") or pd.Timestamp(f"{day} 09:05", tz=NY).tz_convert("Europe/Berlin").strftime("%H:%M")     # 23.12.2026 (т. 3): часът на преизчисляването (14:05)
     return {"from": a, "to": b, "at": at, "line": (t.get("rule") or {}).get("line") or t.get("regime_reason") or ""}
 
 
