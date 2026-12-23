@@ -48,11 +48,12 @@ bb = copy.deepcopy(B19); bb["sector_board"] = b
 with contextlib.redirect_stdout(io.StringIO()):
     page = render.render_dashboard(bb, publish=False)
 sec = page.split("Секторна карта · кои сектори водят", 1)[1].split("</section>", 1)[0]
-assert '<span>Днес</span>' in sec and 'data-l="Днес"' in sec and '<span class="neg">-8.0%</span>' in sec and sec.count('data-l="Днес"') == 11
+dl = "Ден · " + b["as_of"][8:10] + "." + b["as_of"][5:7]                                             # 23.12.2026 (В2): колоната носи датата на сесията (до 23.12 — „Днес“)
+assert f'<span>{dl}</span>' in sec and f'data-l="{dl}"' in sec and '<span class="neg">-8.0%</span>' in sec and sec.count(f'data-l="{dl}"') == 11
 old = copy.deepcopy(b); [r.pop("chg_1d_pct") for r in old["sectors"]]
 bb["sector_board"] = old
 with contextlib.redirect_stdout(io.StringIO()):
     sec2 = render.render_dashboard(bb, publish=False).split("Секторна карта · кои сектори водят", 1)[1].split("</section>", 1)[0]
-assert sec2.count('data-l="Днес" class="wt-num"><span class="wt-mu">—</span>') == 11
+assert sec2.count(f'data-l="{dl}" class="wt-num"><span class="wt-mu">—</span>') == 11
 print("  ✓ колоната е в таблицата (11 реда, отрицателните — червени); стар бриф без полето — „—“")
 print("\n✅ test_sector_day: всичко мина")

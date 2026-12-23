@@ -82,6 +82,9 @@ def intended(lines: list[str], brief: dict, new: list[str] | None = None) -> lis
             if exp and wd and wd < exp and not w.get("foreign") and x.startswith(w.get("ticker") or "\0") and " ⚠ към " not in x:
                 x = re.sub(r"(\$[\d,.]+ [+-]\d+\.\d%)", lambda m: m.group(1) + f" ⚠ към {wd[8:10]}.{wd[5:7]}", x, count=1)
                 break
+        sba = (brief.get("sector_board") or {}).get("as_of")                                    # 23.12.2026 (В2): колоната на секторната карта — с датата на сесията
+        if sba and x.startswith("ETF · секторДнес"):
+            x = x.replace("ETF · секторДнес", f"ETF · секторДен · {sba[8:10]}.{sba[5:7]}", 1)
         if have and x not in have:                                                              # 22.12.2026 (Е6): едно име навсякъде — само замяна на името,
             whole = [n.split("\n", 1)[1] for o, n in fixes if "\n" in o and o.split("\n", 1)[1] == x and n.split("\n", 1)[1] in have]
             if whole:

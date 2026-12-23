@@ -511,6 +511,9 @@ def scan_warnings(brief: dict) -> dict[str, list[str]]:
     # 23.12.2026 (пакет 23.12, В1 / В2): секторната карта и наблюдаваните (САЩ) — с датата на цената, когато е преди очакваната сесия (до 23.12: картата „Днес“ и KLAR / BLSH
     # с 21.12 без предупреждение на главната)
     exp = bf.get("expected")
+    sb_as_of = (brief.get("sector_board") or {}).get("as_of")
+    if exp and sb_as_of and sb_as_of < exp:
+        out.setdefault("sectors", []).append(f"по бара от {_dm(sb_as_of)} — Yahoo не даде {_dm(exp)}")
     old = [w.get("ticker") for w in brief.get("watch") or [] if not w.get("foreign") and isinstance(((w.get("facts") or {}).get("price") or {}).get("date"), str)
            and exp and w["facts"]["price"]["date"] < exp]
     if old:

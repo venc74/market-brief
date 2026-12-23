@@ -184,7 +184,7 @@ def div_label(div: dict | None, which: str = "1d") -> str:
     return f"ex-дивидент ${div['amount']:.2f} на {d[8:10]}.{d[5:7]}" + (f" — с него {tot:+.2f}%" if isinstance(tot, (int, float)) else "")
 
 
-def board_rows(data, spy, etfs: dict, lag: int | None = None, raw=None) -> list[dict]:
+def board_rows(data, spy, etfs: dict, lag: int | None = None, raw=None, divs=None) -> list[dict]:
     """
     Затварянията (DataFrame, колона на ETF) и SPY → редове за картата, подредени по сила: RS 4 / 12 седм. (RS линията ETF/SPY — промяна за 21 и 63 сесии, както
     sector_rotation), думата, RS на 6-месечен връх, силата = средното на двете RS и мястото преди `lag` сесии (същата сметка) → rank_change (+ = нагоре). Чиста функция.
@@ -207,6 +207,9 @@ def board_rows(data, spy, etfs: dict, lag: int | None = None, raw=None) -> list[
                          "word_12w": word_12w(round(r4, 2), round(r12, 2)),                                    # 10.12.2026 (В11): „в крак“ за 4 седм., а за 12 — не
                          "strength": round((r4 + r12) / 2, 2), "strength_prev": (p4 + p12) / 2, "rs_at_6m_high": bool(float(rs.iloc[-1]) >= float(rs.max()) * 0.99),          # както sector_rotation (данните са 6 месеца)
                          "rs_4w_prev": round(p4, 2)})                                    # 16.11.2026 (пакет 16.11, т. 6): RS 4 седм. преди `lag` сесии — посоката на преднината
+            dv = dividend_note(divs, sym, px, data[sym]) if divs is not None else None     # 23.12.2026 (пакет 23.12, В2): ex-дивидент в деня — до промяната „с него …“
+            if dv and dv.get("last_day"):
+                rows[-1]["div"] = dv
         except Exception as e:
             print(f"[sector] карта: {sym} пропуснат: {type(e).__name__}: {e}")
     prev_rank = {r["etf"]: k for k, r in enumerate(sorted(rows, key=lambda r: r["strength_prev"], reverse=True), 1)}
@@ -445,7 +448,7 @@ def sector_board(download=None, universe_sector: dict | None = None, trend: dict
         data, rawd = _sessions.cut_today(adj), _sessions.cut_today(raw)                   # без днешния частичен бар (сутрин няма такъв — повторен run в сесията)
         spy = data["SPY"].dropna()
         spy_raw = rawd["SPY"].dropna() if "SPY" in rawd.columns else spy
-        sectors, subsectors = mark_leaders(board_rows(data, spy, etfs, raw=rawd), rotation), board_rows(data, spy, subs, raw=rawd)      # 04.11.2026 (Н2): водещите по is_leader
+        sectors, subsectors = mark_leaders(board_rows(data, spy, etfs, raw=rawd, divs=divs), rotation), board_rows(data, spy, subs, raw=rawd)      # 04.11.2026 (Н2): водещите по is_leader
     except Exception as e:
         print(f"[sector] секторната карта не е изчислена: {type(e).__name__}: {e}")
         return {}

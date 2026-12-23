@@ -1123,14 +1123,16 @@
   <h2>Секторна карта · кои сектори водят</h2>{{ mp_warn("sectors") }}
   {% if sector_board.summary %}<div class="prose" style="margin-bottom:12px">{{ sector_board.summary }}</div>{% endif %}
   <div class="wt sb">
-    <div class="wt-row sb-row wt-head"><span>ETF · сектор</span><span>Днес</span><span>RS спрямо SPY 4 / 12 седм.</span><span>Място</span><span>6м връх</span><span>Лидери</span></div>
+    {# 23.12.2026 (пакет 23.12, В2): колоната носи датата на сесията (до 23.12 — „Днес“, а данните бяха към 21.12 в брифа от 23.12) #}
+    {% set sb_day = ("Ден · " ~ sector_board.as_of[8:10] ~ "." ~ sector_board.as_of[5:7]) if sector_board.as_of else "Ден" %}
+    <div class="wt-row sb-row wt-head"><span>ETF · сектор</span><span>{{ sb_day }}</span><span>RS спрямо SPY 4 / 12 седм.</span><span>Място</span><span>6м връх</span><span>Лидери</span></div>
     {# 30.10.2026: лидерите — таблица под реда на сектора (като карето „Контекст“), разгъва се с клик. 02.11.2026 (поправки след брифа, т. 3): всички затворени по подразбиране —
        един ред на сектор (до 02.11 „води пазара“ беше отворен) #}
     {% for r in sector_board.sectors %}
     <details class="wt-item">
       <summary class="wt-row sb-row">
         <span class="wt-t">{{ r.etf }}{% if r.leader %} <span class="wt-mark" style="color:var(--green)" title="Същото правило като скрийнинга и SECT✓">водещ</span>{% elif r.word == "води пазара" and r.confirmed_laggard %} <span class="wt-mark" style="color:var(--yellow)" title="RS е положителна днес, но секторът е потвърдено изоставащ — не влиза във водещите">потвърдено изоставащ</span>{% endif %}<span class="wt-name">{{ r.sector }}</span></span>
-        <span data-l="Днес" class="wt-num">{% if r.chg_1d_pct is defined and r.chg_1d_pct is not none %}<span class="{{ 'neg' if r.chg_1d_pct < 0 else 'pos' }}">{{ "%+.1f"|format(r.chg_1d_pct) }}%</span>{% else %}<span class="wt-mu">—</span>{% endif %}</span>
+        <span data-l="{{ sb_day }}" class="wt-num">{% if r.chg_1d_pct is defined and r.chg_1d_pct is not none %}<span class="{{ 'neg' if r.chg_1d_pct < 0 else 'pos' }}">{{ "%+.1f"|format(r.chg_1d_pct) }}%</span>{% if r.div %}<span class="wt-name">ex-дивидент{% if r.div.chg_1d_total_pct is not none %} — с него {{ "%+.1f"|format(r.div.chg_1d_total_pct) }}%{% endif %}</span>{% endif %}{% else %}<span class="wt-mu">—</span>{% endif %}</span>
         <span data-l="RS 4 / 12 седм."><span class="wt-num">{{ rs_num(r.rs_4w) }} / {{ rs_num(r.rs_12w) }}</span>{% if r.word %}<span class="wt-name">{{ r.word }}{% if r.get("word_12w") %} за 4 седм. · {{ r.word_12w }}{% endif %}</span>{% endif %}</span>{# 10.12.2026 (пакет 10.12, В11) #}
         <span data-l="Място" class="wt-num">{{ r.rank }}{% if r.rank_change > 0 %} <span class="wt-up">↑ {{ r.rank_change }}</span>{% elif r.rank_change < 0 %} <span class="wt-dn">↓ {{ -r.rank_change }}</span>{% else %} <span class="wt-mu">—</span>{% endif %}</span>
         <span data-l="6м връх">{% if r.rs_at_6m_high %}<span class="wt-mark" style="color:var(--green)">RS на 6м връх</span>{% else %}<span class="wt-mu">—</span>{% endif %}</span>
@@ -1157,7 +1159,7 @@
   {% if sector_board.bottom_sub %}<div class="small" style="font-size:12.5px;margin-top:4px"><b>Най-слаби:</b> {% for r in sector_board.bottom_sub %}{{ r.sector }} ({{ r.etf }} {{ rs_arrow(r.rs_4w) }}){{ " · " if not loop.last else "" }}{% endfor %}</div>{% endif %}
   {% if sector_board.spy_div %}<div class="small" style="font-size:12px;color:var(--muted);margin-top:6px">SPY — {{ sector_div_label(sector_board.spy_div, "5d") }} за 5 сесии; движенията („Днес“, 5 сесии) са по цената, без дивидента.</div>{% endif %}{# 22.12.2026 (Е2) #}
   {% if main %}<details class="mp-how"><summary>какво измерва</summary>{% endif %}
-  <div class="small" style="font-size:11.5px;color:var(--muted);margin-top:8px">„Днес“ и 5 сесии — по цената (без дивидентите); RS — по коригираните цени (с дивидентите), за да не се брои дивидентът за слабост.</div>{# 22.12.2026 (пакет 22.12, Е2) #}
+  <div class="small" style="font-size:11.5px;color:var(--muted);margin-top:8px">Денят и 5 сесии — по цената (без дивидентите; в деня на ex-дивидент — и сметката с него); RS — по коригираните цени (с дивидентите), за да не се брои дивидентът за слабост.</div>{# 22.12.2026 (пакет 22.12, Е2) #}
   <div class="small" style="font-size:11.5px;color:var(--muted);margin-top:8px">RS спрямо SPY — колко се е променило отношението ETF / SPY за 4 и за 12 седмици (в %): + значи, че секторът бие пазара; между −{{ "%g"|format(rs_dz) }} и +{{ "%g"|format(rs_dz) }} е „в крак с пазара“ (сиво). Думите — както при наблюдаваните тикъри.{% if sector_board.sectors and sector_board.sectors[0].leader is defined %} „Водещ“ — RS над 0 и на 4, и на 12 седмици или RS на 6-месечен връх, без потвърдено изоставащите: същото правило като скрийнинга и SECT✓; думата е с мъртвата зона, затова сектор може да е „набира сила“ и „водещ“ едновременно.{% endif %} Подредбата е по средното на двете RS; „място“ — спрямо преди {{ sector_board_lag }} сесии. Лидерите — от нашия универс с GICS сектор (S&amp;P 500 и S&amp;P 400; Nasdaq-100 в източника е без GICS): същият сектор, над 50DMA и 200DMA, по RS рейтинг (1–99); таблицата се разгъва с клик върху сектора. Стрелката при подсекторите — посоката на RS за 4 седмици (→ — в крак с пазара). Данни към {{ sector_board.as_of[8:10] }}.{{ sector_board.as_of[5:7] }}.</div>
   {% if main %}</details>{% endif %}
   {% else %}
