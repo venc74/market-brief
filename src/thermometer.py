@@ -1089,6 +1089,23 @@ def replay_distribution_block(statuses: list[str]) -> dict:
     return {"blocked": blocked, "streak_nonred": streak}
 
 
+def dd_known(distribution_days: dict | None) -> str | None:
+    """
+    24.12.2026 (gap-2412, т. 3): присъдата за деня — "red" (проверените вече са ≥ прага), "nonred" (и с непроверените дни горната граница count_max е под прага — нечервен
+    със СИГУРНОСТ), None (няма данни или горната граница е ≥ прага — не се знае). До 24.12 всеки непроверен ден в прозореца (до 25 сесии) правеше деня „неизвестен“:
+    броячът за отключване не мърдаше, а редът с условията не беше ✓ — дупка, която не се попълва, държеше Offensive до 25 сесии. Чиста функция.
+    """
+    dd = distribution_days or {}
+    if not dd:
+        return None
+    if dd.get("status") == "red":
+        return "red"
+    if not dd.get("unchecked"):
+        return "nonred"
+    cm = dd.get("count_max")
+    return "nonred" if cm is not None and int(cm) < config.DISTRIBUTION_DAYS_RED else None
+
+
 def _distribution_block(distribution_days: dict | None, today_iso: str, history=None) -> dict:
     """
     Асиметричен хистерезис за блока от distribution days (допълнение към пакет 2, 2026-10-05): при ПЪРВИЯ червен ден
@@ -1128,8 +1145,10 @@ def _distribution_block(distribution_days: dict | None, today_iso: str, history=
                   f"{'блокиран' if rep['blocked'] else 'не е блокиран'}, нечервени поред {rep['streak_nonred']}")
             entry = dict(entry)
     # 23.12.2026 (пакет 23.12, А2): ден без цена / обем („не е проверен“) не е нечервен ден — броячът за освобождаване не мърда, освен ако проверените вече са червени
-    known = bool(distribution_days) and not (distribution_days.get("unchecked") and distribution_days.get("status") != "red")
-    red = known and distribution_days.get("status") == "red"
+    # 24.12.2026 (gap-2412, т. 3): … или горната граница (с непроверените дни) е под прага — тогава денят е нечервен със сигурност и се брои за отключването (dd_known)
+    verdict = dd_known(distribution_days)
+    known = verdict is not None
+    red = verdict == "red"
     dirty = False
     if known:
         if entry.get("last_date") != today_iso or (red and not entry.get("blocked")):          # 19.10.2026: червен ден блокира веднага и при "същата" дата (виж _hysteresis_effective)
@@ -1944,7 +1963,12 @@ def apply_market_rule(thermo: dict, distribution_days: dict | None = None, prev_
             rng = ", ".join(f"{k} {c} или {c + un[k]}" if un.get(k) == 1 else f"{k} от {c} до {c + un.get(k, 0)}" if un.get(k) else f"{k} {c}"
                             for k, c in (("SPY", dd.get("spy_count")), ("QQQ", dd.get("qqq_count"))) if c is not None)
             days = ", ".join(f"{x[8:10]}.{x[5:7]}" for x in dd["unchecked"])
-            conds.append({"key": "dd", "ok": None, "text": f"distribution days: {days} не е проверен — {rng} (червено от {config.DISTRIBUTION_DAYS_RED})"})
+            nc = "не е проверен" if len(dd["unchecked"]) == 1 else "не са проверени"
+            if dd_known(dd) == "nonred":                                         # 24.12.2026 (gap-2412, т. 3): и в най-лошия случай под прага — не са червени със сигурност
+                conds.append({"key": "dd", "ok": True, "text": f"distribution days не са червени ✓ ({days} {nc}, но и с {'него' if len(dd['unchecked']) == 1 else 'тях'} — "
+                                                              f"{rng}, под {config.DISTRIBUTION_DAYS_RED})"})
+            else:
+                conds.append({"key": "dd", "ok": None, "text": f"distribution days: {days} {nc} — {rng} (червено от {config.DISTRIBUTION_DAYS_RED})"})
         else:
             conds.append({"key": "dd", "ok": True, "text": "distribution days не са червени ✓"})
         met = all(c["ok"] for c in conds)

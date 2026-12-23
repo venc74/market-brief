@@ -60,14 +60,19 @@ assert "unchecked" not in da and da["spy_count"] == 7 and da["qqq_count"] == 7, 
 assert da["changes"]["SPY"]["last"] == {"date": "2026-12-22", "pct": -0.38, "vol_up": False, "dd": False} and da["changes"]["QQQ"]["last"]["pct"] == -1.3
 print(f"  ✓ «{da['change_text']}»")
 
-print("── 3. блокът: непроверен ден не се брои за двата поредни нечервени (СИНТЕТИЧНО: блокиран, 1 нечервен) ──")
+print("── 3. блокът (СИНТЕТИЧНО: блокиран, 1 нечервен): непроверен ден се брои за нечервен само ако и с него е под прага (24.12, gap-2412, т. 3) ──")
 th._save_override_state({"distribution_block": {"blocked": True, "streak_nonred": 1, "last_date": "2026-12-21"}})
 b = th._distribution_block(dd, "2026-12-22")
-assert b["blocked"] is True and b["nonred_days"] == 1 and b["kind"] == "no_data", b               # до 23.12: 2/2 → освободен
+assert b["blocked"] is False and b["nonred_days"] == 2, b                                       # 7 + 1 непроверен = най-много 8 < 9 — нечервен със сигурност; 23.12: държеше (1/2, no_data)
+dd9 = {**dd, "spy_count": 8, "count": 8, "count_max": 9}                                         # СИНТЕТИЧНО: 8 + 1 непроверен — може да е 9
+th._save_override_state({"distribution_block": {"blocked": True, "streak_nonred": 1, "last_date": "2026-12-21"}})
+b9 = th._distribution_block(dd9, "2026-12-22")
+assert b9["blocked"] is True and b9["nonred_days"] == 1 and b9["kind"] == "no_data", b9          # не се знае — броят остава 1 от 2, блокът се държи
 th._save_override_state({"distribution_block": {"blocked": True, "streak_nonred": 1, "last_date": "2026-12-21"}})
 b2 = th._distribution_block(da, "2026-12-22")
 assert b2["blocked"] is False and b2["nonred_days"] == 2, b2                                    # проверен нечервен ден — брои се
-print("  ✓ непроверен — броят остава 1 от 2, блокът се държи; проверен — 2 от 2, пада")
+assert th.dd_known(dd) == "nonred" and th.dd_known(dd9) is None and th.dd_known(da) == "nonred" and th.dd_known(None) is None
+print("  ✓ 7 или 8 — нечервен със сигурност, 2 от 2, пада; 8 или 9 — не се знае, 1 от 2, държи; проверен — 2 от 2, пада")
 
 print("── 4. РЕАЛНО (23.12 07:30): шапката — ✓ само за проверено ──")
 t = copy.deepcopy(T23["thermometer"]); t.pop("rule", None)
@@ -75,14 +80,18 @@ out = th.apply_market_rule(t, dd, dd_block={"blocked": False})
 conds = {c["key"]: c for c in out["rule"]["conditions"]}
 assert conds["trend"]["ok"] is None and conds["trend"]["text"].startswith("SPY тренд: без данни"), conds["trend"]
 assert conds["override"] == {"key": "override", "ok": None, "text": "override: без данни за IEI/HYG — не може да се провери"}, conds["override"]      # до 23.12: „няма override ✓“
-assert conds["dd"] == {"key": "dd", "ok": None, "text": "distribution days: 22.12 не е проверен — SPY 7 или 8, QQQ 7 или 8 (червено от 9)"}, conds["dd"]   # до 23.12: „не са червени ✓“
-assert out["rule"]["met"] is False and out["regime"] == "Defensive" and "✓" not in out["rule"]["line"]
+assert conds["dd"] == {"key": "dd", "ok": True, "text": "distribution days не са червени ✓ (22.12 не е проверен, но и с него — SPY 7 или 8, QQQ 7 или 8, под 9)"}, conds["dd"]   # 23.12: ok None; 24.12 (т. 3): най-много 8 < 9
+assert out["rule"]["met"] is False and out["regime"] == "Defensive" and out["rule"]["line"].count("✓") == 1 and "не са червени ✓" in out["rule"]["line"], out["rule"]["line"]   # ✓ — само distribution days (т. 3)
 co = out["rule"]["credit_override"]
 assert co["unknown"] is True and co["pressure_eff"] is None and co["verdict"] == "→ не може да се провери (скок: няма данни)", co
 br = {"thermometer": out, "distribution_days": dd, "date": "2026-12-23"}
 h = main_page.header(br)
-assert [p["text"] for p in h["parts"]][:3] == ["SPY — без данни", "override: без данни за IEI/HYG", "distribution days: 22.12 не е проверен"], h["parts"]
-assert all(p["ok"] is None for p in h["parts"][:3])
+assert [p["text"] for p in h["parts"]][:3] == ["SPY — без данни", "override: без данни за IEI/HYG", "distribution days не са червени ✓"], h["parts"]
+assert all(p["ok"] is None for p in h["parts"][:2]) and h["parts"][2]["ok"] is True
+out9 = th.apply_market_rule(copy.deepcopy(t), dd9, dd_block={"blocked": False})                 # СИНТЕТИЧНО: 8 или 9 — „не е проверен“, без ✓
+c9 = {c["key"]: c for c in out9["rule"]["conditions"]}
+assert c9["dd"] == {"key": "dd", "ok": None, "text": "distribution days: 22.12 не е проверен — SPY 8 или 9, QQQ 7 или 8 (червено от 9)"}, c9["dd"]
+assert [p["text"] for p in main_page.header({"thermometer": out9, "distribution_days": dd9, "date": "2026-12-23"})["parts"]][2] == "distribution days: 22.12 не е проверен"
 m = rc.margin(out, dd)
 assert not any("distribution days не са сред тях" in p for p in m["parts"]), m["parts"]                 # непроверено не е „червено“
 assert any("override само при кредитен натиск — сега не се проверява (няма данни)" in p for p in m["parts"]), m["parts"]
