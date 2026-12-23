@@ -453,7 +453,7 @@
   .audit-link { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
   .mp-box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; box-sizing: border-box; width: calc(100% - 40px); max-width: 1040px; margin: 12px auto; }     /* на ширината на .wrap */
   .mp-reason { font-size: 13px; line-height: 1.5; margin-top: 8px; }
-  {% if main %}.robotics, .robotics-line { box-sizing: border-box; width: calc(100% - 40px); max-width: 1040px; margin: 12px auto !important; }{% endif %}{# само ширината; блокът „Роботика“ е същият и на двете страници #}
+  {# 23.12.2026 (пакет 28.12, А1): „Роботика“ е в .wrap (след „Значими новини“) — ширината е на секциите; до 23.12 стоеше над .wrap и имаше свое правило #}
   .mp-box h2 { margin: 0 0 6px; }
   .mp-row { font-size: 13.5px; margin: 5px 0; line-height: 1.45; }
   .mp-row .mono { font-family: "IBM Plex Mono", monospace; }
@@ -563,25 +563,6 @@
 </section>
 {% endif %}
 {% endif %}
-
-{# 19.12.2026 (пакет 19.12, Д6): темата „Роботика“ — от кода (src/robotics.py); разгърната само когато има нещо, иначе един ред #}
-{% if robotics %}{% if robotics.open %}
-<section class="robotics" style="border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0">
-  <h2 style="margin:0 0 6px">Тема: Роботика</h2>
-  {% for m in robotics.moves %}<div class="small" style="font-size:12.5px;margin:4px 0;font-weight:600">Движение: {{ m }}</div>{% endfor %}
-  {% for s in robotics.stories %}<div class="small" style="font-size:12.5px;margin:4px 0">{% if s.link and s.link.startswith("https://") %}<a href="{{ s.link }}" target="_blank" rel="noopener noreferrer" style="color:inherit">„{{ s.headline }}“</a>{% else %}„{{ s.headline }}“{% endif %} <span style="color:var(--muted)">({{ s.source }}{% if s.when %}, {{ s.when }}{% endif %} · {{ s.n_publishers }} издателя, {{ s.n_headlines }} заглавия)</span></div>{% endfor %}
-  {% if robotics.new %}<div class="small" style="font-size:12.5px;margin:4px 0"><b>Ново име в темата:</b> {% for x in robotics.new[:5] %}<b>{{ x.name }}</b>{% if x.ticker %} ({{ x.ticker }}){% else %} <span class="small" style="border:1px solid var(--muted);border-radius:4px;padding:0 4px;color:var(--muted)" title="няма борсов тикър в SEC / универса — частна компания или чужда борса">без тикър</span>{% endif %} — {{ x.n }} заглавия от {{ x.publishers }} издателя в {{ x.days }} дни{{ "; " if not loop.last else "" }}{% endfor %}{% if robotics.new|length > 5 %}; и още {{ robotics.new|length - 5 }}: {% for x in robotics.new[5:] %}{{ x.name }} ({{ x.ticker or "без тикър" }}){{ ", " if not loop.last else "" }}{% endfor %}{% endif %}</div>{% endif %}
-  {% if robotics.hits %}<div class="small" style="font-size:12.5px;margin:4px 0"><b>В скенерите днес:</b> {% for h in robotics.hits %}<b>{{ h.ticker }}</b> · {{ h.name }} — {{ h.where }} <span style="color:var(--muted)">(в {{ h.src }})</span>{{ "; " if not loop.last else "" }}{% endfor %}</div>{% endif %}
-  {% if robotics.list %}<div class="news-list" style="margin-top:6px">{# 22.12.2026 (пакет 22.12, В1): новините, както при крипто — по една на ред, с превода #}
-    {% for n in robotics.list %}<div class="news-item"><span class="news-dot"></span><div>{% if n.link and n.link.startswith('https://') %}<a class="news-head" href="{{ n.link }}" target="_blank" rel="noopener noreferrer">{{ n.headline }}</a>{% else %}<span class="news-head">{{ n.headline }}</span>{% endif %}{% if n.source %} <span class="news-why" style="font-size:12px">· {{ n.source }}</span>{% endif %}{% if n.also %} <span class="news-why" style="font-size:12px">· +{{ n.also|length }} {{ "издател" if n.also|length == 1 else "издателя" }} ({{ n.also|map(attribute="source")|join(", ") }})</span>{% endif %}
-      {% set nm = news_meta(n) %}{% if nm %}{% if nm.bg %}<div style="font-size:13px;margin-top:2px">{{ nm.bg }}</div>{% elif nm.note %}<div class="news-why" style="font-size:12px;color:var(--yellow)">{{ nm.note }}</div>{% endif %}
-      <div class="news-why" style="font-size:11.5px">{{ n.source }}{% if nm.when %} · {{ nm.when }}{% endif %}</div>{% endif %}</div></div>{% endfor %}
-  </div>{% endif %}
-  {% if robotics.notes %}<div class="small" style="font-size:12px;color:var(--yellow);margin:4px 0">⚠ {{ robotics.notes|join("; ") }}</div>{% endif %}
-  <details class="robotics-basket"><summary class="small" style="font-size:12px;color:var(--muted)">Съставът на кошницата ({{ robotics.members|length }})</summary><div class="small" style="font-size:12px;color:var(--muted);margin:4px 0">{% for m in robotics.members %}{{ m.name }}{% if m.ticker or m.yahoo or m.local %} ({{ m.ticker or m.yahoo or m.local }}{% if m.watched %} · наблюдаван{% endif %}){% endif %}{{ ", " if not loop.last else "" }}{% endfor %}</div></details>
-  <div class="small" style="font-size:11px;color:var(--muted);margin-top:4px">{{ robotics.basket }}. От кода, без AI; новините не се филтрират по тон. Ново име: {{ robotics.name_rule }}.</div>
-</section>
-{% else %}<div class="small robotics-line" style="font-size:12.5px;color:var(--{{ 'yellow' if robotics.warn else 'muted' }});margin:8px 0">{{ robotics.line }}</div>{% endif %}{% endif %}
 
 {# 03.11.2026 (т. 10): обновяването преди отварянето (src/preopen.py, 09:05 Ню Йорк) — карето стои до следващия сутрешен бриф; без AI — заглавията и 8-K са дословни #}
 {% if main %}{% include "main/preopen.html.j2" %}{% else %}
@@ -862,6 +843,26 @@
   {% if main %}</details>{% endif %}
 </section>
 {% endif %}
+
+{# 23.12.2026 (пакет 28.12, А1): „Роботика“ — веднага след „Значими новини“; редът: Значими новини → Роботика → Биотехнологии → Крипто (двете страници) #}
+{# 19.12.2026 (пакет 19.12, Д6): темата „Роботика“ — от кода (src/robotics.py); разгърната само когато има нещо, иначе един ред #}
+{% if robotics %}{% if robotics.open %}
+<section class="robotics" style="border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:44px 0 0">
+  <h2 style="margin:0 0 6px">Тема: Роботика</h2>
+  {% for m in robotics.moves %}<div class="small" style="font-size:12.5px;margin:4px 0;font-weight:600">Движение: {{ m }}</div>{% endfor %}
+  {% for s in robotics.stories %}<div class="small" style="font-size:12.5px;margin:4px 0">{% if s.link and s.link.startswith("https://") %}<a href="{{ s.link }}" target="_blank" rel="noopener noreferrer" style="color:inherit">„{{ s.headline }}“</a>{% else %}„{{ s.headline }}“{% endif %} <span style="color:var(--muted)">({{ s.source }}{% if s.when %}, {{ s.when }}{% endif %} · {{ s.n_publishers }} издателя, {{ s.n_headlines }} заглавия)</span></div>{% endfor %}
+  {% if robotics.new %}<div class="small" style="font-size:12.5px;margin:4px 0"><b>Ново име в темата:</b> {% for x in robotics.new[:5] %}<b>{{ x.name }}</b>{% if x.ticker %} ({{ x.ticker }}){% else %} <span class="small" style="border:1px solid var(--muted);border-radius:4px;padding:0 4px;color:var(--muted)" title="няма борсов тикър в SEC / универса — частна компания или чужда борса">без тикър</span>{% endif %} — {{ x.n }} заглавия от {{ x.publishers }} издателя в {{ x.days }} дни{{ "; " if not loop.last else "" }}{% endfor %}{% if robotics.new|length > 5 %}; и още {{ robotics.new|length - 5 }}: {% for x in robotics.new[5:] %}{{ x.name }} ({{ x.ticker or "без тикър" }}){{ ", " if not loop.last else "" }}{% endfor %}{% endif %}</div>{% endif %}
+  {% if robotics.hits %}<div class="small" style="font-size:12.5px;margin:4px 0"><b>В скенерите днес:</b> {% for h in robotics.hits %}<b>{{ h.ticker }}</b> · {{ h.name }} — {{ h.where }} <span style="color:var(--muted)">(в {{ h.src }})</span>{{ "; " if not loop.last else "" }}{% endfor %}</div>{% endif %}
+  {% if robotics.list %}<div class="news-list" style="margin-top:6px">{# 22.12.2026 (пакет 22.12, В1): новините, както при крипто — по една на ред, с превода #}
+    {% for n in robotics.list %}<div class="news-item"><span class="news-dot"></span><div>{% if n.link and n.link.startswith('https://') %}<a class="news-head" href="{{ n.link }}" target="_blank" rel="noopener noreferrer">{{ n.headline }}</a>{% else %}<span class="news-head">{{ n.headline }}</span>{% endif %}{% if n.source %} <span class="news-why" style="font-size:12px">· {{ n.source }}</span>{% endif %}{% if n.also %} <span class="news-why" style="font-size:12px">· +{{ n.also|length }} {{ "издател" if n.also|length == 1 else "издателя" }} ({{ n.also|map(attribute="source")|join(", ") }})</span>{% endif %}
+      {% set nm = news_meta(n) %}{% if nm %}{% if nm.bg %}<div style="font-size:13px;margin-top:2px">{{ nm.bg }}</div>{% elif nm.note %}<div class="news-why" style="font-size:12px;color:var(--yellow)">{{ nm.note }}</div>{% endif %}
+      <div class="news-why" style="font-size:11.5px">{{ n.source }}{% if nm.when %} · {{ nm.when }}{% endif %}</div>{% endif %}</div></div>{% endfor %}
+  </div>{% endif %}
+  {% if robotics.notes %}<div class="small" style="font-size:12px;color:var(--yellow);margin:4px 0">⚠ {{ robotics.notes|join("; ") }}</div>{% endif %}
+  <details class="robotics-basket"><summary class="small" style="font-size:12px;color:var(--muted)">Съставът на кошницата ({{ robotics.members|length }})</summary><div class="small" style="font-size:12px;color:var(--muted);margin:4px 0">{% for m in robotics.members %}{{ m.name }}{% if m.ticker or m.yahoo or m.local %} ({{ m.ticker or m.yahoo or m.local }}{% if m.watched %} · наблюдаван{% endif %}){% endif %}{{ ", " if not loop.last else "" }}{% endfor %}</div></details>
+  <div class="small" style="font-size:11px;color:var(--muted);margin-top:4px">{{ robotics.basket }}. От кода, без AI; новините не се филтрират по тон. Ново име: {{ robotics.name_rule }}.</div>
+</section>
+{% else %}<div class="small robotics-line" style="font-size:12.5px;color:var(--{{ 'yellow' if robotics.warn else 'muted' }});margin:24px 0 0">{{ robotics.line }}</div>{% endif %}{% endif %}
 
 {# 22.10.2026 (етап 4): крипто секцията — Cointelegraph (от 29.10 и CoinDesk) през AI подбор по индекс; заглавието и източникът — дословни (цените и COT за Bitcoin под новините — до 02.11) #}
 {% if crypto or (money_tile and money_tile.lines) %}
