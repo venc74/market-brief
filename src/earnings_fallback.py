@@ -103,11 +103,16 @@ def candidates(big: dict | None, ours: dict | None, heavy: list[str] | None, kno
     return list(dict.fromkeys([t for t in list(big or {}) + list(ours or {}) + list(heavy or []) + list(known_big or {}) if t]))
 
 
-def refresh(cache: dict, tickers: list[str], today: str, qs_fn=None, budget_sec: float | None = None) -> dict:
-    """Тегли застарелите (needs_refresh) до budget_sec; провалът на тикър → старият запис остава, причината — в "failed". → {"fetched", "failed", "cached", "skipped"}."""
+def refresh(cache: dict, tickers: list[str], today: str, qs_fn=None, budget_sec: float | None = None, why_fn=None) -> dict:
+    """
+    Тегли застарелите (needs_refresh) до budget_sec; провалът на тикър → старият запис остава, причината — в "failed". → {"fetched", "failed", "cached", "skipped", "reasons"}.
+    23.12.2026 (пакет 23.12, Б): причината е истинската (HTTP код, грешката в отговора — overnight.QS_FAIL; why_fn за тестовете), не „празен отговор“ за всичко (23.12: 216 от 216
+    „празен отговор“ в Actions, а от компютъра същата заявка връщаше датите); "reasons" — {причина: брой}, и един ред в лога с първата.
+    """
     if qs_fn is None:
         from src import overnight
         qs_fn = lambda t: overnight.fetch_quote_summary(t, "price,calendarEvents")
+        why_fn = why_fn or (lambda t: overnight.QS_FAIL.get(t))
     budget = config.EARNINGS_FALLBACK_BUDGET_SEC if budget_sec is None else budget_sec
     t0, done, failed, skipped = time.monotonic(), 0, {}, 0
     todo = [t for t in tickers if needs_refresh(cache["tickers"].get(t), today)]
@@ -116,12 +121,15 @@ def refresh(cache: dict, tickers: list[str], today: str, qs_fn=None, budget_sec:
             skipped += 1
             continue
         try:
-            e = entry(qs_fn(t), today)
+            qs = qs_fn(t)
+            e = entry(qs, today)
         except Exception as ex:
             failed[t] = type(ex).__name__
             continue
         if e is None:
-            failed[t] = "празен отговор"
+            failed[t] = ((why_fn(t) if why_fn else None) or "празен отговор") if not qs else "без дата и без капитализация в отговора"
+            if len(failed) == 1:
+                print(f"[earnings] Yahoo quoteSummary {t}: {failed[t]}")
             continue
         old = cache["tickers"].get(t) or {}
         if old.get("next") and old["next"] < today and e.get("next") != old["next"]:       # отчетът мина: Yahoo вече сочи следващия — помним кога беше (за „Нощта“)
@@ -130,7 +138,20 @@ def refresh(cache: dict, tickers: list[str], today: str, qs_fn=None, budget_sec:
             e.update(reported=old["reported"], reported_when=old.get("reported_when"))
         cache["tickers"][t] = e
         done += 1
-    return {"fetched": done, "failed": failed, "cached": len(tickers) - len(todo), "skipped": skipped, "asked": len(todo)}
+    import collections
+    reasons = dict(collections.Counter(failed.values()).most_common(3))
+    return {"fetched": done, "failed": failed, "cached": len(tickers) - len(todo), "skipped": skipped, "asked": len(todo), "reasons": reasons}
+
+
+def error_text(stats: dict | None, error: str | None = None) -> str:
+    """„нито един тикър не се изтегли (HTTP 429 — 216 от 216)“ — с най-честата причина. Чиста функция."""
+    st = stats or {}
+    if error:
+        return error
+    r = st.get("reasons") or {}
+    n = len(st.get("failed") or {})
+    top = next(iter(r.items()), None)
+    return "нито един тикър не се изтегли" + (f" ({top[0]} — {top[1]} от {n})" if top else "")
 
 
 def remember_big(cache: dict, rows: list[dict] | None, today: str) -> int:
@@ -253,5 +274,5 @@ class Fallback:
     def day(self, day: dt.date) -> list[dict]:
         """Отчетите за деня по Yahoo; резервата не е проверила → вдига (денят остава „не се изтегли“)."""
         if not self.ok():
-            raise RuntimeError(f"Yahoo: {self.error or 'нито един тикър не се изтегли'}")
+            raise RuntimeError(f"Yahoo: {error_text(self.stats, self.error)}")
         return rows_for(day.isoformat(), self.cache, self.big, self.ours)

@@ -82,7 +82,29 @@ bad = ef.Fallback("2027-01-11", {}, {}, heavy=["JPM"], qs_fn=lambda t: (_ for _ 
 w2 = ec.build_week(dt.date(2027, 1, 11), {}, {}, econ_fn=TIMEOUT, earnings_fn=TIMEOUT, ff_fn=lambda: [], earnings_fallback=bad.day)
 d = [x for x in w2["days"] if x["date"] == "2027-01-14"][0]
 assert d["earnings_error"] == "ReadTimeout" and "⚠ отчетите не се изтеглиха (ReadTimeout)" in ec.day_lines(d)
-assert any(e.startswith("отчети 14.01: ReadTimeout (резервата Yahoo: Yahoo: нито един тикър не се изтегли)") for e in w2["errors"]), w2["errors"]
+assert any(e.startswith("отчети 14.01: ReadTimeout (резервата Yahoo: Yahoo: нито един тикър не се изтегли (ConnectionError — 1 от 1))") for e in w2["errors"]), w2["errors"]   # 23.12 (Б): с причината
 print("  ✓", [e for e in w2["errors"] if e.startswith("отчети 14.01")][0])
+
+print("── 6. 23.12 (Б): истинската причина, не „празен отговор“ за всичко (РЕАЛНО: отговорът на Yahoo без crumb — HTTP 401) ──")
+from src import overnight
+Q401 = json.loads((ROOT / "tests" / "fixtures" / "yahoo_qs_401_2026-12-23.json").read_text(encoding="utf-8"))
+class _R:
+    status_code = Q401["status"]
+    def json(self): return Q401["body"]
+def get401(url, params=None):
+    e = requests.exceptions.HTTPError(f"{Q401['status']} Client Error: Unauthorized for url: {url}")
+    e.response = _R()
+    raise e
+assert overnight.fetch_quote_summary("AAPL", "price,calendarEvents", get=get401, fresh_crumb=lambda: None) == {} and overnight.QS_FAIL["AAPL"] == "HTTP 401"
+assert overnight.fetch_quote_summary("AAPL", "price", get=lambda u, params=None: Q401["body"], fresh_crumb=lambda: None) == {}
+assert overnight.QS_FAIL["AAPL"] == "празен отговор (Unauthorized: Invalid Crumb)", overnight.QS_FAIL["AAPL"]       # същото тяло при 200 — грешката от отговора
+config.DATA_DIR = pathlib.Path(tempfile.mkdtemp())
+c0 = ef.load()
+st = ef.refresh(c0, ["AAPL", "MSFT", "NVDA"], "2026-12-23", qs_fn=lambda t: {}, why_fn=lambda t: "HTTP 401")
+assert st["failed"] == {"AAPL": "HTTP 401", "MSFT": "HTTP 401", "NVDA": "HTTP 401"} and st["reasons"] == {"HTTP 401": 3}, st      # до 23.12: „празен отговор“ ×3
+assert ef.error_text(st) == "нито един тикър не се изтегли (HTTP 401 — 3 от 3)"
+st2 = ef.refresh(ef.load(), ["AAPL"], "2026-12-23", qs_fn=lambda t: {"price": {}}, why_fn=lambda t: None)
+assert st2["failed"] == {"AAPL": "без дата и без капитализация в отговора"}, st2
+print("  ✓", ef.error_text(st))
 
 print("OK")

@@ -1,0 +1,1 @@
+{"_note": "РЕАЛНО: отговорът на Yahoo quoteSummary без crumb (curl, 23.12.2026 ~10:00 Берлин; https://query2.finance.yahoo.com/v10/finance/quoteSummary/AAPL?modules=price,calendarEvents) — HTTP 401 и това тяло.", "status": 401, "body": {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}}

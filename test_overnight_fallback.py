@@ -49,7 +49,7 @@ try:
     o = overnight.run_for_brief("2026-12-23", prev, ours={}, pool=None, now_utc=now,
                                 fallback=ef.Fallback("2026-12-23", {}, {}, heavy=["JPM"], qs_fn=lambda t: (_ for _ in ()).throw(requests.exceptions.ConnectionError("Yahoo"))))
     assert o["companies_unchecked"].startswith("календарът на предишния бриф: Nasdaq — ReadTimeout; Yahoo: нито един тикър не се изтегли"), o.get("companies_unchecked")
-    assert "отчетите снощи: не се изтеглиха (календарът на предишния бриф: Nasdaq — ReadTimeout; Yahoo: нито един тикър не се изтегли)" in o["notes"], o["notes"]
+    assert "отчетите снощи: не се изтеглиха (календарът на предишния бриф: Nasdaq — ReadTimeout; Yahoo: нито един тикър не се изтегли (ConnectionError — 1 от 1))" in o["notes"], o["notes"]
     assert not any("от следените компании няма" in n for n in o["notes"])
     assert main_page.overnight({"date": "2026-12-23", "overnight": o})["warn"][0] == "отчетите снощи: не се изтеглиха"
     # (д) без резерва (стъпката на календара пропадна) — пак „не се изтеглиха“

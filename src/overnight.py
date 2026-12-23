@@ -333,7 +333,9 @@ def fetch_quote_summary(ticker: str, modules: str = "earnings,calendarEvents", g
             if res and res[0]:
                 QS_FAIL.pop(ticker, None)
                 return res[0]
-            QS_FAIL[ticker] = "празен отговор"
+            # 23.12.2026 (пакет 23.12, Б): грешката от самия отговор (quoteSummary.error / finance.error — напр. „Unauthorized: Invalid Crumb“), не само „празен отговор“
+            err = ((j or {}).get("quoteSummary") or {}).get("error") or ((j or {}).get("finance") or {}).get("error") or {}
+            QS_FAIL[ticker] = "празен отговор" + (f" ({err.get('code') or '?'}: {str(err.get('description') or '')[:60]})" if isinstance(err, dict) and err else "")
         except Exception as e:
             QS_FAIL[ticker] = _why(e)
             print(f"[overnight] quoteSummary {ticker} (опит {attempt}): {type(e).__name__}: {e}")
@@ -430,7 +432,7 @@ def run_for_brief(today: str, prev_brief: dict, *, ours: dict | None = None, poo
                     extra += fb
                     src_label = "Yahoo — календарът на предишния бриф не се изтегли"
                 else:
-                    unchecked = f"{why_cal}; Yahoo: {fallback.error or 'нито един тикър не се изтегли'}"
+                    unchecked = f"{why_cal}; Yahoo: {earnings_fallback.error_text(fallback.stats, fallback.error)}"      # 23.12.2026 (Б): с причината
             except Exception as e:
                 unchecked = f"{why_cal}; Yahoo: {type(e).__name__}"
     elif not old_cal and pday is not None and pday.get("earnings_source") == "Yahoo":
