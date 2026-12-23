@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "rows": [],
  "horizon": [
   {
@@ -1846,7 +1846,7 @@
    "ticker": "MGN",
    "company": "Megan Holdings Ltd.",
    "date": "2026-09-17",
-   "ratio": "1:40",
+   "ratio": "1:30",
    "split_type": "reverse",
    "date_human": "Sep 17, 2026"
   },
@@ -3979,8 +3979,8 @@
    "date_human": "Dec 22, 2026"
   },
   {
-   "ticker": "BOLD",
-   "company": "Boundless Bio Inc",
+   "ticker": "AATD",
+   "company": "Serapha Bio Inc",
    "date": "2026-12-22",
    "ratio": "1:30",
    "split_type": "reverse",
@@ -4029,12 +4029,13 @@
    "ZBAO",
    "IMTE",
    "FRGT",
-   "BOLD",
    "XXII",
    "FLD"
   ],
   "dropped_cap": [],
-  "dropped_no_data": [],
+  "dropped_no_data": [
+   "AATD"
+  ],
   "passed": 0,
   "state": "empty"
  }

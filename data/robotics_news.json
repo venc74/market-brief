@@ -1,170 +1,5 @@
 {
 "days": {
-"2026-12-08": {
-"Add Robotics": {
-"p": [
-"StorageReview.com"
-],
-"n": 1,
-"t": null,
-"h": "AMD Acquires Robotec.ai to Add Robotics and Autonomous Vehicle Simulation to Its Physical AI Portfolio"
-},
-"$AMD": {
-"p": [
-"StorageReview.com",
-"THE ELEC, Korea Electronics Industry Media",
-"The Fast Mode",
-"TradingView",
-"Evertiq",
-"AI Weekly",
-"AI Insider",
-"Dealroom",
-"BigGo Finance",
-"NeoTeo",
-"MLQ.ai",
-"Dataconomy"
-],
-"n": 13,
-"t": "AMD",
-"h": "AMD Acquires Robotec.ai to Add Robotics and Autonomous Vehicle Simulation to Its Physical AI Portfolio"
-},
-"Backed Robotics": {
-"p": [
-"Gasgoo"
-],
-"n": 1,
-"t": null,
-"h": "Lei Jun-Backed Robotics Company Revives A-Share IPO Plan"
-},
-"AMD Acquires Robotics": {
-"p": [
-"THE ELEC, Korea Electronics Industry Media"
-],
-"n": 1,
-"t": null,
-"h": "AMD Acquires Robotics Simulation Firm Robotec.ai"
-},
-"ARX Robotics": {
-"p": [
-"The Defence Blog"
-],
-"n": 1,
-"t": null,
-"h": "Poland orders ARX Robotics GEREON uncrewed ground vehicles"
-},
-"Reflection Robotics": {
-"p": [
-"citybiz"
-],
-"n": 1,
-"t": null,
-"h": "Reflection Robotics Raises $12 Million To Teach Factory Robots New Assembly Tasks In A Day"
-},
-"Chenbao Robotics": {
-"p": [
-"Dealroom"
-],
-"n": 1,
-"t": null,
-"h": "Chenbao Robotics raises $1.5M to automate solar panel cleaning"
-},
-"Applied Impact Robotics": {
-"p": [
-"AI Insider"
-],
-"n": 1,
-"t": null,
-"h": "Applied Impact Robotics Raises $5M in Series A Funding for Oil Tank Inspection Technology"
-},
-"$ANT": {
-"p": [
-"Business Insider"
-],
-"n": 1,
-"t": "ANT",
-"h": "Anthropic is building robots in-house, a job posting revealed. It took the listing down after we asked."
-},
-"Outdoor Robotics": {
-"p": [
-"citybiz"
-],
-"n": 1,
-"t": null,
-"h": "Burro Raises $30 Million Series C to Expand Autonomous Outdoor Robotics"
-},
-"Based Robotics": {
-"p": [
-"AI Weekly"
-],
-"n": 1,
-"t": null,
-"h": "AMD Acquires Warsaw-Based Robotics Simulation Firm Robotec.ai to Expand Physical AI Stack"
-},
-"Expand Robotics": {
-"p": [
-"AI Insider"
-],
-"n": 1,
-"t": null,
-"h": "AMD Acquires Robotec.ai to Expand Robotics Simulation Capabilities"
-},
-"Hai Robotics": {
-"p": [
-"Tech Times"
-],
-"n": 1,
-"t": null,
-"h": "China's Hai Robotics Reports 20,000 Warehouse Robots Contracted, Installed Count Undisclosed"
-},
-"Bigwave Robotics": {
-"p": [
-"Chosunbiz"
-],
-"n": 1,
-"t": null,
-"h": "Bigwave Robotics shares hit upper limit on Samsung Heavy supply deal"
-},
-"Kraken Robotics": {
-"p": [
-"kalkine.ca"
-],
-"n": 2,
-"t": null,
-"h": "Kraken Robotics Stock Faces Selling Pressure as Reduced Earnings Guidance and Procurement Delays Weigh on Sentiment"
-},
-"$SPG": {
-"p": [
-"매일경제"
-],
-"n": 1,
-"t": "SPG",
-"h": "[MK Signal] SPG Rises on Robot Parts Mass Production Hopes, Up 35.05% Since MK Signal Pick"
-},
-"$TGT": {
-"p": [
-"BigGo Finance"
-],
-"n": 1,
-"t": "TGT",
-"h": "South Korea's Daol Securities Raises Hyundai Wia Target Price to 85,000 Won on Thermal Management, Robotics Growth"
-},
-"Boost Robotics": {
-"p": [
-"Dataconomy"
-],
-"n": 1,
-"t": null,
-"h": "AMD Acquires Robotec.ai To Boost Robotics Simulation Capabilities"
-},
-"$KR": {
-"p": [
-"Siliconera"
-],
-"n": 1,
-"t": "KR",
-"h": "Kroger: Why Is It Using an Inventory Robot Named Tally?"
-}
-},
 "2026-12-09": {
 "Mimic Robotics": {
 "p": [
@@ -2173,6 +2008,223 @@
 "n": 1,
 "t": null,
 "h": "Atlas Robotics to showcase autonomous pallet jack at CES 2027"
+}
+},
+"2026-12-22": {
+"Agility Robotics": {
+"p": [
+"Yahoo Finance",
+"MarketBeat",
+"JournalArta"
+],
+"n": 3,
+"t": "AGLT",
+"h": "How to Play the Agility Robotics Stock Rally After Its 24% Single-Day Surge"
+},
+"Which Robotics": {
+"p": [
+"Nasdaq"
+],
+"n": 1,
+"t": null,
+"h": "Intuitive Surgical vs. Zimmer Biomet: Which Robotics Stock Wins?"
+},
+"$ISRG": {
+"p": [
+"Nasdaq"
+],
+"n": 1,
+"t": "ISRG",
+"h": "Intuitive Surgical vs. Zimmer Biomet: Which Robotics Stock Wins?"
+},
+"$ZBH": {
+"p": [
+"Nasdaq"
+],
+"n": 1,
+"t": "ZBH",
+"h": "Intuitive Surgical vs. Zimmer Biomet: Which Robotics Stock Wins?"
+},
+"Epicure Robotics": {
+"p": [
+"Kiosk Marketplace"
+],
+"n": 1,
+"t": null,
+"h": "Epicure Robotics raises $1M to expand smoothie kiosk network"
+},
+"Fauna Robotics": {
+"p": [
+"Arageek"
+],
+"n": 1,
+"t": null,
+"h": "Amazon’s Fauna Robotics Wants a Humanoid in Every Home, but Sprout Is Still Learning"
+},
+"$AMZN": {
+"p": [
+"Arageek",
+"The Robot Report"
+],
+"n": 2,
+"t": "AMZN",
+"h": "Amazon’s Fauna Robotics Wants a Humanoid in Every Home, but Sprout Is Still Learning"
+},
+"Pudu Robotics": {
+"p": [
+"DealStreetAsia",
+"AD HOC NEWS"
+],
+"n": 2,
+"t": null,
+"h": "Meituan, HSG to trim stakes in IPO-aspirant Pudu Robotics"
+},
+"P&S Robotics": {
+"p": [
+"TipRanks"
+],
+"n": 1,
+"t": null,
+"h": "P&S Robotics Announces KRW 1,131,609,600 Walkbot_G Contract for Türkiye Hospitals, With a Contract Period of Dec. 23, 2026, to Feb. 17, 2027"
+},
+"FORT Robotics": {
+"p": [
+"Investing.com",
+"StockTitan"
+],
+"n": 2,
+"t": null,
+"h": "FORT Robotics SEC filing clears path for Nasdaq listing via SPAC deal"
+},
+"XTEND AI Robotics": {
+"p": [
+"MarketBeat"
+],
+"n": 1,
+"t": "XTND",
+"h": "XTEND AI Robotics (NYSE:XTND) Stock Sees Heavy Call Option Buying"
+},
+"Could Serve Robotics": {
+"p": [
+"Kalkine"
+],
+"n": 1,
+"t": "SERV",
+"h": "Could Serve Robotics (NASDAQ:SERV) Stabilise After Its 6.87% Slide Following Recent Gains?"
+},
+"Leveraging Robotics": {
+"p": [
+"Independent Newspaper Nigeria"
+],
+"n": 1,
+"t": null,
+"h": "AVEVA, Saab Sign Strategic Deal To Create Intelligent Shipyard Of Future, Leveraging Robotics And Agentic AI, Others"
+},
+"Kraken Robotics": {
+"p": [
+"kalkine.ca"
+],
+"n": 1,
+"t": null,
+"h": "Kraken Robotics Slides as Investors Digest a Heavy Order Backlog and Expansion Costs"
+},
+"FF EAI Robotics": {
+"p": [
+"Minichart",
+"StockTitan"
+],
+"n": 2,
+"t": null,
+"h": "FF EAI Robotics (FFR) Completes $375,000 Insider Stock Purchase"
+},
+"Serve Robotics": {
+"p": [
+"Kalkine Media",
+"The Robot Report"
+],
+"n": 2,
+"t": "SERV",
+"h": "Nasdaq Composite Stock in Focus: Serve Robotics (NASDAQ:SERV) Puts Commercial Validation in the Spotlight"
+},
+"Al And Robotics": {
+"p": [
+"NewsBreak: Local News & Alerts"
+],
+"n": 1,
+"t": null,
+"h": "Elon Musk Predicts Al And Robotics Companies 'Will Be Bigger Than the U.S. Economy' And Says Tesla Shares 'Will Be Worth A Lot'"
+},
+"$MS": {
+"p": [
+"JournalArta"
+],
+"n": 1,
+"t": "MS",
+"h": "Agility Robotics surges after Morgan Stanley humanoid robot listing"
+},
+"Million Agility Robotics": {
+"p": [
+"JournalArta"
+],
+"n": 1,
+"t": null,
+"h": "DCVC’s $5.03 Million Agility Robotics Sale Follows Rally"
+},
+"Ubtech Robotics": {
+"p": [
+"AD HOC NEWS"
+],
+"n": 2,
+"t": null,
+"h": "Ubtech Robotics Slips as Chip Export Fears Weigh, but Daiwa Sees Value in AI Training Gains"
+},
+"Opens Student Robotics": {
+"p": [
+"UrduPoint"
+],
+"n": 1,
+"t": null,
+"h": "KP Governor’s Adviser Opens Student Robotics Expo, Orders Steps on College Facilities"
+},
+"Fox Robotics": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": null,
+"h": "VIDEO: Fox Robotics Trailer Truck Unloading Robot"
+},
+"Unbox Robotics": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": null,
+"h": "Unbox Robotics raises $28M to scale modular warehouse robots"
+},
+"Skyline Robotics": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": null,
+"h": "Skyline Robotics disrupting $40B window cleaning industry"
+},
+"Successful Robotics": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": null,
+"h": "Five Pillars of Successful Robotics Adoption"
+},
+"Movu Robotics": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": null,
+"h": "Movu Robotics picks Jungheinrich as its preferred integrator"
 }
 }
 },

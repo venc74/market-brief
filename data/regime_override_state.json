@@ -5,12 +5,14 @@
  },
  "credit_spike": {
   "streak_below": 3,
-  "last_date": "2026-12-21"
+  "last_date": "2026-12-21",
+  "frozen_days": 1,
+  "last_frozen_date": "2026-12-23"
  },
  "distribution_block": {
-  "blocked": true,
-  "streak_nonred": 1,
-  "last_date": "2026-12-21",
+  "blocked": false,
+  "streak_nonred": 2,
+  "last_date": "2026-12-22",
   "seed": {
    "version": 1,
    "sessions": 15,
