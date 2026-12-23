@@ -636,7 +636,7 @@ def day_lines(day: dict) -> list[str]:
     return lines
 
 
-def expectations_for(kind: str, rows: list[dict]) -> str:
+def expectations_for(kind: str, rows: list[dict], source: str = "Nasdaq") -> str:
     """
     16.11.2026 (т. 9): очакванията към заглавие за икономически данни (preopen.econ_kind → CPI / PPI / заетост / JOLTS / ISM / retail sales) от днешния календар:
     „очаквания (Nasdaq): PPI — факт 0.3% · 6.5%; консенсус 0.4% · 6.6%“; без съвпадение / без консенсус → „очаквания: няма данни“. Чиста функция.
@@ -647,4 +647,4 @@ def expectations_for(kind: str, rows: list[dict]) -> str:
     hits = [g for g in hits if any(r.get("consensus") for r in g["rows"])]
     if not hits:
         return "очаквания: няма данни"
-    return "очаквания (Nasdaq): " + "; ".join(f"{g['event']} — {econ_value_text(g['rows'])}" for g in hits[:3])
+    return f"очаквания ({source}): " + "; ".join(f"{g['event']} — {econ_value_text(g['rows'])}" for g in hits[:3])

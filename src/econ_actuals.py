@@ -463,7 +463,7 @@ def fred_value(event: str, fred: dict | None, day: dt.date, previous=None) -> di
     sid, per, kind = spec
     rows = (fred or {}).get(sid)
     if not rows:
-        return {"stale": f"FRED {sid}: не се изтегли"}
+        return {"stale": f"FRED {sid}: не се изтегли", "error": True}                 # 23.12.2026 (пакет 23.12-б, т. 2): грешка ≠ закъснение
     exp = _expected_obs(per, day)
     last_d, last_v = rows[-1]
     lab = lambda iso: (f"седмицата до {iso[8:10]}.{iso[5:7]}" if per == "week" else f"Q{(int(iso[5:7]) - 1) // 3 + 1} {iso[:4]}" if per == "prev_quarter"
@@ -524,6 +524,7 @@ def build(day: dt.date, now_hm: str, rows: list[dict] | None, bls: dict | None =
         if ev in SPECS:
             if bls is None:
                 x["note"] = f"BLS: не се провери ({bls_error or 'няма отговор'}) — числото не е прочетено"
+                x["missing"] = "error"
             else:
                 v = bls_value(ev, r, bls, day)
                 if v.get("actual"):
@@ -532,6 +533,7 @@ def build(day: dt.date, now_hm: str, rows: list[dict] | None, bls: dict | None =
                         x["revised_prev"] = v["revised_prev"]
                 else:
                     x["note"] = v.get("stale") or v.get("gap") or f"BLS: серията {v.get('missing')} не е в отговора"
+                    x["missing"] = "gap" if v.get("gap") and not v.get("stale") else "late" if v.get("stale") else "error"   # gap — BLS няма месеца (октомври 2025)
             if not x["actual"] and r.get("actual"):                                # BLS няма числото — фактът от календара, с етикет
                 x.update(actual=r["actual"], source=rows_source, vs=versus(_num(r["actual"]), r.get("consensus")))
         elif r.get("actual"):
@@ -546,11 +548,30 @@ def build(day: dt.date, now_hm: str, rows: list[dict] | None, bls: dict | None =
                 x.update(actual=fv["actual"], period=fv["period"], source=fv["source"], vs=versus(fv["num"], r.get("consensus")), **({"mom": fv["mom"]} if fv.get("mom") else {}))
             elif fv.get("late"):                                                    # 22.12.2026 (пакет 22.12, А4): „излезе в 14:30, числото още не е налично“
                 x["note"] = f"излезе в {base['time_berlin'] or hm + ' Ню Йорк'}, числото още не е налично ({fv['stale']})"
+                x["missing"] = "late"
             else:
+                x["missing"] = "error" if fv.get("error") else "late"                    # 23.12.2026 (т. 2): FRED не отговори — грешка; без първоизточник — календарът закъснява
                 x["note"] = fv.get("stale") or ("DoL: изданието не е достъпно за скрипт, а календарът още няма факта — виж заглавията" if ev == "Initial Jobless Claims"
                                                 else "числото не се чете от първоизточника, а календарът още няма факта — виж заглавията")
+        if x.get("actual"):
+            x.pop("missing", None)
         rel.append(x)
     return {"released": rel, "upcoming": up, "bls_error": bls_error, "rows_source": rows_source}
+
+
+def missing_kind(x: dict) -> str | None:
+    """
+    23.12.2026 (пакет 23.12-б, т. 2): излязло събитие без число — „gap“ (BLS няма месеца — октомври 2025, спирането), „error“ (източникът не отговори: FRED / BLS „не се изтегли“, „не се провери“) или „late“ (отговори,
+    но периодът още го няма; календарът още няма факта). Записите отпреди 23.12 нямат x["missing"] — по бележката. С число → None. Чиста функция.
+    """
+    if x.get("actual"):
+        return None
+    if x.get("missing") in ("error", "late", "gap"):
+        return x["missing"]
+    note = str(x.get("note") or "")
+    if re.search(r"не се изтегли|не се провери|не е в отговора", note):
+        return "error"
+    return "gap" if re.search(r"не се смята|няма октомври", note) else "late"
 
 
 def line(x: dict) -> str:

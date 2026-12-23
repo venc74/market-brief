@@ -261,14 +261,14 @@ def econ_missing(p: dict | None, week: dict | None = None) -> str | None:
 
 def data_today(p: dict) -> dict:
     """„Данни днес“ — {"rows": [...], "warn": [...]}: излезлите с числото срещу консенсуса, предстоящите с часа в Берлин. Излязло без число (и резервата не го даде) → warn."""
-    from src.econ_actuals import with_unit
+    from src.econ_actuals import with_unit, missing_kind
     et = p.get("econ_today") or {}
-    rows, miss = [], []
+    rows, miss = [], {}                                                             # 23.12.2026 (пакет 23.12-б, т. 2): {събитие: "error" / "late" / "gap"}
     for x in et.get("released") or []:
         u = x.get("unit")
         if not x.get("actual"):
             if x.get("event") not in miss:
-                miss.append(x.get("event"))
+                miss[x.get("event")] = (missing_kind(x), x.get("note") or "")
             continue
         txt = with_unit(x["actual"], u) + (f" ({x['mom']})" if x.get("mom") else "") + (f" срещу {with_unit(x['consensus'], u)}" if x.get("consensus") else "")
         rows.append({"name": x["event"], "text": re.sub(r"(?<!\w)-(?=\d)", MINUS, txt), "out": True})
@@ -279,8 +279,15 @@ def data_today(p: dict) -> dict:
             continue
         rows.append({"name": x["event"], "time": x.get("time_berlin") or "", "text": f"консенсус {x['consensus']}" if x.get("consensus") else "", "out": False})
     have = {r["name"] for r in rows if r["out"]}
-    miss = [m for m in miss if m not in have]
-    warn = [f"{', '.join(miss)} — {'излязло' if len(miss) == 1 else 'излезли'}, числото не се изтегли"] if miss else []
+    miss = {m: v for m, v in miss.items() if m not in have}
+    warn = []
+    # 23.12.2026 (пакет 23.12-б, т. 2): грешка ≠ закъснение — „не се изтегли“ (източникът не отговори: FRED / BLS) и „още не е налично“ (отговори, но числото
+    # още го няма; календарът още няма факта); до 23.12 и двете бяха „числото не се изтегли“ (23.12: FRED без ключа в 15:05 — грешка, а изглеждаше като закъснение)
+    for kind, tail in (("error", "числото не се изтегли (източникът не отговори)"), ("late", "числото още не е налично при източника")):
+        names = [m for m, (k, _) in miss.items() if k == kind]
+        if names:
+            warn.append(f"{', '.join(names)} — {'излязло' if len(names) == 1 else 'излезли'}, {tail}")
+    warn += [f"{m} — {note}" for m, (k, note) in miss.items() if k == "gap"]
     return {"rows": rows, "warn": warn}
 
 

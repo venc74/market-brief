@@ -646,6 +646,13 @@ def red_8k(filings: list | None) -> list[str]:
 # 10.11.2026 (т. 3): заглавие за икономически данни — по вида; измерено върху 2 923 реални заглавия на Reuters и AP (Google News, 01.10–10.11.2026):
 # 23 попадения, всички за американски данни (или очакването им), нито едно странично; чуждите данни (UK, Индия, Китай, Бразилия) — вън.
 _ECON_RX = {
+    # 23.12.2026 (пакет 23.12-б, т. 2 / 5): PCE (преди CPI — „Core inflation accelerated …, Fed’s preferred measure shows“ е PCE), БВП, поръчки, жилища — видовете на календара
+    # (econ_calendar.KEY_EVENTS). Измерено върху 5 190 записани заглавия (брифовете, карето, fixture-ите; 23.12): PCE — 5, всичките за PCE; БВП — 11, от тях 5 чужди
+    # (Япония, Китай, Тайван — махат се от _ECON_FOREIGN), останалите за американския БВП; поръчки — 0; жилища — 0 (общото „home sales“ — вън: 1 фалшиво, седмичен преглед на AP).
+    "PCE": r"\bPCE\b|personal consumption expenditures?|\bFed['’]?s?\s+(?:preferred|favou?red|favorite|go-to|main)\s+(?:inflation\s+)?(?:measure|gauge|metric|indicator)",
+    "БВП": r"\bGDP\b|gross domestic product|\beconomy (?:grew|grows|expanded|expands|shr[ai]nk|shrank|contracted|contracts)\b",
+    "поръчки": r"\bdurable[- ]goods\b|\bcapital goods orders\b",
+    "жилища": r"\b(?:new|existing|pending)[- ]home sales\b|\bsales of (?:new|existing|previously owned) homes\b|\bhousing starts\b|\bbuilding permits\b|\bhome construction\b",
     "CPI": r"\bCPI\b|consumer[- ]prices?\b|\binflation (data|report|figures|numbers|reading|print)\b"
            r"|\binflation (ran|runs|rose|rises|heats? up|heated up|cool(s|ed)|eas(es|ed)|accelerat\w+|slow(s|ed)|jump(s|ed)|worsen(s|ed)|tick(s|ed))\b",
     "PPI": r"\bPPI\b|producer[- ]prices?\b|wholesale (prices|inflation)\b",
@@ -656,7 +663,9 @@ _ECON_RX = {
     "retail sales": r"\bretail sales\b",
 }
 _ECON_FOREIGN = (r"\b(UK|U\.K\.|Britain|British|euro ?zone|Europe\w*|ECB|Lagarde|German\w*|France|French|Ital\w+|Spain|Spanish|Japan\w*|BOJ|China|Chinese|India\w*|RBI|"
-                 r"Brazil\w*|Canad\w+|Australia\w*|Mexic\w*|Russia\w*|Turk\w+|Korea\w*|Swiss|Sweden|Swedish|Norw\w+|Global|world)\b")
+                 r"Brazil\w*|Canad\w+|Australia\w*|Mexic\w*|Russia\w*|Turk\w+|Korea\w*|Swiss|Sweden|Swedish|Norw\w+|Global|world|"
+                 r"Taiwan\w*|Hong Kong|Singapor\w+|Vietnam\w*|Indonesia\w*|Thai\w*|Philippin\w+|Malaysia\w*|Israel\w*|Saudi|Argentin\w+|Chile\w*|Poland|Polish|Dutch|Netherlands|"
+                 r"Irish|Ireland|New Zealand|South Africa\w*)\b")                    # 23.12.2026 (т. 2): + Тайван („Taiwan … GDP“) и още
 _ECON_US = r"\bUS\b|\bU\.S\.|\bAmerica\w*|\bWall St|\bFed\b|\bS&P\b|\bNasdaq\b|\bDow\b|\bTreasur"
 
 
@@ -736,24 +745,33 @@ def econ_block(fetched: dict | None, now_utc) -> tuple[list[dict], str | None]:
     return econ_headlines(f.get("items") or [], now_utc), None
 
 
-def attach_expectations(rows: list[dict], calendar_fn, day) -> None:
+def attach_expectations(rows: list[dict], calendar_fn, day, fallback: list[dict] | None = None) -> None:
     """
     16.11.2026 (пакет 16.11, т. 9): към всяко заглавие за данни — очакванията от календара на Nasdaq за деня (econ_calendar.expectations_for по вида: CPI, PPI, заетост, JOLTS,
     ISM, retail sales); без съвпадение / без консенсус → „очаквания: няма данни“; календарът не се изтегли → „очаквания: не се провериха (…)“. Реално 13.11: „PPI … 6.5% y/y“
     без „под очакваното: 0.3% срещу 0.4%“. Без calendar_fn (тестове, стар повикващ) — нищо. Мутира rows.
+    23.12.2026 (пакет 23.12-б, т. 2): Nasdaq не отговори или няма консенсус за вида → сутрешният календар (fallback — днешните редове от брифа; основните — по
+    ForexFactory, с етикета на източника); „не се провериха (Nasdaq: …)“ — само когато и там няма консенсус (23.12: „не се провериха (Nasdaq: ReadTimeout)“ при консенсус
+    0.2% за базовия PCE от ForexFactory).
     """
     if calendar_fn is None:
         return
     from src import econ_calendar
+    err = None
     try:
         cal = calendar_fn(day)
     except Exception as e:
         print(f"[preopen] календарът за очакванията: {type(e).__name__}: {e}")
-        for x in rows:
-            x["expectations"] = f"очаквания: не се провериха (Nasdaq: {type(e).__name__})"
-        return
+        cal, err = None, type(e).__name__
+    fb = [r for r in fallback or [] if r.get("event")]
+    fb_src = "ForexFactory" if fb and all(r.get("source") == "ForexFactory" for r in fb if r.get("consensus")) and any(r.get("consensus") for r in fb) else "сутрешният календар"
     for x in rows:
-        x["expectations"] = econ_calendar.expectations_for(x.get("kind"), cal)
+        txt = econ_calendar.expectations_for(x.get("kind"), cal) if cal is not None else None
+        if (txt is None or txt.startswith("очаквания: няма данни")) and fb:
+            alt = econ_calendar.expectations_for(x.get("kind"), fb, source=fb_src)
+            if not alt.startswith("очаквания: няма данни"):
+                txt = alt
+        x["expectations"] = txt if txt is not None and not (err and txt.startswith("очаквания: няма данни")) else f"очаквания: не се провериха (Nasdaq: {err})"
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -1517,7 +1535,7 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
                 if err:
                     res["econ_error"] = err
                 if res["econ"]:                                                        # 16.11.2026 (т. 9): очакванията (консенсус) от календара на Nasdaq, иначе „няма данни“
-                    attach_expectations(res["econ"], calendar_fn, now.date())
+                    attach_expectations(res["econ"], calendar_fn, now.date(), fallback=today_day.get("econ"))      # 23.12.2026 (т. 2): и сутрешният (ForexFactory)
             except Exception as e:
                 res["econ"], res["econ_error"] = [], f"{type(e).__name__}"
                 print(f"[preopen] заглавията за данните: {type(e).__name__}: {e}")
