@@ -1,0 +1,30 @@
+{
+ "_note": "РЕАЛНО (23.12.2026): news.ours — карето в 15:05 (data/preopen/2026-12-23.json, commit 0c60259): AAPL — само от книгите; watch — наблюдаваните от преизчисления бриф (commit 0c60259, data/2026-12-23.json; картите — в recompute_main_2026-12-23.json.gz)",
+ "news_ours": [
+  {
+   "title": "Here are Wednesday's biggest analyst calls: Apple, Anthropic, SpaceX, Nvidia, Disney, Dollar General & more",
+   "source": "CNBC",
+   "published": "2026-12-23T12:55Z",
+   "tickers": [
+    "AAPL"
+   ]
+  }
+ ],
+ "watch": [
+  {
+   "ticker": "KLAR"
+  },
+  {
+   "ticker": "BLSH"
+  },
+  {
+   "ticker": "6324.T"
+  },
+  {
+   "ticker": "2049.TW"
+  },
+  {
+   "ticker": "6481.T"
+  }
+ ]
+}

@@ -713,6 +713,33 @@ def news_books_only(brief: dict) -> dict:
         return {"skip": [], "tickers": []}
 
 
+def ours_keep(brief: dict | None) -> list[str] | None:
+    """
+    23.12.2026 (пакет 23.12-б, т. 6): тикърите, чиито нови заглавия влизат в имейла в 15:05 („Нови заглавия за нашите тикъри“) — наблюдаваните и днешните карти,
+    както late_news на главната (Г5) и news_books_only сутринта (В3); тикър само от книгите (AAPL 23.12) — само в одита. Провал / без бриф → None (без филтър).
+    """
+    if not brief:
+        return None
+    try:
+        return sorted({w.get("ticker") for w in brief.get("watch") or [] if w.get("ticker")} | card_tickers(brief))
+    except Exception:
+        return None
+
+
+def ours_split(ours: list[dict] | None, keep: list[str] | None) -> tuple[list[dict], dict]:
+    """Заглавията за нашите тикъри → (за имейла, {"skip", "tickers"} — само от книгите, за books_only_note); keep None → всички, както до 23.12. Чиста функция."""
+    ours = list(ours or [])
+    if keep is None:
+        return ours, {"skip": [], "tickers": []}
+    k = set(keep)
+    show = [x for x in ours if any(t in k for t in x.get("tickers") or [])]
+    skip = [x for x in ours if x not in show]
+    tick: list[str] = []
+    for x in skip:
+        tick += [t for t in x.get("tickers") or [] if t not in tick]
+    return show, {"skip": [x.get("title") for x in skip], "tickers": tick}
+
+
 def books_only_note(nb: dict | None) -> str | None:
     """„2 заглавия — за тикъри само от книгите (AAPL, SN): само в одитната страница.“ (един и същ ред на двете страници). Чиста функция."""
     k = len((nb or {}).get("skip") or [])

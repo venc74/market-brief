@@ -1184,10 +1184,12 @@ def email_html(res: dict) -> str:
         parts += [row(f"<b>{e(g['ticker'])}</b>" + (f" · {e(g['company'])}" if g.get("company") else "") + f" <b>{e(g['gap'])}</b> {e(g['text'])}"
                       + "".join(f" · {e(n)}" for n in g["notes"]) + "".join(f"<br><b style='color:#991b1b'>{e(x)}</b>" for x in g["red"])) for g in b["gaps"]]
         parts += [row(f"<b>{e(t)}</b> {e(x)}") for t, x in b["ep_morning"].items()]
-    ours = (res.get("news") or {}).get("ours") or []
+    ours, nb = main_page.ours_split((res.get("news") or {}).get("ours"), res.get("ours_keep"))    # 23.12.2026 (т. 6): тикър само от книгите — само в одита
     if ours:
         parts.append(head("Нови заглавия за нашите тикъри"))
         parts += [row(f"<b>{e(', '.join(x['tickers']))}</b> {e(main_page.strip_tail(x.get('title'), x.get('source')))} <span style='color:#6b7280'>· {e(x.get('source') or '')}</span>") for x in ours]
+    if nb["skip"]:                                                                  # един сив ред — както на страниците (В3)
+        parts.append(f"<div style='margin:6px 0;color:#6b7280;font-size:12px'>{e(main_page.books_only_note(nb))}</div>")
     return "".join(parts) + f"<div style='margin-top:12px;font-size:12px'><a href='{e(config.DASHBOARD_URL)}'>Отвори брифа</a></div></div>"
 
 
@@ -1735,6 +1737,9 @@ def main(now_utc=None) -> int:
         except Exception as e:
             res["sofr_update"] = None
             print(f"::warning::[preopen] SOFR не се обнови: {type(e).__name__}: {e}")
+    if brief:                                                                      # 23.12.2026 (пакет 23.12-б, т. 6): чии заглавия влизат в имейла
+        from src import main_page as _mpg
+        res["ours_keep"] = _mpg.ours_keep(brief)
     if brief:                                                                      # 19.12.2026 (пакет 19.12, Б3): по сглобен бар и непреизчислен → защо
         from src import recompute
         res["recompute_note"] = recompute.note(brief)
