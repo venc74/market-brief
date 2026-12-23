@@ -532,6 +532,7 @@ def run(recompute: dict | None = None) -> dict:
     # 17.12.2026 (пакет 17.12, А6): сесиите, които предишният бриф нямаше (застоял бар) — distribution days, макрото и книгите по Уиш ги описват / наваксват
     missed_sessions = bar_freshness.missed_sessions(data_rhythm.previous_brief(today) or {}, today, _bf_m.get("data_from") if _bf_m.get("ok") is False else None)
     entry_timing.MISSED_SESSIONS = list(missed_sessions)
+    entry_timing.EXPECTED_SESSION = _bf_m.get("expected")                         # 23.12.2026 (А2): без бар за нея → „не е проверен“ (а не „не е distribution day“)
     # 17.12.2026 (пакет 17.12, А5): застоял бар и след изчакването → липсващите сесии от 5-мин. за режима, distribution days и макрото (bar_assembly)
     assembled_bars = {}
     if _bf_m.get("ok") is False and _bf_m.get("data_from") and _bf_m.get("expected"):

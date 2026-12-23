@@ -496,7 +496,7 @@
          Стари брифове без `counts` показват regime_reason както преди. #}
       {% if thermometer.rule is defined and thermometer.rule %}
         {# 17.11.2026 (пакет 3): едното пазарно правило — ред с условията (✓ / ✗) и престоя; уредите — само информация #}
-        <div class="regime-reason">{% for c in thermometer.rule.conditions %}<span style="color:{{ 'var(--green)' if c.ok else 'var(--red)' }}">{{ c.text }}</span>{% if c.key == "dd" and not c.ok %} <span style="color:var(--muted)">(отделно условие — не е сред броените уреди)</span>{% endif %}{{ " · " if not loop.last else "" }}{% endfor %}</div>{# 10.12.2026 (В2) #}
+        <div class="regime-reason">{% for c in thermometer.rule.conditions %}<span style="color:{{ 'var(--green)' if c.ok else ('var(--yellow)' if c.ok is none else 'var(--red)') }}">{{ c.text }}</span>{% if c.key == "dd" and c.ok is sameas false %} <span style="color:var(--muted)">(отделно условие — не е сред броените уреди)</span>{% endif %}{{ " · " if not loop.last else "" }}{% endfor %}</div>{# 10.12.2026 (В2) #}
         {% if thermometer.rule.pending %}<div class="regime-reason" style="color:var(--yellow)">⏳ {{ thermometer.rule.pending }}</div>{% endif %}
         {% if thermometer.rule.cash %}<div class="regime-reason" style="color:var(--red)">{{ thermometer.rule.line.split(" · Cash: ")[1].split(" · ")[0] if " · Cash: " in thermometer.rule.line else "" }}</div>{% endif %}
         {% if thermometer.overrides %}<div class="regime-reason" style="color:var(--yellow)">{% for o in thermometer.overrides %}⚡ {{ o.text }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}

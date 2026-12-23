@@ -33,7 +33,7 @@ print("  ✓ „до Cash: още 2 червени броени уреда (се
 print("── 2. РЕАЛНО: 16.12 — кредитният override с липсващ скок ──")
 co = t["rule"]["credit_override"]
 assert co["unknown"] and co["verdict"] == "→ не може да се провери (скок: няма данни)" and not co["active"], co
-assert t["rule"]["conditions"][1] == {"key": "override", "ok": False, "text": "override: няма данни за IEI/HYG — не може да се провери ✗"}, t["rule"]["conditions"][1]
+assert t["rule"]["conditions"][1] == {"key": "override", "ok": None, "text": "override: без данни за IEI/HYG — не може да се провери"}, t["rule"]["conditions"][1]
 co15 = th.credit_override_status(FX["t15"])
 assert not co15["unknown"] and co15["verdict"].startswith("→ няма override")         # 15.12 — скокът се вижда (87-и ✗)
 print("  ✓ „→ не може да се провери (скок: няма данни)“; 15.12 (скок 87-и ✗) — „няма override“")

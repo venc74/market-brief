@@ -509,7 +509,7 @@ def _rule_margin(t: dict, R: int, reds: str) -> list[str]:
     elif r.get("pending"):
         parts.append(r["pending"])
     if not r.get("cash") and t.get("regime") != "Cash":
-        dd_red = any(c.get("key") == "dd" and not c.get("ok") for c in r.get("conditions") or [])            # 10.12.2026 (пакет 10.12, В2)
+        dd_red = any(c.get("key") == "dd" and c.get("ok") is False for c in r.get("conditions") or [])       # 10.12.2026 (В2); 23.12 (А2): непроверено (None) не е червено
         parts.append(f"до Cash: още {_plural(max(3 - R, 0), 'червен', 'червени')} броени уреда (сега {R}{reds}"
                      + ("; distribution days не са сред тях — те са отделното условие" if dd_red else "") + ")")
     return parts
@@ -568,7 +568,7 @@ def margin(thermo: dict | None, distribution_days: dict | None = None, dd_status
             top = max(c for c in (sc, qc) if c is not None)
             if top >= red:
                 parts.append(f"distribution days {nums} — червени: Offensive е блокиран; блокът пада след {config.DISTRIBUTION_DAYS_RELEASE_NONRED_DAYS} поредни дни под {red}")
-            elif t.get("distribution_cap") or any(c.get("key") == "dd" and not c.get("ok") for c in (t.get("rule") or {}).get("conditions") or []):     # 19.11.2026: и по правилото
+            elif t.get("distribution_cap") or any(c.get("key") == "dd" and c.get("ok") is False for c in (t.get("rule") or {}).get("conditions") or []):     # 19.11.2026: и по правилото
                 parts.append(f"distribution days {nums} — под прага, но блокът на Offensive се държи по хистерезис")
             else:
                 parts.append(f"distribution days {nums} — при {red} Offensive се блокира (липсва{'т' if red - top > 1 else ''} {red - top})")
@@ -576,7 +576,8 @@ def margin(thermo: dict | None, distribution_days: dict | None = None, dd_status
         cr = next((i for n, i in by.items() if str(n).startswith("IEI/HYG")), None)
         co = (t.get("rule") or {}).get("credit_override")
         if co:                                                                   # 19.11.2026 (т. 3): скок И натиск — по новото правило
-            parts.append(f"IEI/HYG: {co['spike']['text']}; override само при кредитен натиск — сега " + ("има" if co.get("pressure") else "няма" if co.get("pressure") is False else "не се проверява (няма данни)")
+            pe = co.get("pressure_eff", co.get("pressure"))                    # 23.12.2026 (А3): без HYG натискът е неизвестен
+            parts.append(f"IEI/HYG: {co['spike']['text']}; override само при кредитен натиск — сега " + ("има" if pe else "няма" if pe is False else "не се проверява (няма данни)")
                          + f" ({co['hyg']['text']}; {co['oas']['text']})" + (f"; {cr['roc_trend_text']}" if cr and cr.get("roc_trend_text") else ""))
         elif cr and cr.get("roc_percentile") is not None:
             from src.thermometer import _pct_ord

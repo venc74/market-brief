@@ -66,10 +66,11 @@ def header(brief: dict) -> dict:
     rule = t.get("rule") or {}
     parts = []
     for c in rule.get("conditions") or []:
-        ok, txt = bool(c.get("ok")), c.get("text") or ""
-        mark = " ✓" if ok else " ✗"
+        raw, txt = c.get("ok"), c.get("text") or ""
+        ok = None if (raw is None or "не може да се" in txt) else bool(raw)         # 23.12.2026 (А3): не е проверено — без ✓ / ✗ (жълто); и в брифовете отпреди 23.12
+        mark = " ✓" if ok else ("" if ok is None else " ✗")
         if c.get("key") == "trend":
-            s = ("SPY над растяща 50DMA" if ok else "SPY под 50DMA" if "под 50DMA" in txt else "SPY над 50DMA, но тя не расте" if "не расте" in txt else "SPY — няма данни")
+            s = ("SPY над растяща 50DMA" if ok else "SPY под 50DMA" if "под 50DMA" in txt else "SPY над 50DMA, но тя не расте" if "не расте" in txt else "SPY — без данни")
             parts.append({"text": s + mark, "ok": ok})
         elif c.get("key") == "override":
             if ok:
@@ -77,10 +78,13 @@ def header(brief: dict) -> dict:
             elif t.get("overrides"):
                 for o in t["overrides"]:
                     parts.append({"text": _OVERRIDE.get(o.get("trigger"), f"{o.get('trigger') or '?'} override") + " ✗", "ok": False})
-            else:                                                                   # „override: няма данни за VIX — не може да се провери ✗“
-                parts.append({"text": txt.split(" — ")[0].replace(" ✗", "") + " ✗", "ok": False})
+            else:                                                                   # „override: без данни за IEI/HYG“ (23.12 — до тогава ✗)
+                parts.append({"text": txt.split(" — ")[0].replace(" ✗", ""), "ok": None})
         elif c.get("key") == "dd":
-            parts.append({"text": ("distribution days не са червени" if ok else "distribution days червени") + mark, "ok": ok})
+            if ok is None:                                                          # „distribution days: 22.12 не е проверен“ (23.12, А2)
+                parts.append({"text": txt.split(" — ")[0], "ok": None})
+            else:
+                parts.append({"text": ("distribution days не са червени" if ok else "distribution days червени") + mark, "ok": ok})
         else:
             parts.append({"text": txt, "ok": ok})
     if rule.get("cash"):

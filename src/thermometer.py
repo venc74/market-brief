@@ -1119,7 +1119,8 @@ def _distribution_block(distribution_days: dict | None, today_iso: str, history=
             print(f"[thermo] distribution days: НАЧАЛНО състояние от историята ({len(rows)} сесии {rows[0]['date']} → {rows[-1]['date']}): "
                   f"{'блокиран' if rep['blocked'] else 'не е блокиран'}, нечервени поред {rep['streak_nonred']}")
             entry = dict(entry)
-    known = bool(distribution_days)
+    # 23.12.2026 (пакет 23.12, А2): ден без цена / обем („не е проверен“) не е нечервен ден — броячът за освобождаване не мърда, освен ако проверените вече са червени
+    known = bool(distribution_days) and not (distribution_days.get("unchecked") and distribution_days.get("status") != "red")
     red = known and distribution_days.get("status") == "red"
     dirty = False
     if known:
@@ -1902,9 +1903,9 @@ def apply_market_rule(thermo: dict, distribution_days: dict | None = None, prev_
         carry_last_known(thermo["indicators"], prev_thermo, prev_date)        # 17.12.2026 (пакет 17.12, А1): уред без данни — последният известен цвят
         spy = next((i for i in thermo["indicators"] if i.get("name") == "SPY тренд"), {}) or {}
         conds = []
-        if spy.get("hide") or spy.get("value") is None:
+        if spy.get("hide") or spy.get("value") is None:                     # 23.12.2026 (А3): непроверено — ok None (без ✓ / ✗); Offensive пак не се потвърждава
             lk = spy.get("last_known") or {}
-            conds.append({"key": "trend", "ok": False, "text": "SPY тренд: " + (spy["hide_reason"] if lk else "няма данни") + " — Offensive не може да се потвърди"})
+            conds.append({"key": "trend", "ok": None, "text": "SPY тренд: " + (spy["hide_reason"] if lk else "няма данни") + " — Offensive не може да се потвърди"})
         elif spy.get("trend_ok"):
             conds.append({"key": "trend", "ok": True, "text": f"SPY {spy['value']:.0f} над растяща 50DMA ({spy.get('ma50'):.0f}) ✓"})
         elif not spy.get("above_50dma"):
@@ -1916,8 +1917,8 @@ def apply_market_rule(thermo: dict, distribution_days: dict | None = None, prev_
         co0 = credit_override_status(thermo) or {}
         if co0.get("unknown") and not ov:                                   # 17.12.2026 (А1): кредитният override с липсващ крак — не може да се провери
             miss = miss + ["IEI/HYG"]
-        if miss and not ov:
-            conds.append({"key": "override", "ok": False, "text": f"override: няма данни за {', '.join(miss)} — не може да се провери ✗"})
+        if miss and not ov:                                                 # 23.12.2026 (А3): „override: без данни“, не „няма override ✓“ и не ✗
+            conds.append({"key": "override", "ok": None, "text": f"override: без данни за {', '.join(miss)} — не може да се провери"})
         elif ov:
             conds.append({"key": "override", "ok": False, "text": "override: " + "; ".join(o.get("trigger", "?") + (" (хистерезис)" if o.get("state") == "hysteresis" else "") for o in ov) + " ✗"})
         else:
@@ -1930,6 +1931,12 @@ def apply_market_rule(thermo: dict, distribution_days: dict | None = None, prev_
         if dd_block.get("blocked"):
             conds.append({"key": "dd", "ok": False, "text": f"distribution days червени (SPY {dd.get('spy_count', '?')}, QQQ {dd.get('qqq_count', '?')}; праг {config.DISTRIBUTION_DAYS_RED})"
                           + (" — по хистерезис" if dd_block.get("kind") == "hysteresis" else "") + " ✗"})
+        elif dd.get("unchecked"):                                               # 23.12.2026 (А2 / А3): ✓ само за проверено
+            un = dd.get("unchecked_n") or {}
+            rng = ", ".join(f"{k} {c} или {c + un[k]}" if un.get(k) == 1 else f"{k} от {c} до {c + un.get(k, 0)}" if un.get(k) else f"{k} {c}"
+                            for k, c in (("SPY", dd.get("spy_count")), ("QQQ", dd.get("qqq_count"))) if c is not None)
+            days = ", ".join(f"{x[8:10]}.{x[5:7]}" for x in dd["unchecked"])
+            conds.append({"key": "dd", "ok": None, "text": f"distribution days: {days} не е проверен — {rng} (червено от {config.DISTRIBUTION_DAYS_RED})"})
         else:
             conds.append({"key": "dd", "ok": True, "text": "distribution days не са червени ✓"})
         met = all(c["ok"] for c in conds)
@@ -2022,15 +2029,19 @@ def credit_override_status(thermo: dict | None) -> dict | None:
         oa = {"ok": oas >= ox, "text": f"HY OAS 20д ≥ {ox:g}-и перц.{(' за ' + sp_) if sp_ else ''} — {oas:.0f}-и " + ("✓" if oas >= ox else "✗")}
     pressure = cp.get("active")
     active = bool(held)
+    # 23.12.2026 (пакет 23.12, А3): натискът е „HYG ИЛИ OAS“ — без HYG и с OAS ✗ той е НЕИЗВЕСТЕН (HYG може да е ≤ −1%), не „няма“ (23.12: IEI/HYG без цена за 22.12 →
+    # „няма override ✓“). Без OAS — само по HYG (решение 17.11, пакет 3).
+    legs = [hy["ok"]] + ([] if (cp.get("oas_missing") or oas is None) else [oa["ok"]])
+    pressure_eff = True if any(x is True for x in legs) else (None if any(x is None for x in legs) else False)
     # 17.12.2026 (пакет 17.12, А1): липсващ крак, който решава → „не може да се провери“ (до 17.12: „скок: няма данни“ + натиск → „няма override (натиск без скок)“, 16.12)
-    unknown = not active and ((sp["ok"] is None and pressure is not False) or (spike_now and pressure is None))
+    unknown = not active and ((sp["ok"] is None and pressure_eff is not False) or (spike_now and pressure_eff is None))
     if unknown:
         verdict = "→ не може да се провери (" + ("скок: няма данни" if sp["ok"] is None else "натиск: няма данни") + ")"
     else:
         verdict = ("→ override: Defensive" if active else "→ няма override" + (" (скок без натиск)" if spike_now and pressure is False else "")
                    + (" (натиск без скок)" if pressure and not spike_now else ""))
     text = f"Кредитен override: {sp['text']} И кредитен натиск ({hy['text']} ИЛИ {oa['text']}) {verdict}"
-    return {"spike": sp, "hyg": hy, "oas": oa, "pressure": pressure, "active": active, "unknown": unknown, "verdict": verdict, "text": text}
+    return {"spike": sp, "hyg": hy, "oas": oa, "pressure": pressure, "pressure_eff": pressure_eff, "active": active, "unknown": unknown, "verdict": verdict, "text": text}
 
 
 def thermometer_unavailable(exc: BaseException) -> dict:

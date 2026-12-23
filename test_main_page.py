@@ -46,7 +46,7 @@ print("── 1. шапката: режимът и една редица при�
 parts = lambda b: [x["text"] for x in mp.header(b)["parts"]]
 assert parts(B["2026-12-18"]) == ["SPY под 50DMA ✗", "кредитен override ✗", "distribution days червени ✗"]
 assert parts(B["2026-11-23"]) == ["4 червени уреда ✗", "SPY под 50DMA ✗", "VIX override ✗", "кредитен override ✗", "distribution days червени ✗"]
-assert parts(B["2026-12-16"])[0] == "SPY — няма данни ✗"                                                  # застоял бар — „няма данни“, не „под“
+assert parts(B["2026-12-16"])[0] == "SPY — без данни"                                                     # застоял бар — „без данни“, не „под“; 23.12 (А3): без ✗ — не е проверено
 assert mp.header(B["2026-11-23"])["change"] == "Defensive → Cash от предишния бриф (20.11)"
 for d, t in T.items():
     assert "Запас до смяна" not in t and "хистерезис" not in t.lower() and "Кредитен override: скок" not in t, d
