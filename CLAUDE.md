@@ -287,6 +287,9 @@ src/biotech.py         — (28.12, В) темата „Биотехнологи�
                          „ИИ“ — по заглавието или описанието в Yahoo; новите имена (data/biotech_news.json) и груповото движение на сесията (стъпка biotech_move); до 10 новини с превода;
                          новините — STAT, BioPharma Dive (RSS) + Google News по сайт (Fierce, BioSpace, Endpoints), последователно (паралелно → 429); блокът — render.biotech_ctx;
                          без имейл (В7); премаркетът до името — карето в 15:05 (preopen biotech_pm)
+                         от 28.12-б — смесен резултат („Фаза 3 — смесен резултат“), изпитване без фаза („резултат от изпитване“), отказите и от openFDA (fetch_crl / crl_rows —
+                         „официално: openFDA, писмо от ДД.ММ“), без тикър в САЩ (белег, ≥ 2 издателя), решение на FDA за голям фармацевт — с партньора, една история — един ред
+                         (story_ids / title_ids), ходът — само от сесия след новината (move_after), денят след дупка — „не е проверено“ (gap-2312)
 src/magic_formula.py   — Magic Formula cross-check (MF✓); src/correlation_check.py — информационен флаг за корелация между Action кандидатите
 src/splits_calendar.py — предстоящи сплитове за текущата седмица (Nasdaq); src/net_utils.py — fetch_with_timeout около бавни Yahoo заявки
 run_tests.py, test_*.py — всички тестове (python run_tests.py [име ...]); без мрежа, без секрети, без запис в docs/ и data/ (иначе провал); същото пуска tests.yml при push
@@ -352,7 +355,8 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
 
 От 28.12 (пакет 28.12): редът Значими новини → **Тема: Роботика** → **Тема: Биотехнологии** → Крипто (двете страници); биотех — първо събитията
 („Фаза 3 — успех · Компания (ТИКЪР) +34% (ДД.ММ) · заглавие · ИИ“, с превода), после до 10 новини; съставът, изключените и „какво измерва“ — свити; нищо → „Биотехнологии: нищо ново“;
-белег „Биотех“ на картите; „BTC · цената на парите“ — три карти; „10Y … (към ДД.ММ)“; „Данни вчера“ — „FRED още не е обновил серията …“; наблюдаван ALM · Almonty.
+белег „Биотех“ на картите (28.12-б: на главната — до 8 реда, събитията първи, до 2 емисии, „още N — в одита“; съставът, изключените и „какво измерва“ на биотеха и
+съставът на роботиката — само в одита); „BTC · цената на парите“ — три карти; „10Y … (към ДД.ММ)“; „Данни вчера“ — „FRED още не е обновил серията …“; наблюдаван ALM · Almonty.
 
 ## Основни прагове (config.py — единственият източник)
 
@@ -387,7 +391,8 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
   `BIOTECH_MIN_PRICE_US = 1`, `BIOTECH_MIN_CAP_USD = 100e6` (под $100 млн — шум: AYTU, PTN, JUNS; $100–300 млн — реални: ELDN, TARA, VRXA), `BIOTECH_PROFILE_MAX_DAYS = 30`,
   `BIOTECH_PROFILE_BUDGET_SEC = 120`, `BIOTECH_FEEDS`, `BIOTECH_GOOGLE_QUERIES`, `BIOTECH_GOOGLE_PAUSE_SEC = 1`, `BIOTECH_LIST_MAX = 10`, `BIOTECH_EVENTS_MAX = 12`,
   `BIOTECH_EARLY_MOVE_PCT = 20`, `BIOTECH_EARLY_PUBLISHERS = 3`, `BIOTECH_NAME_MIN / DAYS / PUBLISHERS / MIN_DAYS / KEEP_DAYS = 4 / 14 / 3 / 2 / 45`,
-  `BIOTECH_MOVE_DAY_MIN_NAMES / PCT / SHARE = 5 / 5 / 0.30` (11 пъти за 249 сесии; правилото на роботиката с 20% — 34)
+  `BIOTECH_MOVE_DAY_MIN_NAMES / PCT / SHARE = 5 / 5 / 0.30` (11 пъти за 249 сесии; правилото на роботиката с 20% — 34); 28.12-б: `BIOTECH_MAIN_ROWS = 8`,
+  `BIOTECH_MAIN_OFFERINGS = 2`, `ENABLE_BIOTECH_CRL`, `BIOTECH_CRL_URL` (openFDA transparency/crl), `BIOTECH_CRL_DAYS = 30`, `BIOTECH_BIG_FDA_SKIP` (Haleon, Kenvue)
 - gap-2312 (23.12 вечерта): `BAR_GAP_CHECK = 1` (0 — само последната сесия, както до 23.12), `BAR_GAP_SESSIONS = 30`, `BAR_GAP_PERIOD = 3mo`
 - Пакет 23.12-б: `RECOMPUTE_START_NY = 08:00` (прозорецът на преизчисляването до `PREOPEN_OPEN_NY`; до 23.12 — този на карето, 09:00)
 - Пакет 23.12: `BAR_SECOND_REQUEST = 1` (застоял бар — отделна заявка за деня преди изчакването; 0 — както до 23.12); пропуснатата сесия — групово движение
