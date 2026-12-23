@@ -2460,6 +2460,37 @@
     "isEarningsDateEstimate": true
    }
   },
+  "IQV": {
+   "fetched": "2026-12-23",
+   "next_report": "2027-02-11",
+   "info": {
+    "marketCap": 44795936768,
+    "sharesOutstanding": 164800000,
+    "currentPrice": 271.82,
+    "regularMarketPrice": 271.82,
+    "earningsQuarterlyGrowth": 0.057,
+    "revenueGrowth": 0.08,
+    "returnOnEquity": 0.21393,
+    "longName": "IQVIA Holdings Inc.",
+    "sector": "Healthcare",
+    "industry": "Diagnostics & Research",
+    "longBusinessSummary": "IQVIA Holdings Inc. provides clinical research services, commercial insights, and healthcare intelligence to the life sciences and healthcare industries in the Americas, Europe, Africa, and the Asia-Pacific. It operates through three segments: Technology & Analytics Solutions, Research & Development Solutions, and Contract Sales & Medical Solutions. The Technology & Analytics Solutions segment offers a range of cloud-based applications and associated implementation services; real world solutions that enable life sciences and provider customers to generate and disseminate evidence, which informs health care decision making and improves patients' outcomes; and strategic and implementation consulting services, such as advanced analytics and commercial processes outsourcing services. This segment also provides country level performance metrics related to sales of pharmaceutical products, prescribing trends, medical treatment, and promotional activity across various channels, including retail, hospital, and mail order; and measurement of sales or prescribing activity at the regional, zip code, and individual prescriber level. The Research & Development Solutions segment offers project management and clinical monitoring; clinical trial support; strategic planning and design services; and patient and site centric solutions, as well as central laboratory, genomic, bioanalytical, ADME, discovery, vaccine and biomarker laboratory services. The Contract Sales & Medical Solutions segment provides health care provider and patient engagement services, and scientific strategy and medical services. It serves pharmaceutical, biotechnology, device and diagnostic, and consumer health companies. The company has a strategic collaboration with Kexing Biopharm Co., Ltd. for biosimilar development. The company was formerly known as Quintiles IMS Holdings, Inc. and changed its name to IQVIA Holdings Inc. in November 2017. IQVIA Holdings Inc. is based in Durham, North Carolina.",
+    "trailingPE": 33.108406,
+    "forwardPE": 19.24839,
+    "trailingEps": 8.21,
+    "forwardEps": 14.1217,
+    "debtToEquity": 240.23,
+    "heldPercentInstitutions": 1.02707,
+    "targetMeanPrice": 311.45,
+    "shortPercentOfFloat": 0.0218,
+    "sharesShort": 3096630,
+    "shortRatio": 2.1,
+    "earningsTimestamp": 1793104200,
+    "earningsTimestampStart": 1802352600,
+    "earningsTimestampEnd": 1802352600,
+    "isEarningsDateEstimate": true
+   }
+  },
   "ITT": {
    "fetched": "2026-12-04",
    "next_report": "2027-02-04",
@@ -3710,6 +3741,37 @@
     "earningsTimestamp": 1792612800,
     "earningsTimestampStart": 1801083600,
     "earningsTimestampEnd": 1801083600,
+    "isEarningsDateEstimate": true
+   }
+  },
+  "SHOP": {
+   "fetched": "2026-12-23",
+   "next_report": "2027-02-10",
+   "info": {
+    "marketCap": 226440724480,
+    "sharesOutstanding": 1208456928,
+    "currentPrice": 176.01,
+    "regularMarketPrice": 176.01,
+    "earningsQuarterlyGrowth": 0.75,
+    "revenueGrowth": 0.316,
+    "returnOnEquity": 0.16833,
+    "longName": "Shopify Inc.",
+    "sector": "Technology",
+    "industry": "Software - Application",
+    "longBusinessSummary": "Shopify Inc., a commerce technology company, provides tools to start, scale, market, and run a business of various sizes in Canada, the United States, Europe, the Middle East, Africa, the Asia Pacific, and Latin America. The Company offers Shopify platform that enables merchants to manage products and inventory, process orders and payments, fulfill and ship orders, build customer relationships, source products, leverage analytics, and reporting and access financing for running their business across all of their sales channels, including web and mobile storefronts, physical retail locations, social media storefronts, and marketplaces. It also provides Shopify Payments, a fully integrated payment processing service that allows merchants to accept and process payment cards online and offline. In addition, the company engages in the sale of themes and apps; shipping labels through Shopify Shipping; point-of-sale hardware; advertising on the Shopify App Store; and Shop Campaigns for buyer acquisitions, as well as registration of domain names. The company was formerly known as Jaded Pixel Technologies Inc. and changed its name to Shopify Inc. in November 2011. Shopify Inc. was incorporated in 2004 and is based in Ottawa, Canada.",
+    "trailingPE": 106.67272,
+    "forwardPE": 71.378456,
+    "trailingEps": 1.65,
+    "forwardEps": 2.46587,
+    "debtToEquity": 1.475,
+    "heldPercentInstitutions": 0.74514997,
+    "targetMeanPrice": 177.7204,
+    "shortPercentOfFloat": 0.0138,
+    "sharesShort": 16628554,
+    "shortRatio": 1.87,
+    "earningsTimestamp": 1793712600,
+    "earningsTimestampStart": 1802266200,
+    "earningsTimestampEnd": 1802266200,
     "isEarningsDateEstimate": true
    }
   },
