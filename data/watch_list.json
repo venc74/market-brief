@@ -5,14 +5,16 @@
   "BLSH",
   "6324.T",
   "2049.TW",
-  "6481.T"
+  "6481.T",
+  "ALM"
  ],
  "names": {
   "KLAR": "Klarna Group plc",
   "BLSH": "Bullish",
   "6324.T": "Harmonic Drive Systems Inc.",
   "2049.TW": "HIWIN Technologies Corp.",
-  "6481.T": "THK Co., Ltd."
+  "6481.T": "THK Co., Ltd.",
+  "ALM": "Almonty Industries Inc."
  },
  "news_keys": {
   "6324.T": [
@@ -23,6 +25,9 @@
   ],
   "6481.T": [
    "THK"
+  ],
+  "ALM": [
+   "Almonty"
   ]
  },
  "news_context": {

@@ -165,6 +165,14 @@ def _other_names(ticker: str, watch_names: dict | None = None) -> list[str]:
     return [v for k, v in names.items() if k != ticker and v]
 
 
+NAME_ONLY: set[str] = set()                                                        # 23.12.2026 (пакет 28.12, Б1): тикъри с изрични news_keys — без голия тикър
+
+
+def name_only_tickers(news_keys: dict | None) -> set[str]:
+    """23.12.2026 (пакет 28.12, Б1): американските тикъри с изрични news_keys (ALM → „Almonty“) — новините само по името и „Nasdaq: ALM“ / „$ALM“. Чиста функция."""
+    return {t for t, v in (news_keys or {}).items() if v and "." not in t}
+
+
 def about_company(ticker: str, keys: set[str], title: str, summary: str = "") -> str | None:
     """
     29.10.2026 (т. 6, решение 4): за компанията ли е новината — "symbol" (тикърът в скоби, след "NYSE:" / "Nasdaq:", или с "$"), "ticker" (тикър от 3+ букви, с главни, като дума),
@@ -176,9 +184,9 @@ def about_company(ticker: str, keys: set[str], title: str, summary: str = "") ->
     t = re.escape(ticker)
 
     def _kind(text: str) -> str | None:
-        if re.search(rf"\({t}\)|\b(?:NYSE|NASDAQ|Nasdaq|NYSEAMERICAN)\s*:\s*{t}\b|\${t}\b", text):
+        if re.search((rf"\({t}\)|" if ticker not in NAME_ONLY else "") + rf"\b(?:NYSE|NASDAQ|Nasdaq|NYSEAMERICAN)\s*:\s*{t}\b|\${t}\b", text):   # 23.12.2026 (Б1): „(ALM)“ на летище Alamogordo
             return "symbol"
-        if len(ticker) >= 3 and re.search(rf"(?<![\w$]){t}(?![\w])", text):
+        if len(ticker) >= 3 and ticker not in NAME_ONLY and re.search(rf"(?<![\w$]){t}(?![\w])", text):   # 23.12.2026 (Б1): ALM — по „Almonty“, не по „ALM“
             return "ticker"
         for k in keys or ():
             for v in {k, k.replace(" ", "")} if " " in k else {k}:
@@ -975,6 +983,8 @@ def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float
         _watch_names = {}
     _news_ctx = load_news_context()                                                 # 19.12.2026 (т. 0.1): думите до кратко име (THK)
     _news_keys = load_news_keys()                                                   # 17.12.2026 (watch-1712): изричните ключове („Harmonic Drive“, „HIWIN“)
+    NAME_ONLY.clear()
+    NAME_ONLY.update(name_only_tickers(_news_keys))                                 # 23.12.2026 (пакет 28.12, Б1): американски тикър с изрично име — само по името / символа
     rows = []
     since_day = since_day or since_day_ny(since_utc) or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=window_hours or config.WATCH_NEWS_WINDOW_HOURS)).date().isoformat()
     for tk in tickers:
@@ -983,7 +993,7 @@ def collect(tickers: list[str] | None = None, facts_fn=None, window_hours: float
         keys = set(_news_keys[tk]) if _news_keys.get(tk) else company_keys(f.get("name") or _watch_names.get(tk), _other_names(tk, _watch_names))      # 17.11.2026 (т. 4); 04.12.2026 — и името от watch_list.json
         news = _recent_news(tk, window_hours or config.WATCH_NEWS_WINDOW_HOURS, keys)
         checked = news is not None                                                     # 04.11.2026 (В1): None — новините не се провериха (не „няма новини“)
-        if fi and config.WATCH_FOREIGN_NEWS_GOOGLE:                                     # 17.12.2026 (watch-1712): чуждите — и Google News по английското име
+        if (fi or tk in NAME_ONLY) and config.WATCH_FOREIGN_NEWS_GOOGLE:                 # 17.12.2026 (watch-1712): чуждите — и Google News по английското име; 23.12.2026 (Б1): и ALM по „Almonty“
             yerr = _NEWS_FAIL.pop(tk, None)
             g = _gnews_news(tk, window_hours or config.WATCH_NEWS_WINDOW_HOURS, keys)
             news = merge_news(news, g)
