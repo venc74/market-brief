@@ -1,7 +1,7 @@
 """
 23.12.2026 вечерта (gap-2312): дупка В СРЕДАТА на дневните бари — не само последната сесия.
 
-РЕАЛНО: tests/fixtures/bar_gap_2026-12-23.json — Yahoo след затварянето на 23.12 (часът — captured_utc във файла): period=3mo за SPY + кошницата на проверката
+РЕАЛНО: tests/fixtures/bar_gap_2026-12-23.json — Yahoo на 23.12 в 14:55 Ню Йорк, в хода на сесията (captured_utc 19:55 UTC; барът за 23.12 е частичен): period=3mo за SPY + кошницата на проверката
 (BAR_FRESHNESS_PROBE) — 21.12 → 23.12, 22.12 го НЯМА; отделната заявка само за 22.12 (start / end) — празна; Ticker.history(period="40d") за SPY / QQQ (формата на
 distribution days) — пак без 22.12; start=19.12 — без 22.12; 60-мин. бари за 22.12 — има (само броят и крайните стойности).
 РЕАЛНО и: tests/fixtures/stale_2026-12-23.json, explicit_2212 — отделната заявка за 22.12 СУТРИНТА на 23.12 (SPY 728.70) — стойностите на попълнения ред.
@@ -23,6 +23,10 @@ from src import bar_freshness as bf, day_fill, entry_timing as et, bar_assembly 
 FX = json.loads((ROOT / "tests" / "fixtures" / "bar_gap_2026-12-23.json").read_text(encoding="utf-8"))
 ST = json.loads((ROOT / "tests" / "fixtures" / "stale_2026-12-23.json").read_text(encoding="utf-8"))
 G, NX, TODAY = "2026-12-22", "2026-12-23", dt.date(2026, 12, 24)
+# 24.12.2026 (gap-2412): часовникът — 23.12, денят на сваляне на fixture-а (14:55 Ню Йорк — барът за 23.12 е ЧАСТИЧЕН и cut_today го реже). До 24.12 cut_today
+# гледаше истинската дата: на 23.12 тестът минаваше, от 24.12 — не (23.12 оставаше, as_of ставаше 23.12)
+from src import sessions as _ss
+_ss.cut_today = lambda bars: _ss.complete_bars(bars, dt.date(2026, 12, 23))
 
 
 def frame(rows, tz="America/New_York"):
