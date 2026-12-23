@@ -523,6 +523,8 @@
 {# 16.10.2026 (В2а/б): затворена борса днес (страницата показва последния бриф) и календарът за следващия работен ден #}
 {% if closed_notice %}<div class="model-banner rejected">🛑 <strong>{{ closed_notice }}</strong></div>{% endif %}
 {% if calendar_note %}<div class="model-banner">📅 {{ calendar_note }}</div>{% endif %}
+{# 23.12.2026 (пакет 23.12-б, т. 4): преизчислен бриф — и на двете страници: с какви данни и кои карти на главната са нови (знакът „↻“ на плочките) #}
+{% if recomputed_line %}<div class="model-banner">{{ recomputed_line }}</div>{% endif %}
 {# 04.12.2026 (пакет 30.11–04.12, А1а): „Движение на деня“ — груповото движение по цените (src/group_moves.py), най-горе; под реда — заглавията от пазарния пул #}
 {% if main %}{% include "main/moves.html.j2" %}{% else %}
 {% if group_moves %}

@@ -60,6 +60,24 @@ def berlin_text(text: str, day: str) -> str:
 _OVERRIDE = {"IEI/HYG": "кредитен override", "VIX": "VIX override", "MOVE": "MOVE override"}
 
 
+def recomputed_line(brief: dict | None) -> str | None:
+    """
+    23.12.2026 (пакет 23.12-б, т. 4): „↻ Преизчислено с данните за 22.12 — нови карти: REGN (CANSLIM), TRGP (CANSLIM)“ / „— без промяна в картите“ (+ „отпаднаха: …“);
+    на двете страници (над „Движение на деня“) и в имейла в 15:05. Плочките — recompute.main_diff (какво показва главната). Запис отпреди 23.12 без "main" —
+    само кога и с какви данни (картите на главната тогава не са записани — 23.12 REGN се появи, а „картите са същите“ гледаше всички карти). Не е преизчислен → None.
+    """
+    r = (brief or {}).get("recomputed") or {}
+    if not r:
+        return None
+    head = f"↻ Преизчислено с данните за {_dm(r.get('session'))}" if r.get("session") else "↻ Преизчислено"
+    m = r.get("main")
+    if not isinstance(m, dict) or m.get("error"):
+        return head + (" — плочките на главната не се сравниха (виж одита)" if isinstance(m, dict) else "")
+    fmt = lambda xs: ", ".join(f"{x['ticker']} ({x['screener']})" for x in xs)
+    parts = ([f"нови карти: {fmt(m['new'])}"] if m.get("new") else []) + ([f"отпаднаха: {fmt(m['dropped'])}"] if m.get("dropped") else [])
+    return head + " — " + ("; ".join(parts) if parts else "без промяна в картите")
+
+
 def header(brief: dict) -> dict:
     """{"parts": [{"text", "ok"}], "change": „Defensive → Cash от предишния бриф (16.12)“ / None} — думата за режима е в шаблона; числата и праговете — в одита."""
     t = brief.get("thermometer") or {}
@@ -587,6 +605,7 @@ def scanners(brief: dict) -> dict:
                                   "flags": flags(brief, card.get(t["ticker"]) or {}), "screener": {"glb_classic": "Classic", "glb_momentum": "Momentum"}.get(k, "")})
         return tiles, gap
     out: dict = {"unknown": nov is None, "failed": []}
+    _rn = {(x.get("screener"), x.get("ticker")) for x in (((brief.get("recomputed") or {}).get("main") or {}).get("new") or [])}   # 23.12.2026 (т. 4): знакът „↻“
     for s, keys in (("canslim", ("canslim",)), ("qm", ("qm",)), ("ep", ("ep",)), ("glb", ("glb_classic", "glb_momentum"))):
         tiles, gap = [], None
         try:
@@ -594,6 +613,8 @@ def scanners(brief: dict) -> dict:
         except Exception as e:                                                          # повредена карта — само нейният скенер, с предупреждение
             out["failed"].append(s)
             print(f"[main_page] {s}: {type(e).__name__}: {e}")
+        name = {"canslim": "CANSLIM", "qm": "Kullamägi", "ep": "EP", "glb": "GLB"}[s]
+        tiles = [{**t, "label": "↻ " + (t.get("label") or "след преизчисляването")} if (name, t.get("ticker")) in _rn else t for t in tiles]
         out[s] = {"tiles": tiles, "market_gap": gap if tiles else None}
     out["ep"]["bounce"] = bounce_short((brief.get("qm_ep") or {}).get("sector_bounce")) if out["ep"]["tiles"] else []
     return out

@@ -198,6 +198,30 @@ def changes(old: dict, new: dict, books: list[str] | None = None) -> list[str]:
     return out + [f"книга {x}" for x in (books if books else [])] + ([] if books else ["книгите — без промяна"] if books is not None else [])
 
 
+_MAIN_SCANNERS = (("canslim", "CANSLIM"), ("qm", "Kullamägi"), ("ep", "EP"), ("glb", "GLB"))
+
+
+def main_cards(b: dict | None) -> dict[str, list[str]]:
+    """
+    23.12.2026 (пакет 23.12-б, т. 4): плочките, които главната показва (main_page.scanners — новите тикъри и пробивите днес) → {скенер: [тикъри]}.
+    _cards гледа всички карти (CANSLIM = action ∪ watchlist): REGN беше в watchlist и сутринта (too_wide), затова „картите са същите“, а на главната се появи.
+    """
+    from src import main_page
+    sc = main_page.scanners(b or {})
+    return {name: [t["ticker"] for t in (sc.get(k) or {}).get("tiles") or [] if t.get("ticker")] for k, name in _MAIN_SCANNERS}
+
+
+def main_diff(old: dict, new: dict) -> dict:
+    """{"new": [{"ticker", "screener"}], "dropped": [...]} — плочките на главната след преизчисляването спрямо сутринта; паднало подреждане → {"error": …}."""
+    try:
+        a, b = main_cards(old), main_cards(new)
+    except Exception as e:
+        print(f"[recompute] плочките на главната: {type(e).__name__}: {e}")
+        return {"error": type(e).__name__}
+    return {"new": [{"ticker": t, "screener": s} for s in b for t in b[s] if t not in a.get(s, [])],
+            "dropped": [{"ticker": t, "screener": s} for s in a for t in a[s] if t not in b.get(s, [])]}
+
+
 def merge(new: dict, old: dict, *, now_utc=None, books_before: dict | None = None, books_after: dict | None = None, facts_fn=None) -> dict:
     """
     Новият бриф + сутрешните части, които не зависят от бара (KEEP_KEYS), банерите на запазените стъпки и цените на наблюдаваните по новия бар. new["recomputed"] — кога, за коя сесия,
@@ -228,7 +252,8 @@ def merge(new: dict, old: dict, *, now_utc=None, books_before: dict | None = Non
     new["recomputed"] = {"at": when, "session": bf.get("expected"), "morning_data_from": bf.get("data_from"), "morning_assembled": bool(bf.get("assembled")),
                          "morning_regime": (old.get("thermometer") or {}).get("regime"), "changes": ch,
                          "text": f"Преизчислено в {when} с дневния бар за {_dm(bf.get('expected'))} (сутринта Yahoo даваше до {_dm(bf.get('data_from'))}"
-                                 f"{'; SPY / QQQ — сглобени от 5-мин.' if bf.get('assembled') else ''}). Промени: {' · '.join(ch)}. Новините и календарът са сутрешните."}
+                                 f"{'; SPY / QQQ — сглобени от 5-мин.' if bf.get('assembled') else ''}). Промени: {' · '.join(ch)}. Новините и календарът са сутрешните.",
+                         "main": main_diff(old, new)}                                # 23.12.2026 (т. 4): плочките на главната — за реда „↻ Преизчислено …“ и знака
     return new
 
 

@@ -1453,6 +1453,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
     gen_time, gen_tz = generated or berlin_clock()         # един вик — часът и етикетът са от един и същи момент
     ctx = dict(
         closed_notice=closed_notice,
+        recomputed_line=main_page.recomputed_line(brief),                       # 23.12.2026 (пакет 23.12-б, т. 4)
         calendar_note=None if closed_notice else brief.get("market_calendar_note"),      # 16.10.2026 (В2б): утре / в понеделник борсата не работи или затваря рано; 27.11.2026 (т. 2): в затворен ден бележката от предишния бриф („Утре (26.11)…“) е остаряла — без нея
         ep_yesterday=ep_yesterday_lines(brief),                                             # 20.12.2026: до днес — само в имейла
         preopen_news_lines=_preopen_news_lines(brief.get("preopen")), utc_hm=_utc_hm,       # 04.12.2026 (А1в)

@@ -1135,6 +1135,16 @@ def send_email(res: dict, prev: dict | None, now) -> dict:
     return {"sent": bool(ok), "subject": subj, "at_utc": now.strftime("%H:%M"), **({"regime_change": True} if rc and ok else {})}
 
 
+def main_page_line(brief: dict | None) -> str | None:
+    """23.12.2026 (т. 4): редът „↻ Преизчислено с данните за ДД.ММ — нови карти: …“ (main_page.recomputed_line); провал → None."""
+    try:
+        from src import main_page
+        return main_page.recomputed_line(brief)
+    except Exception as e:
+        print(f"[preopen] редът за преизчисляването: {type(e).__name__}: {e}")
+        return None
+
+
 def email_html(res: dict) -> str:
     """
     Имейлът в 15:05 — същото, което показва главната страница (20.12.2026, пакет 20.12; main_page.box): смяната на режима, събитията, „Данни днес“, гаповете (EP), отчетът на
@@ -1150,6 +1160,8 @@ def email_html(res: dict) -> str:
         parts.append(f"<div style='margin-top:8px;padding:8px 10px;border-left:4px solid #991b1b;font-size:15px'><b>Режимът е сменен: {e(rc['from'])} → {e(rc['to'])}</b>"
                      + (f"<div style='font-size:12.5px;margin-top:3px'>{e(rc['line'])}</div>" if rc.get("line") else "")
                      + (f"<div style='font-size:12.5px;margin-top:3px'><b>{e(config.CASH_BLOCK_TEXT)}.</b></div>" if rc["to"] == "Cash" else "") + "</div>")
+    if res.get("recomputed_line"):                                                 # 23.12.2026 (т. 4): след режима — с какви данни и кои карти са нови
+        parts.append(f"<div style='margin-top:8px;padding:4px 8px;border-left:3px solid #ca8a04'><b>{e(res['recomputed_line'])}</b></div>")
     parts += [f"<div style='margin-top:6px;color:#92400e'>⚠ {e(w)}</div>" for w in b["warn"]]
     parts += [f"<div style='margin-top:8px'><b>{e(x)}</b></div>" for x in main_page.moves({"preopen": res})]
     if b["events"]:
@@ -1640,7 +1652,7 @@ def _late_box(now, day: str, why: str) -> None:
     try:                                                                            # 20.12.2026: преизчисляването е свършило след отварянето → смяната на режима пак се праща
         rb = (json.loads(bp.read_text(encoding="utf-8")) if bp.exists() else {})
         if (rb.get("recomputed") or {}).get("text"):
-            res.update(recomputed=rb["recomputed"]["text"], regime_change=regime_change(rb, day))
+            res.update(recomputed=rb["recomputed"]["text"], regime_change=regime_change(rb, day), recomputed_line=main_page_line(rb))   # 23.12.2026 (т. 4)
             res["email"] = send_email(res, prev, now)
     except Exception as e:
         print(f"::warning::[preopen] имейлът за режима: {type(e).__name__}: {e}")
@@ -1725,6 +1737,7 @@ def main(now_utc=None) -> int:
         res["recompute_note"] = recompute.note(brief)
         if (brief.get("recomputed") or {}).get("text"):
             res["recomputed"] = brief["recomputed"]["text"]
+            res["recomputed_line"] = main_page_line(brief)                          # 23.12.2026 (т. 4)
             res["regime_change"] = regime_change(brief, day)
     if brief and config.PREOPEN_FOREIGN_REFRESH:                                   # 19.12.2026 (пакет 19.12, Б4): чуждите редове — с днешното затваряне
         try:
