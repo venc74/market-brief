@@ -32,7 +32,7 @@ assert got["Durable Goods Orders"]["actual"] == "−1.6% м/м" and got["Core Du
 assert got["GDP"]["actual"] is None and got["GDP"]["missing"] == "late" and "още не е налично" in got["GDP"]["note"], got["GDP"]
 assert all("missing" not in x for x in res["released"] if x.get("actual"))
 w2 = mp.data_today({"econ_today": res})["warn"]
-assert w2 == ["GDP — излязло, числото още не е налично при източника"], w2
+assert w2 == ["GDP — излязло, числото още не е налично"], w2
 
 # 3. СИНТЕТИЧНО: празен отговор на FRED (заявката падна) → грешка; без първоизточник (FRED не е питан) → закъснение
 r0 = ea.build(DAY, "09:05", FX["week_econ"], bls={}, rows_source="ForexFactory", fred={})
@@ -41,7 +41,7 @@ r1 = ea.build(DAY, "09:05", FX["week_econ"], bls={}, rows_source="ForexFactory",
 assert {x["missing"] for x in r1["released"]} == {"late"}, r1["released"]
 mix = {"released": [r0["released"][0], r1["released"][1]], "upcoming": []}
 assert mp.data_today({"econ_today": mix})["warn"] == ["Core PCE Price Index — излязло, числото не се изтегли (източникът не отговори)",
-                                                      "GDP — излязло, числото още не е налично при източника"]
+                                                      "GDP — излязло, числото още не е налично"]
 # СИНТЕТИЧНО: BLS без месеца (октомври 2025 — спирането) — нито грешка, нито закъснение: бележката както е
 gap = {"event": "CPI", "actual": None, "note": "BLS няма октомври 2025 — г/г не се смята"}
 assert ea.missing_kind(gap) == "gap" and mp.data_today({"econ_today": {"released": [gap]}})["warn"] == ["CPI — BLS няма октомври 2025 — г/г не се смята"]

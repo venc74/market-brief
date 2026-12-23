@@ -106,7 +106,7 @@ r = {"released": [{"event": "CPI", "actual": "-0.1%", "consensus": "-0.1%", "uni
      "upcoming": [{"event": "ISM", "time_berlin": "16:00", "consensus": "55.0"}, {"event": "ISM", "time_berlin": "16:00", "consensus": None}]}          # СИНТЕТИЧНО
 dd = mp.data_today({"econ_today": r})
 assert dd["rows"] == [{"name": "CPI", "text": "−0.1% м/м срещу −0.1% м/м", "out": True}, {"name": "ISM", "time": "16:00", "text": "консенсус 55.0", "out": False}], dd
-assert dd["warn"] == ["Retail Sales — излязло, числото още не е налично при източника"]          # 23.12.2026 (пакет 23.12-б, т. 2): без бележка за грешка — закъснение
+assert dd["warn"] == ["Retail Sales — излязло, числото още не е налично"]          # 23.12.2026 (пакет 23.12-б, т. 2): без бележка за грешка — закъснение
 assert mp.events({}, {"from": "Defensive", "to": "Cash"})[0] == {"ticker": "", "text": "Режимът е сменен: Defensive → Cash", "bad": True}
 assert mp.box({"ok": True, "coverage": {"partial": True, "with_pm": 300, "requested": 918}})["warn"] == ["непълен премаркет: 300 от 918 тикъра"]
 late = build(day("2026-12-16"))["late"]
