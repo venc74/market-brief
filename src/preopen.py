@@ -1439,7 +1439,8 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
         from src import group_moves as _gm
         from src import robotics as _rb
         rob = _rb.us_tickers() if config.ENABLE_ROBOTICS else []                      # 19.12.2026 (пакет 19.12, Д3): кошницата „Роботика“ — груповото ѝ движение в премаркета
-        added = [t for t in dict.fromkeys(_gm.theme_tickers() + rob + ["SPY"]) if t not in tickers]       # теглят се ОТДЕЛНО — извън покритието, списъка без премаркет и EP
+        bio = [e.get("ticker") for e in ((brief.get("biotech") or {}).get("events") or []) if e.get("ticker")]   # 23.12.2026 (пакет 28.12, В2): премаркетът до името
+        added = [t for t in dict.fromkeys(_gm.theme_tickers() + rob + bio + ["SPY"]) if t not in tickers]       # теглят се ОТДЕЛНО — извън покритието, списъка без премаркет и EP
         if fetch_add is None and fetch5 is None and frames5 is None:                 # живото пускане; тест с готов fetch5 — без второ теглене (освен ако подаде fetch_add)
             fetch_add = fetch_5m
         res["universe_n"] = len([t for t in dict.fromkeys(universe or []) if t not in ex])          # 11.11.2026 (т. 2): универсът отделно от добавените (наблюдаваните и др.)
@@ -1502,6 +1503,8 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
             LAST_FETCH.clear(); LAST_FETCH.update(snap)                               # покритието е на главното теглене
             pts_all = {**{t: p for t, df in (frames_add or {}).items() if (p := premarket_point(df, now))}, **pts}
             mv = {t: (p["pm_price"] / p["prev_close"] - 1) * 100 for t, p in pts_all.items() if p.get("prev_close") and p.get("pm_bars", 0) >= config.PREOPEN_MIN_PM_BARS}
+            if bio:
+                res["biotech_pm"] = {t: {"pct": round(mv[t], 2), "date": res["date"]} for t in bio if t in mv}
             if rob:
                 res["robotics_move"] = _rb.move(mv, rob, mv.get("SPY"), "pm", res["date"], caps=_rb.caps(),               # 22.12.2026 (В4): праговете за размер
                                                 prices={t: p["pm_price"] for t, p in pts_all.items() if p.get("pm_price")})

@@ -698,6 +698,84 @@ def _robotics_email(brief: dict) -> str:
     return (f'<tr><td style="padding:12px 28px;border-bottom:1px solid #e5e7eb;font-size:13px;color:#111827"><div style="font-weight:bold;margin-bottom:4px">Тема: Роботика</div>{body}</td></tr>')
 
 
+def biotech_ctx(brief: dict | None) -> dict | None:
+    """
+    23.12.2026 (пакет 28.12, В6): блокът „Тема: Биотехнологии“ — първо събитията (по стълбата, с движението до името и белега „ИИ“), после до BIOTECH_LIST_MAX новини
+    с превода; съставът и изключените — свити; нищо → „Биотехнологии: нищо ново“. Заглавията на наблюдаваните не се повтарят (с „Значими новини“ и „Роботика“ —
+    вече в biotech.build). tags — {тикър: произход} за белега „Биотех“ на картите. Стар бриф (без полето) → None. Чиста функция.
+    """
+    if "biotech" not in (brief or {}):
+        return None
+    r = brief.get("biotech")
+    if not r:
+        return {"open": False, "line": "Биотехнологии: не се провери днес", "tags": {}, "warn": True}
+    dm = lambda s: f"{str(s)[8:10]}.{str(s)[5:7]}" if len(str(s or "")) >= 10 else "?"
+    pct = lambda v: "0.0%" if abs(v) < 0.05 else (f"{v:+.0f}%" if abs(v) >= 9.5 else f"{v:+.1f}%").replace("-", "−")
+    from src import biotech as _bt
+    members = {m["ticker"]: m for m in r.get("members") or [] if m.get("ticker")}
+    tags = {t: "Тема „Биотехнологии“ — в кошницата от " + ", ".join(m.get("src") or []) for t, m in members.items()}
+    watched = {w.get("ticker") for w in brief.get("watch") or []}
+    seen = {str(n.get("headline") or n.get("title") or "").lower() for w in brief.get("watch") or [] for n in w.get("news") or [] if isinstance(n, dict)}
+    pm = ((brief.get("preopen") or {}).get("biotech_pm") or {})                      # премаркетът в 09:05 Ню Йорк (карето в 15:05) — до името
+    names = brief.get("names") or {}
+    evs = []
+    for e in r.get("events") or []:
+        if str(e.get("headline") or "").lower() in seen:
+            continue
+        mv, p = e.get("move") or {}, pm.get(e["ticker"]) or {}
+        lab = str(e.get("text") or "")
+        evs.append({**e, "label": lab[:1].upper() + lab[1:], "name": names.get(e["ticker"]) or _bt.nice_name(e.get("name")) or e["ticker"],
+                    "move_txt": f"{pct(mv['pct'])} ({dm(mv.get('date'))})" if isinstance(mv.get("pct"), (int, float)) else "",
+                    "pm_txt": f"премаркет {pct(p['pct'])} ({dm(p.get('date'))})" if isinstance(p.get("pct"), (int, float)) else "",
+                    "partners_txt": ("с " + ", ".join(e["partners"][:2])) if e.get("partners") else "", "n_more": max(0, len(e.get("publishers") or []) - 1)})
+        tags.setdefault(e["ticker"], f"Тема „Биотехнологии“ — {e.get('text')} ({dm(e.get('published'))})")
+    places = {"CANSLIM": list(brief.get("action") or []) + list(brief.get("watchlist") or []), "Kullamägi": brief.get("qm_breakout") or [], "GLB": brief.get("glb_candidates") or [],
+              "EP": (brief.get("qm_ep") or {}).get("rows") or []}
+    where: dict = {}
+    for k, cards in places.items():
+        for c in cards:
+            t = c.get("ticker")
+            if t in tags and t not in watched and k not in where.setdefault(t, []):
+                where[t].append(k)
+    news, funds = r.get("news") or {}, (r.get("basket") or {}).get("funds") or {}
+    vis = [n for n in news.get("list") or [] if str(n.get("headline") or "").lower() not in seen]
+    move = r.get("move") or {}
+    moves = [m["text"].replace("Движение на деня: ", "").replace("Движение на предишната сесия: ", "") for m in [move] if m.get("text")]
+    new = [x for x in r.get("new_names") or [] if x.get("ticker") not in watched]
+    hits = [{"ticker": t, "name": (members.get(t) or {}).get("name") or names.get(t) or t, "where": " и ".join(w)} for t, w in where.items() if w]
+    notes = [f"съставът на {f} не се изтегли ({d['error']})" + (f" — ползва се от {dm(d.get('as_of'))}" if d.get("as_of") else "") for f, d in funds.items() if d.get("error")]
+    errs = news.get("errors") or {}
+    if errs and not news.get("ok"):
+        notes.append("новините не се изтеглиха (" + "; ".join(f"{k}: {v}" for k, v in list(errs.items())[:4]) + ")")
+    elif errs:
+        notes.append(f"част от новините не се изтеглиха ({len(errs)} заявки: " + "; ".join(f"{k}: {v}" for k, v in list(errs.items())[:3]) + (" …" if len(errs) > 3 else "") + ")")
+    if "move" in r and (r["move"] is None or (r.get("move") or {}).get("n") == 0):
+        notes.append("движението на кошницата не се провери — няма цени")
+    left = ((r.get("basket") or {}).get("profiles") or {}).get("left")
+    if left:
+        notes.append(f"профилът в Yahoo (индустрия, размер) не се провери за {left} имена — времето свърши; остават от последната проверка")
+    b = r.get("basket") or {}
+    asof = ", ".join(f"{f} {dm(d.get('as_of'))}" for f, d in funds.items() if d.get("as_of"))
+    sk = r.get("skipped") or {}
+    fda = [{**f, "when": f"{f['date'][8:10]}.{f['date'][5:7]}.{f['date'][:4]}"} for f in r.get("fda") or []]
+    quiet = "Биотехнологии: нищо ново" if news.get("ok", True) else "Биотехнологии: новините не се изтеглиха; в скенерите и цените — нищо"
+    return {"open": bool(evs or moves or new or hits or vis or fda), "events": evs, "events_more": r.get("events_more") or 0, "list": vis, "moves": moves, "new": new, "hits": hits,
+            "fda": fda, "notes": notes, "warn": bool(notes), "tags": tags, "line": quiet + (f" · ⚠ {'; '.join(notes)}" if notes else ""),
+            "members": [{**m, "watched": m["ticker"] in watched} for m in members.values()], "excluded": r.get("excluded") or [],
+            "basket": f"Кошница: {b.get('n', len(members))} дружества ({asof or 'съставът още не е изтеглен'}) + имената, които се повтарят в събитията; опреснена {dm(b.get('updated'))}",
+            "rules": [f"Събитията — от заглавията, без AI: фаза 2 / фаза 3, заявление до FDA, одобрение, отказ, спряно изпитване или програма, пускане, придобиване или лиценз, "
+                      f"емисия на акции; посоката — само при ясна дума в заглавието, иначе „резултат от фаза N“; ранна фаза — само при движение ≥ {config.BIOTECH_EARLY_MOVE_PCT:g}% или "
+                      f"≥ {config.BIOTECH_EARLY_PUBLISHERS} издателя; провалите — наравно с успехите",
+                      "Вън от темата: апаратура, лаборатории и услуги по договор, устройства, диагностика (по индустрията и описанието в Yahoo — освен при собствен кандидат в "
+                      f"клиниката); големите фармацевти — само като купувач / партньор; под ${config.BIOTECH_MIN_PRICE_US:g}, под ${config.BIOTECH_MIN_CAP_USD / 1e6:.0f} млн и извънборсовите",
+                      "Предстои решение на FDA — само с дата в заглавието (безплатен надежден календар няма); днес — " + ("виж по-горе" if fda else "няма"),
+                      "ИИ — по заглавието или описанието в Yahoo (artificial intelligence / machine learning / AI)",
+                      f"Ново име: ≥ {config.BIOTECH_NAME_MIN} заглавия за {config.BIOTECH_NAME_DAYS} дни, ≥ {config.BIOTECH_NAME_PUBLISHERS} издателя, ≥ {config.BIOTECH_NAME_MIN_DAYS} различни дни",
+                      "Групово движение: " + (move.get("rule") or f"≥ {config.BIOTECH_MOVE_DAY_MIN_NAMES} имена и ≥ {config.BIOTECH_MOVE_DAY_MIN_SHARE:.0%} от кошницата на ≥ {config.BIOTECH_MOVE_DAY_MIN_PCT:g}%")
+                      + (f" (днес с цена {move.get('n')} от {move.get('of')})" if move.get("of") else "")]
+                     + ([("Вън от събитията днес: " + ", ".join(f"{k} — {v}" for k, v in sorted(sk.items(), key=lambda x: -x[1])))] if sk else [])}
+
+
 def themes_ctx(themes: list | None) -> list[dict] | None:
     """
     19.11.2026 (пакет 19.11, т. 2): редът „Топ теми“ — до config.THEME_MAX теми: дословното заглавие, източникът му, колко издателя и заглавия, кога е последното (UTC).
@@ -1487,6 +1565,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         put_call_line=_put_call_line(brief),                                # 16.11.2026 (т. 2): Put/Call — от кода, не от AI
         week_calendar=_week_calendar_ctx(brief.get("week_calendar")),       # 16.11.2026 (т. 8): календарът на седмицата
         robotics=robotics_ctx(brief),                                          # 19.12.2026 (пакет 19.12, Д6)
+        biotech=biotech_ctx(brief),                                            # 23.12.2026 (пакет 28.12, В6)
         group_moves=group_moves_ctx(brief),                                   # 04.12.2026 (А1а): „Движение на деня“ — най-горе
         overnight=overnight_ctx(brief.get("overnight")),                    # 18.11.2026 (спешно, т. 2): „Нощта“ — в началото
         top_themes=themes_ctx(themes_now(brief)[0]), top_themes_at=themes_now(brief)[1], top_themes_more=themes_more_now(brief),     # 17.12.2026 (Б1): „Още теми“

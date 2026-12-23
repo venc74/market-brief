@@ -1270,8 +1270,42 @@ def run(recompute: dict | None = None) -> dict:
     if robotics_out:
         robotics_out = {**robotics_out, "move": steps.step("robotics_move", _robotics_move, fallback=None, label="Движението на кошницата „Роботика“",
                                                            consequence="груповото движение в роботиката не е проверено днес")}
+
+    # 23.12.2026 (пакет 28.12, В): темата „Биотехнологии“ — кошницата (ARKG / XBI + имената от новините), събитията по стълбата (фаза 2 / 3, FDA, сделки, емисии),
+    # новините с превода; без AI (src/biotech.py). Заглавията от „Значими новини“ и „Роботика“ не се повтарят (В6); имейл — не (В7).
+    def _day_moves(ts):                                                  # движението до името — последната сесия с датата (универсът, иначе отделно теглене)
+        from src import group_moves
+        out = {t: {"pct": v["pct"], "date": v["date"]} for t, v in screener.LAST_DAY_CHG.items() if t in set(ts)}
+        out.update({t: {"pct": v["pct"], "date": v["date"]} for t, v in group_moves.extra_closes([t for t in ts if t not in out]).items()})
+        return out
+
+    def _biotech():
+        from src import biotech, robotics
+        rl = (robotics_out or {}).get("news") or {}
+        shown = ([n.get("headline") for n in news or [] if isinstance(n, dict)] + [n.get("headline") for n in rl.get("list") or []]
+                 + [s.get("headline") for s in rl.get("stories") or []])
+        out = biotech.build(today, news_since, _display_names(), move_fn=_day_moves, shown=shown)
+        rows = list(out.get("events") or []) + list((out.get("news") or {}).get("list") or [])
+        out["news"]["translation"] = robotics.finish_list(rows, news_aggregator.priority_matchers(news_priority))       # събитията и списъкът — с превода
+        return out
+    biotech_out = steps.step("biotech", _biotech, fallback=None, enabled=bool(config.ENABLE_BIOTECH), label="Темата „Биотехнологии“",
+                             consequence="събитията, новините и белегът „Биотех“ липсват днес")
+
+    def _biotech_move():                                                 # отделна стъпка, както при роботиката: в 15:05 при сглобен бар се смята наново
+        from src import biotech, group_moves
+        chg = {t: v["pct"] for t, v in screener.LAST_DAY_CHG.items()}
+        day = (screener.LAST_DAY_CHG.get("SPY") or {}).get("date")
+        tk = [m["ticker"] for m in biotech_out["members"] if m.get("ticker")]
+        extra = group_moves.extra_closes([t for t in tk if t not in chg])
+        chg.update({t: v["pct"] for t, v in extra.items() if v.get("date") == day})
+        prices = {t: v.get("close") for t, v in {**screener.LAST_DAY_CHG, **extra}.items() if v.get("close")}
+        return biotech.move(chg, tk, chg.get("SPY"), day, biotech.profiles(), prices)
+    if biotech_out:
+        biotech_out = {**biotech_out, "move": steps.step("biotech_move", _biotech_move, fallback=None, label="Движението на кошницата „Биотехнологии“",
+                                                         consequence="груповото движение в биотеха не е проверено днес")}
     brief = {
         "robotics": robotics_out,                                        # 19.12.2026 (Д)
+        "biotech": biotech_out,                                          # 23.12.2026 (пакет 28.12, В)
         "group_moves": group_moves_out,                                  # 04.12.2026 (А1а): най-горе на страницата
         "group_moves_missed": group_moves_missed or [],                  # 23.12.2026 (А6): „Пропусната сесия (ДД.ММ): …“
         "date": today,

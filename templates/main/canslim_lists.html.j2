@@ -1,6 +1,6 @@
 {% macro mp_table(rows, what) %}<div class="cs-radar-wrap"><table class="ctx-table mp-table">
   <tr><th>Тикър</th><th class="num">Цена</th><th class="num">Спрямо pivot</th><th>{{ what }}</th></tr>
-  {% for r in rows %}<tr><td class="mono">{{ r.ticker }}{{ tn(r.ticker, r.company) }}{{ rob_tag(r.ticker) }}</td><td class="num">{{ "$%.2f"|format(r.price) if r.price is number else "—" }}</td><td class="num">{{ "%+.1f%%"|format(r.vs_pivot) if r.vs_pivot is number else "—" }}</td><td>{{ r.reason }}</td></tr>{% endfor %}
+  {% for r in rows %}<tr><td class="mono">{{ r.ticker }}{{ tn(r.ticker, r.company) }}{{ rob_tag(r.ticker) }}{{ bio_tag(r.ticker) }}</td><td class="num">{{ "$%.2f"|format(r.price) if r.price is number else "—" }}</td><td class="num">{{ "%+.1f%%"|format(r.vs_pivot) if r.vs_pivot is number else "—" }}</td><td>{{ r.reason }}</td></tr>{% endfor %}
 </table></div>{% endmacro %}
 {% if mp.radar %}<details class="cs-radar"><summary>На радара ({{ mp.radar|length }})</summary>{{ mp_table(mp.radar, "Причина") }}</details>{% endif %}
 {% if mp.trend %}<details class="cs-radar"><summary>Тренд без ръст ({{ mp.trend|length }})</summary>{{ mp_table(mp.trend, "Причина") }}</details>{% endif %}
