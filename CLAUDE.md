@@ -78,6 +78,9 @@ Claude API, рендерира dashboard (GitHub Pages) + имейл.
   След ръчно пускане — `git status data docs`.
 - Текст се маха само от главната: `test_audit_page.py` и `tools/replay_offline.py` („сегашна ⊆ одит“) пазят, че всеки ред остава в одитната. Нов ред — първо в одитната, в главната само
   ако е сигнал или предупреждение за счупени данни.
+- Ред без цена = липсващ ден (23.12): Yahoo с `period=` даваше 22.12 с обем и без Close (916 от 917), а отделната заявка (`start`/`end`) — пълния бар (SPY 728.70);
+  `bar_assembly.patch` гледаше само последната дата → без сглобен бар, SPY тренд „без данни“, distribution days с NaN, а шапката — „не са червени ✓“. Сега: редът без Close
+  се маха навсякъде, отделната заявка — преди 20-минутното чакане (`src/day_fill.py`), непровереното — „не е проверен“, ✓ само за проверено.
 - Опростяване без промяна на поведението → `tools/replay_offline.py --base REF` (последните ≥ 20 реални брифа, стар ↔ нов код, без мрежа); всяка разлика — обяснена.
 
 ## Операции
@@ -164,11 +167,16 @@ src/thermometer.py     — 9 индикатора + Offensive/Defensive/Cash; Ne
 src/regime_claims.py   — броенето и правилото на режима като готови низове + проверка на твърденията в макро текста; margin() — "Запас до смяна на режима"
 src/entry_timing.py    — distribution days (SPY/QQQ) и статусът им (ok / partial / failed)
                          от 10.12 (В2) — кои сесии влязоха / излязоха от прозореца (change_text); редът с условията — „отделно условие — не е сред броените уреди“
+                         от 23.12 (А2) — ден без цена или обем: „не е проверен“ (unchecked, „SPY 7 или 8“), не се брои за двата поредни нечервени дни; шапката — ✓ само за
+                         проверено (ok None — без ✓ / ✗, жълто); без IEI/HYG — „override: без данни“ (pressure_eff)
 src/sector_layer.py    — RS ротация на 16 секторни ETF-а vs SPY (от 16.11 — „преднината на водещите се топи“, leaders_trend; от 18.11 „широка ротация“ се сверява с деня и седмицата —
                          rotation_days); src/sector_claims.py — RS фактите и секторната карта от кода; от 18.11 — посоката на RS в макро разказа срещу числата (rs_direction_check)
                          от 10.12 (В11) — „в крак с пазара“ за 4 седм. при 12 седм. извън мъртвата зона → „за 12 седм. изостава / води“ до думата (word_12w); изоставащите само за 12 седм. — в изречението; XLK / XLC сред тях пазят „широката ротация“
 src/series_utils.py    — last_and_week_ago(): седмица назад по ДАТА + NaN guard
 src/bar_freshness.py   — предпазител за застоял дневен бар (изчакване до 25 мин; дял на универса със стар бар)
+src/day_fill.py        — (23.12, А1 / А5) застоял ден: bar_freshness.probe_both пита отделна заявка за деня (start / end) ПРЕДИ 20-минутното чакане; намерила го → обвивка около
+                         yfinance TickerBase.history (един вход за yf.download и Ticker.history): редът без Close за деня се попълва от отделна заявка за тикъра, иначе се маха;
+                         brief["bar_freshness"]["day_fill"]; в 15:05 recompute пита и нея; в обикновен ден — нищо
 src/bar_assembly.py    — (17.12, А5) застоял ден: дневният бар на SPY / QQQ, сглобен от 5-мин. (O / H / L до центове, Close до ~$0.2, обемът — мащабиран по предишната
                          сесия) → SPY тренд, distribution days, „денят на пазара“, етикет „дневният бар е сглобен от 5-мин.“; скрийнърът и книгите — по бара на Yahoo
 src/data_warnings.py   — банерите за данни (brief["data_warnings"]); src/health_monitor.py — "Здравна проверка" в края на run-а; src/data_canary.py — канарче за split корекцията
@@ -191,6 +199,7 @@ src/econ_calendar.py   — календарът на седмицата (16.11; 
                          сверява с Yahoo — друга дата → „Не е в календара: …“ (verify_placeholders, BHP); консенсусът / предишното — с м/м или г/г (Б8)
 src/earnings_fallback.py — (22.12, А2) отчетите от Yahoo quoteSummary, когато Nasdaq не отговаря (дата, час, EPS, капитализация, „прогнозна дата (Yahoo)“): позициите на SPY ≥ 0.1%,
                          известните големи, нашите, EARNINGS_FALLBACK_EXTRA; кеш data/earnings_cache.json; Nasdaq — спира след NASDAQ_MAX_TIMEOUTS поредни таймаута в пускането (А5)
+                         от 23.12 (Б) — истинската причина на провала (HTTP код / грешката в отговора): „нито един тикър не се изтегли (HTTP 401 — 216 от 216)“
 src/econ_yesterday.py  — (17.12, Б9) ред „Данни вчера“ в макрото: числата от карето в 15:05 на предишната сесия и решението на Fed (FRED DFEDTARL / DFEDTARU)
 src/offering_watch.py  — емисии на акции от EDGAR (16.11; 424B1/3/4/5/7 с обложка за акции → „⚠ емисия на акции“, S-1/S-3 → „регистрация“) за картите, книгите и наблюдаваните
 src/sec_names.py       — картата на SEC „име → тикър“ (17.11, от dataroma.py) — за етикета „купувач в сделка“
@@ -336,6 +345,8 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
   "твърде разтегнато"). От 06.11 книгите смятат стопа и целта от реалния вход (`trade_sim.fill_stop`): стоп = по-високото от структурния и 8% под цената на влизане, цел = 2R от входа; записите отпреди правилото пазят своите
 - Цел/изтичане: `TARGET_PARTIAL_FRACTION = 0.5` (на 2R = `MIN_REWARD_RISK`),
   `TRAIL_SMA_DAYS = 10`, `BACKTEST_MAX_HOLD_WEEKS = 16` (от ВХОДА, mark-to-market)
+- Пакет 23.12: `BAR_SECOND_REQUEST = 1` (застоял бар — отделна заявка за деня преди изчакването; 0 — както до 23.12); пропуснатата сесия — групово движение
+  „Пропусната сесия (ДД.ММ)“ по правилото на сесията (А6); секторната карта — „Ден · ДД.ММ“; TradingView „… Market Cap – БОРСА:ТИКЪР“ — не е новина (В5)
 - Пакет 22.12: `NASDAQ_MAX_TIMEOUTS = 2`, `NASDAQ_TIMEOUT_SEC = 20`, `ENABLE_EARNINGS_FALLBACK`, `EARNINGS_FALLBACK_MIN_WEIGHT_PCT = 0.1`, `EARNINGS_FALLBACK_EXTRA` (остава — 22.12),
   `EARNINGS_CACHE_*`, `ECON_FRED_CHECK_PREV`, `ECON_FRED_PREV_TOL_PP / PCT = 1 / 8`, `PREOPEN_FOREIGN_EMAIL_PCT = 5`, `ROBOTICS_LIST_MAX = 10`, `ROBOTICS_NON_EQUITY*`, `ROBOTICS_FOREIGN_SESSIONS`,
   `ROBOTICS_MOVE_MIN_PRICE_US = 1`, `ROBOTICS_MOVE_MIN_CAP_USD = 100e6`, `THEME_PAIR_ONLY`, `THEME_PERSON_TITLES`, `NEWS_JUNK_SOURCES`, `TRANSLATE_FALSE_FRIENDS`, `GROUP_WORDS`, `SECTOR_KIND`,
