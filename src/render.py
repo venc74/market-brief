@@ -1435,6 +1435,16 @@ def _macro_lines_email(lines: list | None) -> str:
     return "".join("<div>" + "".join(f"<b>{_e(t)}</b>" if b else _e(t) for t, b in ln) + "</div>" for ln in lines)
 
 
+def _money_cards(t) -> list:
+    """23.12.2026 (пакет 28.12, А2): money_tile.cards() в try — паднала подредба → старият вид (редовете)."""
+    try:
+        from src import money_tile
+        return money_tile.cards(t)
+    except Exception as e:
+        print(f"[render] картите на плочката BTC · цената на парите не се подредиха ({type(e).__name__}: {e}) — редовете")
+        return []
+
+
 def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: bool = True, as_of: dt.date | None = None,
                      generated: tuple[str, str] | None = None) -> str:
     """
@@ -1568,6 +1578,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         crypto_window_note=crypto_window_note(brief.get("news_window"), (brief.get("crypto") or {}).get("pool_sources")),     # 04.11.2026 (С5)
         crypto=brief.get("crypto") or {},
         money_tile=brief.get("money_tile") or {},                      # 22.12.2026 (пакет 22.12, Ж): неутралната плочка най-горе в „Крипто“                              # 22.10.2026 (етап 4): крипто секцията
+        money_cards=_money_cards(brief.get("money_tile")),                # 23.12.2026 (пакет 28.12, А2): трите карти (като термометъра)
         correlation_flags=brief.get("correlation_flags", []),
         distribution_days=brief.get("distribution_days"),
         distribution_days_status=brief.get("distribution_days_status"),

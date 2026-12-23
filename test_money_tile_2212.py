@@ -88,18 +88,21 @@ with contextlib.redirect_stdout(io.StringIO()):
     audit = render.render_dashboard(br, publish=False)
     mail = render.render_email(br)
 main = (config.DOCS_DIR / "index.html").read_text(encoding="utf-8")
-for page, want in ((audit, t["lines"]), (main, t["main_lines"])):
+CARDS = mt.cards(t)                                                                     # 23.12.2026 (пакет 28.12, А2): главната — картите (името, числото, кратките редове)
+for page, want in ((audit, t["lines"]), (main, [x for c in CARDS for x in [c["name"], c["value"], *c["facts"]]])):
     txt = flat(page)
     i = txt.index("Крипто · последните")
     assert all(txt.index(l, i) < i + 1200 for l in want), "плочката — веднага под заглавието на „Крипто“"
     assert config.MONEY_TILE_CHECK_TEXT in txt
-assert not any(x in flat(main).split("Крипто · последните")[1].split("какво измерва")[0] for x in ("FRED", "Yahoo", "DGS2", "EFFR", "18.12"))   # главната — без източници и дати
+_vis = re.sub(r"<details class=\"t-exp\">.*?</details>", " ", main, flags=re.S)        # 23.12.2026 (А2): редовете с източниците — в свитото „обяснение“ на картата
+assert not any(x in flat(_vis).split("Крипто · последните")[1].split("какво измерва")[0] for x in ("FRED", "Yahoo", "DGS2", "EFFR", "18.12"))   # главната — без източници и дати във видимото
 miss = page_text.missing_numbers(main, audit)
 assert not miss, miss                                                                   # всяко число от главната е и в одита
-m = re.search(r'class="money-tile".*?</div>\s*</div>', main, re.S).group(0)
+_tile = lambda page: page[page.index('class="money-tile"'):page.index("Проверката назад", page.index('class="money-tile"')) + 20]   # 23.12.2026 (А2): картите са вложени div-ове
+m = _tile(main)
 assert '<details class="mp-how"><summary>какво измерва</summary>' in m and m.index("какво измерва") < m.index("Проверката назад")
 assert "money-tile" not in mail and "Разликата (ефективна" not in flat(mail)
-assert not re.search(r"(?i)color:var\(--(green|red|yellow)\)", re.search(r'class="money-tile".*?</div>\s*</div>', audit, re.S).group(0))
+assert not re.search(r"(?i)color:var\(--(green|red|yellow)\)", _tile(audit)) and not re.search(r't-card (green|red|yellow)', _tile(main) + _tile(audit))
 print("  ✓ одитът и главната — плочката под „Крипто“; главната без източници; всяко число от главната е в одита; изречението — в „какво измерва“; имейлът — без нея")
 
 print("── 6. остаряла стойност — датата се появява на главната (СИНТЕТИЧНО: по-късен час / ден) ──")

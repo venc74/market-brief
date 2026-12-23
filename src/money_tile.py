@@ -194,7 +194,61 @@ def build(btc: dict | None, rates: dict | None, window: int | None = None, weekl
     if len(missing) == 3:
         return {"hide": True, "reason": "BTC, Fed и 2-годишната не се изтеглиха", "missing": missing}
     return {"lines": lines, "main_lines": main, "btc": btc or {}, "weekly": weekly, "spread": sp, "target": [lo, up] if lo and up else None,
+            "effr": list(ef) if ef else None, "dgs2": list(y2) if y2 else None,                 # 23.12.2026 (пакет 28.12, А2): стойностите на картите
             "missing": missing, "stale": stale, "note": config.MONEY_TILE_NOTE, "check": config.MONEY_TILE_CHECK_TEXT}
+
+
+def cards(t: dict | None, today: dt.date | None = None) -> list[dict]:
+    """
+    23.12.2026 (пакет 28.12, А2): плочката като картите на термометъра — три карти: BTC · Фед / 2-годишна · Разликата.
+    → [{"key", "name", "value" (голямото число), "facts" (кратките редове на главната — без източници; дата само при остаряла стойност),
+    "audit" (редовете на одита за картата — с източниците и датите; на главната — свито „обяснение“)}]. Съдържанието — същото като в
+    lines / main_lines (build): числата и думите не се променят, само се разпределят по картите. Стар бриф (без "effr" / "dgs2") —
+    стойностите от "spread". Празно / скрито → []. Чиста функция.
+    """
+    t = t or {}
+    if t.get("hide") or not t.get("lines"):
+        return []
+    stale, missing = set(t.get("stale") or []), set(t.get("missing") or [])
+    btc, weekly, sp = t.get("btc") or {}, t.get("weekly") or {}, t.get("spread") or {}
+    at = lambda d: f"към {_dm(d)}"
+    # BTC
+    facts = []
+    if btc.get("price"):
+        value = f"${btc['price']:,.0f}"
+        if "BTC" in stale:
+            facts.append(f"към {_berlin(btc['time_utc']).replace(' Берлин', '')}")
+        if btc.get("chg24_pct") is not None:
+            facts.append(f"{btc['chg24_pct']:+.1f}% за 24 ч".replace("-", "−"))
+    else:
+        value = "—"
+        facts.append("не се изтегли")
+    if weekly:
+        facts.append(f"{_POS[weekly['pos']]} 30-седмичната средна, {_SLOPE[weekly['slope']]}" + (f" ({at(weekly['week_date'])})" if "BTC седмично" in stale else ""))
+    out = [{"key": "btc", "name": "BTC", "value": value, "facts": facts, "audit": [x for x in t["lines"] if x.startswith("BTC")]}]
+    # Фед / 2-годишна
+    ef = t.get("effr") or ([sp["date"], sp["effr"]] if sp.get("effr") is not None else None)
+    y2 = t.get("dgs2") or ([sp["date"], sp["dgs2"]] if sp.get("dgs2") is not None else None)
+    facts = []
+    for nm, v, key in (("Фед", ef, "Fed"), ("2-годишна", y2, "2Y")):
+        if not v:
+            facts.append(f"{nm} — не се изтегли")
+        elif key in stale:
+            facts.append(f"{nm} {at(v[0])}")
+    out.append({"key": "rates", "name": "Фед / 2-годишна", "value": f"{_pct(ef[1]) if ef else '—'} / {_pct(y2[1]) if y2 else '—'}", "facts": facts,
+                "audit": [x for x in t["lines"] if x.startswith(("Лихвата на Fed", "2-годишна"))]})
+    # Разликата и кой я мести
+    facts = []
+    if sp:
+        if "Fed" in stale or "2Y" in stale:
+            facts.append(at(sp["date"]))
+        if "mover" in sp:
+            facts.append(f"за {sp['window']} сесии: {_pp(sp['d_value'])}, {_WHO_MAIN[sp['mover']]}")
+    else:
+        facts.append("не се изчисли" if ("Fed" in missing or "2Y" in missing) else "няма обща дата за двете серии")
+    out.append({"key": "spread", "name": "Разликата (ефективна − 2-годишна)", "value": f"{_pp(sp['value'])} п.п." if sp else "—", "facts": facts,
+                "audit": [x for x in t["lines"] if x.startswith("Разликата")]})
+    return out
 
 
 def fetch_btc(download=None) -> dict:
