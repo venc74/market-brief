@@ -667,8 +667,8 @@ def robotics_ctx(brief: dict | None) -> dict | None:
     asof = ", ".join(f"{f} {dm(d.get('as_of'))}" for f, d in funds.items() if d.get("as_of"))
     quiet = ("Роботика: нищо ново" + (" — няма съществени новини" if nqv["none"] else "")) if news.get("ok", True) else "Роботика: новините не се изтеглиха; в скенерите и цените — нищо"
     # fixes-2812-б (т. 1): главната — до ROBOTICS_MAIN_ROWS реда: историите в новините първи, после списъкът; останалото — в одита (имейлът — като главната)
-    m_st = stories[:config.ROBOTICS_MAIN_ROWS]
-    m_list = vis[:max(0, config.ROBOTICS_MAIN_ROWS - len(m_st))]
+    from src import robotics as _rb
+    m_st, m_list = _rb.main_split(stories, vis)                                    # 24.12.2026: едно правило с паметта в robotics.build
     return {"open": bool(stories or moves or new or hits or vis), "list": vis, "list_pool": news.get("list_pool"), "line": quiet + (f" · ⚠ {'; '.join(notes)}" if notes else ""), "warn": bool(notes), "stories": stories,
             "main_stories": m_st, "main_list": m_list, "main_more": (len(stories) - len(m_st)) + (len(vis) - len(m_list)),
             "quality": nqv["quality"], "rejected": nqv["rejected"], "none_line": nqv["none"], "none_audit": nqv["none_audit"],
@@ -786,7 +786,7 @@ def biotech_ctx(brief: dict | None) -> dict | None:
                if part.get("total") else None)
     # 28.12-б (т. 9 / т. 3): главната — най-много BIOTECH_MAIN_ROWS реда (емисиите — най-много BIOTECH_MAIN_OFFERINGS); останалото — в одита
     # fixes-2812-v (т. 1): събитията и новините — заедно, по значимост (biotech.main_rank), не „събитията първи“
-    m_rows = _bt.main_order([e for e in evs if not e.get("repeat")], vis)        # fixes-2812-v (т. 3): събитие, показано като новина в предишен бриф — не на главната
+    m_rows = _bt.main_order(_bt.main_candidates(evs), vis)                        # fixes-2812-v (т. 3): събитие, показано като новина в предишен бриф — не на главната
     m_ev = [x["row"] for x in m_rows if x["type"] == "event"]
     m_list = [x["row"] for x in m_rows if x["type"] == "news"]
     m_more = (len(evs) - len(m_ev)) + (r.get("events_more") or 0) + (len(vis) - len(m_list))

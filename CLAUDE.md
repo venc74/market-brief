@@ -330,6 +330,8 @@ src/news_quality.py    — (24.12, fixes-2812) новините в „Робот
                          с голямо събитие за причина — не; отличителните имена (story_keys — не голям фармацевт, служба, механизъм, първа обща дума; без съвпаденията по SEC) и
                          same_story (име + вид събитие) — между събития и новини; сливане и по общо име като дума в двете + регулатор / изпитване (Apiject ×2); сума без назована
                          компания — не е голяма (_GENERIC_SUBJ: „A Biotech Deal Worth $585 Million…“, „Pittsburgh Robotics Firms Land $650M…“)
+                         от 24.12 (след fixes-2812-v, т. 1) — паметта („стара история“, „вече показано като новина“) — само редовете, стигнали до главната (biotech.main_candidates +
+                         main_order, robotics.main_split — едно правило с render); ред само в одита не прави историята стара; записите отпреди 24.12 (целият одитен списък) — до изтичането си (7 дни)
 src/magic_formula.py   — Magic Formula cross-check (MF✓); src/correlation_check.py — информационен флаг за корелация между Action кандидатите
 src/splits_calendar.py — предстоящи сплитове за текущата седмица (Nasdaq); src/net_utils.py — fetch_with_timeout около бавни Yahoo заявки
 run_tests.py, test_*.py — всички тестове (python run_tests.py [име ...]); без мрежа, без секрети, без запис в docs/ и data/ (иначе провал); същото пуска tests.yml при push

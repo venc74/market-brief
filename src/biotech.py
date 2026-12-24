@@ -990,6 +990,12 @@ def main_rank(x: dict, event: bool) -> tuple:
     return (1, not us, kind, -pubs, -mv)
 
 
+def main_candidates(evs: list[dict]) -> list[dict]:
+    """Събитията, които могат да стигнат до главната: без показаните като новина в предишен бриф (repeat, fixes-2812-v т. 3). Едно място за render.biotech_ctx
+    и паметта в build (24.12, „вече показано“ — само редовете от главната). Чиста функция."""
+    return [e for e in evs or [] if not e.get("repeat")]
+
+
 def main_order(evs: list[dict], news: list[dict], cap: int | None = None, max_offerings: int | None = None) -> list[dict]:
     """Главната: до cap реда от събитията и новините заедно, по main_rank (равните — в досегашния ред: събитията, после новините); емисиите — най-много max_offerings.
     → [{"type": "event" | "news", "row": ...}]. Чиста функция."""
@@ -1274,12 +1280,17 @@ def build(today: str, since: dt.datetime, names: dict | None = None, *, now: dt.
                 if d:
                     e["repeat"] = d
                     break
-        saved["list_shown"] = nq.remember(list_shown, vis, today, events=ev["rows"], keys_fn=keys_of)
-        _save(NEWS_NAME, {"days": state, **({"crl_seen": saved["crl_seen"]} if "crl_seen" in saved else {}), "list_shown": saved["list_shown"]})
     else:
         vis = robotics.news_list(pool, [], k_match, max_n=config.BIOTECH_LIST_MAX)
     for r in vis:                                                                       # fixes-2812-v (т. 1): за реда на главната — дружество с тикър в САЩ
         r["us"] = us_listed([r.get("headline") or ""] + [a.get("headline") or "" for a in r.get("also") or []], matchers, big, basket_t, basket_t | set(names or {}))
+    if quality is not None:
+        # 24.12.2026 (след fixes-2812-v, т. 1): „вече показано“ — само редовете, стигнали до главната (същото подреждане като render.biotech_ctx); редът само в одита
+        # не прави историята стара (Hansa — „Imlifidase’s FDA approval is on hold“ беше 9-а в одита на 21.12, не на главната)
+        m_rows = main_order(main_candidates(ev["rows"][:config.BIOTECH_EVENTS_MAX]), vis)
+        saved["list_shown"] = nq.remember(list_shown, [x["row"] for x in m_rows if x["type"] == "news"], today,
+                                          events=[x["row"] for x in m_rows if x["type"] == "event"], keys_fn=keys_of)
+        _save(NEWS_NAME, {"days": state, **({"crl_seen": saved["crl_seen"]} if "crl_seen" in saved else {}), "list_shown": saved["list_shown"]})
     keep, cut = members(basket, names)
     ok = bool(ok_days) or any(f not in errs for f in config.BIOTECH_FEEDS)
     return {"basket": {"updated": basket.get("updated"), "funds": {f: {k: d.get(k) for k in ("as_of", "fetched", "error", "error_on") if d.get(k)} | {"n": len(d.get("rows") or [])}

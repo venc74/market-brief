@@ -459,6 +459,14 @@ def stories(items: list[dict], min_publishers: int | None = None, max_n: int | N
     return out
 
 
+def main_split(stories: list[dict] | None, vis: list[dict] | None, n: int | None = None) -> tuple[list[dict], list[dict]]:
+    """Главната (fixes-2812-б): до n (ROBOTICS_MAIN_ROWS) реда — историите първи, после списъкът. Едно място за render.robotics_ctx и паметта в build
+    (24.12, „вече показано“ — само редовете от главната). → (историите, новините). Чиста функция."""
+    n = config.ROBOTICS_MAIN_ROWS if n is None else n
+    m_st = list(stories or [])[:n]
+    return m_st, list(vis or [])[:max(0, n - len(m_st))]
+
+
 def split_repeats(found: list[dict], shown: list[dict], today: str) -> tuple[list[dict], list[dict], list[dict]]:
     """
     Историите, които вече са показани в предишен бриф (общо име и ≥ ROBOTICS_STORY_REPEAT_SHARE от думите на заглавието — сред думите на старата история, до ROBOTICS_STORY_REPEAT_DAYS дни),
@@ -805,7 +813,10 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
                            shown=list_shown, max_n=config.ROBOTICS_LIST_MAX, topic_rx=_RX, move_universe=matchers)
         quality["rejected"] = st_rej + quality["rejected"]
         vis = quality["list"]
-        list_shown = nq.remember(list_shown, vis + [st for st in fresh_st if st.get("why_in")], today)     # fixes-2812-v (т. 2): и заглавието на историята — „стара история“ после
+        # 24.12.2026 (след fixes-2812-v, т. 1): „вече показано“ — само редовете, стигнали до главната (като render.robotics_ctx: историите първи, после списъкът,
+        # общо до ROBOTICS_MAIN_ROWS); заглавието на историята — „стара история“ после (fixes-2812-v, т. 2)
+        m_st, m_list = main_split([st for st in fresh_st if st.get("why_in")], vis)
+        list_shown = nq.remember(list_shown, m_list + m_st, today)
     else:
         vis = news_list(pool_list, first_h, b_match)
     _save(NEWS_NAME, {"days": state, "shown": shown, **({"list_shown": list_shown} if list_shown is not None else {})})
