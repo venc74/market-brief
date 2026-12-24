@@ -954,6 +954,60 @@ def events(items: list[dict], matchers: list, profiles: dict | None, moves: dict
     return {"rows": rows, "skipped": skipped, "fda": fda_u}
 
 
+# fixes-2812-v (т. 1): главната — събитията и новините заедно, по значимост
+_NON_US_REG = re.compile(r"\b(?:EMA|CHMP|European Commission|EU|MHRA|NMPA|PMDA|MFDS|Health Canada|TGA|Korean?|Chinese|China(?:['’]s)?|Japan(?:ese)?|Indian?|UK|U\.K\.)\b")
+
+
+def us_listed(titles: list[str], matchers: list, big: list | None = None, basket_t: set | None = None, strong: set | None = None) -> bool:
+    """Дружество с тикър в САЩ в заглавията: сигурно попадение (кошницата, универсът, „NASDAQ: XXX“) или голям фармацевт с американски тикър (Novartis → NVS). Чиста функция."""
+    for t in titles or []:
+        for x in mentions(t or "", matchers, big, basket_t, strong):
+            if (x[2] and config.BIOTECH_BIG_PHARMA.get(x[1])) or (not x[2] and x[3]):
+                return True
+    return False
+
+
+def main_rank(x: dict, event: bool) -> tuple:
+    """
+    Ключът за реда на главната (по-малкото — по-горе). Широко отразено (≥ BIOTECH_MAIN_WIDE_PUBLISHERS издателя) или с ход ≥ NEWS_QUALITY_MOVE_PCT след новината — първо,
+    по издателите, после по хода; останалото — първо дружеството с тикър в САЩ, после видът (решение на FDA → фаза 3 → придобиване / лиценз / договор → друго → емисия →
+    новина без голямо събитие), после издателите и ходът. x — събитие (biotech.events) или ред от новините (news_quality.judge, с "us"). Чиста функция.
+    """
+    h = x.get("headline") or ""
+    fda = bool(re.search(r"\bFDA\b", h)) or not _NON_US_REG.search(h)
+    if event:
+        pubs, k = len(x.get("publishers") or []) or 1, x.get("kind")
+        kind = 0 if k in ("approval", "crl") and fda else 1 if k == "phase3" else 2 if k == "deal" else 4 if k == "offering" else 3
+        us = bool(x.get("ticker")) and not x.get("no_us")
+    else:
+        pubs, b = x.get("n_pub") or 1, str(x.get("big") or "")
+        kind = (0 if fda else 3) if b == "решение на регулатор" else (1 if re.search(r"\bphase\s*(?:3|III)\b", h, re.I) else 3) if b.startswith("резултат от фаза") \
+            else 2 if b == "придобиване" or b.startswith("договор") else 3 if b else 5
+        us = bool(x.get("us"))
+    mv = abs((x.get("move") or {}).get("pct") or 0)
+    if pubs >= config.BIOTECH_MAIN_WIDE_PUBLISHERS or mv >= config.NEWS_QUALITY_MOVE_PCT:
+        return (0, -pubs, -mv, kind, not us)
+    return (1, not us, kind, -pubs, -mv)
+
+
+def main_order(evs: list[dict], news: list[dict], cap: int | None = None, max_offerings: int | None = None) -> list[dict]:
+    """Главната: до cap реда от събитията и новините заедно, по main_rank (равните — в досегашния ред: събитията, после новините); емисиите — най-много max_offerings.
+    → [{"type": "event" | "news", "row": ...}]. Чиста функция."""
+    cap = config.BIOTECH_MAIN_ROWS if cap is None else cap
+    max_off = config.BIOTECH_MAIN_OFFERINGS if max_offerings is None else max_offerings
+    allx = [("event", e) for e in evs or []] + [("news", n) for n in news or []]
+    out, n_off = [], 0
+    for typ, x in sorted(allx, key=lambda t: main_rank(t[1], t[0] == "event")):
+        if len(out) >= cap:
+            break
+        if typ == "event" and x.get("kind") == "offering":
+            n_off += 1
+            if n_off > max_off:
+                continue
+        out.append({"type": typ, "row": x})
+    return out
+
+
 def event_line(e: dict, names: dict | None = None) -> str:
     """„Фаза 3 — успех · Компания (ТИКЪР) +34% (22.12) · с AbbVie · ИИ“ (заглавието — отделно, с превода). Чиста функция."""
     nm = (names or {}).get(e.get("ticker")) or nice_name(e.get("name")) or e.get("ticker")
@@ -1189,6 +1243,8 @@ def build(today: str, since: dt.datetime, names: dict | None = None, *, now: dt.
         _save(NEWS_NAME, {"days": state, **({"crl_seen": saved["crl_seen"]} if "crl_seen" in saved else {}), "list_shown": saved["list_shown"]})
     else:
         vis = robotics.news_list(pool, [], k_match, max_n=config.BIOTECH_LIST_MAX)
+    for r in vis:                                                                       # fixes-2812-v (т. 1): за реда на главната — дружество с тикър в САЩ
+        r["us"] = us_listed([r.get("headline") or ""] + [a.get("headline") or "" for a in r.get("also") or []], matchers, big, basket_t, basket_t | set(names or {}))
     keep, cut = members(basket, names)
     ok = bool(ok_days) or any(f not in errs for f in config.BIOTECH_FEEDS)
     return {"basket": {"updated": basket.get("updated"), "funds": {f: {k: d.get(k) for k in ("as_of", "fetched", "error", "error_on") if d.get(k)} | {"n": len(d.get("rows") or [])}

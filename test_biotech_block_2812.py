@@ -102,7 +102,10 @@ for page in (main, audit):
     else:                                                                          # 28.12-б (т. 8 / 9 / 3): главната — до 8 реда, без състава и методиката; емисии — до 2
         n_main = blk.count('class="news-item"')
         assert n_main == len(c["main_events"]) + len(c["main_list"]) <= config.BIOTECH_MAIN_ROWS, n_main
-        assert c["main_events"] == c["events"][:len(c["main_events"])] or sum(1 for e in c["events"] if e["kind"] == "offering") > config.BIOTECH_MAIN_OFFERINGS
+        assert c["main_rows"] == bt.main_order(c["events"], c["list"]), "fixes-2812-v (т. 1): събитията и новините — заедно, по значимост"
+        import markupsafe
+        pos = [blk.find(str(markupsafe.escape(x["row"]["headline"][:20]))) for x in c["main_rows"]]                 # редът на страницата — като main_rows
+        assert -1 not in pos and pos == sorted(pos), pos
         assert sum(1 for e in c["main_events"] if e["kind"] == "offering") <= config.BIOTECH_MAIN_OFFERINGS
         assert "Съставът на кошницата" not in blk and "Вън от темата по правилото" not in blk and "какво измерва" not in blk and "robotics-basket" not in page
         assert (f"още {c['main_more']} — в одита" in blk) == bool(c["main_more"])

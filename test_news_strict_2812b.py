@@ -118,7 +118,7 @@ mk_e = lambda k, t: {"kind": k, "ticker": t, "name": t, "text": biotech.LABELS[k
                      "all": [f"{t} {k}"], "dir": None}
 evs = [mk_e("approval", "A1"), mk_e("phase3", "B1"), mk_e("offering", "O1"), mk_e("offering", "O2"), mk_e("offering", "O3"), mk_e("filing", "C1"), mk_e("deal", "D1")]
 cb = render.biotech_ctx({"biotech": {"members": [], "events": evs, "news": {"ok": True, "list": lst[:3]}, "basket": {}, "move": {"text": None, "n": 1, "of": 1}}, "date": "2026-12-24"})
-assert [e["ticker"] for e in cb["main_events"]] == ["A1", "B1", "O1", "O2", "C1"] and cb["main_list"] == [] and cb["main_more"] == 2 + 3, (cb["main_events"], cb["main_more"])
+assert [e["ticker"] for e in cb["main_events"]] == ["A1", "B1", "D1", "C1", "O1"] and cb["main_list"] == [] and cb["main_more"] == 2 + 3, (cb["main_events"], cb["main_more"])   # fixes-2812-v (т. 1): по вида
 print("  ✓ роботика: 2 истории + 3 новини = 5, „още 5 — в одита“; биотех: 5 събития (до 2 емисии), новините — в одита")
 
 print("── 9. реплеят на 18–24.12 — фалшиви „големи“ и попадения по място (РЕАЛНИ заглавия от пула, изтеглени на 24.12) ──")

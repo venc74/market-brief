@@ -783,19 +783,14 @@ def biotech_ctx(brief: dict | None) -> dict | None:
     part = news.get("partial") or {}                                              # 24.12.2026 (rec-2412, т. 2): таванът на времето за заявките — само в одита
     partial = (f"новините — частично: {part['done']} от {part['total']} заявки (таванът от {part['budget_sec'] // 60} мин. за заявките свърши; показано е събраното дотук)"
                if part.get("total") else None)
-    # 28.12-б (т. 9 / т. 3): главната — най-много BIOTECH_MAIN_ROWS реда: събитията първи (емисиите — най-много BIOTECH_MAIN_OFFERINGS), новините допълват; останалото — в одита
-    m_ev, n_off = [], 0
-    for e in evs:
-        if e.get("kind") == "offering":
-            n_off += 1
-            if n_off > config.BIOTECH_MAIN_OFFERINGS:
-                continue
-        if len(m_ev) < config.BIOTECH_MAIN_ROWS:
-            m_ev.append(e)
-    m_list = vis[:max(0, config.BIOTECH_MAIN_ROWS - len(m_ev))]
+    # 28.12-б (т. 9 / т. 3): главната — най-много BIOTECH_MAIN_ROWS реда (емисиите — най-много BIOTECH_MAIN_OFFERINGS); останалото — в одита
+    # fixes-2812-v (т. 1): събитията и новините — заедно, по значимост (biotech.main_rank), не „събитията първи“
+    m_rows = _bt.main_order(evs, vis)
+    m_ev = [x["row"] for x in m_rows if x["type"] == "event"]
+    m_list = [x["row"] for x in m_rows if x["type"] == "news"]
     m_more = (len(evs) - len(m_ev)) + (r.get("events_more") or 0) + (len(vis) - len(m_list))
     return {"open": bool(evs or moves or new or hits or vis or fda), "events": evs, "events_more": r.get("events_more") or 0, "list": vis, "moves": moves, "new": new, "hits": hits,
-            "main_events": m_ev, "main_list": m_list, "main_more": m_more,
+            "main_rows": m_rows, "main_events": m_ev, "main_list": m_list, "main_more": m_more,
             "quality": nqv["quality"], "rejected": nqv["rejected"], "none_line": nqv["none"], "none_audit": nqv["none_audit"],
             "fda": fda, "notes": notes, "warn": bool(notes), "tags": tags, "line": quiet + (f" · ⚠ {'; '.join(notes)}" if notes else ""), "partial": partial,
             "members": [{**m, "watched": m["ticker"] in watched} for m in members.values()], "excluded": r.get("excluded") or [],
@@ -813,7 +808,10 @@ def biotech_ctx(brief: dict | None) -> dict | None:
                       "Групово движение: " + (move.get("rule") or f"≥ {config.BIOTECH_MOVE_DAY_MIN_NAMES} имена и ≥ {config.BIOTECH_MOVE_DAY_MIN_SHARE:.0%} от кошницата на ≥ {config.BIOTECH_MOVE_DAY_MIN_PCT:g}%")
                       + (f" (днес с цена {move.get('n')} от {move.get('of')})" if move.get("of") else "")]
                      + ([("Вън от събитията днес: " + ", ".join(f"{k} — {v}" for k, v in sorted(sk.items(), key=lambda x: -x[1])))] if sk else [])
-                     + ([_nq.rules_text(config.BIOTECH_LIST_MAX, config.BIOTECH_MAIN_ROWS) + " (на главната — събитията първи)"] if nqv["quality"] else [])}
+                     + ([_nq.rules_text(config.BIOTECH_LIST_MAX, config.BIOTECH_MAIN_ROWS)
+                         + f" (на главната — събитията и новините заедно: първо отразените от ≥ {config.BIOTECH_MAIN_WIDE_PUBLISHERS} издателя или с ход ≥ "
+                         f"{config.NEWS_QUALITY_MOVE_PCT:g}% след новината — по издателите и хода; после дружествата с тикър в САЩ; после видът — решение на FDA, фаза 3, "
+                         "придобиване или лиценз, друго; после издателите)"] if nqv["quality"] else [])}
 
 
 def themes_ctx(themes: list | None) -> list[dict] | None:

@@ -1226,8 +1226,10 @@ BIOTECH_NEWS_BUDGET_SEC = float(os.getenv("BIOTECH_NEWS_BUDGET_SEC", 300))
 BIOTECH_NEWS_REQUEST_TIMEOUT_SEC = 25
 BIOTECH_LIST_MAX = int(os.getenv("BIOTECH_LIST_MAX", 10))                # В6: до 10 новини с превод, по една на ред
 BIOTECH_EVENTS_MAX = int(os.getenv("BIOTECH_EVENTS_MAX", 12))
-BIOTECH_MAIN_ROWS = int(os.getenv("BIOTECH_MAIN_ROWS", 5))               # 28.12-б (т. 9): на главната — най-много N реда (събитията първи, новините допълват); останалото — в одита; fixes-2812-б (т. 1): 8 → 5
+BIOTECH_MAIN_ROWS = int(os.getenv("BIOTECH_MAIN_ROWS", 5))               # 28.12-б (т. 9): на главната — най-много N реда; останалото — в одита; fixes-2812-б (т. 1): 8 → 5; fixes-2812-v (т. 1): събитията и новините — заедно, по значимост
 BIOTECH_MAIN_OFFERINGS = int(os.getenv("BIOTECH_MAIN_OFFERINGS", 2))     # 28.12-б (т. 3): емисиите на главната — най-много 2
+BIOTECH_MAIN_WIDE_PUBLISHERS = int(os.getenv("BIOTECH_MAIN_WIDE_PUBLISHERS", 5))   # fixes-2812-v (т. 1): главната — събитията и новините заедно; широко отразено (≥ N издателя, като „тема в новините“ на роботиката)
+                                                                             # или с ход ≥ NEWS_QUALITY_MOVE_PCT след новината — първо, по издателите и хода; после — тикър в САЩ, видът, издателите
 # 28.12-б (т. 4): отказите на FDA (complete response letters) — официалният източник openFDA; писмата излизат там с дни закъснение (PRAX: писмо 14.12, в openFDA до 18.12)
 ENABLE_BIOTECH_CRL = int(os.getenv("ENABLE_BIOTECH_CRL", 1))
 BIOTECH_CRL_URL = "https://api.fda.gov/transparency/crl.json"

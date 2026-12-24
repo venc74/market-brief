@@ -1,0 +1,305 @@
+{
+ "_note": "РЕАЛНО (производно): събитията и редовете от новините на биотеха за 21.12 и 22.12 — изходът на biotech.build в реплея (кодът от 24.12, fixes-2812-б + fixes-2812-v т. 1) върху новините, изтеглени наново на 24.12 ~09:05 CET (Google News по сайт, STAT, BioPharma Dive), и профилите от 24.12. Полетата — само нужните за реда на главната (вид, тикър, без тикър в САЩ, издатели, ход след новината, заглавие; при новините — брой издатели, голямото събитие, тикър в САЩ).",
+ "2026-12-21": {
+  "events": [
+   {
+    "kind": "approval",
+    "ticker": "NVAX",
+    "no_us": false,
+    "publishers": [
+     "scanx.trade"
+    ],
+    "move": null,
+    "headline": "Novavax stock rises 6.2% after FDA approves updated 2026-2027 vaccine"
+   },
+   {
+    "kind": "crl",
+    "ticker": "PRAX",
+    "no_us": false,
+    "publishers": [
+     "RTTNews"
+    ],
+    "move": null,
+    "headline": "Weekly Buzz: NVO, GRAL Secure FDA Nod; PRAX Gets CRL; NMRA Cuts Jobs; XENE, RZLT Post Trial Wins"
+   },
+   {
+    "kind": "hold",
+    "ticker": null,
+    "no_us": true,
+    "publishers": [
+     "BioSpace",
+     "Fierce Biotech",
+     "MedWatch",
+     "더파마뉴스"
+    ],
+    "move": null,
+    "headline": "Zealand pauses phase 1 trial of GIP obesity drug after viewing animal data"
+   },
+   {
+    "kind": "filing",
+    "ticker": "ARWR",
+    "no_us": false,
+    "publishers": [
+     "Nasdaq"
+    ],
+    "move": {
+     "pct": -3.62,
+     "date": "2026-12-18"
+    },
+    "headline": "Arrowhead Pharma's Plozasiran SNDA Gets FDA Acceptance For Severe Hypertriglyceridemia Treatment"
+   },
+   {
+    "kind": "deal",
+    "ticker": "RYTM",
+    "no_us": false,
+    "publishers": [
+     "Life Sciences IP Review"
+    ],
+    "move": null,
+    "headline": "AstraZeneca inks $10bn deal to acquire biopharma company Rhythm"
+   },
+   {
+    "kind": "offering",
+    "ticker": "KOD",
+    "no_us": false,
+    "publishers": [
+     "BioSpace"
+    ],
+    "move": null,
+    "headline": "Kodiak Sciences Announces Closing of $504 Million Public Offering of Common Stock and Full Exercise of Underwriters' Option to Purchase Additional Shares"
+   }
+  ],
+  "news": [
+   {
+    "headline": "China's Innovent Biologics to acquire Bayer-linked domestic biotech firm",
+    "source": "Nikkei Asia",
+    "n_pub": 9,
+    "big": "придобиване",
+    "move": null,
+    "us": false
+   },
+   {
+    "headline": "PharmAla Biotech Reclaims U.S. Rights to ALA-002 Following Jupiter Neurosciences Merger (CSE:MDMA)",
+    "source": "Yahoo Finance",
+    "n_pub": 3,
+    "big": "придобиване",
+    "move": null,
+    "us": false
+   },
+   {
+    "headline": "Johnson & Johnson (JNJ) Reports New Phase 3 Multiple Myeloma Data",
+    "source": "Simply Wall St",
+    "n_pub": 2,
+    "big": "резултат от фаза 2 / 3",
+    "move": null,
+    "us": true
+   },
+   {
+    "headline": "LifeMD Expands Collaboration with Novo to Offer Newly Approved Glemway®",
+    "source": "BioSpace",
+    "n_pub": 2,
+    "big": null,
+    "move": null,
+    "us": true
+   },
+   {
+    "headline": "Sanofi-Backed Biotech Diagonal Therapeutics Files for US IPO",
+    "source": "Bloomberg.com",
+    "n_pub": 2,
+    "big": null,
+    "move": null,
+    "us": true
+   },
+   {
+    "headline": "Updated: Novo wins approval for CagriSema, gets aggressive on pricing",
+    "source": "Endpoints News",
+    "n_pub": 2,
+    "big": "решение на регулатор",
+    "move": null,
+    "us": true
+   },
+   {
+    "headline": "Ipsen adds Corellia to blood cancer dealmaking in pact worth up to $880M",
+    "source": "Endpoints News",
+    "n_pub": 1,
+    "big": "договор ≥ $100 млн ($880M)",
+    "move": null,
+    "us": false
+   },
+   {
+    "headline": "U.S. biotech Disc Medicine reports 41.4% PPIX reduction in bitopertin Phase 3 trial",
+    "source": "더파마뉴스",
+    "n_pub": 1,
+    "big": "резултат от фаза 2 / 3",
+    "move": null,
+    "us": true
+   },
+   {
+    "headline": "Eledon Pharmaceuticals Announces Pricing of $110 Million Public Offering",
+    "source": "BioSpace",
+    "n_pub": 1,
+    "big": "финансиране ≥ $100 млн ($110 Million)",
+    "move": null,
+    "us": false
+   },
+   {
+    "headline": "Imlifidase's FDA approval is on hold—but not because of clinical safety or effectiveness concerns",
+    "source": "Medical Daily",
+    "n_pub": 1,
+    "big": "решение на регулатор",
+    "move": null,
+    "us": false
+   }
+  ]
+ },
+ "2026-12-22": {
+  "events": [
+   {
+    "kind": "approval",
+    "ticker": "MLYS",
+    "no_us": false,
+    "publishers": [
+     "Endpoints News",
+     "더파마뉴스"
+    ],
+    "move": {
+     "pct": 8.23,
+     "date": "2026-12-21"
+    },
+    "headline": "Mineralys' blood pressure drug wins approval but chasing AstraZeneca won’t be easy"
+   },
+   {
+    "kind": "crl",
+    "ticker": null,
+    "no_us": true,
+    "publishers": [
+     "BioSpace",
+     "Endpoints News"
+    ],
+    "move": null,
+    "headline": "FDA rejects Camurus’ acromegaly drug for the third time"
+   },
+   {
+    "kind": "crl",
+    "ticker": null,
+    "no_us": true,
+    "publishers": [
+     "Endpoints News",
+     "MLQ.ai",
+     "PharmExec.com",
+     "marketscreener.com"
+    ],
+    "move": null,
+    "headline": "Hansa Biopharma receives an FDA complete response letter for imlifidase because of manufacturing deficiencies at a third-party facility"
+   },
+   {
+    "kind": "phase3",
+    "ticker": "INCY",
+    "no_us": false,
+    "publishers": [
+     "BioSpace"
+    ],
+    "move": null,
+    "headline": "Incyte Reports Topline Results from Phase 3 TRuE-HS Program Evaluating Ruxolitinib Cream (Opzelura®) in Patients with Hidradenitis Suppurativa"
+   },
+   {
+    "kind": "deal",
+    "ticker": null,
+    "no_us": true,
+    "publishers": [
+     "BioSpace",
+     "Fierce Biotech",
+     "WSJ"
+    ],
+    "move": null,
+    "headline": "Ipsen Licenses Cancer Drug Candidate From Corellia for Up to $880 Million"
+   }
+  ],
+  "news": [
+   {
+    "headline": "Viking Therapeutics Stock Plunges 25% as AbbVie's $2.2 Billion Obesity Deal With Raynovent Dims Buyout Hopes",
+    "source": "International Business Times Australia",
+    "n_pub": 12,
+    "big": "договор ≥ $100 млн ($2.2 Billion)",
+    "move": {
+     "pct": -27.72,
+     "date": "2026-12-21",
+     "ticker": "VKTX"
+    },
+    "us": true
+   },
+   {
+    "headline": "Innovent Biologics to Acquire Puhe Biopharma for RMB 1.5 Billion Upfront, Expanding Precision Therapy Pipeline",
+    "source": "BioPharma APAC",
+    "n_pub": 6,
+    "big": "придобиване",
+    "move": null,
+    "us": false
+   },
+   {
+    "headline": "J&J, Veraxa chase new cancer therapies with $1B+ deal",
+    "source": "BioSpace",
+    "n_pub": 5,
+    "big": "договор ≥ $100 млн ($1B)",
+    "move": null,
+    "us": true
+   },
+   {
+    "headline": "Amgen wagers more than $500M on a startup’s RNAi drugs",
+    "source": "BioPharma Dive",
+    "n_pub": 4,
+    "big": "договор ≥ $100 млн ($500M)",
+    "move": null,
+    "us": true
+   },
+   {
+    "headline": "GSK halts enrollment for 5 ADC trials amid safety review",
+    "source": "BioSpace",
+    "n_pub": 2,
+    "big": null,
+    "move": null,
+    "us": true
+   },
+   {
+    "headline": "Novartis misses main goal in Phase 3 blood disorder trial",
+    "source": "MedWatch",
+    "n_pub": 2,
+    "big": "резултат от фаза 2 / 3",
+    "move": null,
+    "us": true
+   },
+   {
+    "headline": "Tentarix Announces Gilead’s Exercise of Option to Acquire Immuno-Oncology Program",
+    "source": "BioSpace",
+    "n_pub": 1,
+    "big": "придобиване",
+    "move": null,
+    "us": true
+   },
+   {
+    "headline": "cAMPfield pens $825M oral IBD deal with China’s Salubris",
+    "source": "Fierce Biotech",
+    "n_pub": 1,
+    "big": "договор ≥ $100 млн ($825M)",
+    "move": null,
+    "us": false
+   },
+   {
+    "headline": "MaxCyte Completes Acquisition of Akron Bio",
+    "source": "BioSpace",
+    "n_pub": 1,
+    "big": "придобиване",
+    "move": null,
+    "us": false
+   },
+   {
+    "headline": "Jyong Biotech updates pipeline and reports Phase 2 prostate cancer data",
+    "source": "StreetInsider",
+    "n_pub": 1,
+    "big": "резултат от фаза 2 / 3",
+    "move": null,
+    "us": false
+   }
+  ]
+ }
+}

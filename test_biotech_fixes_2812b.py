@@ -83,7 +83,7 @@ b = {"members": [], "events": evs, "news": {"ok": True, "list": lst}, "basket": 
 _rows, config.BIOTECH_MAIN_ROWS = config.BIOTECH_MAIN_ROWS, 8                                         # механизмът при 8 (28.12-б); от fixes-2812-б — 5 (test_news_strict_2812b.py)
 c = render.biotech_ctx({"biotech": b, "date": "2026-12-23"})
 config.BIOTECH_MAIN_ROWS = _rows
-assert [e["ticker"] for e in c["main_events"]] == ["A1", "B1", "C1", "D1", "O0", "O1"], [e["ticker"] for e in c["main_events"]]
+assert [e["ticker"] for e in c["main_events"]] == ["A1", "B1", "D1", "C1", "O0", "O1"], [e["ticker"] for e in c["main_events"]]   # fixes-2812-v (т. 1): по вида — придобиването преди заявлението
 assert len(c["main_events"]) + len(c["main_list"]) == 8 and len(c["main_list"]) == 2
 assert c["main_more"] == 2 + 4, c["main_more"]                                                       # O2, O3 и 4 новини — в одита
 assert len(c["events"]) == 8 and len(c["list"]) == 6, "одитът — всичко"
