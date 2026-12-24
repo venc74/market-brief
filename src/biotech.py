@@ -1212,7 +1212,24 @@ def build(today: str, since: dt.datetime, names: dict | None = None, *, now: dt.
     # видимият списък: до BIOTECH_LIST_MAX новини (без заглавията на събитията), първи — фийдовете и тези с име от кошницата
     ev_k = {re.sub(r"\W+", "", (h or "").lower())[:90] for e in ev["rows"] for h in e.get("all") or [e["headline"]]}     # всички заглавия на събитието
     # т. 10: една история — един ред; дружество от събитие (подлогът, партньорът, името без тикър в САЩ) не се повтаря в новините
+    # fixes-2812-v (т. 3): и лекарство / име от заглавията на събитието („FDA Approves Zenddmya, Entyvio“ — Gilead и Takeda) — след сливането; повторът — в одита, с причината
+    from src import news_quality as nq, top_themes as tt
+    lower_b = {w.upper() for r in items for w in re.findall(r"\b[a-z][a-z'’-]+\b", r.get("title") or "")}
+    known_b = tt._known()
+    keys_of = lambda h: nq.story_keys(h, lower_b, known_b)
     ev_cos = story_ids(ev["rows"])
+    ev_ent = [{"k": sorted(keys_of(h)), "w": sorted(nq.words(h)), "c": sorted(nq.cats(h)), "ev": e}
+              for e in ev["rows"] for h in (e.get("all") or [e.get("headline")]) if h]
+    dup_row = lambda r, t, e: ({k: r.get(k) for k in ("source", "published", "link")}
+                               | {"headline": t, "why": f"същата история като събитието днес: {e.get('text') or e.get('label')} · {nice_name(e.get('name')) or e.get('ticker')}"})
+
+    def same_ev(t: str):
+        """Събитие от деня със същата история (отличително име + вид събитие) — след сливането на новините, за да не скъса история през заглавие-мост."""
+        if not ev_ent:
+            return None
+        kt, wt, ct = keys_of(t), nq.words(t), nq.cats(t)
+        return next((x["ev"] for x in ev_ent if nq.same_story(kt, wt, ct, x)), None)
+
     pool = [r for r in items if re.sub(r"\W+", "", (r.get("title") or "").lower())[:90] not in ev_k
             and (config.ENABLE_NEWS_QUALITY or not re.search(_LIST_SKIP, r.get("title") or "", re.I))       # fixes-2812 (т. 4): мненията — в одита, с причината
             and not (title_ids(r.get("title") or "", matchers, big, basket_t) & ev_cos)]
@@ -1234,12 +1251,30 @@ def build(today: str, since: dt.datetime, names: dict | None = None, *, now: dt.
             print(f"[biotech] движението до новините: {type(e).__name__}: {e}")
             lmv = {}
         on_topic = lambda t: bool(_BIO_WORDS.search(t or "")) or bool(na.priority_hits(t or "", matchers)) or classify(t) is not None
-        quality = nq.judge(allrows, today=today, on_topic=on_topic, matchers=matchers, moves={**moves, **lmv}, shown=list_shown, max_n=config.BIOTECH_LIST_MAX,
+        quality = nq.judge(allrows, today=today, on_topic=on_topic, matchers=matchers, moves={**moves, **lmv}, shown=list_shown, max_n=None,
                            event_fn=lambda t: (classify(t) or {}).get("kind"), extra_skip=_LIST_SKIP, move_matchers=k_match,
                            move_universe=na.priority_matchers(move_universe_entries(names, basket_t, cut)),
                            size_fn=lambda t: size_cut(t, prof.get(t)) if prof.get(t) else None)
-        vis = quality["list"]
-        saved["list_shown"] = nq.remember(list_shown, vis, today)
+        kept, dup = [], []
+        for x in quality["list"]:                                                      # fixes-2812-v (т. 3): „FDA Approves Zenddmya, Entyvio“ — събитията на Gilead и Takeda
+            e = same_ev(x.get("headline") or "")
+            if e:
+                dup.append(dup_row(x, x.get("headline"), e))
+            else:
+                kept.append(x)
+        cap = config.BIOTECH_LIST_MAX                                                  # таванът — след махането на повторите (както беше в judge)
+        over = [{k: x.get(k) for k in ("headline", "source", "published", "link")} | {"why": f"над тавана от {cap} реда"} for x in kept[cap:]]
+        quality["list"] = vis = kept[:cap]
+        quality["rejected"] = dup + quality["rejected"] + over                          # повторът на събитие — първи в одита (обяснява липсващия ред)
+        # fixes-2812-v (т. 3): събитие, показано като новина в предишен бриф (Hansa — „Imlifidase’s FDA approval is on hold“ на 21.12, отказът на FDA на 22.12) — в одита, с белег
+        news_mem = [m for m in list_shown or [] if (m.get("t") or "news") != "ev"]
+        for e in ev["rows"]:
+            for h in (e.get("all") or [e.get("headline")])[:10]:
+                d = nq.repeat_of(h or "", news_mem, today, keys=keys_of(h or ""), key_types={"news"}, lower=lower_b)
+                if d:
+                    e["repeat"] = d
+                    break
+        saved["list_shown"] = nq.remember(list_shown, vis, today, events=ev["rows"], keys_fn=keys_of)
         _save(NEWS_NAME, {"days": state, **({"crl_seen": saved["crl_seen"]} if "crl_seen" in saved else {}), "list_shown": saved["list_shown"]})
     else:
         vis = robotics.news_list(pool, [], k_match, max_n=config.BIOTECH_LIST_MAX)

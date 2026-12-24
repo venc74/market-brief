@@ -4,9 +4,11 @@ fixes-2812-v (24.12.2026): главната на биотеха и роботи�
        ≥ NEWS_QUALITY_MOVE_PCT след новината — първо; после тикър в САЩ, видът (решение на FDA → фаза 3 → придобиване → друго), издателите. Таванът — 5.
 т. 2 — роботика: историите в новините — през същото правило (news_quality.pick_story): „Top 3 … Shares“ / „Why is … surging today?“ не са новина; зад тях — заглавието
        на събитието (Agility — поръчките за $300 млн); събитието вече показано → цялата история е стара.
+т. 3 — без повторения между събития и новини: в деня (Zenddmya / Entyvio), между дните (Hansa — imlifidase на 21.12, отказът на 22.12; Gilead 23.12 → 24.12), Apiject ×2.
 
 РЕАЛНО: tests/fixtures/biotech_main_rows_2026-12-21_22.json — изходът на biotech.build в реплея върху новините, изтеглени на 24.12 (бележката е във файла);
-        tests/fixtures/robotics_story_rows_2026-12-18_21.json — историите на роботиката за 18.12 и 21.12 (същите новини).
+        tests/fixtures/robotics_story_rows_2026-12-18_21.json — историите на роботиката за 18.12 и 21.12 (същите новини);
+        tests/fixtures/biotech_story_repeats_2026-12-21_24.json — заглавията на събития и новини в биотеха за 21–24.12 (същите новини).
 СИНТЕТИЧНО — само там, където е казано. Без мрежа, без data/. Пускане: python test_fixes_2812v.py
 """
 import sys as _nsys, pathlib as _npl; _nsys.path.insert(0, str(_npl.Path(__file__).resolve().parent / "tests" / "_nonet")); import nonet_guard  # noqa: E402,F401 — 23.11.2026: без мрежа и без тайни и при „python test_x.py“
@@ -15,7 +17,7 @@ import sys, json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import config  # noqa: E402
-from src import biotech as bt, news_aggregator as na, news_quality as nq, robotics  # noqa: E402
+from src import biotech as bt, news_aggregator as na, news_quality as nq, render, robotics  # noqa: E402
 
 FX = ROOT / "tests" / "fixtures"
 rows = json.loads((FX / "biotech_main_rows_2026-12-21_22.json").read_text(encoding="utf-8"))
@@ -90,5 +92,52 @@ only_talk = [r for r in s18["rows"] if "Orders" not in r["title"]]
 g0 = nq.pick_story(only_talk, today="2026-12-18", shown=[], **kw)
 assert g0["row"] is None and not g0["old"] and "коментар за цената на акцията" in g0["why"], g0
 print("  ✓ само коментари за цената и „Why is …“ — историята не е новина:", g0["why"])
+
+print("── т. 3: без повторения между събития и новини (РЕАЛНИ заглавия 21–24.12) ──")
+rp = json.loads((FX / "biotech_story_repeats_2026-12-21_24.json").read_text(encoding="utf-8"))
+E, N = rp["events"], rp["news"]
+ent = lambda h: {"k": sorted(nq.story_keys(h)), "w": sorted(nq.words(h)), "c": sorted(nq.cats(h))}
+same_ev = lambda h, e: any(nq.same_story(nq.story_keys(h), nq.words(h), nq.cats(h), ent(x)) for x in e["all"])
+pe = N["2026-12-23 pharmexec"]
+assert same_ev(pe, E["2026-12-23 Gilead"]) and same_ev(pe, E["2026-12-23 Takeda"]), "Zenddmya — Gilead, Entyvio — Takeda"
+assert nq.story_keys("STAT+: FDA approves Gilead’s multiple myeloma cell therapy Zenddmya") == {"ZENDDMYA"}, "Gilead — голям фармацевт, не е ключ"
+print("  ✓ 23.12: „FDA Approves Zenddmya, Entyvio | PharmExec“ — същата история като одобренията на Gilead (Zenddmya) и Takeda (Entyvio)")
+mem21 = nq.remember([], [{"headline": N["2026-12-21 imlifidase"]}], "2026-12-21", keys_fn=nq.story_keys)
+assert mem21[0]["k"] == ["IMLIFIDASE"] and "t" not in mem21[0]
+h = E["2026-12-22 Hansa"]["all"][0]
+assert nq.repeat_of(h, mem21, "2026-12-22", keys=nq.story_keys(h), key_types={"news"}) == "2026-12-21"
+assert nq.repeat_of(h, mem21, "2026-12-22", keys=nq.story_keys(h), key_types={"ev"}) is None, "ключът — само срещу записите от дадения вид"
+print("  ✓ 22.12: отказът на FDA за Hansa (imlifidase) — вече показан като новина на 21.12 („Imlifidase’s FDA approval is on hold“)")
+mem23 = nq.remember([], [], "2026-12-23", events=[E["2026-12-23 Gilead"]], keys_fn=nq.story_keys)
+assert len(mem23) == 10 and {m["t"] for m in mem23} == {"ev"}
+g = N["2026-12-24 gilead"]
+assert nq.repeat_of(g, mem23, "2026-12-24", keys=nq.story_keys(g), key_types={"ev"}) == "2026-12-23"
+print("  ✓ 24.12: „FDA approves Gilead CAR-T therapy for blood cancer“ — събитието от 23.12 (Zenddmya)")
+nf = lambda h: nq.named(h, None, set(), set(), None)
+for k in ("2026-12-24 apiject", "2026-12-23 saphnelo"):
+    m = nq.merge_stories([{"headline": h, "source": f"s{i}"} for i, h in enumerate(N[k])], nf)
+    assert len(m) == 1 and len(m[0]["also"]) == 1, (k, m)
+print("  ✓ Apiject ×2 и Saphnelo ×2 — един ред (общо име като дума в двете + решение на регулатор / изпитване)")
+mem_z = nq.remember([], [], "2026-12-21", events=[E["2026-12-21 Zealand"]], keys_fn=nq.story_keys)
+a = N["2026-12-22 abbvie"]
+assert nq.repeat_of(a, mem_z, "2026-12-22", keys=nq.story_keys(a), key_types={"ev"}) is None, "„Obesity …“ в началото — обща дума, не име"
+u = N["2026-12-24 uniqure"]
+assert not same_ev(u, E["2026-12-24 Compass"]) and "LPAA" not in nq.story_keys(u), "без съвпаденията по SEC („Launch“ → LPAA)"
+# (СИНТЕТИЧНО) съвпадение по SEC в двете заглавия („Launch“ → LPAA), без думата в тях — не е една история по новото правило
+assert not nq._same(({"LPAA"}, {"regulator"}, set(), {"approves", "xylo"}, {"fda", "approves", "xylo", "launch"}),
+                    ({"LPAA"}, {"regulator"}, set(), {"clears", "zeta"}, {"fda", "clears", "zeta", "launch"}))
+print("  ✓ не са повторение: AbbVie (обезитет) ≠ Zealand (обезитет, фаза 1); UniQure (Тайван) ≠ Compass")
+# (СИНТЕТИЧЕН запис в паметта) запис без вид, с ключ и общ вид събитие — новина; ключовото правило важи само за видовете в key_types
+assert nq.repeat_of("Agility Robotics Targets 2027 Digit 5 Deliveries With $300 Million in Committed Orders", [{"date": "2026-12-18", "w": ["agility", "robotics", "stock", "soars", "billion", "case", "humanoid"], "n": [], "k": ["AGILITY"], "c": ["order"]}],
+                    "2026-12-21", keys={"AGILITY"}, key_types={"ev"}) is None, "роботиката: записите без вид — новини; ключът там не важи"
+print("  ✓ роботиката — без промяна (паметта ѝ е без вид „ev“)")
+f22 = json.loads((FX / "biotech_main_rows_2026-12-21_22.json").read_text(encoding="utf-8"))["2026-12-22"]
+evs = [dict(e) for e in f22["events"]]
+hz = next(e for e in evs if "Hansa" in e["headline"])
+hz["repeat"] = "2026-12-21"
+c = render.biotech_ctx({"biotech": {"events": evs, "news": {"list": f22["news"]}, "members": [], "excluded": []}})
+assert all("Hansa" not in x["row"]["headline"] for x in c["main_rows"]), "показаното като новина — не на главната"
+assert next(e for e in c["events"] if "Hansa" in e["headline"])["repeat_txt"] == "вече показано като новина на 21.12 — само в одита"
+print("  ✓ главната — без Hansa; одитът — „вече показано като новина на 21.12 — само в одита“")
 
 print("OK")

@@ -1,0 +1,98 @@
+{
+ "_note": "РЕАЛНО: заглавията на събитията и новините в „Биотехнологии“ за 21–24.12 — изходът на biotech.build в реплея върху новините, изтеглени наново на 24.12 ~09:05 CET (същият вход като реплея на fixes-2812-б); полетата на събитията — както ги дава build (kind, ticker, name, text, no_us, partners, headline, all).",
+ "events": {
+  "2026-12-21 Zealand": {
+   "kind": "hold",
+   "ticker": null,
+   "name": "Zealand",
+   "text": "Спряно изпитване",
+   "no_us": true,
+   "partners": [],
+   "headline": "Zealand pauses phase 1 trial of GIP obesity drug after viewing animal data",
+   "all": [
+    "Zealand pauses phase 1 trial of GIP obesity drug after viewing animal data",
+    "Zealand Pharma halts phase 1 obesity trial indefinitely",
+    "Zealand suspends long-acting GIP trial for ‘strategic reasons’",
+    "Zealand Pharma pauses Phase 1 trial of obesity candidate ZP6590"
+   ]
+  },
+  "2026-12-22 Hansa": {
+   "kind": "crl",
+   "ticker": null,
+   "name": "Hansa Biopharma",
+   "text": "Отказ на FDA",
+   "no_us": true,
+   "partners": [],
+   "headline": "Hansa Biopharma receives an FDA complete response letter for imlifidase because of manufacturing deficiencies at a third-party facility",
+   "all": [
+    "Hansa Biopharma receives an FDA complete response letter for imlifidase because of manufacturing deficiencies at a third-party facility",
+    "FDA rejects Hansa's kidney transplant drug imlifidase over plant flaws",
+    "FDA turns down Hansa’s drug for kidney transplant patients over manufacturing issues",
+    "FDA Sends Complete Response Letter to Hansa, Camurus"
+   ]
+  },
+  "2026-12-23 Gilead": {
+   "kind": "approval",
+   "ticker": "GILD",
+   "name": "Gilead",
+   "text": "Одобрение",
+   "no_us": false,
+   "partners": [
+    "Arcellx"
+   ],
+   "headline": "STAT+: FDA approves Gilead’s multiple myeloma cell therapy Zenddmya",
+   "all": [
+    "STAT+: FDA approves Gilead’s multiple myeloma cell therapy Zenddmya",
+    "Gilead’s multiple myeloma cell therapy approved by FDA",
+    "FDA approves Gilead’s multiple myeloma cell therapy Zenddmya",
+    "Gilead Stock Jumps 4% After FDA Approves Zenddmya, a CAR-T Blood Cancer Therapy From Its Arcellx Deal",
+    "Gilead (NASDAQ: GILD) Climbs on FDA Approval of Zenddmya as Carvykti Partner Legend Biotech Sinks 11%",
+    "Gilead Sciences shares jump 3% after FDA approves blood cancer treatment",
+    "Gilead shares gain as FDA approves CAR-T therapy for blood cancer",
+    "Gilead shares rise as FDA approves new CAR-T therapy for blood cancer",
+    "Gilead CAR-T Zenddmya wins FDA accelerated approval for myeloma",
+    "Gilead’s Zenddmya wins FDA approval. Carvykti has company."
+   ]
+  },
+  "2026-12-23 Takeda": {
+   "kind": "approval",
+   "ticker": "TAK",
+   "name": "Takeda",
+   "text": "Одобрение",
+   "no_us": false,
+   "partners": [],
+   "headline": "FDA approves new use Takeda’s IV Entyvio",
+   "all": [
+    "FDA approves new use Takeda’s IV Entyvio"
+   ]
+  },
+  "2026-12-24 Compass": {
+   "kind": "accepted",
+   "ticker": "CMPS",
+   "name": "COMPASS Pathways plc",
+   "text": "FDA прие заявлението за преглед",
+   "no_us": false,
+   "partners": [],
+   "headline": "Compass’ closely watched psychedelic medicine to get speedy FDA review",
+   "all": [
+    "Compass’ closely watched psychedelic medicine to get speedy FDA review",
+    "Compass CEO Says Firm Is ‘Launch-Ready’ After FDA Accepts Application For Depression Treatment – Retail Sees FDA Decision By February"
+   ]
+  }
+ },
+ "news": {
+  "2026-12-21 imlifidase": "Imlifidase's FDA approval is on hold—but not because of clinical safety or effectiveness concerns",
+  "2026-12-22 abbvie": "Obesity latecomer AbbVie snags Phase 3 GLP-1/GIP asset with up to $2B China deal",
+  "2026-12-23 pharmexec": "FDA Approves Zenddmya, Entyvio | PharmExec",
+  "2026-12-23 saphnelo": [
+   "Saphnelo LAVENDER Phase III trial meets endpoints",
+   "AstraZeneca’s Saphnelo succeeds in lupus skin disease trial; volrustomig dropped"
+  ],
+  "2026-12-24 gilead": "FDA approves Gilead CAR-T therapy for blood cancer",
+  "2026-12-24 apiject": [
+   "FDA Approves Apiject NDA for Injection Manufactured with Blow-Fill-Seal",
+   "U.S. company Apiject wins FDA approval for plastic Yairpa injection"
+  ],
+  "2026-12-24 uniqure": "Taiwan's UniQure Biotech Files for Provisional Drug License for Stem Cell Therapy, Aims for Approval and Launch in First Half of Next Year"
+ }
+}

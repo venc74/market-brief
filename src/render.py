@@ -741,7 +741,8 @@ def biotech_ctx(brief: dict | None) -> dict | None:
                                   if e.get("first_published") and str(e.get("first_published"))[:16] != str(e.get("published") or "")[:16] else ""),
                     "pm_txt": f"премаркет {pct(p['pct'])} ({dm(p.get('date'))})" if isinstance(p.get("pct"), (int, float)) else "",
                     "partners_txt": ("с " + ", ".join(e["partners"][:2])) if e.get("partners") else "", "n_more": max(0, len(e.get("publishers") or []) - 1),
-                    "no_us_txt": "без тикър в САЩ" if not e.get("ticker") else ""})          # 28.12-б (т. 6): Zealand, Camurus — като при роботиката
+                    "no_us_txt": "без тикър в САЩ" if not e.get("ticker") else "",           # 28.12-б (т. 6): Zealand, Camurus — като при роботиката
+                    "repeat_txt": f"вече показано като новина на {dm(e['repeat'])} — само в одита" if e.get("repeat") else ""})   # fixes-2812-v (т. 3)
         if e.get("ticker"):
             tags.setdefault(e["ticker"], f"Тема „Биотехнологии“ — {e.get('text')} ({dm(e.get('published'))})")
     places = {"CANSLIM": list(brief.get("action") or []) + list(brief.get("watchlist") or []), "Kullamägi": brief.get("qm_breakout") or [], "GLB": brief.get("glb_candidates") or [],
@@ -785,7 +786,7 @@ def biotech_ctx(brief: dict | None) -> dict | None:
                if part.get("total") else None)
     # 28.12-б (т. 9 / т. 3): главната — най-много BIOTECH_MAIN_ROWS реда (емисиите — най-много BIOTECH_MAIN_OFFERINGS); останалото — в одита
     # fixes-2812-v (т. 1): събитията и новините — заедно, по значимост (biotech.main_rank), не „събитията първи“
-    m_rows = _bt.main_order(evs, vis)
+    m_rows = _bt.main_order([e for e in evs if not e.get("repeat")], vis)        # fixes-2812-v (т. 3): събитие, показано като новина в предишен бриф — не на главната
     m_ev = [x["row"] for x in m_rows if x["type"] == "event"]
     m_list = [x["row"] for x in m_rows if x["type"] == "news"]
     m_more = (len(evs) - len(m_ev)) + (r.get("events_more") or 0) + (len(vis) - len(m_list))

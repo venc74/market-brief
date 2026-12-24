@@ -92,7 +92,7 @@ def merge_stories(rows: list[dict], name_of) -> list[dict]:
     for r in rows:
         h = r.get("headline") or ""
         ns = set(name_of(h))
-        meta.append((ns, cats(h), nums(h), words(h) - {x.lower() for x in ns} - _GENERIC))
+        meta.append((ns, cats(h), nums(h), words(h) - {x.lower() for x in ns} - _GENERIC, words(h)))
     parent = list(range(len(rows)))
 
     def root(k):
@@ -130,13 +130,15 @@ _GENERIC = {"robotics", "robot", "robots", "biotech", "pharma", "phase", "trial"
 
 def _same(a, b) -> bool:
     """Една история: общо име, общ вид събитие и (общо число, ≥ 2 общи имена, ≥ 2 общи думи или движение на акцията и в двата). Чиста функция."""
-    ns, c, nm, w = a
-    ons, oc, onm, ow = b
+    ns, c, nm, w, raw = (tuple(a) + (None,))[:5]
+    ons, oc, onm, ow, oraw = (tuple(b) + (None,))[:5]
     share_c = c & oc
     shared = (ns & ons) | (ns & {x.upper() for x in ow}) | (ons & {x.upper() for x in w})   # „Raynovent’s“ — име в едното, дума в другото („… with Raynovent, …“)
     if not shared or not share_c:
         return False
-    return bool((nm & onm) or len(shared) >= 2 or len(w & ow) >= 2 or "move" in share_c)
+    return bool((nm & onm) or len(shared) >= 2 or len(w & ow) >= 2 or "move" in share_c
+                or (share_c & {"regulator", "trial"} and {k for k in _key_names(shared) if k.lower() in (raw or set()) and k.lower() in (oraw or set())}))
+    # fixes-2812-v (т. 3): „FDA Approves Apiject NDA …“ и „Apiject wins FDA approval …“ — отличителното име като дума и в двете (не съвпадение по SEC: „Launch“ → LPAA)
 
 
 # fixes-2812-б (т. 1): голямата новина — минава сама
@@ -319,11 +321,61 @@ def words(title: str | None) -> set[str]:
     return {w for w in re.findall(r"[a-z0-9]+", (title or "").lower()) if len(w) > 2 and w not in ("the", "and", "for", "with", "from", "its", "new", "into", "over")}
 
 
-def repeat_of(title: str, shown: list[dict] | None, today: str) -> str | None:
-    """Стара история: ≥ ROBOTICS_LIST_SAME_STORY общи думи (от по-краткото заглавие) с ред, показан в брифа от предишен ден (до NEWS_QUALITY_REPEAT_DAYS) → датата. Чиста функция."""
+# fixes-2812-v (т. 3): една история между събитие и новина — общо отличително име (дружество, лекарство; не голям фармацевт, не служебна дума) и общ вид събитие
+_STORY_CATS = {"regulator", "trial", "deal", "funding", "order", "launch"}
+_NOT_KEY = {"FCC", "FTC", "DOJ", "SEC", "CFIUS", "NASDAQ", "NYSE", "PHARMEXEC", "EMA", "CHMP", "MHRA", "NMPA", "PMDA", "NDA", "BLA", "SNDA", "SBLA", "PDUFA", "CRL",
+            "GLP-1", "GIP", "MRNA", "CAR-T", "ADC", "ADCS", "ASO", "SIRNA", "RNAI", "PD-1", "PD-L1", "KRAS", "HER2", "AI", "PHASE"}   # служби, заявления, механизми — не име
+
+
+def _big_norms() -> set[str]:
+    out = set()
+    for k in config.BIOTECH_BIG_PHARMA:
+        out.add(k.upper())
+        out |= {w.upper() for w in re.split(r"[\s&-]+", k) if len(w) >= 4}
+    return out
+
+
+def _key_names(names: set[str]) -> set[str]:
+    from src import biotech
+    big = _big_norms()
+    return {n for n in names if len(n) >= 4 and n not in big and n not in biotech._NAME_STOP and n not in _NOT_KEY and n not in biotech._CORP_TAIL
+            and n.lower() not in _GENERIC and not n.isdigit()}
+
+
+def story_keys(title: str | None, lower: set | None = None, known: set | None = None, topic_rx=None) -> set[str]:
+    """Отличителните имена в заглавието: „Imlifidase’s FDA approval …“ → {IMLIFIDASE}; „FDA approves Gilead’s … Zenddmya“ → {ZENDDMYA} (Gilead — голям фармацевт).
+    Изданието след „ | “ не се брои („… | PharmExec“). Без съвпаденията по имената от SEC: „Launch“ → LPAA (Launch One Acquisition), „Compass“ → CODI / COMP —
+    дружеството по тикъра се сверява отделно (biotech.title_ids). Чиста функция."""
+    from src import top_themes as tt
+    t = re.sub(r"\s+\|\s+[^|]{2,40}$", "", title or "")
+    lo = lower or set()
+    out = set(named(t, None, lo, known if known is not None else tt._known(), topic_rx))
+    lead = lead_name(t, lo, topic_rx)                                                  # първата дума — само ако е име по вид: „Imlifidase’s …“, „RoboSense“, „ZP6590“;
+    for m in tt._TOKEN.finditer(t):                                                     # „Obesity latecomer AbbVie …“ — не (обща дума в началото на изречението)
+        if tt._norm(m.group(0)) in lead:
+            raw = t[m.start():m.end() + 2]
+            if re.match(r"[\w-]+['’]s\b", raw) or re.search(r"[a-z][A-Z]|\d", m.group(0)):
+                out |= lead
+            break
+    return _key_names(out)
+
+
+def same_story(keys: set, w: set, c: set, entry: dict, lower: set | None = None) -> bool:
+    """Една история: отличително име от едното заглавие — в другото (като име или дума) и общ вид събитие (решение на регулатор, изпитване, сделка, финансиране,
+    поръчка, пускане). entry — {"k", "w", "c"} (паметта или събитие от деня). lower — не се ползва: лекарствата се пишат и с малка буква („imlifidase“). Чиста функция."""
+    ek, ew = set(entry.get("k") or []), {x.upper() for x in entry.get("w") or []}
+    shared = (set(keys) & (ek | ew)) | (ek & {x.upper() for x in w})
+    return bool(shared) and bool(set(c) & set(entry.get("c") or []) & _STORY_CATS)
+
+
+def repeat_of(title: str, shown: list[dict] | None, today: str, keys: set | None = None, key_types: set | None = None, lower: set | None = None) -> str | None:
+    """Стара история: ≥ ROBOTICS_LIST_SAME_STORY общи думи (от по-краткото заглавие) с ред, показан в брифа от предишен ден (до NEWS_QUALITY_REPEAT_DAYS) → датата.
+    fixes-2812-v (т. 3): keys (story_keys на заглавието) — и една история по same_story, но само срещу записите от вида в key_types („ev“ — събитие, „news“ — новина;
+    старите записи без вид — новина). Чиста функция."""
     w = words(title)
     if not w:
         return None
+    c = cats(title) if keys is not None else set()
     d0 = dt.date.fromisoformat(today)
     for s in sorted(shown or [], key=lambda x: x.get("date") or "", reverse=True):
         d = s.get("date") or ""
@@ -333,6 +385,8 @@ def repeat_of(title: str, shown: list[dict] | None, today: str) -> str | None:
         if o and len(w & o) / min(len(w), len(o)) >= config.ROBOTICS_LIST_SAME_STORY:
             return d
         if config.NEWS_QUALITY_STRICT and s.get("n") and (nums(title) & set(s["n"])) and ((w & o) - _GENERIC - _STORY_VERBS):   # fixes-2812-б: „Mujin Raises $168M …“
+            return d
+        if keys is not None and (s.get("t") or "news") in (key_types or set()) and "k" in s and same_story(keys, w, c, s, lower):
             return d
     return None
 
@@ -427,7 +481,7 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
         if _OPINION.search(h) or (extra_skip and re.search(extra_skip, h, re.I)):
             out.append({**base, "why": "мнение или обща статия"})
             continue
-        rep = repeat_of(h, shown, today)
+        rep = repeat_of(h, shown, today, keys=story_keys(h, lower, known, topic_rx), key_types={"ev"}, lower=lower)   # fixes-2812-v (т. 3): и събитие от предишен ден
         if rep:
             out.append({**base, "why": f"стара история — показана на {_dm(rep)}"})
             continue
@@ -520,11 +574,14 @@ def pick_story(rows: list[dict], **kw) -> dict:
     return {"row": None, "why": "; ".join(uniq[:3]) or "няма заглавия", "old": None}
 
 
-def remember(shown: list | None, rows: list[dict], today: str) -> list[dict]:
-    """Паметта за „стара история“: показаните днес редове + предишните до NEWS_QUALITY_REPEAT_DAYS дни (повторно пускане същия ден — заменя деня). Чиста функция."""
+def remember(shown: list | None, rows: list[dict], today: str, events: list[dict] | None = None, keys_fn=None) -> list[dict]:
+    """Паметта за „стара история“: показаните днес редове + предишните до NEWS_QUALITY_REPEAT_DAYS дни (повторно пускане същия ден — заменя деня).
+    fixes-2812-v (т. 3): events — и заглавията на събитията (вид „ev“, до 10 на събитие); keys_fn(заглавие) → отличителните имена ("k") — с вида събитие ("c"). Чиста функция."""
     d0 = dt.date.fromisoformat(today)
     old = [s for s in shown or [] if s.get("date") and s["date"] < today and (d0 - dt.date.fromisoformat(s["date"])).days <= config.NEWS_QUALITY_REPEAT_DAYS]
-    return old + [{"date": today, "w": sorted(words(r.get("headline"))), "n": sorted(nums(r.get("headline")))} for r in rows]
+    ent = lambda h, t=None: ({"date": today, "w": sorted(words(h)), "n": sorted(nums(h))} | ({"k": sorted(keys_fn(h)), "c": sorted(cats(h))} if keys_fn else {})
+                             | ({"t": t} if t else {}))
+    return old + [ent(r.get("headline")) for r in rows] + [ent(h, "ev") for e in events or [] for h in (e.get("all") or [e.get("headline")])[:10] if h]
 
 
 def seed_from_briefs(kind: str, today: str, data_dir=None) -> list[dict]:
