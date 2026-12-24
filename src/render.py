@@ -727,8 +727,13 @@ def biotech_ctx(brief: dict | None) -> dict | None:
             continue
         mv, p = e.get("move") or {}, pm.get(e.get("ticker")) or {}
         lab = str(e.get("text") or "")
-        evs.append({**e, "label": lab[:1].upper() + lab[1:], "name": names.get(e.get("ticker")) or _bt.nice_name(e.get("name")) or e.get("ticker"),
-                    "move_txt": f"{pct(mv['pct'])} ({dm(mv.get('date'))})" if isinstance(mv.get("pct"), (int, float)) else "",
+        evs.append({**e, "label": lab[:1].upper() + lab[1:], "name": names.get(e.get("ticker")) or _bt.nice_name(e.get("name"))   # fixes-2812 (т. 7): „CMPS (CMPS)“ → името от кошницата
+                    or (members.get(e.get("ticker")) or {}).get("name") or e.get("ticker"),
+                    "move_txt": f"{pct(mv['pct'])} ({dm(mv.get('date'))})" if isinstance(mv.get("pct"), (int, float)) else
+                                (("ходът — няма сесия след новината в данните" + (f" (последната — {dm(e['move_seen'])})" if e.get("move_seen") else ""))
+                                 if e.get("ticker") and e.get("move_before") else ""),   # fixes-2812 (т. 7): едно правило, видимо; „в данните“ — и при застоял ден (MRNA, 24.12)
+                    "first_txt": (f"първо заглавие {dm(e['first_published'])} {e['first_published'][11:16]} UTC"
+                                  if e.get("first_published") and str(e.get("first_published"))[:16] != str(e.get("published") or "")[:16] else ""),
                     "pm_txt": f"премаркет {pct(p['pct'])} ({dm(p.get('date'))})" if isinstance(p.get("pct"), (int, float)) else "",
                     "partners_txt": ("с " + ", ".join(e["partners"][:2])) if e.get("partners") else "", "n_more": max(0, len(e.get("publishers") or []) - 1),
                     "no_us_txt": "без тикър в САЩ" if not e.get("ticker") else ""})          # 28.12-б (т. 6): Zealand, Camurus — като при роботиката

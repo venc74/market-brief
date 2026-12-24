@@ -88,7 +88,8 @@ M = na.priority_matchers(ue)
 big = bt.big_matchers()
 S = lambda t: bt.event_of(t, M, big, basket)[1:3]
 assert S("AstraZeneca: Company to Acquire Rhythm Pharmaceuticals for up to $11.3 Billion") == ("RYTM", ["AstraZeneca"])
-assert S("Safety debate overshadows Cullinan data; FDA begins review of Merck, Moderna vaccine") == ("MRNA", ["Merck"]), "партньорът до големия"
+# fixes-2812 (т. 7): всяка клауза със събитие — events_of; първата („Safety debate overshadows Cullinan data“) вече е събитие сама
+assert next((r[1:3] for r in bt.events_of("Safety debate overshadows Cullinan data; FDA begins review of Merck, Moderna vaccine", M, big, basket) if r[1] == "MRNA"), None) == ("MRNA", ["Merck"]), "партньорът до големия"
 assert S("Gilead scores ‘unprecedented’ CAR T approval for Zenddmya in multiple myeloma")[0] is None, "голям фармацевт като подлог — не е темата"
 assert S("Mineralys' blood pressure drug wins approval but chasing AstraZeneca won’t be easy") == ("MLYS", []), "конкурентът не е партньор"
 assert S("Compass CEO Says Firm Is ‘Launch-Ready’ After FDA Accepts Application For Depression Treatment")[0] == "CMPS", "„Launch-Ready“ ≠ Ready Capital"
@@ -107,7 +108,7 @@ print(f"  заглавия {len(rows)} → събития {len(ev['rows'])}: {di
 for e in ev["rows"]:
     print("   ", bt.event_line(e)[:150])
 want = {("PRAX", "crl"), ("ANNX", "phase3"), ("XENE", "phase3"), ("RYTM", "deal"), ("VRXA", "deal"), ("MGNX", "stop"), ("AMLX", "filing"), ("KOD", "offering"),
-        ("ARWR", "filing"), ("NVAX", "approval"), ("BIOA", "trial"), ("MRNA", "filing"), ("GILD", "approval"), ("INCY", "phase3")}
+        ("ARWR", "filing"), ("NVAX", "approval"), ("BIOA", "trial"), ("MRNA", "accepted"), ("GILD", "approval"), ("INCY", "phase3")}   # fixes-2812 (т. 7): „FDA begins review“ — приета
 assert want <= got, want - got
 for t in ("GRAL", "IVBXF", "HLN", "LEGN", "MDT", "TXG", "CSBR", "FCUV", "OPCH", "RC", "GANX", "BMY"):
     assert t not in {x for x, _ in got}, f"{t} — не е събитие на темата"

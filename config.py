@@ -1169,6 +1169,9 @@ BIOTECH_BIG_PHARMA = {"AbbVie": "ABBV", "Amgen": "AMGN", "AstraZeneca": "AZN", "
 # хваща CAI (Caris — молекулярно профилиране) и CSBR (Champions Oncology — изследвания по договор), които Yahoo води като „Biotechnology“; ALMR, PACB — вече вън по индустрия.
 # 28.12-б (т. 12): решение на FDA за голям фармацевт — събитие с името му; без потребителското здраве (Haleon, Kenvue — само партньор)
 BIOTECH_BIG_FDA_SKIP = ("Haleon", "Kenvue")
+# fixes-2812 (т. 7, 24.12.2026): всяка клауза „A …; B …“ със събитие — отделно (MediciNova, Cullinan); „FDA прие заявлението“ ≠ „подаде“; 0 — както до 24.12
+BIOTECH_ALL_CLAUSES = int(os.getenv("BIOTECH_ALL_CLAUSES", 1))
+BIOTECH_ACCEPT_KIND = int(os.getenv("BIOTECH_ACCEPT_KIND", 1))
 BIOTECH_SERVICE_RE = (r"\bcontract research\b|\bCROs?\b|\bCDMO\b|\bcontract development and manufacturing\b|\bresearch services\b|"
                       r"\bservices to (?:the )?(?:biopharma\w*|pharmaceutical)\b|\bpreclinical services\b|\bdiscovery services\b|\bprofiling services\b")
 # В2: име извън кошницата (от новините / картата на SEC) е в темата само с тези индустрии в Yahoo

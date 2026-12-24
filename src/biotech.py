@@ -429,8 +429,9 @@ _MIXED = (r"\bone of (?:two|2|three|3)\b|\bmixed\b|\buneven\b|\bpartial(?:ly)?\b
           # 28.12-б (т. 1): „misses … co-primary / dual“, „one co-primary“, „misses …, continues“ — смесен (не успех, не провал); „meets both co-primary endpoints“ — успех
           r"\b(?:co-?primary|dual(?: primary)?)\b.{0,60}\b(?:miss\w*|fail\w*|not)\b|\b(?:miss\w*|fail\w*|not met)\b.{0,60}\b(?:co-?primary|dual)\b|\bone (?:co-?primary|of the (?:co-?primary|dual))\b|"
           r"\b(?:miss(?:es|ed)?|fail(?:s|ed)?)\b.{0,80}\bcontinu(?:e|es|ing)\b")
-_OK = r"\b(?:met|meets|meeting|hits?|achiev(?:es|ed)|succeed(?:s|ed)|success(?:ful)?|positive|beats?|wins?|statistically significant|superior(?:ity)?|matches|improve[sd]?)\b"
-_FAIL = (r"\b(?:fail(?:s|ed|ure)?|miss(?:es|ed)?|did(?:n['’]t| not) (?:meet|hit|achieve|show)|does(?:n['’]t| not) (?:meet|hit)|not (?:statistically )?significant|no (?:significant )?(?:benefit|difference)|"
+# fixes-2812 (т. 7): „Primary Endpoint Not Met“ (MediciNova, 23.12) — провал; до 24.12 „met“ го правеше успех
+_OK = r"\b(?:(?<!not )(?<!n['’]t )met|meets|meeting|hits?|achiev(?:es|ed)|succeed(?:s|ed)|success(?:ful)?|positive|beats?|wins?|statistically significant|superior(?:ity)?|matches|improve[sd]?)\b"
+_FAIL = (r"\b(?:fail(?:s|ed|ure)?|miss(?:es|ed)?|(?:was |were )?not met|did(?:n['’]t| not) (?:meet|hit|achieve|show)|does(?:n['’]t| not) (?:meet|hit)|not (?:statistically )?significant|no (?:significant )?(?:benefit|difference)|"
          r"flops?|stumbles?|negative|futility|disappoint\w*|falls? short|scrap\w*|halt(?:s|ed)? for)\b")
 _CRL = (r"\bcomplete response letter\b|\bCRL\b|\bFDA (?:rejects?|rejection|knocks? back|declines|turns down|spurns|refuses)\b|\brejected by (?:the )?FDA\b|\bFDA(?:['’]s)? rejection\b|"
         r"\bhalts?\b.{0,30}\bapproval\b|\bapproval\b.{0,20}\b(?:denied|blocked)\b|\bknocks? back\b")
@@ -440,10 +441,18 @@ _APPROVE = (r"\bFDA (?:approves|approved|approval|nod|green[- ]?lights?|OKs?|sig
 _NOT_APPROVE = (r"\b(?:seek(?:s|ing)?|push(?:es|ing)? for|plans?|hopes?|eyes|could|may|would|path to|ahead of|race for|pursu\w+|bid for|delay\w*|road to|awaits?|pending|"
                 r"under review|toward|towards|chasing|new chance at|another shot at|second chance)\b.{0,45}\bapproval\b|\bIND\b|\bto proceed\b|\bgo-ahead to (?:test|start)\b|"
                 r"\bapproval\b.{0,15}\b(?:on hold|delayed|in limbo|stalled|uncertain)\b|\bclinical trial (?:application|approval)\b|\btrial approval\b|\bapproval to (?:begin|start|initiate|test|run|proceed)\b|\brival\b|\bcompetitor\b")             # „approves rival Gilead’s …“ — одобрението е на конкурента
+# fixes-2812 (т. 7, 24.12.2026): FDA ПРИЕ заявлението за преглед ≠ дружеството го ПОДАДЕ („Compass’ … to get speedy FDA review“, „FDA begins review of Merck, Moderna vaccine“ — 23.12:
+# и двете бяха „Заявление до FDA“, както „Disc Medicine Resubmits FDA Application“)
+_ACCEPT = (r"\bFDA (?:accepts?|accepted|acknowledges)\b|\baccept(?:s|ed|ance)?\b.{0,40}\b(?:application|NDA|BLA|sNDA|sBLA|MAA|filing|submission)\b.{0,30}\b(?:FDA|review)?|"
+           r"\b(?:FDA|EMA) (?:begins?|starts?|opens?) (?:its )?review\b|\b(?:speedy|priority|expedited|accelerated) (?:FDA )?review\b|\bgrants? priority review\b|\bto get\b.{0,40}\bFDA review\b|"
+           r"\bunder (?:FDA|priority) review\b|\bPDUFA (?:date|goal date)\b.{0,20}\b(?:set|assigned)\b")
 _FILING = (r"\b(?:NDA|BLA|MAA|sNDA|sBLA|new drug application|biologics license application|marketing authori[sz]ation application)\b|\bpriority review\b|\bPDUFA\b|"
            r"\bFDA (?:accepts?|begins? review|review)\b|\bspeedy FDA review\b|\bfil(?:e|es|ed|ing) for (?:FDA )?approval\b|\b(?:US|U\.S\.|FDA|regulatory) (?:filing|submission)\b|"
            r"\bsubmit(?:s|ted)?\b.{0,30}\b(?:to|with) (?:the )?FDA\b|\bseek(?:s|ing)? (?:FDA |accelerated )?approval\b|\brolling submission\b|\bresubmi\w+\b|"
            r"\bnew chance at (?:FDA )?approval\b")
+# fixes-2812 (т. 7): реакция на данни без думата „trial“ — резултат от изпитване, посоката — неясна (ходът на акцията не е изходът на изпитването)
+_TRIAL_REACT = (r"\b(?:stock|shares)\b.{0,25}\b(?:falls?|fell|drops?|dropped|jumps?|soars?|surges?|plunges?|sinks?|rises?|climbs?|slides?|tumbles?)\b.{0,15}\b(?:on|after)\b.{0,40}"
+                r"\b(?:result|data|readout|(?:trial|study|phase \S+) results)\b(?!.{0,30}\b(?:earnings|quarter|revenue|sales|guidance)\b)|\b(?:safety|efficacy) (?:debate|concerns?|questions?|signal)\b.{0,40}\b(?:data|results?)\b|\bovershadows?\b.{0,30}\bdata\b")
 _HOLD = (r"\bclinical hold\b|\bpartial hold\b|\b(?:halts?|halted|pauses?|paused|suspends?|suspended|stops?|stopped)\b.{0,40}\b(?:enrollment|enrolment|dosing|trials?|study|studies)\b|"
          r"\b(?:trial|study|enrollment|dosing)\b.{0,20}\b(?:halted|paused|suspended|stopped|on hold)\b")
 _NOT_HOLD = r"\bfor efficacy\b|\bearly success\b|\boverwhelming efficacy\b"         # „stopped a trial early for efficacy“ — успех, не спиране
@@ -472,13 +481,14 @@ _LIST_SKIP = (r"^(?:Opinion|Analysis|Commentary|Podcast|Webinar|Video|Editorial|
 _BIO_WORDS = re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(w).replace(r"\ ", r"[\s-]+") for w in sorted(config.BIOTECH_WORDS, key=len, reverse=True)) + r")s?(?![\w])", re.I)   # fixes-2812 (т. 4)
 
 LABELS = {"approval": "Одобрение", "crl": "Отказ на FDA", "hold": "Спряно изпитване", "stop": "Спряна програма", "phase3": "Фаза 3", "filing": "Заявление до FDA",
+          "accepted": "FDA прие заявлението за преглед",
           "phase2": "Фаза 2", "launch": "Пускане на пазара", "deal": "Придобиване / лиценз", "offering": "Емисия на акции", "early": "Ранна фаза", "trial": "Изпитване"}
 # 28.12-б (т. 3): решенията на FDA → резултатите → заявленията → сделките → емисиите
-ORDER = ["approval", "crl", "phase3", "phase2", "trial", "early", "hold", "stop", "filing", "launch", "deal", "offering"]
+ORDER = ["approval", "crl", "phase3", "phase2", "trial", "early", "hold", "stop", "accepted", "filing", "launch", "deal", "offering"]
 RESULT_KINDS = ("phase3", "phase2", "early", "trial")
 
 
-_KIND_RX = {"crl": _CRL, "approval": _APPROVE, "hold": _HOLD, "stop": _STOP, "phase3": _PH3, "filing": _FILING, "phase2": _PH2, "launch": _LAUNCH, "deal": _DEAL,
+_KIND_RX = {"crl": _CRL, "approval": _APPROVE, "hold": _HOLD, "stop": _STOP, "phase3": _PH3, "accepted": _ACCEPT, "filing": _FILING, "phase2": _PH2, "launch": _LAUNCH, "deal": _DEAL,
             "offering": _OFFER, "early": _PH1, "trial": _TRIAL}
 
 
@@ -526,6 +536,8 @@ def classify(title: str | None) -> dict | None:
         r = phase("phase3", 3)
         if r:
             return r
+    if config.BIOTECH_ACCEPT_KIND and rx(_ACCEPT) and not rx(r"\bresubmi\w+|\bsubmit(?:s|ted)?\b|\bfil(?:es|ed|ing)\b|\bplans?\b"):
+        return {"kind": "accepted", "label": LABELS["accepted"], "dir": None, "text": LABELS["accepted"]}
     if rx(_FILING):
         return {"kind": "filing", "label": LABELS["filing"], "dir": None, "text": LABELS["filing"]}
     if rx(_PH2):
@@ -536,6 +548,8 @@ def classify(title: str | None) -> dict | None:
     if rx(_TRIAL) and rx(_RESULT) and not rx(_NOT_RESULT) and not rx(_PH1) and (_dir(rx) or rx(r"\btop-?line\b|\breadouts?\b|\bread-?out\b")):
         d = _dir(rx)
         return {"kind": "trial", "label": LABELS["trial"], "dir": d, "text": result_text("trial", d)}
+    if config.BIOTECH_ALL_CLAUSES and rx(_TRIAL_REACT) and not rx(_NOT_RESULT):          # fixes-2812 (т. 7): „MediciNova’s stock falls on ALS result“, „Safety debate overshadows Cullinan data“
+        return {"kind": "trial", "label": LABELS["trial"], "dir": None, "text": result_text("trial", None)}
     if rx(_LAUNCH):
         return {"kind": "launch", "label": LABELS["launch"], "dir": None, "text": LABELS["launch"]}
     if rx(_DEAL) and not rx(_DEAL_MAYBE) and not rx(_NOT_DEAL):
@@ -752,6 +766,27 @@ def _big_fda(part: str, kind: str, ms: list) -> tuple[str | None, list[str]]:
     return b[1], [x[1] for x in ms if not x[2] and x[3]][:1]
 
 
+def events_of(title: str, matchers: list, big: list | None = None, prefer: set | None = None, strong: set | None = None) -> list[tuple]:
+    """
+    fixes-2812 (т. 7, 24.12.2026): ВСЯКА клауза („A …; B …“) със събитие — отделно (до 24.12 — само първата: „MediciNova’s stock falls on ALS result; Grail offering raises $403M“
+    даваше само емисията на Grail; „Safety debate overshadows Cullinan data; FDA begins review of Merck, Moderna vaccine“ — само Moderna). → [(вид, тикър, партньори, споменавания)]. Чиста функция.
+    """
+    if not config.BIOTECH_ALL_CLAUSES:
+        r = event_of(title, matchers, big, prefer, strong)
+        return [r] if r[0] else []
+    out = []
+    for part in (title or "").split(";"):
+        c = classify(part)
+        prev = out[-1] if out else None
+        if c and prev and prev[1] and c["kind"] in RESULT_KINDS and prev[0]["kind"] in RESULT_KINDS and not any(x[1] for x in mentions(part, matchers, big, prefer, strong)):
+            out.append(({**prev[0], "dir": c["dir"]}, prev[1], [], []))                  # „MediciNova … Phase 2b/3 …; Primary Endpoint Not Met …“ — изходът на същото изпитване
+            continue
+        r = event_of(part, matchers, big, prefer, strong)
+        if r[0]:
+            out.append(r)
+    return out
+
+
 def event_of(title: str, matchers: list, big: list | None = None, prefer: set | None = None, strong: set | None = None) -> tuple[dict | None, str | None, list[str], list]:
     """Заглавието → (вид на събитието, тикърът на подлога, партньорите, споменаванията); обзор „A …; B …“ — първата клауза със събитие. Чиста функция.
     28.12-б: без американски тикър — c["big"] (голям фармацевт при решение на FDA, т. 12) или c["no_us"] (името на подлога, т. 6); тикърът тогава е None."""
@@ -796,6 +831,8 @@ def session_open_utc(day: str) -> str | None:
 def move_after(mv: dict | None, first_pub: str | None) -> dict | None:
     """
     28.12-б (т. 11): движението на акцията — само от сесия, отворила СЛЕД първото заглавие (BIOA „+8.4% (21.12)“ до новина от 22.12 — не). Без такава сесия → None. Чиста функция.
+    fixes-2812 (т. 7): правилото остава; редът на страницата показва часа на ПЪРВОТО заглавие, по който се смята (CMPS — 13:53 UTC, а показаното заглавие — 16:01), и
+    „ходът — още няма цяла сесия след новината“, когато я няма (GRAL — 16:03 UTC, в сесията на 23.12).
     """
     if not mv or not isinstance(mv.get("pct"), (int, float)) or not mv.get("date"):
         return None
@@ -830,35 +867,33 @@ def events(items: list[dict], matchers: list, profiles: dict | None, moves: dict
             tickers = companies(title, matchers, big, basket_t)[0]
             if tickers:
                 fda.append({"ticker": tickers[0], "date": fda_date(title, today), "headline": title, "source": r.get("source")})
-        c, tk, partners, ms = event_of(title, matchers, big, basket_t, strong)          # обзор „Zealand halts …; Tenaya stops …“ — първата клауза със събитие
-        if not c:
-            continue
-        if c.get("big"):                                                                # т. 12: „Gilead’s … approved by FDA“
-            b = c["big"]
-            key, extra = (config.BIOTECH_BIG_PHARMA.get(b) or "big:" + b), {"big": True, "name": b, "ticker": config.BIOTECH_BIG_PHARMA.get(b), "no_us": not config.BIOTECH_BIG_PHARMA.get(b)}
-        elif c.get("no_us"):                                                            # т. 6: Zealand, Camurus — без тикър в САЩ
-            key, extra = "name:" + name_key(c["no_us"]), {"name": c["no_us"], "ticker": None, "no_us": True}
-        elif not tk:
-            k = "само голям фармацевт" if any(x[2] for x in ms) else "без американски тикър"
-            skipped[k] = skipped.get(k, 0) + 1
-            continue
-        else:
-            p = prof.get(tk)
-            why = exclusion(p) or size_cut(tk, p) or (None if tk in (basket_t or set()) else outside(p))
-            if why and not (why == "голям фармацевт" and c["kind"] in ("approval", "crl")):
-                k = ("голям фармацевт" if why == "голям фармацевт" else "индустрия извън темата" if why.startswith(("индустрия", "услуги", "не е биотех")) else
-                     "без профил от Yahoo" if why.startswith("без профил") else "под прага за размер")
+        for c, tk, partners, ms in events_of(title, matchers, big, basket_t, strong):    # fixes-2812 (т. 7): всяка клауза със събитие (до 24.12 — първата)
+            if c.get("big"):                                                                # т. 12: „Gilead’s … approved by FDA“
+                b = c["big"]
+                key, extra = (config.BIOTECH_BIG_PHARMA.get(b) or "big:" + b), {"big": True, "name": b, "ticker": config.BIOTECH_BIG_PHARMA.get(b), "no_us": not config.BIOTECH_BIG_PHARMA.get(b)}
+            elif c.get("no_us"):                                                            # т. 6: Zealand, Camurus — без тикър в САЩ
+                key, extra = "name:" + name_key(c["no_us"]), {"name": c["no_us"], "ticker": None, "no_us": True}
+            elif not tk:
+                k = "само голям фармацевт" if any(x[2] for x in ms) else "без американски тикър"
                 skipped[k] = skipped.get(k, 0) + 1
                 continue
-            key, extra = tk, {"ticker": tk}
-        g = groups.setdefault((key, c["kind"]), {**{k: v for k, v in c.items() if k not in ("big", "no_us")}, **extra, "key": key, "partners": [], "items": [], "dirs": set()})
-        if c.get("no_us") and len(c["no_us"]) > len(g.get("name") or ""):
-            g["name"] = c["no_us"]                                                      # „Hansa Biopharma“ пред „Hansa“
-        g["items"].append(r)
-        g["dirs"].add(c["dir"])
-        for n in partners:                                                              # едно име на компания („Merck“ и „MSD“ — MRK)
-            if all((config.BIOTECH_BIG_PHARMA.get(n) or n) != (config.BIOTECH_BIG_PHARMA.get(x) or x) for x in g["partners"]):
-                g["partners"].append(n)
+            else:
+                p = prof.get(tk)
+                why = exclusion(p) or size_cut(tk, p) or (None if tk in (basket_t or set()) else outside(p))
+                if why and not (why == "голям фармацевт" and c["kind"] in ("approval", "crl")):
+                    k = ("голям фармацевт" if why == "голям фармацевт" else "индустрия извън темата" if why.startswith(("индустрия", "услуги", "не е биотех")) else
+                         "без профил от Yahoo" if why.startswith("без профил") else "под прага за размер")
+                    skipped[k] = skipped.get(k, 0) + 1
+                    continue
+                key, extra = tk, {"ticker": tk}
+            g = groups.setdefault((key, c["kind"]), {**{k: v for k, v in c.items() if k not in ("big", "no_us")}, **extra, "key": key, "partners": [], "items": [], "dirs": set()})
+            if c.get("no_us") and len(c["no_us"]) > len(g.get("name") or ""):
+                g["name"] = c["no_us"]                                                      # „Hansa Biopharma“ пред „Hansa“
+            g["items"].append(r)
+            g["dirs"].add(c["dir"])
+            for n in partners:                                                              # едно име на компания („Merck“ и „MSD“ — MRK)
+                if all((config.BIOTECH_BIG_PHARMA.get(n) or n) != (config.BIOTECH_BIG_PHARMA.get(x) or x) for x in g["partners"]):
+                    g["partners"].append(n)
     # т. 10: изпитване без номер — в реда на фазата на същото дружество (една история — един ред)
     for (key, kind) in [k for k in groups if k[1] == "trial"]:
         host = next(((key, k) for k in ("phase3", "phase2", "early") if (key, k) in groups), None)
@@ -901,7 +936,7 @@ def events(items: list[dict], matchers: list, profiles: dict | None, moves: dict
         ai = bool(_AI.search(" ".join(r.get("title") or "" for r in its))) or bool((prof.get(tk) or {}).get("ai"))
         rows.append({"kind": kind, "label": g["label"], "dir": d, "text": text, "ticker": tk, "name": g.get("name") or (prof.get(tk) or {}).get("name"), "partners": g["partners"],
                      "headline": rep.get("title"), "source": rep.get("source"), "published": rep.get("published") or "", "first_published": first_pub, "link": rep.get("link"),
-                     "publishers": pubs, "move": mv or None, "move_before": bool(mv_raw) and not mv, "ai": ai, "in_basket": tk in (basket_t or set()),
+                     "publishers": pubs, "move": mv or None, "move_before": bool(mv_raw) and not mv, "move_seen": (mv_raw or {}).get("date") if mv_raw and not mv else None, "ai": ai, "in_basket": tk in (basket_t or set()),
                      "big": bool(g.get("big")), "no_us": bool(g.get("no_us")), "all": [r.get("title") for r in its]})
     rows.sort(key=lambda e: (ORDER.index(e["kind"]), -abs((e.get("move") or {}).get("pct") or 0), e["ticker"] or e["name"] or ""))
     seen_fda, fda_u = set(), []
@@ -1064,6 +1099,11 @@ def build(today: str, since: dt.datetime, names: dict | None = None, *, now: dt.
         print(f"[biotech] движението до имената: {type(e).__name__}: {e}")
         moves = {}
     ev = events(items, matchers, prof, moves, basket_t, day)
+    nm_of = {e["ticker"]: e["name"] for e in uniq_e if e.get("name")}                     # fixes-2812 (т. 7): без профил — името от кошницата / картата на SEC („CMPS (CMPS)“ — 24.12)
+    for e in ev["rows"]:
+        if e.get("ticker") and not e.get("name") and nm_of.get(e["ticker"]):
+            n = nm_of[e["ticker"]]
+            e["name"] = nice_name(n.title() if n.isupper() else n)
     # т. 4: отказите от openFDA — официалният източник; първото пускане само записва видените (без стари писма като „нови“)
     crl_note = None
     if config.ENABLE_BIOTECH_CRL and crl_fn is not False:
