@@ -106,6 +106,9 @@ Claude API, рендерира dashboard (GitHub Pages) + имейл.
   от 23.12 то има свой прозорец 08:00–09:30 Ню Йорк — `recompute.window_reason`, `RECOMPUTE_START_NY`: в обикновените седмици тръгва в пускането в 14:05 Берлин (08:05 Ню Йорк) и карето в 15:05
   излиза навреме; в 15:05 — само ако в 14:05 не е станало (`needed()` вижда `brief["recomputed"]`); в седмиците с разминаване на лятното време 14:05 = 09:05 Ню Йорк — двете в едно пускане). Карето стои на страницата до следващия сутрешен бриф. От 17.11 — САМО обновяването:
   записът на опционните данни и OI снимката (`oi_snapshot.yml`) са махнати (решение след стратегическия преглед) — задачата за `oi_snapshot.yml` в cron-job.org трябва да се спре.
+  От 24.12 (rec-2412) — и записът на ПРИКЛЮЧИЛИТЕ сесии (стъпка „Record completed sessions“, `src/bar_record_now.py`): след карето и след връщането при паднало преизчисляване,
+  continue-on-error, до 6 мин.; „Commit pre-open“ качва и `data/bar_record/`. cron-job.org пуска задачата и на празник в делник (Thanksgiving 26.11 — и двете) → 25.12 записва 24.12;
+  в обикновен ден денят вече е записан от брифа — за секунди; непълен (бриф в нощното обновяване на Yahoo — 24.12: 23.12 с adj 743 от 943) — допълва.
 - Тайната `BLS_API_KEY` (07.12; BLS Public Data API v2): подадена на `daily_brief.yml` (сутрешната проверка на ключа) и на `options_record.yml` (числата в 15:05); без нея — v1 без ключ.
   На одитната страница (на главната — само невалиден, липсващ или до 30 дни преди края) — само редът „BLS ключ: валиден / невалиден / липсва“ (или „не се провери (причина)“) в „Календар на седмицата“; ключът — никъде (`test_bls_key.py`).
 - Тайната `FRED_API_KEY` (термометърът; от 22.12 — разрешено от Венци — и числата в карето в 15:05, официалният API на FRED; подадена на двете задачи — в `options_record.yml` и на двете стъпки, „Recompute“ и „Pre-open update“, от 23.12): ключът — никъде (лог, страница, имейл);
@@ -211,6 +214,9 @@ src/bar_record.py      — (24.12, gap-2412) нашият запис на про
                          day_fill (OHLCV + предишното затваряне, режими adj / raw; без „=“ и „.“), първият запис печели, пазят се BAR_RECORD_KEEP_SESSIONS сесии (~105 KB на ден);
                          без файл — seed_from_brief (SPY / QQQ — затварянето и присъдата за distribution days, секторите / IWM / RSP — промяната в %); row_for — сверката със съседните
                          затваряния (т. 4); присъдата → entry_timing.KNOWN_DD; стъпка „bar_record“ (brief["bar_record"]); в банера и в одита — „от нашия запис на ДД.ММ“
+                         от 24.12 (rec-2412) — record_now / last_complete: записът без бриф (src/bar_record_now.py, стъпка в options_record.yml) — само приключили сесии
+                         (съкратен ден — 13:00 Ню Йорк, + BAR_RECORD_NOW_AFTER_CLOSE_MIN); тикърите — обединението по режим на последните BAR_RECORD_BACK записа;
+                         нищо за правене, когато всеки ден от прозореца има SPY и ≥ 95% от тях, иначе — допълва (ден, който Yahoo няма, се пита наново)
 src/bar_assembly.py    — (17.12, А5) застоял ден: дневният бар на SPY / QQQ, сглобен от 5-мин. (O / H / L до центове, Close до ~$0.2, обемът — мащабиран по предишната
                          сесия) → SPY тренд, distribution days, „денят на пазара“, етикет „дневният бар е сглобен от 5-мин.“; скрийнърът и книгите — по бара на Yahoo
 src/data_warnings.py   — банерите за данни (brief["data_warnings"]); src/health_monitor.py — "Здравна проверка" в края на run-а; src/data_canary.py — канарче за split корекцията
@@ -304,6 +310,8 @@ src/biotech.py         — (28.12, В) темата „Биотехнологи�
                          от 28.12-б — смесен резултат („Фаза 3 — смесен резултат“), изпитване без фаза („резултат от изпитване“), отказите и от openFDA (fetch_crl / crl_rows —
                          „официално: openFDA, писмо от ДД.ММ“), без тикър в САЩ (белег, ≥ 2 издателя), решение на FDA за голям фармацевт — с партньора, една история — един ред
                          (story_ids / title_ids), ходът — само от сесия след новината (move_after), денят след дупка — „не е проверено“ (gap-2312)
+                         от 24.12 (rec-2412) — таванът на новините: общо до BIOTECH_NEWS_BUDGET_SEC (5 мин.) за всички заявки, Google — от най-новия ден; при достигане —
+                         събраното и „частично: N от M заявки“ — само в одита (до 24.12 в понеделник при висящ Google — ~37 мин.)
 src/magic_formula.py   — Magic Formula cross-check (MF✓); src/correlation_check.py — информационен флаг за корелация между Action кандидатите
 src/splits_calendar.py — предстоящи сплитове за текущата седмица (Nasdaq); src/net_utils.py — fetch_with_timeout около бавни Yahoo заявки
 run_tests.py, test_*.py — всички тестове (python run_tests.py [име ...]); без мрежа, без секрети, без запис в docs/ и data/ (иначе провал); същото пуска tests.yml при push
@@ -409,6 +417,8 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
   `BIOTECH_MAIN_OFFERINGS = 2`, `ENABLE_BIOTECH_CRL`, `BIOTECH_CRL_URL` (openFDA transparency/crl), `BIOTECH_CRL_DAYS = 30`, `BIOTECH_BIG_FDA_SKIP` (Haleon, Kenvue)
 - gap-2412 (24.12): `BAR_RECORD = 1` (0 — само Yahoo, както до 24.12), `BAR_RECORD_BACK = 3`, `BAR_RECORD_KEEP_SESSIONS = 35` (≥ BAR_GAP_SESSIONS), `BAR_RECORD_SAME_PCT = 0.05`,
   `BAR_RECORD_DIV_MAX_PCT = 10`, `BAR_RECORD_NEXT_MAX_X = 1.8` (т. 4 — сверката със съседните затваряния)
+- rec-2412 (24.12): `BAR_RECORD_NOW_AFTER_CLOSE_MIN = 30`, `BAR_RECORD_NOW_CORE` (SPY, QQQ, IWM, RSP, IEI, HYG), `BAR_RECORD_NOW_CHUNK = 200`, `BAR_RECORD_NOW_MIN_TICKERS = 50`,
+  `BAR_RECORD_NOW_FULL_SHARE = 0.95` (записът без бриф); `BIOTECH_NEWS_BUDGET_SEC = 300`, `BIOTECH_NEWS_REQUEST_TIMEOUT_SEC = 25` (таванът на новините в биотеха)
 - gap-2312 (23.12 вечерта): `BAR_GAP_CHECK = 1` (0 — само последната сесия, както до 23.12), `BAR_GAP_SESSIONS = 30`, `BAR_GAP_PERIOD = 3mo`
 - Пакет 23.12-б: `RECOMPUTE_START_NY = 08:00` (прозорецът на преизчисляването до `PREOPEN_OPEN_NY`; до 23.12 — този на карето, 09:00)
 - Пакет 23.12: `BAR_SECOND_REQUEST = 1` (застоял бар — отделна заявка за деня преди изчакването; 0 — както до 23.12); пропуснатата сесия — групово движение
