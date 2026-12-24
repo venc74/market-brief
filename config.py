@@ -1192,6 +1192,15 @@ BIOTECH_BIG_PHARMA = {"AbbVie": "ABBV", "Amgen": "AMGN", "AstraZeneca": "AZN", "
 # хваща CAI (Caris — молекулярно профилиране) и CSBR (Champions Oncology — изследвания по договор), които Yahoo води като „Biotechnology“; ALMR, PACB — вече вън по индустрия.
 # 28.12-б (т. 12): решение на FDA за голям фармацевт — събитие с името му; без потребителското здраве (Haleon, Kenvue — само партньор)
 BIOTECH_BIG_FDA_SKIP = ("Haleon", "Kenvue")
+# 24.12.2026 (след fixes-2812-v, т. 2): одобрение на тест / диагностика или на продукт без рецепта не е събитие по темата — в одита, и при събитията, и при новините
+# („FDA approves first U.S. companion test for BMS lung cancer drug Augtyro“, „Haleon … Wins FDA Approval For Two New OTC Pain Relief Products“ — 24.12);
+# BIOTECH_BIG_FDA_SKIP важи и за новините (решение на регулатор за Haleon / Kenvue); 0 — както до 24.12
+BIOTECH_DX_OTC_SKIP = int(os.getenv("BIOTECH_DX_OTC_SKIP", 1))
+BIOTECH_REG_VERB_RE = r"\b(?:approv\w*|clear(?:s|ed|ance)|authori[sz](?:es|ed|ation|ing)|nod|green[- ]?lights?)\b"
+# тестът / диагностиката — не „key / pivotal / clinical test“ (изпитване) и не „test positive“ (пациентите)
+BIOTECH_DX_RE = (r"\b(?:companion (?:diagnostic|test)s?|diagnostics?|assays?|test kits?|(?<!key )(?<!pivotal )(?<!clinical )(?<!late-stage )(?<!stress )(?<!crucial )tests?"
+                 r"(?!\s+(?:positive|negative)))\b")
+BIOTECH_OTC_RE = r"\b(?:OTC|over[- ]the[- ]counter|non-?prescription|without (?:a )?prescription|Rx-to-OTC)\b"
 # fixes-2812 (т. 7, 24.12.2026): всяка клауза „A …; B …“ със събитие — отделно (MediciNova, Cullinan); „FDA прие заявлението“ ≠ „подаде“; 0 — както до 24.12
 BIOTECH_ALL_CLAUSES = int(os.getenv("BIOTECH_ALL_CLAUSES", 1))
 BIOTECH_ACCEPT_KIND = int(os.getenv("BIOTECH_ACCEPT_KIND", 1))

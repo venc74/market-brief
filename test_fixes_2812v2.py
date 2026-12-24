@@ -2,8 +2,10 @@
 24.12.2026 — три поправки след прегледа на fixes-2812-v (главната на „Роботика“ и „Биотехнологии“).
 т. 1 — „вече показано“ / „стара история“ броят само редовете, стигнали до главната (biotech.main_candidates + main_order, robotics.main_split — едно правило с render);
        ред само в одита не прави историята стара (Hansa — „Imlifidase’s FDA approval is on hold“ беше в одитния списък на 21.12, не на главната).
+т. 2 — биотех: одобрение на тест / диагностика или на продукт без рецепта не е събитие по темата — в одита (Augtyro companion test, Haleon); BIOTECH_BIG_FDA_SKIP — и за новините.
 
-РЕАЛНО: tests/fixtures/biotech_main_rows_2026-12-21_22.json — изходът на biotech.build в реплея върху новините, изтеглени на 24.12 (бележката е във файла).
+РЕАЛНО: tests/fixtures/biotech_main_rows_2026-12-21_22.json — изходът на biotech.build в реплея върху новините, изтеглени на 24.12 (бележката е във файла);
+        заглавията в т. 2 — от новините на биотеха, изтеглени на 24.12 ~09:05 CET за реплея (източникът и часът — до всяко).
 СИНТЕТИЧНО — само там, където е казано. Без мрежа, без data/. Пускане: python test_fixes_2812v2.py
 """
 import sys as _nsys, pathlib as _npl; _nsys.path.insert(0, str(_npl.Path(__file__).resolve().parent / "tests" / "_nonet")); import nonet_guard  # noqa: E402,F401 — 23.11.2026: без мрежа и без тайни и при „python test_x.py“
@@ -43,5 +45,39 @@ assert len(a) == 5 and b == []
 c = render.robotics_ctx({"robotics": {"news": {"stories": st, "list": ls, "rejected": []}, "members": []}})
 assert [x["headline"] for x in c["main_stories"] + c["main_list"]] == ["S0", "S1", "N0", "N1", "N2"], c["main_list"]
 print("  ✓ роботика: паметта и главната — едно правило (историите първи, до 5 реда)")
+
+print("── т. 2: тест / диагностика, без рецепта, Haleon / Kenvue — вън от темата (РЕАЛНИ заглавия, 15–23.12) ──")
+assert config.BIOTECH_DX_OTC_SKIP == 1
+OUT = [("FDA approves first U.S. companion test for BMS lung cancer drug Augtyro", "더파마뉴스", "2026-12-23T19:00Z", "тест"),
+       ("FDA approves FoundationOne CDx for Bristol Myers Squibb’s Augtyro companion diagnostic", "Fierce Biotech", "2026-12-23T07:43Z", "тест"),
+       ("FDA approves first blood test to detect over 50 cancers – but caveats about its effectiveness remain", "PhillyVoice", "2026-12-19T10:01Z", "тест"),
+       ("FDA approves Galleri blood test for dozens of cancers. But does it save lives?", "DW.com", "2026-12-19T15:42Z", "тест"),
+       ("STAT+: FDA grants broad approval to Grail’s cancer detection blood test", "STAT", "2026-12-15T16:45Z", "тест"),
+       ("FDA Approves First Multi-Cancer Blood Test Covering 100 Cancer Signals", "Seoul Economic Daily", "2026-12-18T01:56Z", "тест"),
+       ("The FDA-Approved Cancer Test Leaves a Big Question Unanswered", "Bloomberg", "2026-12-17T12:51Z", "тест"),
+       ("Haleon (LSE:HLN) Wins FDA Approval For Two New OTC Pain Relief Products", "Simply Wall St", "2026-12-23T12:11Z", "Haleon")]
+for h, src, pub, k in OUT:
+    w = bt.news_skip(h)
+    assert w and k in w, (h, w)
+assert bt.dx_otc("Haleon (LSE:HLN) Wins FDA Approval For Two New OTC Pain Relief Products") == "одобрение на продукт без рецепта — не е събитие по темата"
+IN = ["FDA approves Viatris' non-opioid Kladglo", "FDA Approves Zenddmya, Entyvio | PharmExec", "Novavax stock rises 6.2% after FDA approves updated 2026-2027 vaccine",
+      "Mineralys' blood pressure drug wins approval but chasing AstraZeneca won’t be easy", "STAT+: FDA approves Gilead’s multiple myeloma cell therapy Zenddmya",
+      "Novartis immune drug inherited in buyout deal stumbles in latest key test"]
+for h in IN:
+    assert bt.news_skip(h) is None, (h, bt.news_skip(h))
+# (СИНТЕТИЧНИ) пациентите „test positive“ и изпитването „key test“ — не са тест за одобрение; Kenvue — само при решение на регулатор
+for h in ("FDA approves Keytruda for patients who test positive for PD-L1", "Drug passes pivotal test ahead of FDA approval decision", "Kenvue names new chief executive"):
+    assert bt.news_skip(h) is None, (h, bt.news_skip(h))
+assert bt.news_skip("FDA approves Kenvue's new allergy spray")
+print(f"  ✓ вън: {len(OUT)} заглавия (7 одобрения на тест / диагностика, Haleon); остават: Viatris, Takeda / Gilead, Novavax, Mineralys; „key test“, „test positive“ — не")
+# новините: в одита с причината; събитията: не е събитие (skipped)
+q = nq.judge([{"headline": h, "source": s_, "published": p_, "link": "", "also": []} for h, s_, p_, _ in OUT[:1] + OUT[-1:]], today="2026-12-24", on_topic=lambda t: True,
+             matchers=[], moves={}, shown=[], event_fn=lambda t: (bt.classify(t) or {}).get("kind"), skip_fn=bt.news_skip)
+assert not q["list"] and [x["why"] for x in q["rejected"]] == ["одобрение на тест / диагностика — не е събитие по темата",
+                                                               "Haleon — решение на регулатор за потребителски продукти, не е по темата"], q["rejected"]
+na_ = __import__("src.news_aggregator", fromlist=["x"])
+ev = bt.events([{"title": OUT[4][0], "source": OUT[4][1], "published": OUT[4][2]}], na_.priority_matchers([{"ticker": "GRAL", "name": "Grail"}]), {}, {}, {"GRAL"})
+assert not ev["rows"] and ev["skipped"].get("одобрение на тест / диагностика или продукт без рецепта") == 1, ev
+print("  ✓ новините — в одита с причината; събитието (Grail) — не е събитие по темата")
 
 print("OK")

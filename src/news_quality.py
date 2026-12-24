@@ -455,10 +455,11 @@ def _dm(s) -> str:
 
 def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = None, moves: dict | None = None, shown: list | None = None, event_fn=None,
           max_n: int | None = None, topic_rx=None, extra_skip: str | None = None, move_matchers: list | None = None, size_fn=None,
-          move_universe: list | None = None) -> dict:
+          move_universe: list | None = None, skip_fn=None) -> dict:
     """
     rows — редовете на robotics.news_list (headline, source, published, link, also); on_topic(заглавие) → bool; matchers — кошницата (и универса) за тикъра;
-    moves — {тикър: {"pct", "date"}}; shown — [{date, w}] (показаните редове от предишните брифове); event_fn(заглавие) → вид събитие или None (биотехът — classify).
+    moves — {тикър: {"pct", "date"}}; shown — [{date, w}] (показаните редове от предишните брифове); event_fn(заглавие) → вид събитие или None (биотехът — classify);
+    skip_fn(заглавие) → причина или None — вън от темата преди правилото (24.12: биотехът — тест / диагностика, без рецепта, Haleon / Kenvue).
     → {"list": [...] (до max_n, с "why_in", "n_pub", "move"), "rejected": [{headline, source, published, link, why}], "n": брой проверени}. Чиста функция.
     """
     from src import biotech, news_aggregator as na, top_themes as tt
@@ -476,6 +477,10 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
         base = {k: r.get(k) for k in ("headline", "source", "published", "link")}
         if not any(on_topic(x) for x in allh):
             out.append({**base, "why": "не е по темата (няма дума от речника или име от кошницата)"})
+            continue
+        skip = next((w for x in allh for w in [skip_fn(x)] if w), None) if skip_fn else None
+        if skip:                                                                       # 24.12.2026 (след fixes-2812-v, т. 2)
+            out.append({**base, "why": skip})
             continue
         if _RSU.search(h):
             out.append({**base, "why": "раздаване на акции на мениджъри (RSU / опции)"})

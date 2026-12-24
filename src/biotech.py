@@ -850,6 +850,40 @@ def move_after(mv: dict | None, first_pub: str | None) -> dict | None:
 _DEVELOPED = re.compile(r"\b([A-Z][A-Za-z0-9]+)[-‐–](?:developed|partnered|discovered|originated|licensed)\b")
 
 
+def dx_otc(title: str | None) -> str | None:
+    """
+    24.12.2026 (след fixes-2812-v, т. 2): одобрение на тест / диагностика или на продукт без рецепта — не е събитие по темата → причината (за одита) или None.
+    Думата за одобрение и обектът — до 80 знака един от друг („FDA approves first U.S. companion test for BMS lung cancer drug Augtyro“, „Galleri test wins FDA
+    approval“); „passes key test“ (изпитване) и „patients who test positive“ — не. BIOTECH_DX_OTC_SKIP = 0 → None. Чиста функция.
+    """
+    t = title or ""
+    if not config.BIOTECH_DX_OTC_SKIP or not re.search(config.BIOTECH_REG_VERB_RE, t, re.I):
+        return None
+    if re.search(config.BIOTECH_OTC_RE, t, re.I):
+        return "одобрение на продукт без рецепта — не е събитие по темата"
+    v, o = config.BIOTECH_REG_VERB_RE, config.BIOTECH_DX_RE
+    if re.search(rf"{v}.{{0,80}}?{o}|{o}.{{0,80}}?{v}", t, re.I):
+        return "одобрение на тест / диагностика — не е събитие по темата"
+    return None
+
+
+def big_fda_skip(title: str | None) -> str | None:
+    """24.12.2026 (след fixes-2812-v, т. 2): BIOTECH_BIG_FDA_SKIP и за новините — решение на регулатор (одобрение / отказ) за Haleon / Kenvue → причината или None. Чиста функция."""
+    from src import news_quality as nq
+    t = title or ""
+    if not config.BIOTECH_DX_OTC_SKIP:
+        return None
+    n = next((n for n in config.BIOTECH_BIG_FDA_SKIP if re.search(r"(?<![\w&])" + re.escape(n) + r"(?![\w&])", t)), None)
+    if n and ((classify(t) or {}).get("kind") in ("approval", "crl") or nq.big_kind(t) == "решение на регулатор"):
+        return f"{n} — решение на регулатор за потребителски продукти, не е по темата"
+    return None
+
+
+def news_skip(title: str | None) -> str | None:
+    """Новините в биотеха — вън от темата преди правилото за качество (news_quality.judge, skip_fn): Haleon / Kenvue, тест / диагностика, без рецепта. Чиста функция."""
+    return big_fda_skip(title) or dx_otc(title)
+
+
 def events(items: list[dict], matchers: list, profiles: dict | None, moves: dict | None, basket_t: set | None = None, today: dt.date | None = None,
            strong: set | None = None) -> dict:
     """
@@ -875,6 +909,9 @@ def events(items: list[dict], matchers: list, profiles: dict | None, moves: dict
             if tickers:
                 fda.append({"ticker": tickers[0], "date": fda_date(title, today), "headline": title, "source": r.get("source")})
         for c, tk, partners, ms in events_of(title, matchers, big, basket_t, strong):    # fixes-2812 (т. 7): всяка клауза със събитие (до 24.12 — първата)
+            if c["kind"] == "approval" and dx_otc(title):                                   # 24.12.2026 (след fixes-2812-v, т. 2): тест / диагностика, без рецепта
+                skipped["одобрение на тест / диагностика или продукт без рецепта"] = skipped.get("одобрение на тест / диагностика или продукт без рецепта", 0) + 1
+                continue
             if c.get("big"):                                                                # т. 12: „Gilead’s … approved by FDA“
                 b = c["big"]
                 key, extra = (config.BIOTECH_BIG_PHARMA.get(b) or "big:" + b), {"big": True, "name": b, "ticker": config.BIOTECH_BIG_PHARMA.get(b), "no_us": not config.BIOTECH_BIG_PHARMA.get(b)}
@@ -1260,7 +1297,7 @@ def build(today: str, since: dt.datetime, names: dict | None = None, *, now: dt.
         quality = nq.judge(allrows, today=today, on_topic=on_topic, matchers=matchers, moves={**moves, **lmv}, shown=list_shown, max_n=None,
                            event_fn=lambda t: (classify(t) or {}).get("kind"), extra_skip=_LIST_SKIP, move_matchers=k_match,
                            move_universe=na.priority_matchers(move_universe_entries(names, basket_t, cut)),
-                           size_fn=lambda t: size_cut(t, prof.get(t)) if prof.get(t) else None)
+                           size_fn=lambda t: size_cut(t, prof.get(t)) if prof.get(t) else None, skip_fn=news_skip)
         kept, dup = [], []
         for x in quality["list"]:                                                      # fixes-2812-v (т. 3): „FDA Approves Zenddmya, Entyvio“ — събитията на Gilead и Takeda
             e = same_ev(x.get("headline") or "")
