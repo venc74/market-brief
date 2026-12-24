@@ -96,6 +96,10 @@ Claude API, рендерира dashboard (GitHub Pages) + имейл.
 - Тайната — на стъпката, не на задачата (23.12): `FRED_API_KEY` беше само в „Recompute“, а карето в 15:05 („Pre-open update“) падаше на fredgraph.csv → „FRED …: не се изтегли“ за
   петте числа. `test_workflow_secrets.py` — всяка стъпка с Python получава тайните, които затварянето по импортите ѝ чете; нарочните изключения — с причината. Грешка ≠ закъснение:
   „не се изтегли“ (източникът не отговори) и „още не е налично“ (отговори, числото още го няма) — различни редове (`econ_actuals.missing_kind`).
+- Датата на данните — по официалния график, не по календара (dates-2912, 24.12): молбите за седмицата до 19.12 излязоха в сряда 23.12 (федералните служби — затворени
+  на 24.12), ForexFactory ги държеше за 24.12, а FRED (календарът, „Updated“, ALFRED) също казва 24.12 — затова FRED потвърждава само, че периодът е излязъл, не датата.
+  Официалните графици — BEA (JSON), Census (HTML), Fed (calendar.json: затворените служби, G.17); BLS и DOL отказват на скрипт (403) — BLS е списък в config.py, молбите —
+  правило (четвъртък; при затворени служби — сряда, „по правило“; и сряда затворена — „непотвърдено“). Излязлото преди днес — „излезе на ДД.ММ, не днес“, без имейл.
 
 ## Операции
 
@@ -111,6 +115,10 @@ Claude API, рендерира dashboard (GitHub Pages) + имейл.
   в обикновен ден денят вече е записан от брифа — за секунди; непълен (бриф в нощното обновяване на Yahoo — 24.12: 23.12 с adj 743 от 943) — допълва.
 - Тайната `BLS_API_KEY` (07.12; BLS Public Data API v2): подадена на `daily_brief.yml` (сутрешната проверка на ключа) и на `options_record.yml` (числата в 15:05); без нея — v1 без ключ.
   На одитната страница (на главната — само невалиден, липсващ или до 30 дни преди края) — само редът „BLS ключ: валиден / невалиден / липсва“ (или „не се провери (причина)“) в „Календар на седмицата“; ключът — никъде (`test_bls_key.py`).
+- Графикът на BLS (dates-2912, 24.12): `BLS_RELEASE_DATES` в config.py — САМО дати, преписани от bls.gov/schedule/news_release/ (empsit, cpi, ppi, jolts), с източника и датата
+  на преписване (`BLS_RELEASE_DATES_SOURCE`); непубликуваното не се предполага. Под `BLS_RELEASE_DATES_WARN_DAYS` (30) до края на списъка — „⚠ Графикът на BLS в config.py стига
+  до …“ в одита (Календар на седмицата): допиши следващите дати от официалния график (сайтът отказва на скрипт — от браузъра) и смени датата в източника. Липсваща дата — „не е сверена“.
+  Затворени федерални служби, обявени извън календара на Fed — `FEDERAL_OFFICE_CLOSURES` (с източника).
 - Профилите на биотеха и капитализациите на роботиката (24.12): в Actions Yahoo quoteSummary връща 401 → `tools/seed_profiles.py` локално, после commit на двата файла в data/
   (когато съставът на фондовете се смени и новите имена са без профил). Пускане: `.venv/bin/python tools/seed_profiles.py`; после `git diff --stat data` — само двата файла.
 - Тайната `FRED_API_KEY` (термометърът; от 22.12 — разрешено от Венци — и числата в карето в 15:05, официалният API на FRED; подадена на двете задачи — в `options_record.yml` и на двете стъпки, „Recompute“ и „Pre-open update“, от 23.12): ключът — никъде (лог, страница, имейл);
@@ -152,6 +160,8 @@ src/econ_actuals.py    — (04.12, Б8) данните в карето в 15:05 
                          от 23.12 (решение на Венци) ECON_FRED_CHECK_PREV е празно — HSN1F / DGORDER / ADXTNO съвпаднаха с Census; ревизираното предишно — „предишно 632, ревизирано от 701“ (revised_from, в точността на календара)
                          от 23.12 — missing_kind: „error“ (не се изтегли) / „late“ (още не е налично) / „gap“ (BLS няма месеца) — отделни редове на главната и в имейла;
                          без число — заглавието за събитието под „Данни днес“ (main_page.miss_headlines; видът — preopen.econ_kind: от 23.12 и PCE, БВП, поръчки, жилища)
+                         от 24.12 (dates-2912) — по официалната дата (split_official): излязлото преди днес → econ_today["earlier"] („излезе на 23.12, не днес · …“ в одита) — не е
+                         „Данни днес“ и не е повод за имейл; по графика по-късно → "later"; бележката под карето — истинските източници от редовете (sources_note, cons_source)
 src/inorganic.py       — (04.12, А2) ръст от придобиване: 8-K т. 2.01 в последните 4 отчетени тримесечия → „Тренд без ръст“ с бележката (кеш data/inorganic_cache.json по подаване)
 src/translate.py       — (20.11) преводът на заглавията: AI само превежда; кодът проверява числата, мащаба, тикърите и имената, иначе — оригиналът с „преводът е пропуснат — несъответствие“
                          от 10.12 (А6) — квалификаторите (temporarily, partially, reportedly / sources say, may / could, plans to, considers, talks, denies) трябва да останат (qualifier_problems)
@@ -239,11 +249,18 @@ src/ai_brief.py        — Claude API на batch-ове: macro brief, ticker nar
 src/econ_calendar.py   — календарът на седмицата (16.11; Nasdaq: отчетите > 2% в S&P 500, от 18.11 и с капитализация ≥ $100 млрд, и нашите, Fed, данните с консенсуса; дните са с отместване +1) и очакванията към заглавията в 15:05
                          от 17.12 — пренесеният отчет носи днешния етикет („беше карта CANSLIM до ДД.ММ“, Д6); отчет без прогноза и без час (дата-запълнител на Nasdaq) се
                          сверява с Yahoo — друга дата → „Не е в календара: …“ (verify_placeholders, BHP); консенсусът / предишното — с м/м или г/г (Б8)
+                         от 24.12 (dates-2912) — пазачът на датите (dates_ok) — по правилото за молбите (release_dates.claims_date), не „четвъртък винаги“ (Thanksgiving → сряда)
 src/earnings_fallback.py — (22.12, А2) отчетите от Yahoo quoteSummary, когато Nasdaq не отговаря (дата, час, EPS, капитализация, „прогнозна дата (Yahoo)“): позициите на SPY ≥ 0.1%,
                          известните големи, нашите, EARNINGS_FALLBACK_EXTRA; кеш data/earnings_cache.json; Nasdaq — спира след NASDAQ_MAX_TIMEOUTS поредни таймаута в пускането (А5)
                          от 23.12 (Б) — истинската причина на провала (HTTP код / грешката в отговора): „нито един тикър не се изтегли (HTTP 401 — 216 от 216)“
 src/econ_yesterday.py  — (17.12, Б9) ред „Данни вчера“ в макрото: числата от карето в 15:05 на предишната сесия и решението на Fed (FRED DFEDTARL / DFEDTARU)
                          от 28.12 (Г2) — закъснението на FRED е първата причина: „без число: GDP (FRED още не е обновил серията за GDP (последно 25.11); Nasdaq: …)“
+                         от 24.12 (dates-2912) — по официалната дата: очакваните — и преместените в деня от другите дни на календара (молбите 24.12 → 23.12); излязлото в друг ден не се брои
+src/release_dates.py   — (24.12, dates-2912) официалната дата на публикуване: BEA (release_dates.json), Census (calendar-listview), Fed (calendar.json — затворените федерални служби,
+                         празниците, G.17), графикът на BLS (config.py), молбите — по правило (claims_date: четвъртък, затворени служби → сряда, „непотвърдено“ при затворена сряда);
+                         fetch_official (всеки източник в свой try, грешката — „не се изтегли: X“), official (same / moved / unchecked с причината), apply_week — преместеното излиза
+                         от деня на календара (в бъдещ ден от седмицата — там, с moved_from; в миналото — released_early), audit_lines — „Официална дата: …“, „Не са сверени: …“,
+                         предупреждението за края на списъка на BLS (bls_warning); FRED не е източник за датата (24.12 — и той казва 24.12)
 src/offering_watch.py  — емисии на акции от EDGAR (16.11; 424B1/3/4/5/7 с обложка за акции → „⚠ емисия на акции“, S-1/S-3 → „регистрация“) за картите, книгите и наблюдаваните
 src/sec_names.py       — картата на SEC „име → тикър“ (17.11, от dataroma.py) — за етикета „купувач в сделка“
 src/insider_buying.py  — Form 4 покупки → INS✓ за нашите тикъри
@@ -442,6 +459,9 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
   `BIOTECH_EARLY_MOVE_PCT = 20`, `BIOTECH_EARLY_PUBLISHERS = 3`, `BIOTECH_NAME_MIN / DAYS / PUBLISHERS / MIN_DAYS / KEEP_DAYS = 4 / 14 / 3 / 2 / 45`,
   `BIOTECH_MOVE_DAY_MIN_NAMES / PCT / SHARE = 5 / 5 / 0.30` (11 пъти за 249 сесии; правилото на роботиката с 20% — 34); 28.12-б: `BIOTECH_MAIN_ROWS = 8`,
   `BIOTECH_MAIN_OFFERINGS = 2`, `ENABLE_BIOTECH_CRL`, `BIOTECH_CRL_URL` (openFDA transparency/crl), `BIOTECH_CRL_DAYS = 30`, `BIOTECH_BIG_FDA_SKIP` (Haleon, Kenvue)
+- dates-2912 (24.12): `ENABLE_RELEASE_DATES = 1` (0 — датите по календара, както до 24.12), `RELEASE_DATES_UA`, `RELEASE_DATES_TIMEOUT_SEC = 15`, `RELEASE_DATES_BEA_URL`,
+  `RELEASE_DATES_CENSUS_URLS`, `RELEASE_DATES_FED_URL`, `RELEASE_DATES_MATCH_DAYS = 3` (с 10 — Building Permits от Nasdaq 25.11 срещу Census 18.11 би се преместил погрешно),
+  `RELEASE_DATES_KEEP_BACK_DAYS / AHEAD_DAYS = 14 / 45`, `FEDERAL_OFFICE_CLOSURES`, `BLS_RELEASE_DATES` (да се допълва), `BLS_RELEASE_DATES_SOURCE`, `BLS_RELEASE_DATES_WARN_DAYS = 30`
 - fixes-2812-v (24.12): `BIOTECH_MAIN_WIDE_PUBLISHERS = 5` (на главната на биотеха — широко отразено първо; с хода ≥ `NEWS_QUALITY_MOVE_PCT`)
 - След fixes-2812-v (24.12): `BIOTECH_DX_OTC_SKIP = 1`, `BIOTECH_REG_VERB_RE`, `BIOTECH_DX_RE`, `BIOTECH_OTC_RE` (т. 2 — тест / диагностика, без рецепта — вън от темата); `NEWS_QUALITY_SMALL_USD = 20e6` (т. 3 — финансиране / сделка под прага — в одита)
 - fixes-2812 (24.12): `BAR_UNIVERSE_FILL = 1`, `RECOMPUTE_UNIVERSE_STALE_SHARE = 0.05` (т. 1–2 — застоял универс от записа, преизчисляване само с recompute_base);
