@@ -13,6 +13,7 @@ import config
 from src import econ_actuals as ea, econ_yesterday as ey, main_page as mp
 
 FX = json.loads((ROOT / "tests" / "fixtures" / "econ_fred_2026-12-23_1630.json").read_text(encoding="utf-8"))
+config.ECON_FRED_UNREVISED = 0                                                    # fixes-2812 (т. 8): тук — правилото за БВП до 24.12; новото — test_econ_gdp_2812.py
 D23 = dt.date(2026, 12, 23)
 
 

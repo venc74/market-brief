@@ -511,6 +511,21 @@ def fred_value(event: str, fred: dict | None, day: dt.date, previous=None) -> di
     return out
 
 
+def _unrevised(sid: str, upd: str | None, last_v: float, fred: dict | None, day: dt.date, previous) -> str | None:
+    """
+    fixes-2812 (т. 8, 24.12.2026): тримесечна серия, необновена в деня → непроменена оценка, ако (1) серия от СЪЩОТО издание на BEA (config.ECON_FRED_SAME_RELEASE) е обновена
+    днес — FRED е обработил изданието, (2) стойността съвпада с „предишно“ от календара (до 0.05 п.п.). Тогава FRED не е сменил датата, защото числата са същите: на 23.12
+    третата оценка на БВП за Q3 2026 беше 4.3% — колкото втората (25.11; bea.gov), а GDPCTPI (ревизиран) — с дата 23.12. → бележката или None. Чиста функция.
+    """
+    if not config.ECON_FRED_UNREVISED or not upd:
+        return None
+    sib = next((s for s in (config.ECON_FRED_SAME_RELEASE or {}).get(sid, ()) if (fred or {}).get(s + "@updated") == day.isoformat()), None)
+    pv = _num(previous)
+    if not sib or pv is None or abs(pv - last_v) > 0.05:
+        return None
+    return f"без промяна от предишната оценка — FRED не е сменил датата на серията ({upd[8:10]}.{upd[5:7]}), а {sib} от същото издание е обновен днес"
+
+
 def _fred_value(event: str, fred: dict | None, day: dt.date, previous=None) -> dict:
     """
     FRED → {"actual", "num", "period", "source"} или {"stale": причина}. Наблюдението трябва да е за очаквания период (иначе FRED още не е обновил).
@@ -532,12 +547,18 @@ def _fred_value(event: str, fred: dict | None, day: dt.date, previous=None) -> d
     bad = prev_check(event, kind, rows, previous)                                   # 22.12.2026 (А4): непроверените серии — само при съвпадение с „предишно“
     if bad:
         return {"stale": f"FRED {sid}: {bad}", "late": True}
+    unrevised = None
     if per == "prev_quarter":                                                      # второ / трето издание — същото тримесечие: само ако серията е обновена в деня
         upd = (fred or {}).get(sid + "@updated")
         if upd != day.isoformat():
-            return {"stale": f"FRED {sid}: " + (f"последно обновена на {upd[8:10]}.{upd[5:7]}" if upd else "не се потвърди, че е обновена днес")
-                             + f" — {lab(last_d)} още е предишното издание", "late": True}
+            unrevised = _unrevised(sid, upd, last_v, fred, day, previous)
+            if not unrevised:
+                return {"stale": f"FRED {sid}: " + (f"последно обновена на {upd[8:10]}.{upd[5:7]}" if upd else "не се потвърди, че е обновена днес")
+                                 + f" — {lab(last_d)} още е предишното издание", "late": True}
     plabel = lab(exp)
+    if unrevised:                                                                  # fixes-2812 (т. 8): третата оценка на БВП = втората (4.3% на 23.12)
+        return {"actual": f"{last_v:.1f}%", "num": last_v, "period": plabel, "source": f"FRED {sid} (к/к, годишен темп; {unrevised})"} if kind == "pct" else \
+               {"stale": f"FRED {sid}: последно обновена на {upd[8:10]}.{upd[5:7]} — {lab(last_d)} още е предишното издание", "late": True}
     if kind == "k":
         return {"actual": f"{last_v / 1000:.0f}K", "num": last_v / 1000, "period": plabel, "source": f"FRED {sid}"}
     if kind == "m_saar":

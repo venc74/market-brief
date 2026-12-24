@@ -483,6 +483,10 @@ ECON_FRED_SERIES = {"Initial Jobless Claims": ("ICSA", "week", "k"), "Housing St
                     "GDP": ("A191RL1Q225SBEA", "prev_quarter", "pct"), "GDP Price Index": ("GDPCTPI", "prev_quarter", "saar_q"),
                     "Core PCE Price Index": ("PCEPILFE", "prev_month", "mom"), "Durable Goods Orders": ("DGORDER", "prev_month", "mom"),
                     "Core Durable Goods Orders": ("ADXTNO", "prev_month", "mom"), "New Home Sales": ("HSN1F", "prev_month", "k_saar")}
+# fixes-2812 (т. 8, 24.12.2026): тримесечна серия без обновяване в деня — непроменена оценка, когато серия от същото издание на BEA е обновена днес и стойността = „предишно“
+# (23.12: БВП Q3 2026 — третата оценка 4.3% = втората от 25.11; FRED остави A191RL1Q225SBEA с дата 25.11, а GDPCTPI — 23.12); 0 — както до 24.12 („още не е налично“)
+ECON_FRED_UNREVISED = int(os.getenv("ECON_FRED_UNREVISED", 1))
+ECON_FRED_SAME_RELEASE = {"A191RL1Q225SBEA": ("GDPCTPI",), "GDPCTPI": ("A191RL1Q225SBEA",)}
 # 22.12.2026 (А4, указанието при „Push сега“): непроверените серии — числото само ако предишният месец по FRED съвпада с „предишно“ от календара (иначе „числото още
 # не е налично“); допускът е за ревизията на предишния месец.
 # 23.12.2026 (пакет 23.12-б, т. 1 — решение на Венци): HSN1F, DGORDER и ADXTNO съвпаднаха с Census (562K; −1.6% / −0.2% м/м) → проверката за тях е махната (празно = без

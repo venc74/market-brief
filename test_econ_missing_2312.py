@@ -25,7 +25,11 @@ assert w == ["Core PCE Price Index, GDP, GDP Price Index, Core Durable Goods Ord
 # 2. Същите редове с реалните числа от FRED (свалени в 15:2x): четири числа; БВП — последно обновена на 25.11 → закъснение („още не е налично“), не грешка
 fred = {sid: [(d, float(v)) for d, v in rows] for sid, rows in FX["fred"].items()}
 fred.update({f"{sid}@updated": d for sid, d in FX["fred_updated"].items() if sid in ("GDPCTPI", "A191RL1Q225SBEA")})
+import config                                                                     # fixes-2812 (т. 8): тук — правилото, както до 24.12; новото — test_econ_gdp_2812.py
+_unrev = config.ECON_FRED_UNREVISED
+config.ECON_FRED_UNREVISED = 0
 res = ea.build(DAY, "09:05", FX["week_econ"], bls={}, rows_source="ForexFactory", fred=fred)
+config.ECON_FRED_UNREVISED = _unrev
 got = {x["event"]: x for x in res["released"]}
 assert got["Core PCE Price Index"]["actual"] == "+0.2% м/м" and got["GDP Price Index"]["actual"] == "2.1%", got
 assert got["Durable Goods Orders"]["actual"] == "−1.6% м/м" and got["Core Durable Goods Orders"]["actual"] == "−0.2% м/м", got
