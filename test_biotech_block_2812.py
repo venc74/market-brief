@@ -98,6 +98,9 @@ for page in (main, audit):
         assert "Съставът на кошницата" not in blk and "Вън от темата по правилото" not in blk and "какво измерва" not in blk and "robotics-basket" not in page
         assert (f"още {c['main_more']} — в одита" in blk) == bool(c["main_more"])
     assert c["events"][0]["headline"].replace("’", "&#39;")[:25] in blk or c["events"][0]["headline"][:25] in blk
+    if "Тема: Роботика" in page:                                                  # fixes-2812 (т. 6): „Кошница: N дружества …“ на роботиката — само в одита
+        rblk = page[i_rob:i_bio]
+        assert ("robotics-basket-line" in rblk and "Кошница: " in rblk) if page is audit else ("Кошница: " not in rblk and "robotics-basket-line" not in rblk), rblk[-600:]
 with contextlib.redirect_stdout(io.StringIO()):
     em = render.render_email(br)
 assert "Роботика" in em and "Биотехнологии" not in em and out["events"][0]["headline"][:30] not in em, "В7: без имейл засега"
