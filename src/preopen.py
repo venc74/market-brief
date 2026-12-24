@@ -1538,7 +1538,9 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
                 from src import econ_actuals
                 res["econ_today"] = econ_actuals.collect(now.date(), now.strftime("%H:%M"), today_day.get("econ"), calendar_fn, bls_fn,
                                                          morning_fed=today_day.get("fed"),           # 10.12.2026 (пакет 10.12, А4): и събитията на Fed
-                                                         fred_fn=(econ_actuals.fetch_fred if (bls_fn is not None and config.ENABLE_ECON_FRED) else None))   # 17.12.2026 (Б8)
+                                                         fred_fn=(econ_actuals.fetch_fred if (bls_fn is not None and config.ENABLE_ECON_FRED) else None),   # 17.12.2026 (Б8)
+                                                         official=(brief.get("week_calendar") or {}).get("official"),        # 24.12.2026 (dates-2912, т. 3): излязлото
+                                                         early_rows=(brief.get("week_calendar") or {}).get("released_early"))   # преди днес — „излезе на ДД.ММ“, без имейл
             except Exception as e:
                 res["econ_today"] = {"released": [], "upcoming": [], "bls_error": f"{type(e).__name__}"}
                 print(f"[preopen] числата на данните: {type(e).__name__}: {e}")

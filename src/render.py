@@ -290,6 +290,8 @@ env.globals["money_local"] = _watch_monitor.money_local
 env.globals["watch_session_label"] = _watch_monitor.session_label
 from src import econ_actuals as _econ_actuals                            # 04.12.2026 (Б8): числата на данните в карето в 15:05
 env.globals["econ_today_line"] = _econ_actuals.line
+env.globals["econ_earlier_line"] = _econ_actuals.earlier_line           # 24.12.2026 (dates-2912, т. 3): излязлото преди днес
+env.globals["econ_later_line"] = _econ_actuals.later_line
 env.globals["econ_upcoming_line"] = _econ_actuals.upcoming_line
 env.globals["econ_fed_past_line"] = _econ_actuals.fed_past_line                     # 10.12.2026 (пакет 10.12, А4)
 env.globals["qm_position"] = lambda c: qm_position(c)                 # 04.12.2026 (Б6): QM карта в позиция

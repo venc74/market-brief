@@ -602,12 +602,15 @@
   {% if preopen_econ_missing %}<div class="cs-sub">Икономически данни днес</div><div class="small" style="color:var(--yellow);margin:0 0 6px">⚠ {{ preopen_econ_missing }}</div>{% endif %}{# 22.12.2026 (Е3): отделно от „Нищо за отбелязване“ (гаповете / нивата) #}
   {% if preopen.late %}<div class="small" style="color:var(--red)">Обновяване преди отварянето днес няма: {{ (preopen.notes or [])|join("; ") }}. Празното каре НЕ значи „нищо за отбелязване“.</div>
   {% elif not preopen.ok %}<div class="small" style="color:var(--red)">Премаркетът не се изтегли днес{% if preopen.notes %} ({{ preopen.notes|join("; ") }}){% endif %}{% if preopen.coverage and preopen.coverage.reason %} ({{ preopen.coverage.reason }}){% endif %} — празното НЕ значи, че няма гапове.</div>
-  {% elif not (preopen.gaps or preopen.levels or preopen.watch or preopen.get("held") or preopen.ep_morning or preopen.ep_morning_error or preopen.econ or preopen.econ_error or preopen.econ_expected or (preopen.econ_today and (preopen.econ_today.released or preopen.econ_today.upcoming or preopen.econ_today.fed_past))) %}<div class="small">Нищо за отбелязване{% if preopen.coverage and preopen.coverage.partial %} в проверената част{% endif %}: няма гап ≥ +{{ '%g'|format(preopen_gap) }}% в универса, нито ниво, пресечено в премаркета, нито наблюдаван с гап ≥ ±{{ '%g'|format(preopen_watch_gap) }}%.</div>
+  {% elif not (preopen.gaps or preopen.levels or preopen.watch or preopen.get("held") or preopen.ep_morning or preopen.ep_morning_error or preopen.econ or preopen.econ_error or preopen.econ_expected or (preopen.econ_today and (preopen.econ_today.released or preopen.econ_today.upcoming or preopen.econ_today.fed_past or preopen.econ_today.earlier or preopen.econ_today.later))) %}<div class="small">Нищо за отбелязване{% if preopen.coverage and preopen.coverage.partial %} в проверената част{% endif %}: няма гап ≥ +{{ '%g'|format(preopen_gap) }}% в универса, нито ниво, пресечено в премаркета, нито наблюдаван с гап ≥ ±{{ '%g'|format(preopen_watch_gap) }}%.</div>
   {% else %}
   {# 04.12.2026 (пакет 30.11–04.12, Б8): числата на излезлите (BLS; молбите — фактът от Nasdaq) и кои предстоят — 04.12: NFP −6K при консенсус 92K, а карето каза „заглавия няма“ #}
   {% set et = preopen.econ_today %}
-  {% if et and (et.released or et.upcoming or et.fed_past) %}<div class="cs-sub">Икономически данни днес · часът — Ню Йорк</div>
+  {% if et and (et.released or et.upcoming or et.fed_past or et.earlier or et.later) %}<div class="cs-sub">Икономически данни днес · часът — Ню Йорк</div>
   {% if et.released %}<ul style="margin:4px 0 6px;padding-left:18px">{% for x in et.released %}<li>{{ econ_today_line(x) }}</li>{% endfor %}</ul>{% endif %}
+  {# 24.12.2026 (dates-2912, т. 3): излязлото преди днес по официалния график — не е „Данни днес“, не е повод за имейл (молбите за 19.12 — на 23.12) #}
+  {% if et.earlier %}<ul style="margin:4px 0 6px;padding-left:18px;color:var(--muted)">{% for x in et.earlier %}<li>{{ econ_earlier_line(x) }}</li>{% endfor %}</ul>{% endif %}
+  {% if et.later %}<div class="small" style="margin:0 0 4px;color:var(--muted)">{{ econ_later_line(et.later) }}</div>{% endif %}
   {% if et.upcoming %}<div class="small" style="margin:0 0 4px">{{ econ_upcoming_line(et.upcoming) }}</div>{% endif %}
   {# 10.12.2026 (пакет 10.12, А4): Fed — решение, пресконференция, протоколи, речи; минало — сиво, думите не се четат #}
   {% if et.fed_past %}<div class="small" style="margin:0 0 4px;color:var(--muted)">{{ econ_fed_past_line(et.fed_past) }}</div>{% endif %}

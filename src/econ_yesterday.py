@@ -36,10 +36,35 @@ def fed_decision(day: str, fred_l: list | None, fred_u: list | None) -> dict | N
     return {"text": f"Fed ({_dm(day)}): лихвата {what} · FRED DFEDTARL / DFEDTARU", "before": list(b), "after": list(a), "change_bp": ch}
 
 
-def from_preopen(doc: dict | None) -> list[dict]:
-    """Излезлите с число от карето в 15:05 → [{event, actual, consensus, source}]."""
+def on_day(event: str, day: str, official: dict | None = None) -> bool:
+    """
+    24.12.2026 (dates-2912, т. 3): излязло ли е събитието в деня по официалния график (release_dates.official — сверено или без график → да; преместено → само ако е
+    в същия ден). Реално: карето от 24.12 записа молбите като излезли на 24.12, а те излязоха на 23.12 — „Данни от последната сесия (24.12)“ на 28.12 не бива да ги брои.
+    """
+    if not config.ENABLE_RELEASE_DATES:
+        return True
+    try:
+        from src import release_dates
+        o = release_dates.official(str(event or ""), day, official)
+        return o["status"] != "moved" or o["date"] == day
+    except Exception:
+        return True
+
+
+def _calendar(day: str) -> dict:
+    """Календарът на седмицата в сутрешния бриф на деня (data/<ден>.json); без него → {}."""
+    try:
+        return json.loads((config.DATA_DIR / f"{day}.json").read_text(encoding="utf-8")).get("week_calendar") or {}
+    except Exception:
+        return {}
+
+
+def from_preopen(doc: dict | None, day: str | None = None, official: dict | None = None) -> list[dict]:
+    """Излезлите с число от карето в 15:05 → [{event, actual, consensus, source}]. 24.12.2026 (dates-2912): с day — само излезлите в деня по официалния график."""
     out = []
     for x in ((doc or {}).get("econ_today") or {}).get("released") or []:
+        if day and not on_day(x.get("event"), day, official):
+            continue
         if x.get("actual"):
             out.append({k: x.get(k) for k in ("event", "actual", "consensus", "source", "period", "time_ny") + tuple(k for k in ("unit", "mom") if x.get(k))
                         + (("previous", "previous_from") if x.get("previous_from") else ())})        # 23.12.2026 (пакет 23.12-б, т. 1): ревизираното предишно
@@ -97,17 +122,18 @@ def _why_missing(misses: list[dict], errors: list[str] | None) -> str:
 
 
 def build(day: str, preopen_doc: dict | None, calendar_rows: list[dict] | None = None, fred_l=None, fred_u=None, today: str | None = None,
-          extra: list[dict] | None = None, missing: list[dict] | None = None, errors: list[str] | None = None, no_key: bool = False) -> dict:
+          extra: list[dict] | None = None, missing: list[dict] | None = None, errors: list[str] | None = None, no_key: bool = False,
+          official: dict | None = None) -> dict:
     """
     → {"date", "rows", "fed", "text", "missing", "errors"}. 19.12.2026 (пакет 19.12, А2): редът излиза ВИНАГИ — на 18.12 го нямаше (Nasdaq: ReadTimeout, грешката само в лога;
     карето от 17.12 — без числа). extra — числата от резервите (Nasdaq / BLS / FRED през econ_actuals.collect); missing — очакваните събития без число; errors — „Nasdaq: ReadTimeout“;
     no_key — сутрешният календар за деня се е изтеглил и няма ключови събития.
     """
     from src import econ_actuals
-    rows = from_preopen(preopen_doc)
+    rows = from_preopen(preopen_doc, day, official)                                # 24.12.2026 (dates-2912): само излезлите в деня
     have = {r["event"] for r in rows}
     rows += [r for r in extra or [] if r["event"] not in have]
-    rows += from_calendar(calendar_rows, {r["event"] for r in rows})
+    rows += from_calendar([r for r in calendar_rows or [] if on_day(r.get("event"), day, official)], {r["event"] for r in rows})
     fed = fed_decision(day, fred_l, fred_u)
     got = {r["event"] for r in rows}
     miss = [m for m in missing or [] if m["event"] not in got]
@@ -148,14 +174,36 @@ def load_preopen(day: str) -> dict | None:
 
 
 def expected_rows(day: str, preopen_doc: dict | None = None) -> list[dict]:
-    """19.12.2026 (А2): ключовите събития за деня по календара на СУТРЕШНИЯ му бриф (data/<ден>.json); без него — от карето в 15:05. Липсващи / нечетими → []."""
+    """
+    19.12.2026 (А2): ключовите събития за деня по календара на СУТРЕШНИЯ му бриф (data/<ден>.json); без него — от карето в 15:05. Липсващи / нечетими → [].
+    24.12.2026 (dates-2912, т. 3): по официалната дата — и събитията от другите дни на същия календар, които по графика излизат в деня (молбите от 24.12 → 23.12 в брифа
+    от 23.12, записан преди сверката); преместените от деня — не.
+    """
+    wc = _calendar(day)
+    off = wc.get("official")
+    rows = []
     try:
-        wc = json.loads((config.DATA_DIR / f"{day}.json").read_text(encoding="utf-8")).get("week_calendar") or {}
-        rows = next((d.get("econ") or [] for d in wc.get("days") or [] if d.get("date") == day), [])
+        for d in wc.get("days") or []:
+            for r in d.get("econ") or []:
+                if (d.get("date") == day and on_day(r.get("event"), day, off)) or (d.get("date") != day and _moved_to(r.get("event"), d.get("date"), day, off)):
+                    rows.append(r)
     except Exception:
         rows = []
     et = (preopen_doc or {}).get("econ_today") or {}
-    return [dict(r) for r in rows] or [dict(r) for r in (et.get("released") or []) + [u for u in et.get("upcoming") or [] if u.get("event") and not u.get("fed")]]
+    return [dict(r) for r in rows] or [dict(r) for r in (et.get("released") or []) + [u for u in et.get("upcoming") or [] if u.get("event") and not u.get("fed")]
+                                       if on_day(r.get("event"), day, off)]
+
+
+def _moved_to(event, cal_day, day: str, official: dict | None) -> bool:
+    """Събитието от календара на cal_day излиза по официалния график в day."""
+    if not config.ENABLE_RELEASE_DATES or not cal_day:
+        return False
+    try:
+        from src import release_dates
+        o = release_dates.official(str(event or ""), cal_day, official)
+        return o["status"] == "moved" and o["date"] == day
+    except Exception:
+        return False
 
 
 def no_key_events(day: str) -> bool:
@@ -182,6 +230,7 @@ def collect(today: str, calendar_fn=None, fred_fn=None, bls_fn=None, rows: list[
     day = sessions.prev_session(dt.date.fromisoformat(today)).isoformat()
     d0 = dt.date.fromisoformat(day)
     pre = load_preopen(day)
+    off = _calendar(day).get("official")                                             # 24.12.2026 (dates-2912): официалните графици от брифа на деня
     cal, fl, fu, errors = None, None, None, []
     for k in range(2 if calendar_fn is not None else 0):
         try:
@@ -192,12 +241,12 @@ def collect(today: str, calendar_fn=None, fred_fn=None, bls_fn=None, rows: list[
             from src import econ_calendar as _ecn
             errors = [f"Nasdaq: {_ecn.err_name(e)}"]                              # 22.12.2026 (А5): и „не е питан (2 таймаута по-рано)“
             print(f"[econ] календарът за {day} (опит {k + 1}): {type(e).__name__}: {e}")
-    have = {r["event"] for r in from_preopen(pre)}
+    have = {r["event"] for r in from_preopen(pre, day, off)}
     want = [r for r in (expected_rows(day, pre) if rows is None else rows) if r.get("event") not in have and econ_calendar.key_kind(str(r.get("event") or ""))]
     extra, missing = [], []
     if want:
         try:
-            res = econ_actuals.collect(d0, "23:59", want, (lambda _: cal) if cal is not None else None, bls_fn, fred_fn=fred_fn)
+            res = econ_actuals.collect(d0, "23:59", want, (lambda _: cal) if cal is not None else None, bls_fn, fred_fn=fred_fn, official=off)
             extra = [{k: x.get(k) for k in ("event", "actual", "consensus", "source", "period", "time_ny") + tuple(k for k in ("unit", "mom") if x.get(k))
                       + (("previous", "previous_from") if x.get("previous_from") else ())} for x in res.get("released") or [] if x.get("actual")]
             missing = [{"event": x["event"], "note": x.get("note")} for x in res.get("released") or [] if not x.get("actual")]
@@ -213,4 +262,4 @@ def collect(today: str, calendar_fn=None, fred_fn=None, bls_fn=None, rows: list[
             fl, fu = f.get("DFEDTARL"), f.get("DFEDTARU")
         except Exception as e:
             print(f"[econ] FRED целевият диапазон: {type(e).__name__}: {e}")
-    return build(day, pre, cal, fl, fu, today=today, extra=extra, missing=missing, errors=errors, no_key=no_key_events(day))
+    return build(day, pre, cal, fl, fu, today=today, extra=extra, missing=missing, errors=errors, no_key=no_key_events(day), official=off)

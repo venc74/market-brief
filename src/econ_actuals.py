@@ -748,10 +748,58 @@ def fed_past_line(items: list[dict] | None) -> str | None:
     return "Fed днес, вече минало: " + "; ".join(f"{x['time_ny']} Ню Йорк — {x['event']}" for x in items) + " (думите не се четат — виж заглавията)"
 
 
-def collect(day: dt.date, now_hm: str, morning_rows: list[dict] | None, calendar_fn=None, bls_fn=None, morning_fed: list[dict] | None = None, fred_fn=None) -> dict:
+def split_official(rows: list[dict] | None, day: dt.date, official: dict | None = None, early_rows: list[dict] | None = None) -> tuple[list, dict, list]:
+    """
+    24.12.2026 (dates-2912, т. 3): редовете за деня по официалната дата (release_dates.official) → (днешните, {ISO дата: [излезлите преди днес]}, [по графика — по-късно]).
+    early_rows — сутрешният календар вече ги е махнал от деня (week_calendar["released_early"], cal_date == днес). Реално: молбите за седмицата до 19.12 — в календара
+    (ForexFactory) за 24.12, излезли на 23.12 (DOL); карето в 15:05 на 24.12 ги показа като „Данни днес, 14:30“ и даде повод за имейл. Чиста функция.
+    """
+    from src import release_dates
+    today, early, later = [], {}, []
+    seen: dict = {}
+    for r in early_rows or []:
+        if r.get("cal_date") == day.isoformat() and r.get("date") and r["date"] < day.isoformat() and r.get("event"):
+            x = {**r, "date_note": r.get("note")}
+            early.setdefault(r["date"], []).append(x)
+            seen.setdefault(r["event"], x)
+    for r in rows or []:
+        ev = str(r.get("event") or "")
+        o = release_dates.official(ev, day, official) if config.ENABLE_RELEASE_DATES else {"status": "unchecked"}
+        if o["status"] == "moved" and o["date"] < day.isoformat():
+            if ev in seen:                                                           # сутрешният ред + свежият календар — един ред, фактът от свежия
+                for f in ("actual", "consensus", "previous"):
+                    if r.get(f) and not seen[ev].get(f):
+                        seen[ev][f] = r[f]
+            else:
+                early.setdefault(o["date"], []).append({**r, "date_note": o["note"]})
+        elif o["status"] == "moved":
+            later.append({"event": ev, "date": o["date"], "time_ny": r.get("time_ny"), "note": o["note"]})
+        else:
+            today.append(r)
+    return today, early, later
+
+
+def earlier_line(x: dict) -> str:
+    """„излезе на 23.12, не днес · Initial Jobless Claims (седмицата до 19.12): 181K · консенсус 190K · предишно 181K — под консенсуса · FRED ICSA · датата — по правило: …“."""
+    rd = str(x.get("released_on") or "")
+    body = line({**x, "time_ny": f"излезе на {rd[8:10]}.{rd[5:7]}, не днес"})
+    return body + (f" · датата — {x['date_note']}" if x.get("date_note") else "")
+
+
+def later_line(items: list[dict] | None) -> str | None:
+    """„По официалния график — не днес: Initial Jobless Claims (31.12; по правило: …)“; нищо → None."""
+    if not items:
+        return None
+    return "По официалния график — не днес: " + "; ".join(f"{x['event']} ({x['date'][8:10]}.{x['date'][5:7]}" + (f"; {x['note']}" if x.get("note") else "") + ")" for x in items)
+
+
+def collect(day: dt.date, now_hm: str, morning_rows: list[dict] | None, calendar_fn=None, bls_fn=None, morning_fed: list[dict] | None = None, fred_fn=None,
+            official: dict | None = None, early_rows: list[dict] | None = None) -> dict:
     """
     Карето в 15:05: календарът сега (calendar_fn — econ_calendar.fetch_econ; мрежа) + сутрешният → редовете; BLS (bls_fn — fetch_bls; мрежа) — само ако днес е излязло нещо от SPECS.
     Всеки провал — в "calendar_error" / "bls_error", не изключение.
+    24.12.2026 (dates-2912, т. 3): official — week_calendar["official"] на сутрешния бриф (release_dates); число, излязло преди днес по официалния график → out["earlier"]
+    („излезе на 23.12“, released_on), не в "released" — не е „Данни днес“ и не е повод за имейл (preopen.has_news); по графика по-късно → out["later"].
     """
     fresh, cal_err = None, None
     if calendar_fn is not None:
@@ -759,8 +807,9 @@ def collect(day: dt.date, now_hm: str, morning_rows: list[dict] | None, calendar
             fresh = calendar_fn(day)
         except Exception as e:
             cal_err = f"{type(e).__name__}"
-    rows = merge_rows(morning_rows, fresh)
-    due = [r for r in rows if r.get("event") in SPECS and str(r.get("time_ny") or "99") <= now_hm]
+    rows, early, later = split_official(merge_rows(morning_rows, fresh), day, official, early_rows)
+    early_all = [r for rs in early.values() for r in rs]
+    due = [r for r in rows if r.get("event") in SPECS and str(r.get("time_ny") or "99") <= now_hm] + [r for r in early_all if r.get("event") in SPECS]
     bls, err, key_state = None, None, None
     if due:
         if bls_fn is None:
@@ -774,8 +823,9 @@ def collect(day: dt.date, now_hm: str, morning_rows: list[dict] | None, calendar
                 err = redact(f"{type(e).__name__}: {e}")[:140]                     # 07.12.2026: без ключа
                 key_state = getattr(e, "key_state", None)
     fred = None                                                                      # 17.12.2026 (пакет 17.12, Б8): FRED за излезлите без факт и извън BLS
-    need = [config.ECON_FRED_SERIES[r["event"]][0] for r in rows if r.get("event") in (config.ECON_FRED_SERIES or {}) and r.get("event") not in SPECS
-            and (not r.get("actual") or (str(period_of(r["event"]) or "").startswith("млн.") and not r.get("mom"))) and str(r.get("time_ny") or "99") <= now_hm]   # 19.12.2026 (Б6)
+    need = [config.ECON_FRED_SERIES[r["event"]][0] for r in rows + early_all if r.get("event") in (config.ECON_FRED_SERIES or {}) and r.get("event") not in SPECS
+            and (not r.get("actual") or (str(period_of(r["event"]) or "").startswith("млн.") and not r.get("mom")))
+            and (str(r.get("time_ny") or "99") <= now_hm or r in early_all)]   # 19.12.2026 (Б6); 24.12.2026 (dates-2912): и излезлите преди днес
     if need and fred_fn is not None:
         try:
             fred = fred_fn(need, day)
@@ -783,6 +833,11 @@ def collect(day: dt.date, now_hm: str, morning_rows: list[dict] | None, calendar
             print(f"[econ] FRED: {type(e).__name__}: {e}")
             fred = {}
     out = build(day, now_hm, rows, bls, err, fred=fred)
+    out["earlier"], out["later"] = [], later                                         # 24.12.2026 (dates-2912, т. 3)
+    for iso, rs in sorted(early.items()):
+        for x in build(dt.date.fromisoformat(iso), "23:59", rs, bls, err, fred=fred)["released"]:
+            note = next((r.get("date_note") for r in rs if r.get("event") == x["event"]), None)
+            out["earlier"].append({**x, "released_on": iso, **({"date_note": note} if note else {})})
     out.update(calendar_error=cal_err, calendar_source="Nasdaq в " + now_hm if fresh is not None else "сутрешният бриф")
     fe = fed_events(day, now_hm, morning_fed, fresh)                                  # 10.12.2026 (пакет 10.12, А4): и Fed — решение, пресконференция, протоколи, речи
     out["upcoming"] = sorted(out["upcoming"] + fe["fed_upcoming"], key=lambda x: x.get("time_ny") or "99")   # без час — накрая
