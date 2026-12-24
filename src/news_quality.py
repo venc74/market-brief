@@ -187,6 +187,10 @@ _PRICE_TALK = re.compile(
 _PCT_MOVE = re.compile(r"\b(?:soar\w*|surg\w*|jump\w*|climb\w*|ris(?:e|es|ing)|rose|gain\w*|rocket\w*|skyrocket\w*|spik\w*|leap\w*|pop(?:s|ped)?|slid\w*|slip\w*|"
                        r"fall\w*|fell|drop\w*|tumbl\w*|plung\w*|plummet\w*|sink\w*|sank|shed\w*|los(?:e|es|ing)|lost|dip(?:s|ped)?|retreat\w*|rall(?:y|ies|ied)|crash\w*)"
                        r"\s+(?:over |nearly |almost |more than |about |by )?\d+(?:\.\d+)?\s?%", re.I)
+_PRICE_HIGH = re.compile(r"(?:hits?|reach(?:es)?|touch(?:es)?|at|to) (?:a |an )?(?:new |fresh )?(?:record|all-time|52-week|multi-year) (?:highs?|lows?)", re.I)
+# fixes-2812-v (т. 2): „(stock | shares) + движение“ без процент — коментар за цената, освен ако причината е събитие („Gilead shares rise as FDA approves …“ — не)
+_STOCK_MOVE = re.compile(r"\b(?:stock|shares?)\s+(?:soar\w*|surg\w*|jump\w*|climb\w*|ris(?:e|es|ing)|rose|gain\w*|rocket\w*|skyrocket\w*|spik\w*|leap\w*|pop(?:s|ped)?|"
+                         r"slid\w*|slip\w*|fall\w*|fell|drop\w*|tumbl\w*|plung\w*|plummet\w*|sink\w*|sank|crash\w*|rall(?:y|ies|ied))\b", re.I)
 _ANALYST = re.compile(r"\b(?:reiterat\w+|upgrad\w+|downgrad\w+|initiat\w+ coverage|price target|buy rating|sell rating|outperform rating|overweight|underweight|"
                       r"analysts?|brokerage|Citi|Morgan Stanley|Goldman|JPMorgan|BofA|Jefferies|Wedbush|Bernstein)\b", re.I)
 _STAKE = re.compile(
@@ -224,9 +228,11 @@ def price_talk(title: str | None) -> bool:
     """Коментар за цената на акцията: „Cools Off“, „Rebounds“, „Stock: …“, „hits record high“, „rally“; „Soars 24% on upbeat update“ / „Jumps 22% After Citi Reiterates Buy“ —
     движение с процент, чиято причина не е събитие (или е действие на анализатор). „Shares Rise 21.55% on Digit Deployment Deals“ — не (причината е събитие). Чиста функция."""
     t = title or ""
-    if _PRICE_TALK.search(t):
-        return True
-    m = _PCT_MOVE.search(t)
+    pt = _PRICE_TALK.search(t)
+    if pt:                                                                             # fixes-2812-v (т. 2): „Shares Hit Record High as Humanoid Robot Orders Top $300 Million“ —
+        cause = t[pt.end():]                                                           # нов връх с голямо събитие за причина (поръчките); „Cools Off After …“, „Rebounds as …“ — коментар
+        return not (_PRICE_HIGH.fullmatch(pt.group(0)) and re.match(r"\W*(?:as|after|on|following)\b", cause, re.I) and big_kind(cause) and not _ANALYST.search(cause))
+    m = _PCT_MOVE.search(t) or _STOCK_MOVE.search(t)                                   # fixes-2812-v (т. 2): и без процент — „Agility Stock Soars on a $9 Billion Case …“
     if not m:
         return False
     cause = t[m.end():]
@@ -488,6 +494,30 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
     for x in keep[cap:]:
         out.append({k: x.get(k) for k in ("headline", "source", "published", "link")} | {"why": f"над тавана от {cap} реда"})
     return {"list": keep[:cap], "rejected": out, "n": len(rows)}
+
+
+def pick_story(rows: list[dict], **kw) -> dict:
+    """
+    fixes-2812-v (т. 2): история в новините (≥ ROBOTICS_STORY_PUBLISHERS издателя за едно име) — през същото правило като списъка. Всяко заглавие на историята — поотделно
+    през judge (мнение, класация „Top 3 … Shares“, „Why is … surging today?“, коментар за цената, стара история — вън), с издателите на цялата история; първо голямата новина,
+    после събитие при назована компания, после останалите; голямата новина зад историята — вече показана („стара история“) → цялата история е стара („old“, без по-слабо
+    заглавие на нейно място). rows — [{title, source, published, link}]; kw — както за judge. → {"row": избраното (с why_in) | None, "why": защо нищо не мина, "old"}. Чиста функция.
+    """
+    order = sorted(range(len(rows or [])), key=lambda i: (0 if big_kind(rows[i].get("title")) else 1 if _EVENT.search(rows[i].get("title") or "") else 2,
+                                                          rows[i].get("published") or ""))
+    whys = []
+    for i in order:
+        c = rows[i]
+        also = [{"source": o.get("source"), "headline": "", "published": o.get("published")} for j, o in enumerate(rows) if j != i]
+        res = judge([{"headline": c.get("title"), "source": c.get("source"), "published": c.get("published"), "link": c.get("link"), "also": also}], **{**kw, "max_n": 1})
+        if res["list"]:
+            return {"row": res["list"][0], "why": None, "old": None}
+        old = next((x["why"] for x in res["rejected"] if x["why"].startswith("стара история — показана на")), None)
+        if old and big_kind(c.get("title")):                                           # главното събитие зад историята вече е показано → цялата история е стара
+            return {"row": None, "why": f"събитието зад нея („{c.get('title')}“) — {old}", "old": old}
+        whys += [x["why"] for x in res["rejected"]]
+    uniq = list(dict.fromkeys(re.sub(r" — показана на .*$| \(\d{4}\)$", "", w) for w in whys))
+    return {"row": None, "why": "; ".join(uniq[:3]) or "няма заглавия", "old": None}
 
 
 def remember(shown: list | None, rows: list[dict], today: str) -> list[dict]:

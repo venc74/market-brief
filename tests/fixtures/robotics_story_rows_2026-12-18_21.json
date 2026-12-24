@@ -1,0 +1,123 @@
+{
+ "_note": "РЕАЛНО: историите в новините на роботиката (≥ 5 издателя за едно име) за брифовете от 18.12 и 21.12 — заглавията, източниците и часовете от Google News и фийдовете, изтеглени наново на 24.12 ~09:05 CET (същият вход като реплея на fixes-2812-б); групирани от robotics.stories.",
+ "2026-12-18": [
+  {
+   "key": "Agility",
+   "headline": "Why is Agility Robotics stock surging today?",
+   "n_publishers": 6,
+   "rows": [
+    {
+     "title": "Agility Stock Soars on a $9 Billion Case for Humanoid Robots",
+     "source": "Barron's",
+     "published": "2026-12-17T19:19Z",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZ0QwbUFobUNnNWJqeEQtYWdVYjBieU1KY01XRUQ0V2w0STlPWjBDTjA4TmlQeFFlMURTUEhxMTBROG0wLWlkcDMwSm5TUlh5WnJ3SUJET0U4eTRUdUh1Q0pBYVZnVksxM3lFbTJDMk1mamZ4Y3NzS2NSc3pGZkJDTDlUZVQwX0FyaDY5NWdYZzhhRmM2OEtCQg?oc=5"
+    },
+    {
+     "title": "Agility Robotics (AGLT) Shares On Fire After $9B Market Opportunity",
+     "source": "Yahoo Finance",
+     "published": "2026-12-18T02:37Z",
+     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNVVhiU3RuN25ueVVtSmQwQ0o1R3pYTWZadXdyMWUtN3d5S29lSWlQbnZ2SFBFZGEzbVlnZ1lSbGp3bUVGRjhCUGFVN0xDWmhvcVJEQ0h2TU9namVJa24tYWx5dDBCREtOelFJN3N5NFJYOGdQeTFxUXBDTlhWZ21EcUlWS3JPUVBkZWg3V0Y0ZThEeFBkeHY4MGMyZWpSNjA?oc=5"
+    },
+    {
+     "title": "Why is Agility Robotics stock surging today?",
+     "source": "Investing.com",
+     "published": "2026-12-17T19:36Z",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNGFuYXA0X1lGeU93c0ItZy13eHN2bXM2bWxKblU2RVNRRWczNFZrVnRFeTdKX3pNTWhkbl9OOUY3QllKSTI4WXR0T21HMU9VTXFjRno5Vnp4WWhqZXJuYlFMcVhqRTJITG9QSnFSNU92LWt4NEo4NUJvQ1pMYVpReFhIaWhPVUExMHlLX3RrZzRBXy1zZ1l0T3ZhbGRlLV80aFVuQ0cxbHc?oc=5"
+    },
+    {
+     "title": "Agility Robotics Stock Surges to Fresh Highs After Business Update",
+     "source": "Benzinga",
+     "published": "2026-12-17T17:50Z",
+     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQY01Ka3ZudzZ4amVyNWRQN3VpUzlCbFF5M2ZPcm1CX01SNTlGZ296ajIwZVdVQkwxak1IRzk3NnZyQVlTZzBxTFhsdVg3QTMtazQ1Q3RLTlJFT2RaU2NWelBnRkVPdVphMnl6a1cwYXpZeFNJT3l4ak0xd2RISjV5RVlHRzl3anhRaWNiNWk3S25vYl9Gb1h5dHNHcHJKNExYNktLZnE3R3k3eVVVU2h0TWtEY3NuRFR6dk80WTVJZ0k5d3hHVGc?oc=5"
+    },
+    {
+     "title": "Agility Robotics Shares Hit Record High as Humanoid Robot Orders Top $300 Million",
+     "source": "BigGo Finance",
+     "published": "2026-12-17T18:05Z",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9GdS14N01wU0E2MGJZbkhEX2dHdk1KTnpvOWJhNnJBRVhYZENLVTFSaVZaQmczUjNZTG4wcG5kMU1FSVB2MHRkSDdPSU1MTFVnNmhWaC1GRHpDc0xUdlFyN2c1TVVuaVJ4bFAwUnQzbWtDelJBQnc?oc=5"
+    },
+    {
+     "title": "Agility Robotics Soars 24% on Upbeat Update Touting $9 Billion Humanoid Robot Opportunity",
+     "source": "Yahoo Finance",
+     "published": "2026-12-17T22:50Z",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOYTlQUEpDNTlWeFpQeTFHd3JxQ0lKclNETUxNYWQzNENvRWRaM2o0WlBtNVlRdnVuNG5mRDVNS01NdnBUYXhfNG1iTkltbkl3REtWNEFKSVlsVjhXWjRXWjJjTXlFZXZUb05FT1ZMRWFXbmxTRkxmZmM0TjRTSGdJMExkblFITmxEV19qZjVsUTNqVTY4V2JxMEdDbTJhZw?oc=5"
+    },
+    {
+     "title": "Agility Robotics (AGLT) Stock Jumps 22% After Citi Reiterates Buy",
+     "source": "GuruFocus",
+     "published": "2026-12-17T20:17Z",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRnJnVHl1enJLZU5TLUlVeVVkbjRpaEloWHZ1ZlFIaFdwYmU5TnV6LXpqdGZJekwwQzk1RDRTRExxUlM5Z0VpVFo1VkdjZFZGckw0UWFKSGFNNzg5Q1ZheUhrTkpqUDVmNlZSeXZmbjUzS0ZUNkZvdGdZSTBoZnpTekVJZndZTFZTVERCVFNvRGg0VmtoN25GTDhkYlpWeHVDLVVJ?oc=5"
+    }
+   ]
+  }
+ ],
+ "2026-12-21": [
+  {
+   "key": "Agility",
+   "headline": "Top 3 Space and Robotics Shares: Which of SpaceX (NASDAQ:SPCX), Rocket Lab (NASDAQ:RKLB) and Agility Robotics (NASDAQ:AGLT) Looks Best?",
+   "n_publishers": 9,
+   "rows": [
+    {
+     "title": "Agility Robotics Reaches New 52-Week High: What's Happening?",
+     "source": "Benzinga",
+     "published": "2026-12-18T16:44Z",
+     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQTVhDTFlqWldVYVFwWTBtQjZKbU5LbWo4am5jMDBUZm83SnJOQ2Y4LS0yX2tfM0gyVXhDUTJ1RmgxV2xHRU95WFV4S1JrRFNfclVaQ0J3cTgtYkFES19BbXZFd2N4SktuOGdpRXpld2hrbzZvZl81LUxiaEJOdTlfX0lDcmh3U29GWDVwMVZZU0RpR1EwemVKM1BmUGYzV1JQdzVZVnRrOWFuQ0VfVDVPd1BTYnVVWHpCbWc?oc=5"
+    },
+    {
+     "title": "Top 3 Space and Robotics Shares: Which of SpaceX (NASDAQ:SPCX), Rocket Lab (NASDAQ:RKLB) and Agility Robotics (NASDAQ:AGLT) Looks Best?",
+     "source": "Kalkine",
+     "published": "2026-12-18T16:10Z",
+     "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPQU9keUpPSURIS3p1alNyb3R6Y0xBNHJBSDJua1B1RVA5S1RKdFRfS29ybkRQU3F4RHlacTVOUnU4RzVjZ0QzUXd4RUctX0Rac0xWZWZCOWswWEdoOWNOYzZhd2dvTkRyRU1PaE1NWnpwSG1XOG45Vkc4T19rVHBGQWJkbnhzcXhQRFFWRkI1aVNJTTJoMEFVUE91bmFUZGJzSWZzSkJlRVNRMnZUTTlKTEdVVXdmS0tqQWlQTEtDSURyUXFMZXFoai1zU2hieXpnQjFaUWZvQlBxYWV5aTVBSE8zY0NkdS1XXzZPbThQTkFJemx0?oc=5"
+    },
+    {
+     "title": "Top 3 Space and Robotics Shares: SpaceX (NASDAQ:SPCX), Rocket Lab (NASDAQ:RKLB) or Agility Robotics (NASDAQ:AGLT), Which Looks Strongest?",
+     "source": "kalkine.ca",
+     "published": "2026-12-18T16:11Z",
+     "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQaXBOazcydDd6dDhfMU9QY0lVSDd5Y2w3ektoQWJMTWRNTnNYU1V5TFRqRTlFTGMweEFybHJMX3NVWVdPdlBlT25EeG9GLW1QaTN2T3RwMEs5YkhRLU5YXzcyNG1yQnlEaDhadFB4M1VobzhMUWtUakpnWkNIODJWM3N2RTJuem4yLTJfMHZMZ3pULTlpYnlQT2dUam1FRjhhdTlPcXU0S1lHX0dxQzFHUE8tNU5KVlMtZFllN1VxaWVoRDBDc3lpcEkta3E4M2k2YXpwU2RYQXEzZWdzZTAtM3FDdjhsMkZwcGlod054Qjc?oc=5"
+    },
+    {
+     "title": "Agility Robotics Soars 24% on Upbeat Update Touting $9 Billion Humanoid Robot Opportunity",
+     "source": "TIKR.com",
+     "published": "2026-12-18T08:33Z",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOQmhkQnlmQXRTaU8wM0o2eWdJYXZ6NElMRGE0eW9vOFQ5cDhXTlRXTU5KamJ4RmU0bkpCMlpON1RPU0E1M2tPTzBvVlVZQzNUbk13a2VtMFBDeTMwQlpBTnJDcUk3T2FTd2R2bWJnY2ZzS2l0R0swNzU3M0E5dkNWSkNyS0FFa2NXVEZGQTZ3MXJOZGtDUW9XWTBMU3RzOEVITzdNZzM3ZFgwdF9DbnZfVzFkeWZJOEU?oc=5"
+    },
+    {
+     "title": "Top 5 Artificial Intelligence Shares in the Spotlight: Nvidia (NASDAQ:NVDA), Agility Robotics (NASDAQ:AGLT), Arm Holdings (NASDAQ:ARM), CoreWeave (NASDAQ:CRWV), Anthropic (NASDAQ:ANT), Who Faces the Toughest Test Next?",
+     "source": "Kalkine",
+     "published": "2026-12-18T16:09Z",
+     "link": "https://news.google.com/rss/articles/CBMi5wJBVV95cUxNMWRlRWE4dnRjWVlSeTlJYVZaeTFTRzdmQUlYWk55RFRJT21acUZQSGhzR3IxMFFHZGZCeE5mRjRzTS1EUmJjQnNLN0ZBRkJscU00YkZiRXlRdDVqdmp6TktWZ0FFZUN3aXZnaEo5TGJCOE1odC1kUHMyLWFPdXNBM1VaNnh1c3N1Wm1PLW9kRFRSQW9VOW1NY3RFVFYwLTE2bXRSUzF2TjZCOVV3eTFoV25pcmVTSjMwQXhsOW9ZUWUxQVhMa3RBbG56ZUJTeHIwc0E4SFlIVENScDVMeGQ4VVUybVRRX0Q5Z1AzNXNpaXY2U2VtTGNoWmpBUGRJNmpnNjBvcF9MN3c2a0VaZWljWlR1TlN1eFZrVmVlRWhFOUlCOEtUSlpRM2JJM2NOODdwa3VIT3d3TG9lUEJTeXM2Y2RYbDFyWmVtWV9wNU1CaTVBYnRhM1hQZ1Q1OVg1TVpVRVdKYktmRQ?oc=5"
+    },
+    {
+     "title": "Agility Robotics Shares Rise 21.55% on Digit Deployment Deals",
+     "source": "www.tokenpost.com",
+     "published": "2026-12-18T12:45Z",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5LWGZ4QXVGZXdNZWV1bzVwSUdGRm1FUEw3TWtqbDIxallWZVNqVVJxTEhzWU5GeGM5SmpaVHF5U3Z6eWxEQkotV3l0ajVtczd3RTdtNlBDd0w?oc=5"
+    },
+    {
+     "title": "Agility Robotics (AGLT) Stock Jumps 21% After Adding More Digit Robot Customers",
+     "source": "Blockonomi",
+     "published": "2026-12-18T12:40Z",
+     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNM0lCOVhlbUxnejAwbTV3X1MyTmtiSUhITlBCLUpZXzB4eXNZb19zeXZweEJtUy1BWWJvb1kzUlVPZFQxYWRfWEk4Ul9CY2RNeFk5ZXZNSGJmMGxBZ1FPRWhnUnNGMTV3UVp4U1lRSVFKd09XSXJSMmhPbTNFcGUycjZvSUc1Y1JwLVlFZHU0aHh5UHpuZFJWNjZmR3R6azMtaVE?oc=5"
+    },
+    {
+     "title": "Agility Robotics (AGLT) Explodes as Investors Eye This Multi-Billion-Dollar Opportunity",
+     "source": "Yahoo Finance",
+     "published": "2026-12-20T00:12Z",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOU3ByMXRoNndSYnhXWUdsUFNhSnRjbFVoM05HRE9sZDdhX25HMEdYdktTZWxkX3hKMEwxRlMycXgydzF2Tk83eHhWNTdZX0RmYi11VnYxODctcGJVMmFXQ09aaFhlaGVhZ3h2UWVUdTJFaklJeVl1QjJNU2JheU9hMFpaV003WFpfZERuNUVlXzhybGYtQVM0SmdMeXNEWnBjR0dWNmljekY?oc=5"
+    },
+    {
+     "title": "Investors Give Agility’s Humanoid Robots 2 Opposable Thumbs Up",
+     "source": "The Daily Upside",
+     "published": "2026-12-21T05:01Z",
+     "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPOW5zZjlEQ1RMMmR2aE5vcWRzMHl0QmN4YzJBc0p6ZG1lQXgtcV9VYlpkb2ExMjZnUWo3VUwwd05QNnRsZjN1eUhOWGNHcnZxSldBNTZwb29MZl9OSW9QTUcxUmpJekhfaHZQQkp4eXdkX3M2STg2ZFgwLXFoTGRKOU1GOFM1dkZrRU8yR3p2M3dPRFpwTFpKNlFCNVpOSEgyeTRhbHZZS3lIZHB2SUg3cFdnZEs1cE9WR3U2TXhqdTZodTdoOWRF?oc=5"
+    },
+    {
+     "title": "Agility Robotics Targets 2027 Digit 5 Deliveries With $300 Million in Committed Orders",
+     "source": "TradingView",
+     "published": "2026-12-20T22:12Z",
+     "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNZVk3Sksxd3dDVjd1WTdoeGt3c0RBeUZjN1BQWWZqanRUckNTLXlWLS1GcWtxVGNVcjJSNm1DTkhIQ1ZZTWJHbGZ4dk1hMTBHRnpVcG1Vc3hWOVBMX3BPY0dfT1FWTnpscndKb09pWWpzM0R3cEFjSmxrU3FCVnI4UnJFaUQ3UTRHYjVZbEdwbDM0MTF2dDZTTDlPbXNEa2RrQTg5WDhNSFNQS1dpeURPcUFxdFVPWmk2T1FzVlVxMGdBWTY0UEpWSDhETkcxeU9QTUdZVU5yREpnbmVuVjBB?oc=5"
+    }
+   ]
+  }
+ ]
+}

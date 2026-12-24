@@ -454,7 +454,8 @@ def stories(items: list[dict], min_publishers: int | None = None, max_n: int | N
         out.append({"names": list(c["names"]), "words": sorted(set().union(*words.values()) - {"robotics", "robots", "robot", "robotic", "humanoid"}),
                     "key": "–".join(disp.get(n, n) for n in c["names"][:2]), "headline": rep["title"], "source": rep.get("source"), "published": rep.get("published"), "link": rep.get("link"),
                     "n_publishers": len(pubs(c["idx"])), "n_headlines": len(its),
-                    "items": [{k: r.get(k) for k in ("title", "source", "published")} for r in its if r is not rep][:3]})
+                    "items": [{k: r.get(k) for k in ("title", "source", "published")} for r in its if r is not rep][:3],
+                    "rows": [{k: r.get(k) for k in ("title", "source", "published", "link")} for r in its]})   # fixes-2812-v (т. 2): всичките — за правилото
     return out
 
 
@@ -773,18 +774,42 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
         if move_fn:
             try:
                 tks = sorted({t for r in allrows for x in [r.get("headline") or ""] + [a.get("headline") or "" for a in r.get("also") or []]
+                                                      + [o.get("title") or "" for s in fresh_st for o in s.get("rows") or []]
                               for t in set(na.priority_hits(x, b_match)) | nq.cap_hits(x, matchers)})
                 mv = move_fn(tks) if tks else {}
             except Exception as e:
                 print(f"[robotics] движението до новините: {type(e).__name__}: {e}")
-        quality = nq.judge(allrows, today=today, on_topic=lambda t: is_theme(t) or bool(na.priority_hits(t or "", b_match)), matchers=b_match, moves=mv,
+        on_topic = lambda t: is_theme(t) or bool(na.priority_hits(t or "", b_match))
+        # fixes-2812-v (т. 2): историите — през същото правило; „Top 3 … Shares“ / „Why is … surging today?“ не са новина — заглавието на събитието зад тях, иначе — в одита
+        kept_st, st_rej, old_st = [], [], []
+        for st in fresh_st:
+            got = nq.pick_story(st.get("rows") or [], today=today, on_topic=on_topic, matchers=b_match, moves=mv, shown=list_shown, topic_rx=_RX, move_universe=matchers)
+            if got["row"]:
+                st.update({k: got["row"].get(k) for k in ("headline", "source", "published", "link")}, why_in=got["row"].get("why_in"), story_headline=st["headline"])
+                kept_st.append(st)
+            elif got.get("old"):
+                old_st.append(st)
+                st_rej.append({k: st.get(k) for k in ("headline", "source", "published", "link")}
+                              | {"why": f"история от {st['n_publishers']} издателя — стара: {got['why']}; другите ѝ {len(st.get('rows') or []) - 1} заглавия — също вън"})
+            else:
+                st_rej.append({k: st.get(k) for k in ("headline", "source", "published", "link")}
+                              | {"why": f"история от {st['n_publishers']} издателя без новина зад нея — {got['why']}"})
+        if fresh_st:
+            drop_k = {re.sub(r"\W+", "", (o.get("title") or "").lower())[:90] for st in kept_st + old_st for o in st.get("rows") or []}   # една история — един ред; старата — цялата
+            pool_list = [r for r in pool_list if re.sub(r"\W+", "", (r.get("title") or "").lower())[:90] not in drop_k]
+            first_h = [s["headline"] for s in st_rej + repeat_st]
+            allrows = news_list(pool_list, first_h, b_match, max_n=10 ** 6)
+            fresh_st = kept_st
+            shown = split_repeats(kept_st + repeat_st, saved.get("shown") or [], today)[2]
+        quality = nq.judge(allrows, today=today, on_topic=on_topic, matchers=b_match, moves=mv,
                            shown=list_shown, max_n=config.ROBOTICS_LIST_MAX, topic_rx=_RX, move_universe=matchers)
+        quality["rejected"] = st_rej + quality["rejected"]
         vis = quality["list"]
-        list_shown = nq.remember(list_shown, vis, today)
+        list_shown = nq.remember(list_shown, vis + [st for st in fresh_st if st.get("why_in")], today)     # fixes-2812-v (т. 2): и заглавието на историята — „стара история“ после
     else:
         vis = news_list(pool_list, first_h, b_match)
     _save(NEWS_NAME, {"days": state, "shown": shown, **({"list_shown": list_shown} if list_shown is not None else {})})
-    slim = lambda L: [{k: v for k, v in s.items() if k not in ("names", "words")} for s in L]
+    slim = lambda L: [{k: v for k, v in s.items() if k not in ("names", "words", "rows")} for s in L]
     mem = members(basket, names)
     win = [f"Google News {d:%d.%m}" for d in window]
     ok = any(d.isoformat() in by_day for d in window) or any(f not in errs for f in config.ROBOTICS_FEEDS)
