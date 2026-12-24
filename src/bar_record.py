@@ -76,6 +76,85 @@ def set_days(last_day: str | None, back: int | None = None) -> list[str]:
     return sorted(out)
 
 
+def last_complete(now: dt.datetime | None = None) -> str:
+    """
+    24.12.2026 (rec-2412): последната ПРИКЛЮЧИЛА сесия по часовника на Ню Йорк — днешната само ако от затварянето (13:00 в съкратен ден) са минали
+    config.BAR_RECORD_NOW_AFTER_CLOSE_MIN минути; иначе предишната. При отворена борса днешният (частичен) бар не се записва. Чиста функция (часовникът — now).
+    """
+    from zoneinfo import ZoneInfo
+    ny = (now or dt.datetime.now(dt.timezone.utc)).astimezone(ZoneInfo("America/New_York"))
+    d = ny.date()
+    if _ss.is_session(d) and ny.hour * 60 + ny.minute >= _ss.close_minute(d) + config.BAR_RECORD_NOW_AFTER_CLOSE_MIN:
+        return d.isoformat()
+    return _ss.prev_session(d).isoformat()
+
+
+def _now_tickers(base: pathlib.Path, day: str) -> dict:
+    """Тикърите по режим: последният запис ПРЕДИ деня с поне BAR_RECORD_NOW_MIN_TICKERS — каквото брифът тегли; иначе универсът на деня. + BAR_RECORD_NOW_CORE."""
+    out = None
+    for p in sorted((x for x in base.glob("20??-??-??.json") if x.stem < day), reverse=True):
+        r = _read(p) or {}
+        if len(r.get("raw") or {}) + len(r.get("adj") or {}) >= config.BAR_RECORD_NOW_MIN_TICKERS:
+            out = {"raw": set(r.get("raw") or {}), "adj": set(r.get("adj") or {}), "from": p.stem}
+            break
+    if out is None:
+        uni = (_read(pathlib.Path(config.DATA_DIR) / config.UNIVERSE_CACHE_NAME) or {}).get("tickers") or []
+        out = {"raw": set(uni), "adj": set(uni), "from": "universe"}
+    for m in ("raw", "adj"):
+        out[m] = sorted(t for t in out[m] | set(config.BAR_RECORD_NOW_CORE) if t and not any(ch in t for ch in _SKIP))
+    return out
+
+
+def _download(tickers: list[str], start: str, end: str, adj: bool) -> dict:
+    """yf.download за партида (явни дати) → {тикър: кадър}. Празен тикър — няма го."""
+    import pandas as pd
+    import yfinance as yf
+    raw = yf.download(list(tickers), start=start, end=end, interval="1d", auto_adjust=adj, actions=False, group_by="ticker", threads=True, progress=False)
+    if raw is None or len(raw) == 0:
+        return {}
+    if not isinstance(raw.columns, pd.MultiIndex):
+        return {tickers[0]: raw} if len(tickers) == 1 else {}
+    return {t: raw[t].dropna(how="all") for t in raw.columns.get_level_values(0).unique() if t in set(tickers)}
+
+
+def record_now(now: dt.datetime | None = None, base=None, fetch=None) -> dict:
+    """
+    24.12.2026 (rec-2412): записът БЕЗ бриф — последните BAR_RECORD_BACK приключили сесии (last_complete) за тикърите на последния запис, двата режима;
+    денят вече е записан (SPY и ≥ BAR_RECORD_NOW_FULL_SHARE от тикърите на предишния запис, в двата режима) → нищо (за секунди); непълен (бриф в нощното обновяване на
+    Yahoo) → допълва липсващите (първият запис печели — записаното не се пипа). fetch(тикъри, start, end, adj) → {тикър: кадър} (тестовете го подменят).
+    → save(...) + {"day", "tickers_from", "fetched": {режим: {"asked", "rows", "failed"}}} или {"day", "skipped"}.
+    """
+    base = pathlib.Path(base or config.BAR_RECORD_DIR)
+    day = last_complete(now)
+    tk = _now_tickers(base, day)
+    cur = _read(_path(day, base)) or {}
+    if all("SPY" in (cur.get(m) or {}) and len(cur.get(m) or {}) >= config.BAR_RECORD_NOW_FULL_SHARE * len(tk[m]) for m in ("adj", "raw")):
+        return {"day": day, "skipped": f"{_dm(day)} вече е записан"}
+    reset()
+    days = set_days(day)
+    if not days:
+        return {"day": day, "error": "; ".join(ERROR) or "без дни за запис"}
+    start = (dt.date.fromisoformat(min(days)) - dt.timedelta(days=10)).isoformat()
+    end = (dt.date.fromisoformat(day) + dt.timedelta(days=1)).isoformat()
+    fetch = fetch or _download
+    stat = {}
+    for mode, adj in (("raw", False), ("adj", True)):
+        names, rows, failed = tk[mode], 0, 0
+        for i in range(0, len(names), config.BAR_RECORD_NOW_CHUNK):
+            part = names[i:i + config.BAR_RECORD_NOW_CHUNK]
+            try:
+                frames = fetch(part, start, end, adj) or {}
+            except Exception as e:
+                print(f"[bar_record] партида {i // config.BAR_RECORD_NOW_CHUNK + 1} ({mode}): {type(e).__name__}: {e}")
+                failed += len(part)
+                continue
+            for t, df in frames.items():
+                rows += capture(df, t, adj)
+        stat[mode] = {"asked": len(names), "rows": rows, "failed": failed}
+    out = save(base, now)
+    return {**out, "day": day, "tickers_from": tk["from"], "fetched": stat}
+
+
 def verdicts(recs: dict) -> dict:
     """{ден на дупката: запис} → {SPY / QQQ: {ден: {pct, vol_up, dd, from}}} за entry_timing.KNOWN_DD. Не вдига (24.12): грешка → {} (денят — „не е проверен“), ERROR → банер."""
     out = {}

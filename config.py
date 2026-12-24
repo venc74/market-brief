@@ -1414,6 +1414,15 @@ BAR_RECORD_KEEP_SESSIONS = int(os.getenv("BAR_RECORD_KEEP_SESSIONS", 35))
 BAR_RECORD_SAME_PCT = float(os.getenv("BAR_RECORD_SAME_PCT", 0.05))
 BAR_RECORD_DIV_MAX_PCT = float(os.getenv("BAR_RECORD_DIV_MAX_PCT", 10))
 BAR_RECORD_NEXT_MAX_X = float(os.getenv("BAR_RECORD_NEXT_MAX_X", 1.8))
+# 24.12.2026 (rec-2412): записът и без бриф — стъпка в options_record.yml (src/bar_record_now.py), напр. 25.12 (Коледа) записва сесията от 24.12, иначе тя чака до 28.12.
+# Само ПРИКЛЮЧИЛИ сесии: денят се брои, след като в Ню Йорк са минали BAR_RECORD_NOW_AFTER_CLOSE_MIN минути от затварянето (13:00 в съкратен ден) — „първият запис печели“,
+# частичен бар би останал завинаги. Тикърите — каквото последният запис има по режим (същото, което брифът тегли), + BAR_RECORD_NOW_CORE; на партиди по BAR_RECORD_NOW_CHUNK.
+BAR_RECORD_NOW_AFTER_CLOSE_MIN = int(os.getenv("BAR_RECORD_NOW_AFTER_CLOSE_MIN", 30))
+BAR_RECORD_NOW_CORE = ("SPY", "QQQ", "IWM", "RSP", "IEI", "HYG")
+BAR_RECORD_NOW_CHUNK = int(os.getenv("BAR_RECORD_NOW_CHUNK", 200))
+BAR_RECORD_NOW_MIN_TICKERS = 50                                         # последният запис с по-малко тикъри не е „списъкът на брифа“ (22.12 — 8 от Yahoo) → универсът на деня
+BAR_RECORD_NOW_FULL_SHARE = 0.95                                        # денят е записан, когато и в двата режима има SPY и ≥ 95% от тикърите на предишния запис; иначе се допълва
+                                                                        # (24.12, 05:40 UTC: Yahoo в нощното обновяване — 23.12 за 752 от 979; сутрешният бриф би записал толкова)
 # след скрийнъра: банер, ако повече от този дял от универса е с бар отпреди последната сесия. Фон на обикновен ден (15.10): 2 от 519 (EA делистната, WBD) = 0.4%.
 BAR_FRESHNESS_UNIVERSE_WARN_SHARE = float(os.getenv("BAR_FRESHNESS_UNIVERSE_WARN_SHARE", 0.02))
 # втори преглед (10.10.2026): дневните FRED серии (T10Y2Y) — допуск 2 NYSE сесии: облигационният пазар не работи в част от дните, в които NYSE работи

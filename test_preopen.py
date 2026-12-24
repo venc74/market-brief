@@ -190,7 +190,7 @@ pre, com = (next(s for s in steps if s.startswith(n)) for n in ("Pre-open update
 live = "\n".join(l for l in yml.splitlines() if not l.lstrip().startswith("#"))
 assert "Record option chains" not in live and "options_record.py" not in live and "options_daily.json" not in live                 # 17.11.2026 (т. 2в): записът на опциите — махнат
 assert "python src/preopen.py" in pre and "EDGAR_UA: ${{ secrets.EDGAR_UA }}" in pre and "EMAIL_TO: ${{ secrets.EMAIL_TO }}" in pre
-assert "if: always()" in com and "for f in data/preopen docs/index.html docs/audit.html; do git add" in com
+assert "if: always()" in com and "for f in data/preopen data/bar_record docs/index.html docs/audit.html; do git add" in com   # 24.12.2026 (rec-2412): и записът на сесиите
 src = (ROOT / "src" / "preopen.py").read_text(encoding="utf-8")
 assert "anthropic" not in src.lower() and "_call_claude" not in src                                                            # без AI
 print("  ✓ прозорецът (09:00–09:30 Ню Йорк): до края на 2027 всяка сесия — точно едно обновяване, в 09:05 Ню Йорк (и в седмиците с разминаване на смяната на часа:"

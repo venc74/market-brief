@@ -151,6 +151,6 @@ print("  ✓ не остава стара главна")
 
 print("── 4. workflow-ите качват и двата файла ──")
 am_yml, pm_yml = ((ROOT / ".github" / "workflows" / n).read_text(encoding="utf-8") for n in ("daily_brief.yml", "options_record.yml"))
-assert "git add docs/ data/" in am_yml and 'for f in data/preopen docs/index.html docs/audit.html; do git add "$f"' in pm_yml and "then git add data docs; fi" in pm_yml
+assert "git add docs/ data/" in am_yml and 'for f in data/preopen data/bar_record docs/index.html docs/audit.html; do git add "$f"' in pm_yml and "then git add data docs; fi" in pm_yml
 print("  ✓ 07:30 — docs/ цялата; 15:05 — index.html и audit.html; преизчисленият бриф — docs/ и data/")
 print("\n✅ test_audit_page: всичко мина")
