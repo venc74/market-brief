@@ -5,6 +5,7 @@ fixes-2812-v (24.12.2026): главната на биотеха и роботи�
 т. 2 — роботика: историите в новините — през същото правило (news_quality.pick_story): „Top 3 … Shares“ / „Why is … surging today?“ не са новина; зад тях — заглавието
        на събитието (Agility — поръчките за $300 млн); събитието вече показано → цялата история е стара.
 т. 3 — без повторения между събития и новини: в деня (Zenddmya / Entyvio), между дните (Hansa — imlifidase на 21.12, отказът на 22.12; Gilead 23.12 → 24.12), Apiject ×2.
+т. 4 — сума без назована компания или в коментар не е голяма новина („A Biotech Deal Worth $585 Million…“, „Pittsburgh … $650M“).
 
 РЕАЛНО: tests/fixtures/biotech_main_rows_2026-12-21_22.json — изходът на biotech.build в реплея върху новините, изтеглени на 24.12 (бележката е във файла);
         tests/fixtures/robotics_story_rows_2026-12-18_21.json — историите на роботиката за 18.12 и 21.12 (същите новини);
@@ -139,5 +140,30 @@ c = render.biotech_ctx({"biotech": {"events": evs, "news": {"list": f22["news"]}
 assert all("Hansa" not in x["row"]["headline"] for x in c["main_rows"]), "показаното като новина — не на главната"
 assert next(e for e in c["events"] if "Hansa" in e["headline"])["repeat_txt"] == "вече показано като новина на 21.12 — само в одита"
 print("  ✓ главната — без Hansa; одитът — „вече показано като новина на 21.12 — само в одита“")
+
+print("── т. 4: сума без назована компания — не е голяма новина (РЕАЛНИ заглавия от новините, изтеглени на 24.12) ──")
+for h in ("A Biotech Deal Worth $585 Million That Cost $1.6 Billion",                                   # 18.12, биотех — коментар
+          "Pittsburgh Robotics Firms Land $650M Army Deal as Steel City Bets on Bots",                  # 21.12, роботика
+          "Cambridge biotech launches with $285M after in-licensing drug from Chinese company"):        # 18.12, биотех (историята на Airfield Bio — без името)
+    assert nq.big_kind(h) is None, h
+for h, k in (("Airfield Bio Launches With $285M Series A for a Dual-Target COPD Antibody", "финансиране"),
+             ("Physical Intelligence Raises $1.5 Billion on Robot AI Prowess", "финансиране"),
+             ("Mujin Raises $168 Million In Series D Extension To Expand Physical AI And Robotics", "финансиране"),
+             ("Terray takes home $157M in NVIDIA-backed series C to boost AI drug discovery platform", "финансиране"),
+             ("Eledon Pharmaceuticals Announces Pricing of $110 Million Public Offering", "финансиране"),
+             ("J&J, Veraxa chase new cancer therapies with $1B+ deal", "договор"), ("cAMPfield pens $825M oral IBD deal with China’s Salubris", "договор"),
+             ("Ipsen adds Corellia to blood cancer dealmaking in pact worth up to $880M", "договор"),
+             ("Viking Therapeutics Stock Plunges 25% as AbbVie's $2.2 Billion Obesity Deal With Raynovent Dims Buyout Hopes", "договор"),
+             ("Formation Bio licenses bone disease candidate MIV-711 for up to $397.5 million", "договор"),
+             ("Pfizer and China’s HitGen to discover induced-proximity drugs in deal worth over $250 million", "договор"),
+             ("Agility Robotics Targets 2027 Digit 5 Deliveries With $300 Million in Committed Orders", "поръчка"),
+             ("Amazon founder Jeff Bezos-backed robot startup raises $1.5 billion at $20.6 billion valuation", "финансиране")):
+    assert (nq.big_kind(h) or "").startswith(k), (h, nq.big_kind(h))
+# (СИНТЕТИЧНИ) родът на името: „startup + Име“ — името е там; „The Bot Company“ — име с член
+for h in ("Bengaluru startup Epicure Robotics raises $150 million for kiosk expansion", "The Bot Company raises $150 million", "Chinese biotech Innovent to acquire Puhe for $210 million"):
+    assert nq.big_kind(h), h
+assert nq.big_kind("Chinese biotech firm raises $200 million") is None and nq.big_kind("A robotics startup raises $120 million to build warehouse robots") is None
+print("  ✓ вън: „A Biotech Deal Worth $585 Million…“, „Pittsburgh Robotics Firms Land $650M…“, „Cambridge biotech launches with $285M…“; остават: Airfield, Physical Intelligence, Mujin, "
+      "Terray, Eledon, J&J / Veraxa, cAMPfield, Ipsen, Viking, Formation Bio, Pfizer – HitGen, Agility $300 млн, „Bezos-backed robot startup“")
 
 print("OK")

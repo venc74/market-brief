@@ -248,11 +248,19 @@ def stake_deal(title: str | None) -> bool:
     return bool(_STAKE.search(t)) and not _ISSUE.search(t)
 
 
+# fixes-2812-v (т. 4): сумата без назована компания — не е голяма новина: „A Biotech Deal Worth $585 Million That Cost $1.6 Billion“ (коментар),
+# „Pittsburgh Robotics Firms Land $650M Army Deal“, „Cambridge biotech launches with $285M …“; „Bengaluru startup Epicure Robotics raises …“ — името е там
+_GEN_MOD = r"(?:(?:robotics?|robot|biotech|biopharma|pharma|AI|drug|tech|medtech|defen[cs]e|humanoid|automation)\s+)"
+_GENERIC_SUBJ = re.compile(r"^\s*(?:[Aa]n?\s+(?:\w+\s+){0,2}(?i:deal|firm|company|startup|biotech|maker|developer|player)\b"
+                           r"|[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?\s+(?i:" + _GEN_MOD + r")*(?i:firms|companies|startups|makers|developers|biotechs|players)\b"
+                           r"|[A-Z][a-z]+\s+" + _GEN_MOD.lower() + r"*(?:biotech|startup|firm|company|maker|developer)\s+[a-z]+\b)")
+
+
 def big_kind(title: str | None, ek: str | None = None) -> str | None:
     """
     Голямата новина (минава сама) → етикетът или None: решение на регулатор (одобрение, отказ, CRL, спиране на изпитване, глоба, блокирана сделка, санкция), резултат от
     фаза 2 / 3, придобиване, поръчка / договор / финансиране ≥ NEWS_QUALITY_BIG_USD, забрана или изтегляне. Бъдещото („seeks approval“, „to present Phase 3 data“,
-    „initiates Phase 3“) — не. ek — видът от biotech.classify (approval / crl / hold — решение на регулатор). Чиста функция.
+    „initiates Phase 3“) — не; сумата без назована компания (_GENERIC_SUBJ) — не. ek — видът от biotech.classify (approval / crl / hold — решение на регулатор). Чиста функция.
     """
     t = title or ""
     if re.search(r"(?:\.\.\.|…)\s*$", t):                                              # орязано заглавие („Jyong Biotech cites shareholder funding and ban...“) — не се преценява
@@ -269,7 +277,7 @@ def big_kind(title: str | None, ek: str | None = None) -> str | None:
     if _BIG_MA.search(t) and not re.search(r"\bstake\b", t, re.I) and not pend:
         return "придобиване"
     amt = money_usd(t)
-    if amt and amt[0] >= config.NEWS_QUALITY_BIG_USD and not _PEND_MONEY.search(t) and not _CAPEX.search(t):
+    if amt and amt[0] >= config.NEWS_QUALITY_BIG_USD and not _PEND_MONEY.search(t) and not _CAPEX.search(t) and not _GENERIC_SUBJ.match(t):
         kind = next((k for k, rx in _MONEY_CTX.items() if rx.search(t)), None)
         if kind:
             return f"{kind} ≥ ${config.NEWS_QUALITY_BIG_USD / 1e6:.0f} млн ({amt[1]})"
