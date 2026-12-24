@@ -6,6 +6,7 @@ fixes-2812-v (24.12.2026): главната на биотеха и роботи�
        на събитието (Agility — поръчките за $300 млн); събитието вече показано → цялата история е стара.
 т. 3 — без повторения между събития и новини: в деня (Zenddmya / Entyvio), между дните (Hansa — imlifidase на 21.12, отказът на 22.12; Gilead 23.12 → 24.12), Apiject ×2.
 т. 4 — сума без назована компания или в коментар не е голяма новина („A Biotech Deal Worth $585 Million…“, „Pittsburgh … $650M“).
+т. 5 — Clene: приемането на заявлението за преглед не е голяма новина — остава, както е (само тест).
 
 РЕАЛНО: tests/fixtures/biotech_main_rows_2026-12-21_22.json — изходът на biotech.build в реплея върху новините, изтеглени на 24.12 (бележката е във файла);
         tests/fixtures/robotics_story_rows_2026-12-18_21.json — историите на роботиката за 18.12 и 21.12 (същите новини);
@@ -165,5 +166,13 @@ for h in ("Bengaluru startup Epicure Robotics raises $150 million for kiosk expa
 assert nq.big_kind("Chinese biotech firm raises $200 million") is None and nq.big_kind("A robotics startup raises $120 million to build warehouse robots") is None
 print("  ✓ вън: „A Biotech Deal Worth $585 Million…“, „Pittsburgh Robotics Firms Land $650M…“, „Cambridge biotech launches with $285M…“; остават: Airfield, Physical Intelligence, Mujin, "
       "Terray, Eledon, J&J / Veraxa, cAMPfield, Ipsen, Viking, Formation Bio, Pfizer – HitGen, Agility $300 млн, „Bezos-backed robot startup“")
+
+print("── т. 5: Clene — приемане за преглед не е голяма новина (РЕАЛНО заглавие, 23.12) ──")
+cl = "FDA Accepts Clene’s New Drug Application for CNM-Au8 in ALS and Grants Priority Review"
+assert nq.big_kind(cl) is None and nq.big_kind(cl, "accepted") is None, nq.big_kind(cl)
+q = nq.judge([{"headline": cl, "source": "BioSpace", "published": "2026-12-23T03:45Z", "link": "", "also": []}], today="2026-12-23", on_topic=lambda t: True,
+             matchers=na.priority_matchers([{"ticker": "CLNN", "name": "Clene"}]), moves={}, shown=[], event_fn=lambda t: (bt.classify(t) or {}).get("kind"))
+assert not q["list"] and q["rejected"][0]["why"].startswith("само едно от трите (събитие при назована компания)"), q
+print("  ✓ „FDA Accepts Clene’s New Drug Application …“ — един издател, само събитие → не минава (сама би минала само голяма новина)")
 
 print("OK")
