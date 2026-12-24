@@ -1163,6 +1163,11 @@ BIOTECH_GOOGLE_QUERIES = {"Fierce Biotech": "site:fiercebiotech.com", "BioSpace"
                           "регулатор и сделки": '(biotech OR biopharma) ("FDA approves" OR "FDA approval" OR "complete response letter" OR acquire OR licensing OR "public offering")'}
 BIOTECH_GOOGLE_PAUSE_SEC = float(os.getenv("BIOTECH_GOOGLE_PAUSE_SEC", 1.0))
 BIOTECH_GOOGLE_RETRY_SEC = (3, 10)                                        # паузите преди повторните опити при 429 / провал
+# 24.12.2026 (rec-2412, т. 2): таванът на времето за ВСИЧКИ заявки за новините (фийдовете + Google News по ден и заявка, с паузите и повторните опити). Последователно
+# в понеделник (5 дни × 5 заявки) при Google, който виси до таймаута — до ~40 мин.; с тавана — до 5 мин. Най-новият ден — пръв; при достигане — събраното и
+# „частично: N от M заявки“ в одита. Таймаутът на заявката — не повече от оставащото време.
+BIOTECH_NEWS_BUDGET_SEC = float(os.getenv("BIOTECH_NEWS_BUDGET_SEC", 300))
+BIOTECH_NEWS_REQUEST_TIMEOUT_SEC = 25
 BIOTECH_LIST_MAX = int(os.getenv("BIOTECH_LIST_MAX", 10))                # В6: до 10 новини с превод, по една на ред
 BIOTECH_EVENTS_MAX = int(os.getenv("BIOTECH_EVENTS_MAX", 12))
 BIOTECH_MAIN_ROWS = int(os.getenv("BIOTECH_MAIN_ROWS", 8))               # 28.12-б (т. 9): на главната — най-много 8 реда (събитията първи, новините допълват); останалото — в одита

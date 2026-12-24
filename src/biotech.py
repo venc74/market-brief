@@ -70,9 +70,9 @@ def parse_xbi(raw: bytes) -> tuple[str, list[dict]]:
     return r["as_of"], out
 
 
-def _get(url: str) -> bytes:
+def _get(url: str, timeout: float = 25) -> bytes:
     import requests
-    r = requests.get(url, timeout=25, headers=_UA)
+    r = requests.get(url, timeout=timeout, headers=_UA)
     if r.status_code != 200:
         raise RuntimeError(f"HTTP {r.status_code}")
     return r.content
@@ -330,44 +330,74 @@ def _rows(raw: bytes, source: str | None = None) -> list[dict]:
     return out
 
 
-def fetch_google(key: str, day: dt.date) -> list[dict]:
+def fetch_google(key: str, day: dt.date, timeout: float = 25) -> list[dict]:
     """Google News за един ден (UTC) по заявката config.BIOTECH_GOOGLE_QUERIES[key]. Вдига при провал (HTTP 429 …)."""
     q = f"{config.BIOTECH_GOOGLE_QUERIES[key]} after:{day} before:{day + dt.timedelta(days=1)}"
-    return _rows(_get(config.WATCH_FOREIGN_NEWS_URL.format(q=quote_plus(q))))
+    return _rows(_get(config.WATCH_FOREIGN_NEWS_URL.format(q=quote_plus(q)), timeout=timeout))
 
 
-def fetch_feed(name: str, url: str) -> list[dict]:
-    return _rows(_get(url), name)
+def fetch_feed(name: str, url: str, timeout: float = 25) -> list[dict]:
+    return _rows(_get(url, timeout=timeout), name)
 
 
-def collect(days: list[dt.date], google=None, feed=None, sleep=None) -> tuple[list[dict], dict, list[str]]:
+def collect(days: list[dt.date], google=None, feed=None, sleep=None, clock=None) -> tuple[list[dict], dict, list[str], dict | None]:
     """ПОСЛЕДОВАТЕЛНО (23.12: 40 заявки по 4 наведнъж → 429 на 17): фийдовете, после Google News по ден и заявка — с пауза и до два повторни опита.
-    → (редовете, {източник: грешка}, [днитe с поне една заявка, която мина])."""
+    24.12.2026 (rec-2412, т. 2): общо до config.BIOTECH_NEWS_BUDGET_SEC за всички заявки (с паузите и повторните опити; таймаутът на заявката — не повече от оставащото);
+    Google — от най-новия ден назад (таванът реже най-старото), редовете и грешките — в обичайния ред (без достигнат таван изходът е същият като до 24.12).
+    → (редовете, {източник: грешка}, [дните с поне една заявка, която мина], None или {"done", "total", "budget_sec"} — таванът е достигнат: пуснати N от M заявки)."""
     import time
-    google, feed, sleep = google or fetch_google, feed or fetch_feed, sleep or time.sleep
-    rows, errs, ok_days = [], {}, set()
+    clock, sleep = clock or time.monotonic, sleep or time.sleep
+    budget, t0 = config.BIOTECH_NEWS_BUDGET_SEC, clock()
+    left = lambda: budget - (clock() - t0)
+    cap = lambda: max(1.0, min(config.BIOTECH_NEWS_REQUEST_TIMEOUT_SEC, left()))
+    google = google or (lambda k, d: fetch_google(k, d, timeout=cap()))
+    feed = feed or (lambda n, u: fetch_feed(n, u, timeout=cap()))
+    keys = list(config.BIOTECH_GOOGLE_QUERIES)
+    total, done, stop = len(config.BIOTECH_FEEDS) + len(days) * len(keys), 0, False
+    rows, errs, ok_days, g_rows, g_errs = [], {}, set(), {}, {}
     for name, url in config.BIOTECH_FEEDS.items():
+        if left() <= 0:
+            stop = True
+            break
+        done += 1
         try:
             rows += feed(name, url)
         except Exception as e:
             errs[name] = str(e) if str(e).startswith("HTTP") else type(e).__name__
-    for d in days:
-        for key in config.BIOTECH_GOOGLE_QUERIES:
+    for d in sorted(days, reverse=True):
+        for key in keys:
+            if stop or left() <= 0:
+                stop = True
+                break
+            done += 1
             err = None
             for k, wait in enumerate((0,) + tuple(config.BIOTECH_GOOGLE_RETRY_SEC)):
                 if wait:
+                    if wait >= left():
+                        break                                                    # повторният опит не се събира в тавана — грешката остава
                     sleep(wait)
                 try:
-                    rows += [{**r, "query": key} for r in google(key, d)]
+                    g_rows[(d, key)] = [{**r, "query": key} for r in google(key, d)]
                     ok_days.add(d.isoformat())
                     err = None
                     break
                 except Exception as e:
                     err = str(e) if str(e).startswith("HTTP") else type(e).__name__
             if err:
-                errs[f"Google News {key} {d:%d.%m}"] = err
-            sleep(config.BIOTECH_GOOGLE_PAUSE_SEC)
-    return rows, errs, sorted(ok_days)
+                g_errs[(d, key)] = err
+            if left() > config.BIOTECH_GOOGLE_PAUSE_SEC:
+                sleep(config.BIOTECH_GOOGLE_PAUSE_SEC)
+        if stop:
+            break
+    for d in days:
+        for key in keys:
+            rows += g_rows.get((d, key), [])
+            if (d, key) in g_errs:
+                errs[f"Google News {key} {d:%d.%m}"] = g_errs[(d, key)]
+    partial = {"done": done, "total": total, "budget_sec": int(budget)} if done < total else None
+    if partial:
+        print(f"[biotech] новините — таванът от {budget:g} s: пуснати {done} от {total} заявки")
+    return rows, errs, sorted(ok_days), partial
 
 
 def _uniq(items: list[dict]) -> list[dict]:
@@ -999,7 +1029,9 @@ def build(today: str, since: dt.datetime, names: dict | None = None, *, now: dt.
     saved = _load(NEWS_NAME)
     state = saved.get("days") or {}
     window = [since.date() + dt.timedelta(days=i) for i in range((now.date() - since.date()).days + 1)]
-    rows, errs, ok_days = (collect_fn or collect)(window)
+    got = (collect_fn or collect)(window)
+    rows, errs, ok_days = got[:3]
+    partial = got[3] if len(got) > 3 else None                                   # 24.12.2026 (rec-2412, т. 2): таванът на времето
     lo, hi = since.strftime("%Y-%m-%dT%H:%MZ"), now.strftime("%Y-%m-%dT%H:%MZ")
     items = [r for r in _uniq(rows) if lo <= (r.get("published") or "") <= hi and not is_junk(r.get("title"), r.get("source"))]
     shown_k = {re.sub(r"\W+", "", str(x or "").lower())[:90] for x in shown or []}
@@ -1088,5 +1120,5 @@ def build(today: str, since: dt.datetime, names: dict | None = None, *, now: dt.
             "members": keep, "excluded": cut, "new_names": fresh,
             "events": ev["rows"][:config.BIOTECH_EVENTS_MAX], "events_more": max(0, len(ev["rows"]) - config.BIOTECH_EVENTS_MAX), "skipped": ev["skipped"], "fda": ev["fda"],
             "crl_note": crl_note,
-            "news": {"ok": ok, "n": len(items), "list": vis, "list_pool": len(pool), "errors": errs, "days": ok_days},
+            "news": {"ok": ok, "n": len(items), "list": vis, "list_pool": len(pool), "errors": errs, "days": ok_days, "partial": partial},
             "profiles": {t: {k: p.get(k) for k in ("cap_usd", "price", "ai", "industry")} for t, p in prof.items() if t in basket_t}}

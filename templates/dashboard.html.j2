@@ -890,11 +890,12 @@
   </div>{% endif %}
   {% if main and biotech.main_more %}<div class="small" style="font-size:12px;color:var(--muted);margin:4px 0">още {{ biotech.main_more }} — в одита</div>{% endif %}
   {% if biotech.notes %}<div class="small" style="font-size:12px;color:var(--yellow);margin:4px 0">⚠ {{ biotech.notes|join("; ") }}</div>{% endif %}
+  {% if biotech.partial and not main %}<div class="small biotech-partial" style="font-size:12px;color:var(--yellow);margin:4px 0">⚠ {{ biotech.partial }}</div>{% endif %}{# 24.12.2026 (rec-2412, т. 2): само в одита #}
   {% if not main %}{# 28.12-б (т. 8): съставът, изключените и „какво измерва“ — само в одита #}<details class="biotech-basket"><summary class="small" style="font-size:12px;color:var(--muted)">Съставът на кошницата ({{ biotech.members|length }})</summary><div class="small" style="font-size:12px;color:var(--muted);margin:4px 0">{% for m in biotech.members %}{{ m.name }} ({{ m.ticker }}{% if m.ai %} · ИИ{% endif %}{% if m.watched %} · наблюдаван{% endif %}){{ ", " if not loop.last else "" }}{% endfor %}</div></details>
   {% if biotech.excluded %}<details class="biotech-excluded"><summary class="small" style="font-size:12px;color:var(--muted)">Вън от темата по правилото ({{ biotech.excluded|length }})</summary><div class="small" style="font-size:12px;color:var(--muted);margin:4px 0">{% for m in biotech.excluded %}{{ m.ticker }} — {{ m.reason }}{{ "; " if not loop.last else "" }}{% endfor %}</div></details>{% endif %}
   <details class="biotech-rules"><summary class="small" style="font-size:11px;color:var(--muted)">▸ какво измерва</summary><div class="small" style="font-size:11px;color:var(--muted);margin-top:4px">{{ biotech.basket }}. {% for x in biotech.rules %}{{ x }}. {% endfor %}От кода, без AI; новините не се филтрират по тон.</div></details>{% endif %}
 </section>
-{% else %}<div class="small biotech-line" style="font-size:12.5px;color:var(--{{ 'yellow' if biotech.warn else 'muted' }});margin:24px 0 0">{{ biotech.line }}</div>{% endif %}{% endif %}
+{% else %}<div class="small biotech-line" style="font-size:12.5px;color:var(--{{ 'yellow' if biotech.warn or (biotech.partial and not main) else 'muted' }});margin:24px 0 0">{{ biotech.line }}{% if biotech.partial and not main %} · ⚠ {{ biotech.partial }}{% endif %}</div>{% endif %}{% endif %}
 
 {# 22.10.2026 (етап 4): крипто секцията — Cointelegraph (от 29.10 и CoinDesk) през AI подбор по индекс; заглавието и източникът — дословни (цените и COT за Bitcoin под новините — до 02.11) #}
 {% if crypto or (money_tile and money_tile.lines) %}
