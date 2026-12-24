@@ -21,7 +21,8 @@ jobs:
   tests:
     # втори преглед (10.10.2026): закрепено на 24.04 преди смяната на ubuntu-latest (19.10); на 26 — когато браузърният тест мине там
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # 24.12.2026: 15 → 25 — Tests за ca4c668 спря на 15 мин. (cancelled, не провал); времето расте с всеки пакет
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
 
