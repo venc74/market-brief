@@ -1278,5 +1278,972 @@
 "RPI LN|": "RPI.L",
 "002008 C2|": "002008.SZ"
 },
-"caps": {}
+"caps": {
+"ABBN.SW": {
+"cap_usd": 145971777217,
+"price_usd": 80.9927,
+"currency": "CHF",
+"fetched": "2026-12-24"
+},
+"AMD": {
+"cap_usd": 807043072000,
+"price_usd": 487.62,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"2395.TW": {
+"cap_usd": 21305051581,
+"price_usd": 24.4301,
+"currency": "TWD",
+"fetched": "2026-12-24"
+},
+"AVEX": {
+"cap_usd": 1349353344,
+"price_usd": 19.5,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"AGLT": {
+"cap_usd": 3519986944,
+"price_usd": 14.54,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"1590.TW": {
+"cap_usd": 6236187643,
+"price_usd": 31.1809,
+"currency": "TWD",
+"fetched": "2026-12-24"
+},
+"ALNT": {
+"cap_usd": 1372448128,
+"price_usd": 80.71,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"GOOGL": {
+"cap_usd": 3558129532928,
+"price_usd": 289.42,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"AMZN": {
+"cap_usd": 2954581770240,
+"price_usd": 273.24,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"AMBA": {
+"cap_usd": 1479737344,
+"price_usd": 33.23,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"APH": {
+"cap_usd": 193367851008,
+"price_usd": 78.31,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"ADI": {
+"cap_usd": 175028125696,
+"price_usd": 362.62,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"455900.KS": {
+"cap_usd": null,
+"price_usd": 22.5851,
+"currency": "KRW",
+"fetched": "2026-12-24"
+},
+"APTV": {
+"cap_usd": 7552666624,
+"price_usd": 37.31,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"ATS.TO": {
+"cap_usd": 1753185369,
+"price_usd": 18.2842,
+"currency": "CAD",
+"fetched": "2026-12-24"
+},
+"AUR": {
+"cap_usd": 6990749696,
+"price_usd": 3.46,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"ADSK": {
+"cap_usd": 44886401024,
+"price_usd": 215.8,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"AUTO.OL": {
+"cap_usd": 5916414159,
+"price_usd": 1.7797,
+"currency": "NOK",
+"fetched": "2026-12-24"
+},
+"688297.SS": {
+"cap_usd": 3339983182,
+"price_usd": 4.9481,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"BIDU": {
+"cap_usd": 21346652160,
+"price_usd": 62.84,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"2590.HK": {
+"cap_usd": 1827011123,
+"price_usd": 0.8485,
+"currency": "HKD",
+"fetched": "2026-12-24"
+},
+"688169.SS": {
+"cap_usd": 6257192780,
+"price_usd": 24.1043,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"CLS.TO": {
+"cap_usd": 28741559994,
+"price_usd": 227.9054,
+"currency": "CAD",
+"fetched": "2026-12-24"
+},
+"002979.SZ": {
+"cap_usd": 2956192826,
+"price_usd": 9.3528,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"600111.SS": {
+"cap_usd": 18797065733,
+"price_usd": 5.1996,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"3881.HK": {
+"cap_usd": 389728765,
+"price_usd": 0.89,
+"currency": "HKD",
+"fetched": "2026-12-24"
+},
+"CGNX": {
+"cap_usd": 8196644352,
+"price_usd": 48.68,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"COHR": {
+"cap_usd": 51549995008,
+"price_usd": 261.73,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"7779.T": {
+"cap_usd": 215092568,
+"price_usd": 1.0188,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"6383.T": {
+"cap_usd": 10913780094,
+"price_usd": 29.5133,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"6622.T": {
+"cap_usd": 1761716479,
+"price_usd": 14.9233,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"DE": {
+"cap_usd": 172036194304,
+"price_usd": 638.08,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"2308.TW": {
+"cap_usd": 81387014152,
+"price_usd": 31.3323,
+"currency": "TWD",
+"fetched": "2026-12-24"
+},
+"000150.KS": {
+"cap_usd": 8512504097,
+"price_usd": 499.6442,
+"currency": "KRW",
+"fetched": "2026-12-24"
+},
+"454910.KS": {
+"cap_usd": 2796831915,
+"price_usd": 43.1477,
+"currency": "KRW",
+"fetched": "2026-12-24"
+},
+"DUE.DE": {
+"cap_usd": 1061576628,
+"price_usd": 15.3402,
+"currency": "EUR",
+"fetched": "2026-12-24"
+},
+"603486.SS": {
+"cap_usd": 4771328635,
+"price_usd": 8.2119,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"688165.SS": {
+"cap_usd": 1242091491,
+"price_usd": 2.3805,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"EH": {
+"cap_usd": 191130304,
+"price_usd": 2.52,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"EKTA-B.ST": {
+"cap_usd": 2193170041,
+"price_usd": 5.7395,
+"currency": "SEK",
+"fetched": "2026-12-24"
+},
+"EMR": {
+"cap_usd": 90261667840,
+"price_usd": 164.4,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"002747.SZ": {
+"cap_usd": 4231873965,
+"price_usd": 4.3702,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"EXA.PA": {
+"cap_usd": 2345533340,
+"price_usd": 138.2331,
+"currency": "EUR",
+"fetched": "2026-12-24"
+},
+"6954.T": {
+"cap_usd": 35485992580,
+"price_usd": 38.4784,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"FFR": {
+"cap_usd": 18453054,
+"price_usd": 0.6492,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"6134.T": {
+"cap_usd": 2880566229,
+"price_usd": 33.4957,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"G1A.DE": {
+"cap_usd": 12558485064,
+"price_usd": 77.1819,
+"currency": "EUR",
+"fetched": "2026-12-24"
+},
+"3443.TW": {
+"cap_usd": 26146606908,
+"price_usd": 195.1079,
+"currency": "TWD",
+"fetched": "2026-12-24"
+},
+"GMED": {
+"cap_usd": 10661322752,
+"price_usd": 80.48,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"1021.HK": {
+"cap_usd": 384774641,
+"price_usd": 0.7005,
+"currency": "HKD",
+"fetched": "2026-12-24"
+},
+"GXO": {
+"cap_usd": 6522913792,
+"price_usd": 57.71,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"002008.SZ": {
+"cap_usd": 7140153592,
+"price_usd": 6.9349,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"6324.T": {
+"cap_usd": 4024144579,
+"price_usd": 42.5041,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"HSAI": {
+"cap_usd": 2623150592,
+"price_usd": 16.81,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"HEXA-B.ST": {
+"cap_usd": 27699503194,
+"price_usd": 10.3188,
+"currency": "SEK",
+"fetched": "2026-12-24"
+},
+"6258.T": {
+"cap_usd": 688403418,
+"price_usd": 23.0611,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"2049.TW": {
+"cap_usd": 4225200418,
+"price_usd": 11.9426,
+"currency": "TWD",
+"fetched": "2026-12-24"
+},
+"2317.TW": {
+"cap_usd": 95865015520,
+"price_usd": 6.8114,
+"currency": "TWD",
+"fetched": "2026-12-24"
+},
+"9660.HK": {
+"cap_usd": 7332145406,
+"price_usd": 0.4619,
+"currency": "HKD",
+"fetched": "2026-12-24"
+},
+"ILMN": {
+"cap_usd": 35064791040,
+"price_usd": 231.91,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"IFX.DE": {
+"cap_usd": 68388274430,
+"price_usd": 52.5799,
+"currency": "EUR",
+"fetched": "2026-12-24"
+},
+"ISRG": {
+"cap_usd": 151136665600,
+"price_usd": 436.0,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"IPGP": {
+"cap_usd": 2822115328,
+"price_usd": 66.39,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"JBL": {
+"cap_usd": 31064524800,
+"price_usd": 302.65,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"JBTM": {
+"cap_usd": 6715719680,
+"price_usd": 131.48,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"JEN.DE": {
+"cap_usd": 2251370130,
+"price_usd": 39.3334,
+"currency": "EUR",
+"fetched": "2026-12-24"
+},
+"601100.SS": {
+"cap_usd": 23990765361,
+"price_usd": 17.8926,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"JOBY": {
+"cap_usd": 3680244736,
+"price_usd": 3.62,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"KALMAR.HE": {
+"cap_usd": 2492594834,
+"price_usd": 39.0129,
+"currency": "EUR",
+"fetched": "2026-12-24"
+},
+"KARN.SW": {
+"cap_usd": 1997262212,
+"price_usd": 258.8069,
+"currency": "CHF",
+"fetched": "2026-12-24"
+},
+"603662.SS": {
+"cap_usd": 2863895306,
+"price_usd": 10.1777,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"6861.T": {
+"cap_usd": 117541149303,
+"price_usd": 96.6591,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"688160.SS": {
+"cap_usd": 1651330148,
+"price_usd": 18.0797,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"KGX.DE": {
+"cap_usd": 4457205840,
+"price_usd": 33.9921,
+"currency": "EUR",
+"fetched": "2026-12-24"
+},
+"KDK": {
+"cap_usd": 271140736,
+"price_usd": 1.31,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"098460.KQ": {
+"cap_usd": 1224162117,
+"price_usd": 18.5026,
+"currency": "KRW",
+"fetched": "2026-12-24"
+},
+"KRN.DE": {
+"cap_usd": 3611215627,
+"price_usd": 114.304,
+"currency": "EUR",
+"fetched": "2026-12-24"
+},
+"688017.SS": {
+"cap_usd": 9156488471,
+"price_usd": 49.9454,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"LYC.AX": {
+"cap_usd": 10578052506,
+"price_usd": 10.4999,
+"currency": "AUD",
+"fetched": "2026-12-24"
+},
+"MELE.BR": {
+"cap_usd": 2386358793,
+"price_usd": 60.9978,
+"currency": "EUR",
+"fetched": "2026-12-24"
+},
+"MCHP": {
+"cap_usd": 36378628096,
+"price_usd": 66.845,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"2431.HK": {
+"cap_usd": 71028748,
+"price_usd": 0.1633,
+"currency": "HKD",
+"fetched": "2026-12-24"
+},
+"2464.TW": {
+"cap_usd": 1297461036,
+"price_usd": 5.7064,
+"currency": "TWD",
+"fetched": "2026-12-24"
+},
+"6503.T": {
+"cap_usd": 66985103127,
+"price_usd": 32.9771,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"MPWR": {
+"cap_usd": 70695067648,
+"price_usd": 1449.62,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"MOG-A": {
+"cap_usd": 11406172160,
+"price_usd": 342.41,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"MP": {
+"cap_usd": 7144980480,
+"price_usd": 40.08,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"6268.T": {
+"cap_usd": 3185658384,
+"price_usd": 27.7598,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"348340.KS": {
+"cap_usd": null,
+"price_usd": 22.6226,
+"currency": "KRW",
+"fetched": "2026-12-24"
+},
+"6594.T": {
+"cap_usd": 15266547085,
+"price_usd": 13.318,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"601689.SS": {
+"cap_usd": 13932760724,
+"price_usd": 8.0173,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"002896.SZ": {
+"cap_usd": 1865395716,
+"price_usd": 9.492,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"NDSN": {
+"cap_usd": 17990354944,
+"price_usd": 324.53,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"NOVT": {
+"cap_usd": 5312079872,
+"price_usd": 140.45,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"NXPI": {
+"cap_usd": 67988770816,
+"price_usd": 269.74,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"OCTV": {
+"cap_usd": 5486868480,
+"price_usd": 20.44,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"OMCL": {
+"cap_usd": 1448843520,
+"price_usd": 31.5,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"6645.T": {
+"cap_usd": 6115189770,
+"price_usd": 31.1001,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"ONDS": {
+"cap_usd": 2811827456,
+"price_usd": 4.7,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"688686.SS": {
+"cap_usd": 2642063233,
+"price_usd": 21.6145,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"6914.T": {
+"cap_usd": 708551688,
+"price_usd": 19.8813,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"OUST": {
+"cap_usd": 2101588480,
+"price_usd": 28.79,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"PONY": {
+"cap_usd": 1279500416,
+"price_usd": 2.94,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"PRCT": {
+"cap_usd": 1787071872,
+"price_usd": 31.06,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"PTC": {
+"cap_usd": 21415915520,
+"price_usd": 196.43,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"QCOM": {
+"cap_usd": 175683305472,
+"price_usd": 164.19,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"277810.KS": {
+"cap_usd": null,
+"price_usd": 116.8583,
+"currency": "KRW",
+"fetched": "2026-12-24"
+},
+"RPI.L": {
+"cap_usd": 1432429870,
+"price_usd": 7.392,
+"currency": "GBp",
+"fetched": "2026-12-24"
+},
+"RBC": {
+"cap_usd": 17042646016,
+"price_usd": 538.27,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"RRX": {
+"cap_usd": 11406106624,
+"price_usd": 171.27,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"6723.T": {
+"cap_usd": 28654483690,
+"price_usd": 15.6797,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"RSW.L": {
+"cap_usd": 5127946291,
+"price_usd": 70.48,
+"currency": "GBp",
+"fetched": "2026-12-24"
+},
+"RR": {
+"cap_usd": 148319664,
+"price_usd": 0.6589,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"2498.HK": {
+"cap_usd": 839484158,
+"price_usd": 1.8221,
+"currency": "HKD",
+"fetched": "2026-12-24"
+},
+"090360.KQ": {
+"cap_usd": 492265619,
+"price_usd": 50.4888,
+"currency": "KRW",
+"fetched": "2026-12-24"
+},
+"300757.SZ": {
+"cap_usd": 5485108450,
+"price_usd": 30.4508,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"108490.KS": {
+"cap_usd": null,
+"price_usd": 16.7797,
+"currency": "KRW",
+"fetched": "2026-12-24"
+},
+"ROK": {
+"cap_usd": 44219576320,
+"price_usd": 402.88,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"IOT": {
+"cap_usd": 25109741568,
+"price_usd": 42.74,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"SHA0.DE": {
+"cap_usd": 5501144694,
+"price_usd": 5.822,
+"currency": "EUR",
+"fetched": "2026-12-24"
+},
+"SU.PA": {
+"cap_usd": 148598022980,
+"price_usd": 252.911,
+"currency": "EUR",
+"fetched": "2026-12-24"
+},
+"ST": {
+"cap_usd": 5493524992,
+"price_usd": 37.74,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"SERV": {
+"cap_usd": 186315664,
+"price_usd": 2.12,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"2252.HK": {
+"cap_usd": 2787237127,
+"price_usd": 2.7026,
+"currency": "HKD",
+"fetched": "2026-12-24"
+},
+"2432.HK": {
+"cap_usd": 1052592060,
+"price_usd": 2.3925,
+"currency": "HKD",
+"fetched": "2026-12-24"
+},
+"2675.HK": {
+"cap_usd": 1236273127,
+"price_usd": 3.1925,
+"currency": "HKD",
+"fetched": "2026-12-24"
+},
+"300124.SZ": {
+"cap_usd": 24448358594,
+"price_usd": 9.0159,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"300100.SZ": {
+"cap_usd": 2496535741,
+"price_usd": 4.3118,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"300024.SZ": {
+"cap_usd": 3155007934,
+"price_usd": 2.0152,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"SIE.DE": {
+"cap_usd": 215157357387,
+"price_usd": 281.5405,
+"currency": "EUR",
+"fetched": "2026-12-24"
+},
+"6273.T": {
+"cap_usd": 25214416818,
+"price_usd": 404.6653,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"9984.T": {
+"cap_usd": 158950413840,
+"price_usd": 27.8894,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"058610.KQ": {
+"cap_usd": 1742690787,
+"price_usd": 78.5797,
+"currency": "KRW",
+"fetched": "2026-12-24"
+},
+"STMMI.MI": {
+"cap_usd": 39969816970,
+"price_usd": 44.8029,
+"currency": "EUR",
+"fetched": "2026-12-24"
+},
+"SSYS": {
+"cap_usd": 468644128,
+"price_usd": 5.32,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"SYM": {
+"cap_usd": 20383217664,
+"price_usd": 33.62,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"TMUS": {
+"cap_usd": 179525517312,
+"price_usd": 169.48,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"TEL": {
+"cap_usd": 62536806400,
+"price_usd": 218.13,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"TECN.SW": {
+"cap_usd": 3815373828,
+"price_usd": 309.644,
+"currency": "CHF",
+"fetched": "2026-12-24"
+},
+"4585.TW": {
+"cap_usd": 773358500,
+"price_usd": 7.3109,
+"currency": "TWD",
+"fetched": "2026-12-24"
+},
+"TDY": {
+"cap_usd": 30841636864,
+"price_usd": 669.94,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"TER": {
+"cap_usd": 35345084416,
+"price_usd": 226.39,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"278A.T": {
+"cap_usd": 860629243,
+"price_usd": 39.8244,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"TXN": {
+"cap_usd": 268374343680,
+"price_usd": 293.7,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"6481.T": {
+"cap_usd": 3852945984,
+"price_usd": 34.3786,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"688277.SS": {
+"cap_usd": 804492268,
+"price_usd": 1.7247,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"9880.HK": {
+"cap_usd": 5155721615,
+"price_usd": 10.0931,
+"currency": "HKD",
+"fetched": "2026-12-24"
+},
+"688836.SS": {
+"cap_usd": 43924706749,
+"price_usd": 108.5997,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"UMAC": {
+"cap_usd": 603733120,
+"price_usd": 11.63,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"WRD": {
+"cap_usd": 1000026624,
+"price_usd": 3.04,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"1810.HK": {
+"cap_usd": 82929626045,
+"price_usd": 3.2257,
+"currency": "HKD",
+"fetched": "2026-12-24"
+},
+"XPEV": {
+"cap_usd": 9073223680,
+"price_usd": 9.47,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"XTND": {
+"cap_usd": 681953984,
+"price_usd": 2.6,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"6506.T": {
+"cap_usd": 7274060299,
+"price_usd": 28.0376,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"603666.SS": {
+"cap_usd": 860056530,
+"price_usd": 4.1846,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"6841.T": {
+"cap_usd": 7100784279,
+"price_usd": 28.5501,
+"currency": "JPY",
+"fetched": "2026-12-24"
+},
+"388720.KS": {
+"cap_usd": null,
+"price_usd": 20.3004,
+"currency": "KRW",
+"fetched": "2026-12-24"
+},
+"ZBRA": {
+"cap_usd": 15288825856,
+"price_usd": 324.69,
+"currency": "USD",
+"fetched": "2026-12-24"
+},
+"2729.HK": {
+"cap_usd": 429139504,
+"price_usd": 1.0029,
+"currency": "HKD",
+"fetched": "2026-12-24"
+},
+"002050.SZ": {
+"cap_usd": 22701996805,
+"price_usd": 5.3958,
+"currency": "CNY",
+"fetched": "2026-12-24"
+},
+"002472.SZ": {
+"cap_usd": 7241009154,
+"price_usd": 8.5189,
+"currency": "CNY",
+"fetched": "2026-12-24"
+}
+}
 }
