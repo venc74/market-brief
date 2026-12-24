@@ -539,15 +539,12 @@ def run(recompute: dict | None = None) -> dict:
     _gap_map = {g["day"]: bool(g.get("yahoo", g.get("fill") and g.get("fill_src") != "record")) for g in bar_gaps.get("gaps") or [] if g.get("day")}
     _gap_rec = {g["day"]: bar_record.load(g["day"]) for g in bar_gaps.get("gaps") or [] if g.get("day") and g.get("record")} if config.BAR_RECORD else {}
     _stale = bool(_bf_m.get("expected") and (_bf_m.get("second") or _bf_m.get("ok") is False))
-    if config.BAR_RECORD:
+    if config.BAR_RECORD:                                                         # 24.12.2026: грешка не вдига — днес без запис; банерът — от стъпката „bar_record“
         bar_record.set_days(_bf_m.get("expected") or bar_freshness.expected_session(dt.date.fromisoformat(today)))
     if _stale or _gap_map or config.BAR_RECORD:
         day_fill.install(_bf_m["expected"] if _stale else None, bool(_bf_m.get("second")), gaps=_gap_map, records=_gap_rec, capture=bool(config.BAR_RECORD))
     day_fill.set_unchecked(bar_gaps.get("gaps"), _bf_m.get("expected"))
-    entry_timing.KNOWN_DD = {}                                                    # gap-2412 (т. 2): присъдата от брифа, проверил деня (за деня на дупката)
-    for _d, _r in _gap_rec.items():
-        for _s, _v in ((_r or {}).get("verdict") or {}).items():
-            entry_timing.KNOWN_DD.setdefault(_s, {})[_d] = {**_v, "from": bar_record.label(_r)}
+    entry_timing.KNOWN_DD = bar_record.verdicts(_gap_rec)                         # gap-2412 (т. 2): присъдата от брифа, проверил деня (за деня на дупката); грешка → {}
     # 17.12.2026 (пакет 17.12, А6): сесиите, които предишният бриф нямаше (застоял бар) — distribution days, макрото и книгите по Уиш ги описват / наваксват
     missed_sessions = bar_freshness.missed_sessions(data_rhythm.previous_brief(today) or {}, today, _bf_m.get("data_from") if _bf_m.get("ok") is False else None)
     entry_timing.MISSED_SESSIONS = list(missed_sessions)
@@ -1318,6 +1315,7 @@ def run(recompute: dict | None = None) -> dict:
                                                          consequence="груповото движение в биотеха не е проверено днес")}
     # 24.12.2026 (gap-2412, т. 1): проверените бари от това пускане → data/bar_record/<ден>.json (първият проверен запис остава; пазят се BAR_RECORD_KEEP_SESSIONS сесии)
     bar_record_out = steps.step("bar_record", bar_record.save, fallback=None, enabled=bool(config.BAR_RECORD), label="Записът на проверените дневни бари",
+                                failed_if=lambda v: (v or {}).get("error"),
                                 consequence="дупка в историята на Yahoo за днешните сесии ще се попълва само от брифа и от Yahoo")
     brief = {
         "bar_record": bar_record_out,                                    # 24.12.2026 (gap-2412): {"days": {ден: {"added", "total"}}, "removed", "bytes"}

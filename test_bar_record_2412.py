@@ -180,4 +180,25 @@ assert sessions.one_session("2026-12-24", "2026-12-28") and not sessions.one_ses
 assert sessions.one_session(pd.Timestamp("2026-12-22", tz="America/New_York"), pd.Timestamp("2026-12-23", tz="America/New_York"))
 assert sessions.one_session("2026-12-25", "2026-12-28"), "ден извън календара — не се съди"
 print("  ✓ 21.12 → 23.12 — две сесии (без промяна за деня); 24.12 → 28.12 — една (празник и уикенд)")
+
+print("── 8. грешка в записа не спира брифа — провал на стъпката и банер до мястото (24.12) ──")
+from src import steps
+br.reset(); br.set_days("2026-12-23")
+bad = pd.DataFrame({"Close": ["x", None]}, index=["не-дата", "2026-12-23"])                   # СИНТЕТИЧНО: счупен кадър
+assert br.capture(bad, "SPY", False) == 0                                                     # не вдига — 0 реда
+rd = pathlib.Path(tempfile.mkdtemp(prefix="mb_brerr_"))
+(rd / "2026-12-22.json").write_text("{счупен", encoding="utf-8")                              # повреден файл → като без запис
+assert br.load("2026-12-22", base=rd, briefs=rd) is None
+br.reset(); assert br.set_days("не-дата") == [] and not br.DAYS                                 # main: set_days не вдига — днес без запис
+assert br.verdicts({"2026-12-22": {"verdict": {"SPY": None}}}) == {} and len(br.ERROR) == 2      # счупена присъда → {} („не е проверен“)
+br.ERROR[:] = ["дните за запис: ValueError: тест"]
+steps.RUN.clear()
+v = steps.step("bar_record", lambda: br.save(rd), fallback=None, label="Записът на проверените дневни бари", failed_if=lambda v: (v or {}).get("error"),
+               consequence="дупка в историята на Yahoo за днешните сесии ще се попълва само от брифа и от Yahoo")
+r = steps.result("bar_record")
+assert v["error"] == "дните за запис: ValueError: тест" and r.status == "failed", (v, r)
+w = [x.get("message") or "" for x in steps.warnings([])]
+assert any("Записът на проверените дневни бари" in m for m in w), w
+br.reset(); steps.RUN.clear()
+print(f"  ✓ счупен кадър → 0 реда; повреден файл → без запис; паднала подготовка → стъпката „провал“, банер: «{next(m for m in w if 'Записът' in m)[:110]}…»")
 print("OK")

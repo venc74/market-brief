@@ -32,6 +32,7 @@ DAYS: set = set()            # дните, които се записват в �
 LOADED: dict = {}            # {ден: запис} — кеш за пускането
 _LOCK = threading.Lock()
 _SKIP = ("=", ".")           # ES=F, EURUSD=X, 6324.T, 2049.TW — друг календар
+ERROR: list = []             # 24.12.2026: грешка при подготовката в main (set_days / присъдата) — брифът върви без записа; стъпката „bar_record“ я казва (банер)
 
 
 def _num(v):
@@ -51,22 +52,42 @@ def reset() -> None:
         RECORD.clear()
         DAYS.clear()
         LOADED.clear()
+        ERROR.clear()
 
 
 def set_days(last_day: str | None, back: int | None = None) -> list[str]:
-    """Дните за запис: last_day (последната завършена сесия) и BAR_RECORD_BACK − 1 сесии преди нея. → списъкът."""
+    """Дните за запис: last_day (последната завършена сесия) и BAR_RECORD_BACK − 1 сесии преди нея. → списъкът. Не вдига (24.12): грешка → без запис днес, ERROR → банер."""
     DAYS.clear()
     if not last_day:
         return []
-    back = back or config.BAR_RECORD_BACK
-    d, out = dt.date.fromisoformat(str(last_day)[:10]), []
-    if not _ss.is_session(d):
-        d = _ss.prev_session(d)
-    for _ in range(max(1, back)):
-        out.append(d.isoformat())
-        d = _ss.prev_session(d)
+    try:
+        back = back or config.BAR_RECORD_BACK
+        d, out = dt.date.fromisoformat(str(last_day)[:10]), []
+        if not _ss.is_session(d):
+            d = _ss.prev_session(d)
+        for _ in range(max(1, back)):
+            out.append(d.isoformat())
+            d = _ss.prev_session(d)
+    except Exception as e:
+        ERROR.append(f"дните за запис: {type(e).__name__}: {e}")
+        print(f"[bar_record] ⚠ {ERROR[-1]} — днес без запис")
+        return []
     DAYS.update(out)
     return sorted(out)
+
+
+def verdicts(recs: dict) -> dict:
+    """{ден на дупката: запис} → {SPY / QQQ: {ден: {pct, vol_up, dd, from}}} за entry_timing.KNOWN_DD. Не вдига (24.12): грешка → {} (денят — „не е проверен“), ERROR → банер."""
+    out = {}
+    try:
+        for d, r in (recs or {}).items():
+            for s, v in ((r or {}).get("verdict") or {}).items():
+                out.setdefault(s, {})[d] = {**v, "from": label(r)}
+    except Exception as e:
+        ERROR.append(f"присъдата от записа: {type(e).__name__}: {e}")
+        print(f"[bar_record] ⚠ {ERROR[-1]} — distribution days за деня на дупката: „не е проверен“")
+        return {}
+    return out
 
 
 def _day_of(ts) -> str:
@@ -143,7 +164,7 @@ def save(base=None, now: dt.datetime | None = None) -> dict:
     """
     base = pathlib.Path(base or config.BAR_RECORD_DIR)
     now = (now or dt.datetime.now(dt.timezone.utc)).replace(microsecond=0).isoformat()
-    out = {"days": {}, "removed": []}
+    out = {"days": {}, "removed": [], **({"error": "; ".join(ERROR)} if ERROR else {})}       # 24.12.2026: подготовката в main е паднала → стъпката — „провал“ (банер)
     with _LOCK:
         snap = {d: {m: dict(v) for m, v in r.items()} for d, r in RECORD.items()}
     if not snap:
