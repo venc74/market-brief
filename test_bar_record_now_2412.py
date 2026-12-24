@@ -4,8 +4,11 @@
   2. РЕАЛНО: tests/fixtures/bar_gap_2026-12-23.json — Yahoo на 23.12 в 14:55 Ню Йорк (борсата е отворена; барът за 23.12 е частичен, 22.12 липсва):
      пускане тогава записва 21.12 и 18.12, НЕ и 23.12 („първият запис печели“ — частичен бар би останал завинаги);
   3. СИНТЕТИЧНО (редът за 24.12 — добавен към реалните бари): 24.12 при отворена борса и 10 мин. след съкратеното затваряне — без 24.12; 25.12 (Коледа) — с 24.12;
+     ден, който Yahoo няма (22.12 във fixture-а), се пита наново във всяко пускане, докато е в прозореца (24.12 Yahoo върна 22.12);
   4. вече записан ден — нищо; непълен (сутрешният бриф в нощното обновяване на Yahoo) — допълва се, записаното не се пипа; тикърите — от последния запис преди деня
      (иначе универсът) + основните ETF-и; паднала партида — другите се записват;
+  4б. (24.12, живият запис: 23.12 — adj 743 срещу 943) тикърите — обединението на последните BAR_RECORD_BACK записа (един непълен не свива списъка); „вече записан“ —
+     целият прозорец, не само последният ден (по-ранен непълен ден се допълва);
   5. workflow-ът: стъпката е след карето и след връщането при паднало преизчисляване, continue-on-error, до 6 мин., и при празник; commit-ът качва data/bar_record.
 Без мрежа, без data/. Пускане: python test_bar_record_now_2412.py
 """
@@ -88,7 +91,7 @@ r = br.record_now(dt.datetime(2026, 12, 24, 15, 0, tzinfo=UTC), base=base3, fetc
 assert r["day"] == "2026-12-23" and not (base3 / "2026-12-24.json").exists()
 assert "SPY" in json.loads((base3 / "2026-12-23.json").read_text(encoding="utf-8"))["raw"]
 r = br.record_now(dt.datetime(2026, 12, 24, 18, 10, tzinfo=UTC), base=base3, fetch=fake_fetch(part24))
-assert r.get("skipped") and not (base3 / "2026-12-24.json").exists(), r       # 13:10 — още не; 23.12 вече е записан
+assert r["day"] == "2026-12-23" and r["incomplete"] == ["2026-12-22"] and not (base3 / "2026-12-24.json").exists(), r   # 13:10 — още не; 22.12 — Yahoo го няма (дупката) → пак се пита
 r = br.record_now(dt.datetime(2026, 12, 25, 13, 5, tzinfo=UTC), base=base3, fetch=fake_fetch(part24))
 d24 = json.loads((base3 / "2026-12-24.json").read_text(encoding="utf-8"))
 assert r["day"] == "2026-12-24" and d24["raw"]["SPY"][3] == 734.5 and d24["adj"]["SPY"][3] == 734.5, d24
@@ -97,12 +100,12 @@ print("  ✓ 24.12 в 10:00 и в 13:10 — без 24.12; 25.12 в 14:05 Бер�
 
 print("── 4. вече записан — нищо; тикърите от последния запис; паднала партида ──")
 r = br.record_now(dt.datetime(2026, 12, 25, 14, 5, tzinfo=UTC), base=base3, fetch=fake_fetch(part24))
-assert r == {"day": "2026-12-24", "skipped": "24.12 вече е записан"}, r        # второто пускане на 25.12 (15:05 Берлин)
+assert r["day"] == "2026-12-24" and r["incomplete"] == ["2026-12-22"] and all(v["added"] == 0 for v in r["days"].values()), r   # второто пускане на 25.12 (15:05 Берлин): 22.12 — пак се пита, нищо ново
 base4 = pathlib.Path(_tmp.name) / "rec4"; base4.mkdir()
 many = {f"T{i:03d}": [0, 0, 0, 1.0, 1, None] for i in range(60)}
 (base4 / "2026-12-22.json").write_text(json.dumps({"raw": {**many, "AAPL": [0] * 6}, "adj": {"MSFT": [0] * 6, **many}}), encoding="utf-8")
 tk = br._now_tickers(base4, "2026-12-23")
-assert tk["from"] == "2026-12-22" and "AAPL" in tk["raw"] and "AAPL" not in tk["adj"] and "MSFT" in tk["adj"], tk["from"]
+assert tk["from"] == "2026-12-22" and tk["files"] == ["2026-12-22"] and "AAPL" in tk["raw"] and "AAPL" not in tk["adj"] and "MSFT" in tk["adj"], tk["from"]
 assert all(c in tk["raw"] and c in tk["adj"] for c in config.BAR_RECORD_NOW_CORE)
 old_chunk = config.BAR_RECORD_NOW_CHUNK
 config.BAR_RECORD_NOW_CHUNK = 2
@@ -118,10 +121,34 @@ r6 = br.record_now(dt.datetime(2026, 12, 24, 13, 5, tzinfo=UTC), base=base6, fet
 d6 = json.loads((base6 / "2026-12-23.json").read_text(encoding="utf-8"))
 assert r6["day"] == "2026-12-23" and not r6.get("skipped") and d6["raw"]["SPY"] == SYN and d6["adj"]["SPY"] == SYN, r6        # записаното не се пипа
 assert {"QQQ", "AAPL", "IWM"} <= set(d6["raw"]) and len(d6["raw"]) >= config.BAR_RECORD_NOW_FULL_SHARE * 11 and d6["recorded"]["first"] == "2026-12-24T06:40:00+00:00"
-assert br.record_now(dt.datetime(2026, 12, 24, 14, 5, tzinfo=UTC), base=base6, fetch=fake_fetch()).get("skipped")
-print(f"  ✓ непълен ден (сутринта — само SPY) → допълнен до {len(d6['raw'])} (SPY — сутрешният ред); после — „вече е записан“")
-print(f"  ✓ второто пускане — „{br.record_now(dt.datetime(2026, 12, 25, 14, 5, tzinfo=UTC), base=base3, fetch=fake_fetch(part24))['skipped']}“; "
+assert br.record_now(dt.datetime(2026, 12, 24, 14, 5, tzinfo=UTC), base=base6, fetch=fake_fetch())["incomplete"] == ["2026-12-22"]   # 23.12 — вече пълен; 22.12 — дупката
+print(f"  ✓ непълен ден (сутринта — само SPY) → допълнен до {len(d6['raw'])} (SPY — сутрешният ред); после — 23.12 вече е пълен")
+print(f"  ✓ второто пускане — непълни: {br.record_now(dt.datetime(2026, 12, 25, 14, 5, tzinfo=UTC), base=base3, fetch=fake_fetch(part24))['incomplete']} (дупката на Yahoo — пак се пита, нищо ново); "
       f"тикърите — от последния запис ≥ {config.BAR_RECORD_NOW_MIN_TICKERS}; паднала партида — другите записани ({r['fetched']['raw']})")
+
+print("── 4б. брифът в нощното обновяване (СИНТЕТИЧНО, по живия запис от 24.12: 23.12 — adj 743 срещу 943 за 22.12) — списъкът не се свива ──")
+T = ALL + [f"T{i:03d}" for i in range(60)]                                   # 71 тикъра; T### — СИНТЕТИЧНИ (бари = SPY / 10)
+ROW = [1.0, 1.0, 1.0, 1.0, 1, None]
+row24 = lambda t: [{"date": "2026-12-24", "Open": 70.0, "High": 71.0, "Low": 69.0, "Close": 70.5, "Volume": 1e6}]
+ext24 = {t: row24(t) for t in T}
+def seed(b, adj23, with24=False):
+    b.mkdir()
+    for d in ("2026-12-21", "2026-12-22", "2026-12-23") + (("2026-12-24",) if with24 else ()):
+        adj = T if d != "2026-12-23" else T[:adj23]
+        (b / f"{d}.json").write_text(json.dumps({"day": d, "recorded": {"first": f"{d}T21:00:00+00:00"}, "raw": {t: ROW for t in T}, "adj": {t: ROW for t in adj}}), encoding="utf-8")
+b7 = pathlib.Path(_tmp.name) / "rec7"; seed(b7, 50)
+tk7 = br._now_tickers(b7, "2026-12-24")
+assert len(tk7["adj"]) == 71 and tk7["files"] == ["2026-12-21", "2026-12-22", "2026-12-23"] and tk7["from"] == "2026-12-23", (len(tk7["adj"]), tk7["files"])
+r7 = br.record_now(dt.datetime(2026, 12, 25, 13, 5, tzinfo=UTC), base=b7, fetch=fake_fetch(ext24))
+d23 = json.loads((b7 / "2026-12-23.json").read_text(encoding="utf-8")); d24 = json.loads((b7 / "2026-12-24.json").read_text(encoding="utf-8"))
+assert r7["fetched"]["adj"]["asked"] == 71 and len(d24["adj"]) == 71 and len(d23["adj"]) == 71, (r7["fetched"], len(d24["adj"]), len(d23["adj"]))
+assert d23["adj"]["SPY"] == ROW and r7["incomplete"] == ["2026-12-23", "2026-12-24"], r7["incomplete"]     # записаното не се пипа; непълни — 23.12 (adj) и 24.12 (няма го)
+b8 = pathlib.Path(_tmp.name) / "rec8"; seed(b8, 50, with24=True)               # 24.12 — пълен, 23.12 — непълен в adj
+r8 = br.record_now(dt.datetime(2026, 12, 25, 14, 5, tzinfo=UTC), base=b8, fetch=fake_fetch(ext24))
+assert not r8.get("skipped") and r8["incomplete"] == ["2026-12-23"] and len(json.loads((b8 / "2026-12-23.json").read_text(encoding="utf-8"))["adj"]) == 71, r8
+assert br.record_now(dt.datetime(2026, 12, 25, 14, 10, tzinfo=UTC), base=b8, fetch=fake_fetch(ext24)).get("skipped")
+print(f"  ✓ тикърите — обединението на последните {config.BAR_RECORD_BACK} записа (adj 71, а не 50); 25.12: 23.12 допълнен до 71 в adj, 24.12 — записан; "
+      f"24.12 пълен, но 23.12 — не → пак се допълва; после — „вече са записани“")
 
 print("── 5. workflow-ът ──")
 y = (ROOT / ".github" / "workflows" / "options_record.yml").read_text(encoding="utf-8")

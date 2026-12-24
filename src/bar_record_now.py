@@ -29,7 +29,8 @@ def main() -> int:
         print(f"::warning::[bar_record] {r['error']}")
         return 1
     days = ", ".join(f"{d}: +{v['added']} (общо {v['total']})" for d, v in sorted((r.get("days") or {}).items()))
-    print(f"[bar_record] последната приключила сесия {r['day']}; тикърите — от {r.get('tickers_from')}; {r.get('fetched')}; записано: {days or 'нищо ново'}; "
+    print(f"[bar_record] последната приключила сесия {r['day']}; непълни преди пускането: {', '.join(r.get('incomplete') or []) or '—'}; "
+          f"тикърите — от {r.get('tickers_from')}; {r.get('fetched')}; записано: {days or 'нищо ново'}; "
           f"махнати: {r.get('removed') or '—'}")
     return 0
 

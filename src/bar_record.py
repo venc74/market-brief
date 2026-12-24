@@ -90,13 +90,22 @@ def last_complete(now: dt.datetime | None = None) -> str:
 
 
 def _now_tickers(base: pathlib.Path, day: str) -> dict:
-    """Тикърите по режим: последният запис ПРЕДИ деня с поне BAR_RECORD_NOW_MIN_TICKERS — каквото брифът тегли; иначе универсът на деня. + BAR_RECORD_NOW_CORE."""
-    out = None
+    """
+    Тикърите по режим: последните BAR_RECORD_BACK записа ПРЕДИ деня с поне BAR_RECORD_NOW_MIN_TICKERS — каквото брифът тегли (обединението по режим: 24.12.2026 — брифът в
+    нощното обновяване на Yahoo записа 23.12 с 743 тикъра в adj срещу 943 за 22.12; само последният запис би свил списъка завинаги); иначе универсът на деня. + BAR_RECORD_NOW_CORE.
+    """
+    out, used = None, []
     for p in sorted((x for x in base.glob("20??-??-??.json") if x.stem < day), reverse=True):
         r = _read(p) or {}
         if len(r.get("raw") or {}) + len(r.get("adj") or {}) >= config.BAR_RECORD_NOW_MIN_TICKERS:
-            out = {"raw": set(r.get("raw") or {}), "adj": set(r.get("adj") or {}), "from": p.stem}
-            break
+            out = out or {"raw": set(), "adj": set(), "from": p.stem}
+            for m in ("raw", "adj"):
+                out[m] |= set(r.get(m) or {})
+            used.append(p.stem)
+            if len(used) >= max(1, config.BAR_RECORD_BACK):
+                break
+    if out is not None:
+        out["files"] = sorted(used)
     if out is None:
         uni = (_read(pathlib.Path(config.DATA_DIR) / config.UNIVERSE_CACHE_NAME) or {}).get("tickers") or []
         out = {"raw": set(uni), "adj": set(uni), "from": "universe"}
@@ -120,20 +129,25 @@ def _download(tickers: list[str], start: str, end: str, adj: bool) -> dict:
 def record_now(now: dt.datetime | None = None, base=None, fetch=None) -> dict:
     """
     24.12.2026 (rec-2412): записът БЕЗ бриф — последните BAR_RECORD_BACK приключили сесии (last_complete) за тикърите на последния запис, двата режима;
-    денят вече е записан (SPY и ≥ BAR_RECORD_NOW_FULL_SHARE от тикърите на предишния запис, в двата режима) → нищо (за секунди); непълен (бриф в нощното обновяване на
-    Yahoo) → допълва липсващите (първият запис печели — записаното не се пипа). fetch(тикъри, start, end, adj) → {тикър: кадър} (тестовете го подменят).
-    → save(...) + {"day", "tickers_from", "fetched": {режим: {"asked", "rows", "failed"}}} или {"day", "skipped"}.
+    всеки ден от прозореца (set_days) вече е записан (SPY и ≥ BAR_RECORD_NOW_FULL_SHARE от тикърите на предишните записи, в двата режима) → нищо (за секунди); непълен (бриф
+    в нощното обновяване на Yahoo) → допълва липсващите (първият запис печели — записаното не се пипа). fetch(тикъри, start, end, adj) → {тикър: кадър} (тестовете го подменят).
+    → save(...) + {"day", "tickers_from", "incomplete", "fetched": {режим: {"asked", "rows", "failed"}}} или {"day", "skipped"}.
     """
     base = pathlib.Path(base or config.BAR_RECORD_DIR)
     day = last_complete(now)
     tk = _now_tickers(base, day)
-    cur = _read(_path(day, base)) or {}
-    if all("SPY" in (cur.get(m) or {}) and len(cur.get(m) or {}) >= config.BAR_RECORD_NOW_FULL_SHARE * len(tk[m]) for m in ("adj", "raw")):
-        return {"day": day, "skipped": f"{_dm(day)} вече е записан"}
     reset()
     days = set_days(day)
     if not days:
         return {"day": day, "error": "; ".join(ERROR) or "без дни за запис"}
+
+    def full(d):
+        cur = _read(_path(d, base)) or {}
+        return all("SPY" in (cur.get(m) or {}) and len(cur.get(m) or {}) >= config.BAR_RECORD_NOW_FULL_SHARE * len(tk[m]) for m in ("adj", "raw"))
+    short = [d for d in days if not full(d)]                                    # 24.12.2026: целият прозорец — и по-ранен непълен ден (23.12 в adj) се допълва
+    if not short:
+        reset()
+        return {"day": day, "skipped": f"{_dm(min(days))}–{_dm(day)} вече са записани"}
     start = (dt.date.fromisoformat(min(days)) - dt.timedelta(days=10)).isoformat()
     end = (dt.date.fromisoformat(day) + dt.timedelta(days=1)).isoformat()
     fetch = fetch or _download
@@ -152,7 +166,7 @@ def record_now(now: dt.datetime | None = None, base=None, fetch=None) -> dict:
                 rows += capture(df, t, adj)
         stat[mode] = {"asked": len(names), "rows": rows, "failed": failed}
     out = save(base, now)
-    return {**out, "day": day, "tickers_from": tk["from"], "fetched": stat}
+    return {**out, "day": day, "tickers_from": tk["from"], "incomplete": short, "fetched": stat}
 
 
 def verdicts(recs: dict) -> dict:
