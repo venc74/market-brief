@@ -991,6 +991,26 @@ THEME_LONE_STORY = int(os.getenv("THEME_LONE_STORY", 1))
 THEME_LONE_STORY_MIN_WORDS = int(os.getenv("THEME_LONE_STORY_MIN_WORDS", 2))
 THEME_LONE_STORY_MIN_PUBLISHERS = int(os.getenv("THEME_LONE_STORY_MIN_PUBLISHERS", 2))
 THEME_PERSON_TITLES = r"(?:President|PM|Prime Minister|Minister|Senator|Sen\.|Rep\.|Governor|Gov\.|Chancellor|Secretary|Speaker|Judge|Pope|King|Queen|Mayor|Ambassador|Vice President|VP|CEO|Commissioner)"   # без Leader / Chair / General — „AI Leader Nvidia“, „General Mills“ (22.12: MILLS)
+# fixes-2812 (т. 3, 24.12.2026): кино, спорт и личности без връзка с пазара, икономиката или наш тикър — не са тема, нито „добавено от кода“ (24.12: „Clint Eastwood …
+# dies at 96“ — 3 издателя, тема № 2). Смърт на шеф на компания или държавен глава остава. Темата пада, когато поне половината ѝ заглавия са от речника за кино / спорт /
+# личности и нито едно — от пазарния речник или с наш тикър.
+THEME_SOFT_FILTER = int(os.getenv("THEME_SOFT_FILTER", 1))                     # 0 — както до 24.12
+THEME_SOFT_RE = (r"\b(?:actor|actress|movie|movies|film|films|filmmaker|Hollywood|Oscars?|Oscar-winning|Academy Award|Emmys?|Grammys?|Golden Globes?|box office|"
+                 r"singer|songwriter|rapper|pop star|rock star|album|concert tour|concert|musician|celebrity|celebrities|TV host|talk show|sitcom|reality star|"
+                 r"tough-guy|movie star|film star|royal wedding|"
+                 r"football|soccer|NFL|NBA|MLB|NHL|Premier League|Champions League|La Liga|Serie A|Bundesliga|World Cup|Olympics?|Olympic|tennis|Wimbledon|golf|PGA|"
+                 r"Formula One|F1|Grand Prix|NASCAR|boxing|UFC|cricket|rugby|marathon|quarterback|striker|goalkeeper|head coach|playoffs?|Super Bowl|tournament|"
+                 r"championship|semifinal|season opener|transfer window|Man City|Manchester United|Liverpool|Arsenal|Chelsea|Real Madrid|Barcelona)\b")
+THEME_MARKET_RE = (r"\b(?:shares?|stocks?|markets?|investors?|earnings|revenue|profit|sales|deal|deals|acquir\w*|merger|IPO|bonds?|yields?|dollar|currency|tariffs?|"
+                   r"econom\w*|inflation|Fed|rates?|GDP|jobs|unemployment|bank|banks|banking|billion|million|\$\d|oil|gas|prices?|trade|sanctions?|budget|tax|"
+                   r"company|companies|CEO|chief executive|business|industry|sponsor\w*|broadcast rights|streaming|Netflix|Disney|Warner|Paramount|Comcast|Sony|Amazon|Apple)\b")
+THEME_KEEP_DEATH_RE = (r"\b(?:dies|died|dead|death|passes away|passed away)\b.{0,80}\b(?:CEO|chief executive|founder|chairman|chairwoman|president|prime minister|premier|"
+                       r"king|queen|monarch|emperor|pope|head of state|chancellor|supreme leader|ayatollah)\b|"
+                       r"\b(?:CEO|chief executive|founder|chairman|chairwoman|president|prime minister|premier|king|queen|monarch|emperor|pope|head of state|chancellor|"
+                       r"supreme leader|ayatollah)\b.{0,80}\b(?:dies|died|dead|death|passes away|passed away)\b")
+# fixes-2812 (т. 3): „US“ беше в списъка на служебните думи (_STOP) — „US and China extend trade truce“ даваше само CHINA (държава — сама не е тема): примирието САЩ–Китай
+# от 4 издателя не стана тема. Сега US е място — тема само в двойка с друго място („China–US“), не с човек или компания („Trump–US“ — не)
+THEME_US_PLACE = int(os.getenv("THEME_US_PLACE", 1))                           # 0 — US служебна дума, както до 24.12
 THEME_POOL_PER_THEME = int(os.getenv("THEME_POOL_PER_THEME", 4))      # колко заглавия от темата влизат първи в пула към подбора
 # 04.12.2026 (пакет 30.11–04.12, А1а): груповото движение на деня — от цените (src/group_moves.py). Нашата карта — темите, които GICS разпръсква (киберсигурността е в 4 подиндустрии;
 # NET, ZS, CHKP, S, TENB, RPD, VRNS са извън универса — теглят се отделно). „words“ — думите на темата в заглавията (малки букви не стават ключ в Топ темите).

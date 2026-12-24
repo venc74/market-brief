@@ -24,8 +24,8 @@ N1 = "NSA urges faster encryption upgrades as AI discovery raises security risks
 
 print("── 1. РЕАЛНО 03.12: трите заглавия в пула и токените им ──")
 assert all(any(p[2] == t for p in pool) for t in (A1, A2, N1))
-assert tt.tokens(A1, caps) == set() and tt.tokens(A2, caps) == set()                     # до 04.12: нищо — първата дума отпада
-assert tt.tokens(A1, caps, tt._known()) == {"ANTHROPIC"} and tt.tokens(A2, caps, tt._known()) == {"ANTHROPIC"}
+assert tt.tokens(A1, caps) == ({"US"} if config.THEME_US_PLACE else set()) and tt.tokens(A2, caps) == set()   # до 04.12: нищо — първата дума отпада (fixes-2812, т. 3: „US“ — място)
+assert tt.tokens(A1, caps, tt._known()) - {"US"} == {"ANTHROPIC"} and tt.tokens(A2, caps, tt._known()) == {"ANTHROPIC"}
 assert tt.tokens(N1, caps, tt._known()) == {"NSA"}                                       # „encryption“ — малка буква, не е ключ
 print("  ✓ до поправката: Anthropic — без токени; след: {ANTHROPIC}; NSA — {NSA}; „encryption“ не е ключ")
 

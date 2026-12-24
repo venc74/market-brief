@@ -37,6 +37,7 @@ _PLACES = {"CHINA", "INDIA", "JAPAN", "RUSSIA", "UKRAINE", "IRAN", "ISRAEL", "GA
            "CHINESE", "RUSSIAN", "JAPANESE", "INDIAN", "KOREAN", "VENEZUELA", "ARGENTINA", "INDONESIA", "VIETNAM", "SWITZERLAND", "SWISS", "NETHERLANDS", "POLAND", "SWEDEN",
            "NORWAY", "DENMARK", "IRELAND", "SCOTLAND", "SCOTCH", "APEC", "G7", "G20", "NATO", "UN",
            "AUSTRALIAN", "YORK", "TEXAS", "FLORIDA", "CALIFORNIA"}                 # 19.12.2026 (пакет 19.12, В2): „Texas“ (TSMC, Texas Tech, Венецуела), „York“ (New York)
+_PLACES |= {"US"}                                                            # fixes-2812 (т. 3): място (тема само в двойка с друго място — themes())
 _PLACES_BASE = set(_PLACES)
 # 22.12.2026 (пакет 22.12, Г1): още държави (Singapore 21.12 — Megaspeed, аукцион на чанти: несвързани; Serbia 14.12). В темите — само при config.THEME_LONE_NAME_RULE
 # (без правилото „Serbia“ сама е тема, както преди); роботиката ги изключва винаги (държава не е име на компания — в нито един запис досега)
@@ -101,9 +102,11 @@ def tokens(title: str, later_caps: set | None = None, known: set | None = None, 
         if any(a <= m.start() < b for a, b in spans):
             continue
         n = _norm(raw)
+        if config.THEME_US_PLACE and n in ("U.S", "U.S.A", "USA") and raw[:1] == "U":   # fixes-2812 (т. 3): „U.S.“ / „USA“ — едно място с „US“
+            n = "US"
         if aliases and n in aliases:                                          # BOE → BANK OF ENGLAND, когато съставното име е в пула
             out.add(aliases[n]); continue
-        if not n or n in _STOP or len(n) < 2:
+        if not n or (n in _STOP and not (config.THEME_US_PLACE and n == "US")) or len(n) < 2:
             continue
         if m.start() == 0 and not (raw.isupper() or re.search(r"['’]s$", raw) or (later_caps is not None and n in later_caps) or (known is not None and n in known)):
             continue
@@ -177,11 +180,37 @@ def _later_caps(titles: list[str]) -> set[str]:
     return s
 
 
-def themes(items: list, front_sources: set | None = None, max_n: int | None = None) -> list[dict]:
+_SOFT, _MARKET, _KEEP_DEATH = re.compile(config.THEME_SOFT_RE, re.I), re.compile(config.THEME_MARKET_RE, re.I), re.compile(config.THEME_KEEP_DEATH_RE, re.I)
+SOFT_DROPPED: dict = {}                                                         # fixes-2812 (т. 3): последното пускане — темите, паднали като кино / спорт / личности
+
+
+def _us_pair(key) -> bool:
+    """fixes-2812 (т. 3): двойка от места с US („China–US“, „Iran–US“)."""
+    return "US" in key and set(key) <= _PLACES_BASE
+
+
+def soft_theme(titles: list[str], matchers: list | None = None) -> bool:
     """
-    items — [{title, source, published}] (или [source, published, title]); front_sources — имената на фийдовете от първата страница. → до max_n теми
-    [{key, names, headline, source, published, publishers, n_publishers, n_headlines, front, items}]. Чиста функция.
+    fixes-2812 (т. 3, 24.12.2026): кино, спорт, личности без връзка с пазара, икономиката или наш тикър — не са тема: ≥ половината заглавия — от THEME_SOFT_RE и нито едно —
+    от THEME_MARKET_RE или с наш тикър; смърт на шеф на компания или държавен глава (THEME_KEEP_DEATH_RE) — остава. Чиста функция.
     """
+    ts = [_SUFFIX.sub("", t or "") for t in titles if t]
+    if not ts or any(_KEEP_DEATH.search(t) for t in ts) or any(_MARKET.search(t) for t in ts):
+        return False
+    if matchers:
+        from src import news_aggregator as na
+        if any(na.priority_hits(t, matchers) for t in ts):
+            return False
+    return sum(1 for t in ts if _SOFT.search(t)) * 2 >= len(ts)
+
+
+def themes(items: list, front_sources: set | None = None, max_n: int | None = None, matchers: list | None = None) -> list[dict]:
+    """
+    items — [{title, source, published}] (или [source, published, title]); front_sources — имената на фийдовете от първата страница; matchers — нашите тикъри
+    (fixes-2812, т. 3: тема с наш тикър не пада като „кино / спорт / личности“). → до max_n теми
+    [{key, names, headline, source, published, publishers, n_publishers, n_headlines, front, items}]. SOFT_DROPPED — паднали по т. 3. Чиста функция (освен SOFT_DROPPED).
+    """
+    SOFT_DROPPED.clear()
     front_sources = set(front_sources or config.NEWS_FRONT_FEEDS)
     rows = []
     for it in items or []:
@@ -232,6 +261,8 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
             for b in range(a + 1, len(lst)):
                 if {lst[a], lst[b]} <= _EMPTY | places and {lst[a], lst[b]} & _EMPTY:      # 19.12.2026 (В2): „Court–Supreme“, „York–Times“, „Department–US“ — без собствено име
                     continue
+                if "US" in (lst[a], lst[b]) and not ({lst[a], lst[b]} - {"US"}) <= _PLACES_BASE:   # fixes-2812 (т. 3): US — само с друго място („China–US“)
+                    continue
                 cand.setdefault((lst[a], lst[b]), set()).add(i)
     # 22.12.2026 (пакет 22.12, Г1 — допълнение): държава / народност + обща дума за събитието — двойка (14.12: „Serbia–explosion“, 2 издателя, 11 заглавия). Държавата и
     # народността ѝ — едно място (първите 4 букви: SERBIA / SERBIAN, ISRAEL / ISRAELI, IRAN / IRANIAN; FRANCE / FRENCH остават отделно); показва се държавата.
@@ -265,14 +296,17 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
         if len(pubs) >= config.THEME_MIN_PUBLISHERS or len(idx) >= config.THEME_MIN_HEADLINES:
             if len(key) == 1 and len(idx) < 3:
                 continue
+            if config.THEME_SOFT_FILTER and soft_theme([uniq[i]["title"] for i in idx], matchers):
+                SOFT_DROPPED.setdefault("–".join(disp.get(k, k) for k in key), len(idx))
+                continue
             qual.append((key, idx, pubs))
     qual.sort(key=lambda x: (-len(x[2]), -len(x[1]), -len(x[0])))
     chosen: list[dict] = []
     for key, idx, pubs in qual:
         hit = next((c for c in chosen if len(idx & c["_idx"]) / max(1, min(len(idx), len(c["_idx"]))) >= 0.5), None)
         if hit:
-            if len(idx & hit["_idx"]) / max(1, len(idx)) >= 0.5:                 # припокриване — сливане на имената, заглавията остават на първия
-                hit["names"] = list(dict.fromkeys(hit["names"] + [k for k in key]))[:4]
+            if len(idx & hit["_idx"]) / max(1, len(idx)) >= 0.5 and not _us_pair(key):   # припокриване — сливане на имената, заглавията остават на първия
+                hit["names"] = list(dict.fromkeys(hit["names"] + [k for k in key]))[:4]   # (fixes-2812, т. 3: двойката „China–US“ не удължава чуждо име — „Senate–Duterte“)
             continue
         chosen.append({"_idx": set(idx), "names": list(key)})
     out = []
@@ -313,7 +347,8 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
             continue
         seen_t = {(x["title"], x["source"]) for x in m["items"]}
         m["items"] += [x for x in t["items"] if (x["title"], x["source"]) not in seen_t]
-        m["names"] = list(dict.fromkeys(m["names"] + t["names"]))[:4]
+        if not _us_pair(t["names"]):
+            m["names"] = list(dict.fromkeys(m["names"] + t["names"]))[:4]
         m["key"] = "–".join(disp.get(x, x) for x in m["names"])
         m["publishers"] = sorted({publisher(x["source"]) for x in m["items"]})
         m["n_publishers"], m["n_headlines"] = len(m["publishers"]), len(m["items"])

@@ -34,9 +34,13 @@ print(f"  ✓ «{a['headline'][:60]}…» (4 издателя, 13); «{s['headli
 
 print("── 2. РЕАЛНО (приблизителен пул): 18.11 ──")
 T18 = tt.themes(FX["items18"])
-assert [set(t["names"]) for t in T18] == [{"HUANG", "NVIDIA", "JENSEN"}, {"SENATE", "ALASKA"}, {"APPLE"}], [t["names"] for t in T18]
+# fixes-2812 (т. 3, 24.12.2026): „US“ — място; двойката „Iran–US“ (ударите в Кувейт / Бахрейн — Reuters, CNBC, AP: 3 издателя, 5 заглавия) е тема № 3 и изтласква
+# срива на Apple в „Още теми“ (THEME_US_PLACE = 0 — както до 24.12)
+_exp18 = [{"HUANG", "NVIDIA", "JENSEN"}, {"SENATE", "ALASKA"}, {"IRAN", "US"} if config.THEME_US_PLACE else {"APPLE"}]
+assert [set(t["names"]) for t in T18] == _exp18, [t["names"] for t in T18]
+assert {"APPLE"} in [set(t["names"]) for t in tt.themes(FX["items18"], max_n=6)]
 assert not any("XI" in t["names"] for t in T18)                                  # срещата: в този пул — Reuters и AP; CNBC (изместени) и FT World за 18.11 липсват
-print("  ✓ Nvidia–Хуанг (9), изборите в Аляска (6), срив на Apple (3); срещата — под прага в приблизителния пул (Reuters + AP)")
+print("  ✓ Nvidia–Хуанг (9), изборите в Аляска (6), Иран–САЩ (5; срив на Apple (3) — в „Още теми“); срещата — под прага в приблизителния пул (Reuters + AP)")
 
 print("── 3. заглавията на темите — първи в пула, различни издатели първо ──")
 first = tt.pool_items(T19)

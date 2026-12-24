@@ -1004,7 +1004,7 @@ def significant_news(max_items: int = 8, since: dt.datetime | None = None, prior
     LAST_THEMES.clear(); LAST_THEMES_MORE.clear()
     try:
         from src import top_themes
-        all_th = top_themes.themes(list(raw) + list(LAST_FRONT), max_n=config.THEME_MAX + config.THEME_MORE_MAX)     # 17.12.2026 (Б1): и „Още теми“
+        all_th = top_themes.themes(list(raw) + list(LAST_FRONT), max_n=config.THEME_MAX + config.THEME_MORE_MAX, matchers=matchers)     # 17.12.2026 (Б1): и „Още теми“; fixes-2812 (т. 3): нашите тикъри
         LAST_THEMES.extend(all_th[:config.THEME_MAX]); LAST_THEMES_MORE.extend(top_themes.more_summary(all_th[config.THEME_MAX:]))
         first = top_themes.pool_items(LAST_THEMES)
         keys = {it["title"].lower()[:90] for it in first}
