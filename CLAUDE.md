@@ -111,6 +111,8 @@ Claude API, рендерира dashboard (GitHub Pages) + имейл.
   в обикновен ден денят вече е записан от брифа — за секунди; непълен (бриф в нощното обновяване на Yahoo — 24.12: 23.12 с adj 743 от 943) — допълва.
 - Тайната `BLS_API_KEY` (07.12; BLS Public Data API v2): подадена на `daily_brief.yml` (сутрешната проверка на ключа) и на `options_record.yml` (числата в 15:05); без нея — v1 без ключ.
   На одитната страница (на главната — само невалиден, липсващ или до 30 дни преди края) — само редът „BLS ключ: валиден / невалиден / липсва“ (или „не се провери (причина)“) в „Календар на седмицата“; ключът — никъде (`test_bls_key.py`).
+- Профилите на биотеха и капитализациите на роботиката (24.12): в Actions Yahoo quoteSummary връща 401 → `tools/seed_profiles.py` локално, после commit на двата файла в data/
+  (когато съставът на фондовете се смени и новите имена са без профил). Пускане: `.venv/bin/python tools/seed_profiles.py`; после `git diff --stat data` — само двата файла.
 - Тайната `FRED_API_KEY` (термометърът; от 22.12 — разрешено от Венци — и числата в карето в 15:05, официалният API на FRED; подадена на двете задачи — в `options_record.yml` и на двете стъпки, „Recompute“ и „Pre-open update“, от 23.12): ключът — никъде (лог, страница, имейл);
   fredgraph.csv от компютъра не отговаря — локалните проверки са през H.15 / DBnomics.
 - Страницата: GitHub Pages сервира `/docs` от `main`; `data/*.json` не е публичен → `render.py` огледалва в `docs/data/`. Червени "Pages build and deployment" от застъпени deploy-и
@@ -312,11 +314,20 @@ src/biotech.py         — (28.12, В) темата „Биотехнологи�
                          (story_ids / title_ids), ходът — само от сесия след новината (move_after), денят след дупка — „не е проверено“ (gap-2312)
                          от 24.12 (rec-2412) — таванът на новините: общо до BIOTECH_NEWS_BUDGET_SEC (5 мин.) за всички заявки, Google — от най-новия ден; при достигане —
                          събраното и „частично: N от M заявки“ — само в одита (до 24.12 в понеделник при висящ Google — ~37 мин.)
+src/news_quality.py    — (24.12, fixes-2812) новините в „Роботика“ и „Биотехнологии“ — качество, не бройка, само от правила: по темата; сама минава само голямата новина
+                         (решение на регулатор, фаза 2 / 3, придобиване, поръчка / договор / финансиране ≥ $100 млн, забрана / изтегляне — big_kind), иначе 2 от трите (издатели /
+                         събитие при назована компания / ход ≥ 5% след новината); вън — мнения, коментари за цената (price_talk), дялове на фондове (stake_deal), RSU, стари истории;
+                         The Robot Report — само с втори издател (NEWS_REPRINT_SOURCES); отхвърлените — в одита с причината; на главната — до 5 реда във всеки блок;
+                         не е голяма: компанията сама спира изпитване, етична комисия / разрешение да започне изпитване, бъдещо („push for“, „ahead of $200 million IPO“),
+                         разход за собствен завод, орязано заглавие; движението — без попадения само по място (place_free: „China’s …“ ≠ China Leadshine) и без изключените
+                         от темата (biotech.move_universe_entries: ANT); стара история — и по общото число + името („Mujin $168M“ на два дни)
 src/magic_formula.py   — Magic Formula cross-check (MF✓); src/correlation_check.py — информационен флаг за корелация между Action кандидатите
 src/splits_calendar.py — предстоящи сплитове за текущата седмица (Nasdaq); src/net_utils.py — fetch_with_timeout около бавни Yahoo заявки
 run_tests.py, test_*.py — всички тестове (python run_tests.py [име ...]); без мрежа, без секрети, без запис в docs/ и data/ (иначе провал); същото пуска tests.yml при push
 tools/replay_offline.py, replay_collect.py — офлайн реплей стар ↔ нов код върху реалните брифове (от 04.12 и карето в 15:05 — ключ „ДАТА 15:05“; --no-preopen)
 tools/page_text.py     — (20.12) редовете текст на една страница и кои липсват в другата („сегашна ⊆ одит“) — за test_audit_page.py и реплея; от 22.12 missing_numbers — всяко число на главната е и в одита (Е1)
+tools/seed_profiles.py — (24.12, fixes-2812-б) профилите на биотеха и капитализациите на роботиката — локално (в Actions quoteSummary → 401), в data/biotech_basket.json /
+                         data/robotics_basket.json; само публични данни; опресняването в брифа — както е (след 30 дни пита Yahoo, при отказ старото остава)
 tools/money_price/     — (22.12, Ж) BTC и цената на парите — само проверка назад, извън брифа: run.py ПАПКА (извън репото) → report.md + btc_money_price.svg (H.15, NY Fed, Yahoo)
 tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tracker-и, SEC, Yahoo .info, RSS, Nasdaq, Fed, …) с бележка откъде и кога; тестовете НЕ четат data/ и НИКОГА не пишат в нея
 ```
@@ -415,6 +426,12 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
   `BIOTECH_EARLY_MOVE_PCT = 20`, `BIOTECH_EARLY_PUBLISHERS = 3`, `BIOTECH_NAME_MIN / DAYS / PUBLISHERS / MIN_DAYS / KEEP_DAYS = 4 / 14 / 3 / 2 / 45`,
   `BIOTECH_MOVE_DAY_MIN_NAMES / PCT / SHARE = 5 / 5 / 0.30` (11 пъти за 249 сесии; правилото на роботиката с 20% — 34); 28.12-б: `BIOTECH_MAIN_ROWS = 8`,
   `BIOTECH_MAIN_OFFERINGS = 2`, `ENABLE_BIOTECH_CRL`, `BIOTECH_CRL_URL` (openFDA transparency/crl), `BIOTECH_CRL_DAYS = 30`, `BIOTECH_BIG_FDA_SKIP` (Haleon, Kenvue)
+- fixes-2812 (24.12): `BAR_UNIVERSE_FILL = 1`, `RECOMPUTE_UNIVERSE_STALE_SHARE = 0.05` (т. 1–2 — застоял универс от записа, преизчисляване само с recompute_base);
+  `ENABLE_NEWS_QUALITY`, `NEWS_QUALITY_MIN_PUBLISHERS / MOVE_PCT / REPEAT_DAYS = 2 / 5 / 7`, `BIOTECH_WORDS`; 24.12-б — `NEWS_QUALITY_STRICT = 1` (0 — „поне едно от трите“),
+  `NEWS_QUALITY_NEED = 2`, `NEWS_QUALITY_BIG_USD = 100e6`, `NEWS_QUALITY_FX` (приблизителни курсове — само за прага), `NEWS_REPRINT_SOURCES = The Robot Report`,
+  `ROBOTICS_MAIN_ROWS = 5`, `BIOTECH_MAIN_ROWS = 5` (до 24.12 — 8); `THEME_SOFT_FILTER`, `THEME_SOFT_RE`, `THEME_MARKET_RE`, `THEME_KEEP_DEATH_RE`, `THEME_US_PLACE` (т. 3);
+  `BIOTECH_ALL_CLAUSES`, `BIOTECH_ACCEPT_KIND` (т. 7); `ECON_FRED_UNREVISED`, `ECON_FRED_SAME_RELEASE` (т. 8 — третата оценка на БВП = втората не е закъснение);
+  `YAHOO_QS_FULL_PARAMS` (т. 9 — параметрите на yfinance; причината с текста на Yahoo)
 - gap-2412 (24.12): `BAR_RECORD = 1` (0 — само Yahoo, както до 24.12), `BAR_RECORD_BACK = 3`, `BAR_RECORD_KEEP_SESSIONS = 35` (≥ BAR_GAP_SESSIONS), `BAR_RECORD_SAME_PCT = 0.05`,
   `BAR_RECORD_DIV_MAX_PCT = 10`, `BAR_RECORD_NEXT_MAX_X = 1.8` (т. 4 — сверката със съседните затваряния)
 - rec-2412 (24.12): `BAR_RECORD_NOW_AFTER_CLOSE_MIN = 30`, `BAR_RECORD_NOW_CORE` (SPY, QQQ, IWM, RSP, IEI, HYG), `BAR_RECORD_NOW_CHUNK = 200`, `BAR_RECORD_NOW_MIN_TICKERS = 50`,
