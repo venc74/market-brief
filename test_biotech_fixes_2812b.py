@@ -80,9 +80,11 @@ mk_e = lambda k, t: {"kind": k, "ticker": t, "name": t, "text": bt.LABELS[k], "h
 evs = [mk_e("approval", "A1"), mk_e("phase3", "B1"), mk_e("filing", "C1"), mk_e("deal", "D1")] + [mk_e("offering", f"O{i}") for i in range(4)]
 lst = [{"headline": f"новина {i}", "source": "S", "published": "2026-12-22T10:00Z"} for i in range(6)]
 b = {"members": [], "events": evs, "news": {"ok": True, "list": lst}, "basket": {}, "move": {"text": None, "n": 1, "of": 1}}
+_rows, config.BIOTECH_MAIN_ROWS = config.BIOTECH_MAIN_ROWS, 8                                         # механизмът при 8 (28.12-б); от fixes-2812-б — 5 (test_news_strict_2812b.py)
 c = render.biotech_ctx({"biotech": b, "date": "2026-12-23"})
+config.BIOTECH_MAIN_ROWS = _rows
 assert [e["ticker"] for e in c["main_events"]] == ["A1", "B1", "C1", "D1", "O0", "O1"], [e["ticker"] for e in c["main_events"]]
-assert len(c["main_events"]) + len(c["main_list"]) == config.BIOTECH_MAIN_ROWS and len(c["main_list"]) == 2
+assert len(c["main_events"]) + len(c["main_list"]) == 8 and len(c["main_list"]) == 2
 assert c["main_more"] == 2 + 4, c["main_more"]                                                       # O2, O3 и 4 новини — в одита
 assert len(c["events"]) == 8 and len(c["list"]) == 6, "одитът — всичко"
 print("  ✓ 6 събития (2 емисии) + 2 новини = 8; „още 6 — в одита“")

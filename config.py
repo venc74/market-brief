@@ -1092,6 +1092,22 @@ ENABLE_NEWS_QUALITY = int(os.getenv("ENABLE_NEWS_QUALITY", 1))                 #
 NEWS_QUALITY_MIN_PUBLISHERS = int(os.getenv("NEWS_QUALITY_MIN_PUBLISHERS", 2))  # (а) независими издатели (Kalkine Media и kalkine.com — един)
 NEWS_QUALITY_MOVE_PCT = float(os.getenv("NEWS_QUALITY_MOVE_PCT", 5))            # (в) движение на акцията в сесия след новината
 NEWS_QUALITY_REPEAT_DAYS = int(os.getenv("NEWS_QUALITY_REPEAT_DAYS", 7))        # „стара история“ — сред показаните през последните N дни
+# fixes-2812-б (т. 1, 24.12.2026 — решение на Венци): „поне едно от трите“ беше твърде меко (таванът от 10 се пълнеше всеки ден от 18 до 24.12). Сама минава САМО голямата
+# новина — решение на FDA / друг регулатор, резултат от фаза 2 / 3, придобиване, поръчка / договор / финансиране с обявена сума ≥ NEWS_QUALITY_BIG_USD, забрана / изтегляне;
+# всичко друго — NEWS_QUALITY_NEED от трите (издатели / събитие при назована компания / движение след новината; движението само — не). Вън и коментарите за цената на
+# акцията („Cools Off“, „Rebounds“) и сделките с дялове на фондове / акционери (DCVC). 0 — правилото от т. 4 („поне едно от трите“).
+NEWS_QUALITY_STRICT = int(os.getenv("NEWS_QUALITY_STRICT", 1))
+NEWS_QUALITY_NEED = int(os.getenv("NEWS_QUALITY_NEED", 2))
+NEWS_QUALITY_BIG_USD = float(os.getenv("NEWS_QUALITY_BIG_USD", 100e6))
+# приблизителните курсове към долара — само за прага от $100 млн в заглавието (не за цени); валута извън списъка → сумата не се брои
+NEWS_QUALITY_FX = {"$": 1.0, "US$": 1.0, "USD": 1.0, "€": 1.05, "EUR": 1.05, "£": 1.27, "GBP": 1.27, "CHF": 1.12, "C$": 0.72, "CAD": 0.72, "A$": 0.64, "AUD": 0.64,
+                   "HK$": 0.128, "HKD": 0.128, "S$": 0.74, "SGD": 0.74, "RMB": 0.14, "CNY": 0.14, "YUAN": 0.14, "JPY": 0.0066, "YEN": 0.0066, "KRW": 0.00072, "WON": 0.00072,
+                   "₹": 0.012, "INR": 0.012, "RUPEES": 0.012, "SEK": 0.095, "NOK": 0.093, "DKK": 0.14, "DOLLARS": 1.0, "EUROS": 1.05, "POUNDS": 1.27}
+# fixes-2812-б (т. 2): издатели, които връщат стари статии с нова дата (The Robot Report — AMD Kria KR260, Teradyne AutoGuide & MiR, Danfoss OTTO 1500 на 22–23.12). Датата на
+# самата статия не е достъпна без заобикаляне: therobotreport.com връща 403 на скрипт (Cloudflare — и фийдът, и /wp-json/), а връзката от Google News води към страницата
+# за съгласие (consent.google.com) — проверено 24.12. Затова: без втори издател такава статия не се брои за нова. Празно — без правилото.
+NEWS_REPRINT_SOURCES = os.getenv("NEWS_REPRINT_SOURCES", "The Robot Report")
+ROBOTICS_MAIN_ROWS = int(os.getenv("ROBOTICS_MAIN_ROWS", 5))              # fixes-2812-б (т. 1): на главната — до 5 реда (историите в новините първи); останалото — в одита
 # думите за темата „Биотехнологии“ (заглавие без тях и без име от кошницата / събитие — не е по темата)
 BIOTECH_WORDS = ["biotech", "biopharma", "pharma", "pharmaceutical", "drug", "drugmaker", "medicine", "therapy", "therapies", "therapeutic", "therapeutics", "treatment",
                  "FDA", "EMA", "CHMP", "trial", "phase", "clinical", "gene", "genetic", "cell therapy", "CAR-T", "antibody", "antibodies", "vaccine", "oncology", "cancer",
@@ -1210,7 +1226,7 @@ BIOTECH_NEWS_BUDGET_SEC = float(os.getenv("BIOTECH_NEWS_BUDGET_SEC", 300))
 BIOTECH_NEWS_REQUEST_TIMEOUT_SEC = 25
 BIOTECH_LIST_MAX = int(os.getenv("BIOTECH_LIST_MAX", 10))                # В6: до 10 новини с превод, по една на ред
 BIOTECH_EVENTS_MAX = int(os.getenv("BIOTECH_EVENTS_MAX", 12))
-BIOTECH_MAIN_ROWS = int(os.getenv("BIOTECH_MAIN_ROWS", 8))               # 28.12-б (т. 9): на главната — най-много 8 реда (събитията първи, новините допълват); останалото — в одита
+BIOTECH_MAIN_ROWS = int(os.getenv("BIOTECH_MAIN_ROWS", 5))               # 28.12-б (т. 9): на главната — най-много N реда (събитията първи, новините допълват); останалото — в одита; fixes-2812-б (т. 1): 8 → 5
 BIOTECH_MAIN_OFFERINGS = int(os.getenv("BIOTECH_MAIN_OFFERINGS", 2))     # 28.12-б (т. 3): емисиите на главната — най-много 2
 # 28.12-б (т. 4): отказите на FDA (complete response letters) — официалният източник openFDA; писмата излизат там с дни закъснение (PRAX: писмо 14.12, в openFDA до 18.12)
 ENABLE_BIOTECH_CRL = int(os.getenv("ENABLE_BIOTECH_CRL", 1))

@@ -271,6 +271,13 @@ def nice_name(name: str | None) -> str:
     return robotics.nice_name(name)
 
 
+def move_universe_entries(names: dict | None, basket_t: set, cut: list[dict]) -> list[dict]:
+    """Имената от универса за движението до новина — без кошницата (тя е в move_matchers) и, при NEWS_QUALITY_STRICT, без изключените от темата
+    (fixes-2812-б: „Agents abound: Anthropic conjectures and Lilly partners …“ мина с ANT +12.8% — ANT е вън от биотеха по индустрията). Чиста функция."""
+    skip = set(basket_t) | ({c.get("ticker") for c in cut or []} if config.NEWS_QUALITY_STRICT else set())
+    return [{"ticker": t, "name": n} for t, n in (names or {}).items() if t not in skip]
+
+
 def members(basket: dict | None, names: dict | None = None) -> tuple[list[dict], list[dict]]:
     """
     Кошницата, слята по тикър: ([{ticker, name, src: ["ARKG", "XBI", "новини"], ai, industry}], [{ticker, name, src, reason}] — изключените с причината). names — {тикър: име}
@@ -1175,7 +1182,7 @@ def build(today: str, since: dt.datetime, names: dict | None = None, *, now: dt.
         on_topic = lambda t: bool(_BIO_WORDS.search(t or "")) or bool(na.priority_hits(t or "", matchers)) or classify(t) is not None
         quality = nq.judge(allrows, today=today, on_topic=on_topic, matchers=matchers, moves={**moves, **lmv}, shown=list_shown, max_n=config.BIOTECH_LIST_MAX,
                            event_fn=lambda t: (classify(t) or {}).get("kind"), extra_skip=_LIST_SKIP, move_matchers=k_match,
-                           move_universe=na.priority_matchers([{"ticker": t, "name": n} for t, n in (names or {}).items() if t not in basket_t]),
+                           move_universe=na.priority_matchers(move_universe_entries(names, basket_t, cut)),
                            size_fn=lambda t: size_cut(t, prof.get(t)) if prof.get(t) else None)
         vis = quality["list"]
         saved["list_shown"] = nq.remember(list_shown, vis, today)

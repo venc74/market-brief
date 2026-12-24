@@ -43,7 +43,16 @@ for e in out["events"]:
     print("   ", bt.event_line(e)[:140])
 assert [m["ticker"] for m in out["members"] if m["ticker"] == "XENE"] == ["XENE"], "28.12-б: и заглавията без номер на фаза се броят — XENE (фаза 3, 16.12) е ново име"
 assert out["basket"]["n"] == 143 and out["basket"]["funds"]["ARKG"]["as_of"] == "2026-12-23" and out["basket"]["funds"]["XBI"]["as_of"] == "2026-12-22"
-assert 4 <= len(out["events"]) <= config.BIOTECH_EVENTS_MAX and len(out["news"]["list"]) == config.BIOTECH_LIST_MAX
+assert 4 <= len(out["events"]) <= config.BIOTECH_EVENTS_MAX and len(out["news"]["list"]) <= config.BIOTECH_LIST_MAX
+# fixes-2812-б (24.12): качество, не бройка — до 24.12 списъкът се пълнеше до 10; при строгото правило на 23.12 минават 7 от 90 (РЕАЛНИ заглавия)
+want7 = ["Chinese biotech Innovent to acquire Puhe", "Formation Bio licenses bone disease", "FDA Approves Zenddmya, Entyvio", "Saphnelo LAVENDER Phase III trial meets",
+         "Coultreon secures EU CTIS clearance", "MIMEDX Announces FDA 510(k) Clearance", "AbbVie signs USD 2.2bn Chinese deal"]
+got7 = [n["headline"] for n in out["news"]["list"]]
+assert len(got7) == 7 and all(g.startswith(w) for g, w in zip(got7, want7)), got7
+rj = {r["headline"]: r["why"] for r in out["news"]["rejected"]}
+for h in ("GSK suspends phase 3 trials of Hansoh-sourced cancer ADC", "Korean biotech Quracle wins FDA approval for CU06 Phase 2b trial in DME",
+          "Ian Mortimer on Xenon Pharmaceuticals’ push for FDA approval", "BriaCell Targets 2027 Approval Filing, Pending Successful Phase 3 Interim Data Readout"):
+    assert "не е голяма новина" in rj.get(h, ""), (h, rj.get(h))                          # компанията сама спира, разрешение за изпитване, бъдещо — не са голяма новина
 ev_h = {h for e in out["events"] for h in e["all"]}
 lh = [n["headline"] for n in out["news"]["list"]]
 assert not ev_h & set(lh), "заглавие на събитие и в списъка"

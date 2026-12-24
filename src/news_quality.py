@@ -11,6 +11,13 @@ fixes-2812 (т. 4, 24.12.2026): новините в „Роботика“ и �
      поръчка, договор, придобиване, финансиране, нов продукт или внедряване, резултат от изпитване, решение на регулатор, забрана, изтегляне; (в) движение на акцията
      ≥ NEWS_QUALITY_MOVE_PCT в сесия, отворила СЛЕД новината (biotech.move_after — едно правило за двата блока и за събитията на биотеха).
 Ред: движението, броят издатели, после най-новото. Което не минава — в одита, с причината; нищо не минава → „няма съществени новини“.
+
+fixes-2812-б (24.12.2026, решение на Венци след прегледа): „поне едно от трите“ беше твърде меко — таванът от 10 се пълнеше всеки ден. От NEWS_QUALITY_STRICT:
+  т. 1 — сама минава САМО голямата новина (big_kind): решение на FDA или друг регулатор, резултат от фаза 2 / 3, придобиване, поръчка / договор / финансиране с обявена
+         сума ≥ NEWS_QUALITY_BIG_USD (money_usd), забрана или изтегляне; всичко друго — NEWS_QUALITY_NEED (2) от трите; движението само по себе си не стига (Teradyne −8.3%
+         до стара статия, 22.12); вън — коментарите за цената на акцията (price_talk: „Cools Off“, „Rebounds“, „Soars 24% on upbeat update“, „Jumps 22% After Citi Reiterates Buy“)
+         и сделките с дялове на фондове / акционери (stake_deal: „DCVC VI Sells 400,000 Agility Robotics Shares“, „Michael Klein Reports 5.19% … Stake“);
+  т. 2 — издател от NEWS_REPRINT_SOURCES (The Robot Report връща стари статии с нова дата; датата на статията не е достъпна без заобикаляне) — без втори издател не е нова.
 """
 import re
 import datetime as dt
@@ -27,7 +34,7 @@ _OPINION = re.compile(
     r"\bexplains?\b|\bexplained\b|,\s*(?:says|according to)\s+[A-Z][\w&.’'-]*(?:\s+[A-Z][\w&.’'-]*){0,3}\s*$|"
     r"\b(?:lessons?|trends?|outlook|predictions?|forecasts?|year in review|recap|roundup|round-up|week in review|this week|newsletter|digest|what to know|things to know|"
     r"deep dive|primer|is just the beginning|revolution|politics of|go from here|what changed|stock (?:to avoid|or a buy)|share news|latest updates|could|might|wants? to|"
-    r"sees|predicts|looks (?:reasonable|cheap|expensive|attractive|undervalued|overvalued|interesting)|still cheap)\b", re.I)
+    r"sees|predicts|looks (?:reasonable|cheap|expensive|attractive|undervalued|overvalued|interesting)|still cheap|spotlights?|underscores?)\b", re.I)   # fixes-2812-б: „… deal spotlights interest“
 # 2. раздаване на акции на мениджъри
 _RSU = re.compile(r"\b(?:RSUs?|restricted stock units?|performance (?:stock|share) units?|PSUs|inducement (?:grants?|awards?)|equity (?:grants?|awards?)|"
                   r"stock option (?:grants?|awards?)|(?:awarded|receives?|granted) [\d,.]+ (?:shares|options|units))\b", re.I)
@@ -37,6 +44,7 @@ _EVENT = re.compile(
     r"agreements?|deal with|partners? with|partnership|teams? up|selects?|chooses|"
     r"acquir(?:e|es|ed|ing)|acquisition|buys|to buy|takeover|merger|merges?|licens(?:e|es|ed|ing)|"
     r"raises?|raised|funding|financing|series [a-f]|seed round|invests?|investment in|IPO|goes public|public offering|backs .{0,40}\bround|"
+    r"borrows?|borrowed|loan|credit facility|debt financing|"                          # fixes-2812-б: „Foundry Robotics borrows $40M from … Erebor Bank“ — финансиране
     r"\$[\d.,]+\s*(?:[MBK]|mn|bn|million|billion)?\s+(?:round|raise|seed|series|financing|funding)|"
     r"launch(?:es|ed)?|unveil(?:s|ed)?|introduc(?:es|ed)|debuts?|debuted|releases? (?:its |a |the )?new|rolls? out|rolled out|deploy(?:s|ed|ment|ments|ing)?|install(?:s|ed|ation)|"
     r"delivers?|delivered|deliveries|ships?|shipped|shipments?|pilot|"
@@ -114,6 +122,8 @@ def merge_stories(rows: list[dict], name_of) -> list[dict]:
     return [out[g] for g in sorted(out)]
 
 
+_STORY_VERBS = {"raises", "raised", "raise", "announces", "launches", "signs", "secures", "closes", "completes", "acquires", "receives", "wins", "gets", "reports", "files",
+                "million", "billion", "series", "round", "funding", "deal", "scale", "expand", "boost", "back", "backed"}
 _GENERIC = {"robotics", "robot", "robots", "biotech", "pharma", "phase", "trial", "trials", "study", "data", "drug", "drugs", "fda", "deal", "million", "billion",
             "company", "startup", "shares", "stock", "announces", "chinese", "korean", "japanese", "new", "first", "global", "cancer", "therapy", "humanoid"}
 
@@ -127,6 +137,146 @@ def _same(a, b) -> bool:
     if not shared or not share_c:
         return False
     return bool((nm & onm) or len(shared) >= 2 or len(w & ow) >= 2 or "move" in share_c)
+
+
+# fixes-2812-б (т. 1): голямата новина — минава сама
+_PENDING = re.compile(r"\b(?:seeks?|seeking|submits?|submitted|files? for|filed for|plans?|planning to|expects?|expected|awaits?|awaiting|ahead of|to present|will present|"
+                      r"to report|will report|set to|poised to|could|may|might|considers?|weighs?|explores?|in talks|nears?|eyes|eyeing|hopes?|delay(?:s|ed)?|pending|"
+                      r"targets? (?:\d{4} )?(?:approval|a decision|filing)|PDUFA (?:date|goal)|decision (?:date|expected|due)|races? to|rush(?:es)? to|scrambles? to|look(?:s|ing)? to|"
+                      r"push(?:es)? for|bid for|path to|road to|pathway|(?:new )?chance at|no longer|believes?|speculat\w+|rumou?r\w*)\b", re.I)
+# резултатът от изпитване — бъдещ / начало на изпитване („before Phase 3 data“, „Advances Toward Phase 2“, „initiates Phase 3“) — не
+_PEND_TRIAL = re.compile(r"\b(?:ahead of|before|to present|will present|to report|will report|expects?|expected|awaits?|pending|initiat\w+|enrol\w+|doses? (?:the )?first|"
+                         r"first patient|begins?|starts?|to start|launch(?:es)? (?:a |its )?phase|design|protocol|planned|plans? (?:a |to )|may|could|might|"
+                         r"(?:toward|towards|into|to enter|enters?|advance[sd]? to|moves? (?:in)?to)\s+(?:a\s+|its\s+)?(?:pivotal|phase))\b", re.I)
+# разрешение да започне изпитване (IND, CTA, етична комисия) — не е решение за лекарството
+_TRIAL_START_OK = re.compile(r"\b(?:approv\w*|clearance|cleared|clears|authori[sz]\w*)\b.{0,60}\b(?:to (?:proceed|begin|start|initiate|commence|launch|expand|extend|run|conduct|advance)|for (?:\w+ ){0,6}(?:trial|study)|"
+                             r"IND|CTA|CTIS)\b|\b(?:IND|CTA|CTIS|ethics|ethical|trial|study)\b.{0,30}\b(?:approv\w*|clearance|cleared)\b", re.I)
+_NOT_DECISION = re.compile(r"\btransfer of (?:the )?(?:marketing )?authori[sz]ation\b", re.I)          # прехвърляне между компании („… Actair® in Japan to CEOLIA“)
+_ADJ_APPROVED = re.compile(r"\b(?:newly|recently|already|previously|FDA-|EU-)\s*approved\b|\bapproved (?:drugs?|therapy|therapies|medicines?|treatments?|products?)\b", re.I)
+# сумата — предстояща („ahead of $200 million IPO“, „to raise“) или разход за собствен обект („to invest €200 million in … production site“) — не
+_PEND_MONEY = re.compile(r"\b(?:ahead of|files? for|filed for|submits?|blank filing|seeks?|plans? to|aims? to|to raise|looking to|in talks|considers?|weighs?|set to|could|may|"
+                         r"expects? to|registers? for|proposed)\b", re.I)
+_CAPEX = re.compile(r"\b(?:invest\w*|spend\w*)\b.{0,60}\b(?:site|plant|facility|factory|production|manufacturing|campus|headquarters|hub|cent(?:er|re))\b", re.I)
+_BIG_REG = re.compile(r"\b(?:approv(?:es|ed|al)|clears|cleared|clearance|authori[sz](?:es|ed|ation)|rejects?|rejected|rejection|complete response letter|CRL|"
+                      r"clinical hold|places? .{0,25}\bon (?:clinical )?hold|fined|fines? .{0,40}\$\s?\d|blocks? (?:the |a |an |its )?(?:\w+ )?(?:deal|merger|acquisition|takeover|sale|purchase)|"
+                      r"blocked|sanction(?:s|ed))\b", re.I)
+_BIG_BAN = re.compile(r"\b(?:bans?|banned|banning|prohibit(?:s|ed|ion)?|export (?:ban|controls?|curbs?|restrictions?)|blacklist(?:s|ed)?|entity list|recalls?|recalled)\b", re.I)
+_BIG_TRIAL = re.compile(r"\b(?:phase\s?(?:2|3|II|III)[ab]?(?:\s?/\s?(?:2|3|II|III))?|pivotal|registrational)\b", re.I)
+_RESULT = re.compile(r"\b(?:met|meets?|hits?|achieves?|achieved|positive|negative|fails?|failed|misses?|missed|succeeds?|succeeded|success(?:ful)?|top-?line|results?|data|"
+                     r"readout|statistically significant|endpoints?|efficacy|improve[sd]?|reduc(?:es|ed|tion)|beats?|outperform\w*)\b", re.I)
+_BIG_MA = re.compile(r"\b(?:acquires?|acquired|to acquire|acquiring|acquisition of|agrees? to (?:buy|acquire)|to buy|buys|buyout of|buys? out|to buy out|takeover of|"
+                     r"take-private|merger agreement|"
+                     r"to merge|merges? with|completes? (?:the |its )?(?:acquisition|purchase|merger)|tender offer)\b", re.I)
+_MONEY_CTX = {"поръчка": re.compile(r"\b(?:orders?|ordered|order book|backlog|purchase orders?|tender)\b", re.I),
+              "договор": re.compile(r"\b(?:contracts?|awarded|supply (?:deal|agreement)|deal|agreement|pact|licens\w*|collaboration|partnership)\b", re.I),
+              "финансиране": re.compile(r"\b(?:raises?|raised|raising|funding|financing|round|series [a-f]|seed|IPO|offering|private placement|PIPE|loan|credit facility|"
+                                         r"borrows?|borrowed|debt|notes|invests?|investment)\b", re.I)}
+_CUR = r"US\$|HK\$|C\$|A\$|S\$|\$|€|£|₹|USD|EUR|GBP|CHF|CAD|AUD|HKD|SGD|CNY|RMB|JPY|KRW|INR|SEK|NOK|DKK"
+_SCALE = {"k": 1e3, "m": 1e6, "mn": 1e6, "million": 1e6, "b": 1e9, "bn": 1e9, "billion": 1e9, "t": 1e12, "tn": 1e12, "trillion": 1e12, "crore": 1e7}
+_AMT_PRE = re.compile(rf"(?<![\w$])({_CUR})\s?(\d[\d,]*(?:\.\d+)?)\s*(trillion|billion|million|crore|bn|mn|tn|[KMBT])?(?![\w.])", re.I)
+_AMT_POST = re.compile(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)\s*(trillion|billion|million|crore|bn|mn)\s+(dollars|euros|pounds|yuan|yen|won|rupees|USD|EUR|GBP|CHF|CNY|RMB|JPY|KRW|INR)\b", re.I)
+# сумата не е на сделката: „$9B Market Opportunity“, „at $20.6 billion valuation“, „$2 billion in revenue“
+_NOT_DEAL_AMT = re.compile(r"^\s*(?:\w+\s){0,2}?(?:market|opportunity|valuation|valued|revenue|revenues|sales|market cap|TAM|loss|losses|profit|guidance|turnover|in assets)\b", re.I)
+_VALUED = re.compile(r"(?:valued at|valuation of|market cap(?:italization)? of|worth of shares)\s*$", re.I)
+# fixes-2812-б (т. 1): вън — коментарите за цената на акцията и сделките с дялове
+_PRICE_TALK = re.compile(
+    r"\bcools? off\b|\brebound(?:s|ed|ing)?\b|\bon fire\b|\bpares? (?:early )?gains\b|\bextends? (?:its )?(?:gains|losses|rally|slide|decline|winning streak|losing streak)\b|"
+    r"\b(?:stock|shares?)\s*:\s|\b(?:stock|shares?) (?:is |are )?(?:up|down|higher|lower|flat)\b|"
+    r"\b(?:hits?|reach(?:es)?|touch(?:es)?|at|to) (?:a |an )?(?:new |fresh )?(?:record|all-time|52-week|multi-year) (?:highs?|lows?)\b|"
+    r"\b(?:rally|rallies|momentum|short squeeze|sell-?off|winning streak|losing streak|limit-up|limit-down)\b", re.I)
+_PCT_MOVE = re.compile(r"\b(?:soar\w*|surg\w*|jump\w*|climb\w*|ris(?:e|es|ing)|rose|gain\w*|rocket\w*|skyrocket\w*|spik\w*|leap\w*|pop(?:s|ped)?|slid\w*|slip\w*|"
+                       r"fall\w*|fell|drop\w*|tumbl\w*|plung\w*|plummet\w*|sink\w*|sank|shed\w*|los(?:e|es|ing)|lost|dip(?:s|ped)?|retreat\w*|rall(?:y|ies|ied)|crash\w*)"
+                       r"\s+(?:over |nearly |almost |more than |about |by )?\d+(?:\.\d+)?\s?%", re.I)
+_ANALYST = re.compile(r"\b(?:reiterat\w+|upgrad\w+|downgrad\w+|initiat\w+ coverage|price target|buy rating|sell rating|outperform rating|overweight|underweight|"
+                      r"analysts?|brokerage|Citi|Morgan Stanley|Goldman|JPMorgan|BofA|Jefferies|Wedbush|Bernstein)\b", re.I)
+_STAKE = re.compile(
+    r"(?:(?i:\b(?:funds?|investors?|insiders?|directors?|officers?|CEO|CFO|COO|CTO|chair(?:man|woman)?|founders?|executives?|shareholders?|holders?|backers?)\b)|"
+    r"\b(?:Capital|Ventures|Partners|Management|Advisors|Associates|Asset|Wealth|LLC|LP|L\.P\.)\b)"
+    r"(?i:.{0,30}\b(?:sells?|sold|sell|selling|trims?|cuts?|reduces?|dumps?|unloads?|offloads?|exits?|buys?|bought|purchases?|adds?|boosts?|raises?|increases?|"
+    r"lifts?|takes?|acquires?|discloses?|reports?)\b.{0,50}\b(?:stake|shares|stock|position|holdings?)\b)|"
+    r"(?i:\breports? \d+(?:\.\d+)?% .{0,40}\bstake\b|\b(?:13[DG]|Form 144|Schedule 13[DG])\b|"
+    r"\b(?:sells?|sold|buys?|bought)\s+[\d,]{4,}\s+(?:[A-Z][\w.&’'-]*\s+){0,4}shares\b)")
+_ISSUE = re.compile(r"\b(?:offering|placement|IPO|prices|priced|underwritten|registered direct|at-the-market|ATM program)\b", re.I)
+
+
+def money_usd(title: str | None) -> tuple[float, str] | None:
+    """Най-голямата обявена сума в заглавието в долари (по NEWS_QUALITY_FX — приблизително) → (сума, текстът от заглавието); без сделка до нея („$9B Market Opportunity“,
+    „at $20.6 billion valuation“) — не; валута извън списъка — не. Чиста функция."""
+    t = title or ""
+    best = None
+    fx = {k.upper(): v for k, v in config.NEWS_QUALITY_FX.items()}
+    for rx, order in ((_AMT_PRE, (1, 2, 3)), (_AMT_POST, (3, 1, 2))):
+        for m in rx.finditer(t):
+            cur, num, sc = (m.group(i) for i in order)
+            if _NOT_DEAL_AMT.match(t[m.end():]) or _VALUED.search(t[:m.start()]):
+                continue
+            r = fx.get((cur or "").upper())
+            try:
+                v = float(num.replace(",", "")) * _SCALE.get((sc or "").lower(), 1.0) * r if r else None
+            except ValueError:
+                v = None
+            if v and (best is None or v > best[0]):
+                best = (v, m.group(0).strip())
+    return best
+
+
+def price_talk(title: str | None) -> bool:
+    """Коментар за цената на акцията: „Cools Off“, „Rebounds“, „Stock: …“, „hits record high“, „rally“; „Soars 24% on upbeat update“ / „Jumps 22% After Citi Reiterates Buy“ —
+    движение с процент, чиято причина не е събитие (или е действие на анализатор). „Shares Rise 21.55% on Digit Deployment Deals“ — не (причината е събитие). Чиста функция."""
+    t = title or ""
+    if _PRICE_TALK.search(t):
+        return True
+    m = _PCT_MOVE.search(t)
+    if not m:
+        return False
+    cause = t[m.end():]
+    return bool(_ANALYST.search(cause)) or not (_EVENT.search(cause) or big_kind(cause))
+
+
+def stake_deal(title: str | None) -> bool:
+    """Сделка с дялове на фонд / акционер / вътрешен човек („DCVC funds sell $5.03 million in Agility Robotics stock“, „… Reports 5.19% … Stake“); емисията на самото
+    дружество (offering, placement) — не. Чиста функция."""
+    t = title or ""
+    return bool(_STAKE.search(t)) and not _ISSUE.search(t)
+
+
+def big_kind(title: str | None, ek: str | None = None) -> str | None:
+    """
+    Голямата новина (минава сама) → етикетът или None: решение на регулатор (одобрение, отказ, CRL, спиране на изпитване, глоба, блокирана сделка, санкция), резултат от
+    фаза 2 / 3, придобиване, поръчка / договор / финансиране ≥ NEWS_QUALITY_BIG_USD, забрана или изтегляне. Бъдещото („seeks approval“, „to present Phase 3 data“,
+    „initiates Phase 3“) — не. ek — видът от biotech.classify (approval / crl / hold — решение на регулатор). Чиста функция.
+    """
+    t = title or ""
+    if re.search(r"(?:\.\.\.|…)\s*$", t):                                              # орязано заглавие („Jyong Biotech cites shareholder funding and ban...“) — не се преценява
+        return None
+    pend = bool(_PENDING.search(t))
+    reg_word = re.search(r"\b(?:FDA|EMA|CHMP|MHRA|PMDA|NMPA|regulators?|clinical hold|Health Canada|European Commission)\b", t, re.I)
+    reg_ok = not pend and not _TRIAL_START_OK.search(t) and not _NOT_DECISION.search(t) and not (_ADJ_APPROVED.search(t) and not re.search(r"\bapprov(?:es|al)\b", t, re.I))
+    if reg_ok and (ek in ("approval", "crl") or (ek == "hold" and reg_word) or _BIG_REG.search(t)):   # „GSK halts enrollment“ (самата компания) — не; етична комисия — не
+        return "решение на регулатор"
+    if _BIG_BAN.search(t) and not pend:
+        return "забрана или изтегляне"
+    if _BIG_TRIAL.search(t) and _RESULT.search(t) and not _PEND_TRIAL.search(t):
+        return "резултат от фаза 2 / 3"
+    if _BIG_MA.search(t) and not re.search(r"\bstake\b", t, re.I) and not pend:
+        return "придобиване"
+    amt = money_usd(t)
+    if amt and amt[0] >= config.NEWS_QUALITY_BIG_USD and not _PEND_MONEY.search(t) and not _CAPEX.search(t):
+        kind = next((k for k, rx in _MONEY_CTX.items() if rx.search(t)), None)
+        if kind:
+            return f"{kind} ≥ ${config.NEWS_QUALITY_BIG_USD / 1e6:.0f} млн ({amt[1]})"
+    return None
+
+
+def place_free(title: str, matchers: list | None) -> set[str]:
+    """Тикърите от priority_hits без попаденията само по място („China’s …“ → China Leadshine 002979.SZ, China Northern Rare Earth — 22.12). Чиста функция."""
+    from src import news_aggregator as na, top_themes as tt
+    hits = set(na.priority_hits(title or "", matchers or []))
+    out = set()
+    for t, rx in matchers or []:
+        if t in hits and any(" " in (w := re.sub(r"(?:'s|’s)$", "", m.group(0)).strip()) or tt._norm(w) not in tt._PLACES for m in rx.finditer(title or "")):
+            out.add(t)
+    return out
 
 
 _SEC_SUMMARY = re.compile(r"\bSEC Filing\b|\bfiled SEC Form\b|\bForm (?:POS AM|8-K|10-Q|10-K|S-\d|424B\d|SC 13[DG])\b", re.I)
@@ -175,6 +325,8 @@ def repeat_of(title: str, shown: list[dict] | None, today: str) -> str | None:
             continue
         o = set(s.get("w") or [])
         if o and len(w & o) / min(len(w), len(o)) >= config.ROBOTICS_LIST_SAME_STORY:
+            return d
+        if config.NEWS_QUALITY_STRICT and s.get("n") and (nums(title) & set(s["n"])) and ((w & o) - _GENERIC - _STORY_VERBS):   # fixes-2812-б: „Mujin Raises $168M …“
             return d
     return None
 
@@ -249,6 +401,7 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
     keep, out = [], []
     mm = move_matchers if move_matchers is not None else matchers
     survivors = []
+    reprint = {pub_key(x) for x in str(config.NEWS_REPRINT_SOURCES or "").split(",") if x.strip()}
     for r in rows:                                                                     # 1. по темата и без мнения / RSU / стари истории — всеки ред поотделно
         h = r.get("headline") or ""
         allh = [h] + [a.get("headline") or "" for a in r.get("also") or []]
@@ -258,6 +411,12 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
             continue
         if _RSU.search(h):
             out.append({**base, "why": "раздаване на акции на мениджъри (RSU / опции)"})
+            continue
+        if config.NEWS_QUALITY_STRICT and stake_deal(h):                                # fixes-2812-б (т. 1): DCVC, „Reports 5.19% … Stake“
+            out.append({**base, "why": "сделка с дялове на фонд / акционер — не е събитие за дружеството"})
+            continue
+        if config.NEWS_QUALITY_STRICT and price_talk(h):                                # fixes-2812-б (т. 1): „Cools Off“, „Rebounds“, „Soars 24% on upbeat update“
+            out.append({**base, "why": "коментар за цената на акцията"})
             continue
         if _OPINION.search(h) or (extra_skip and re.search(extra_skip, h, re.I)):
             out.append({**base, "why": "мнение или обща статия"})
@@ -282,7 +441,8 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
         names = named(h, matchers, lower, known, topic_rx)
         ev = (event_fn(h) if event_fn else None) or (bool(_EVENT.search(h)) and not _AHEAD.search(h) or None)
         first = min([x for x in [r.get("published")] + [a.get("published") for a in r.get("also") or []] if x] or [""]) or None
-        tks = sorted({t for x in allh for t in na.priority_hits(x, mm or [])}              # движението — по името от кошницата, а от универса — само име с главна буква
+        hit_fn = place_free if config.NEWS_QUALITY_STRICT else (lambda x, m: na.priority_hits(x, m or []))   # fixes-2812-б: „China’s …“ ≠ China Leadshine
+        tks = sorted({t for x in allh for t in hit_fn(x, mm or [])}                       # движението — по името от кошницата, а от универса — само име с главна буква
                      | {t for x in allh for t in cap_hits(x, move_universe or [])})           # („repay“ → RPAY, „trial access“ → ACCS — 23–24.12 — не)
         if size_fn and tks and all(size_fn(t) for t in tks):
             out.append({**base, "why": f"под прага за размер ({', '.join(f'{t}: {size_fn(t)}' for t in tks)})"})
@@ -298,6 +458,24 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
         why = ([f"{len(pubs)} издателя"] if len(pubs) >= config.NEWS_QUALITY_MIN_PUBLISHERS else []) \
             + (["събитие при назована компания"] if ev and names else []) \
             + ([f"{mv['ticker']} {mv['pct']:+.1f}% ({_dm(mv['date'])})"] if mv else [])
+        if reprint and len(pubs) < 2 and {pub_key(x) for x in pubs} <= reprint:         # fixes-2812-б (т. 2): The Robot Report — стари статии с нова дата
+            out.append({**base, "why": f"{pubs[0] if pubs else r.get('source')} връща и стари статии с нова дата, а датата на самата статия не се проверява (сайтът отказва "
+                                       "на скрипт) — без втори издател не се брои за нова"})
+            continue
+        if config.NEWS_QUALITY_STRICT:                                                  # fixes-2812-б (т. 1): сама — само голямата новина; иначе две от трите
+            big = next((b for x in allh for b in [big_kind(x, event_fn(x) if event_fn else None)] if b), None)
+            if big:
+                keep.append({**r, "why_in": [big] + why, "big": big, "n_pub": len(pubs), **({"move": mv} if mv else {})})
+                continue
+            if len(why) < config.NEWS_QUALITY_NEED:
+                miss = ([] if len(pubs) >= config.NEWS_QUALITY_MIN_PUBLISHERS else ["един издател"]) \
+                    + ([] if ev and names else ["без конкретно събитие" if not ev else "събитие без назована компания"]) \
+                    + ([] if mv else [f"без движение ≥ {config.NEWS_QUALITY_MOVE_PCT:g}% след новината"])
+                out.append({**base, "why": (f"само едно от трите ({why[0]})" + ("; движението само по себе си не стига" if mv else "") if why else "нито едно от трите")
+                                           + f" — нужни са {config.NEWS_QUALITY_NEED}, а не е голяма новина; " + "; ".join(miss)})
+                continue
+            keep.append({**r, "why_in": why, "n_pub": len(pubs), **({"move": mv} if mv else {})})
+            continue
         if not why:
             out.append({**base, "why": ("един издател; " if len(pubs) < config.NEWS_QUALITY_MIN_PUBLISHERS else "")
                         + ("без конкретно събитие" if not ev else "събитие без назована компания") + "; без движение ≥ "
@@ -316,7 +494,7 @@ def remember(shown: list | None, rows: list[dict], today: str) -> list[dict]:
     """Паметта за „стара история“: показаните днес редове + предишните до NEWS_QUALITY_REPEAT_DAYS дни (повторно пускане същия ден — заменя деня). Чиста функция."""
     d0 = dt.date.fromisoformat(today)
     old = [s for s in shown or [] if s.get("date") and s["date"] < today and (d0 - dt.date.fromisoformat(s["date"])).days <= config.NEWS_QUALITY_REPEAT_DAYS]
-    return old + [{"date": today, "w": sorted(words(r.get("headline")))} for r in rows]
+    return old + [{"date": today, "w": sorted(words(r.get("headline"))), "n": sorted(nums(r.get("headline")))} for r in rows]
 
 
 def seed_from_briefs(kind: str, today: str, data_dir=None) -> list[dict]:
@@ -334,13 +512,23 @@ def seed_from_briefs(kind: str, today: str, data_dir=None) -> list[dict]:
                 continue
             b = json.loads(f.read_text(encoding="utf-8"))
             for r in ((b.get(kind) or {}).get("news") or {}).get("list") or []:
-                out.append({"date": d, "w": sorted(words(r.get("headline")))})
+                out.append({"date": d, "w": sorted(words(r.get("headline"))), "n": sorted(nums(r.get("headline")))})
     except Exception as e:
         print(f"[news_quality] паметта от брифовете ({kind}): {type(e).__name__}: {e}")
     return out
 
 
-def rules_text(max_n: int | None = None) -> str:
+def rules_text(max_n: int | None = None, main_n: int | None = None) -> str:
+    if config.NEWS_QUALITY_STRICT:                                                     # fixes-2812-б (т. 1 / т. 2)
+        rp = [x.strip() for x in str(config.NEWS_REPRINT_SOURCES or "").split(",") if x.strip()]
+        return (f"Новините — по качество, не по брой (до {max_n or config.ROBOTICS_LIST_MAX} в одита, до {main_n or config.ROBOTICS_MAIN_ROWS} на главната — само таван): по темата "
+                f"(дума от речника или име от кошницата); сама минава само голямата новина — решение на FDA или друг регулатор, резултат от фаза 2 / 3, придобиване, поръчка, "
+                f"договор или финансиране с обявена сума ≥ ${config.NEWS_QUALITY_BIG_USD / 1e6:.0f} млн, забрана или изтегляне; всичко друго — {config.NEWS_QUALITY_NEED} от трите: "
+                f"≥ {config.NEWS_QUALITY_MIN_PUBLISHERS} независими издателя, конкретно събитие при назована компания, движение на акцията ≥ {config.NEWS_QUALITY_MOVE_PCT:g}% "
+                f"в сесия след новината (движението само по себе си не стига); вън — мнения и общи статии, коментари за цената на акцията, сделки с дялове на фондове, "
+                f"раздаване на акции на мениджъри (RSU), стара история с нова статия"
+                + (f"; {', '.join(rp)} — само с втори издател (връща и стари статии с нова дата, а датата на статията не се проверява)" if rp else "")
+                + "; ред — движението, издателите, после най-новото; без AI")
     return (f"Новините — по качество, не по брой (до {max_n or config.ROBOTICS_LIST_MAX} — само таван): по темата (дума от речника или име от кошницата) и поне едно от трите — "
             f"≥ {config.NEWS_QUALITY_MIN_PUBLISHERS} независими издателя, конкретно събитие при назована компания (поръчка, договор, придобиване, финансиране, нов продукт или "
             f"внедряване, резултат от изпитване, решение на регулатор, забрана, изтегляне), движение на акцията ≥ {config.NEWS_QUALITY_MOVE_PCT:g}% в сесия след новината; "

@@ -666,8 +666,13 @@ def robotics_ctx(brief: dict | None) -> dict | None:
     b = r.get("basket") or {}
     asof = ", ".join(f"{f} {dm(d.get('as_of'))}" for f, d in funds.items() if d.get("as_of"))
     quiet = ("Роботика: нищо ново" + (" — няма съществени новини" if nqv["none"] else "")) if news.get("ok", True) else "Роботика: новините не се изтеглиха; в скенерите и цените — нищо"
+    # fixes-2812-б (т. 1): главната — до ROBOTICS_MAIN_ROWS реда: историите в новините първи, после списъкът; останалото — в одита (имейлът — като главната)
+    m_st = stories[:config.ROBOTICS_MAIN_ROWS]
+    m_list = vis[:max(0, config.ROBOTICS_MAIN_ROWS - len(m_st))]
     return {"open": bool(stories or moves or new or hits or vis), "list": vis, "list_pool": news.get("list_pool"), "line": quiet + (f" · ⚠ {'; '.join(notes)}" if notes else ""), "warn": bool(notes), "stories": stories,
-            "quality": nqv["quality"], "rejected": nqv["rejected"], "none_line": nqv["none"], "none_audit": nqv["none_audit"], "rules_news": _nq.rules_text(config.ROBOTICS_LIST_MAX) if nqv["quality"] else "",
+            "main_stories": m_st, "main_list": m_list, "main_more": (len(stories) - len(m_st)) + (len(vis) - len(m_list)),
+            "quality": nqv["quality"], "rejected": nqv["rejected"], "none_line": nqv["none"], "none_audit": nqv["none_audit"],
+            "rules_news": _nq.rules_text(config.ROBOTICS_LIST_MAX, config.ROBOTICS_MAIN_ROWS) if nqv["quality"] else "",
             "moves": [m["text"].replace("Движение на деня: ", "").replace("Движение на предишната сесия: ", "") for m in moves], "new": new, "hits": hits, "notes": notes, "tags": tags,
             "basket": f"Кошница: {b.get('n', 0)} дружества, {b.get('n_us', 0)} от тях търгувани в САЩ" + (f", {b['n_yahoo']} — на чужди борси, с тикъра в Yahoo" if b.get("n_yahoo") else "")
                       + f" ({asof or 'съставът още не е изтеглен'}), без NVDA и TSLA; само акции; опреснена {dm(b.get('updated'))}"          # 22.12.2026 (В2)
@@ -685,12 +690,12 @@ def _robotics_email(brief: dict) -> str:
     ln = lambda s: f'<div style="margin:3px 0">{s}</div>'
     top = str(((brief.get("robotics") or {}).get("move") or {}).get("text") or "").replace("Движение на предишната сесия: ", "")   # 22.12.2026 (Б3): вече е най-горе
     body = "".join(ln(_e(m)) for m in c["moves"] if m != top)
-    body += "".join(ln(f'„{_e(s["headline"])}“ <span style="color:#6b7280">({_e(s.get("source") or "")} · {s["n_publishers"]} издателя)</span>') for s in c["stories"])
+    body += "".join(ln(f'„{_e(s["headline"])}“ <span style="color:#6b7280">({_e(s.get("source") or "")} · {s["n_publishers"]} издателя)</span>') for s in c["main_stories"])   # fixes-2812-б: като главната
     if c["new"]:
         body += ln("Ново име в темата: " + "; ".join(_e(f"{x['name']} ({x.get('ticker') or 'без тикър'})") for x in c["new"]))
     if c["hits"]:
         body += ln("В скенерите: " + "; ".join(_e(f"{h['ticker']} · {h['name']} — {h['where']}") for h in c["hits"]))
-    for n in c.get("list") or []:                                                   # 22.12.2026 (В1): новините — по една на ред, с превода
+    for n in c.get("main_list") or []:                                              # 22.12.2026 (В1): новините — по една на ред, с превода; fixes-2812-б: до 5, като главната
         lk = n.get("link") or ""
         head = f'<a href="{_e(lk)}" style="color:#111827">{_e(n["headline"])}</a>' if lk.startswith("https://") else _e(n["headline"])
         body += f'<div style="margin:6px 0 2px">{head}</div>' + news_meta_email(n)
@@ -808,7 +813,7 @@ def biotech_ctx(brief: dict | None) -> dict | None:
                       "Групово движение: " + (move.get("rule") or f"≥ {config.BIOTECH_MOVE_DAY_MIN_NAMES} имена и ≥ {config.BIOTECH_MOVE_DAY_MIN_SHARE:.0%} от кошницата на ≥ {config.BIOTECH_MOVE_DAY_MIN_PCT:g}%")
                       + (f" (днес с цена {move.get('n')} от {move.get('of')})" if move.get("of") else "")]
                      + ([("Вън от събитията днес: " + ", ".join(f"{k} — {v}" for k, v in sorted(sk.items(), key=lambda x: -x[1])))] if sk else [])
-                     + ([_nq.rules_text(config.BIOTECH_LIST_MAX)] if nqv["quality"] else [])}
+                     + ([_nq.rules_text(config.BIOTECH_LIST_MAX, config.BIOTECH_MAIN_ROWS) + " (на главната — събитията първи)"] if nqv["quality"] else [])}
 
 
 def themes_ctx(themes: list | None) -> list[dict] | None:
