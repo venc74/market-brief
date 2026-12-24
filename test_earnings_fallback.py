@@ -95,7 +95,8 @@ def get401(url, params=None):
     e = requests.exceptions.HTTPError(f"{Q401['status']} Client Error: Unauthorized for url: {url}")
     e.response = _R()
     raise e
-assert overnight.fetch_quote_summary("AAPL", "price,calendarEvents", get=get401, fresh_crumb=lambda: None) == {} and overnight.QS_FAIL["AAPL"] == "HTTP 401"
+assert overnight.fetch_quote_summary("AAPL", "price,calendarEvents", get=get401, fresh_crumb=lambda: None) == {}
+assert overnight.QS_FAIL["AAPL"] == "HTTP 401 (Unauthorized: Invalid Crumb)", overnight.QS_FAIL["AAPL"]   # fixes-2812 (т. 9): и текстът от тялото (до 24.12 — само „HTTP 401“)
 assert overnight.fetch_quote_summary("AAPL", "price", get=lambda u, params=None: Q401["body"], fresh_crumb=lambda: None) == {}
 assert overnight.QS_FAIL["AAPL"] == "празен отговор (Unauthorized: Invalid Crumb)", overnight.QS_FAIL["AAPL"]       # същото тяло при 200 — грешката от отговора
 config.DATA_DIR = pathlib.Path(tempfile.mkdtemp())

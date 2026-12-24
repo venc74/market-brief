@@ -309,9 +309,41 @@ QS_FAIL: dict[str, str] = {}          # 19.12.2026 (пакет 19.12, Б8): ти
 
 
 def _why(e: Exception) -> str:
-    code = getattr(getattr(e, "response", None), "status_code", None)
+    """
+    Причината на паднала заявка: „HTTP 401“; fixes-2812 (т. 9, 24.12.2026) — и грешката от тялото на отговора („HTTP 401 (Unauthorized: Invalid Crumb)“), за да се види
+    дали Yahoo отказва нарочно (до 24.12 тялото се губеше: „HTTP 401 — 255 от 255“ без причина). Само code / description от JSON-а — без HTML и без адреса.
+    """
+    resp = getattr(e, "response", None)
+    code = getattr(resp, "status_code", None)
     m = re.search(r"\b(401|403|404|429|5\d\d)\b", str(e))
-    return f"HTTP {code or m.group(1)}" if code or m else type(e).__name__
+    if not (code or m):
+        return type(e).__name__
+    base = f"HTTP {code or m.group(1)}"
+    try:
+        j = resp.json() if resp is not None else None
+        err = ((j or {}).get("finance") or {}).get("error") or ((j or {}).get("quoteSummary") or {}).get("error") or {}
+        if isinstance(err, dict) and err:
+            return base + f" ({str(err.get('code') or '?')[:30]}: {str(err.get('description') or '')[:60]})"
+    except Exception:
+        pass
+    return base
+
+
+def qs_params(ticker: str, modules: str) -> dict:
+    """
+    fixes-2812 (т. 9, 24.12.2026): параметрите на quoteSummary. До 24.12 — само modules; yfinance (1.7.0, scrapers/quote.py _fetch) праща и corsDomain, symbol, lang, region
+    (и formatted=false — него не: парсерите ни четат {"raw", "fmt"}; сайтът на Yahoo праща formatted=true). В Actions .info на yfinance минава почти всеки ден
+    (фундаментите: 14.12 — 5 от 5, 21.12 — 3 от 3, 23.12 — 2 от 2), а нашата заявка към същия адрес през същата сесия — почти никога (24.12: HTTP 401 за 255 от 255;
+    капитализациите на роботиката и профилите на биотеха — 0 записа). Локално (24.12) отговорът с двата вида параметри е еднакъв (6 от 6). YAHOO_QS_FULL_PARAMS = 0 — както до 24.12.
+    """
+    if not config.YAHOO_QS_FULL_PARAMS:
+        return {"modules": modules}
+    try:
+        from yfinance.config import YfConfig
+        lang, region = YfConfig.locale.lang, YfConfig.locale.region
+    except Exception:
+        lang, region = "en-US", "US"
+    return {"modules": modules, "corsDomain": "finance.yahoo.com", "symbol": ticker, "lang": lang, "region": region}
 
 
 def fetch_quote_summary(ticker: str, modules: str = "earnings,calendarEvents", get=None, fresh_crumb=None) -> dict:
@@ -328,7 +360,7 @@ def fetch_quote_summary(ticker: str, modules: str = "earnings,calendarEvents", g
                 _get = yf.Ticker(ticker)._data.get_raw_json
             else:
                 _get = get
-            j = _get(f"https://query2.finance.yahoo.com/v10/finance/quoteSummary/{ticker}", params={"modules": modules})
+            j = _get(f"https://query2.finance.yahoo.com/v10/finance/quoteSummary/{ticker}", params=qs_params(ticker, modules))
             res = ((j or {}).get("quoteSummary") or {}).get("result") or []
             if res and res[0]:
                 QS_FAIL.pop(ticker, None)

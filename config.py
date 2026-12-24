@@ -483,6 +483,9 @@ ECON_FRED_SERIES = {"Initial Jobless Claims": ("ICSA", "week", "k"), "Housing St
                     "GDP": ("A191RL1Q225SBEA", "prev_quarter", "pct"), "GDP Price Index": ("GDPCTPI", "prev_quarter", "saar_q"),
                     "Core PCE Price Index": ("PCEPILFE", "prev_month", "mom"), "Durable Goods Orders": ("DGORDER", "prev_month", "mom"),
                     "Core Durable Goods Orders": ("ADXTNO", "prev_month", "mom"), "New Home Sales": ("HSN1F", "prev_month", "k_saar")}
+# fixes-2812 (т. 9, 24.12.2026): quoteSummary с параметрите на yfinance (corsDomain, symbol, lang, region; без formatted=false) — до 24.12 само modules: в Actions
+# нашата заявка падаше почти винаги (24.12: HTTP 401 — 255 от 255), а .info на yfinance към същия адрес минаваше; 0 — както до 24.12
+YAHOO_QS_FULL_PARAMS = int(os.getenv("YAHOO_QS_FULL_PARAMS", 1))
 # fixes-2812 (т. 8, 24.12.2026): тримесечна серия без обновяване в деня — непроменена оценка, когато серия от същото издание на BEA е обновена днес и стойността = „предишно“
 # (23.12: БВП Q3 2026 — третата оценка 4.3% = втората от 25.11; FRED остави A191RL1Q225SBEA с дата 25.11, а GDPCTPI — 23.12); 0 — както до 24.12 („още не е налично“)
 ECON_FRED_UNREVISED = int(os.getenv("ECON_FRED_UNREVISED", 1))
