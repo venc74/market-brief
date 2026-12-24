@@ -217,13 +217,23 @@ def parse_fed(payload) -> dict:
 
 # ── Мрежа ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
+def _text(raw) -> str:
+    """
+    Отговорът като текст: байтовете — UTF-8 без BOM. Календарът на Fed (calendar.json) започва с BOM (EF BB BF) и сървърът не казва кодировката — с r.text на живо
+    (24.12) json.loads падаше с JSONDecodeError („Fed: не се изтегли“), а тестът го подаваше вече декодиран и не го видя. Сега тестовете подават суровите байтове.
+    """
+    if isinstance(raw, (bytes, bytearray)):
+        return bytes(raw).decode("utf-8-sig", errors="replace")
+    return str(raw).lstrip("\ufeff")
+
+
 def _get(url: str, get=None) -> str:
     if get is not None:
-        return get(url)
+        return _text(get(url))
     import requests
     r = requests.get(url, headers={"User-Agent": config.RELEASE_DATES_UA}, timeout=config.RELEASE_DATES_TIMEOUT_SEC)
     r.raise_for_status()
-    return r.text
+    return _text(r.content)
 
 
 def _err(e: Exception) -> str:

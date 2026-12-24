@@ -22,19 +22,19 @@ import config  # noqa: E402
 from src import release_dates as rd, econ_calendar, render  # noqa: E402
 
 FX = ROOT / "tests" / "fixtures"
-bea_raw = (FX / "bea_release_dates_2026-12-24.json").read_bytes().decode("utf-8-sig")
-cen_2027 = gzip.decompress((FX / "census_listview_2026-12-24.html.gz").read_bytes()).decode("utf-8", "replace")
-cen_2026 = gzip.decompress((FX / "census_listview_2026_2026-12-24.html.gz").read_bytes()).decode("utf-8", "replace")
-fed_raw = gzip.decompress((FX / "fed_calendar_2026-12-24.json.gz").read_bytes()).decode("utf-8-sig")
+bea_raw = (FX / "bea_release_dates_2026-12-24.json").read_bytes()
+cen_2027 = gzip.decompress((FX / "census_listview_2026-12-24.html.gz").read_bytes())
+cen_2026 = gzip.decompress((FX / "census_listview_2026_2026-12-24.html.gz").read_bytes())
+fed_raw = gzip.decompress((FX / "fed_calendar_2026-12-24.json.gz").read_bytes())      # суровите байтове, както ги дава сървърът (с BOM)
 briefs = json.loads((FX / "dates_2912_briefs.json").read_text(encoding="utf-8"))
 URLS = {config.RELEASE_DATES_BEA_URL: bea_raw, config.RELEASE_DATES_FED_URL: fed_raw,
         config.RELEASE_DATES_CENSUS_URLS[0]: cen_2027, config.RELEASE_DATES_CENSUS_URLS[1].format(year=2026): cen_2026}
 
 print("── разборът на официалните графици (РЕАЛНИ файлове от 24.12) ──")
-bea = rd.parse_bea(json.loads(bea_raw))
+bea = rd.parse_bea(json.loads(rd._text(bea_raw)))
 assert "2026-12-23" in bea["Gross Domestic Product"] and "2027-01-28" in bea["Gross Domestic Product"], bea["Gross Domestic Product"]
 assert "2026-12-23" in bea["Personal Income and Outlays"] and "2027-01-28" in bea["Personal Income and Outlays"]
-c26, c27 = rd.parse_census(cen_2026), rd.parse_census(cen_2027)
+c26, c27 = rd.parse_census(rd._text(cen_2026)), rd.parse_census(rd._text(cen_2027))
 dur = next(v for k, v in c26.items() if k.startswith("Advance Report on Durable Goods"))
 assert "2026-12-23" in dur and "2026-11-25" in dur, dur
 assert "2026-12-23" in next(v for k, v in c26.items() if k.startswith("New Residential Sales"))
@@ -42,7 +42,12 @@ assert "2026-12-17" in next(v for k, v in c26.items() if k.startswith("New Resid
 assert "2026-12-16" in next(v for k, v in c26.items() if k.startswith("Advance Monthly Sales for Retail"))
 assert "2027-01-27" in next(v for k, v in c27.items() if k.startswith("Advance Report on Durable Goods"))
 assert "2027-01-07" in next(v for k, v in c27.items() if k.startswith("Full Report - Manufacturers"))
-fed = rd.parse_fed(json.loads(fed_raw))
+assert fed_raw[:3] == b"\xef\xbb\xbf"                                                      # РЕАЛНО: файлът на Fed започва с BOM — 24.12 на живо r.text → JSONDecodeError
+try:
+    json.loads(fed_raw.decode("latin-1")); raise AssertionError("без BOM ли е вече?")
+except json.JSONDecodeError:
+    pass
+fed = rd.parse_fed(json.loads(rd._text(fed_raw)))
 assert "2026-12-24" in fed["closures"] and fed["closures"]["2026-12-24"].startswith("обява на Fed: Federal government offices will be closed on December 24, 2026"), fed["closures"].get("2026-12-24")
 assert "2025-01-09" in fed["closures"]                                       # денят на траур (09.01.2025) — „All previously scheduled releases … postponed“
 assert "2026-01-27" not in fed["closures"] and "2026-01-26" not in fed["closures"]   # времето — „all releases as scheduled“: изданията излизат

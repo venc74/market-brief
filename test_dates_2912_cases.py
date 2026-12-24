@@ -21,7 +21,7 @@ from src import econ_calendar, econ_actuals as ea, release_dates as rd, preopen,
 
 FX = ROOT / "tests" / "fixtures"
 briefs = json.loads((FX / "dates_2912_briefs.json").read_text(encoding="utf-8"))
-fed_raw = gzip.decompress((FX / "fed_calendar_2026-12-24.json.gz").read_bytes()).decode("utf-8-sig")
+fed_raw = gzip.decompress((FX / "fed_calendar_2026-12-24.json.gz").read_bytes())      # суровите байтове, както ги дава сървърът (с BOM)
 off_live = rd.fetch_official(dt.date(2026, 12, 24), get=lambda url: fed_raw if url == config.RELEASE_DATES_FED_URL else (_ for _ in ()).throw(ConnectionError("СИНТЕТИЧНО: без мрежа")))
 assert set(off_live["errors"]) == {"BEA", "Census"} and "2026-12-24" in off_live["closures"]
 fred = lambda data: (lambda ids, d: {k: v for k, v in data.items() if k in ids})
