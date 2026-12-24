@@ -47,11 +47,31 @@ def _dm(iso) -> str:
 
 
 def needed(brief: dict | None) -> dict | None:
-    """Сутрешният бриф е по застоял бар → {"expected", "data_from", "assembled"}; иначе (или вече преизчислен) None. Чиста функция."""
-    bf = (brief or {}).get("bar_freshness") or {}
-    if bf.get("ok") is not False or not bf.get("expected") or (brief or {}).get("recomputed"):
+    """
+    Сутрешният бриф е по застоял бар → {"expected", "data_from", "assembled"}; иначе (или вече преизчислен) None. Чиста функция.
+    fixes-2812 (т. 1, 24.12.2026): и бриф, в който след попълването по тикър още над RECOMPUTE_UNIVERSE_STALE_SHARE от универса е по бар отпреди последната сесия
+    (пробата — „наред“; 24.12: 197 от 917) → {"kind": "universe", "expected", "data_from", "assembled": False, "stale", "n", "tickers"}. Дали ще се преизчисли — решава
+    main(): само с recompute_base за деня (сутринта, по новия код, го записва точно в този случай; брифът от 24.12 го няма → не).
+    """
+    b = brief or {}
+    bf = b.get("bar_freshness") or {}
+    if b.get("recomputed") or not bf.get("expected"):
         return None
-    return {"expected": bf["expected"], "data_from": bf.get("data_from"), "assembled": bool(bf.get("assembled"))}
+    if bf.get("ok") is False:
+        return {"expected": bf["expected"], "data_from": bf.get("data_from"), "assembled": bool(bf.get("assembled"))}
+    u = bf.get("universe") or {}
+    if u.get("n") and (u.get("share") or 0) > config.RECOMPUTE_UNIVERSE_STALE_SHARE:
+        return {"kind": "universe", "expected": u.get("expected") or bf["expected"], "data_from": next(iter(u.get("by_date") or {}), None), "assembled": False,
+                "stale": u.get("stale"), "n": u.get("n"), "tickers": list(u.get("stale_tickers") or [])}
+    return None
+
+
+def morning_why(n: dict | None) -> str:
+    """Каква беше сутринта — за реда „Преизчислено …“ и бележката в 15:05: „Yahoo даваше до 14.12“ или „197 от 917 тикъра бяха по бара от 22.12“."""
+    n = n or {}
+    if n.get("kind") == "universe":
+        return f"{n.get('stale')} от {n.get('n')} тикъра бяха по бара от {_dm(n.get('data_from'))}"
+    return f"Yahoo даваше до {_dm(n.get('data_from'))}{'; SPY / QQQ — сглобени от 5-мин.' if n.get('assembled') else ''}"
 
 
 def save_base(day: str, data_dir=None) -> bool:
@@ -97,6 +117,32 @@ def has_base(day: str, data_dir=None) -> bool:
         return False
 
 
+SNAPSHOT: dict = {}                     # fixes-2812 (т. 1): състоянието преди утрото — в паметта; записва се като recompute_base, ако след скенерите универсът е застоял
+
+
+def snapshot(day: str, data_dir=None) -> None:
+    """Състоянието преди записите на утрото (STATE_FILES) — в паметта. Не вдига: провал → без снимка (тогава и без преизчисляване по универса)."""
+    SNAPSHOT.clear()
+    d = pathlib.Path(data_dir or config.DATA_DIR)
+    try:
+        SNAPSHOT.update(date=day, files={n: ((d / n).read_text(encoding="utf-8") if (d / n).exists() else None) for n in STATE_FILES})
+    except Exception as e:
+        SNAPSHOT.clear()
+        print(f"[recompute] снимката преди утрото не се направи: {type(e).__name__}: {e}")
+
+
+def commit_snapshot(day: str, data_dir=None) -> bool:
+    """Снимката от begin_morning → data/recompute_base.json (за 14:05). Без снимка за деня / провал → False (тогава 14:05 не преизчислява)."""
+    if SNAPSHOT.get("date") != day or "files" not in SNAPSHOT:
+        return False
+    try:
+        (pathlib.Path(data_dir or config.DATA_DIR) / BASE_NAME).write_text(json.dumps({"date": day, "files": SNAPSHOT["files"]}, ensure_ascii=False), encoding="utf-8")
+        return True
+    except Exception as e:
+        print(f"[recompute] състоянието преди утрото не се записа: {type(e).__name__}: {e}")
+        return False
+
+
 def begin_morning(day: str, stale: bool) -> None:
     """
     Сутрешният бриф, преди записите в книгите (main.run). Второ пускане в същия ден след застояло утро → първо се връща състоянието преди ПЪРВОТО (20.12.2026 — иначе
@@ -108,6 +154,8 @@ def begin_morning(day: str, stale: bool) -> None:
         save_base(day)
     else:
         drop_base()
+        if config.ENABLE_RECOMPUTE:
+            snapshot(day)                                                       # fixes-2812 (т. 1): универсът може да се окаже застоял едва след скенерите
 
 
 def stray_records(tracker: dict | None, brief: dict | None, expired=()) -> list[str]:
@@ -251,8 +299,8 @@ def merge(new: dict, old: dict, *, now_utc=None, books_before: dict | None = Non
     ch = changes(old, new, book_changes(books_before, books_after) if books_before is not None else None)
     new["recomputed"] = {"at": when, "session": bf.get("expected"), "morning_data_from": bf.get("data_from"), "morning_assembled": bool(bf.get("assembled")),
                          "morning_regime": (old.get("thermometer") or {}).get("regime"), "changes": ch,
-                         "text": f"Преизчислено в {when} с дневния бар за {_dm(bf.get('expected'))} (сутринта Yahoo даваше до {_dm(bf.get('data_from'))}"
-                                 f"{'; SPY / QQQ — сглобени от 5-мин.' if bf.get('assembled') else ''}). Промени: {' · '.join(ch)}. Новините и календарът са сутрешните.",
+                         "text": f"Преизчислено в {when} с дневния бар за {_dm(bf.get('expected'))} (сутринта {morning_why(needed({'bar_freshness': bf}) or {'data_from': bf.get('data_from'), 'assembled': bf.get('assembled')})}"
+                                 f"). Промени: {' · '.join(ch)}. Новините и календарът са сутрешните.",
                          "main": main_diff(old, new)}                                # 23.12.2026 (т. 4): плочките на главната — за реда „↻ Преизчислено …“ и знака
     return new
 
@@ -274,6 +322,9 @@ def note(brief: dict | None) -> str | None:
     if not why:
         oc = (os.getenv("RECOMPUTE_OUTCOME") or "").strip()
         why = "преизчисляването пропадна или не стигна времето" if oc and oc != "success" else "преизчисляването не тръгна"
+    if n.get("kind") == "universe":
+        return (f"Сутрешният бриф е с {n.get('stale')} от {n.get('n')} тикъра по бара от {_dm(n.get('data_from'))} (Yahoo нямаше {_dm(n['expected'])} за тях) и преди "
+                f"отварянето не е преизчислен: {why}. Картите и книгите са сутрешните.")
     return (f"Сутрешният бриф е по {'сглобен' if n['assembled'] else 'стар'} бар (няма дневния за {_dm(n['expected'])}) и преди отварянето не е преизчислен: {why}. "
             "Режимът, картите и книгите са сутрешните.")
 
@@ -358,8 +409,16 @@ def main(now_utc=None, run_fn=None, probe_fn=None) -> int:
     if not n:
         print(f"[recompute] не е нужно: {'няма сутрешен бриф' if not old else 'вече е преизчислен' if old.get('recomputed') else 'сутрешният бриф е по пресен дневен бар'}")
         return 0
+    if n.get("kind") == "universe" and not has_base(day):                         # fixes-2812 (т. 1): без състоянието отпреди утрото — дори не се пита Yahoo
+        why = "липсва състоянието на книгите отпреди сутрешния бриф"
+        print(f"::warning::[recompute] сутринта {morning_why(n)}; {why} — сутрешният бриф остава")
+        _output(done=0, why=why)
+        return 0
     try:
-        pr = (probe_fn or bar_freshness.probe_both)(dt.date.fromisoformat(day))       # 23.12.2026 (А5): и отделната заявка само за деня
+        if n.get("kind") == "universe":
+            pr = (probe_fn or bar_freshness.probe_tickers)(n["expected"], n.get("tickers") or [], n.get("n"))
+        else:
+            pr = (probe_fn or bar_freshness.probe_both)(dt.date.fromisoformat(day))   # 23.12.2026 (А5): и отделната заявка само за деня
     except Exception as e:
         pr = {"ok": None, "error": type(e).__name__}
     if not pr.get("ok"):

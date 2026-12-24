@@ -141,7 +141,8 @@ def _breadth_warning(ind: dict | None) -> list[dict]:
     miss, failed = b.get("missing_n") or 0, b.get("batches_failed") or 0
     if not failed and miss < config.PARTIAL_DATA_WARN_SHARE * b["universe_total"]:
         return []
-    why = f"{failed} от {b.get('batches')} партиди не се изтеглиха" if failed else "Yahoo не върна данни без грешка в партидата"
+    why = (f"{failed} от {b.get('batches')} партиди не се изтеглиха" if failed else
+           f"{b['stale_n']} — без бар за деня (Yahoo не ги беше обновил), вън от броя" if b.get("stale_n") else "Yahoo не върна данни без грешка в партидата")   # fixes-2812 (т. 2)
     return [{"source": "breadth", "level": "warn",
              "message": (f"Market Breadth: изчислен върху {b.get('universe_size')} от {b['universe_total']} тикъра ({why}; нормално липсват 0–3) — процентът над 40dMA "
                          "и статусът на индикатора са върху непълен универс.")}]

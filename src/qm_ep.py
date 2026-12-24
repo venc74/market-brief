@@ -211,6 +211,9 @@ def fetch_5m(universe: list[str], batch_size: int | None = None) -> tuple[dict[s
     return frames, st
 
 
+LAST_BAR_DATES: dict = {}                   # fixes-2812 (т. 2): последният дневен бар на EP редовете в техните данни (bar_freshness.universe)
+
+
 def fetch_daily(tickers: list[str]) -> dict[str, pd.DataFrame]:
     """Дневни данни (1 година, raw) за малък списък тикъри — за ADR, ръста за 3 месеца и официалното затваряне."""
     out: dict[str, pd.DataFrame] = {}
@@ -225,6 +228,8 @@ def fetch_daily(tickers: list[str]) -> dict[str, pd.DataFrame]:
         try:
             df = (data[t] if isinstance(data.columns, pd.MultiIndex) else data).dropna(subset=["Close", "High", "Low"])
             out[t] = df[["Open", "High", "Low", "Close", "Volume"]]
+            if len(df):
+                LAST_BAR_DATES[t] = df.index[-1].date().isoformat()                # fixes-2812 (т. 2)
         except Exception:
             continue
     return out
@@ -926,6 +931,7 @@ def run(universe: list[str], today: dt.date | None = None, *, fetch_5m_fn=None, 
     """
     today = today or dt.date.today()
     out = {"ok": False, "session": None, "rows": [], "not_neglected": [], "diag": {}, "log": {}, "notes": []}
+    LAST_BAR_DATES.clear()
     try:
         f5, st = (fetch_5m_fn or fetch_5m)(universe)
         gappers, diag = scan_after_hours(f5, splits=splits)                             # 10.12.2026 (А5): сплитът между сесията и гапа

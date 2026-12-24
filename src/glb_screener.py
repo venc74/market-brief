@@ -199,6 +199,7 @@ def gone_reason(hist, prev: dict, today: str | None = None) -> str:
 
 
 LAST_STATUS: dict = {}                      # С3 (10.10): {"ok", "error", "universe", "batches", "batches_failed", "with_history", "candidates", "wish_signals"}
+LAST_BAR_DATES: dict = {}                   # fixes-2812 (т. 2): последният бар на всеки тикър в ДАННИТЕ НА GLB (bar_freshness.universe — застоял ли е GLB, а не скрийнърът)
 
 
 def wish_table(close: "pd.Series", high: "pd.Series | None" = None) -> "pd.DataFrame":
@@ -642,6 +643,7 @@ def screen(universe: list[str] | None = None, batch_size: int = 50, state_path=N
     seed_from, seed_to = seed_meta.get("from"), seed_meta.get("to")                         # прозорецът на последното възстановяване
     today = today or dt.date.today().isoformat()
     results = []
+    LAST_BAR_DATES.clear()
     batches = failed = with_history = 0
     for i in range(0, len(universe), batch_size):
         batch = universe[i:i + batch_size]
@@ -662,6 +664,8 @@ def screen(universe: list[str] | None = None, batch_size: int = 50, state_path=N
                     subset=["Close", "High", "Low"])
                 df = _complete_bars(df, today)                       # 19.10.2026 (С1): картите и наблюденията — без частичния бар на днешната сесия
                 with_history += bool(len(df))
+                if len(df):
+                    LAST_BAR_DATES[sym] = df.index[-1].date().isoformat()          # fixes-2812 (т. 2)
                 if config.TRACK_GLB_WISH:
                     w = wish_signal(df, today)                       # книгата "GLB по Уиш": сигналът върху същите цени като картите
                     if w:

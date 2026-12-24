@@ -616,6 +616,7 @@ def market_breadth() -> dict:
             raise ValueError("празен universe")
 
         above, total = 0, 0
+        per_day: dict = {}
         back: dict = {}                                              # 19.12.2026 (пакет 19.12, Б1): {сесия: [над, общо]} за последните сесии — от същото теглене, за липсваща точка
         last_days: dict = {}                                         # 17.12.2026 (пакет 17.12, А2): датата на последния бар по тикър → най-честата
         batches = batches_failed = 0                                 # 20.10.2026 (етап 3б): частичен провал → банер (data_warnings), не тих по-малък универс
@@ -645,9 +646,12 @@ def market_breadth() -> dict:
                         _d = df.index[-1].date().isoformat()
                         last_days[_d] = last_days.get(_d, 0) + 1
                     except Exception:
-                        pass
+                        _d = None
+                    per_day.setdefault(_d, [0, 0])                  # fixes-2812 (т. 2): {последен бар: [над, общо]} — процентът е само за най-честия ден
+                    per_day[_d][1] += 1
                     if last > sma40:
                         above += 1
+                        per_day[_d][0] += 1
                     for _i in range(2, min(len(close), config.BREADTH_BACK_SESSIONS + 1) + 1):
                         if not math.isnan(float(ma.iloc[-_i])):
                             _b = back.setdefault(df.index[-_i].date().isoformat(), [0, 0])
@@ -657,6 +661,13 @@ def market_breadth() -> dict:
                     continue
             time.sleep(1)  # не дразним Yahoo, same дисциплина като screener.py
 
+        # fixes-2812 (т. 2, 24.12.2026): тикър с последен бар отпреди деня (Yahoo в нощното обновяване — 200 от 917 за 23.12) не е „под“ или „над“ за деня — вън от броя
+        stale_n = 0
+        if last_days:
+            _top = max(last_days, key=last_days.get)
+            stale_n = total - per_day.get(_top, [0, 0])[1]
+            if stale_n:
+                above, total = per_day[_top]
         if total < config.BREADTH_MIN_VALID_TICKERS:
             raise ValueError(f"твърде малко валидни тикъри ({total}) за надежден %")
 
@@ -683,6 +694,7 @@ def market_breadth() -> dict:
         "name": "Market Breadth (% над 40dMA)", "value": round(pct, 1),
         "universe_size": total, "status": status,
         "universe_total": len(universe), "missing_n": len(universe) - total, "batches": batches, "batches_failed": batches_failed,
+        **({"stale_n": stale_n} if stale_n else {}),                                      # fixes-2812 (т. 2): с бар отпреди деня — вън от броя
         "as_of": max(last_days, key=last_days.get) if last_days else None,                 # 17.12.2026 (А2): най-честата дата на последния бар     # 20.10.2026: фон 0–3 от 903 (48 брифа)
         "back": {d: round(a / n * 100, 1) for d, (a, n) in sorted(back.items()) if n >= config.BREADTH_MIN_VALID_TICKERS},          # 19.12.2026 (Б1): breadth_relative го свива до "filled"
         "label": f"{pct:.1f}% над 40dMA ({note})",

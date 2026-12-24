@@ -541,8 +541,10 @@ def run(recompute: dict | None = None) -> dict:
     _stale = bool(_bf_m.get("expected") and (_bf_m.get("second") or _bf_m.get("ok") is False))
     if config.BAR_RECORD:                                                         # 24.12.2026: грешка не вдига — днес без запис; банерът — от стъпката „bar_record“
         bar_record.set_days(_bf_m.get("expected") or bar_freshness.expected_session(dt.date.fromisoformat(today)))
-    if _stale or _gap_map or config.BAR_RECORD:
-        day_fill.install(_bf_m["expected"] if _stale else None, bool(_bf_m.get("second")), gaps=_gap_map, records=_gap_rec, capture=bool(config.BAR_RECORD))
+    # fixes-2812 (т. 1, 24.12.2026): обикновен ден по пробата — последната сесия по тикър (197 от 917 в скрийнъра нямаха 23.12 в нощното обновяване на Yahoo)
+    _ufill = (_bf_m.get("expected") or bar_freshness.expected_session(dt.date.fromisoformat(today))) if (config.BAR_UNIVERSE_FILL and not _stale) else None
+    if _stale or _gap_map or config.BAR_RECORD or _ufill:
+        day_fill.install(_bf_m["expected"] if _stale else None, bool(_bf_m.get("second")), gaps=_gap_map, records=_gap_rec, capture=bool(config.BAR_RECORD), ufill=_ufill)
     day_fill.set_unchecked(bar_gaps.get("gaps"), _bf_m.get("expected"))
     entry_timing.KNOWN_DD = bar_record.verdicts(_gap_rec)                         # gap-2412 (т. 2): присъдата от брифа, проверил деня (за деня на дупката); грешка → {}
     # 17.12.2026 (пакет 17.12, А6): сесиите, които предишният бриф нямаше (застоял бар) — distribution days, макрото и книгите по Уиш ги описват / наваксват
@@ -1183,13 +1185,17 @@ def run(recompute: dict | None = None) -> dict:
     canary = data_canary.check() if config.ENABLE_DATA_CANARY else None
     # Здравен монитор (втори преглед, 10.10.2026): очакваните артефакти — OI снимка, предишен бриф, книги, GLB състояние, дневни кешове
     def _health():
+        _open_books = backtest.book_records(None, statuses=("open", "trailing", "pending")) if config.ENABLE_BACKTEST else []
         if config.ENABLE_BAR_FRESHNESS and screener.LAST_BAR_DATES:       # 16.10.2026: делът на универса със стар бар + засегнатите карти
             bar_freshness.universe(screener.LAST_BAR_DATES, {                    # 17.12.2026 (пакет 17.12, А4): засегнатите карти по секции — всички
                 "CANSLIM": [c.get("ticker") for c in (action or []) + (watchlist or [])], "Kullamägi": [c.get("ticker") for c in qm_cards or []],
                 "GLB": [c.get("ticker") for c in glb_candidates or []], "EP": [r.get("ticker") for r in (qm_ep_out or {}).get("rows") or []],
                 "наблюдаваните": [r.get("ticker") for r in watch_rows or []],
-                "книгите (отворени)": [r.get("ticker") for r in (backtest.book_records(None, statuses=("open", "trailing", "pending")) if config.ENABLE_BACKTEST else [])]},
-                dt.date.fromisoformat(today))
+                "книгите (отворени)": [r.get("ticker") for r in _open_books]},
+                dt.date.fromisoformat(today),
+                section_dates={"GLB": dict(glb_screener.LAST_BAR_DATES), "Kullamägi": dict(qm_breakout.LAST_BAR_DATES), "EP": dict(qm_ep.LAST_BAR_DATES),     # fixes-2812 (т. 2):
+                               "наблюдаваните": {r.get("ticker"): ((r.get("facts") or {}).get("price") or {}).get("date") for r in watch_rows or [] if r.get("ticker")},   # всяка секция
+                               "книгите (отворени)": {r.get("ticker"): r.get("last_close_date") for r in _open_books if r.get("ticker")}})                         # — по своите данни
         health = health_monitor.check(today, resolution=backtest.LAST_RESOLUTION, glb_status=glb_screener.LAST_STATUS if config.ENABLE_GLB_SCREENER else None,
                                       freshness=dict(bar_freshness.LAST_DIAG) if config.ENABLE_BAR_FRESHNESS else None)
         print(f"[health] {len(health)} проблема" + (": " + " | ".join(h["check"] for h in health) if health else " — всичко очаквано е налице"))
@@ -1197,6 +1203,12 @@ def run(recompute: dict | None = None) -> dict:
     # 19.10.2026 (т. 12): паднал монитор не е "всичко е наред" — ред в банера (source "health:health_monitor")
     health = steps.step("health", _health, source="health:health_monitor", label="Здравният монитор", consequence="липсата на други редове днес НЕ значи, че всичко очаквано е налице",
                         on_fail=lambda e: [{"check": "health_monitor", "message": f"мониторът не се изпълни ({type(e).__name__}: {e}) — липсата на други редове тук днес НЕ значи, че всичко очаквано е налице."}])
+    # fixes-2812 (т. 1): след попълването по тикър още над RECOMPUTE_UNIVERSE_STALE_SHARE от универса — по стар бар → състоянието отпреди утрото (снимката от begin_morning)
+    # става recompute_base: в 14:05 брифът се смята наново. Без снимка (или преизчисляване) — нищо
+    _uni = bar_freshness.LAST_DIAG.get("universe") if config.ENABLE_BAR_FRESHNESS else None
+    if _uni and not recompute and bar_freshness.LAST_DIAG.get("ok") is not False and (_uni.get("share") or 0) > config.RECOMPUTE_UNIVERSE_STALE_SHARE:
+        _uni["base_saved"] = _rc.commit_snapshot(today)
+        print(f"[recompute] универсът: {_uni.get('stale')} от {_uni.get('n')} по стар бар след попълването — състоянието отпреди утрото за 14:05: {'записано' if _uni['base_saved'] else 'НЕ (няма снимка)'}")
     if canary:
         print(f"[canary] {canary['ticker']} {canary['date']}: close {canary['close']} (очаквано ≈{canary['expected']}) → "
               f"{'OK' if canary['ok'] else 'ГРЕШНО' if canary['ok'] is False else 'неизвестно: ' + str(canary['error'])}")
@@ -1222,15 +1234,18 @@ def run(recompute: dict | None = None) -> dict:
     # 04.12.2026 (пакет 30.11–04.12, А1а): груповото движение на ПРЕДИШНАТА сесия — от цените, без AI (src/group_moves.py); 03.12 — киберсигурността (10 имена +11…+18%)
     def _group_moves():
         from src import group_moves
-        chg = {t: v["pct"] for t, v in screener.LAST_DAY_CHG.items()}
-        spy, day = chg.pop("SPY", None), (screener.LAST_DAY_CHG.get("SPY") or {}).get("date")
+        day = (screener.LAST_DAY_CHG.get("SPY") or {}).get("date")
+        chg = {t: v["pct"] for t, v in screener.LAST_DAY_CHG.items() if v.get("date") == day}     # fixes-2812 (т. 2): само промяната ЗА ДЕНЯ (24.12: 197 бяха за 22.12 — „проверени 924“)
+        n_old = sum(1 for t, v in screener.LAST_DAY_CHG.items() if v.get("date") != day)
+        spy = chg.pop("SPY", None)
         if day_fill.unchecked(day):                                              # 23.12.2026 вечерта (gap-2312): денят след дупка — промяната обхваща две сесии
             return {**group_moves.build({}, "day", spy=None, industry={}, day=day), "unchecked": day_fill.unchecked(day)}
         extra = [t for t in group_moves.theme_tickers() if t not in chg]                         # NET, ZS и др. — извън универса
         n_univ = len(chg)
         chg.update({t: v["pct"] for t, v in group_moves.extra_closes(extra).items() if v.get("date") == day})
         n_extra = len(chg) - n_univ
-        basis = f"универсът {n_univ}" + (f" + {n_extra} от темите извън него" if n_extra else "")      # 17.12.2026 (Д8): „925“ = 915 + 10
+        basis = (f"универсът {n_univ}" + (f" + {n_extra} от темите извън него" if n_extra else "")      # 17.12.2026 (Д8): „925“ = 915 + 10
+                 + (f"; {n_old} от универса — без бар за {day[8:10]}.{day[5:7]}, вън от броя" if n_old and day else ""))
         return group_moves.build(chg, "day", spy=spy, industry=screener.LAST_UNIVERSE_INDUSTRY, universe=list(screener.LAST_UNIVERSE_INDUSTRY),
                                  pool=list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT), names=_display_names(), day=day, basis=basis)
     group_moves_out = steps.step("group_moves", _group_moves, fallback=None, label="Груповото движение на предишната сесия",
@@ -1342,7 +1357,8 @@ def run(recompute: dict | None = None) -> dict:
         "screener_status": dict(screener.LAST_STATUS),                  # 19.10.2026 (т. 12): с история / универс / партиди — нормата за прага на банера
         "news_diag": dict(news_aggregator.LAST_DIAG) if config.ENABLE_NEWS else None,     # 29.10.2026: какво махнаха проверките на новините (празното "защо" на 29.10 не се виждаше)
         "market_calendar_note": setup_rules.market_calendar_note(dt.date.fromisoformat(today)),     # 16.10.2026 (В2б): утре / в понеделник NYSE не работи или затваря рано
-        "bar_freshness": {**dict(bar_freshness.LAST_DIAG), **({"day_fill": day_fill.summary()} if day_fill.active() else {})},     # 16.10.2026; 23.12 (А5) — и попълнените от отделната заявка
+        "bar_freshness": {**dict(bar_freshness.LAST_DIAG), **({"day_fill": day_fill.summary()} if day_fill.active() else {}),     # 16.10.2026; 23.12 (А5) — и попълнените от отделната заявка
+                          **({"universe_fill": day_fill.ufill_summary()} if day_fill.ufill_summary() else {})},                  # fixes-2812 (т. 1): последната сесия по тикър
         "data_canary": canary,                                           # С5: split корекцията на Yahoo (NVDA 07.06.2024)
         "glb_status": dict(glb_screener.LAST_STATUS) if config.ENABLE_GLB_SCREENER else None,     # С3: изпълнен ли е, колко партиди/тикъра
         "corp_actions": corp_diag,

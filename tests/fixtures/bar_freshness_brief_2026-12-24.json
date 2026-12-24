@@ -1,0 +1,94 @@
+{
+ "_note": "РЕАЛНО: извадка от живия бриф data/2026-12-24.json (origin/main 7b89c4a, пускането в 07:30 Берлин на 24.12.2026) — bar_freshness, screener_status, run_steps за bar_record; без промяна.",
+ "date": "2026-12-24",
+ "bar_freshness": {
+  "ok": true,
+  "expected": "2026-12-23",
+  "spy_last": "2026-12-23",
+  "basket_n": 20,
+  "basket_fresh": 19,
+  "stale": [
+   "META"
+  ],
+  "data_from": "2026-12-22",
+  "error": null,
+  "attempts": 1,
+  "waited_sec": 1,
+  "gaps": {
+   "checked": 30,
+   "from": "2026-11-10",
+   "to": "2026-12-22",
+   "gaps": []
+  },
+  "universe": {
+   "expected": "2026-12-23",
+   "n": 917,
+   "stale": 197,
+   "share": 0.2148,
+   "by_date": {
+    "2026-12-22": 197
+   },
+   "stale_cards": [
+    "SHOP",
+    "PLTR",
+    "ANET",
+    "CR",
+    "HLT",
+    "CART",
+    "WMG",
+    "SN",
+    "USFD"
+   ],
+   "stale_by_section": {
+    "CANSLIM": [
+     "SHOP",
+     "PLTR",
+     "ANET"
+    ],
+    "GLB": [
+     "CR"
+    ],
+    "книгите (отворени)": [
+     "HLT",
+     "CART",
+     "WMG",
+     "SN",
+     "USFD",
+     "CR"
+    ]
+   }
+  }
+ },
+ "screener_status": {
+  "ok": true,
+  "kind": "ok",
+  "reason": "",
+  "universe": 917,
+  "with_history": 912,
+  "batches": 10,
+  "batches_failed": 0,
+  "no_trade": [],
+  "excluded_deals": [],
+  "with_bars": 917,
+  "no_bars_n": 0,
+  "no_bars": [],
+  "fundamentals_checked": 36,
+  "fundamentals_cache": {
+   "hits": 36,
+   "requests": 0,
+   "stored": 0,
+   "stale": 0,
+   "missing_kept": 0,
+   "retried": 0,
+   "recovered": 0
+  },
+  "fundamentals_errors": {},
+  "fundamentals_done_ts": 1798094001.329583,
+  "fundamentals_not_checked": {
+   "n": 0,
+   "max": 60,
+   "top": []
+  },
+  "fundamentals_unavailable": []
+ }
+}

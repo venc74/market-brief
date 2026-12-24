@@ -327,8 +327,12 @@ def uncovered_sessions(today_iso: str, n: int | None = None, briefs: list[tuple[
         return []
 
 
-def universe(last_dates: dict[str, str | None], card_tickers=(), today=None) -> dict:
-    """След скрийнъра: {n, stale, share, by_date, stale_cards} — тикърите от универса с последен бар отпреди очакваната сесия; записва се в LAST_DIAG["universe"]."""
+def universe(last_dates: dict[str, str | None], card_tickers=(), today=None, section_dates: dict | None = None) -> dict:
+    """
+    След скрийнъра: {n, stale, share, by_date, stale_cards, stale_tickers} — тикърите от универса с последен бар отпреди очакваната сесия; записва се в LAST_DIAG["universe"].
+    fixes-2812 (т. 2, 24.12.2026): section_dates — {секция: {тикър: последният бар В НЕЙНИТЕ данни}}: GLB, Kullamägi и книгите теглят отделно и по-късно (24.12 — с 23.12;
+    CR в GLB — по бара от 23.12, 231.49), затова секция със свои дати е застояла само по тях; без свои — по скрийнъра (както до 24.12).
+    """
     exp = LAST_DIAG.get("expected") or expected_session(today or dt.date.today())
     have = {t: d for t, d in (last_dates or {}).items() if d}
     stale = {t: d for t, d in have.items() if d < exp}
@@ -336,17 +340,53 @@ def universe(last_dates: dict[str, str | None], card_tickers=(), today=None) -> 
     by_sec = {}
     if isinstance(card_tickers, dict):
         for sec, ts in card_tickers.items():
-            hit = [t for t in dict.fromkeys(ts or ()) if t in stale]
+            own = (section_dates or {}).get(sec)
+            is_stale = (lambda t, own=own: bool(own.get(t)) and own[t] < exp) if own is not None else (lambda t: t in stale)
+            hit = [t for t in dict.fromkeys(ts or ()) if is_stale(t)]
             if hit:
                 by_sec[sec] = hit
-        flat = [t for ts in card_tickers.values() for t in (ts or ())]
+        cards = list(dict.fromkeys(t for ts in by_sec.values() for t in ts))
     else:
-        flat = list(card_tickers or ())
-    cards = [t for t in dict.fromkeys(flat) if t in stale]
+        cards = [t for t in dict.fromkeys(card_tickers or ()) if t in stale]
+    sec_stale = {}
+    for sec, own in (section_dates or {}).items():                              # fixes-2812 (т. 2): застоялите в собствените данни на секцията (GLB, Kullamägi, EP …)
+        od = {t: d for t, d in (own or {}).items() if d}
+        ost = [d for d in od.values() if d < exp]
+        if ost:
+            sec_stale[sec] = {"stale": len(ost), "n": len(od), "from": collections.Counter(ost).most_common(1)[0][0]}
     out = {"expected": exp, "n": len(have), "stale": len(stale), "share": round(len(stale) / len(have), 4) if have else 0.0,
-           "by_date": dict(collections.Counter(stale.values()).most_common(3)), "stale_cards": cards, **({"stale_by_section": by_sec} if by_sec else {})}
+           "by_date": dict(collections.Counter(stale.values()).most_common(3)), "stale_cards": cards, **({"stale_by_section": by_sec} if by_sec else {}),
+           "stale_tickers": sorted(stale), **({"section_stale": sec_stale} if section_dates is not None else {})}
     LAST_DIAG["universe"] = out
     return out
+
+
+def probe_tickers(expected: str, tickers: list[str], n: int | None = None, fetch=None) -> dict:
+    """
+    fixes-2812 (т. 1): за преизчисляването в 14:05 по застоял универс — тикърите без последната сесия сутринта, отделна заявка само за деня (без корекцията, като скрийнъра).
+    ok — когато след нея застоялите са до RECOMPUTE_UNIVERSE_STALE_SHARE от универса (n). fetch(тикъри, start, end) → {тикър: кадър} (тестовете го подменят).
+    """
+    nxt = (dt.date.fromisoformat(expected) + dt.timedelta(days=1)).isoformat()
+    if not tickers:
+        return {"ok": True, "found": 0, "asked": 0}
+    if fetch is None:
+        import yfinance as yf
+        import pandas as pd
+
+        def fetch(ts, a, b):
+            raw = yf.download(list(ts), start=a, end=b, progress=False, auto_adjust=config.SCREENER_AUTO_ADJUST, group_by="ticker", threads=True)
+            if raw is None or len(raw) == 0:
+                return {}
+            if not isinstance(raw.columns, pd.MultiIndex):
+                return {ts[0]: raw} if len(ts) == 1 else {}
+            return {t: raw[t] for t in raw.columns.get_level_values(0).unique()}
+    got = fetch(list(tickers), expected, nxt) or {}
+    found = sum(1 for t, df in got.items() if df is not None and len(df) and "Close" in df.columns
+                and any(str(i)[:10] == expected for i, c in zip(df.index, df["Close"]) if c == c))
+    left = len(tickers) - found
+    ok = (left / n) <= config.RECOMPUTE_UNIVERSE_STALE_SHARE if n else left == 0
+    print(f"[bars] застоялите сутринта: {found} от {len(tickers)} вече имат {_dm(expected)} (остават {left} от {n or '?'})")
+    return {"ok": ok, "found": found, "asked": len(tickers), "left": left}
 
 
 def message(diag: dict | None) -> str | None:

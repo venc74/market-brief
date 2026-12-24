@@ -558,10 +558,27 @@ def scan_warnings(brief: dict) -> dict[str, list[str]]:
     elif (c := _coverage(ed.get("tickers_with_ah"), q.get("universe"), ed.get("batches_failed"))):
         out["ep"].append(c)
     bf = brief.get("bar_freshness") or {}
-    if bf.get("data_from") and bf.get("expected") and bf["data_from"] < bf["expected"]:
+    if bf.get("ok") is False and bf.get("data_from") and bf.get("expected") and bf["data_from"] < bf["expected"]:
         txt = f"по бара от {_dm(bf['data_from'])} — Yahoo не даде {_dm(bf['expected'])}"
         for k in ("canslim", "qm", "glb"):
             out[k].append(txt)
+    elif bf.get("expected"):
+        # fixes-2812 (т. 2, 24.12.2026): пробата е „наред“, а част от тикърите — по стар бар: предупреждение САМО над секцията, чиито данни са стари (до 24.12 —
+        # data_from на кошницата (META) слагаше „по бара от 22.12“ над CANSLIM, Kullamägi и GLB, а GLB и Kullamägi теглят по-късно — CR по бара от 23.12, 231.49)
+        u = bf.get("universe") or {}
+        top = next(iter(u.get("by_date") or {}), None)
+        own = dict(u.get("section_stale") or {})
+        if u.get("n") and (u.get("share") or 0) > config.BAR_FRESHNESS_UNIVERSE_WARN_SHARE and top:
+            own["CANSLIM"] = {"stale": u.get("stale"), "n": u.get("n"), "from": top}
+        cards = u.get("stale_by_section") or {}
+        for k, sec in (("canslim", "CANSLIM"), ("qm", "Kullamägi"), ("glb", "GLB"), ("ep", "EP")):
+            st = own.get(sec)
+            if not st and not cards.get(sec):
+                continue
+            if st and sec != "CANSLIM" and not cards.get(sec) and st["stale"] / max(1, st["n"]) <= config.BAR_FRESHNESS_UNIVERSE_WARN_SHARE:
+                continue                                                        # фонът (делистнати, спрени) — без предупреждение
+            head = (f"{st['stale']} от {st['n']} тикъра — по бара от {_dm(st['from'])}" if st else "по стария бар") + f" (Yahoo не даде {_dm(bf['expected'])})"
+            out[k].append(head + (f"; сред картите: {', '.join(cards[sec])}" if cards.get(sec) else ""))
     # 23.12.2026 (пакет 23.12, В1 / В2): секторната карта и наблюдаваните (САЩ) — с датата на цената, когато е преди очакваната сесия (до 23.12: картата „Днес“ и KLAR / BLSH
     # с 21.12 без предупреждение на главната)
     exp = bf.get("expected")

@@ -396,6 +396,34 @@ def label(rec: dict | None) -> str:
     return "нашия запис"
 
 
+def latest_row(sym: str, day: str, adj: bool, prev) -> tuple[dict | None, str]:
+    """
+    fixes-2812 (т. 1, 24.12.2026): последният ден за кадър, в който Yahoo още го няма (нощното обновяване) — от реда, който ТОВА пускане вече е записало (RECORD; друго теглене
+    по-рано). Същият режим — ако предишното му затваряне е като prev (затварянето преди деня в кадъра); другият режим — само при същото предишно затваряне (до
+    BAR_RECORD_SAME_PCT): последният ден няма множител, а разминаване значи ex-дивидент или сплит в самия ден → не се ползва. → (ред | None, бележка).
+    """
+    prev = _num(prev)
+    with _LOCK:
+        slot = {m: (RECORD.get(day) or {}).get(m) or {} for m in ("adj", "raw")}
+        mine, other = slot["adj" if adj else "raw"].get(sym), slot["raw" if adj else "adj"].get(sym)
+    for e, src in ((mine, "same"), (other, "other")):
+        if not e:
+            continue
+        o, h, l, c, v, pc = (list(e) + [None] * 7)[:6]
+        c, pc = _num(c), _num(pc)
+        if c is None:
+            continue
+        if prev is None or pc is None:
+            return None, "без предишно затваряне за сверка"
+        dev = abs(prev / pc - 1) * 100
+        if dev > config.BAR_RECORD_SAME_PCT:
+            return None, (f"предишното затваряне: {pc:.2f} в {'другия режим' if src == 'other' else 'записа'}, {prev:.2f} в кадъра (×{prev / pc:.4f}) — "
+                          "ex-дивидент или сплит в деня — не се ползва")
+        row = {"Open": _num(o), "High": _num(h), "Low": _num(l), "Close": c, "Volume": v, "Adj Close": c}
+        return {k: x for k, x in row.items() if x is not None}, src
+    return None, ""
+
+
 def row_for(rec: dict | None, sym: str, adj: bool, prev, nxt) -> tuple[dict | None, str]:
     """
     Редът за деня от нашия запис за кадър с / без корекцията (adj), prev / nxt — затварянията на Yahoo в същия кадър преди и след деня.

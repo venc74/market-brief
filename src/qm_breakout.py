@@ -226,10 +226,14 @@ def drop_incomplete(df: pd.DataFrame, now_utc: dt.datetime | None = None) -> pd.
     return df
 
 
+LAST_BAR_DATES: dict = {}                   # fixes-2812 (т. 2): последният бар на всеки тикър в данните на Kullamägi (bar_freshness.universe)
+
+
 def fetch_frames(universe: list[str], batch_size: int = 100, now_utc: dt.datetime | None = None) -> tuple[dict[str, pd.DataFrame], dict]:
     """Дневни данни за ~1 година за целия универс, на партиди. Връща (кадри, {batches, batches_failed})."""
     frames: dict[str, pd.DataFrame] = {}
     st = {"batches": 0, "batches_failed": 0}
+    LAST_BAR_DATES.clear()
     if yf is None:
         return frames, st
     for i in range(0, len(universe), batch_size):
@@ -248,6 +252,8 @@ def fetch_frames(universe: list[str], batch_size: int = 100, now_utc: dt.datetim
             try:
                 df = (data[sym] if isinstance(data.columns, pd.MultiIndex) else data).dropna(subset=["Close", "High", "Low"])      # един тикър в партида → понякога плоски колони
                 df = drop_incomplete(df, now_utc)
+                if len(df):
+                    LAST_BAR_DATES[sym] = df.index[-1].date().isoformat()          # fixes-2812 (т. 2)
                 if len(df) >= MIN_BARS:
                     frames[sym] = df[["Open", "High", "Low", "Close", "Volume"]].dropna()
             except Exception:

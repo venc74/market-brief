@@ -40,6 +40,7 @@ GSTATS: dict = {}                       # gap-2312: {ден в средата: {
 UNCHECKED: dict = {}                    # gap-2312: {дата: причина} — сесиите, за които дневната промяна не е проверена (денят без бар и следващата)
 UNCHECKED_GAP: dict = {}                # gap-2412: {дата от UNCHECKED: денят на дупката} — за проверката по тикър
 RECORDS: dict = {}                      # gap-2412: {ден на дупката: нашият запис (bar_record.load)}
+UFSTATS: dict = {}                      # fixes-2812 (т. 1): последният ден по тикър в обикновен ден — {"record", "retry", "missing": set(), "skipped": {тикър: защо}}
 _LOCK = threading.Lock()
 _ORIG = None
 PRICE_COLS = ("Open", "High", "Low", "Close", "Adj Close", "Volume")
@@ -165,6 +166,65 @@ def apply_gap(df, sym: str, day: str, fill_row=None, covers: bool = True, rec_ro
         return df, None
 
 
+def apply_last(df, sym: str, day: str, rec_fn=None, fill_fn=None, covers: bool = True):
+    """
+    fixes-2812 (т. 1, 24.12.2026): обикновен ден (пробата е видяла деня), а този кадър го няма — ред за `day` без Close или последният ред е предишната сесия (и заявката
+    покрива деня). Първо rec_fn(sym, prev) → (ред, бележка) — каквото пускането вече е записало (bar_record.latest_row); после fill_fn(sym) — отделна заявка за деня.
+    → (df, "record" | "retry" | "missing" | None, бележка). Без ред → кадърът както е (потребителите махат реда без Close). Чиста функция.
+    """
+    import pandas as pd
+    from src import sessions as _ss
+    if df is None or len(df) == 0 or "Close" not in df.columns:
+        return df, None, ""
+    try:
+        idx = pd.DatetimeIndex(df.index)
+        days = [_day_of(t) for t in idx]
+        cl = df["Close"]
+        at = [i for i, d in enumerate(days) if d == day]
+        if at and all(not _isnan(cl.iloc[i]) for i in at):
+            return df, None, ""
+        if not at and not (covers and days[-1] == _ss.prev_session(dt.date.fromisoformat(day)).isoformat()):
+            return df, None, ""
+        prev = next((float(cl.iloc[i]) for i in range(len(days) - 1, -1, -1) if days[i] < day and not _isnan(cl.iloc[i])), None)
+        row, what, note = None, None, ""
+        if rec_fn:
+            row, note = rec_fn(sym, prev)
+            what = "record" if row and not _isnan(row.get("Close")) else None
+        if what is None:
+            row = fill_fn(sym) if fill_fn else None
+            what = "retry" if row and not _isnan(row.get("Close")) else "missing"
+        if what == "missing":
+            return df, what, note
+        out = df.copy()
+        if at:
+            for i in at:
+                for c in PRICE_COLS:
+                    if c in out.columns and c in row and _isnan(out[c].iloc[i]):
+                        out.iloc[i, out.columns.get_loc(c)] = row[c]
+        else:
+            ts = pd.Timestamp(day)
+            ts = ts.tz_localize(idx.tz) if idx.tz is not None else ts
+            new = {c: (row.get(c) if c in PRICE_COLS else (0.0 if c in ("Dividends", "Stock Splits", "Capital Gains") else float("nan"))) for c in out.columns}
+            out.loc[ts] = [new[c] for c in out.columns]
+            out = out.sort_index()
+        out.attrs.update(df.attrs)
+        return out, what, note
+    except Exception as e:
+        print(f"[day_fill] {sym}: последният ден: {type(e).__name__}: {e}")
+        return df, None, ""
+
+
+def ufill_summary() -> dict:
+    """fixes-2812 (т. 1): за brief["bar_freshness"]["universe_fill"] — денят и тикърите: от записа на пускането / от отделната заявка / без бар и в нея; {} — не е включено."""
+    if not ACTIVE.get("ufill"):
+        return {}
+    with _LOCK:
+        u = {k: (set(v) if isinstance(v, set) else dict(v)) for k, v in UFSTATS.items()}
+    miss = sorted(u.get("missing", set()) - u.get("record", set()) - u.get("retry", set()))
+    return {"day": ACTIVE["ufill"], "record": len(u.get("record", ())), "retry": len(u.get("retry", ())), "missing_n": len(miss), "missing": miss[:40],
+            "skipped": dict(sorted((u.get("skipped") or {}).items())[:20])}
+
+
 def active() -> bool:
     return bool(ACTIVE.get("day") or ACTIVE.get("gaps"))
 
@@ -231,23 +291,26 @@ def _interval(args, kwargs) -> str:
     return str(kwargs.get("interval", args[1] if len(args) > 1 else "1d"))
 
 
-def install(day: str | None, fill: bool, gaps: dict | None = None, records: dict | None = None, capture: bool = False) -> None:
+def install(day: str | None, fill: bool, gaps: dict | None = None, records: dict | None = None, capture: bool = False, ufill: str | None = None) -> None:
     """
     Обвивката около TickerBase.history за застоял ден. fill — втората заявка е намерила деня (попълване по тикър); иначе — само махане на редовете без цена.
     gap-2312: gaps — {ден в средата: намерен ли е от отделната заявка} (bar_freshness.gap_check); същото правило за всеки от тях. day None — само дупките.
     gap-2412: records — {ден на дупката: нашият запис} (първо от него); capture — записът на проверените бари (bar_record.capture) и в обикновен ден.
+    fixes-2812 (т. 1): ufill — последната сесия в обикновен ден (пробата я е видяла): тикър, чийто кадър я няма — от записа на пускането, после отделна заявка (apply_last).
     """
     global _ORIG
     reset()
     gaps = {g: bool(f) for g, f in (gaps or {}).items() if g and g != day}
-    if not day and not gaps and not capture:
+    ufill = ufill if (ufill and not day) else None
+    if not day and not gaps and not capture and not ufill:
         return
     try:
         from yfinance.base import TickerBase
     except Exception as e:
         print(f"[day_fill] обвивката не се сложи: {type(e).__name__}: {e}")
         return
-    ACTIVE.update(day=day, fill=bool(fill), gaps=gaps, capture=bool(capture))
+    ACTIVE.update(day=day, fill=bool(fill), gaps=gaps, capture=bool(capture), ufill=ufill)
+    UFSTATS.update({"record": set(), "retry": set(), "missing": set(), "skipped": {}})
     RECORDS.update({g: r for g, r in (records or {}).items() if g in gaps and r})
     for g in gaps:
         GSTATS[g] = {"filled": set(), "dropped": set(), "record": set(), "modes": set(), "record_modes": set(), "scaled": {}, "skipped": {}}
@@ -287,7 +350,7 @@ def install(day: str | None, fill: bool, gaps: dict | None = None, records: dict
 
     def history(self, *args, **kwargs):
         df = orig(self, *args, **kwargs)
-        if _interval(args, kwargs) != "1d" or not (active() or ACTIVE.get("capture")):
+        if _interval(args, kwargs) != "1d" or not (active() or ACTIVE.get("capture") or ACTIVE.get("ufill")):
             return df
         adj = bool(kwargs.get("auto_adjust", args[6] if len(args) > 6 else True))
         out, from_rec = df, set()
@@ -308,6 +371,15 @@ def install(day: str | None, fill: bool, gaps: dict | None = None, records: dict
             if what:
                 with _LOCK:
                     STATS[what].add(self.ticker)
+        uf = ACTIVE.get("ufill")
+        if uf and self.ticker and not any(ch in self.ticker for ch in ("=", ".")):  # fixes-2812 (т. 1): последният ден по тикър (без чуждите борси и фючърсите — друг календар)
+            from src import bar_record
+            out, what, note = apply_last(out, self.ticker, uf, lambda s, p: bar_record.latest_row(s, uf, adj, p), lambda s: one(self, adj, uf), covers=_covers(args, kwargs, uf))
+            if what:
+                with _LOCK:
+                    UFSTATS[what].add(self.ticker)
+                    if note and what != "record":
+                        UFSTATS["skipped"].setdefault(self.ticker, note)
         if ACTIVE.get("capture"):                                               # gap-2412: проверените бари на Yahoo (без попълнените от нашия запис)
             from src import bar_record
             bar_record.capture(out, self.ticker, adj, exclude=from_rec)
@@ -318,6 +390,8 @@ def install(day: str | None, fill: bool, gaps: dict | None = None, records: dict
         from src import bar_record
         print(f"[day_fill] дупка {g}: първо от {bar_record.label(r)} — {', '.join(sorted({s for m in ('any', 'adj', 'raw', 'raw_pct') for s in (r.get(m) or {})})[:12])}"
               f"{' …' if sum(len(r.get(m) or {}) for m in ('adj', 'raw')) > 12 else ''}")
+    if ufill:
+        print(f"[day_fill] последната сесия {ufill}: тикър без нея в кадъра — от записа на пускането, после отделна заявка за деня")
     if day:
         print(f"[day_fill] застоял ден: редовете без цена за {day} — {'попълват се от отделна заявка за деня' if fill else 'се махат (денят е липсващ)'}")
     for g, gf in sorted(gaps.items()):
@@ -340,6 +414,7 @@ def reset() -> None:
     UNCHECKED.clear()
     UNCHECKED_GAP.clear()
     RECORDS.clear()
+    UFSTATS.clear()
     for v in STATS.values():
         v.clear()
 
