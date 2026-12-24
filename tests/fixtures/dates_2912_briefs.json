@@ -1,0 +1,436 @@
+{
+ "_note": "РЕАЛНО: откъси от живите брифове (data/<ден>.json → week_calendar; data/preopen/2026-12-24.json → econ_today), копирани на 24.12.2026 за dates-2912. brief_2026-12-24 — календарът на брифа от 24.12 (молбите — ForexFactory, пренесени от брифа на 23.12, stale_from); brief_2026-12-23 — календарът на брифа от 23.12 (молбите — 24.12, ForexFactory); brief_2026-11-23 — календарът на брифа от 23.11 (Nasdaq: молбите в сряда 25.11 — Thanksgiving на 26.11; пазачът го отчете като грешка); preopen_2026-12-24 — карето в 15:05 на 24.12 (молбите като „Данни днес“, FRED ICSA). Дните — без отчетите (earnings), иначе без промени.",
+ "brief_2026-12-24": {
+  "date": "2026-12-24",
+  "week_calendar": {
+   "ok": false,
+   "source": "Nasdaq (api.nasdaq.com — календар на икономическите данни и на отчетите)",
+   "errors": [
+    "данни 24.12: не е питан (2 таймаута по-рано)",
+    "отчети 24.12: не е питан (2 таймаута по-рано) (резервата Yahoo: Yahoo: нито един тикър не се изтегли (HTTP 401 — 255 от 255))",
+    "данни 28.12: не е питан (2 таймаута по-рано)",
+    "отчети 28.12: не е питан (2 таймаута по-рано) (резервата Yahoo: Yahoo: нито един тикър не се изтегли (HTTP 401 — 255 от 255))",
+    "данни 29.12: не е питан (2 таймаута по-рано)",
+    "отчети 29.12: не е питан (2 таймаута по-рано) (резервата Yahoo: Yahoo: нито един тикър не се изтегли (HTTP 401 — 255 от 255))",
+    "данни 30.12: не е питан (2 таймаута по-рано)",
+    "отчети 30.12: не е питан (2 таймаута по-рано) (резервата Yahoo: Yahoo: нито един тикър не се изтегли (HTTP 401 — 255 от 255))",
+    "данни 31.12: не е питан (2 таймаута по-рано)",
+    "отчети 31.12: не е питан (2 таймаута по-рано) (резервата Yahoo: Yahoo: нито един тикър не се изтегли (HTTP 401 — 255 от 255))"
+   ],
+   "days": [
+    {
+     "date": "2026-12-24",
+     "weekday": "четвъртък",
+     "fed": [],
+     "econ": [
+      {
+       "date": "2026-12-24",
+       "time_ny": "08:30",
+       "event": "Initial Jobless Claims",
+       "actual": "",
+       "consensus": "190K",
+       "previous": "181K",
+       "source": "ForexFactory",
+       "kind": "заетост",
+       "stale_from": "2026-12-23"
+      }
+     ],
+     "econ_error": "не е питан (2 таймаута по-рано)",
+     "earnings_error": "не е питан (2 таймаута по-рано)",
+     "market": "NYSE — съкратена сесия, затваря в 13:00 Ню Йорк",
+     "stale_note": "Nasdaq днес не се изтегли (не е питан (2 таймаута по-рано)) — последните известни от 23.12"
+    },
+    {
+     "date": "2026-12-25",
+     "weekday": "петък",
+     "fed": [],
+     "econ": [],
+     "market": "NYSE затворена — Коледа",
+     "closed": true
+    },
+    {
+     "date": "2026-12-28",
+     "weekday": "понеделник",
+     "fed": [],
+     "econ": [],
+     "econ_error": "не е питан (2 таймаута по-рано)",
+     "earnings_error": "не е питан (2 таймаута по-рано)"
+    },
+    {
+     "date": "2026-12-29",
+     "weekday": "вторник",
+     "fed": [],
+     "econ": [],
+     "econ_error": "не е питан (2 таймаута по-рано)",
+     "earnings_error": "не е питан (2 таймаута по-рано)"
+    },
+    {
+     "date": "2026-12-30",
+     "weekday": "сряда",
+     "fed": [
+      {
+       "date": "2026-12-30",
+       "time_ny": "14:00",
+       "event": "FOMC — протоколи от заседанието 08–09.12",
+       "source": "график на Fed",
+       "kind": "minutes"
+      }
+     ],
+     "econ": [],
+     "econ_error": "не е питан (2 таймаута по-рано)",
+     "earnings_error": "не е питан (2 таймаута по-рано)"
+    },
+    {
+     "date": "2026-12-31",
+     "weekday": "четвъртък",
+     "fed": [],
+     "econ": [],
+     "econ_error": "не е питан (2 таймаута по-рано)",
+     "earnings_error": "не е питан (2 таймаута по-рано)"
+    }
+   ]
+  }
+ },
+ "brief_2026-12-23": {
+  "date": "2026-12-23",
+  "week_calendar": {
+   "ok": false,
+   "source": "Nasdaq (api.nasdaq.com — календар на икономическите данни и на отчетите)",
+   "errors": [
+    "данни 23.12: не е питан (2 таймаута по-рано) (основните — по ForexFactory)",
+    "отчети 23.12: не е питан (2 таймаута по-рано) (резервата Yahoo: Yahoo: нито един тикър не се изтегли)",
+    "данни 24.12: не е питан (2 таймаута по-рано) (основните — по ForexFactory)",
+    "отчети 24.12: не е питан (2 таймаута по-рано) (резервата Yahoo: Yahoo: нито един тикър не се изтегли)",
+    "данни 28.12: не е питан (2 таймаута по-рано)",
+    "отчети 28.12: не е питан (2 таймаута по-рано) (резервата Yahoo: Yahoo: нито един тикър не се изтегли)",
+    "данни 29.12: не е питан (2 таймаута по-рано)",
+    "отчети 29.12: не е питан (2 таймаута по-рано) (резервата Yahoo: Yahoo: нито един тикър не се изтегли)",
+    "данни 30.12: не е питан (2 таймаута по-рано)",
+    "отчети 30.12: не е питан (2 таймаута по-рано) (резервата Yahoo: Yahoo: нито един тикър не се изтегли)"
+   ],
+   "days": [
+    {
+     "date": "2026-12-23",
+     "weekday": "сряда",
+     "fed": [],
+     "econ": [
+      {
+       "date": "2026-12-23",
+       "time_ny": "08:30",
+       "event": "Core PCE Price Index",
+       "actual": "",
+       "consensus": "0.2%",
+       "previous": "0.3%",
+       "source": "ForexFactory",
+       "kind": "PCE"
+      },
+      {
+       "date": "2026-12-23",
+       "time_ny": "08:30",
+       "event": "GDP",
+       "actual": "",
+       "consensus": "4.3%",
+       "previous": "4.3%",
+       "source": "ForexFactory",
+       "kind": "БВП"
+      },
+      {
+       "date": "2026-12-23",
+       "time_ny": "08:30",
+       "event": "GDP Price Index",
+       "actual": "",
+       "consensus": "1.9%",
+       "previous": "1.9%",
+       "source": "ForexFactory",
+       "kind": "БВП"
+      },
+      {
+       "date": "2026-12-23",
+       "time_ny": "08:30",
+       "event": "Core Durable Goods Orders",
+       "actual": "",
+       "consensus": "0.4%",
+       "previous": "0.5%",
+       "source": "ForexFactory",
+       "kind": "поръчки"
+      },
+      {
+       "date": "2026-12-23",
+       "time_ny": "08:30",
+       "event": "Durable Goods Orders",
+       "actual": "",
+       "consensus": "-0.7%",
+       "previous": "0.2%",
+       "source": "ForexFactory",
+       "kind": "поръчки"
+      },
+      {
+       "date": "2026-12-23",
+       "time_ny": "10:00",
+       "event": "New Home Sales",
+       "actual": "",
+       "consensus": "655K",
+       "previous": "701K",
+       "source": "ForexFactory",
+       "kind": "жилища"
+      }
+     ],
+     "econ_error": "не е питан (2 таймаута по-рано)",
+     "econ_nasdaq": [],
+     "econ_source": "ForexFactory",
+     "econ_note": "Nasdaq не се изтегли (не е питан (2 таймаута по-рано)) — основните данни са по ForexFactory (прогноза и предишно, без факта)",
+     "earnings_error": "не е питан (2 таймаута по-рано)"
+    },
+    {
+     "date": "2026-12-24",
+     "weekday": "четвъртък",
+     "fed": [],
+     "econ": [
+      {
+       "date": "2026-12-24",
+       "time_ny": "08:30",
+       "event": "Initial Jobless Claims",
+       "actual": "",
+       "consensus": "190K",
+       "previous": "181K",
+       "source": "ForexFactory",
+       "kind": "заетост"
+      }
+     ],
+     "econ_error": "не е питан (2 таймаута по-рано)",
+     "econ_nasdaq": [],
+     "econ_source": "ForexFactory",
+     "econ_note": "Nasdaq не се изтегли (не е питан (2 таймаута по-рано)) — основните данни са по ForexFactory (прогноза и предишно, без факта)",
+     "earnings_error": "не е питан (2 таймаута по-рано)",
+     "market": "NYSE — съкратена сесия, затваря в 13:00 Ню Йорк"
+    },
+    {
+     "date": "2026-12-25",
+     "weekday": "петък",
+     "fed": [],
+     "econ": [],
+     "market": "NYSE затворена — Коледа",
+     "closed": true
+    },
+    {
+     "date": "2026-12-28",
+     "weekday": "понеделник",
+     "fed": [],
+     "econ": [],
+     "econ_error": "не е питан (2 таймаута по-рано)",
+     "earnings_error": "не е питан (2 таймаута по-рано)"
+    },
+    {
+     "date": "2026-12-29",
+     "weekday": "вторник",
+     "fed": [],
+     "econ": [],
+     "econ_error": "не е питан (2 таймаута по-рано)",
+     "earnings_error": "не е питан (2 таймаута по-рано)"
+    },
+    {
+     "date": "2026-12-30",
+     "weekday": "сряда",
+     "fed": [
+      {
+       "date": "2026-12-30",
+       "time_ny": "14:00",
+       "event": "FOMC — протоколи от заседанието 08–09.12",
+       "source": "график на Fed",
+       "kind": "minutes"
+      }
+     ],
+     "econ": [],
+     "econ_error": "не е питан (2 таймаута по-рано)",
+     "earnings_error": "не е питан (2 таймаута по-рано)"
+    }
+   ]
+  }
+ },
+ "brief_2026-11-23": {
+  "date": "2026-11-23",
+  "week_calendar": {
+   "ok": false,
+   "source": "Nasdaq (api.nasdaq.com — календар на икономическите данни и на отчетите)",
+   "errors": [
+    "Initial Jobless Claims е на сряда 25.11 — датите на източника не съвпадат"
+   ],
+   "days": [
+    {
+     "date": "2026-11-23",
+     "weekday": "понеделник",
+     "fed": [
+      {
+       "date": "2026-11-23",
+       "time_ny": "16:00",
+       "event": "FOMC Member Williams Speaks",
+       "actual": "",
+       "consensus": "",
+       "previous": ""
+      }
+     ],
+     "econ": []
+    },
+    {
+     "date": "2026-11-24",
+     "weekday": "вторник",
+     "fed": [],
+     "econ": [
+      {
+       "date": "2026-11-24",
+       "time_ny": "10:00",
+       "event": "CB Consumer Confidence",
+       "actual": "",
+       "consensus": "92.1",
+       "previous": "91.7",
+       "kind": "потребители"
+      }
+     ]
+    },
+    {
+     "date": "2026-11-25",
+     "weekday": "сряда",
+     "fed": [],
+     "econ": [
+      {
+       "date": "2026-11-25",
+       "time_ny": "08:30",
+       "event": "Building Permits",
+       "actual": "",
+       "consensus": "1.295M",
+       "previous": "1.398M",
+       "kind": "жилища"
+      },
+      {
+       "date": "2026-11-25",
+       "time_ny": "08:30",
+       "event": "Building Permits",
+       "actual": "",
+       "consensus": "-7.4%",
+       "previous": "-0.4%",
+       "kind": "жилища"
+      },
+      {
+       "date": "2026-11-25",
+       "time_ny": "08:30",
+       "event": "Core Durable Goods Orders",
+       "actual": "",
+       "consensus": "",
+       "previous": "0.5%",
+       "kind": "поръчки"
+      },
+      {
+       "date": "2026-11-25",
+       "time_ny": "08:30",
+       "event": "Core PCE Price Index",
+       "actual": "",
+       "consensus": "3.2%",
+       "previous": "3.1%",
+       "kind": "PCE"
+      },
+      {
+       "date": "2026-11-25",
+       "time_ny": "08:30",
+       "event": "Core PCE Price Index",
+       "actual": "",
+       "consensus": "0.3%",
+       "previous": "0.3%",
+       "kind": "PCE"
+      },
+      {
+       "date": "2026-11-25",
+       "time_ny": "08:30",
+       "event": "Durable Goods Orders",
+       "actual": "",
+       "consensus": "0.0%",
+       "previous": "1.9%",
+       "kind": "поръчки"
+      },
+      {
+       "date": "2026-11-25",
+       "time_ny": "08:30",
+       "event": "GDP",
+       "actual": "",
+       "consensus": "3.4%",
+       "previous": "3.4%",
+       "kind": "БВП"
+      },
+      {
+       "date": "2026-11-25",
+       "time_ny": "08:30",
+       "event": "GDP Price Index",
+       "actual": "",
+       "consensus": "2.2%",
+       "previous": "2.2%",
+       "kind": "БВП"
+      },
+      {
+       "date": "2026-11-25",
+       "time_ny": "08:30",
+       "event": "Initial Jobless Claims",
+       "actual": "",
+       "consensus": "201K",
+       "previous": "203K",
+       "kind": "заетост"
+      },
+      {
+       "date": "2026-11-25",
+       "time_ny": "10:00",
+       "event": "New Home Sales",
+       "actual": "",
+       "consensus": "649K",
+       "previous": "676K",
+       "kind": "жилища"
+      },
+      {
+       "date": "2026-11-25",
+       "time_ny": "10:00",
+       "event": "New Home Sales",
+       "actual": "",
+       "consensus": "",
+       "previous": "-0.6%",
+       "kind": "жилища"
+      }
+     ]
+    },
+    {
+     "date": "2026-11-27",
+     "weekday": "петък",
+     "fed": [],
+     "econ": []
+    },
+    {
+     "date": "2026-11-30",
+     "weekday": "понеделник",
+     "fed": [],
+     "econ": []
+    }
+   ]
+  }
+ },
+ "preopen_2026-12-24": {
+  "econ_today": {
+   "released": [
+    {
+     "time_ny": "08:30",
+     "time_berlin": "14:30",
+     "event": "Initial Jobless Claims",
+     "consensus": "190K",
+     "previous": "181K",
+     "actual": "181K",
+     "source": "FRED ICSA",
+     "note": null,
+     "period": "седмицата до 19.12",
+     "vs": "под консенсуса"
+    }
+   ],
+   "upcoming": [],
+   "bls_error": null,
+   "rows_source": "Nasdaq",
+   "calendar_error": "ReadTimeout",
+   "calendar_source": "сутрешният бриф",
+   "fed_past": [],
+   "morning_missing": "не е питан (2 таймаута по-рано)"
+  }
+ }
+}

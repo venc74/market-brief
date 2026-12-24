@@ -1121,7 +1121,11 @@ def run(recompute: dict | None = None) -> dict:
             fb = earnings_fallback.Fallback(today, big, ours, heavy=list(w.get("heavy") or []) + list(config.EARNINGS_FALLBACK_EXTRA),
                                             history_fn=lambda: [(b.get("date"), b.get("week_calendar")) for b in data_rhythm.previous_briefs(today, config.EARNINGS_SEED_BRIEFS)])
             _cal_sets["earnings_fb"] = fb
-        out = econ_calendar.build_week(dt.date.fromisoformat(today), big, ours, earnings_fallback=fb.day if fb else None)
+        off = None
+        if config.ENABLE_RELEASE_DATES:                                        # 24.12.2026 (dates-2912): официалните графици — BEA, Census, Fed (затворените служби, G.17)
+            from src import release_dates
+            off = release_dates.fetch_official(dt.date.fromisoformat(today))
+        out = econ_calendar.build_week(dt.date.fromisoformat(today), big, ours, earnings_fallback=fb.day if fb else None, official=off)
         if fb is not None:                                                     # Nasdaq отговори — големите от него (и извън S&P 500) остават известни за резервата
             fb.after_week(out)
         # 27.11.2026 (уикенд пакет, т. 7): изчезналите от днес данни и отчети — последните известни от предишния бриф, с червен ред
@@ -1130,6 +1134,8 @@ def run(recompute: dict | None = None) -> dict:
         econ_calendar.carry_forward(out, (prev_for_regime or {}).get("week_calendar"), (prev_for_regime or {}).get("date"), dt.date.fromisoformat(today),
                                     history=_hist, verify_fn=_ver, ours=ours)                # 17.12.2026 (Д6): етикетът — по днешното състояние
         econ_calendar.verify_placeholders(out, dt.date.fromisoformat(today), _ver)        # 17.12.2026 (Д6): дата-запълнител на Nasdaq (BHP) — сверка с Yahoo
+        if config.ENABLE_RELEASE_DATES:                                        # 24.12.2026 (dates-2912): датите — по официалния график (и пренесените от предишния бриф); не вдига
+            release_dates.apply_week_safe(out, dt.date.fromisoformat(today), off)
         out["weights_note"] = (f"теглата — {w.get('source')}, към {w['as_of'][8:10]}.{w['as_of'][5:7]}" if w.get("as_of") else None) if w.get("companies") else f"теглата не се изтеглиха ({w.get('error')})"
         _cal_sets.update(big=big, ours=ours)
         from src import overnight                                              # 18.11.2026 (спешно, т. 2): очакванията сутринта ПРЕДИ отчета — утре „Нощта“ ги сравнява с факта

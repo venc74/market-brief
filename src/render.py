@@ -303,7 +303,7 @@ def offering_lines(brief: dict) -> list[str]:
     return [f"{t} — {txt}" for t, txt in sorted(ow.items()) if t not in cards]
 
 
-def _week_calendar_ctx(wc: dict | None) -> dict | None:
+def _week_calendar_ctx(wc: dict | None, today=None) -> dict | None:
     """16.11.2026 (т. 8): календарът на седмицата за шаблона и имейла — дните с готовите редове (econ_calendar.day_lines). Стар бриф без полето → None."""
     if not isinstance(wc, dict):
         return None
@@ -315,8 +315,14 @@ def _week_calendar_ctx(wc: dict | None) -> dict | None:
     except Exception as e:
         print(f"[render] календарът на седмицата: {type(e).__name__}: {e}")
         days, dropped, unconf = [], [], []
+    try:                                                                       # 24.12.2026 (dates-2912): официалната дата — преместените, несверените, графикът на BLS
+        from src import release_dates
+        official = release_dates.audit_lines(wc, today)
+    except Exception as e:
+        print(f"[render] официалните дати: {type(e).__name__}: {e}")
+        official = []
     return {"ok": wc.get("ok"), "source": wc.get("source"), "errors": wc.get("errors") or [], "weights_note": wc.get("weights_note"), "days": days, "cap_min_bn": wc.get("cap_min_bn"),
-            "dropped": dropped, "unconfirmed": unconf}
+            "dropped": dropped, "unconfirmed": unconf, "official": official}
 
 
 def _put_call_line(brief: dict) -> str | None:
@@ -1606,7 +1612,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         macro_brief=brief["ai_macro"]["macro_brief"],
         futures_line=_futures_line(brief),                                  # 19.10.2026: договорът и часът на цената на фючърсите (WTI …) — от кода
         put_call_line=_put_call_line(brief),                                # 16.11.2026 (т. 2): Put/Call — от кода, не от AI
-        week_calendar=_week_calendar_ctx(brief.get("week_calendar")),       # 16.11.2026 (т. 8): календарът на седмицата
+        week_calendar=_week_calendar_ctx(brief.get("week_calendar"), str(brief.get("date") or today)[:10]),       # 16.11.2026 (т. 8): календарът на седмицата
         robotics=robotics_ctx(brief),                                          # 19.12.2026 (пакет 19.12, Д6)
         biotech=biotech_ctx(brief),                                            # 23.12.2026 (пакет 28.12, В6)
         group_moves=group_moves_ctx(brief),                                   # 04.12.2026 (А1а): „Движение на деня“ — най-горе

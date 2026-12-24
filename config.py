@@ -897,6 +897,22 @@ NEWS_TRANSLATE = int(os.getenv("NEWS_TRANSLATE", 1))
 # 27.11.2026 (уикенд пакет, т. 7): кога излизат следващите данни за PCE (базов PCE и Dallas Fed Trimmed Mean — с отчета на BEA „Personal Income and Outlays“) — официалният график
 # на BEA (https://www.bea.gov/news/schedule, свален 27.11.2026; tests/fixtures/bea_schedule_2026-11-27.txt). Да се допълва; без бъдеща дата — плочката казва „няма в графика“.
 BEA_PIO_RELEASES = ["2026-12-23"]
+# 24.12.2026 (dates-2912): официалната дата на публикуване — втори източник за датата в календара (src/release_dates.py). Молбите за седмицата до 19.12 излязоха
+# в сряда 23.12 (DOL; федералните служби — затворени на 24.12), календарът (ForexFactory) и FRED — 24.12, карето в 15:05 на 24.12 — „Данни днес“.
+# BEA, Census и Fed се четат от скрипт (честен User-Agent, 200 на 24.12); DOL и BLS отказват (403) — молбите по правило, BLS — от списъка по-долу.
+ENABLE_RELEASE_DATES = int(os.getenv("ENABLE_RELEASE_DATES", 1))
+RELEASE_DATES_UA = os.getenv("RELEASE_DATES_UA", "market-brief/1.0")
+RELEASE_DATES_TIMEOUT_SEC = int(os.getenv("RELEASE_DATES_TIMEOUT_SEC", 15))
+RELEASE_DATES_BEA_URL = os.getenv("RELEASE_DATES_BEA_URL", "https://apps.bea.gov/API/signup/release_dates.json")
+RELEASE_DATES_CENSUS_URLS = ["https://www.census.gov/economic-indicators/calendar-listview.html",                  # от декември — следващата година
+                             "https://www.census.gov/economic-indicators/calendar-listview-{year}.html"]           # текущата година
+RELEASE_DATES_FED_URL = os.getenv("RELEASE_DATES_FED_URL", "https://www.federalreserve.gov/json/calendar.json")
+# разминаване до толкова дни → официалната дата (празниците местят с 1–3 дни); повече → друго издание (ревизия; Building Permits на Nasdaq 25.11 при Census 18.11) — „не е сверена“
+RELEASE_DATES_MATCH_DAYS = int(os.getenv("RELEASE_DATES_MATCH_DAYS", 3))
+RELEASE_DATES_KEEP_BACK_DAYS = int(os.getenv("RELEASE_DATES_KEEP_BACK_DAYS", 14))      # колко от графиците се пази в брифа (week_calendar["official"])
+RELEASE_DATES_KEEP_AHEAD_DAYS = int(os.getenv("RELEASE_DATES_KEEP_AHEAD_DAYS", 45))
+# Затворени федерални служби извън празниците по закона (указ) — резервата, ако календарът на Fed не се изтегли. Само преписани обяви, с източника.
+FEDERAL_OFFICE_CLOSURES = {"2026-12-24": "указ; обявата в календара на Fed, преписана на 24.12.2026"}
 # 27.11.2026 (уикенд пакет, т. 6): празен Yahoo .info → последните известни фундаменти от кеша (с датата — „EPS: от ДД.ММ“); изтеклите записи остават в кеша до толкова дни.
 # На 24.11 33 от 42 бяха без данни и RGA, TGT, USFD излязоха от радара (RGA и USFD — живи в книгите).
 FUNDAMENTALS_STALE_MAX_DAYS = int(os.getenv("FUNDAMENTALS_STALE_MAX_DAYS", 365))

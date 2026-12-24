@@ -72,7 +72,8 @@ config.ECON_CAL_DAY_SHIFT = 0
 with q():
     W0 = ec.build_week(dt.date(2026, 11, 16), big, ours, econ_fn=ECON, earnings_fn=EARN)
 config.ECON_CAL_DAY_SHIFT = 1
-assert not W0["ok"] and "Initial Jobless Claims е на петък 20.11 — датите на източника не съвпадат" in W0["errors"]
+# 24.12.2026 (dates-2912): съобщението казва и деня по правилото (четвъртък; при затворени федерални служби — сряда)
+assert not W0["ok"] and "Initial Jobless Claims е на петък 20.11, а по правило — четвъртък 19.11 — датите на източника не съвпадат" in W0["errors"], W0["errors"]
 def boom(d):
     raise ConnectionError("blocked")
 with q():

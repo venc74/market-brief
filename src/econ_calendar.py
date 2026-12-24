@@ -97,11 +97,19 @@ def is_fed(event: str) -> bool:
     return bool(_FED.search(event or ""))
 
 
-def dates_ok(econ_by_day: dict) -> str | None:
-    """Пазачът за отместването: Initial Jobless Claims трябва да е в четвъртък; иначе → причината (червен ред). Без такова събитие в седмицата → None."""
+def dates_ok(econ_by_day: dict, official: dict | None = None) -> str | None:
+    """
+    Пазачът за отместването: Initial Jobless Claims трябва да е в деня по правилото (четвъртък; при затворени федерални служби — сряда); иначе → причината (червен ред).
+    Без такова събитие в седмицата → None. 24.12.2026 (dates-2912): до 24.12 — само четвъртък; на 23.11 Nasdaq даде молбите за сряда 25.11 (Thanksgiving на 26.11 — вярно),
+    а пазачът го отчете като грешка на източника. official — release_dates.fetch_official (затворените служби от календара на Fed).
+    """
+    from src import release_dates
     for d, rows in econ_by_day.items():
-        if any(r["event"] == "Initial Jobless Claims" for r in rows) and dt.date.fromisoformat(d).weekday() != 3:
-            return f"Initial Jobless Claims е на {_WD[dt.date.fromisoformat(d).weekday()]} {d[8:10]}.{d[5:7]} — датите на източника не съвпадат"
+        if any(r["event"] == "Initial Jobless Claims" for r in rows):
+            rule = release_dates.claims_date(d, official)["date"]
+            if rule != d:
+                wd, wr = dt.date.fromisoformat(d).weekday(), dt.date.fromisoformat(rule).weekday()
+                return f"Initial Jobless Claims е на {_WD[wd]} {d[8:10]}.{d[5:7]}, а по правило — {_WD[wr]} {rule[8:10]}.{rule[5:7]} — датите на източника не съвпадат"
     return None
 
 
@@ -342,13 +350,14 @@ def market_day_notes(today: dt.date) -> list[str]:
     return out
 
 
-def build_week(today: dt.date, big: dict | None, ours: dict | None, econ_fn=None, earnings_fn=None, ff_fn=None, earnings_fallback=None) -> dict:
+def build_week(today: dt.date, big: dict | None, ours: dict | None, econ_fn=None, earnings_fn=None, ff_fn=None, earnings_fallback=None, official: dict | None = None) -> dict:
     """
     → {"ok", "source", "days": [{date, weekday, earnings, fed, econ}], "errors": [...], "big_n", "ours_n"}. big — {тикър: етикет} (компаниите > 2% в S&P 500), ours — {тикър: къде}
     (18.11.2026, т. 6: + капитализация ≥ config.WEEK_CAL_MIN_MARKET_CAP по Nasdaq "marketCap")
     (картите, книгите, наблюдаваните). Отчетите — само за тях; Fed — речи, протоколи, решения; данните — KEY_EVENTS с консенсуса. Провал на ден → в "errors", останалото минава.
     22.12.2026 (пакет 22.12, А2): earnings_fallback(ден) — резервата за отчетите (earnings_fallback.Fallback.day — Yahoo), когато Nasdaq за деня не отговори; дава редовете вече
     филтрирани (big / ours / капитализация ≥ прага по Yahoo); денят — "earnings_source": "Yahoo" и бележка, без "earnings_error". И резервата падне → както досега.
+    24.12.2026 (dates-2912): official — release_dates.fetch_official (за пазача на датите); преместването по официалния график — release_dates.apply_week (в main).
     """
     econ_fn, earnings_fn = econ_fn or fetch_econ, earnings_fn or fetch_earnings
     big, ours = big or {}, ours or {}
@@ -433,7 +442,7 @@ def build_week(today: dt.date, big: dict | None, ours: dict | None, econ_fn=None
         for d in sessions.closed_days(out["days"][0]["date"], out["days"][-1]["date"]):
             out["days"].append({"date": d.isoformat(), "weekday": _WD[d.weekday()], "earnings": [], "fed": [], "econ": [], "market": market_note(d), "closed": True})
         out["days"].sort(key=lambda x: x["date"])
-    bad = dates_ok(econ_by_day)
+    bad = dates_ok(econ_by_day, official)
     if bad:
         out["errors"].append(bad)
     out["ok"] = not out["errors"]
