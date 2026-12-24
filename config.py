@@ -1060,6 +1060,16 @@ ROBOTICS_FEEDS = {"The Robot Report": "https://news.google.com/rss/search?q=site
                   "IEEE Spectrum Robotics": "https://spectrum.ieee.org/feeds/topic/robotics.rss"}
 ROBOTICS_LIST_MAX = int(os.getenv("ROBOTICS_LIST_MAX", 10))               # В1: видимият списък с новини в блока (по една на ред, с превод)
 ROBOTICS_LIST_SAME_STORY = float(os.getenv("ROBOTICS_LIST_SAME_STORY", 0.6))   # една история: ≥ 60% общи думи (от по-краткото заглавие) — един ред
+# fixes-2812 (т. 4, 24.12.2026): новините в „Роботика“ и „Биотехнологии“ — качество, не бройка (src/news_quality.py); ROBOTICS_LIST_MAX / BIOTECH_LIST_MAX — само таван
+ENABLE_NEWS_QUALITY = int(os.getenv("ENABLE_NEWS_QUALITY", 1))                 # 0 — списъкът както до 24.12 (първите 10)
+NEWS_QUALITY_MIN_PUBLISHERS = int(os.getenv("NEWS_QUALITY_MIN_PUBLISHERS", 2))  # (а) независими издатели (Kalkine Media и kalkine.com — един)
+NEWS_QUALITY_MOVE_PCT = float(os.getenv("NEWS_QUALITY_MOVE_PCT", 5))            # (в) движение на акцията в сесия след новината
+NEWS_QUALITY_REPEAT_DAYS = int(os.getenv("NEWS_QUALITY_REPEAT_DAYS", 7))        # „стара история“ — сред показаните през последните N дни
+# думите за темата „Биотехнологии“ (заглавие без тях и без име от кошницата / събитие — не е по темата)
+BIOTECH_WORDS = ["biotech", "biopharma", "pharma", "pharmaceutical", "drug", "drugmaker", "medicine", "therapy", "therapies", "therapeutic", "therapeutics", "treatment",
+                 "FDA", "EMA", "CHMP", "trial", "phase", "clinical", "gene", "genetic", "cell therapy", "CAR-T", "antibody", "antibodies", "vaccine", "oncology", "cancer",
+                 "tumor", "tumour", "obesity", "GLP-1", "Alzheimer", "rare disease", "biologic", "biosimilar", "RNA", "mRNA", "siRNA", "CRISPR", "gene editing", "patients",
+                 "dose", "dosing", "IND", "BLA", "NDA", "PDUFA", "orphan", "inhibitor", "molecule", "biotechnology", "ADC", "bispecific", "psychedelic", "psilocybin"]
 ROBOTICS_STORY_PUBLISHERS = int(os.getenv("ROBOTICS_STORY_PUBLISHERS", 5))   # издатели за едно име, за да е „тема в новините“
 ROBOTICS_STORY_REPEAT_DAYS = int(os.getenv("ROBOTICS_STORY_REPEAT_DAYS", 5))   # същата история от предишен бриф не отваря блока пак:
 ROBOTICS_STORY_REPEAT_SHARE = float(os.getenv("ROBOTICS_STORY_REPEAT_SHARE", 0.25))   # общо име и ≥ 25% общи думи (19.12: 4 повторения — 0.29–1.0; 2 различни истории — 0.0)

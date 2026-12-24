@@ -647,7 +647,9 @@ def robotics_ctx(brief: dict | None) -> dict | None:
     when = lambda p: f"{p[8:10]}.{p[5:7]} {p[11:16]} UTC" if len(p or "") >= 16 else ""
     stories = [{**s, "when": when(s.get("published"))} for s in news.get("stories") or [] if str(s.get("headline") or "").lower() not in seen]
     shown = {str(s.get("headline") or "").lower() for s in stories} | seen
-    vis = [n for n in news.get("list") or [] if str(n.get("headline") or "").lower() not in seen]                    # 22.12.2026 (В1): видимият списък, както при крипто
+    from src import news_quality as _nq
+    nqv = _nq.view(news)                                                           # fixes-2812 (т. 4): качество, не бройка — движението до реда, отхвърлените в одита
+    vis = [n for n in nqv["rows"] if str(n.get("headline") or "").lower() not in seen]                    # 22.12.2026 (В1): видимият списък, както при крипто
     moves = [m for m in (((brief.get("preopen") or {}).get("robotics_move")), r.get("move")) if m and m.get("text")]
     new = [x for x in r.get("new_names") or [] if x.get("ticker") not in watched]
     hits = [{"ticker": t, "name": src[t].get("name"), "where": " и ".join(w), "src": ", ".join(src[t].get("src") or [])} for t, w in where.items()]
@@ -663,8 +665,9 @@ def robotics_ctx(brief: dict | None) -> dict | None:
         notes.append("движението на кошницата не се провери — няма цени")
     b = r.get("basket") or {}
     asof = ", ".join(f"{f} {dm(d.get('as_of'))}" for f, d in funds.items() if d.get("as_of"))
-    quiet = "Роботика: нищо ново" if news.get("ok", True) else "Роботика: новините не се изтеглиха; в скенерите и цените — нищо"
+    quiet = ("Роботика: нищо ново" + (" — няма съществени новини" if nqv["none"] else "")) if news.get("ok", True) else "Роботика: новините не се изтеглиха; в скенерите и цените — нищо"
     return {"open": bool(stories or moves or new or hits or vis), "list": vis, "list_pool": news.get("list_pool"), "line": quiet + (f" · ⚠ {'; '.join(notes)}" if notes else ""), "warn": bool(notes), "stories": stories,
+            "quality": nqv["quality"], "rejected": nqv["rejected"], "none_line": nqv["none"], "none_audit": nqv["none_audit"], "rules_news": _nq.rules_text(config.ROBOTICS_LIST_MAX) if nqv["quality"] else "",
             "moves": [m["text"].replace("Движение на деня: ", "").replace("Движение на предишната сесия: ", "") for m in moves], "new": new, "hits": hits, "notes": notes, "tags": tags,
             "basket": f"Кошница: {b.get('n', 0)} дружества, {b.get('n_us', 0)} от тях търгувани в САЩ" + (f", {b['n_yahoo']} — на чужди борси, с тикъра в Yahoo" if b.get("n_yahoo") else "")
                       + f" ({asof or 'съставът още не е изтеглен'}), без NVDA и TSLA; само акции; опреснена {dm(b.get('updated'))}"          # 22.12.2026 (В2)
@@ -740,7 +743,9 @@ def biotech_ctx(brief: dict | None) -> dict | None:
             if t in tags and t not in watched and k not in where.setdefault(t, []):
                 where[t].append(k)
     news, funds = r.get("news") or {}, (r.get("basket") or {}).get("funds") or {}
-    vis = [n for n in news.get("list") or [] if str(n.get("headline") or "").lower() not in seen]
+    from src import news_quality as _nq
+    nqv = _nq.view(news)                                                           # fixes-2812 (т. 4)
+    vis = [n for n in nqv["rows"] if str(n.get("headline") or "").lower() not in seen]
     move = r.get("move") or {}
     moves = [m["text"].replace("Движение на деня: ", "").replace("Движение на предишната сесия: ", "") for m in [move] if m.get("text")]
     new = [x for x in r.get("new_names") or [] if x.get("ticker") not in watched]
@@ -764,7 +769,7 @@ def biotech_ctx(brief: dict | None) -> dict | None:
     fda = [{**f, "when": f"{f['date'][8:10]}.{f['date'][5:7]}.{f['date'][:4]}"} for f in r.get("fda") or []]
     if r.get("crl_note"):
         notes.append(r["crl_note"])
-    quiet = "Биотехнологии: нищо ново" if news.get("ok", True) else "Биотехнологии: новините не се изтеглиха; в скенерите и цените — нищо"
+    quiet = ("Биотехнологии: нищо ново" + (" — няма съществени новини" if nqv["none"] else "")) if news.get("ok", True) else "Биотехнологии: новините не се изтеглиха; в скенерите и цените — нищо"
     part = news.get("partial") or {}                                              # 24.12.2026 (rec-2412, т. 2): таванът на времето за заявките — само в одита
     partial = (f"новините — частично: {part['done']} от {part['total']} заявки (таванът от {part['budget_sec'] // 60} мин. за заявките свърши; показано е събраното дотук)"
                if part.get("total") else None)
@@ -781,6 +786,7 @@ def biotech_ctx(brief: dict | None) -> dict | None:
     m_more = (len(evs) - len(m_ev)) + (r.get("events_more") or 0) + (len(vis) - len(m_list))
     return {"open": bool(evs or moves or new or hits or vis or fda), "events": evs, "events_more": r.get("events_more") or 0, "list": vis, "moves": moves, "new": new, "hits": hits,
             "main_events": m_ev, "main_list": m_list, "main_more": m_more,
+            "quality": nqv["quality"], "rejected": nqv["rejected"], "none_line": nqv["none"], "none_audit": nqv["none_audit"],
             "fda": fda, "notes": notes, "warn": bool(notes), "tags": tags, "line": quiet + (f" · ⚠ {'; '.join(notes)}" if notes else ""), "partial": partial,
             "members": [{**m, "watched": m["ticker"] in watched} for m in members.values()], "excluded": r.get("excluded") or [],
             "basket": f"Кошница: {b.get('n', len(members))} дружества ({asof or 'съставът още не е изтеглен'}) + имената, които се повтарят в събитията; опреснена {dm(b.get('updated'))}",
@@ -796,7 +802,8 @@ def biotech_ctx(brief: dict | None) -> dict | None:
                       f"Ново име: ≥ {config.BIOTECH_NAME_MIN} заглавия за {config.BIOTECH_NAME_DAYS} дни, ≥ {config.BIOTECH_NAME_PUBLISHERS} издателя, ≥ {config.BIOTECH_NAME_MIN_DAYS} различни дни",
                       "Групово движение: " + (move.get("rule") or f"≥ {config.BIOTECH_MOVE_DAY_MIN_NAMES} имена и ≥ {config.BIOTECH_MOVE_DAY_MIN_SHARE:.0%} от кошницата на ≥ {config.BIOTECH_MOVE_DAY_MIN_PCT:g}%")
                       + (f" (днес с цена {move.get('n')} от {move.get('of')})" if move.get("of") else "")]
-                     + ([("Вън от събитията днес: " + ", ".join(f"{k} — {v}" for k, v in sorted(sk.items(), key=lambda x: -x[1])))] if sk else [])}
+                     + ([("Вън от събитията днес: " + ", ".join(f"{k} — {v}" for k, v in sorted(sk.items(), key=lambda x: -x[1])))] if sk else [])
+                     + ([_nq.rules_text(config.BIOTECH_LIST_MAX)] if nqv["quality"] else [])}
 
 
 def themes_ctx(themes: list | None) -> list[dict] | None:

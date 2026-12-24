@@ -697,7 +697,7 @@ def _sec_names() -> dict:
 
 
 def build(today: str, since: dt.datetime, names: dict | None = None, pool: list | None = None, *, now: dt.datetime | None = None, collect_fn=None, fund_fn=None,
-          yahoo_fn=None, cap_fn=None) -> dict:
+          yahoo_fn=None, cap_fn=None, move_fn=None) -> dict:
     """
     Блокът на деня (без цените — те са отделна стъпка: move). since — началото на прозореца на новините (като на „Значими новини“); pool — нашият пазарен пул.
     Пише data/robotics_basket.json и data/robotics_news.json (само броят по име и ден, последните ROBOTICS_NAME_DAYS дни).
@@ -760,9 +760,30 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
     # 22.12.2026 (В1): видимият списък — специализираните фийдове (всичко по темата, без страниците с котировки) и Google News (по речника); нашият пазарен пул — не
     pool_list = [r for r in [x for v in by_day.values() for x in v] + feeds if lo <= (r.get("published") or "") <= hi
                  and (is_theme(r.get("title")) or (r.get("feed") and not _NOT.search(r.get("title") or "") and not na.is_quote_page(r.get("title") or "")))]
-    vis = news_list(pool_list, [s["headline"] for s in fresh_st + repeat_st], na.priority_matchers([{"ticker": m.get("ticker") or m.get("yahoo"), "name": m["name"]}
-                                                                                                    for m in members(basket, names) if m.get("ticker") or m.get("yahoo")]))
-    _save(NEWS_NAME, {"days": state, "shown": shown})
+    b_match = na.priority_matchers([{"ticker": m.get("ticker") or m.get("yahoo"), "name": m["name"]} for m in members(basket, names) if m.get("ticker") or m.get("yahoo")])
+    first_h = [s["headline"] for s in fresh_st + repeat_st]
+    quality, list_shown = None, saved.get("list_shown")
+    if config.ENABLE_NEWS_QUALITY:
+        # fixes-2812 (т. 4): качество, не бройка — по темата + (≥ 2 издателя | събитие при назована компания | движение ≥ 5% след новината); останалото — в одита с причината
+        from src import news_quality as nq
+        allrows = news_list(pool_list, first_h, b_match, max_n=10 ** 6)
+        if list_shown is None:
+            list_shown = nq.seed_from_briefs("robotics", today)
+        mv = {}
+        if move_fn:
+            try:
+                tks = sorted({t for r in allrows for x in [r.get("headline") or ""] + [a.get("headline") or "" for a in r.get("also") or []]
+                              for t in set(na.priority_hits(x, b_match)) | nq.cap_hits(x, matchers)})
+                mv = move_fn(tks) if tks else {}
+            except Exception as e:
+                print(f"[robotics] движението до новините: {type(e).__name__}: {e}")
+        quality = nq.judge(allrows, today=today, on_topic=lambda t: is_theme(t) or bool(na.priority_hits(t or "", b_match)), matchers=b_match, moves=mv,
+                           shown=list_shown, max_n=config.ROBOTICS_LIST_MAX, topic_rx=_RX, move_universe=matchers)
+        vis = quality["list"]
+        list_shown = nq.remember(list_shown, vis, today)
+    else:
+        vis = news_list(pool_list, first_h, b_match)
+    _save(NEWS_NAME, {"days": state, "shown": shown, **({"list_shown": list_shown} if list_shown is not None else {})})
     slim = lambda L: [{k: v for k, v in s.items() if k not in ("names", "words")} for s in L]
     mem = members(basket, names)
     win = [f"Google News {d:%d.%m}" for d in window]
@@ -771,4 +792,5 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
                                                                         for f, d in basket["funds"].items()}, "n": len(mem), "n_us": sum(1 for m in mem if m.get("ticker") and ":" not in m["ticker"]),
                        "n_yahoo": sum(1 for m in mem if m.get("yahoo")), "yahoo_check": ystat},
             "members": mem, "caps": {t: {k: v for k, v in c.items() if k in ("cap_usd", "price_usd")} for t, c in (basket.get("caps") or {}).items()}, "new_names": fresh, "history_days": len(state), "history_missing": [d.isoformat() for d in sorted(back) if d.isoformat() not in state and d < now.date()],
-            "news": {"ok": ok, "n": len(items), "list": vis, "list_pool": len(pool_list), "stories": slim(fresh_st), "repeated": [s["key"] for s in repeat_st], "errors": {k: v for k, v in errs.items() if k in win or k in config.ROBOTICS_FEEDS}}}
+            "news": {"ok": ok, "n": len(items), "list": vis, "list_pool": len(pool_list), "stories": slim(fresh_st), "repeated": [s["key"] for s in repeat_st], "errors": {k: v for k, v in errs.items() if k in win or k in config.ROBOTICS_FEEDS},
+                     **({"rejected": quality["rejected"][:80], "checked": quality["n"]} if quality else {})}}

@@ -1,0 +1,2797 @@
+{
+"_note": "РЕАЛНО: извадка от живите брифове data/2026-12-23.json и data/2026-12-24.json (origin/main 7b89c4a) — видимите списъци с новини на „Роботика“ и „Биотехнологии“ (до 24.12 — първите 10) и съставът на кошниците (име, тикър); без промяна.",
+"days": {
+"2026-12-23": {
+"robotics": {
+"list": [
+{
+"headline": "Interview: How Ras Al Khaimah is preparing for autonomous transport",
+"source": "Robotics & Automation News",
+"published": "2026-12-23T02:48Z",
+"link": "https://roboticsandautomationnews.com/2026/12/23/interview-how-ras-al-khaimah-is-preparing-for-autonomous-transport/109312/",
+"also": []
+},
+{
+"headline": "XTEND AI Robotics (NYSE:XTND) Stock Sees Heavy Call Option Buying",
+"source": "MarketBeat",
+"published": "2026-12-23T06:20Z",
+"link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPd1Rxa2NoVlFlcUo1Y0dJbFV5ZklLelZnSmdHNnNNbFhHeFpFc1BtMW9qUU5lMFUzeHk1RGY4bXEzSUFpZVlqX1g5OEtkZ0R3N215dUhVVUVtbGNXeXBJWmd4dUZBNHNiZG5WWm9IczZJOFg4NXRVdlVPRmhSWWhBUjUwSEhmRjNhdTlXWFhLNWRhSUN0MllBYkFJN3VkU0ppeGZKd1FmZ0hkaXIwU2NYNURGWjNZd2tIamgxMWVXZTBOeXM?oc=5",
+"also": []
+},
+{
+"headline": "Interview: NODAL founder on bringing markerless motion capture into the workplace for robot training",
+"source": "Robotics & Automation News",
+"published": "2026-12-23T02:30Z",
+"link": "https://roboticsandautomationnews.com/2026/12/23/interview-nodal-founder-on-bringing-markerless-motion-capture-into-the-workplace-for-robot-training/109346/",
+"also": []
+},
+{
+"headline": "China’s Robot Export Controls Could Shift Orders to Taiwan",
+"source": "SME & Entrepreneurship Magazine",
+"published": "2026-12-23T03:00Z",
+"link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPYmFSOE9PRFEzdWF2TGdLLWtvcV8yZGM5WUVtVGNGR2pNNDhBamduSThMTFg4cXhSWE9mXzVEV3VEMWs5UEFxb2t1eE1kbXBCX0tkMnd1Q090OFVpbV81UC1WNDBneDg5bDg1ZVVIU0xqY2x1YVdLeGtycU1DQWYycg?oc=5",
+"also": []
+},
+{
+"headline": "Quantum Systems reaches $11 billion valuation in Series D extension",
+"source": "Robotics & Automation News",
+"published": "2026-12-23T01:54Z",
+"link": "https://roboticsandautomationnews.com/2026/12/23/quantum-systems-reaches-11-billion-valuation-in-series-d-extension/109338/",
+"also": []
+},
+{
+"headline": "Agility Robotics surges after Morgan Stanley humanoid robot listing",
+"source": "JournalArta",
+"published": "2026-12-22T23:18Z",
+"link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPck9uUl9TZTMyZGRWTnMyVlEwM2hXS0FrY2ktdG1sU0JBUkVyd0REcjRXMG01Y1RyeGNQTFV5ckhJQjBwRUNINFNCMWRuNUpQVE91Q3dUTXhLNGVYcktYcUV2amRQN1ZxcEc1Rm5URWh2akM0dGZmRGxCVTZaOW1UTzhKYVhBbHNxVU13NlpvcERJbC12dWNGcjBlbW9vNGNPRnEtc0pUMElpQQ?oc=5",
+"also": []
+},
+{
+"headline": "Laser marking could help manufacturers meet new EU battery passport requirements",
+"source": "Robotics & Automation News",
+"published": "2026-12-23T01:53Z",
+"link": "https://roboticsandautomationnews.com/2026/12/23/laser-marking-could-help-manufacturers-meet-new-eu-battery-passport-requirements/109337/",
+"also": []
+},
+{
+"headline": "Amazon’s Fauna Robotics Wants a Humanoid in Every Home, but Sprout Is Still Learning",
+"source": "Arageek",
+"published": "2026-12-22T21:29Z",
+"link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWnQwdTBqZmUxQjhYZEM5ZnBCZzNIdnp4TjZ4anhZdnAydEpYc2p1TGdBYVdrUndIa0xfMDRxVFRVVFhiZkxZMmtrdzE4YlVZM29pNElYN3lJbUhaNlZZQkpuaUowOEYyMWlpNVdXWmxwTk11bnNXTEhhVGN4SG9tZXBvZ0pUZjJrQzNhYlhqaWdCVGVGb25teFR0VDlZX003cWEzUldDVUpGbDJ4cGc?oc=5",
+"also": []
+},
+{
+"headline": "RoboSense to unveil 3D spatial perception camera for robot learning at CES 2027",
+"source": "Robotics & Automation News",
+"published": "2026-12-23T00:51Z",
+"link": "https://roboticsandautomationnews.com/2026/12/23/robosense-to-unveil-3d-spatial-perception-camera-for-robot-learning-at-ces-2027/109329/",
+"also": []
+},
+{
+"headline": "Amazon backs Filics $15.8M round for warehouse automation",
+"source": "The Robot Report",
+"published": "2026-12-22T20:32Z",
+"link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHJpdTVYTXdNMi1YaFdMQVpMcjlCeXQ5WlRlUnJ1U3hUenBTWHB6T0RqdUZ0U1VMUEVMSHYtN2N3MVhMTXRtaGRzYkdXU3E3M3R4ek1GcURaeGQyWWZGaTVWUmVaYzlKS3RzdV9Md2JfbkwzblE3aDJCQzZxczR0VUozMVVpWW5pMkQtSQ?oc=5",
+"also": []
+}
+],
+"members": [
+{
+"ticker": null,
+"yahoo": "ABBN.SW",
+"name": "ABB"
+},
+{
+"ticker": "AMD",
+"yahoo": null,
+"name": "Advanced Micro Devices"
+},
+{
+"ticker": null,
+"yahoo": "2395.TW",
+"name": "Advantech"
+},
+{
+"ticker": "AVEX",
+"yahoo": null,
+"name": "Aevex"
+},
+{
+"ticker": "AGLT",
+"yahoo": null,
+"name": "Agility Robotics"
+},
+{
+"ticker": null,
+"yahoo": "1590.TW",
+"name": "Airtac International"
+},
+{
+"ticker": null,
+"yahoo": null,
+"name": "Aktoria Robotics"
+},
+{
+"ticker": "ALNT",
+"yahoo": null,
+"name": "Allient"
+},
+{
+"ticker": "GOOGL",
+"yahoo": null,
+"name": "Alphabet Inc. (Class A)"
+},
+{
+"ticker": "AMZN",
+"yahoo": null,
+"name": "Amazon"
+},
+{
+"ticker": "AMBA",
+"yahoo": null,
+"name": "Ambarella"
+},
+{
+"ticker": "APH",
+"yahoo": null,
+"name": "Amphenol"
+},
+{
+"ticker": "ADI",
+"yahoo": null,
+"name": "Analog Devices"
+},
+{
+"ticker": null,
+"yahoo": "455900.KS",
+"name": "Angel Robotics"
+},
+{
+"ticker": "APTV",
+"yahoo": null,
+"name": "Aptiv"
+},
+{
+"ticker": null,
+"yahoo": null,
+"name": "ARX Robotics"
+},
+{
+"ticker": null,
+"yahoo": "ATS.TO",
+"name": "ATS"
+},
+{
+"ticker": "AUR",
+"yahoo": null,
+"name": "Aurora Innovation"
+},
+{
+"ticker": "ADSK",
+"yahoo": null,
+"name": "Autodesk"
+},
+{
+"ticker": null,
+"yahoo": "AUTO.OL",
+"name": "Autostore"
+},
+{
+"ticker": null,
+"yahoo": "688297.SS",
+"name": "Avic Chengdu UAS"
+},
+{
+"ticker": "BIDU",
+"yahoo": null,
+"name": "Baidu"
+},
+{
+"ticker": null,
+"yahoo": "2590.HK",
+"name": "Beijing Geekplus Technolog"
+},
+{
+"ticker": null,
+"yahoo": "688169.SS",
+"name": "Beijing Roborock Technolog"
+},
+{
+"ticker": null,
+"yahoo": null,
+"name": "Carnegie Robotics"
+},
+{
+"ticker": null,
+"yahoo": "CLS.TO",
+"name": "Celestica"
+},
+{
+"ticker": null,
+"yahoo": "002979.SZ",
+"name": "China Leadshine Technology"
+},
+{
+"ticker": null,
+"yahoo": "600111.SS",
+"name": "China Northern Rare Earth"
+},
+{
+"ticker": null,
+"yahoo": "3881.HK",
+"name": "Cidi"
+},
+{
+"ticker": "CGNX",
+"yahoo": null,
+"name": "Cognex"
+},
+{
+"ticker": "COHR",
+"yahoo": null,
+"name": "Coherent Corp."
+},
+{
+"ticker": null,
+"yahoo": "7779.T",
+"name": "Cyberdyne"
+},
+{
+"ticker": null,
+"yahoo": "6383.T",
+"name": "Daifuku"
+},
+{
+"ticker": null,
+"yahoo": "6622.T",
+"name": "Daihen"
+},
+{
+"ticker": "DE",
+"yahoo": null,
+"name": "Deere & Company"
+},
+{
+"ticker": null,
+"yahoo": "2308.TW",
+"name": "Delta Electronics"
+},
+{
+"ticker": null,
+"yahoo": "000150.KS",
+"name": "Doosan"
+},
+{
+"ticker": null,
+"yahoo": "454910.KS",
+"name": "Doosan Robotics"
+},
+{
+"ticker": null,
+"yahoo": "DUE.DE",
+"name": "Duerr"
+},
+{
+"ticker": null,
+"yahoo": "603486.SS",
+"name": "Ecovacs Robotics"
+},
+{
+"ticker": null,
+"yahoo": "688165.SS",
+"name": "Efort Intelligent Robot"
+},
+{
+"ticker": "EH",
+"yahoo": null,
+"name": "Ehang"
+},
+{
+"ticker": null,
+"yahoo": "EKTA-B.ST",
+"name": "Elekta"
+},
+{
+"ticker": "EMR",
+"yahoo": null,
+"name": "Emerson Electric"
+},
+{
+"ticker": null,
+"yahoo": null,
+"name": "Epicure Robotics"
+},
+{
+"ticker": null,
+"yahoo": "002747.SZ",
+"name": "Estun Automation"
+},
+{
+"ticker": null,
+"yahoo": "EXA.PA",
+"name": "Exail Technologies"
+},
+{
+"ticker": null,
+"yahoo": "6954.T",
+"name": "Fanuc"
+},
+{
+"ticker": "FFR",
+"yahoo": null,
+"name": "FF EAI Robotics"
+},
+{
+"ticker": null,
+"yahoo": null,
+"name": "FORT Robotics"
+},
+{
+"ticker": null,
+"yahoo": "6134.T",
+"name": "Fuji"
+},
+{
+"ticker": null,
+"yahoo": "G1A.DE",
+"name": "GEA"
+},
+{
+"ticker": null,
+"yahoo": "3443.TW",
+"name": "Global Unichip"
+},
+{
+"ticker": "GMED",
+"yahoo": null,
+"name": "Globus Medical"
+},
+{
+"ticker": null,
+"yahoo": "1021.HK",
+"name": "Guangdong Huayan Robotics"
+},
+{
+"ticker": "GXO",
+"yahoo": null,
+"name": "GXO Logistics"
+},
+{
+"ticker": null,
+"yahoo": "002008.SZ",
+"name": "Han's Laser Technology Industry"
+},
+{
+"ticker": null,
+"yahoo": "6324.T",
+"name": "Harmonic Drive Systems"
+},
+{
+"ticker": "HSAI",
+"yahoo": null,
+"name": "Hesai"
+},
+{
+"ticker": null,
+"yahoo": "HEXA-B.ST",
+"name": "Hexagon"
+},
+{
+"ticker": null,
+"yahoo": "6258.T",
+"name": "Hirata"
+},
+{
+"ticker": null,
+"yahoo": "2049.TW",
+"name": "Hiwin Technologies"
+},
+{
+"ticker": null,
+"yahoo": "2317.TW",
+"name": "HON HAI Precision Industry"
+},
+{
+"ticker": null,
+"yahoo": "9660.HK",
+"name": "Horizon Robotics"
+},
+{
+"ticker": "ILMN",
+"yahoo": null,
+"name": "Illumina, Inc."
+},
+{
+"ticker": null,
+"yahoo": "IFX.DE",
+"name": "Infineon Technologies"
+},
+{
+"ticker": "ISRG",
+"yahoo": null,
+"name": "Intuitive Surgical"
+},
+{
+"ticker": "IPGP",
+"yahoo": null,
+"name": "IPG Photonics"
+},
+{
+"ticker": "JBL",
+"yahoo": null,
+"name": "Jabil"
+},
+{
+"ticker": "JBTM",
+"yahoo": null,
+"name": "JBT Marel"
+},
+{
+"ticker": null,
+"yahoo": "JEN.DE",
+"name": "Jenoptik"
+},
+{
+"ticker": null,
+"yahoo": "601100.SS",
+"name": "Jiangsu Hengli Hydraulic"
+},
+{
+"ticker": "JOBY",
+"yahoo": null,
+"name": "Joby Aviation"
+},
+{
+"ticker": null,
+"yahoo": "KALMAR.HE",
+"name": "Kalmar"
+},
+{
+"ticker": null,
+"yahoo": "KARN.SW",
+"name": "Kardex"
+},
+{
+"ticker": null,
+"yahoo": "603662.SS",
+"name": "Keli Sensing Technology NI"
+},
+{
+"ticker": null,
+"yahoo": "6861.T",
+"name": "Keyence"
+},
+{
+"ticker": null,
+"yahoo": "688160.SS",
+"name": "Kinco Automation Shanghai"
+},
+{
+"ticker": null,
+"yahoo": "KGX.DE",
+"name": "Kion"
+},
+{
+"ticker": "KDK",
+"yahoo": null,
+"name": "Kodiak AI"
+},
+{
+"ticker": null,
+"yahoo": "098460.KQ",
+"name": "KOH Young Technology"
+},
+{
+"ticker": "TSXV:PNG",
+"yahoo": null,
+"name": "Kraken Robotics"
+},
+{
+"ticker": null,
+"yahoo": "KRN.DE",
+"name": "Krones"
+},
+{
+"ticker": null,
+"yahoo": "688017.SS",
+"name": "Leader Harmonious Drive SY"
+},
+{
+"ticker": null,
+"yahoo": "LYC.AX",
+"name": "Lynas Rare Earths"
+},
+{
+"ticker": null,
+"yahoo": "MELE.BR",
+"name": "Melexis"
+},
+{
+"ticker": "MCHP",
+"yahoo": null,
+"name": "Microchip Technology"
+},
+{
+"ticker": null,
+"yahoo": null,
+"name": "Mimic Robotics"
+},
+{
+"ticker": null,
+"yahoo": "2431.HK",
+"name": "Minieye Technology"
+},
+{
+"ticker": null,
+"yahoo": "2464.TW",
+"name": "Mirle Automation"
+},
+{
+"ticker": null,
+"yahoo": "6503.T",
+"name": "Mitsubishi Electric"
+},
+{
+"ticker": "MPWR",
+"yahoo": null,
+"name": "Monolithic Power Systems"
+},
+{
+"ticker": "MOG-A",
+"yahoo": null,
+"name": "Moog Inc."
+},
+{
+"ticker": "MP",
+"yahoo": null,
+"name": "MP Materials"
+},
+{
+"ticker": null,
+"yahoo": "6268.T",
+"name": "Nabtesco"
+},
+{
+"ticker": null,
+"yahoo": "348340.KS",
+"name": "Neuromeka"
+},
+{
+"ticker": null,
+"yahoo": "6594.T",
+"name": "Nidec"
+},
+{
+"ticker": null,
+"yahoo": "601689.SS",
+"name": "Ningbo Tuopu"
+},
+{
+"ticker": null,
+"yahoo": "002896.SZ",
+"name": "Ningbo Zhongda Leader Inte"
+},
+{
+"ticker": "NDSN",
+"yahoo": null,
+"name": "Nordson Corporation"
+},
+{
+"ticker": "NOVT",
+"yahoo": null,
+"name": "Novanta"
+},
+{
+"ticker": "NXPI",
+"yahoo": null,
+"name": "NXP Semiconductors"
+},
+{
+"ticker": "OCTV",
+"yahoo": null,
+"name": "Octave Intelligence"
+},
+{
+"ticker": "OMCL",
+"yahoo": null,
+"name": "Omnicell"
+},
+{
+"ticker": null,
+"yahoo": "6645.T",
+"name": "Omron"
+},
+{
+"ticker": "ONDS",
+"yahoo": null,
+"name": "Ondas"
+},
+{
+"ticker": null,
+"yahoo": "688686.SS",
+"name": "OPT Machine Vision Tech"
+},
+{
+"ticker": null,
+"yahoo": "6914.T",
+"name": "Optex"
+},
+{
+"ticker": "OUST",
+"yahoo": null,
+"name": "Ouster"
+},
+{
+"ticker": "PONY",
+"yahoo": null,
+"name": "Pony AI"
+},
+{
+"ticker": "PRCT",
+"yahoo": null,
+"name": "Procept Biorobotics"
+},
+{
+"ticker": "PTC",
+"yahoo": null,
+"name": "PTC Inc."
+},
+{
+"ticker": "QCOM",
+"yahoo": null,
+"name": "Qualcomm"
+},
+{
+"ticker": null,
+"yahoo": "277810.KS",
+"name": "Rainbow Robotics"
+},
+{
+"ticker": null,
+"yahoo": "RPI.L",
+"name": "Raspberry PI"
+},
+{
+"ticker": "RBC",
+"yahoo": null,
+"name": "RBC Bearings"
+},
+{
+"ticker": null,
+"yahoo": null,
+"name": "Reflection Robotics"
+},
+{
+"ticker": "RRX",
+"yahoo": null,
+"name": "Regal Rexnord"
+},
+{
+"ticker": null,
+"yahoo": "6723.T",
+"name": "Renesas Electronics"
+},
+{
+"ticker": null,
+"yahoo": "RSW.L",
+"name": "Renishaw"
+},
+{
+"ticker": "RR",
+"yahoo": null,
+"name": "Richtech Robotics"
+},
+{
+"ticker": null,
+"yahoo": "2498.HK",
+"name": "Robosense Technology"
+},
+{
+"ticker": null,
+"yahoo": "090360.KQ",
+"name": "Robostar"
+},
+{
+"ticker": null,
+"yahoo": "300757.SZ",
+"name": "Robotechnik Intelligent TE"
+},
+{
+"ticker": null,
+"yahoo": "108490.KS",
+"name": "Robotis"
+},
+{
+"ticker": "ROK",
+"yahoo": null,
+"name": "Rockwell Automation"
+},
+{
+"ticker": "IOT",
+"yahoo": null,
+"name": "Samsara"
+},
+{
+"ticker": null,
+"yahoo": "SHA0.DE",
+"name": "Schaeffler"
+},
+{
+"ticker": null,
+"yahoo": "SU.PA",
+"name": "Schneider Electric"
+},
+{
+"ticker": "ST",
+"yahoo": null,
+"name": "Sensata Technologies"
+},
+{
+"ticker": "SERV",
+"yahoo": null,
+"name": "Serve Robotics"
+},
+{
+"ticker": null,
+"yahoo": "2252.HK",
+"name": "Shanghai Microport Medbot"
+},
+{
+"ticker": null,
+"yahoo": "2432.HK",
+"name": "Shenzhen Dobot"
+},
+{
+"ticker": null,
+"yahoo": "2675.HK",
+"name": "Shenzhen Edge Medical"
+},
+{
+"ticker": null,
+"yahoo": "300124.SZ",
+"name": "Shenzhen Inovance Technolo"
+},
+{
+"ticker": null,
+"yahoo": "300100.SZ",
+"name": "Shuanglin"
+},
+{
+"ticker": null,
+"yahoo": "300024.SZ",
+"name": "Siasun Robot & Automation"
+},
+{
+"ticker": null,
+"yahoo": "SIE.DE",
+"name": "Siemens"
+},
+{
+"ticker": null,
+"yahoo": null,
+"name": "Slip Robotics"
+},
+{
+"ticker": null,
+"yahoo": "6273.T",
+"name": "SMC"
+},
+{
+"ticker": null,
+"yahoo": "9984.T",
+"name": "Softbank"
+},
+{
+"ticker": null,
+"yahoo": "058610.KQ",
+"name": "SPG"
+},
+{
+"ticker": null,
+"yahoo": "STMMI.MI",
+"name": "Stmicroelectronics"
+},
+{
+"ticker": "SSYS",
+"yahoo": null,
+"name": "Stratasys"
+},
+{
+"ticker": "SYM",
+"yahoo": null,
+"name": "Symbotic"
+},
+{
+"ticker": "TMUS",
+"yahoo": null,
+"name": "T-Mobile US"
+},
+{
+"ticker": "TEL",
+"yahoo": null,
+"name": "TE Connectivity"
+},
+{
+"ticker": null,
+"yahoo": "TECN.SW",
+"name": "Tecan"
+},
+{
+"ticker": null,
+"yahoo": "4585.TW",
+"name": "Techman Robot"
+},
+{
+"ticker": "TDY",
+"yahoo": null,
+"name": "Teledyne Technologies"
+},
+{
+"ticker": "TER",
+"yahoo": null,
+"name": "Teradyne"
+},
+{
+"ticker": null,
+"yahoo": "278A.T",
+"name": "Terra Drone"
+},
+{
+"ticker": "TXN",
+"yahoo": null,
+"name": "Texas Instruments"
+},
+{
+"ticker": null,
+"yahoo": "6481.T",
+"name": "THK"
+},
+{
+"ticker": null,
+"yahoo": "688277.SS",
+"name": "Tinavi Medical Technologie"
+},
+{
+"ticker": null,
+"yahoo": "9880.HK",
+"name": "Ubtech Robotics"
+},
+{
+"ticker": null,
+"yahoo": "688836.SS",
+"name": "Unitree Robotics"
+},
+{
+"ticker": "UMAC",
+"yahoo": null,
+"name": "Unusual Machines"
+},
+{
+"ticker": "WRD",
+"yahoo": null,
+"name": "Weride"
+},
+{
+"ticker": null,
+"yahoo": "1810.HK",
+"name": "Xiaomi"
+},
+{
+"ticker": "XPEV",
+"yahoo": null,
+"name": "Xpeng"
+},
+{
+"ticker": "XTND",
+"yahoo": null,
+"name": "XTEND AI Robotics"
+},
+{
+"ticker": null,
+"yahoo": "6506.T",
+"name": "Yaskawa Electric"
+},
+{
+"ticker": null,
+"yahoo": "603666.SS",
+"name": "Yijiahe Technology"
+},
+{
+"ticker": null,
+"yahoo": "6841.T",
+"name": "Yokogawa Electric"
+},
+{
+"ticker": null,
+"yahoo": "388720.KS",
+"name": "Yuil Robotics"
+},
+{
+"ticker": "ZBRA",
+"yahoo": null,
+"name": "Zebra Technologies"
+},
+{
+"ticker": null,
+"yahoo": "2729.HK",
+"name": "Zhejiang Galaxis Technolo"
+},
+{
+"ticker": null,
+"yahoo": "002050.SZ",
+"name": "Zhejiang Sanhua Intelligen"
+},
+{
+"ticker": null,
+"yahoo": "002472.SZ",
+"name": "Zhejiang Shuanghuan Drivel"
+}
+]
+}
+},
+"2026-12-24": {
+"robotics": {
+"list": [
+{
+"headline": "Magazino is ready to deliver largest robot order to Zalando logistics centers",
+"source": "The Robot Report",
+"published": "2026-12-24T00:49Z",
+"link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOc0VWWVFGZTNWalBpWTdLTXZaTGN1bHA1M2pzbnFNVEo4endyOFFsaTBLVGI2T0xuWjE3U2psZEdjT1RjNk9hQTM2Tjc1Wnd6OE11WnlnUy00blRnZUhkQXBabm1ZSWNYc2VwR25UcENGbzBOTEhPVXRXeF93LTE3eFptdUFsMXZiOXdsUVJtekpYbUh6Q0lNaVJ0UTdjb09Id0UyY1E4bURhdGkyYmc?oc=5",
+"also": []
+},
+{
+"headline": "Nasdaq Composite Stock in Focus: Humanoid Robotics Comes Into Focus at Agility Robotics (NASDAQ:AGLT)",
+"source": "Kalkine Media",
+"published": "2026-12-24T05:17Z",
+"link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNQ0IzQVhhaG5wVHI4UU5KdUZnLXRDZnc2MU9qaG1Zb0xMTGY4NjM0UVJUdGxSLWFBbUdiTnU4MTQ5R2VIVkNER0dPMFZZMHBtdjI0QWhETC0zYXpDZ3FYU0k1THhobzRxMXE2VVdJNTdJa05jdUdTbWlPUVI3OFhFYTJmSmFTdTV2SEJOZHdnN1JvTXRqNEhGbFBmRmtIQ3BfNlVwWTNjdVVHRG9YOG5wN25WWlhFN2RrV2JpUFhvNlQ5M2RhOGM4Vy1GT1o1QzNseFZuT21md0g4MFpyUXZRNm81LTdfeU5fc2d6bw?oc=5",
+"also": []
+},
+{
+"headline": "WINIT partners with HAI Robotics to modernize UK e-commerce warehouses",
+"source": "The Robot Report",
+"published": "2026-12-23T23:42Z",
+"link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPc2V3MlRtOU5RRTRCTzNBenN1SS11bDNaS05vM0E4M19Gc3FjbjJONXM4djYzN292RGZRYWJWVWFTTnFOYU85RkxrdGVkX21FbXNucUllTVpyeDZKNHNLMVZGdG05X2tzZ2dIVUpvOTlEck1qakctNDZranFqOWpmekdhRXFJUHctTklzWkVobFYzbGNSZUE5QjRFODB6RTBseXJWLQ?oc=5",
+"also": []
+},
+{
+"headline": "China's A-shares pare gains by midday: humanoid robot stocks surge in limit-up wave as turnover climbs to CNY 780.7 billion",
+"source": "BigGo Finance",
+"published": "2026-12-24T04:05Z",
+"link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8zcmNJZGNjQ3BLQndrUldONV8wNXZOWFZtanM3VUhxazJqTVpYLVhMRGVRdFhMVjF2RjhLVFdRVmFVSHFNQmIyaHZINEI3N1F0UWw1M2h1dXpEN242NU5zYnBMWXFRZjZJZWowZ0xEenNfVGpHT0E?oc=5",
+"also": []
+},
+{
+"headline": "Edge computing brings AI closer to material handling, explains Toyota Automated Logistics",
+"source": "The Robot Report",
+"published": "2026-12-23T21:13Z",
+"link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQdC1KVk1iNEtxOElEeXZaOHRmRTVtaVNRQUlKMC16TThwS3FxdHlCQW5kNG1jUWdULUtFcG1kekQ0cnc4bWp5SlNJOXJrc3Z2UHZ3N1hCbE16a2VXclNKNE1QaVFUem9wLTdwOGU0Nkg4SkdEcnlWX0pFWmJ6eUNqS0tqdWhqSXVsUHk4ejd1UnMzWTVxTGcwX2pycTE2Zy1xSG5yVHYzNjhsYkJic0RycDNMUEJpRms?oc=5",
+"also": []
+},
+{
+"headline": "Agility Robotics' General Counsel Anastasia Lang Awarded 161,504 RSUs Under 2026 Incentive Plan",
+"source": "Kalkine Media",
+"published": "2026-12-24T02:31Z",
+"link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQd0pCd0dfWExudmNBV3N1OXJhUm1oUlpYTnlfTjlUUmtzd3VDQ21RUzVDZlgxMGpxanRVRHZNOTE0YmZTYzd1VThfcjBZN052WlZiYjNRUFNYWElKMWQ1dEdMR3ZJZ3pXcU9OVWlsNVF1dGx5WGtxc3I0c2lXVjZmV0stMXdMZU55R01YZ21ZVW85QjZkQjFMdDd0aHlGcWQ4MmhsOGFwS0hjQ3VMdHd3dk5QYUxScDVWZktHenJVd1JFQzdHcjhhVEVqUEw1OXo4c3JVai1Lbw?oc=5",
+"also": [
+{
+"source": "kalkine.com",
+"headline": "Agility Robotics' Lang Anastasia Receives 161,504 RSUs"
+}
+]
+},
+{
+"headline": "Finding tiny lung tumors is just the beginning for Intuitive’s Ion robot",
+"source": "The Robot Report",
+"published": "2026-12-23T20:28Z",
+"link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQXg3OHRWTUZuVWZiQzlPLWZDZl9TRV9WMFpjQ1FtYnJreGpVNDhYTFpyOG8xYkVKck10RkZlZkwxNV9ocXZpYTBIVmhIVk40RGZCZGdkSGRfdm9QSXdNb2ZhdnpHRmRPNmNNNXhwMGFYTHRiOGs4TGh5cGctMjZZdWVaV284UEtDbGdiRnhFb1pTRkJDUFR1TWFOaU5xckIxRUE?oc=5",
+"also": []
+},
+{
+"headline": "Trains, brains and the politics of electricity: Canopy Compute and the AI revolution",
+"source": "Robotics & Automation News",
+"published": "2026-12-23T20:23Z",
+"link": "https://roboticsandautomationnews.com/2026/12/23/trains-brains-and-the-politics-of-electricity-canopy-compute-and-the-ai-revolution/109254/",
+"also": []
+},
+{
+"headline": "Agility Robotics CEO Johnson Receives 601,684 RSUs",
+"source": "kalkine.com",
+"published": "2026-12-24T02:31Z",
+"link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOdERfcFptbm1KY19IaTUtcjFJdmpmYkpta1JVWGE2NEhfd1lQUnQyTnEwbzE4djU2OF9QeUdGbVdhaDZBV3VCVlg2QXNSMVJIa1FnQjl6TUNoNC10SHJOVXJRRndvYXpyeTJhSWIxSGpLYnpCalI0MkFwRDR3TGR1eTFKTzJPanJaVURabXdOVGtxQQ?oc=5",
+"also": []
+},
+{
+"headline": "Packaging automation shifts to ease warehouse integration, says Interact Analysis",
+"source": "The Robot Report",
+"published": "2026-12-23T19:59Z",
+"link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQanF2OWdaVW1xRVpGZVk2OEJqYlhqY29iNHBuZ2V3b21CVmx6WUcwUEtWVWtfaWZ2d01SMW9UWnhKMzM2MjhVQWp1R0t6UGduODNqV0RPaXphOE4yUDd1MmhGMVFFalVVeWZXMThZd2wtdWM4RG9ldTBGbEFZaUk5TzNlRTlaaUlxMm0xU05iWDE5OHhfakJqSFROc1JyaHA5ZlFuSnZZOEpkTWZGSFE?oc=5",
+"also": []
+}
+],
+"members": [
+{
+"ticker": null,
+"yahoo": "ABBN.SW",
+"name": "ABB"
+},
+{
+"ticker": "AMD",
+"yahoo": null,
+"name": "Advanced Micro Devices"
+},
+{
+"ticker": null,
+"yahoo": "2395.TW",
+"name": "Advantech"
+},
+{
+"ticker": "AVEX",
+"yahoo": null,
+"name": "Aevex"
+},
+{
+"ticker": "AGLT",
+"yahoo": null,
+"name": "Agility Robotics"
+},
+{
+"ticker": null,
+"yahoo": "1590.TW",
+"name": "Airtac International"
+},
+{
+"ticker": null,
+"yahoo": null,
+"name": "Aktoria Robotics"
+},
+{
+"ticker": "ALNT",
+"yahoo": null,
+"name": "Allient"
+},
+{
+"ticker": "GOOGL",
+"yahoo": null,
+"name": "Alphabet Inc. (Class A)"
+},
+{
+"ticker": "AMZN",
+"yahoo": null,
+"name": "Amazon"
+},
+{
+"ticker": "AMBA",
+"yahoo": null,
+"name": "Ambarella"
+},
+{
+"ticker": "APH",
+"yahoo": null,
+"name": "Amphenol"
+},
+{
+"ticker": "ADI",
+"yahoo": null,
+"name": "Analog Devices"
+},
+{
+"ticker": null,
+"yahoo": "455900.KS",
+"name": "Angel Robotics"
+},
+{
+"ticker": "APTV",
+"yahoo": null,
+"name": "Aptiv"
+},
+{
+"ticker": null,
+"yahoo": null,
+"name": "ARX Robotics"
+},
+{
+"ticker": null,
+"yahoo": "ATS.TO",
+"name": "ATS"
+},
+{
+"ticker": "AUR",
+"yahoo": null,
+"name": "Aurora Innovation"
+},
+{
+"ticker": "ADSK",
+"yahoo": null,
+"name": "Autodesk"
+},
+{
+"ticker": null,
+"yahoo": "AUTO.OL",
+"name": "Autostore"
+},
+{
+"ticker": null,
+"yahoo": "688297.SS",
+"name": "Avic Chengdu UAS"
+},
+{
+"ticker": "BIDU",
+"yahoo": null,
+"name": "Baidu"
+},
+{
+"ticker": null,
+"yahoo": "2590.HK",
+"name": "Beijing Geekplus Technolog"
+},
+{
+"ticker": null,
+"yahoo": "688169.SS",
+"name": "Beijing Roborock Technolog"
+},
+{
+"ticker": null,
+"yahoo": null,
+"name": "Carnegie Robotics"
+},
+{
+"ticker": null,
+"yahoo": "CLS.TO",
+"name": "Celestica"
+},
+{
+"ticker": null,
+"yahoo": "002979.SZ",
+"name": "China Leadshine Technology"
+},
+{
+"ticker": null,
+"yahoo": "600111.SS",
+"name": "China Northern Rare Earth"
+},
+{
+"ticker": null,
+"yahoo": "3881.HK",
+"name": "Cidi"
+},
+{
+"ticker": "CGNX",
+"yahoo": null,
+"name": "Cognex"
+},
+{
+"ticker": "COHR",
+"yahoo": null,
+"name": "Coherent Corp."
+},
+{
+"ticker": null,
+"yahoo": "7779.T",
+"name": "Cyberdyne"
+},
+{
+"ticker": null,
+"yahoo": "6383.T",
+"name": "Daifuku"
+},
+{
+"ticker": null,
+"yahoo": "6622.T",
+"name": "Daihen"
+},
+{
+"ticker": "DE",
+"yahoo": null,
+"name": "Deere & Company"
+},
+{
+"ticker": null,
+"yahoo": "2308.TW",
+"name": "Delta Electronics"
+},
+{
+"ticker": null,
+"yahoo": "000150.KS",
+"name": "Doosan"
+},
+{
+"ticker": null,
+"yahoo": "454910.KS",
+"name": "Doosan Robotics"
+},
+{
+"ticker": null,
+"yahoo": "DUE.DE",
+"name": "Duerr"
+},
+{
+"ticker": null,
+"yahoo": "603486.SS",
+"name": "Ecovacs Robotics"
+},
+{
+"ticker": null,
+"yahoo": "688165.SS",
+"name": "Efort Intelligent Robot"
+},
+{
+"ticker": "EH",
+"yahoo": null,
+"name": "Ehang"
+},
+{
+"ticker": null,
+"yahoo": "EKTA-B.ST",
+"name": "Elekta"
+},
+{
+"ticker": "EMR",
+"yahoo": null,
+"name": "Emerson Electric"
+},
+{
+"ticker": null,
+"yahoo": null,
+"name": "Epicure Robotics"
+},
+{
+"ticker": null,
+"yahoo": "002747.SZ",
+"name": "Estun Automation"
+},
+{
+"ticker": null,
+"yahoo": "EXA.PA",
+"name": "Exail Technologies"
+},
+{
+"ticker": null,
+"yahoo": "6954.T",
+"name": "Fanuc"
+},
+{
+"ticker": "FFR",
+"yahoo": null,
+"name": "FF EAI Robotics"
+},
+{
+"ticker": null,
+"yahoo": null,
+"name": "FORT Robotics"
+},
+{
+"ticker": null,
+"yahoo": "6134.T",
+"name": "Fuji"
+},
+{
+"ticker": null,
+"yahoo": "G1A.DE",
+"name": "GEA"
+},
+{
+"ticker": null,
+"yahoo": "3443.TW",
+"name": "Global Unichip"
+},
+{
+"ticker": "GMED",
+"yahoo": null,
+"name": "Globus Medical"
+},
+{
+"ticker": null,
+"yahoo": "1021.HK",
+"name": "Guangdong Huayan Robotics"
+},
+{
+"ticker": "GXO",
+"yahoo": null,
+"name": "GXO Logistics"
+},
+{
+"ticker": null,
+"yahoo": "002008.SZ",
+"name": "Han's Laser Technology Industry"
+},
+{
+"ticker": null,
+"yahoo": "6324.T",
+"name": "Harmonic Drive Systems"
+},
+{
+"ticker": "HSAI",
+"yahoo": null,
+"name": "Hesai"
+},
+{
+"ticker": null,
+"yahoo": "HEXA-B.ST",
+"name": "Hexagon"
+},
+{
+"ticker": null,
+"yahoo": "6258.T",
+"name": "Hirata"
+},
+{
+"ticker": null,
+"yahoo": "2049.TW",
+"name": "Hiwin Technologies"
+},
+{
+"ticker": null,
+"yahoo": "2317.TW",
+"name": "HON HAI Precision Industry"
+},
+{
+"ticker": null,
+"yahoo": "9660.HK",
+"name": "Horizon Robotics"
+},
+{
+"ticker": "ILMN",
+"yahoo": null,
+"name": "Illumina, Inc."
+},
+{
+"ticker": null,
+"yahoo": "IFX.DE",
+"name": "Infineon Technologies"
+},
+{
+"ticker": "ISRG",
+"yahoo": null,
+"name": "Intuitive Surgical"
+},
+{
+"ticker": "IPGP",
+"yahoo": null,
+"name": "IPG Photonics"
+},
+{
+"ticker": "JBL",
+"yahoo": null,
+"name": "Jabil"
+},
+{
+"ticker": "JBTM",
+"yahoo": null,
+"name": "JBT Marel"
+},
+{
+"ticker": null,
+"yahoo": "JEN.DE",
+"name": "Jenoptik"
+},
+{
+"ticker": null,
+"yahoo": "601100.SS",
+"name": "Jiangsu Hengli Hydraulic"
+},
+{
+"ticker": "JOBY",
+"yahoo": null,
+"name": "Joby Aviation"
+},
+{
+"ticker": null,
+"yahoo": "KALMAR.HE",
+"name": "Kalmar"
+},
+{
+"ticker": null,
+"yahoo": "KARN.SW",
+"name": "Kardex"
+},
+{
+"ticker": null,
+"yahoo": "603662.SS",
+"name": "Keli Sensing Technology NI"
+},
+{
+"ticker": null,
+"yahoo": "6861.T",
+"name": "Keyence"
+},
+{
+"ticker": null,
+"yahoo": "688160.SS",
+"name": "Kinco Automation Shanghai"
+},
+{
+"ticker": null,
+"yahoo": "KGX.DE",
+"name": "Kion"
+},
+{
+"ticker": "KDK",
+"yahoo": null,
+"name": "Kodiak AI"
+},
+{
+"ticker": null,
+"yahoo": "098460.KQ",
+"name": "KOH Young Technology"
+},
+{
+"ticker": "TSXV:PNG",
+"yahoo": null,
+"name": "Kraken Robotics"
+},
+{
+"ticker": null,
+"yahoo": "KRN.DE",
+"name": "Krones"
+},
+{
+"ticker": null,
+"yahoo": "688017.SS",
+"name": "Leader Harmonious Drive SY"
+},
+{
+"ticker": null,
+"yahoo": "LYC.AX",
+"name": "Lynas Rare Earths"
+},
+{
+"ticker": null,
+"yahoo": "MELE.BR",
+"name": "Melexis"
+},
+{
+"ticker": "MCHP",
+"yahoo": null,
+"name": "Microchip Technology"
+},
+{
+"ticker": null,
+"yahoo": null,
+"name": "Mimic Robotics"
+},
+{
+"ticker": null,
+"yahoo": "2431.HK",
+"name": "Minieye Technology"
+},
+{
+"ticker": null,
+"yahoo": "2464.TW",
+"name": "Mirle Automation"
+},
+{
+"ticker": null,
+"yahoo": "6503.T",
+"name": "Mitsubishi Electric"
+},
+{
+"ticker": "MPWR",
+"yahoo": null,
+"name": "Monolithic Power Systems"
+},
+{
+"ticker": "MOG-A",
+"yahoo": null,
+"name": "Moog Inc."
+},
+{
+"ticker": "MP",
+"yahoo": null,
+"name": "MP Materials"
+},
+{
+"ticker": null,
+"yahoo": "6268.T",
+"name": "Nabtesco"
+},
+{
+"ticker": null,
+"yahoo": "348340.KS",
+"name": "Neuromeka"
+},
+{
+"ticker": null,
+"yahoo": "6594.T",
+"name": "Nidec"
+},
+{
+"ticker": null,
+"yahoo": "601689.SS",
+"name": "Ningbo Tuopu"
+},
+{
+"ticker": null,
+"yahoo": "002896.SZ",
+"name": "Ningbo Zhongda Leader Inte"
+},
+{
+"ticker": "NDSN",
+"yahoo": null,
+"name": "Nordson Corporation"
+},
+{
+"ticker": "NOVT",
+"yahoo": null,
+"name": "Novanta"
+},
+{
+"ticker": "NXPI",
+"yahoo": null,
+"name": "NXP Semiconductors"
+},
+{
+"ticker": "OCTV",
+"yahoo": null,
+"name": "Octave Intelligence"
+},
+{
+"ticker": "OMCL",
+"yahoo": null,
+"name": "Omnicell"
+},
+{
+"ticker": null,
+"yahoo": "6645.T",
+"name": "Omron"
+},
+{
+"ticker": "ONDS",
+"yahoo": null,
+"name": "Ondas"
+},
+{
+"ticker": null,
+"yahoo": "688686.SS",
+"name": "OPT Machine Vision Tech"
+},
+{
+"ticker": null,
+"yahoo": "6914.T",
+"name": "Optex"
+},
+{
+"ticker": "OUST",
+"yahoo": null,
+"name": "Ouster"
+},
+{
+"ticker": "PONY",
+"yahoo": null,
+"name": "Pony AI"
+},
+{
+"ticker": "PRCT",
+"yahoo": null,
+"name": "Procept Biorobotics"
+},
+{
+"ticker": "PTC",
+"yahoo": null,
+"name": "PTC Inc."
+},
+{
+"ticker": "QCOM",
+"yahoo": null,
+"name": "Qualcomm"
+},
+{
+"ticker": null,
+"yahoo": "277810.KS",
+"name": "Rainbow Robotics"
+},
+{
+"ticker": null,
+"yahoo": "RPI.L",
+"name": "Raspberry PI"
+},
+{
+"ticker": "RBC",
+"yahoo": null,
+"name": "RBC Bearings"
+},
+{
+"ticker": null,
+"yahoo": null,
+"name": "Reflection Robotics"
+},
+{
+"ticker": "RRX",
+"yahoo": null,
+"name": "Regal Rexnord"
+},
+{
+"ticker": null,
+"yahoo": "6723.T",
+"name": "Renesas Electronics"
+},
+{
+"ticker": null,
+"yahoo": "RSW.L",
+"name": "Renishaw"
+},
+{
+"ticker": "RR",
+"yahoo": null,
+"name": "Richtech Robotics"
+},
+{
+"ticker": null,
+"yahoo": "2498.HK",
+"name": "Robosense Technology"
+},
+{
+"ticker": null,
+"yahoo": "090360.KQ",
+"name": "Robostar"
+},
+{
+"ticker": null,
+"yahoo": "300757.SZ",
+"name": "Robotechnik Intelligent TE"
+},
+{
+"ticker": null,
+"yahoo": "108490.KS",
+"name": "Robotis"
+},
+{
+"ticker": "ROK",
+"yahoo": null,
+"name": "Rockwell Automation"
+},
+{
+"ticker": "IOT",
+"yahoo": null,
+"name": "Samsara"
+},
+{
+"ticker": null,
+"yahoo": "SHA0.DE",
+"name": "Schaeffler"
+},
+{
+"ticker": null,
+"yahoo": "SU.PA",
+"name": "Schneider Electric"
+},
+{
+"ticker": "ST",
+"yahoo": null,
+"name": "Sensata Technologies"
+},
+{
+"ticker": "SERV",
+"yahoo": null,
+"name": "Serve Robotics"
+},
+{
+"ticker": null,
+"yahoo": "2252.HK",
+"name": "Shanghai Microport Medbot"
+},
+{
+"ticker": null,
+"yahoo": "2432.HK",
+"name": "Shenzhen Dobot"
+},
+{
+"ticker": null,
+"yahoo": "2675.HK",
+"name": "Shenzhen Edge Medical"
+},
+{
+"ticker": null,
+"yahoo": "300124.SZ",
+"name": "Shenzhen Inovance Technolo"
+},
+{
+"ticker": null,
+"yahoo": "300100.SZ",
+"name": "Shuanglin"
+},
+{
+"ticker": null,
+"yahoo": "300024.SZ",
+"name": "Siasun Robot & Automation"
+},
+{
+"ticker": null,
+"yahoo": "SIE.DE",
+"name": "Siemens"
+},
+{
+"ticker": null,
+"yahoo": null,
+"name": "Slip Robotics"
+},
+{
+"ticker": null,
+"yahoo": "6273.T",
+"name": "SMC"
+},
+{
+"ticker": null,
+"yahoo": "9984.T",
+"name": "Softbank"
+},
+{
+"ticker": null,
+"yahoo": "058610.KQ",
+"name": "SPG"
+},
+{
+"ticker": null,
+"yahoo": "STMMI.MI",
+"name": "Stmicroelectronics"
+},
+{
+"ticker": "SSYS",
+"yahoo": null,
+"name": "Stratasys"
+},
+{
+"ticker": "SYM",
+"yahoo": null,
+"name": "Symbotic"
+},
+{
+"ticker": "TMUS",
+"yahoo": null,
+"name": "T-Mobile US"
+},
+{
+"ticker": "TEL",
+"yahoo": null,
+"name": "TE Connectivity"
+},
+{
+"ticker": null,
+"yahoo": "TECN.SW",
+"name": "Tecan"
+},
+{
+"ticker": null,
+"yahoo": "4585.TW",
+"name": "Techman Robot"
+},
+{
+"ticker": "TDY",
+"yahoo": null,
+"name": "Teledyne Technologies"
+},
+{
+"ticker": "TER",
+"yahoo": null,
+"name": "Teradyne"
+},
+{
+"ticker": null,
+"yahoo": "278A.T",
+"name": "Terra Drone"
+},
+{
+"ticker": "TXN",
+"yahoo": null,
+"name": "Texas Instruments"
+},
+{
+"ticker": null,
+"yahoo": "6481.T",
+"name": "THK"
+},
+{
+"ticker": null,
+"yahoo": "688277.SS",
+"name": "Tinavi Medical Technologie"
+},
+{
+"ticker": null,
+"yahoo": "9880.HK",
+"name": "Ubtech Robotics"
+},
+{
+"ticker": null,
+"yahoo": "688836.SS",
+"name": "Unitree Robotics"
+},
+{
+"ticker": "UMAC",
+"yahoo": null,
+"name": "Unusual Machines"
+},
+{
+"ticker": "WRD",
+"yahoo": null,
+"name": "Weride"
+},
+{
+"ticker": null,
+"yahoo": "1810.HK",
+"name": "Xiaomi"
+},
+{
+"ticker": "XPEV",
+"yahoo": null,
+"name": "Xpeng"
+},
+{
+"ticker": "XTND",
+"yahoo": null,
+"name": "XTEND AI Robotics"
+},
+{
+"ticker": null,
+"yahoo": "6506.T",
+"name": "Yaskawa Electric"
+},
+{
+"ticker": null,
+"yahoo": "603666.SS",
+"name": "Yijiahe Technology"
+},
+{
+"ticker": null,
+"yahoo": "6841.T",
+"name": "Yokogawa Electric"
+},
+{
+"ticker": null,
+"yahoo": "388720.KS",
+"name": "Yuil Robotics"
+},
+{
+"ticker": "ZBRA",
+"yahoo": null,
+"name": "Zebra Technologies"
+},
+{
+"ticker": null,
+"yahoo": "2729.HK",
+"name": "Zhejiang Galaxis Technolo"
+},
+{
+"ticker": null,
+"yahoo": "002050.SZ",
+"name": "Zhejiang Sanhua Intelligen"
+},
+{
+"ticker": null,
+"yahoo": "002472.SZ",
+"name": "Zhejiang Shuanghuan Drivel"
+}
+]
+},
+"biotech": {
+"list": [
+{
+"headline": "Where does Duchenne drug research go from here?",
+"source": "BioPharma Dive",
+"published": "2026-12-23T15:01Z",
+"link": "https://www.biopharmadive.com/news/where-does-duchenne-drug-research-go-from-here/886698/",
+"also": []
+},
+{
+"headline": "IONS: Ionis Pharmaceuticals Inc. filed SEC Form 8-K: Entry into a...",
+"source": "Quantisnow",
+"published": "2026-12-23T22:31Z",
+"link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTEY4WnczcVFoeERnOHBBWEVLdmh0OTFELVRidXZoaVF1d3RtM3RaRnd4eGtHS2tNSnlqemwzWVZSZ3dmNUhHaWR5Ql9zZkU0UE9QT0Y4b3ZhVzlLMmFSVGYwREpXay1HTVVtYXlyUHhlYWxmXy1YNDZSX0s2VFdnY2RNbWFiX3hoem8teVNhaXhtMDFnNkNDVWR5c2ZGd1JvZnc?oc=5",
+"also": []
+},
+{
+"headline": "STAT+: AstraZeneca licenses RNA therapy for respiratory diseases",
+"source": "STAT",
+"published": "2026-12-23T14:43Z",
+"link": "https://www.statnews.com/2026/12/23/biotech-news-astrazeneca-licenses-rna-therapy-for-respiratory-diseases/?utm_campaign=rss",
+"also": []
+},
+{
+"headline": "Agenus adds former Replimune exec as BOT+BAL advances in Phase III",
+"source": "The Pharma Letter",
+"published": "2026-12-23T11:11Z",
+"link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOU0psWDNSeTdUbjVFZmFmT2UtTWx0dTQ3SVU3V0JCS3J5QlNLZEN5QWY3THhlODFPMEQtMkZjM2hYaDdEMXl6dEhNTzZIcVVMZ3J6OHJyeUpuYXVYYVpmOWZKZm9IOXpzZ0RhcHVwUlhzTXBlRkZoYTlWQnktakYyMzNQRjhKODVRQUtkRFRIMVRJUG1oanE3clRfMlJLTG4tcU1SbFpYNEYwTm9zZjY0LQ?oc=5",
+"also": []
+},
+{
+"headline": "Viking shares fell 28% in one session after Abb...",
+"source": "Pluang",
+"published": "2026-12-23T10:36Z",
+"link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWmRmRGpXcExfTnlTNlVNXzVWQ3N4bzAtdHBFaFd5clI2V2U5aFdVNkJENlh4UlIwTTVHNlpUX1NBRVZIMk5raHA4cktxbjJ2emxnT3JnQ0x3Y1I0RF85TjJkeGsxMEFPRkoyY1J1NjRTTkhTd2JPdHcyY1l4VkVwR3cxN3R0VVc4di0wYm8xVQ?oc=5",
+"also": []
+},
+{
+"headline": "Viking Therapeutics Just Crashed. Is It a Stock to Avoid or a Buy Before the New Year?",
+"source": "Nasdaq",
+"published": "2026-12-23T10:35Z",
+"link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNOE5UT1I4dzlDQjVjRzJ6WnZKQW9yNWhhakRpUFJpdjZfWG1URDNTZjR5X0JMQmxDVGNUamwyN3p3eVp4RjFfQTQyOHR1UEVONXpGckdJT1VWbmFGTVBVYzBIMkxYaHZfMmpqMGpQdFBUUnpzRjFvUVFaekRKandEUkZ2dFd1bzVPWHpkOG5VbW9oTWpmT1J3YTlhNA?oc=5",
+"also": []
+},
+{
+"headline": "Nxera Pharma’s Partner Neurocrine Biosciences Doses First Patient in Phase 2 Trial of NBI-1117567 for Cognitive Impairment in Alzheimer’s Disease",
+"source": "The Manila Times",
+"published": "2026-12-23T09:01Z",
+"link": "https://news.google.com/rss/articles/CBMivgJBVV95cUxQOW4xWV9fWHc4TEVCbElDdEJneTJaMDJINFJOSzM3QXdoc2J4bDM3bU5tcmhkRzR4MzhrbV9KZTI5dEl5WVNjWjhLWWktRkdETVh1bzZwZ29KOEtaQWRtS3VjTlRIYzhPWE5QU2QwbGFMcWFDLVFIVDRVdU5ESHBMZWRzdFRoendVMXB0dTktb3Fwby11dVExWWtQRU91RTg1OFRCMWVuQVR1b2dPYUhPRlNTQ2FmSHl0VGg2ZDhzRjhKQUxVOWNKWnFHd3JERWJiNVZnYUZMZEEwM0E0Wm0zazZpR1lyT0dKWFVKZjlBc2VZeGNXZGFiSEF0UThFT1BScWNKWHdBdmc2N1hEcm9FbzM2VWF4UGdiZGMtT2g5MFVFNGh6NkFlRkprcEFWZVZkOWx5ZjBPUWZKR01mOUHSAcMCQVVfeXFMUEl5aWNlT3hiNUV3OXdNM21iU2FTUGxzM2RsNEFNTTdyUDUwVC1Uakp4ZWdFTVJMU1A2MzBQaGl4RjZZQXNwUHFKYzI1dmRDaWRBQVcyZGxhZk43aHZmNWxFaEZVdDBwb2RoZU9sSUhNeG1oOXNXNEFRUEIyMTlnckRkSVJDTjlQWk1SY01CWlRtbUJ4OXg1R1lpaGFPWWp4UTVsTmFaVFZ2ZEI5b2Fad0p5TkFHZDlZdkhvazBmNVg1MGJyWTF5MVJGQUZMWmJUZ2VfU0tZbFpFQ1hTUzg5NmR5WjlVUnpseFIyZElDcVFVMGo5UTR0UzZnaUNUcjFnVHJyVVA4ZmFpcVdXaTRMNXBLeVJKdW9zdnExM1Z3dERCTXVkcWI3X01GUDA1VWpOQng4T2h4Ri01Y2c1UzNMLV9Hajg?oc=5",
+"also": [
+{
+"source": "TipRanks",
+"headline": "Nxera Partner Neurocrine Doses First Patient in Phase 2 Alzheimer’s Trial, Triggering US$12.5 Million Milestone"
+}
+]
+},
+{
+"headline": "Argent BioPharma (ASX:RGT): What Changed in Its Strategy During 2026?",
+"source": "Kalkine",
+"published": "2026-12-24T06:12Z",
+"link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZTl6MzVyeHBmYUhiZTVYZUxDaXdLaUYxWHFSekF1d2lZY0h2bkZNQ1QwaXNJLXdib3ViMGZyS1RMLThudDF4NVJPZUh1cVlXYS1PNTBhVk9sWVRaM2d1RWJJaU9fcDhucnpsVDN6TWpkaENVRzg1T21IdVZrbFdOeVpULUlhM0dvcDkwcTFVTlppWGdZVFZGSm81ZXZCcWtlN1l1QnBvZVZfWGZJb3c?oc=5",
+"also": []
+},
+{
+"headline": "Vistagen (VTGN) Falls 28% With 1-For-30 Reverse Stock Split Effective From Dec. 28",
+"source": "Nasdaq",
+"published": "2026-12-24T06:07Z",
+"link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNMWk0ZkpTb0NGXzFYaWNHUmIySFpnaUh0NFZpWGVsMEVwVUhQelhUU0N2M1duSVZYVWcyTlhaODQ3QzZnbjdMdVM4MzE4NWM5M1F5VllnTlNaZUZsMVFQRVRpNHpKZDZBckNJSGZ4MEFDMjltMlg0cV9qZWQ5R0lDbHBDUnJGRmFTUFdiTlpFdmZYLVhabWJSdHFibXQ?oc=5",
+"also": [
+{
+"source": "BioSpace",
+"headline": "Vistagen Announces Reverse Stock Split"
+}
+]
+},
+{
+"headline": "20/20 Biolabs (AIDX) Sets 1-for-20 Reverse Split To Meet Nasdaq Minimum Bid Price Rule; Stock Down",
+"source": "Nasdaq",
+"published": "2026-12-24T06:02Z",
+"link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQbFJzVmdjM3JGSFFGM1FQSk43MUk3Ty1hek1uV3VMRFE3Q0FSNGhzeUg1cFI0S1dWM0ZSUFo3cFVWTjhTLVo4cUhhRTAzQ1VXX1lmNW5LbTJyd2hFVy01TjgyWkdqUWNjV3BRYUltUExYU0xyb25pdUVoT3ZUOGZxX2VOZ0hWNXZpeWtwT3p5UlhvSWVtVXoxZWNpblpiWWRxQ0Y4b0ZJUk1ENWNRRTRZUXNRb3pwbzVQMlBnQg?oc=5",
+"also": []
+}
+],
+"members": [
+{
+"ticker": "ABBV",
+"yahoo": null,
+"name": "AbbVie"
+},
+{
+"ticker": "ABSI",
+"yahoo": null,
+"name": "Absci"
+},
+{
+"ticker": "ABUS",
+"yahoo": null,
+"name": "Arbutus Biopharma"
+},
+{
+"ticker": "ACAD",
+"yahoo": null,
+"name": "Acadia Pharmaceuticals"
+},
+{
+"ticker": "ADMA",
+"yahoo": null,
+"name": "Adma Biologics"
+},
+{
+"ticker": "ADPT",
+"yahoo": null,
+"name": "Adaptive Biotechnologies"
+},
+{
+"ticker": "AGIO",
+"yahoo": null,
+"name": "Agios Pharmaceuticals"
+},
+{
+"ticker": "AKTS",
+"yahoo": null,
+"name": "Aktis Oncology"
+},
+{
+"ticker": "ALKS",
+"yahoo": null,
+"name": "Alkermes"
+},
+{
+"ticker": "ALMR",
+"yahoo": null,
+"name": "Alamar Biosciences"
+},
+{
+"ticker": "ALNY",
+"yahoo": null,
+"name": "Alnylam Pharmaceuticals"
+},
+{
+"ticker": "AMGN",
+"yahoo": null,
+"name": "Amgen"
+},
+{
+"ticker": "ANAB",
+"yahoo": null,
+"name": "Anaptysbio"
+},
+{
+"ticker": "ANNX",
+"yahoo": null,
+"name": "Annexon"
+},
+{
+"ticker": "ANT",
+"yahoo": null,
+"name": "Anthropic"
+},
+{
+"ticker": "ARDX",
+"yahoo": null,
+"name": "Ardelyx"
+},
+{
+"ticker": "ARQT",
+"yahoo": null,
+"name": "Arcutis Biotherapeutics"
+},
+{
+"ticker": "ARWR",
+"yahoo": null,
+"name": "Arrowhead Pharmaceuticals"
+},
+{
+"ticker": "ASMB",
+"yahoo": null,
+"name": "Assembly Biosciences"
+},
+{
+"ticker": "AURA",
+"yahoo": null,
+"name": "Aura Biosciences"
+},
+{
+"ticker": "AVBP",
+"yahoo": null,
+"name": "Arrivent Biopharma"
+},
+{
+"ticker": "AVTX",
+"yahoo": null,
+"name": "Avalo Therapeutics"
+},
+{
+"ticker": "BBIO",
+"yahoo": null,
+"name": "Bridgebio Pharma"
+},
+{
+"ticker": "BCAX",
+"yahoo": null,
+"name": "Bicara Therapeutics"
+},
+{
+"ticker": "BCRX",
+"yahoo": null,
+"name": "Biocryst Pharmaceuticals"
+},
+{
+"ticker": "BEAM",
+"yahoo": null,
+"name": "Beam Therapeutics"
+},
+{
+"ticker": "BFLY",
+"yahoo": null,
+"name": "Butterfly Network"
+},
+{
+"ticker": "BHVN",
+"yahoo": null,
+"name": "Biohaven"
+},
+{
+"ticker": "BIIB",
+"yahoo": null,
+"name": "Biogen"
+},
+{
+"ticker": "BMRN",
+"yahoo": null,
+"name": "BioMarin Pharmaceutical"
+},
+{
+"ticker": "CAI",
+"yahoo": null,
+"name": "Caris Life Sciences"
+},
+{
+"ticker": "CBIO",
+"yahoo": null,
+"name": "Crescent Biopharma"
+},
+{
+"ticker": "CDNA",
+"yahoo": null,
+"name": "Caredx"
+},
+{
+"ticker": "CELC",
+"yahoo": null,
+"name": "Celcuity"
+},
+{
+"ticker": "CERS",
+"yahoo": null,
+"name": "Cerus"
+},
+{
+"ticker": "CGEM",
+"yahoo": null,
+"name": "Cullinan Therapeutics"
+},
+{
+"ticker": "CGON",
+"yahoo": null,
+"name": "CG Oncology"
+},
+{
+"ticker": "CLDX",
+"yahoo": null,
+"name": "Celldex Therapeutics"
+},
+{
+"ticker": "CLYM",
+"yahoo": null,
+"name": "Climb BIO"
+},
+{
+"ticker": "CMPS",
+"yahoo": null,
+"name": "Compass Pathways"
+},
+{
+"ticker": "COAG",
+"yahoo": null,
+"name": "Hemab Therapeutics"
+},
+{
+"ticker": "COGT",
+"yahoo": null,
+"name": "Cogent Biosciences"
+},
+{
+"ticker": "CRSP",
+"yahoo": null,
+"name": "Crispr Therapeutics"
+},
+{
+"ticker": "CRVS",
+"yahoo": null,
+"name": "Corvus Pharmaceuticals"
+},
+{
+"ticker": "CTMX",
+"yahoo": null,
+"name": "Cytomx Therapeutics"
+},
+{
+"ticker": "CYTK",
+"yahoo": null,
+"name": "Cytokinetics"
+},
+{
+"ticker": "DMRA",
+"yahoo": null,
+"name": "Damora Therapeutics"
+},
+{
+"ticker": "DNLI",
+"yahoo": null,
+"name": "Denali Therapeutics"
+},
+{
+"ticker": "DNTH",
+"yahoo": null,
+"name": "Dianthus Therapeutics"
+},
+{
+"ticker": "DSGN",
+"yahoo": null,
+"name": "Design Therapeutics"
+},
+{
+"ticker": "DYN",
+"yahoo": null,
+"name": "Dyne Therapeutics"
+},
+{
+"ticker": "ERAS",
+"yahoo": null,
+"name": "Erasca"
+},
+{
+"ticker": "EXEL",
+"yahoo": null,
+"name": "Exelixis"
+},
+{
+"ticker": "FDMT",
+"yahoo": null,
+"name": "4D Molecular Therapeutics IN"
+},
+{
+"ticker": "FRNM",
+"yahoo": null,
+"name": "Freenome"
+},
+{
+"ticker": "GENB",
+"yahoo": null,
+"name": "Generate Biomedicines"
+},
+{
+"ticker": "GERN",
+"yahoo": null,
+"name": "Geron"
+},
+{
+"ticker": "GH",
+"yahoo": null,
+"name": "Guardant Health"
+},
+{
+"ticker": "GILD",
+"yahoo": null,
+"name": "Gilead Sciences"
+},
+{
+"ticker": "GLUE",
+"yahoo": null,
+"name": "Monte Rosa Therapeutics"
+},
+{
+"ticker": "GRAL",
+"yahoo": null,
+"name": "Grail"
+},
+{
+"ticker": "HALO",
+"yahoo": null,
+"name": "Halozyme"
+},
+{
+"ticker": "IAM",
+"yahoo": null,
+"name": "Iambic Therapeutics"
+},
+{
+"ticker": "IBRX",
+"yahoo": null,
+"name": "Immunitybio"
+},
+{
+"ticker": "IDYA",
+"yahoo": null,
+"name": "Ideaya Biosciences"
+},
+{
+"ticker": "ILMN",
+"yahoo": null,
+"name": "Illumina, Inc."
+},
+{
+"ticker": "IMMX",
+"yahoo": null,
+"name": "Immix Biopharma"
+},
+{
+"ticker": "IMNM",
+"yahoo": null,
+"name": "Immunome"
+},
+{
+"ticker": "IMVT",
+"yahoo": null,
+"name": "Immunovant"
+},
+{
+"ticker": "INBX",
+"yahoo": null,
+"name": "Inhibrx Biosciences"
+},
+{
+"ticker": "INCY",
+"yahoo": null,
+"name": "Incyte"
+},
+{
+"ticker": "INSM",
+"yahoo": null,
+"name": "Insmed"
+},
+{
+"ticker": "IONS",
+"yahoo": null,
+"name": "Ionis Pharmaceuticals"
+},
+{
+"ticker": "IOVA",
+"yahoo": null,
+"name": "Iovance Biotherapeutics"
+},
+{
+"ticker": "IRD",
+"yahoo": null,
+"name": "Opus Genetics"
+},
+{
+"ticker": "IRON",
+"yahoo": null,
+"name": "Disc Medicine"
+},
+{
+"ticker": "IRWD",
+"yahoo": null,
+"name": "Ironwood Pharmaceuticals"
+},
+{
+"ticker": "JANX",
+"yahoo": null,
+"name": "Janux Therapeutics"
+},
+{
+"ticker": "JBIO",
+"yahoo": null,
+"name": "Jade Biosciences"
+},
+{
+"ticker": "KLRA",
+"yahoo": null,
+"name": "Kailera Therapeutics"
+},
+{
+"ticker": "KOD",
+"yahoo": null,
+"name": "Kodiak Sciences"
+},
+{
+"ticker": "KRSA",
+"yahoo": null,
+"name": "Korsana Biosciences"
+},
+{
+"ticker": "KRYS",
+"yahoo": null,
+"name": "Krystal Biotech"
+},
+{
+"ticker": "KURA",
+"yahoo": null,
+"name": "Kura Oncology"
+},
+{
+"ticker": "KYMR",
+"yahoo": null,
+"name": "Kymera Therapeutics"
+},
+{
+"ticker": "LLY",
+"yahoo": null,
+"name": "Lilly (Eli)"
+},
+{
+"ticker": "MASS",
+"yahoo": null,
+"name": "908 Devices"
+},
+{
+"ticker": "MDGL",
+"yahoo": null,
+"name": "Madrigal Pharmaceuticals"
+},
+{
+"ticker": "MDXG",
+"yahoo": null,
+"name": "Mimedx"
+},
+{
+"ticker": "MIRM",
+"yahoo": null,
+"name": "Mirum Pharmaceuticals"
+},
+{
+"ticker": "MLYS",
+"yahoo": null,
+"name": "Mineralys Therapeutics"
+},
+{
+"ticker": "MNKD",
+"yahoo": null,
+"name": "Mannkind"
+},
+{
+"ticker": "MNPR",
+"yahoo": null,
+"name": "Monopar Therapeutics"
+},
+{
+"ticker": "MRNA",
+"yahoo": null,
+"name": "Moderna"
+},
+{
+"ticker": "MYGN",
+"yahoo": null,
+"name": "Myriad Genetics"
+},
+{
+"ticker": "NBIX",
+"yahoo": null,
+"name": "Neurocrine Biosciences"
+},
+{
+"ticker": "NGNE",
+"yahoo": null,
+"name": "Neurogene"
+},
+{
+"ticker": "NKTR",
+"yahoo": null,
+"name": "Nektar Therapeutics"
+},
+{
+"ticker": "NRIX",
+"yahoo": null,
+"name": "Nurix Therapeutics"
+},
+{
+"ticker": "NTLA",
+"yahoo": null,
+"name": "Intellia Therapeutics"
+},
+{
+"ticker": "NTRA",
+"yahoo": null,
+"name": "Natera"
+},
+{
+"ticker": "NVAX",
+"yahoo": null,
+"name": "Novavax"
+},
+{
+"ticker": "OBX",
+"yahoo": null,
+"name": "Obsidian Therapeutics"
+},
+{
+"ticker": "OLMA",
+"yahoo": null,
+"name": "Olema Oncology"
+},
+{
+"ticker": "ORIC",
+"yahoo": null,
+"name": "Oric Pharmaceuticals"
+},
+{
+"ticker": "ORKA",
+"yahoo": null,
+"name": "Oruka Therapeutics"
+},
+{
+"ticker": "OVID",
+"yahoo": null,
+"name": "Ovid Therapeutics"
+},
+{
+"ticker": "PACB",
+"yahoo": null,
+"name": "Pacific Biosciences OF Calif"
+},
+{
+"ticker": "PBLS",
+"yahoo": null,
+"name": "Parabilis Medicines"
+},
+{
+"ticker": "PCVX",
+"yahoo": null,
+"name": "Vaxcyte"
+},
+{
+"ticker": "PGEN",
+"yahoo": null,
+"name": "Precigen"
+},
+{
+"ticker": "PRAX",
+"yahoo": null,
+"name": "Praxis Precision Medicines I"
+},
+{
+"ticker": "PRME",
+"yahoo": null,
+"name": "Prime Medicine"
+},
+{
+"ticker": "PRTA",
+"yahoo": null,
+"name": "Prothena"
+},
+{
+"ticker": "PTCT",
+"yahoo": null,
+"name": "PTC Therapeutics"
+},
+{
+"ticker": "PTGX",
+"yahoo": null,
+"name": "Protagonist Therapeutics"
+},
+{
+"ticker": "PVLA",
+"yahoo": null,
+"name": "Palvella Therapeutics"
+},
+{
+"ticker": "QSI",
+"yahoo": null,
+"name": "Quantum-si"
+},
+{
+"ticker": "QUIT",
+"yahoo": null,
+"name": "Achieve Life Sciences"
+},
+{
+"ticker": "QURE",
+"yahoo": null,
+"name": "Uniqure"
+},
+{
+"ticker": "RARE",
+"yahoo": null,
+"name": "Ultragenyx Pharmaceutical IN"
+},
+{
+"ticker": "RCEL",
+"yahoo": null,
+"name": "Avita Medical"
+},
+{
+"ticker": "RCUS",
+"yahoo": null,
+"name": "Arcus Biosciences"
+},
+{
+"ticker": "REGN",
+"yahoo": null,
+"name": "Regeneron Pharmaceuticals"
+},
+{
+"ticker": "REPL",
+"yahoo": null,
+"name": "Replimune"
+},
+{
+"ticker": "RGNX",
+"yahoo": null,
+"name": "Regenxbio"
+},
+{
+"ticker": "RIGL",
+"yahoo": null,
+"name": "Rigel Pharmaceuticals"
+},
+{
+"ticker": "RLAY",
+"yahoo": null,
+"name": "Relay Therapeutics"
+},
+{
+"ticker": "ROIV",
+"yahoo": null,
+"name": "Roivant Sciences"
+},
+{
+"ticker": "RVMD",
+"yahoo": null,
+"name": "Revolution Medicines"
+},
+{
+"ticker": "RXRX",
+"yahoo": null,
+"name": "Recursion Pharmaceuticals"
+},
+{
+"ticker": "RYTM",
+"yahoo": null,
+"name": "Rhythm Pharmaceuticals"
+},
+{
+"ticker": "SANA",
+"yahoo": null,
+"name": "Sana Biotechnology"
+},
+{
+"ticker": "SCTX",
+"yahoo": null,
+"name": "Scribe Therapeutics"
+},
+{
+"ticker": "SDGR",
+"yahoo": null,
+"name": "Schrodinger"
+},
+{
+"ticker": "SGMT",
+"yahoo": null,
+"name": "Sagimet Biosciences"
+},
+{
+"ticker": "SLDB",
+"yahoo": null,
+"name": "Solid Biosciences"
+},
+{
+"ticker": "SLS",
+"yahoo": null,
+"name": "Sellas Life Sciences Group I"
+},
+{
+"ticker": "SMMT",
+"yahoo": null,
+"name": "Summit Therapeutics"
+},
+{
+"ticker": "SNDX",
+"yahoo": null,
+"name": "Syndax Pharmaceuticals"
+},
+{
+"ticker": "SRPT",
+"yahoo": null,
+"name": "Sarepta Therapeutics"
+},
+{
+"ticker": "SRRK",
+"yahoo": null,
+"name": "Scholar Rock"
+},
+{
+"ticker": "SRZN",
+"yahoo": null,
+"name": "Surrozen"
+},
+{
+"ticker": "STOK",
+"yahoo": null,
+"name": "Stoke Therapeutics"
+},
+{
+"ticker": "STTK",
+"yahoo": null,
+"name": "Shattuck Labs"
+},
+{
+"ticker": "SVRA",
+"yahoo": null,
+"name": "Savara"
+},
+{
+"ticker": "SYRE",
+"yahoo": null,
+"name": "Spyre Therapeutics"
+},
+{
+"ticker": "TEM",
+"yahoo": null,
+"name": "Tempus AI"
+},
+{
+"ticker": "TGTX",
+"yahoo": null,
+"name": "TG Therapeutics"
+},
+{
+"ticker": "TNGX",
+"yahoo": null,
+"name": "Tango Therapeutics"
+},
+{
+"ticker": "TRAX",
+"yahoo": null,
+"name": "First Tracks Biotherapeu W/I"
+},
+{
+"ticker": "TSHA",
+"yahoo": null,
+"name": "Taysha Gene Therapies"
+},
+{
+"ticker": "TVTX",
+"yahoo": null,
+"name": "Travere Therapeutics"
+},
+{
+"ticker": "TWST",
+"yahoo": null,
+"name": "Twist Bioscience"
+},
+{
+"ticker": "TXG",
+"yahoo": null,
+"name": "10X Genomics"
+},
+{
+"ticker": "TYRA",
+"yahoo": null,
+"name": "Tyra Biosciences"
+},
+{
+"ticker": "UTHR",
+"yahoo": null,
+"name": "United Therapeutics"
+},
+{
+"ticker": "VCEL",
+"yahoo": null,
+"name": "Vericel"
+},
+{
+"ticker": "VCYT",
+"yahoo": null,
+"name": "Veracyte"
+},
+{
+"ticker": "VERA",
+"yahoo": null,
+"name": "Vera Therapeutics"
+},
+{
+"ticker": "VIR",
+"yahoo": null,
+"name": "VIR Biotechnology"
+},
+{
+"ticker": "VKTX",
+"yahoo": null,
+"name": "Viking Therapeutics"
+},
+{
+"ticker": "VOR",
+"yahoo": null,
+"name": "VOR Biopharma"
+},
+{
+"ticker": "VRDN",
+"yahoo": null,
+"name": "Viridian Therapeutics"
+},
+{
+"ticker": "VRTX",
+"yahoo": null,
+"name": "Vertex Pharmaceuticals"
+},
+{
+"ticker": "VSTM",
+"yahoo": null,
+"name": "Verastem"
+},
+{
+"ticker": "WGS",
+"yahoo": null,
+"name": "Genedx"
+},
+{
+"ticker": "XNCR",
+"yahoo": null,
+"name": "Xencor"
+},
+{
+"ticker": "ZBIO",
+"yahoo": null,
+"name": "Zenas Biopharma"
+}
+]
+}
+}
+}
+}

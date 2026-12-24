@@ -1265,10 +1265,17 @@ def run(recompute: dict | None = None) -> dict:
         return out
     group_moves_missed = steps.step("group_moves_missed", _group_moves_missed, fallback=[], enabled=bool(missed_sessions), label="Груповото движение на пропуснатата сесия",
                                     consequence="пропуснатата сесия не е проверена за групово движение")
+    # 23.12.2026 (пакет 28.12, В); от 24.12 (fixes-2812, т. 4) — и за новините на роботиката
+    def _day_moves(ts):                                                  # движението до името — последната сесия с датата (универсът, иначе отделно теглене)
+        from src import group_moves
+        out = {t: {"pct": v["pct"], "date": v["date"]} for t, v in screener.LAST_DAY_CHG.items() if t in set(ts)}
+        out.update({t: {"pct": v["pct"], "date": v["date"]} for t, v in group_moves.extra_closes([t for t in ts if t not in out]).items()})
+        return {t: v for t, v in out.items() if not day_fill.unchecked(v.get("date"))}   # 28.12-б (т. 5): денят след дупка — без число (gap-2312)
+
     # 19.12.2026 (пакет 19.12, Д): темата „Роботика“ — кошницата (KOID / BOTZ / ROBO + имената от новините), новините и новите имена; без AI (src/robotics.py)
     def _robotics():
         from src import robotics
-        out = robotics.build(today, news_since, _display_names(), list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT))
+        out = robotics.build(today, news_since, _display_names(), list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT), move_fn=_day_moves)
         out["news"]["translation"] = robotics.finish_list((out.get("news") or {}).get("list") or [],              # 22.12.2026 (В1): видимият списък — с превод
                                                           news_aggregator.priority_matchers(news_priority))
         return out
@@ -1296,12 +1303,6 @@ def run(recompute: dict | None = None) -> dict:
 
     # 23.12.2026 (пакет 28.12, В): темата „Биотехнологии“ — кошницата (ARKG / XBI + имената от новините), събитията по стълбата (фаза 2 / 3, FDA, сделки, емисии),
     # новините с превода; без AI (src/biotech.py). Заглавията от „Значими новини“ и „Роботика“ не се повтарят (В6); имейл — не (В7).
-    def _day_moves(ts):                                                  # движението до името — последната сесия с датата (универсът, иначе отделно теглене)
-        from src import group_moves
-        out = {t: {"pct": v["pct"], "date": v["date"]} for t, v in screener.LAST_DAY_CHG.items() if t in set(ts)}
-        out.update({t: {"pct": v["pct"], "date": v["date"]} for t, v in group_moves.extra_closes([t for t in ts if t not in out]).items()})
-        return {t: v for t, v in out.items() if not day_fill.unchecked(v.get("date"))}   # 28.12-б (т. 5): денят след дупка — без число (gap-2312)
-
     def _biotech():
         from src import biotech, robotics
         rl = (robotics_out or {}).get("news") or {}

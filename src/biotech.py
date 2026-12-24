@@ -469,6 +469,8 @@ _SKIP = (r"^(?:Opinion|Analysis|Commentary|Podcast|Webinar|Watch|Video|Editorial
 _LIST_SKIP = (r"^(?:Opinion|Analysis|Commentary|Podcast|Webinar|Video|Editorial|Readout|Key facts|Which|Is|Are|Should|Could)\b|^\d+\s|\b(?:top|best)\s+\d+\b|\bin focus\b|\bstock forecast\b|\b(?:under|over)valued\b|\bvaluation\b|\binvestment case\b|\bprice target\b|"
               r"\bstocks to (?:buy|watch)\b|\bshare news\b|\blatest updates\b|\bstrategist\b|\bETF\b")
 
+_BIO_WORDS = re.compile(r"(?<![\w-])(?:" + "|".join(re.escape(w).replace(r"\ ", r"[\s-]+") for w in sorted(config.BIOTECH_WORDS, key=len, reverse=True)) + r")s?(?![\w])", re.I)   # fixes-2812 (т. 4)
+
 LABELS = {"approval": "Одобрение", "crl": "Отказ на FDA", "hold": "Спряно изпитване", "stop": "Спряна програма", "phase3": "Фаза 3", "filing": "Заявление до FDA",
           "phase2": "Фаза 2", "launch": "Пускане на пазара", "deal": "Придобиване / лиценз", "offering": "Емисия на акции", "early": "Ранна фаза", "trial": "Изпитване"}
 # 28.12-б (т. 3): решенията на FDA → резултатите → заявленията → сделките → емисиите
@@ -1104,15 +1106,42 @@ def build(today: str, since: dt.datetime, names: dict | None = None, *, now: dt.
     for t in [t for t, d in nn.items() if (day - dt.date.fromisoformat(d["last"])).days > config.BIOTECH_NAME_KEEP_DAYS]:
         nn.pop(t)
     _save(BASKET_NAME, basket)
-    _save(NEWS_NAME, {"days": state, **({"crl_seen": saved["crl_seen"]} if "crl_seen" in saved else {})})
+    _save(NEWS_NAME, {"days": state, **({"crl_seen": saved["crl_seen"]} if "crl_seen" in saved else {}), **({"list_shown": saved["list_shown"]} if "list_shown" in saved else {})})
 
     # видимият списък: до BIOTECH_LIST_MAX новини (без заглавията на събитията), първи — фийдовете и тези с име от кошницата
     ev_k = {re.sub(r"\W+", "", (h or "").lower())[:90] for e in ev["rows"] for h in e.get("all") or [e["headline"]]}     # всички заглавия на събитието
     # т. 10: една история — един ред; дружество от събитие (подлогът, партньорът, името без тикър в САЩ) не се повтаря в новините
     ev_cos = story_ids(ev["rows"])
-    pool = [r for r in items if re.sub(r"\W+", "", (r.get("title") or "").lower())[:90] not in ev_k and not re.search(_LIST_SKIP, r.get("title") or "", re.I)
+    pool = [r for r in items if re.sub(r"\W+", "", (r.get("title") or "").lower())[:90] not in ev_k
+            and (config.ENABLE_NEWS_QUALITY or not re.search(_LIST_SKIP, r.get("title") or "", re.I))       # fixes-2812 (т. 4): мненията — в одита, с причината
             and not (title_ids(r.get("title") or "", matchers, big, basket_t) & ev_cos)]
-    vis = robotics.news_list(pool, [], na.priority_matchers([{"ticker": m["ticker"], "name": m["name"]} for m in keep]), max_n=config.BIOTECH_LIST_MAX)
+    k_match = na.priority_matchers([{"ticker": m["ticker"], "name": m["name"]} for m in keep])
+    quality = None
+    if config.ENABLE_NEWS_QUALITY:
+        # fixes-2812 (т. 4): качество, не бройка — по темата + (≥ 2 издателя | събитие при назована компания | движение ≥ 5% след новината); останалото — в одита с причината
+        from src import news_quality as nq
+        allrows = robotics.news_list(pool, [], k_match, max_n=10 ** 6)
+        list_shown = saved.get("list_shown")
+        if list_shown is None:
+            list_shown = nq.seed_from_briefs("biotech", today)
+        u_match = na.priority_matchers([{"ticker": t, "name": n} for t, n in (names or {}).items() if t not in basket_t])
+        tks = sorted({t for r in allrows for x in [r.get("headline") or ""] + [a.get("headline") or "" for a in r.get("also") or []]
+                      for t in set(na.priority_hits(x, k_match)) | nq.cap_hits(x, u_match)})
+        try:
+            lmv = (move_fn or (lambda ts: {}))(tks) or {} if tks else {}
+        except Exception as e:
+            print(f"[biotech] движението до новините: {type(e).__name__}: {e}")
+            lmv = {}
+        on_topic = lambda t: bool(_BIO_WORDS.search(t or "")) or bool(na.priority_hits(t or "", matchers)) or classify(t) is not None
+        quality = nq.judge(allrows, today=today, on_topic=on_topic, matchers=matchers, moves={**moves, **lmv}, shown=list_shown, max_n=config.BIOTECH_LIST_MAX,
+                           event_fn=lambda t: (classify(t) or {}).get("kind"), extra_skip=_LIST_SKIP, move_matchers=k_match,
+                           move_universe=na.priority_matchers([{"ticker": t, "name": n} for t, n in (names or {}).items() if t not in basket_t]),
+                           size_fn=lambda t: size_cut(t, prof.get(t)) if prof.get(t) else None)
+        vis = quality["list"]
+        saved["list_shown"] = nq.remember(list_shown, vis, today)
+        _save(NEWS_NAME, {"days": state, **({"crl_seen": saved["crl_seen"]} if "crl_seen" in saved else {}), "list_shown": saved["list_shown"]})
+    else:
+        vis = robotics.news_list(pool, [], k_match, max_n=config.BIOTECH_LIST_MAX)
     keep, cut = members(basket, names)
     ok = bool(ok_days) or any(f not in errs for f in config.BIOTECH_FEEDS)
     return {"basket": {"updated": basket.get("updated"), "funds": {f: {k: d.get(k) for k in ("as_of", "fetched", "error", "error_on") if d.get(k)} | {"n": len(d.get("rows") or [])}
@@ -1120,5 +1149,6 @@ def build(today: str, since: dt.datetime, names: dict | None = None, *, now: dt.
             "members": keep, "excluded": cut, "new_names": fresh,
             "events": ev["rows"][:config.BIOTECH_EVENTS_MAX], "events_more": max(0, len(ev["rows"]) - config.BIOTECH_EVENTS_MAX), "skipped": ev["skipped"], "fda": ev["fda"],
             "crl_note": crl_note,
-            "news": {"ok": ok, "n": len(items), "list": vis, "list_pool": len(pool), "errors": errs, "days": ok_days, "partial": partial},
+            "news": {"ok": ok, "n": len(items), "list": vis, "list_pool": len(pool), "errors": errs, "days": ok_days, "partial": partial,
+                     **({"rejected": quality["rejected"][:80], "checked": quality["n"]} if quality else {})},
             "profiles": {t: {k: p.get(k) for k in ("cap_usd", "price", "ai", "industry")} for t, p in prof.items() if t in basket_t}}
