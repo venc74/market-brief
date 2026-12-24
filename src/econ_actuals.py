@@ -596,7 +596,8 @@ def build(day: dt.date, now_hm: str, rows: list[dict] | None, bls: dict | None =
         if not ev or not econ_calendar.key_kind(ev) or not re.fullmatch(r"\d\d:\d\d", hm):
             continue
         base = {"time_ny": hm, "time_berlin": _berlin(day, hm), "event": ev, "consensus": r.get("consensus") or "", "previous": r.get("previous") or "",
-                **({"unit": period_of(ev)} if period_of(ev) else {}), **({"previous_other": r["previous_other"]} if r.get("previous_other") else {})}
+                **({"unit": period_of(ev)} if period_of(ev) else {}), **({"previous_other": r["previous_other"]} if r.get("previous_other") else {}),
+                **({"cons_source": cons_source(r)} if (r.get("consensus") or r.get("previous")) else {})}                 # 24.12.2026 (dates-2912, т. 5)
         if hm > now_hm:
             up.append(base)
             continue
@@ -639,6 +640,46 @@ def build(day: dt.date, now_hm: str, rows: list[dict] | None, bls: dict | None =
             x.pop("missing", None)
         rel.append(x)
     return {"released": rel, "upcoming": up, "bls_error": bls_error, "rows_source": rows_source}
+
+
+def cons_source(r: dict) -> str:
+    """
+    24.12.2026 (dates-2912, т. 5): откъде са консенсусът и предишното на реда — „Nasdaq в 09:05“ (календарът в карето), „ForexFactory“ / „Nasdaq“ (сутрешният календар),
+    „ForexFactory, от 23.12“ (пренесено от предишния бриф). Чиста функция.
+    """
+    if r.get("cons_fresh"):
+        return "Nasdaq" + (f" в {r['cons_at']}" if r.get("cons_at") else " (в карето)")
+    src = r.get("source") if r.get("source") in ("ForexFactory", "Nasdaq") else "Nasdaq"
+    return f"{src}, сутрешният календар" + (f", от {str(r['stale_from'])[8:10]}.{str(r['stale_from'])[5:7]}" if r.get("stale_from") else "")
+
+
+def sources_note(et: dict | None) -> str:
+    """
+    24.12.2026 (dates-2912, т. 5): бележката под карето — истинският източник на всяко число и на консенсуса / предишното, от редовете (до 24.12 — неизменен текст:
+    „консенсус и предишно — календарът на Nasdaq … молбите — фактът от Nasdaq“, а на 24.12 числото беше от FRED, консенсусът — от ForexFactory). Стар запис без
+    източника на консенсуса → „календарът (<calendar_source>)“. Чиста функция.
+    """
+    et = et or {}
+    rows = [x for k in ("released", "earlier") for x in et.get(k) or []]
+    num: dict = {}
+    for x in rows:
+        if x.get("actual") and x.get("source"):
+            num.setdefault(str(x["source"]).split(" ")[0], []).append(x["event"])
+    cons: dict = {}
+    for x in rows + [u for u in et.get("upcoming") or [] if not u.get("fed")]:
+        if x.get("consensus") or x.get("previous"):
+            cons.setdefault(x.get("cons_source") or f"календарът ({et.get('calendar_source') or 'сутрешният бриф'})", []).append(x["event"])
+    fmt = lambda d: (next(iter(d)) if len(d) == 1 else "; ".join(f"{s} — {', '.join(dict.fromkeys(evs))}" for s, evs in d.items()))
+    full = lambda d: "; ".join(f"{s} — {', '.join(dict.fromkeys(evs))}" for s, evs in d.items())
+    no_num = [x["event"] for x in rows if not x.get("actual")]
+    parts = [("числата: " + full(num)) if num else ("числата: още няма излезли" if not rows else "числата: няма")]
+    if no_num:                                                                       # реално 23.12: петте числа от FRED „не се изтегли“ — не „още няма“
+        parts[0] += f" (без число: {', '.join(dict.fromkeys(no_num))} — причината е на реда)"
+    if cons:
+        parts.append("консенсус и предишно: " + fmt(cons))
+    if any(x.get("event") == "Initial Jobless Claims" and x.get("actual") for x in rows):
+        parts.append("изданието на DoL не е достъпно за скрипт")
+    return "Източници — " + "; ".join(parts) + ". Без AI."
 
 
 def missing_kind(x: dict) -> str | None:
@@ -690,7 +731,7 @@ def merge_rows(morning: list[dict] | None, fresh: list[dict] | None) -> list[dic
     55.2, а в 09:05 — 55.0), предишното — сутрешното (както е било преди изданието; ревизията на NFP идва от BLS); без сутрешни → свежите (само основните). Чиста функция.
     """
     from src import econ_calendar
-    fresh = [r for r in fresh or [] if econ_calendar.key_kind(str(r.get("event") or ""))]
+    fresh = [{**r, "cons_fresh": True} for r in fresh or [] if econ_calendar.key_kind(str(r.get("event") or ""))]   # 24.12.2026 (dates-2912, т. 5): за бележката
     if not morning:
         return [dict(r) for r in fresh]
     seen: dict = {}
@@ -705,6 +746,8 @@ def merge_rows(morning: list[dict] | None, fresh: list[dict] | None) -> list[dic
             for f in ("actual", "consensus"):
                 if same[k].get(f):
                     x[f] = same[k][f]
+            if same[k].get("consensus"):
+                x["cons_fresh"] = True
             if not x.get("previous") and same[k].get("previous"):
                 x["previous"] = same[k]["previous"]
         out.append(x)
@@ -809,6 +852,9 @@ def collect(day: dt.date, now_hm: str, morning_rows: list[dict] | None, calendar
             cal_err = f"{type(e).__name__}"
     rows, early, later = split_official(merge_rows(morning_rows, fresh), day, official, early_rows)
     early_all = [r for rs in early.values() for r in rs]
+    for r in rows + early_all:                                                       # 24.12.2026 (dates-2912, т. 5): „консенсус — Nasdaq в 09:05“
+        if r.get("cons_fresh"):
+            r["cons_at"] = now_hm
     due = [r for r in rows if r.get("event") in SPECS and str(r.get("time_ny") or "99") <= now_hm] + [r for r in early_all if r.get("event") in SPECS]
     bls, err, key_state = None, None, None
     if due:

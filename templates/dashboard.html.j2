@@ -615,7 +615,8 @@
   {# 10.12.2026 (пакет 10.12, А4): Fed — решение, пресконференция, протоколи, речи; минало — сиво, думите не се четат #}
   {% if et.fed_past %}<div class="small" style="margin:0 0 4px;color:var(--muted)">{{ econ_fed_past_line(et.fed_past) }}</div>{% endif %}
   {% if et.calendar_error %}<div class="small" style="color:var(--yellow)">Календарът на Nasdaq в {{ preopen.time_ny }} не се изтегли ({{ et.calendar_error }}) — консенсусът и часовете са от сутрешния бриф.</div>{% endif %}
-  <div class="small" style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Числата — BLS (публичният API) за заетостта, CPI и PPI; консенсус и предишно — календарът на Nasdaq ({{ et.calendar_source }}); молбите за помощ — фактът от Nasdaq (изданието на DoL не е достъпно за скрипт). Без AI.</div>{% endif %}
+  {# 24.12.2026 (dates-2912, т. 5): източникът на всяко число — от редовете (до 24.12 неизменно „Nasdaq“, а на 24.12 числото беше от FRED, консенсусът — от ForexFactory) #}
+  <div class="small" style="font-size:11.5px;color:var(--muted);margin-bottom:8px">{{ econ_sources_note(et) }}</div>{% endif %}
   {# 10.11.2026 (т. 3): заглавия за икономически данни след 08:30 Ню Йорк — дословно, с източник и час, без AI (preopen.econ_headlines) #}
   {% if preopen.econ %}<div class="cs-sub">Икономически данни след {{ preopen_econ_since }} Ню Йорк · {{ preopen.econ|length }}</div>
   <ul style="margin:4px 0 10px;padding-left:18px">{% for x in preopen.econ %}

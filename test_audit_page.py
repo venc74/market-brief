@@ -85,6 +85,9 @@ def intended(lines: list[str], brief: dict, new: list[str] | None = None) -> lis
             if exp and wd and wd < exp and not w.get("foreign") and x.startswith(w.get("ticker") or "\0") and " ⚠ към " not in x:
                 x = re.sub(r"(\$[\d,.]+ [+-]\d+\.\d%)", lambda m: m.group(1) + f" ⚠ към {wd[8:10]}.{wd[5:7]}", x, count=1)
                 break
+        if x.startswith("Числата — BLS (публичният API) за заетостта, CPI и PPI; консенсус и предишно — календарът на Nasdaq"):   # 24.12.2026 (dates-2912, т. 5):
+            from src import econ_actuals as _ea                                                  # бележката под карето — истинските източници от редовете
+            x = _ea.sources_note((FX[brief.get("date")].get("preopen") or {}).get("econ_today"))
         sba = (brief.get("sector_board") or {}).get("as_of")                                    # 23.12.2026 (В2): колоната на секторната карта — с датата на сесията
         if sba and x.startswith("ETF · секторДнес"):
             x = x.replace("ETF · секторДнес", f"ETF · секторДен · {sba[8:10]}.{sba[5:7]}", 1)
