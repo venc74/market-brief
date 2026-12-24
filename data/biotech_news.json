@@ -1,0 +1,59 @@
+{
+"days": {
+"2026-12-15": {
+"GRAL": {
+"p": [
+"STAT"
+],
+"n": 1,
+"h": "STAT+: FDA grants broad approval to Grail’s cancer detection blood test",
+"name": null
+}
+},
+"2026-12-16": {},
+"2026-12-17": {},
+"2026-12-18": {},
+"2026-12-21": {},
+"2026-12-22": {},
+"2026-12-23": {
+"REGN": {
+"p": [
+"The Pharma Letter"
+],
+"n": 1,
+"h": "Regeneron plans 2027 US filing after PNH combination meets Phase III endpoints",
+"name": null
+},
+"CMPS": {
+"p": [
+"BioPharma Dive",
+"TradingView"
+],
+"n": 2,
+"h": "Compass’ closely watched psychedelic medicine to get speedy FDA review",
+"name": null
+},
+"MRNA": {
+"p": [
+"BioPharma Dive"
+],
+"n": 1,
+"h": "Safety debate overshadows Cullinan data; FDA begins review of Merck, Moderna vaccine",
+"name": null
+},
+"GRAL": {
+"p": [
+"Endpoints News"
+],
+"n": 1,
+"h": "MediciNova’s stock falls on ALS result; Grail offering raises $403M",
+"name": null
+}
+}
+},
+"crl_seen": [
+"CRL_NDA220045_20261207.pdf",
+"CRL_NDA220668_20261125.pdf",
+"CRL_NDA221226_20261214.pdf"
+]
+}

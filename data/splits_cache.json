@@ -1,5 +1,5 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "rows": [],
  "horizon": [
   {
@@ -787,19 +787,19 @@
    "date_human": "Jul 20, 2026"
   },
   {
-   "ticker": "XPON",
-   "company": "Expion Energy Inc",
-   "date": "2026-07-21",
-   "ratio": "1:12",
-   "split_type": "reverse",
-   "date_human": "Jul 21, 2026"
-  },
-  {
    "ticker": "WLFC",
    "company": "Willis Lease Finance Corp",
    "date": "2026-07-21",
    "ratio": "3:1",
    "split_type": "normal",
+   "date_human": "Jul 21, 2026"
+  },
+  {
+   "ticker": "ENGY",
+   "company": "Expion Energy Inc",
+   "date": "2026-07-21",
+   "ratio": "1:12",
+   "split_type": "reverse",
    "date_human": "Jul 21, 2026"
   },
   {
@@ -4032,10 +4032,10 @@
    "XXII",
    "FLD"
   ],
-  "dropped_cap": [],
-  "dropped_no_data": [
+  "dropped_cap": [
    "AATD"
   ],
+  "dropped_no_data": [],
   "passed": 0,
   "state": "empty"
  }

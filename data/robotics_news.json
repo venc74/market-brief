@@ -1,143 +1,5 @@
 {
 "days": {
-"2026-12-09": {
-"Mimic Robotics": {
-"p": [
-"Sifted",
-"Tech.eu",
-"Securities.io"
-],
-"n": 3,
-"t": null,
-"h": "Black Forest Labs acquires ETH spinout Mimic Robotics to bolster its physical AI bet"
-},
-"Slip Robotics": {
-"p": [
-"Axios",
-"citybiz",
-"Business Wire",
-"Dealroom"
-],
-"n": 4,
-"t": null,
-"h": "Exclusive: Slip Robotics raises $60M for truck-loading robots"
-},
-"AMD Acquires Robotics": {
-"p": [
-"THE ELEC, Korea Electronics Industry Media"
-],
-"n": 1,
-"t": null,
-"h": "AMD Acquires Robotics Simulation Firm Robotec.ai"
-},
-"$AMD": {
-"p": [
-"THE ELEC, Korea Electronics Industry Media"
-],
-"n": 1,
-"t": "AMD",
-"h": "AMD Acquires Robotics Simulation Firm Robotec.ai"
-},
-"ARX Robotics": {
-"p": [
-"The Defence Blog",
-"Ejércitos",
-"Calibre Defence"
-],
-"n": 3,
-"t": null,
-"h": "Poland orders ARX Robotics GEREON uncrewed ground vehicles"
-},
-"Launches Robotics": {
-"p": [
-"AI Weekly"
-],
-"n": 1,
-"t": null,
-"h": "Black Forest Labs Buys Zurich's mimic robotics in Nine-Figure Deal, Launches Robotics Division"
-},
-"Labs Buys Robotics": {
-"p": [
-"www.trendingtopics.eu"
-],
-"n": 1,
-"t": null,
-"h": "Black Forest Labs Buys Robotics Startup Mimic in Nine-Figure Deal"
-},
-"Reflection Robotics": {
-"p": [
-"citybiz",
-"TechCrunch Robotics"
-],
-"n": 2,
-"t": null,
-"h": "Reflection Robotics Raises $12 Million To Teach Factory Robots New Assembly Tasks In A Day"
-},
-"Big Robotics": {
-"p": [
-"Benzinga"
-],
-"n": 1,
-"t": null,
-"h": "XPeng Shifts from EVs into AI Gear with Hong Kong Hub, Big Robotics Ambitions - XPeng (NYSE:XPEV)"
-},
-"Labs Acquires Robotics": {
-"p": [
-"The Tech Buzz"
-],
-"n": 1,
-"t": null,
-"h": "Black Forest Labs Acquires Robotics Firm to Challenge China"
-},
-"Richtech Robotics": {
-"p": [
-"Simply Wall St"
-],
-"n": 1,
-"t": null,
-"h": "Richtech Robotics (RR) Stock Looks Above Fair Value On Current Sales"
-},
-"Rainbow Robotics": {
-"p": [
-"Chosunbiz"
-],
-"n": 1,
-"t": null,
-"h": "Rainbow Robotics shares rise 7% as Samsung role concerns ease"
-},
-"Kraken Robotics": {
-"p": [
-"Unmanned Systems Technology"
-],
-"n": 1,
-"t": null,
-"h": "Kraken Robotics to Supply SAS & Camera Systems for Royal Navy Mine Hunting"
-},
-"Lunar Surface Robotics": {
-"p": [
-"kalkine.ca"
-],
-"n": 1,
-"t": null,
-"h": "MDA Space Ltd. (TSX:MDA) Redirects Canadarm3 Work to Lunar Surface Robotics, Keeps $1 Billion Contract Value"
-},
-"AMC Robotics": {
-"p": [
-"Briefs Finance"
-],
-"n": 1,
-"t": null,
-"h": "AMC Robotics Readies Bắc Ninh Plant for Q1 2027 Start, Pegs $100M Potential Output"
-},
-"Path Robotics": {
-"p": [
-"JournalArta"
-],
-"n": 1,
-"t": null,
-"h": "Path Robotics Raises $300M at a $2.45 Billion Valuation to End the Welder Crunch"
-}
-},
 "2026-12-10": {
 "Agility Robotics": {
 "p": [
@@ -2225,6 +2087,182 @@
 "n": 1,
 "t": null,
 "h": "Movu Robotics picks Jungheinrich as its preferred integrator"
+}
+},
+"2026-12-23": {
+"Grip Robotics": {
+"p": [
+"A3 Association for Advancing Automation"
+],
+"n": 1,
+"t": null,
+"h": "News: Robotics Raises: Artly, Grip Robotics, Minoic Intelligence, Tera AI, Westmag"
+},
+"Most Robotics": {
+"p": [
+"Moomoo"
+],
+"n": 1,
+"t": null,
+"h": "Hong Kong Stock Market Update: Most Robotics Stocks Rise as Industry Benefits from Resonance Between Industrial Trends and Policy Support, Potentially Accelerating Commercialization"
+},
+"Axis Robotics": {
+"p": [
+"CoinMarketCap"
+],
+"n": 1,
+"t": null,
+"h": "Axis Robotics price today, AXIS to USD live price, marketcap and chart"
+},
+"$WMT": {
+"p": [
+"FourWeekMBA"
+],
+"n": 1,
+"t": "WMT",
+"h": "Walmart’s $2.4B Profit Swing Is Mostly One Robot Stock"
+},
+"German Robotics": {
+"p": [
+"24/7 Wall St."
+],
+"n": 1,
+"t": null,
+"h": "Why Tesla Wants a German Robotics Supplier, and What Investors Still Don’t Know"
+},
+"Xtend AI Robotics": {
+"p": [
+"Simply Wall St",
+"StockTitan"
+],
+"n": 2,
+"t": null,
+"h": "Xtend AI Robotics (XTND) Stock Looks Reasonable On New Defense Contract"
+},
+"Agility Robotics": {
+"p": [
+"StockTitan",
+"Quiver Quantitative",
+"Kalkine Media",
+"kalkine.com"
+],
+"n": 7,
+"t": "AGLT",
+"h": "Agility Robotics Co-Founder Hurst Receives Stock Grant"
+},
+"CMES Robotics": {
+"p": [
+"Chosunbiz"
+],
+"n": 1,
+"t": null,
+"h": "CMES Robotics shares rise over 7% on 10 billion won investment news"
+},
+"Could Its Robotics": {
+"p": [
+"매일경제"
+],
+"n": 1,
+"t": null,
+"h": "“Hit 780,000 Won, Then Slid to 310,000 Won”... Hyundai Motor Company: Could Its Robotics Business Become a New Growth Engine?"
+},
+"$AMZN": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": "AMZN",
+"h": "Amazon backs Filics $15.8M round for warehouse automation"
+},
+"Pudu Robotics": {
+"p": [
+"Dealroom"
+],
+"n": 1,
+"t": null,
+"h": "Keli Sensing takes $4.47M strategic stake in Pudu Robotics"
+},
+"Foundry Robotics": {
+"p": [
+"Business Wire",
+"Dealroom",
+"NewsBytes"
+],
+"n": 3,
+"t": null,
+"h": "Foundry Robotics Secures $40 Million from Erebor Bank for its Autonomous Factory"
+},
+"FF Robotics": {
+"p": [
+"StockTitan"
+],
+"n": 1,
+"t": null,
+"h": "FF Robotics Opens San Bernardino Manufacturing Site"
+},
+"$HII": {
+"p": [
+"StockTitan"
+],
+"n": 1,
+"t": "HII",
+"h": "HII Deploys AI-Powered Blasting Robot at Ingalls Shipbuilding"
+},
+"Kraken Robotics": {
+"p": [
+"kalkine.ca"
+],
+"n": 1,
+"t": null,
+"h": "Kraken Robotics Cools Off After Surge of Naval Orders and Acquisition Activity"
+},
+"IShares Future Robotics": {
+"p": [
+"Business Insider"
+],
+"n": 1,
+"t": null,
+"h": "IShares Future Robotics and Related Technologies Active ETF (RBTX) ETF Price and Holdings"
+},
+"KIDZBOT Robotics": {
+"p": [
+"Newswire"
+],
+"n": 1,
+"t": null,
+"h": "KIDZ AI Begins Commercial Rollout of KIDZBOT Robotics Education Program, Advancing Physical AI Education Strategy"
+},
+"Wetour Robotics": {
+"p": [
+"TipRanks"
+],
+"n": 1,
+"t": null,
+"h": "Wetour Robotics Calls January 11 EGM on Share Consolidation, Dual-Class Reorganization and BVI Migration"
+},
+"HAI Robotics": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": null,
+"h": "WINIT partners with HAI Robotics to modernize UK e-commerce warehouses"
+},
+"$ISRG": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": "ISRG",
+"h": "Finding tiny lung tumors is just the beginning for Intuitive’s Ion robot"
+},
+"Keenon Robotics": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": null,
+"h": "Keenon Robotics introduces DINERBOT T10"
 }
 }
 },

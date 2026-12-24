@@ -1,0 +1,935 @@
+{
+"funds": {
+"ARKG": {
+"as_of": "2026-12-23",
+"fetched": "2026-12-24",
+"rows": [
+{
+"ticker": "TEM",
+"name": "TEMPUS AI INC-CL A",
+"weight": 9.08
+},
+{
+"ticker": "TWST",
+"name": "TWIST BIOSCIENCE CORP",
+"weight": 8.76
+},
+{
+"ticker": "TXG",
+"name": "10X GENOMICS INC-CLASS A",
+"weight": 8.37
+},
+{
+"ticker": "ABSI",
+"name": "ABSCI CORP",
+"weight": 5.39
+},
+{
+"ticker": "GH",
+"name": "GUARDANT HEALTH INC",
+"weight": 5.2
+},
+{
+"ticker": "CRSP",
+"name": "CRISPR THERAPEUTICS AG",
+"weight": 4.74
+},
+{
+"ticker": "ILMN",
+"name": "ILLUMINA INC",
+"weight": 4.38
+},
+{
+"ticker": "NTRA",
+"name": "NATERA INC",
+"weight": 4.37
+},
+{
+"ticker": "LLY",
+"name": "ELI LILLY & CO",
+"weight": 4.04
+},
+{
+"ticker": "BEAM",
+"name": "BEAM THERAPEUTICS INC",
+"weight": 3.85
+},
+{
+"ticker": "CMPS",
+"name": "COMPASS PATHWAYS PLC",
+"weight": 3.22
+},
+{
+"ticker": "VCYT",
+"name": "VERACYTE INC",
+"weight": 3.22
+},
+{
+"ticker": "CDNA",
+"name": "CAREDX INC",
+"weight": 2.96
+},
+{
+"ticker": "ADPT",
+"name": "ADAPTIVE BIOTECHNOLOGIES",
+"weight": 2.66
+},
+{
+"ticker": "SDGR",
+"name": "SCHRODINGER INC",
+"weight": 2.54
+},
+{
+"ticker": "RXRX",
+"name": "RECURSION PHARMACEUTICALS-A",
+"weight": 2.25
+},
+{
+"ticker": "NRIX",
+"name": "NURIX THERAPEUTICS INC",
+"weight": 2.12
+},
+{
+"ticker": "ALMR",
+"name": "ALAMAR BIOSCIENCES INC",
+"weight": 2.06
+},
+{
+"ticker": "PRME",
+"name": "PRIME MEDICINE INC",
+"weight": 2.0
+},
+{
+"ticker": "ANT",
+"name": "ANTHROPIC PBC-CL A",
+"weight": 1.99
+},
+{
+"ticker": "IAM",
+"name": "IAMBIC THERAPEUTICS INC",
+"weight": 1.74
+},
+{
+"ticker": "WGS",
+"name": "GENEDX HOLDINGS CORP",
+"weight": 1.65
+},
+{
+"ticker": "BFLY",
+"name": "BUTTERFLY NETWORK INC",
+"weight": 1.49
+},
+{
+"ticker": "NTLA",
+"name": "INTELLIA THERAPEUTICS INC",
+"weight": 1.47
+},
+{
+"ticker": "IONS",
+"name": "IONIS PHARMACEUTICALS INC",
+"weight": 1.23
+},
+{
+"ticker": "MASS",
+"name": "908 DEVICES INC",
+"weight": 1.11
+},
+{
+"ticker": "CERS",
+"name": "CERUS CORP",
+"weight": 1.04
+},
+{
+"ticker": "PACB",
+"name": "PACIFIC BIOSCIENCES OF CALIF",
+"weight": 1.03
+},
+{
+"ticker": "GENB",
+"name": "GENERATE BIOMEDICINES INC",
+"weight": 1.02
+},
+{
+"ticker": "FRNM",
+"name": "FREENOME INC",
+"weight": 0.95
+},
+{
+"ticker": "KYMR",
+"name": "KYMERA THERAPEUTICS INC",
+"weight": 0.95
+},
+{
+"ticker": "SCTX",
+"name": "SCRIBE THERAPEUTICS INC",
+"weight": 0.93
+},
+{
+"ticker": "QSI",
+"name": "QUANTUM-SI INC",
+"weight": 0.41
+}
+]
+},
+"XBI": {
+"as_of": "2026-12-22",
+"fetched": "2026-12-24",
+"rows": [
+{
+"ticker": "ORKA",
+"name": "ORUKA THERAPEUTICS INC",
+"weight": 1.804218
+},
+{
+"ticker": "ALKS",
+"name": "ALKERMES PLC",
+"weight": 1.795564
+},
+{
+"ticker": "TWST",
+"name": "TWIST BIOSCIENCE CORP",
+"weight": 1.634432
+},
+{
+"ticker": "NTRA",
+"name": "NATERA INC",
+"weight": 1.515866
+},
+{
+"ticker": "RYTM",
+"name": "RHYTHM PHARMACEUTICALS INC",
+"weight": 1.492796
+},
+{
+"ticker": "TVTX",
+"name": "TRAVERE THERAPEUTICS INC",
+"weight": 1.467102
+},
+{
+"ticker": "SYRE",
+"name": "SPYRE THERAPEUTICS INC",
+"weight": 1.460643
+},
+{
+"ticker": "HALO",
+"name": "HALOZYME THERAPEUTICS INC",
+"weight": 1.439403
+},
+{
+"ticker": "UTHR",
+"name": "UNITED THERAPEUTICS CORP",
+"weight": 1.437574
+},
+{
+"ticker": "INSM",
+"name": "INSMED INC",
+"weight": 1.431104
+},
+{
+"ticker": "MRNA",
+"name": "MODERNA INC",
+"weight": 1.426898
+},
+{
+"ticker": "PTGX",
+"name": "PROTAGONIST THERAPEUTICS INC",
+"weight": 1.416501
+},
+{
+"ticker": "ABBV",
+"name": "ABBVIE INC",
+"weight": 1.416074
+},
+{
+"ticker": "BBIO",
+"name": "BRIDGEBIO PHARMA INC",
+"weight": 1.415425
+},
+{
+"ticker": "BIIB",
+"name": "BIOGEN INC",
+"weight": 1.413875
+},
+{
+"ticker": "REGN",
+"name": "REGENERON PHARMACEUTICALS",
+"weight": 1.40582
+},
+{
+"ticker": "EXEL",
+"name": "EXELIXIS INC",
+"weight": 1.395203
+},
+{
+"ticker": "AMGN",
+"name": "AMGEN INC",
+"weight": 1.388378
+},
+{
+"ticker": "DNTH",
+"name": "DIANTHUS THERAPEUTICS INC",
+"weight": 1.386906
+},
+{
+"ticker": "ERAS",
+"name": "ERASCA INC",
+"weight": 1.386342
+},
+{
+"ticker": "INCY",
+"name": "INCYTE CORP",
+"weight": 1.375585
+},
+{
+"ticker": "KRYS",
+"name": "KRYSTAL BIOTECH INC",
+"weight": 1.374078
+},
+{
+"ticker": "NBIX",
+"name": "NEUROCRINE BIOSCIENCES INC",
+"weight": 1.372556
+},
+{
+"ticker": "VRTX",
+"name": "VERTEX PHARMACEUTICALS INC",
+"weight": 1.370243
+},
+{
+"ticker": "ALNY",
+"name": "ALNYLAM PHARMACEUTICALS INC",
+"weight": 1.369353
+},
+{
+"ticker": "RVMD",
+"name": "REVOLUTION MEDICINES INC",
+"weight": 1.355979
+},
+{
+"ticker": "KOD",
+"name": "KODIAK SCIENCES INC",
+"weight": 1.354673
+},
+{
+"ticker": "TGTX",
+"name": "TG THERAPEUTICS INC",
+"weight": 1.351552
+},
+{
+"ticker": "CYTK",
+"name": "CYTOKINETICS INC",
+"weight": 1.350155
+},
+{
+"ticker": "GILD",
+"name": "GILEAD SCIENCES INC",
+"weight": 1.348734
+},
+{
+"ticker": "MDGL",
+"name": "MADRIGAL PHARMACEUTICALS INC",
+"weight": 1.347725
+},
+{
+"ticker": "BMRN",
+"name": "BIOMARIN PHARMACEUTICAL INC",
+"weight": 1.3347
+},
+{
+"ticker": "KYMR",
+"name": "KYMERA THERAPEUTICS INC",
+"weight": 1.326346
+},
+{
+"ticker": "PCVX",
+"name": "VAXCYTE INC",
+"weight": 1.324689
+},
+{
+"ticker": "ROIV",
+"name": "ROIVANT SCIENCES LTD",
+"weight": 1.322983
+},
+{
+"ticker": "RLAY",
+"name": "RELAY THERAPEUTICS INC",
+"weight": 1.279045
+},
+{
+"ticker": "PRAX",
+"name": "PRAXIS PRECISION MEDICINES I",
+"weight": 1.273327
+},
+{
+"ticker": "PTCT",
+"name": "PTC THERAPEUTICS INC",
+"weight": 1.265867
+},
+{
+"ticker": "ARWR",
+"name": "ARROWHEAD PHARMACEUTICALS IN",
+"weight": 1.26406
+},
+{
+"ticker": "IONS",
+"name": "IONIS PHARMACEUTICALS INC",
+"weight": 1.262957
+},
+{
+"ticker": "SRRK",
+"name": "SCHOLAR ROCK HOLDING CORP",
+"weight": 1.233696
+},
+{
+"ticker": "CGON",
+"name": "CG ONCOLOGY INC",
+"weight": 1.228986
+},
+{
+"ticker": "CDNA",
+"name": "CAREDX INC",
+"weight": 1.228877
+},
+{
+"ticker": "COGT",
+"name": "COGENT BIOSCIENCES INC",
+"weight": 1.22088
+},
+{
+"ticker": "MIRM",
+"name": "MIRUM PHARMACEUTICALS INC",
+"weight": 1.144426
+},
+{
+"ticker": "GRAL",
+"name": "GRAIL INC",
+"weight": 1.122917
+},
+{
+"ticker": "ARQT",
+"name": "ARCUTIS BIOTHERAPEUTICS INC",
+"weight": 1.092695
+},
+{
+"ticker": "TNGX",
+"name": "TANGO THERAPEUTICS INC",
+"weight": 1.081472
+},
+{
+"ticker": "CRSP",
+"name": "CRISPR THERAPEUTICS AG",
+"weight": 1.032132
+},
+{
+"ticker": "VKTX",
+"name": "VIKING THERAPEUTICS INC",
+"weight": 0.965306
+},
+{
+"ticker": "VRDN",
+"name": "VIRIDIAN THERAPEUTICS INC",
+"weight": 0.896504
+},
+{
+"ticker": "IRON",
+"name": "DISC MEDICINE INC",
+"weight": 0.869348
+},
+{
+"ticker": "DYN",
+"name": "DYNE THERAPEUTICS INC",
+"weight": 0.853113
+},
+{
+"ticker": "SMMT",
+"name": "SUMMIT THERAPEUTICS INC",
+"weight": 0.839261
+},
+{
+"ticker": "IMVT",
+"name": "IMMUNOVANT INC",
+"weight": 0.787486
+},
+{
+"ticker": "IOVA",
+"name": "IOVANCE BIOTHERAPEUTICS INC",
+"weight": 0.758478
+},
+{
+"ticker": "CELC",
+"name": "CELCUITY INC",
+"weight": 0.742059
+},
+{
+"ticker": "VCYT",
+"name": "VERACYTE INC",
+"weight": 0.716112
+},
+{
+"ticker": "BEAM",
+"name": "BEAM THERAPEUTICS INC",
+"weight": 0.656154
+},
+{
+"ticker": "ACAD",
+"name": "ACADIA PHARMACEUTICALS INC",
+"weight": 0.648989
+},
+{
+"ticker": "PVLA",
+"name": "PALVELLA THERAPEUTICS INC",
+"weight": 0.643131
+},
+{
+"ticker": "CAI",
+"name": "CARIS LIFE SCIENCES INC",
+"weight": 0.637371
+},
+{
+"ticker": "XNCR",
+"name": "XENCOR INC",
+"weight": 0.636821
+},
+{
+"ticker": "ADMA",
+"name": "ADMA BIOLOGICS INC",
+"weight": 0.615568
+},
+{
+"ticker": "DNLI",
+"name": "DENALI THERAPEUTICS INC",
+"weight": 0.608184
+},
+{
+"ticker": "VERA",
+"name": "VERA THERAPEUTICS INC",
+"weight": 0.591735
+},
+{
+"ticker": "CLDX",
+"name": "CELLDEX THERAPEUTICS INC",
+"weight": 0.574493
+},
+{
+"ticker": "IDYA",
+"name": "IDEAYA BIOSCIENCES INC",
+"weight": 0.550377
+},
+{
+"ticker": "REPL",
+"name": "REPLIMUNE GROUP INC",
+"weight": 0.54042
+},
+{
+"ticker": "RARE",
+"name": "ULTRAGENYX PHARMACEUTICAL IN",
+"weight": 0.530283
+},
+{
+"ticker": "SLS",
+"name": "SELLAS LIFE SCIENCES GROUP I",
+"weight": 0.522489
+},
+{
+"ticker": "IBRX",
+"name": "IMMUNITYBIO INC",
+"weight": 0.520976
+},
+{
+"ticker": "RXRX",
+"name": "RECURSION PHARMACEUTICALS A",
+"weight": 0.520475
+},
+{
+"ticker": "AGIO",
+"name": "AGIOS PHARMACEUTICALS INC",
+"weight": 0.508654
+},
+{
+"ticker": "BCRX",
+"name": "BIOCRYST PHARMACEUTICALS INC",
+"weight": 0.502967
+},
+{
+"ticker": "TRAX",
+"name": "FIRST TRACKS BIOTHERAPEU W/I",
+"weight": 0.491352
+},
+{
+"ticker": "BHVN",
+"name": "BIOHAVEN LTD",
+"weight": 0.48824
+},
+{
+"ticker": "VCEL",
+"name": "VERICEL CORP",
+"weight": 0.479125
+},
+{
+"ticker": "RCUS",
+"name": "ARCUS BIOSCIENCES INC",
+"weight": 0.465561
+},
+{
+"ticker": "STOK",
+"name": "STOKE THERAPEUTICS INC",
+"weight": 0.433132
+},
+{
+"ticker": "NRIX",
+"name": "NURIX THERAPEUTICS INC",
+"weight": 0.417817
+},
+{
+"ticker": "SRPT",
+"name": "SAREPTA THERAPEUTICS INC",
+"weight": 0.414261
+},
+{
+"ticker": "PBLS",
+"name": "PARABILIS MEDICINES INC",
+"weight": 0.410418
+},
+{
+"ticker": "QURE",
+"name": "UNIQURE NV",
+"weight": 0.3839
+},
+{
+"ticker": "NVAX",
+"name": "NOVAVAX INC",
+"weight": 0.374495
+},
+{
+"ticker": "NTLA",
+"name": "INTELLIA THERAPEUTICS INC",
+"weight": 0.363898
+},
+{
+"ticker": "ABSI",
+"name": "ABSCI CORP",
+"weight": 0.350853
+},
+{
+"ticker": "IMNM",
+"name": "IMMUNOME INC",
+"weight": 0.324151
+},
+{
+"ticker": "NKTR",
+"name": "NEKTAR THERAPEUTICS",
+"weight": 0.317219
+},
+{
+"ticker": "VIR",
+"name": "VIR BIOTECHNOLOGY INC",
+"weight": 0.313758
+},
+{
+"ticker": "ANAB",
+"name": "ANAPTYSBIO INC",
+"weight": 0.308207
+},
+{
+"ticker": "VSTM",
+"name": "VERASTEM INC",
+"weight": 0.29987
+},
+{
+"ticker": "MLYS",
+"name": "MINERALYS THERAPEUTICS INC",
+"weight": 0.285644
+},
+{
+"ticker": "TYRA",
+"name": "TYRA BIOSCIENCES INC",
+"weight": 0.284611
+},
+{
+"ticker": "DMRA",
+"name": "DAMORA THERAPEUTICS INC",
+"weight": 0.269136
+},
+{
+"ticker": "TSHA",
+"name": "TAYSHA GENE THERAPIES INC",
+"weight": 0.266541
+},
+{
+"ticker": "ZBIO",
+"name": "ZENAS BIOPHARMA INC",
+"weight": 0.253778
+},
+{
+"ticker": "COAG",
+"name": "HEMAB THERAPEUTICS HOLDINGS",
+"weight": 0.249449
+},
+{
+"ticker": "PGEN",
+"name": "PRECIGEN INC",
+"weight": 0.246294
+},
+{
+"ticker": "MNKD",
+"name": "MANNKIND CORP",
+"weight": 0.242942
+},
+{
+"ticker": "ARDX",
+"name": "ARDELYX INC",
+"weight": 0.242875
+},
+{
+"ticker": "JBIO",
+"name": "JADE BIOSCIENCES INC",
+"weight": 0.242289
+},
+{
+"ticker": "ORIC",
+"name": "ORIC PHARMACEUTICALS INC",
+"weight": 0.239215
+},
+{
+"ticker": "SVRA",
+"name": "SAVARA INC",
+"weight": 0.233119
+},
+{
+"ticker": "INBX",
+"name": "INHIBRX BIOSCIENCES INC",
+"weight": 0.233092
+},
+{
+"ticker": "SNDX",
+"name": "SYNDAX PHARMACEUTICALS INC",
+"weight": 0.220214
+},
+{
+"ticker": "VOR",
+"name": "VOR BIOPHARMA INC",
+"weight": 0.217522
+},
+{
+"ticker": "KURA",
+"name": "KURA ONCOLOGY INC",
+"weight": 0.205313
+},
+{
+"ticker": "SGMT",
+"name": "SAGIMET BIOSCIENCES INC A",
+"weight": 0.200348
+},
+{
+"ticker": "FRNM",
+"name": "FREENOME INC",
+"weight": 0.1949
+},
+{
+"ticker": "CRVS",
+"name": "CORVUS PHARMACEUTICALS INC",
+"weight": 0.190952
+},
+{
+"ticker": "GLUE",
+"name": "MONTE ROSA THERAPEUTICS INC",
+"weight": 0.189438
+},
+{
+"ticker": "PRME",
+"name": "PRIME MEDICINE INC",
+"weight": 0.181012
+},
+{
+"ticker": "RIGL",
+"name": "RIGEL PHARMACEUTICALS INC",
+"weight": 0.173345
+},
+{
+"ticker": "IRWD",
+"name": "IRONWOOD PHARMACEUTICALS INC",
+"weight": 0.166668
+},
+{
+"ticker": "GERN",
+"name": "GERON CORP",
+"weight": 0.164054
+},
+{
+"ticker": "KLRA",
+"name": "KAILERA THERAPEUTICS INC",
+"weight": 0.16024
+},
+{
+"ticker": "MYGN",
+"name": "MYRIAD GENETICS INC",
+"weight": 0.15761
+},
+{
+"ticker": "OLMA",
+"name": "OLEMA ONCOLOGY INC",
+"weight": 0.152428
+},
+{
+"ticker": "JANX",
+"name": "JANUX THERAPEUTICS INC",
+"weight": 0.150977
+},
+{
+"ticker": "AVBP",
+"name": "ARRIVENT BIOPHARMA INC",
+"weight": 0.147723
+},
+{
+"ticker": "FDMT",
+"name": "4D MOLECULAR THERAPEUTICS IN",
+"weight": 0.145594
+},
+{
+"ticker": "ABUS",
+"name": "ARBUTUS BIOPHARMA CORP",
+"weight": 0.145009
+},
+{
+"ticker": "QUIT",
+"name": "ACHIEVE LIFE SCIENCES INC",
+"weight": 0.143677
+},
+{
+"ticker": "RGNX",
+"name": "REGENXBIO INC",
+"weight": 0.13808
+},
+{
+"ticker": "SLDB",
+"name": "SOLID BIOSCIENCES INC",
+"weight": 0.136866
+},
+{
+"ticker": "IMMX",
+"name": "IMMIX BIOPHARMA INC",
+"weight": 0.135891
+},
+{
+"ticker": "SANA",
+"name": "SANA BIOTECHNOLOGY INC",
+"weight": 0.130923
+},
+{
+"ticker": "CTMX",
+"name": "CYTOMX THERAPEUTICS INC",
+"weight": 0.130518
+},
+{
+"ticker": "IRD",
+"name": "OPUS GENETICS INC",
+"weight": 0.129593
+},
+{
+"ticker": "AVTX",
+"name": "AVALO THERAPEUTICS INC",
+"weight": 0.128454
+},
+{
+"ticker": "SRZN",
+"name": "SURROZEN INC",
+"weight": 0.127827
+},
+{
+"ticker": "ANNX",
+"name": "ANNEXON INC",
+"weight": 0.127205
+},
+{
+"ticker": "CGEM",
+"name": "CULLINAN THERAPEUTICS INC",
+"weight": 0.125896
+},
+{
+"ticker": "AKTS",
+"name": "AKTIS ONCOLOGY INC",
+"weight": 0.116931
+},
+{
+"ticker": "CLYM",
+"name": "CLIMB BIO INC",
+"weight": 0.115526
+},
+{
+"ticker": "BCAX",
+"name": "BICARA THERAPEUTICS INC",
+"weight": 0.113019
+},
+{
+"ticker": "RCEL",
+"name": "AVITA MEDICAL INC",
+"weight": 0.111322
+},
+{
+"ticker": "MNPR",
+"name": "MONOPAR THERAPEUTICS INC",
+"weight": 0.110645
+},
+{
+"ticker": "STTK",
+"name": "SHATTUCK LABS INC",
+"weight": 0.107305
+},
+{
+"ticker": "ASMB",
+"name": "ASSEMBLY BIOSCIENCES INC",
+"weight": 0.097543
+},
+{
+"ticker": "OBX",
+"name": "OBSIDIAN THERAPEUTICS INC",
+"weight": 0.097401
+},
+{
+"ticker": "NGNE",
+"name": "NEUROGENE INC",
+"weight": 0.097273
+},
+{
+"ticker": "DSGN",
+"name": "DESIGN THERAPEUTICS INC",
+"weight": 0.09587
+},
+{
+"ticker": "MDXG",
+"name": "MIMEDX GROUP INC",
+"weight": 0.095028
+},
+{
+"ticker": "AURA",
+"name": "AURA BIOSCIENCES INC",
+"weight": 0.089759
+},
+{
+"ticker": "CBIO",
+"name": "CRESCENT BIOPHARMA INC",
+"weight": 0.082387
+},
+{
+"ticker": "OVID",
+"name": "OVID THERAPEUTICS INC",
+"weight": 0.071465
+},
+{
+"ticker": "KRSA",
+"name": "KORSANA BIOSCIENCES INC",
+"weight": 0.069335
+},
+{
+"ticker": "PRTA",
+"name": "PROTHENA CORP PLC",
+"weight": 0.068572
+}
+]
+}
+},
+"updated": "2026-12-24",
+"schema": 1,
+"profiles": {},
+"news_names": {}
+}
