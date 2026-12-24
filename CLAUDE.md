@@ -334,6 +334,9 @@ src/news_quality.py    — (24.12, fixes-2812) новините в „Робот
                          main_order, robotics.main_split — едно правило с render); ред само в одита не прави историята стара; записите отпреди 24.12 (целият одитен списък) — до изтичането си (7 дни)
                          от 24.12 (след fixes-2812-v, т. 2) — биотех: одобрение на тест / диагностика или на продукт без рецепта не е събитие по темата (biotech.dx_otc — и събитията,
                          и новините, през judge(skip_fn=biotech.news_skip)); BIOTECH_BIG_FDA_SKIP (Haleon, Kenvue) — и за новините (big_fda_skip)
+                         от 24.12 (след fixes-2812-v, т. 3) — финансиране / инвестиция / сделка с обявена сума под NEWS_QUALITY_SMALL_USD ($20 млн; small_money) — в одита (новините,
+                         историите, събитията „сделка“ / „емисия“ — белег small), освен за компания от кошницата или наш тикър с ход ≥ 5% след новината; сума без мащаб
+                         („deal worth over $250“, „$2.2 Bln“) — не се знае; поръчки / договори — не
 src/magic_formula.py   — Magic Formula cross-check (MF✓); src/correlation_check.py — информационен флаг за корелация между Action кандидатите
 src/splits_calendar.py — предстоящи сплитове за текущата седмица (Nasdaq); src/net_utils.py — fetch_with_timeout около бавни Yahoo заявки
 run_tests.py, test_*.py — всички тестове (python run_tests.py [име ...]); без мрежа, без секрети, без запис в docs/ и data/ (иначе провал); същото пуска tests.yml при push
@@ -440,7 +443,7 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
   `BIOTECH_MOVE_DAY_MIN_NAMES / PCT / SHARE = 5 / 5 / 0.30` (11 пъти за 249 сесии; правилото на роботиката с 20% — 34); 28.12-б: `BIOTECH_MAIN_ROWS = 8`,
   `BIOTECH_MAIN_OFFERINGS = 2`, `ENABLE_BIOTECH_CRL`, `BIOTECH_CRL_URL` (openFDA transparency/crl), `BIOTECH_CRL_DAYS = 30`, `BIOTECH_BIG_FDA_SKIP` (Haleon, Kenvue)
 - fixes-2812-v (24.12): `BIOTECH_MAIN_WIDE_PUBLISHERS = 5` (на главната на биотеха — широко отразено първо; с хода ≥ `NEWS_QUALITY_MOVE_PCT`)
-- След fixes-2812-v (24.12): `BIOTECH_DX_OTC_SKIP = 1`, `BIOTECH_REG_VERB_RE`, `BIOTECH_DX_RE`, `BIOTECH_OTC_RE` (т. 2 — тест / диагностика, без рецепта — вън от темата)
+- След fixes-2812-v (24.12): `BIOTECH_DX_OTC_SKIP = 1`, `BIOTECH_REG_VERB_RE`, `BIOTECH_DX_RE`, `BIOTECH_OTC_RE` (т. 2 — тест / диагностика, без рецепта — вън от темата); `NEWS_QUALITY_SMALL_USD = 20e6` (т. 3 — финансиране / сделка под прага — в одита)
 - fixes-2812 (24.12): `BAR_UNIVERSE_FILL = 1`, `RECOMPUTE_UNIVERSE_STALE_SHARE = 0.05` (т. 1–2 — застоял универс от записа, преизчисляване само с recompute_base);
   `ENABLE_NEWS_QUALITY`, `NEWS_QUALITY_MIN_PUBLISHERS / MOVE_PCT / REPEAT_DAYS = 2 / 5 / 7`, `BIOTECH_WORDS`; 24.12-б — `NEWS_QUALITY_STRICT = 1` (0 — „поне едно от трите“),
   `NEWS_QUALITY_NEED = 2`, `NEWS_QUALITY_BIG_USD = 100e6`, `NEWS_QUALITY_FX` (приблизителни курсове — само за прага), `NEWS_REPRINT_SOURCES = The Robot Report`,

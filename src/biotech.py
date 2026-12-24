@@ -1028,9 +1028,9 @@ def main_rank(x: dict, event: bool) -> tuple:
 
 
 def main_candidates(evs: list[dict]) -> list[dict]:
-    """Събитията, които могат да стигнат до главната: без показаните като новина в предишен бриф (repeat, fixes-2812-v т. 3). Едно място за render.biotech_ctx
-    и паметта в build (24.12, „вече показано“ — само редовете от главната). Чиста функция."""
-    return [e for e in evs or [] if not e.get("repeat")]
+    """Събитията, които могат да стигнат до главната: без показаните като новина в предишен бриф (repeat, fixes-2812-v т. 3) и без сделка / емисия под
+    NEWS_QUALITY_SMALL_USD (small, 24.12 т. 3). Едно място за render.biotech_ctx и паметта в build (24.12, „вече показано“ — само редовете от главната). Чиста функция."""
+    return [e for e in evs or [] if not e.get("repeat") and not e.get("small")]
 
 
 def main_order(evs: list[dict], news: list[dict], cap: int | None = None, max_offerings: int | None = None) -> list[dict]:
@@ -1257,6 +1257,11 @@ def build(today: str, since: dt.datetime, names: dict | None = None, *, now: dt.
     # т. 10: една история — един ред; дружество от събитие (подлогът, партньорът, името без тикър в САЩ) не се повтаря в новините
     # fixes-2812-v (т. 3): и лекарство / име от заглавията на събитието („FDA Approves Zenddmya, Entyvio“ — Gilead и Takeda) — след сливането; повторът — в одита, с причината
     from src import news_quality as nq, top_themes as tt
+    for e in ev["rows"]:                                                                # 24.12.2026 (след fixes-2812-v, т. 3): сделка / емисия под прага — само в одита,
+        if e.get("kind") in ("deal", "offering") and abs((e.get("move") or {}).get("pct") or 0) < config.NEWS_QUALITY_MOVE_PCT:   # освен с ход ≥ 5% след новината
+            sm = nq.small_money(e.get("all") or [e.get("headline")])
+            if sm:
+                e["small"] = sm[1]
     lower_b = {w.upper() for r in items for w in re.findall(r"\b[a-z][a-z'’-]+\b", r.get("title") or "")}
     known_b = tt._known()
     keys_of = lambda h: nq.story_keys(h, lower_b, known_b)

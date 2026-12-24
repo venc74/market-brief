@@ -226,6 +226,36 @@ def money_usd(title: str | None) -> tuple[float, str] | None:
     return best
 
 
+_SMALL_CTX = re.compile(r"\b(?:raises?|raised|raising|funding|financing|series [a-f]|seed|pre-seed|round|IPO|PIPE|proceeds|offering|private placement|invest\w*|backs|backed|"
+                        r"stake|acquir\w*|acquisition|buys?|buyout|takeover|merger|licens\w*|pact|deal|agreement|milestone)\b", re.I)
+_EXPLICIT_AMT = re.compile(r"\d\s*(?:trillion|billion|million|crore|bn|mn|tn|[KMBT])\b|\d{1,3}(?:,\d{3})+", re.I)
+
+
+def small_money(titles: list[str | None]) -> tuple[float, str] | None:
+    """
+    24.12.2026 (след fixes-2812-v, т. 3): финансиране, инвестиция или сделка с обявена сума под NEWS_QUALITY_SMALL_USD → (сумата в долари, текстът от заглавието); иначе None.
+    Едно от заглавията със сума ≥ прага → None (историята е голяма). Сума без мащаб и без запетаи под $100 000 („deal worth over $250“ — орязано, „$2.2 Bln“ — мащабът
+    не се чете) — не се знае → None. Поръчки / договори — не. NEWS_QUALITY_SMALL_USD = 0 → None. Чиста функция.
+    """
+    lim = config.NEWS_QUALITY_SMALL_USD
+    if not lim:
+        return None
+    best = None
+    for t in titles or []:
+        amt = money_usd(t)
+        if not amt:
+            continue
+        if amt[0] >= lim:
+            return None
+        if not _SMALL_CTX.search(t or ""):
+            continue
+        if not (_EXPLICIT_AMT.search(amt[1]) or amt[0] >= 1e5):
+            return None
+        if best is None or amt[0] > best[0]:
+            best = amt
+    return best
+
+
 def price_talk(title: str | None) -> bool:
     """Коментар за цената на акцията: „Cools Off“, „Rebounds“, „Stock: …“, „hits record high“, „rally“; „Soars 24% on upbeat update“ / „Jumps 22% After Citi Reiterates Buy“ —
     движение с процент, чиято причина не е събитие (или е действие на анализатор). „Shares Rise 21.55% on Digit Deployment Deals“ — не (причината е събитие). Чиста функция."""
@@ -525,6 +555,11 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
             m = biotech.move_after(moves.get(t), first)
             if m and abs(m["pct"]) >= config.NEWS_QUALITY_MOVE_PCT and (not mv or abs(m["pct"]) > abs(mv["pct"])):
                 mv = {**m, "ticker": t}
+        sm = None if mv else small_money(allh)                                          # 24.12.2026 (след fixes-2812-v, т. 3): mv — само от кошницата / нашите тикъри
+        if sm:
+            out.append({**base, "why": f"финансиране / сделка под ${config.NEWS_QUALITY_SMALL_USD / 1e6:.0f} млн ({sm[1]}) — без компания от кошницата или наш тикър "
+                                       f"с ход ≥ {config.NEWS_QUALITY_MOVE_PCT:g}% след новината"})
+            continue
         if not names and not ev and not mv:
             out.append({**base, "why": "обща статия — без назована компания и без събитие"})
             continue
@@ -627,6 +662,8 @@ def rules_text(max_n: int | None = None, main_n: int | None = None) -> str:
                 f"≥ {config.NEWS_QUALITY_MIN_PUBLISHERS} независими издателя, конкретно събитие при назована компания, движение на акцията ≥ {config.NEWS_QUALITY_MOVE_PCT:g}% "
                 f"в сесия след новината (движението само по себе си не стига); вън — мнения и общи статии, коментари за цената на акцията, сделки с дялове на фондове, "
                 f"раздаване на акции на мениджъри (RSU), стара история с нова статия"
+                + (f", финансиране / инвестиция / сделка с обявена сума под ${config.NEWS_QUALITY_SMALL_USD / 1e6:.0f} млн (освен за компания от кошницата или наш тикър "
+                   f"с ход ≥ {config.NEWS_QUALITY_MOVE_PCT:g}% след новината)" if config.NEWS_QUALITY_SMALL_USD else "")
                 + (f"; {', '.join(rp)} — само с втори издател (връща и стари статии с нова дата, а датата на статията не се проверява)" if rp else "")
                 + "; ред — движението, издателите, после най-новото; без AI")
     return (f"Новините — по качество, не по брой (до {max_n or config.ROBOTICS_LIST_MAX} — само таван): по темата (дума от речника или име от кошницата) и поне едно от трите — "

@@ -3,9 +3,11 @@
 т. 1 — „вече показано“ / „стара история“ броят само редовете, стигнали до главната (biotech.main_candidates + main_order, robotics.main_split — едно правило с render);
        ред само в одита не прави историята стара (Hansa — „Imlifidase’s FDA approval is on hold“ беше в одитния списък на 21.12, не на главната).
 т. 2 — биотех: одобрение на тест / диагностика или на продукт без рецепта не е събитие по темата — в одита (Augtyro companion test, Haleon); BIOTECH_BIG_FDA_SKIP — и за новините.
+т. 3 — роботика и биотех: финансиране, инвестиция или сделка с обявена сума под NEWS_QUALITY_SMALL_USD ($20 млн) — в одита, освен за компания от кошницата или наш тикър
+       с ход ≥ 5% след новината; сума без мащаб („deal worth over $250“, „$2.2 Bln“) — не се знае, правилото не важи.
 
 РЕАЛНО: tests/fixtures/biotech_main_rows_2026-12-21_22.json — изходът на biotech.build в реплея върху новините, изтеглени на 24.12 (бележката е във файла);
-        заглавията в т. 2 — от новините на биотеха, изтеглени на 24.12 ~09:05 CET за реплея (източникът и часът — до всяко).
+        заглавията в т. 2 и т. 3 — от новините на роботиката и биотеха, изтеглени на 24.12 ~09:05 CET за реплея (източникът и часът — до всяко).
 СИНТЕТИЧНО — само там, където е казано. Без мрежа, без data/. Пускане: python test_fixes_2812v2.py
 """
 import sys as _nsys, pathlib as _npl; _nsys.path.insert(0, str(_npl.Path(__file__).resolve().parent / "tests" / "_nonet")); import nonet_guard  # noqa: E402,F401 — 23.11.2026: без мрежа и без тайни и при „python test_x.py“
@@ -79,5 +81,50 @@ na_ = __import__("src.news_aggregator", fromlist=["x"])
 ev = bt.events([{"title": OUT[4][0], "source": OUT[4][1], "published": OUT[4][2]}], na_.priority_matchers([{"ticker": "GRAL", "name": "Grail"}]), {}, {}, {"GRAL"})
 assert not ev["rows"] and ev["skipped"].get("одобрение на тест / диагностика или продукт без рецепта") == 1, ev
 print("  ✓ новините — в одита с причината; събитието (Grail) — не е събитие по темата")
+
+print("── т. 3: финансиране / сделка под $20 млн — в одита (РЕАЛНИ заглавия, 18–24.12) ──")
+assert config.NEWS_QUALITY_SMALL_USD == 20e6
+SMALL = [("DI Dong-il Invests $15 Million in Aniai, Establishes Cooking Robot Joint Venture 'DI Robotics'", "BigGo Finance", "2026-12-21T03:05Z", "$15 Million"),
+         ("Bengaluru startup Epicure Robotics raises $1 million for kiosk expansion", "NewsBytes", "2026-12-21T00:59Z", "$1 million"),
+         ("AIFU signs $11.93 million stock deal to enter mobile charging robotics", "Superpower Daily", "2026-12-18T13:35Z", "$11.93 million"),
+         ("Italian startup BionIT raises $7.2M to adapt its bionic hands for robotics", "SiliconANGLE", "2026-12-23T17:15Z", "$7.2M"),
+         ("Saudi robotics startup Robots raises $95,800 pre-seed", "Dealroom", "2026-12-22", "$95,800"),
+         ("Keli Sensing takes $4.47M strategic stake in Pudu Robotics", "Dealroom", "2026-12-24", "$4.47M"),
+         ("Arch Biopartners raises $663K to fund US kidney trial expansion", "Dealroom", "2026-12-18", "$663K"),
+         ("JS Link Secures 10 Billion Won Humanoid Robot Magnet Deal in North America", "Businesskorea", "2026-12-23", "10 Billion Won"),
+         ("Amazon backs Filics $15.8M round for warehouse automation", "The Robot Report", "2026-12-24", "$15.8M")]
+for h, _, _, a in SMALL:
+    sm = nq.small_money([h])
+    assert sm and sm[1] == a and sm[0] < 20e6, (h, sm)
+BIG_OR_UNKNOWN = ["Foundry Robotics borrows $40M from Palmer Luckey's Erebor Bank", "Slip Robotics Raises USD 60 Million in Series C to Scale Autonomous Material Handling",
+                  "Pfizer and China’s HitGen to discover induced-proximity drugs in deal worth over $250",          # орязано — сумата не се знае
+                  "AbbVie Signs $2.2 Bln Licensing Deal With Raynovent To Expand Obesity Pipeline",               # „Bln“ — мащабът не се чете
+                  "Champions (CSBR) Surges Over 75% In Pre-Market On $880 Mln Ipsen Deal Via Subsidiary Corellia AI",
+                  "Ubtech Charts a Busy Week: Shareholder Resolutions, a 50 Million RMB Robot Order and a National Stan",   # поръчка — не
+                  "FDA approves Gilead CAR-T blood cancer therapy priced at $618,000"]                                # цена — не
+for h in BIG_OR_UNKNOWN:
+    assert nq.small_money([h]) is None, (h, nq.small_money([h]))
+# история: едно заглавие ≥ прага → не е малка (СИНТЕТИЧНОТО — второто заглавие)
+assert nq.small_money(["Aniai raises $15M Series A to mass-produce cooking robots with DI Dong Il", "Aniai raises $25M in total funding"]) is None
+print(f"  ✓ под прага: {len(SMALL)} (DI Dong-il, Epicure, AIFU, BionIT, …); не: Foundry $40M, Slip $60M, „over $250“, „$2.2 Bln“, „$880 Mln“, поръчка, цена")
+# judge: вън с причината; изключението — компания от кошницата И ход ≥ 5% след новината (ходът — СИНТЕТИЧЕН)
+row = lambda h, s_, p_: {"headline": h, "source": s_, "published": p_, "link": "", "also": [{"source": "Dealroom", "headline": "", "published": p_}]}
+na_ = __import__("src.news_aggregator", fromlist=["x"])
+q = nq.judge([row(*SMALL[2][:3])], today="2026-12-21", on_topic=lambda t: True, matchers=[], moves={}, shown=[])
+assert not q["list"] and q["rejected"][0]["why"].startswith("финансиране / сделка под $20 млн ($11.93 million) — без компания от кошницата"), q["rejected"]
+m = na_.priority_matchers([{"ticker": "AIFU", "name": "AIFU"}])
+q = nq.judge([row(*SMALL[2][:3])], today="2026-12-21", on_topic=lambda t: True, matchers=m, moves={"AIFU": {"pct": 12.0, "date": "2026-12-18"}}, shown=[])
+assert q["list"] and q["list"][0]["move"]["ticker"] == "AIFU", q
+q = nq.judge([row(*SMALL[2][:3])], today="2026-12-21", on_topic=lambda t: True, matchers=m, moves={"AIFU": {"pct": 2.0, "date": "2026-12-18"}}, shown=[])
+assert not q["list"], "кошницата без ход ≥ 5% — пак в одита"
+print("  ✓ в одита с причината; от кошницата с ход ≥ 5% след новината — остава")
+# събитие „емисия“ / „сделка“ под прага — само в одита (белег small), с ход ≥ 5% — не (РЕАЛНО заглавие, СИНТЕТИЧЕН ход)
+gl = "Greenwich LifeSciences Announces $1.0 Million Private Placement with Lock Up"
+assert (bt.classify(gl) or {}).get("kind") == "offering"
+e = {"kind": "offering", "headline": gl, "all": [gl], "small": nq.small_money([gl])[1]}
+assert bt.main_candidates([e]) == [] and e["small"] == "$1.0 Million"
+c = render.biotech_ctx({"biotech": {"events": [{**e, "text": "емисия на акции (разводняване)", "ticker": "GLSI", "publishers": ["BioSpace"]}], "news": {"list": [], "rejected": []}}})
+assert c["main_rows"] == [] and c["events"][0]["repeat_txt"].startswith("сума под $20 млн ($1.0 Million) без ход ≥ 5% след новината — само в одита"), c["events"][0]["repeat_txt"]
+print("  ✓ събитие „емисия“ $1.0 млн — не на главната, в одита с белега")
 
 print("OK")

@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT))
 import config
 from src import news_quality as nq, robotics, biotech, news_aggregator as na, render
 config.NEWS_QUALITY_STRICT, config.NEWS_REPRINT_SOURCES = 0, ""      # правилото на т. 4 („поне едно от трите“); строгото (fixes-2812-б) — test_news_strict_2812b.py
+config.NEWS_QUALITY_SMALL_USD = 0                                      # сумите под $20 млн (24.12, след fixes-2812-v т. 3) — test_fixes_2812v2.py
 
 FX = json.loads((ROOT / "tests" / "fixtures" / "news_lists_2026-12-23_24.json").read_text(encoding="utf-8"))["days"]
 

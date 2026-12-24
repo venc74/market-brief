@@ -742,7 +742,9 @@ def biotech_ctx(brief: dict | None) -> dict | None:
                     "pm_txt": f"премаркет {pct(p['pct'])} ({dm(p.get('date'))})" if isinstance(p.get("pct"), (int, float)) else "",
                     "partners_txt": ("с " + ", ".join(e["partners"][:2])) if e.get("partners") else "", "n_more": max(0, len(e.get("publishers") or []) - 1),
                     "no_us_txt": "без тикър в САЩ" if not e.get("ticker") else "",           # 28.12-б (т. 6): Zealand, Camurus — като при роботиката
-                    "repeat_txt": f"вече показано като новина на {dm(e['repeat'])} — само в одита" if e.get("repeat") else ""})   # fixes-2812-v (т. 3)
+                    "repeat_txt": f"вече показано като новина на {dm(e['repeat'])} — само в одита" if e.get("repeat") else    # fixes-2812-v (т. 3)
+                                  f"сума под ${config.NEWS_QUALITY_SMALL_USD / 1e6:.0f} млн ({e['small']}) без ход ≥ {config.NEWS_QUALITY_MOVE_PCT:g}% след новината — само в одита"
+                                  if e.get("small") else ""})                      # 24.12.2026 (след fixes-2812-v, т. 3)
         if e.get("ticker"):
             tags.setdefault(e["ticker"], f"Тема „Биотехнологии“ — {e.get('text')} ({dm(e.get('published'))})")
     places = {"CANSLIM": list(brief.get("action") or []) + list(brief.get("watchlist") or []), "Kullamägi": brief.get("qm_breakout") or [], "GLB": brief.get("glb_candidates") or [],

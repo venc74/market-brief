@@ -52,9 +52,10 @@ print("── 2. биотехът на 24.12 (РЕАЛНО) ──")
 qb = run(FX["2026-12-24"]["biotech"]["list"], kind="biotech")
 assert qb["list"] == [], [x["headline"] for x in qb["list"]]
 assert why(qb, "STAT+: AstraZeneca licenses").startswith("само едно от трите (събитие при назована компания) — нужни са 2"), why(qb, "STAT+: AstraZeneca")
-assert why(qb, "Nxera Pharma’s Partner").startswith("само едно от трите (2 издателя)")                                     # „Doses First Patient“ — не е резултат
+assert why(qb, "Nxera Pharma’s Partner").startswith("финансиране / сделка под $20 млн (US$12.5 Million)")                   # 24.12 (след fixes-2812-v, т. 3): плащането $12.5 млн —
+#   под прага (до т. 3 — „само едно от трите (2 издателя)“: „Doses First Patient“ — не е резултат)
 assert why(qb, "Viking shares fell 28%") == "коментар за цената на акцията"                                                # „fell 28% in one session“ — без събитие
-print("  ✓ AstraZeneca (лиценз без сума, 1 издател) и Nxera (2 издателя, първи пациент) — по едно от трите; Viking −28% — коментар за цената")
+print("  ✓ AstraZeneca (лиценз без сума, 1 издател) — едно от трите; Nxera — плащане $12.5 млн, под прага; Viking −28% — коментар за цената")
 
 print("── 3. заглавията от пула 18–24.12 (РЕАЛНИ заглавия и издатели) ──")
 rows = [row("Italian startup BionIT raises $7.2M to adapt its bionic hands for robotics", "SiliconANGLE", also=("Unite.AI", "EU-Startups")),
@@ -69,13 +70,13 @@ rows = [row("Italian startup BionIT raises $7.2M to adapt its bionic hands for r
         row("HII Deploys AI-Powered Blasting Robot at Ingalls Shipbuilding", "StockTitan")]
 q3 = run(rows)
 kept = {x["headline"][:28]: x["why_in"] for x in q3["list"]}
-assert set(kept) == {"Italian startup BionIT raise", "Foundry Robotics borrows $40", "Agility Robotics Targets 202", "Germany Clears Tesla's EMAG "}, kept
+assert set(kept) == {"Foundry Robotics borrows $40", "Agility Robotics Targets 202", "Germany Clears Tesla's EMAG "}, kept
 assert kept["Agility Robotics Targets 202"][0] == "поръчка ≥ $100 млн ($300 Million)" and kept["Germany Clears Tesla's EMAG "][0] == "решение на регулатор"
-assert kept["Italian startup BionIT raise"] == ["3 издателя", "събитие при назована компания"]                             # $7.2M — под $100 млн: две от трите
+assert why(q3, "Italian startup BionIT").startswith("финансиране / сделка под $20 млн ($7.2M)")                              # 24.12 (след fixes-2812-v, т. 3); до т. 3 — две от трите
 assert why(q3, "Kraken Robotics Cools Off") == why(q3, "KIDZ AI Inc. (KIDZ) Stock") == why(q3, "Agility Robotics Soars 24%") == "коментар за цената на акцията"
 assert why(q3, "DCVC VI Sells") == why(q3, "Michael Klein Reports") == "сделка с дялове на фонд / акционер — не е събитие за дружеството"
 assert why(q3, "HII Deploys").startswith("само едно от трите (събитие при назована компания)")
-print(f"  ✓ минават: BionIT (3 изд. + събитие), Foundry (2 изд. + заем), Agility $300 млн поръчки (сама), Германия одобрява EMAG (сама); вън: Cools Off, Rebounds, Soars 24%, DCVC, Klein, HII (1 от 3)")
+print(f"  ✓ минават: Foundry (2 изд. + заем), Agility $300 млн поръчки (сама), Германия одобрява EMAG (сама); вън: BionIT $7.2M (под $20 млн), Cools Off, Rebounds, Soars 24%, DCVC, Klein, HII (1 от 3)")
 
 print("── 4. движението само не стига; движение + събитие — да (СИНТЕТИЧНИ движения) ──")
 mv = {"AGLT": {"pct": 7.0, "date": "2026-12-23"}}                                                           # СИНТЕТИЧНО: сесия, отворила след заглавието (12:00Z)
