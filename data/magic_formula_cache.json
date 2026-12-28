@@ -1,268 +1,268 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-28",
  "ranked": [
   {
    "ticker": "MU",
-   "earnings_yield": 0.1821,
+   "earnings_yield": 0.1849,
    "roc": 0.5194,
    "name": "Micron Technology, Inc.",
    "mf_rank": 5
   },
   {
    "ticker": "ADBE",
-   "earnings_yield": 0.1179,
+   "earnings_yield": 0.1155,
    "roc": 0.1948,
    "name": "Adobe Inc.",
    "mf_rank": 14
   },
   {
    "ticker": "NVDA",
-   "earnings_yield": 0.0716,
+   "earnings_yield": 0.071,
    "roc": 0.5604,
    "name": "NVIDIA Corporation",
    "mf_rank": 24
   },
   {
    "ticker": "BMY",
-   "earnings_yield": 0.1102,
+   "earnings_yield": 0.1096,
    "roc": 0.109,
    "name": "Bristol-Myers Squibb Company",
    "mf_rank": 27
   },
   {
    "ticker": "COP",
-   "earnings_yield": 0.1029,
+   "earnings_yield": 0.1023,
    "roc": 0.0898,
    "name": "ConocoPhillips",
    "mf_rank": 38
   },
   {
    "ticker": "NFLX",
-   "earnings_yield": 0.0566,
+   "earnings_yield": 0.0559,
    "roc": 0.1712,
    "name": "Netflix, Inc.",
    "mf_rank": 47
   },
   {
    "ticker": "HON",
-   "earnings_yield": 0.0901,
+   "earnings_yield": 0.0892,
    "roc": 0.0713,
    "name": "Honeywell International Inc.",
    "mf_rank": 48
   },
   {
    "ticker": "LOW",
-   "earnings_yield": 0.0629,
+   "earnings_yield": 0.0626,
    "roc": 0.1148,
    "name": "Lowe's Companies, Inc.",
    "mf_rank": 49
   },
   {
    "ticker": "MRK",
-   "earnings_yield": 0.0617,
+   "earnings_yield": 0.0613,
    "roc": 0.1129,
    "name": "Merck & Company, Inc.",
-   "mf_rank": 52
+   "mf_rank": 51
+  },
+  {
+   "ticker": "AMAT",
+   "earnings_yield": 0.0489,
+   "roc": 0.1736,
+   "name": "Applied Materials, Inc.",
+   "mf_rank": 53
   },
   {
    "ticker": "PEP",
-   "earnings_yield": 0.0682,
+   "earnings_yield": 0.0673,
    "roc": 0.0902,
    "name": "Pepsico, Inc.",
    "mf_rank": 53
   },
   {
    "ticker": "LNG",
-   "earnings_yield": 0.0684,
+   "earnings_yield": 0.0676,
    "roc": 0.0861,
    "name": "Cheniere Energy, Inc.",
    "mf_rank": 54
   },
   {
-   "ticker": "AMAT",
-   "earnings_yield": 0.0481,
-   "roc": 0.1736,
-   "name": "Applied Materials, Inc.",
-   "mf_rank": 55
-  },
-  {
    "ticker": "HD",
-   "earnings_yield": 0.0522,
+   "earnings_yield": 0.0521,
    "roc": 0.1179,
    "name": "Home Depot, Inc. (The)",
    "mf_rank": 55
   },
   {
    "ticker": "CVX",
-   "earnings_yield": 0.0789,
+   "earnings_yield": 0.0785,
    "roc": 0.0647,
    "name": "Chevron Corporation",
    "mf_rank": 56
   },
   {
-   "ticker": "MCD",
-   "earnings_yield": 0.0503,
-   "roc": 0.1319,
-   "name": "McDonald's Corporation",
-   "mf_rank": 56
-  },
-  {
-   "ticker": "META",
-   "earnings_yield": 0.0481,
-   "roc": 0.1458,
-   "name": "Meta Platforms, Inc.",
-   "mf_rank": 57
-  },
-  {
    "ticker": "XOM",
-   "earnings_yield": 0.0737,
+   "earnings_yield": 0.0733,
    "roc": 0.0675,
    "name": "ExxonMobil Holdings Corporation",
    "mf_rank": 57
   },
   {
    "ticker": "OXY",
-   "earnings_yield": 0.1052,
+   "earnings_yield": 0.1043,
    "roc": 0.0561,
    "name": "Occidental Petroleum Corporatio",
    "mf_rank": 57
   },
   {
+   "ticker": "MCD",
+   "earnings_yield": 0.05,
+   "roc": 0.1319,
+   "name": "McDonald's Corporation",
+   "mf_rank": 57
+  },
+  {
    "ticker": "NKE",
-   "earnings_yield": 0.0763,
+   "earnings_yield": 0.0757,
    "roc": 0.0663,
    "name": "Nike, Inc.",
    "mf_rank": 57
   },
   {
+   "ticker": "META",
+   "earnings_yield": 0.0476,
+   "roc": 0.1458,
+   "name": "Meta Platforms, Inc.",
+   "mf_rank": 58
+  },
+  {
    "ticker": "UPS",
-   "earnings_yield": 0.069,
+   "earnings_yield": 0.0685,
    "roc": 0.0723,
    "name": "United Parcel Service, Inc.",
    "mf_rank": 58
   },
   {
    "ticker": "MA",
-   "earnings_yield": 0.0363,
+   "earnings_yield": 0.0357,
    "roc": 0.2445,
    "name": "Mastercard Incorporated",
    "mf_rank": 60
   },
   {
    "ticker": "MSFT",
-   "earnings_yield": 0.0468,
+   "earnings_yield": 0.0462,
    "roc": 0.1441,
    "name": "Microsoft Corporation",
    "mf_rank": 61
   },
   {
    "ticker": "V",
-   "earnings_yield": 0.0373,
+   "earnings_yield": 0.0367,
    "roc": 0.1961,
    "name": "Visa Inc.",
    "mf_rank": 61
   },
   {
    "ticker": "PFE",
-   "earnings_yield": 0.0924,
+   "earnings_yield": 0.0917,
    "roc": 0.0559,
    "name": "Pfizer, Inc.",
    "mf_rank": 61
   },
   {
    "ticker": "LLY",
-   "earnings_yield": 0.0361,
+   "earnings_yield": 0.0355,
    "roc": 0.2106,
    "name": "Eli Lilly and Company",
    "mf_rank": 62
   },
   {
    "ticker": "PG",
-   "earnings_yield": 0.0508,
+   "earnings_yield": 0.0505,
    "roc": 0.1049,
    "name": "Procter & Gamble Company (The)",
    "mf_rank": 62
   },
   {
    "ticker": "AAPL",
-   "earnings_yield": 0.0315,
+   "earnings_yield": 0.0312,
    "roc": 0.2587,
    "name": "Apple Inc.",
    "mf_rank": 63
   },
   {
    "ticker": "TMUS",
-   "earnings_yield": 0.0728,
+   "earnings_yield": 0.0719,
    "roc": 0.0619,
    "name": "T-Mobile US, Inc.",
    "mf_rank": 63
   },
   {
-   "ticker": "VST",
-   "earnings_yield": 0.0659,
-   "roc": 0.0713,
-   "name": "Vistra Corp.",
-   "mf_rank": 63
-  },
-  {
    "ticker": "GOOGL",
-   "earnings_yield": 0.0454,
+   "earnings_yield": 0.0448,
    "roc": 0.1274,
    "name": "Alphabet Inc.",
    "mf_rank": 64
   },
   {
+   "ticker": "VST",
+   "earnings_yield": 0.0656,
+   "roc": 0.0713,
+   "name": "Vistra Corp.",
+   "mf_rank": 64
+  },
+  {
    "ticker": "PYPL",
-   "earnings_yield": 0.1194,
+   "earnings_yield": 0.1179,
    "roc": 0.047,
    "name": "PayPal Holdings, Inc.",
    "mf_rank": 65
   },
   {
    "ticker": "QCOM",
-   "earnings_yield": 0.0489,
+   "earnings_yield": 0.0487,
    "roc": 0.1013,
    "name": "QUALCOMM Incorporated",
-   "mf_rank": 66
+   "mf_rank": 67
   },
   {
    "ticker": "LMT",
-   "earnings_yield": 0.0542,
+   "earnings_yield": 0.0539,
    "roc": 0.0858,
    "name": "Lockheed Martin Corporation",
    "mf_rank": 68
   },
   {
    "ticker": "ABBV",
-   "earnings_yield": 0.0414,
+   "earnings_yield": 0.0411,
    "roc": 0.1074,
    "name": "AbbVie Inc.",
    "mf_rank": 70
   },
   {
    "ticker": "GS",
-   "earnings_yield": 0.6015,
+   "earnings_yield": 0.5879,
    "roc": 0.0111,
    "name": "Goldman Sachs Group, Inc. (The)",
    "mf_rank": 71
   },
   {
    "ticker": "MS",
-   "earnings_yield": 0.3765,
+   "earnings_yield": 0.3701,
    "roc": 0.0135,
    "name": "Morgan Stanley",
    "mf_rank": 71
   },
   {
    "ticker": "CAT",
-   "earnings_yield": 0.0476,
+   "earnings_yield": 0.0474,
    "roc": 0.0909,
    "name": "Caterpillar, Inc.",
    "mf_rank": 71
   },
   {
    "ticker": "VZ",
-   "earnings_yield": 0.0808,
+   "earnings_yield": 0.0805,
    "roc": 0.0506,
    "name": "Verizon Communications Inc.",
    "mf_rank": 71
@@ -276,217 +276,217 @@
   },
   {
    "ticker": "JPM",
-   "earnings_yield": 0.1459,
+   "earnings_yield": 0.1443,
    "roc": 0.0137,
    "name": "JP Morgan Chase & Co.",
    "mf_rank": 72
   },
   {
    "ticker": "NOC",
-   "earnings_yield": 0.0604,
+   "earnings_yield": 0.0601,
    "roc": 0.0711,
    "name": "Northrop Grumman Corporation",
    "mf_rank": 72
   },
   {
+   "ticker": "AVGO",
+   "earnings_yield": 0.0285,
+   "roc": 0.1841,
+   "name": "Broadcom Inc.",
+   "mf_rank": 73
+  },
+  {
    "ticker": "UNH",
-   "earnings_yield": 0.0725,
+   "earnings_yield": 0.0717,
    "roc": 0.0524,
    "name": "UnitedHealth Group Incorporated",
    "mf_rank": 73
   },
   {
    "ticker": "CMCSA",
-   "earnings_yield": 0.1028,
+   "earnings_yield": 0.1022,
    "roc": 0.0426,
    "name": "Comcast Corporation",
    "mf_rank": 73
   },
   {
-   "ticker": "AVGO",
-   "earnings_yield": 0.0284,
-   "roc": 0.1841,
-   "name": "Broadcom Inc.",
+   "ticker": "TGT",
+   "earnings_yield": 0.0657,
+   "roc": 0.0571,
+   "name": "Target Corporation",
    "mf_rank": 74
   },
   {
    "ticker": "FDX",
-   "earnings_yield": 0.0786,
+   "earnings_yield": 0.0782,
    "roc": 0.0501,
    "name": "FedEx Corporation",
    "mf_rank": 74
   },
   {
    "ticker": "SLB",
-   "earnings_yield": 0.0646,
+   "earnings_yield": 0.0638,
    "roc": 0.0572,
    "name": "SLB Limited",
    "mf_rank": 75
   },
   {
-   "ticker": "TGT",
-   "earnings_yield": 0.0649,
-   "roc": 0.0571,
-   "name": "Target Corporation",
-   "mf_rank": 75
-  },
-  {
    "ticker": "CRM",
-   "earnings_yield": 0.0619,
+   "earnings_yield": 0.061,
    "roc": 0.0591,
    "name": "Salesforce, Inc.",
-   "mf_rank": 76
+   "mf_rank": 77
   },
   {
    "ticker": "BAC",
-   "earnings_yield": 0.1413,
+   "earnings_yield": 0.1394,
    "roc": 0.0094,
    "name": "Bank of America Corporation",
    "mf_rank": 77
   },
   {
    "ticker": "KO",
-   "earnings_yield": 0.0381,
+   "earnings_yield": 0.038,
    "roc": 0.0959,
    "name": "Coca-Cola Company (The)",
    "mf_rank": 77
   },
   {
    "ticker": "T",
-   "earnings_yield": 0.083,
+   "earnings_yield": 0.0826,
    "roc": 0.0419,
    "name": "AT&T Inc.",
    "mf_rank": 77
   },
   {
    "ticker": "WFC",
-   "earnings_yield": 0.1053,
+   "earnings_yield": 0.1048,
    "roc": 0.0108,
    "name": "Wells Fargo & Company",
    "mf_rank": 80
   },
   {
    "ticker": "ORCL",
-   "earnings_yield": 0.0519,
+   "earnings_yield": 0.0513,
    "roc": 0.063,
    "name": "Oracle Corporation",
    "mf_rank": 81
   },
   {
    "ticker": "JNJ",
-   "earnings_yield": 0.041,
+   "earnings_yield": 0.0408,
    "roc": 0.0846,
    "name": "Johnson & Johnson",
    "mf_rank": 82
   },
   {
    "ticker": "CSCO",
-   "earnings_yield": 0.0342,
+   "earnings_yield": 0.0336,
    "roc": 0.0908,
    "name": "Cisco Systems, Inc.",
    "mf_rank": 84
   },
   {
    "ticker": "DIS",
-   "earnings_yield": 0.0608,
+   "earnings_yield": 0.0603,
    "roc": 0.0525,
    "name": "Walt Disney Company (The)",
    "mf_rank": 85
   },
   {
    "ticker": "GM",
-   "earnings_yield": 0.0705,
+   "earnings_yield": 0.0702,
    "roc": 0.0277,
    "name": "General Motors Company",
    "mf_rank": 90
   },
   {
    "ticker": "SBUX",
-   "earnings_yield": 0.0299,
+   "earnings_yield": 0.0296,
    "roc": 0.0859,
    "name": "Starbucks Corporation",
    "mf_rank": 92
   },
   {
    "ticker": "AXP",
-   "earnings_yield": 0.0643,
+   "earnings_yield": 0.0635,
    "roc": 0.0403,
    "name": "American Express Company",
    "mf_rank": 94
   },
   {
    "ticker": "CEG",
-   "earnings_yield": 0.0503,
+   "earnings_yield": 0.0505,
    "roc": 0.0495,
    "name": "Constellation Energy Corporatio",
-   "mf_rank": 100
+   "mf_rank": 99
   },
   {
    "ticker": "COST",
-   "earnings_yield": 0.026,
+   "earnings_yield": 0.0258,
    "roc": 0.082,
    "name": "Costco Wholesale Corporation",
    "mf_rank": 101
   },
   {
    "ticker": "IBM",
-   "earnings_yield": 0.04,
+   "earnings_yield": 0.0394,
    "roc": 0.0533,
    "name": "International Business Machines",
    "mf_rank": 102
   },
   {
    "ticker": "WMT",
-   "earnings_yield": 0.0288,
+   "earnings_yield": 0.0285,
    "roc": 0.0632,
    "name": "Walmart Inc.",
-   "mf_rank": 105
+   "mf_rank": 106
   },
   {
    "ticker": "RTX",
-   "earnings_yield": 0.0401,
+   "earnings_yield": 0.0397,
    "roc": 0.0456,
    "name": "RTX Corporation",
    "mf_rank": 112
   },
   {
    "ticker": "TMO",
-   "earnings_yield": 0.0299,
+   "earnings_yield": 0.0296,
    "roc": 0.0519,
    "name": "Thermo Fisher Scientific Inc",
    "mf_rank": 115
   },
   {
    "ticker": "AMD",
-   "earnings_yield": 0.0102,
+   "earnings_yield": 0.0103,
    "roc": 0.059,
    "name": "Advanced Micro Devices, Inc.",
    "mf_rank": 116
   },
   {
    "ticker": "MCHP",
-   "earnings_yield": 0.0291,
+   "earnings_yield": 0.029,
    "roc": 0.0519,
    "name": "Microchip Technology Incorporat",
    "mf_rank": 116
   },
   {
    "ticker": "ABT",
-   "earnings_yield": 0.0355,
+   "earnings_yield": 0.0351,
    "roc": 0.049,
    "name": "Abbott Laboratories",
    "mf_rank": 116
   },
   {
    "ticker": "GE",
-   "earnings_yield": 0.0273,
+   "earnings_yield": 0.027,
    "roc": 0.0506,
    "name": "GE Aerospace",
    "mf_rank": 121
   },
   {
    "ticker": "DE",
-   "earnings_yield": 0.0269,
+   "earnings_yield": 0.0268,
    "roc": 0.0364,
    "name": "Deere & Company",
    "mf_rank": 132
@@ -500,7 +500,7 @@
   },
   {
    "ticker": "INTC",
-   "earnings_yield": 0.0192,
+   "earnings_yield": 0.0195,
    "roc": 0.0178,
    "name": "Intel Corporation",
    "mf_rank": 137
@@ -521,7 +521,7 @@
   },
   {
    "ticker": "BTU",
-   "earnings_yield": -0.0672,
+   "earnings_yield": -0.067,
    "roc": -0.0154,
    "name": "Peabody Energy Corporation",
    "mf_rank": 150

@@ -1,37 +1,27 @@
 {
 "days": {
-"2026-12-15": {
-"GRAL": {
-"p": [
-"STAT"
-],
-"n": 1,
-"h": "STAT+: FDA grants broad approval to Grail’s cancer detection blood test",
-"name": null
-}
-},
+"2026-12-15": {},
 "2026-12-16": {},
 "2026-12-17": {},
 "2026-12-18": {},
 "2026-12-21": {},
 "2026-12-22": {},
 "2026-12-23": {
-"REGN": {
+"CGEM": {
 "p": [
-"The Pharma Letter"
+"BioPharma Dive"
 ],
 "n": 1,
-"h": "Regeneron plans 2027 US filing after PNH combination meets Phase III endpoints",
-"name": null
+"h": "Safety debate overshadows Cullinan data; FDA begins review of Merck, Moderna vaccine",
+"name": "Cullinan Therapeutics, Inc."
 },
 "CMPS": {
 "p": [
-"BioPharma Dive",
-"TradingView"
+"BioPharma Dive"
 ],
-"n": 2,
+"n": 1,
 "h": "Compass’ closely watched psychedelic medicine to get speedy FDA review",
-"name": null
+"name": "COMPASS Pathways plc"
 },
 "MRNA": {
 "p": [
@@ -39,15 +29,54 @@
 ],
 "n": 1,
 "h": "Safety debate overshadows Cullinan data; FDA begins review of Merck, Moderna vaccine",
-"name": null
+"name": "Moderna, Inc."
+}
 },
-"GRAL": {
+"2026-12-24": {
+"VERA": {
+"p": [
+"더파마뉴스"
+],
+"n": 1,
+"h": "Vera Therapeutics wins priority review for full approval of Trutakna",
+"name": "Vera Therapeutics, Inc."
+},
+"IONS": {
 "p": [
 "Endpoints News"
 ],
 "n": 1,
-"h": "MediciNova’s stock falls on ALS result; Grail offering raises $403M",
-"name": null
+"h": "AstraZeneca to take $374M hit as Ionis withdraws from Wainua pact",
+"name": "Ionis Pharmaceuticals, Inc."
+},
+"VKTX": {
+"p": [
+"Asianet Newsable"
+],
+"n": 1,
+"h": "VKTX, GPCR, MBX Stocks Drop This Christmas Week As AbbVie-Raynovent Obesity Drug Deal Cools Takeover Talk",
+"name": "Viking Therapeutics, Inc."
+}
+},
+"2026-12-25": {
+"MRNA": {
+"p": [
+"BioSpace"
+],
+"n": 1,
+"h": "Moderna and Recordati Announce Positive Results from Pivotal Study of mRNA-3927 in Propionic Acidemia",
+"name": "Moderna, Inc."
+}
+},
+"2026-12-26": {},
+"2026-12-27": {
+"CMPS": {
+"p": [
+"더파마뉴스"
+],
+"n": 1,
+"h": "UK biotech Compass Pathways wins FDA priority review for COMP360",
+"name": "COMPASS Pathways plc"
 }
 }
 },
@@ -55,5 +84,276 @@
 "CRL_NDA220045_20261207.pdf",
 "CRL_NDA220668_20261125.pdf",
 "CRL_NDA221226_20261214.pdf"
+],
+"list_shown": [
+{
+"date": "2026-12-24",
+"w": [
+"does",
+"drug",
+"duchenne",
+"here",
+"research",
+"where"
+],
+"n": []
+},
+{
+"date": "2026-12-24",
+"w": [
+"entry",
+"filed",
+"form",
+"inc",
+"ionis",
+"ions",
+"pharmaceuticals",
+"sec"
+],
+"n": []
+},
+{
+"date": "2026-12-24",
+"w": [
+"astrazeneca",
+"diseases",
+"licenses",
+"respiratory",
+"rna",
+"stat",
+"therapy"
+],
+"n": []
+},
+{
+"date": "2026-12-24",
+"w": [
+"adds",
+"advances",
+"agenus",
+"bal",
+"bot",
+"exec",
+"former",
+"iii",
+"phase",
+"replimune"
+],
+"n": []
+},
+{
+"date": "2026-12-24",
+"w": [
+"abb",
+"after",
+"fell",
+"one",
+"session",
+"shares",
+"viking"
+],
+"n": [
+"28"
+]
+},
+{
+"date": "2026-12-24",
+"w": [
+"avoid",
+"before",
+"buy",
+"crashed",
+"just",
+"stock",
+"therapeutics",
+"viking",
+"year"
+],
+"n": []
+},
+{
+"date": "2026-12-24",
+"w": [
+"1117567",
+"alzheimer",
+"biosciences",
+"cognitive",
+"disease",
+"doses",
+"first",
+"impairment",
+"nbi",
+"neurocrine",
+"nxera",
+"partner",
+"patient",
+"pharma",
+"phase",
+"trial"
+],
+"n": [
+"1117567"
+]
+},
+{
+"date": "2026-12-24",
+"w": [
+"2026",
+"argent",
+"asx",
+"biopharma",
+"changed",
+"during",
+"rgt",
+"strategy",
+"what"
+],
+"n": []
+},
+{
+"date": "2026-12-24",
+"w": [
+"dec",
+"effective",
+"falls",
+"reverse",
+"split",
+"stock",
+"vistagen",
+"vtgn"
+],
+"n": [
+"28",
+"30"
+]
+},
+{
+"date": "2026-12-24",
+"w": [
+"aidx",
+"bid",
+"biolabs",
+"down",
+"meet",
+"minimum",
+"nasdaq",
+"price",
+"reverse",
+"rule",
+"sets",
+"split",
+"stock"
+],
+"n": [
+"20"
+]
+},
+{
+"date": "2026-12-28",
+"w": [
+"2027",
+"biotech",
+"cap",
+"mid",
+"names",
+"picks",
+"small",
+"stocks",
+"top",
+"ubs"
+],
+"n": [
+"13"
+],
+"k": [],
+"c": []
+},
+{
+"date": "2026-12-28",
+"w": [
+"approval",
+"full",
+"priority",
+"review",
+"therapeutics",
+"trutakna",
+"vera",
+"wins"
+],
+"n": [],
+"k": [
+"TRUTAKNA",
+"VERA"
+],
+"c": [
+"regulator"
+],
+"t": "ev"
+},
+{
+"date": "2026-12-28",
+"w": [
+"approves",
+"fda",
+"non",
+"opioid",
+"pain",
+"treatment",
+"viatris"
+],
+"n": [],
+"k": [],
+"c": [
+"regulator"
+],
+"t": "ev"
+},
+{
+"date": "2026-12-28",
+"w": [
+"approval",
+"carvykti",
+"company",
+"fda",
+"gilead",
+"has",
+"wins",
+"zenddmya"
+],
+"n": [],
+"k": [
+"CARVYKTI",
+"ZENDDMYA"
+],
+"c": [
+"regulator"
+],
+"t": "ev"
+},
+{
+"date": "2026-12-28",
+"w": [
+"374m",
+"astrazeneca",
+"hit",
+"ionis",
+"pact",
+"take",
+"wainua",
+"withdraws"
+],
+"n": [
+"374"
+],
+"k": [
+"IONIS",
+"WAINUA"
+],
+"c": [
+"deal",
+"money"
+],
+"t": "ev"
+}
 ]
 }

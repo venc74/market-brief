@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-28",
  "enter": 0.97,
  "stay": 0.94,
  "tickers": [
@@ -16,6 +16,7 @@
   "CTAS",
   "CVLT",
   "DGX",
+  "DIS",
   "DRI",
   "EXLS",
   "EXPO",
@@ -35,11 +36,13 @@
   "SHOP",
   "SIRI",
   "THC",
+  "TLN",
   "TMO",
   "TRGP",
   "V",
   "VRSN",
   "WAT",
-  "WELL"
+  "WELL",
+  "WMG"
  ]
 }

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "saved": "2026-12-24",
+ "saved": "2026-12-28",
  "tickers": {
   "A": {
    "fetched": "2026-12-01",
@@ -4110,6 +4110,36 @@
     "earningsTimestampStart": 1801602000,
     "earningsTimestampEnd": 1801602000,
     "isEarningsDateEstimate": false
+   }
+  },
+  "TLN": {
+   "fetched": "2026-12-28",
+   "next_report": "2027-02-25",
+   "info": {
+    "marketCap": 19112753152,
+    "sharesOutstanding": 43505312,
+    "currentPrice": 439.32,
+    "regularMarketPrice": 439.32,
+    "earningsQuarterlyGrowth": -0.333,
+    "revenueGrowth": 0.961,
+    "returnOnEquity": -0.16535999,
+    "longName": "Talen Energy Corporation",
+    "sector": "Utilities",
+    "industry": "Utilities - Independent Power Producers",
+    "longBusinessSummary": "Talen Energy Corporation, an independent power producer and infrastructure company, produces and sells electricity, capacity, and ancillary services into wholesale power markets in the United States. The company's plants generate power using a variety of fuels, such as nuclear, fossil, oil, natural gas, and coal power plants. It owns and operates approximately 13.1 GW of power infrastructure. Talen Energy Corporation was incorporated in 2014 and is headquartered in Houston, Texas.",
+    "forwardPE": 13.6519575,
+    "trailingEps": -5.59,
+    "forwardEps": 32.18,
+    "debtToEquity": 596.943,
+    "heldPercentInstitutions": 1.13985,
+    "targetMeanPrice": 464.4,
+    "shortPercentOfFloat": 0.094799995,
+    "sharesShort": 3638198,
+    "shortRatio": 3.92,
+    "earningsTimestamp": 1793712600,
+    "earningsTimestampStart": 1803562200,
+    "earningsTimestampEnd": 1803562200,
+    "isEarningsDateEstimate": true
    }
   },
   "TMO": {

@@ -1,596 +1,5 @@
 {
 "days": {
-"2026-12-10": {
-"Agility Robotics": {
-"p": [
-"Yahoo Finance",
-"Seeking Alpha",
-"TradingView",
-"Cayman Finance"
-],
-"n": 5,
-"t": null,
-"h": "Agility Robotics (AGLT) Shares Suddenly Explode. Here’s Why"
-},
-"Mimic Robotics": {
-"p": [
-"Sifted",
-"Tech.eu",
-"Securities.io",
-"www.tokenpost.com"
-],
-"n": 4,
-"t": null,
-"h": "Black Forest Labs acquires ETH spinout Mimic Robotics to bolster its physical AI bet"
-},
-"Orders EcoSUB Robotics": {
-"p": [
-"Ocean News & Technology"
-],
-"n": 1,
-"t": null,
-"h": "CADDEN Orders EcoSUB Robotics AUV For French Exploration Firm ABYSSA"
-},
-"Serve Robotics": {
-"p": [
-"Investing.com",
-"Nasdaq",
-"Yahoo Finance",
-"Seeking Alpha",
-"StockTitan"
-],
-"n": 6,
-"t": null,
-"h": "Serve Robotics stock rises on T-Mobile 5G partnership"
-},
-"$TMUS": {
-"p": [
-"Investing.com",
-"Seeking Alpha"
-],
-"n": 2,
-"t": "TMUS",
-"h": "Serve Robotics stock rises on T-Mobile 5G partnership"
-},
-"Future Robotics": {
-"p": [
-"Dealroom"
-],
-"n": 1,
-"t": null,
-"h": "Deep-sea robotics maker Future Robotics raises hundreds of millions of yuan"
-},
-"Slip Robotics": {
-"p": [
-"citybiz",
-"Business Wire"
-],
-"n": 2,
-"t": null,
-"h": "Slip Robotics Raises $60 Million in Series C Financing Led by Event Horizon Capital"
-},
-"Carnegie Robotics": {
-"p": [
-"Breaking Defense"
-],
-"n": 1,
-"t": null,
-"h": "Army awards Carnegie Robotics $606M to develop autonomous logistics vehicles"
-},
-"Launches Robotics": {
-"p": [
-"AI Weekly"
-],
-"n": 1,
-"t": null,
-"h": "Black Forest Labs Buys Zurich's mimic robotics in Nine-Figure Deal, Launches Robotics Division"
-},
-"Labs Buys Robotics": {
-"p": [
-"www.trendingtopics.eu"
-],
-"n": 1,
-"t": null,
-"h": "Black Forest Labs Buys Robotics Startup Mimic in Nine-Figure Deal"
-},
-"$EXP": {
-"p": [
-"Dealroom"
-],
-"n": 1,
-"t": "EXP",
-"h": "Robot-training startup EXP raises $1.2M at $10M valuation"
-},
-"$C": {
-"p": [
-"TradingView"
-],
-"n": 1,
-"t": "C",
-"h": "Citigroup maintains Agility Robotics at Buy, raises price target to $12 from $8"
-},
-"ARX Robotics": {
-"p": [
-"UNITED24 Media",
-"Ejércitos",
-"Calibre Defence"
-],
-"n": 3,
-"t": null,
-"h": "Poland Turns to ARX Robotics for GEREON Ground Robots Already Fighting in Ukraine"
-},
-"Maintains Agility Robotics": {
-"p": [
-"Moomoo"
-],
-"n": 1,
-"t": null,
-"h": "Citi Maintains Agility Robotics(AGLT.US) With Buy Rating, Raises Target Price to $12"
-},
-"$TGT": {
-"p": [
-"Moomoo"
-],
-"n": 1,
-"t": "TGT",
-"h": "Citi Maintains Agility Robotics(AGLT.US) With Buy Rating, Raises Target Price to $12"
-},
-"Labs Acquires Robotics": {
-"p": [
-"The Tech Buzz"
-],
-"n": 1,
-"t": null,
-"h": "Black Forest Labs Acquires Robotics Firm to Challenge China"
-},
-"Startup Slip Robotics": {
-"p": [
-"Hoodline"
-],
-"n": 1,
-"t": null,
-"h": "Atlanta Startup Slip Robotics Nabs $60M as Its Bots Load Trucks in Five Minutes"
-},
-"Zurich Robotics": {
-"p": [
-"BigGo Finance"
-],
-"n": 1,
-"t": null,
-"h": "Black Forest Labs Acquires Zurich Robotics Startup Mimic, Entering Physical AI"
-},
-"BC Robotics": {
-"p": [
-"Techcouver.com"
-],
-"n": 1,
-"t": null,
-"h": "From Delta to Silicon Valley, BC Robotics Champion Raises US$1.2 Million"
-},
-"Richtech Robotics": {
-"p": [
-"Simply Wall St"
-],
-"n": 1,
-"t": null,
-"h": "Richtech Robotics (RR) Stock Looks Above Fair Value On Current Sales"
-},
-"Promise Robotics": {
-"p": [
-"BNN Bloomberg"
-],
-"n": 1,
-"t": null,
-"h": "Calgary-based Promise Robotics raises $40 million to automate home building"
-},
-"Kraken Robotics": {
-"p": [
-"Unmanned Systems Technology"
-],
-"n": 1,
-"t": null,
-"h": "Kraken Robotics to Supply SAS & Camera Systems for Royal Navy Mine Hunting"
-},
-"Lunar Surface Robotics": {
-"p": [
-"kalkine.ca"
-],
-"n": 1,
-"t": null,
-"h": "MDA Space Ltd. (TSX:MDA) Redirects Canadarm3 Work to Lunar Surface Robotics, Keeps $1 Billion Contract Value"
-},
-"AMC Robotics": {
-"p": [
-"Briefs Finance"
-],
-"n": 1,
-"t": null,
-"h": "AMC Robotics Readies Bắc Ninh Plant for Q1 2027 Start, Pegs $100M Potential Output"
-},
-"Hai Robotics": {
-"p": [
-"The Robot Report"
-],
-"n": 1,
-"t": null,
-"h": "How Hai Robotics doubled its contracted robots in three months"
-},
-"Teradyne Robotics": {
-"p": [
-"The Robot Report"
-],
-"n": 1,
-"t": null,
-"h": "Teradyne Robotics sues China’s Dobot over cobot patents"
-},
-"$TER": {
-"p": [
-"The Robot Report"
-],
-"n": 1,
-"t": "TER",
-"h": "Teradyne Robotics sues China’s Dobot over cobot patents"
-}
-},
-"2026-12-11": {
-"Agility Robotics": {
-"p": [
-"Yahoo Finance",
-"Seeking Alpha",
-"GuruFocus",
-"www.tokenpost.com"
-],
-"n": 5,
-"t": null,
-"h": "Agility Robotics (AGLT) Shares Suddenly Explode. Here’s Why"
-},
-"Slip Robotics": {
-"p": [
-"Equipment Finance News",
-"AI Insider"
-],
-"n": 2,
-"t": null,
-"h": "Slip Robotics raises $60M"
-},
-"Carnegie Robotics": {
-"p": [
-"GovCon Wire",
-"The Defence Blog",
-"Breaking Defense",
-"AI Insider"
-],
-"n": 4,
-"t": null,
-"h": "Carnegie Robotics Secures $606M Army ATV-S Contract"
-},
-"Serve Robotics": {
-"p": [
-"Investing.com",
-"Nasdaq",
-"Yahoo Finance",
-"Seeking Alpha",
-"TOKENPOST"
-],
-"n": 7,
-"t": null,
-"h": "Serve Robotics stock rises on T-Mobile 5G partnership"
-},
-"$TMUS": {
-"p": [
-"Investing.com",
-"Seeking Alpha",
-"ad-hoc-news.de"
-],
-"n": 4,
-"t": "TMUS",
-"h": "Serve Robotics stock rises on T-Mobile 5G partnership"
-},
-"Load Automation": {
-"p": [
-"AI Insider"
-],
-"n": 1,
-"t": null,
-"h": "Slip Robotics Raises $60M Series C to Expand Heavy-Load Automation"
-},
-"ARX Robotics": {
-"p": [
-"UNITED24 Media"
-],
-"n": 1,
-"t": null,
-"h": "Poland Turns to ARX Robotics for GEREON Ground Robots Already Fighting in Ukraine"
-},
-"Promise Robotics": {
-"p": [
-"BNN Bloomberg"
-],
-"n": 1,
-"t": null,
-"h": "Calgary-based Promise Robotics raises $40 million to automate home building"
-},
-"$AMZN": {
-"p": [
-"CNBC"
-],
-"n": 1,
-"t": "AMZN",
-"h": "Amazon’s Fauna wants to build ‘robots for everyone.’ Its humanoids still have a way to go"
-},
-"$FLEX": {
-"p": [
-"Plastics News"
-],
-"n": 1,
-"t": "FLEX",
-"h": "Flex targets robotics, medical devices for growth after spinoff"
-},
-"Reflection Robotics": {
-"p": [
-"Robotics & Automation News",
-"Convergence Now"
-],
-"n": 2,
-"t": null,
-"h": "Reflection Robotics launches foundation model for precision manufacturing"
-},
-"AMC Robotics": {
-"p": [
-"Robotics & Automation News"
-],
-"n": 1,
-"t": null,
-"h": "Interview with AMC Robotics CEO: ‘We’d rather be measured on deployments than demos’"
-},
-"Electronics Manufacturing Automation": {
-"p": [
-"Convergence Now"
-],
-"n": 1,
-"t": null,
-"h": "Reflection Robotics Unveils RM-1 AI Model to Simplify Electronics Manufacturing Automation"
-}
-},
-"2026-12-12": {
-"$AMZN": {
-"p": [
-"CNBC",
-"Arageek",
-"Pluang"
-],
-"n": 3,
-"t": "AMZN",
-"h": "Amazon’s Fauna wants to build ‘robots for everyone.’ Its humanoids still have a way to go"
-},
-"DEEP Robotics": {
-"p": [
-"Yahoo Finance"
-],
-"n": 1,
-"t": null,
-"h": "From Marathon Routes to Exhibition Halls, DEEP Robotics Humanoids Meet the Public"
-},
-"$PEG": {
-"p": [
-"Yahoo Finance"
-],
-"n": 1,
-"t": "PEG",
-"h": "From Marathon Routes to Exhibition Halls, DEEP Robotics Humanoids Meet the Public"
-},
-"$PSA": {
-"p": [
-"Yahoo Finance"
-],
-"n": 1,
-"t": "PSA",
-"h": "From Marathon Routes to Exhibition Halls, DEEP Robotics Humanoids Meet the Public"
-},
-"Fauna Robotics": {
-"p": [
-"Arageek",
-"Pluang"
-],
-"n": 2,
-"t": null,
-"h": "Amazon’s Fauna Robotics Wants a Humanoid in Every Home, but Sprout Is Still Learning"
-},
-"ATEC2026 Takes Robotics": {
-"p": [
-"Jumpstart Magazine"
-],
-"n": 1,
-"t": null,
-"h": "Ant Group Backs Hong Kong’s AI Ambitions as ATEC2026 Takes Robotics into the Wild"
-},
-"X China Robotics": {
-"p": [
-"Yahoo Finance Australia"
-],
-"n": 1,
-"t": null,
-"h": "Global X ETF Series OFC - Global X China Robotics and Artificial Intelligence ETF (9807.HK)"
-},
-"Kraken Robotics": {
-"p": [
-"Simply Wall St"
-],
-"n": 1,
-"t": "TSXV:PNG",
-"h": "Kraken Robotics (TSXV:PNG) Hinges Fourth Quarter Guidance On One Pending Export Licence"
-},
-"Goat Robotics": {
-"p": [
-"Tracxn"
-],
-"n": 1,
-"t": null,
-"h": "Goat Robotics - 2026 Latest Shareholding & Valuation"
-},
-"Accio Robotics": {
-"p": [
-"Tracxn"
-],
-"n": 1,
-"t": null,
-"h": "Accio Robotics - 2026 Latest Shareholding & Valuation"
-},
-"Reflection Robotics": {
-"p": [
-"AI Funding Tracker"
-],
-"n": 1,
-"t": null,
-"h": "Reflection Robotics Funding: $12M Seed for Precision Manufacturing Robot AI"
-},
-"Serve Robotics": {
-"p": [
-"Investing.com Nigeria"
-],
-"n": 1,
-"t": null,
-"h": "Form 144 Serve Robotics Inc. /DE/ For: 12 December By Investing.com"
-},
-"$KR": {
-"p": [
-"cwibc.co.id"
-],
-"n": 1,
-"t": "KR",
-"h": "Kroger Expands Store Robots as Layoffs Draw Senate Criticism"
-},
-"$TMUS": {
-"p": [
-"ad-hoc-news.de"
-],
-"n": 1,
-"t": "TMUS",
-"h": "T-Mobile US stock: Serve deal links 1,700 robots to 5G"
-},
-"$AMD": {
-"p": [
-"AD HOC NEWS"
-],
-"n": 1,
-"t": "AMD",
-"h": "AMD Notches 2.8% Gain as MI450 Shipments Begin, Brain-Interface Pact and Robotics Deal Broaden AI Pu"
-},
-"World Robotics": {
-"p": [
-"ProPakistani"
-],
-"n": 1,
-"t": null,
-"h": "Pakistani Students Win 1st Place at World Robotics Olympiad"
-}
-},
-"2026-12-13": {
-"Daimon Robotics": {
-"p": [
-"Dealroom"
-],
-"n": 1,
-"t": null,
-"h": "Daimon Robotics raises $44.9M as six-month haul hits 1B yuan"
-},
-"Sees Robotics": {
-"p": [
-"AAstocks"
-],
-"n": 1,
-"t": null,
-"h": "DBS Says AI Stock Selloff Overdone, Sees Robotics as Long-term Theme"
-},
-"Agility Robotics": {
-"p": [
-"Yahoo Finance"
-],
-"n": 1,
-"t": null,
-"h": "Agility Robotics (AGLT) Climbs 22% Ahead of This Week’s Business Updates"
-},
-"Carnegie Robotics": {
-"p": [
-"Yahoo"
-],
-"n": 1,
-"t": null,
-"h": "Carnegie Robotics Wins $605M Deal to Automate US Army Convoys"
-},
-"X Robotics": {
-"p": [
-"MarketBeat"
-],
-"n": 1,
-"t": null,
-"h": "BOTZ Top Holdings List & Exposure (Global X Robotics & Artificial Intelligence ETF)"
-},
-"Aen Robotics": {
-"p": [
-"아시아경제"
-],
-"n": 1,
-"t": null,
-"h": "[Listed Companies at a Crossroads] Aen Robotics 5: Lends Billions of Won Unsecured to a \"Capital-Impaired\" Entity"
-},
-"$AAPL": {
-"p": [
-"TradingView"
-],
-"n": 1,
-"t": "AAPL",
-"h": "Apple’s 2027 Roadmap Lists iPhone 20, Glasses, Robot and M7; iOS 28 Multitasking Rethink"
-},
-"Other Top Robotics": {
-"p": [
-"Simply Wall St"
-],
-"n": 1,
-"t": null,
-"h": "AeroVironment And 2 Other Top Robotics Stocks"
-},
-"$AVAV": {
-"p": [
-"Simply Wall St"
-],
-"n": 1,
-"t": "AVAV",
-"h": "AeroVironment And 2 Other Top Robotics Stocks"
-},
-"$PII": {
-"p": [
-"Chosunbiz"
-],
-"n": 1,
-"t": "PII",
-"h": "Polaris 3D takes restaurant-tested robot technology to global factories"
-},
-"Its Serve Robotics": {
-"p": [
-"Simply Wall St"
-],
-"n": 1,
-"t": null,
-"h": "Is T Mobile US (TMUS) Undervalued On Its Serve Robotics Tie Up?"
-},
-"$TMUS": {
-"p": [
-"Simply Wall St"
-],
-"n": 1,
-"t": "TMUS",
-"h": "Is T Mobile US (TMUS) Undervalued On Its Serve Robotics Tie Up?"
-},
-"Expands Medical Robotics": {
-"p": [
-"Kalkine"
-],
-"n": 1,
-"t": null,
-"h": "Hydrix (ASX:HYD) Expands Medical Robotics Engineering Work with US Developer Remedy"
-}
-},
 "2026-12-14": {
 "Play Serve Robotics": {
 "p": [
@@ -2264,153 +1673,1049 @@
 "t": null,
 "h": "Keenon Robotics introduces DINERBOT T10"
 }
+},
+"2026-12-24": {
+"Agility Robotics": {
+"p": [
+"Benzinga",
+"Startup Fortune",
+"Investing.com",
+"Seeking Alpha",
+"TradingView",
+"kalkine.ca",
+"Techi",
+"Business Upturn"
+],
+"n": 8,
+"t": "AGLT",
+"h": "Agility Robotics Stock Soars: What's Going On?"
+},
+"Kraken Robotics": {
+"p": [
+"The Motley Fool"
+],
+"n": 1,
+"t": null,
+"h": "Is Kraken Robotics Stock Still Overvalued After Falling 69%? Here's What the Numbers Say."
+},
+"$SPXC": {
+"p": [
+"The Business Journals"
+],
+"n": 1,
+"t": "SPXC",
+"h": "SPX Technologies acquires 120-employee robotics manufacturer for $61M"
+},
+"Premium On Robotics": {
+"p": [
+"Yahoo Finance"
+],
+"n": 1,
+"t": null,
+"h": "Teradyne (TER) Stock May Trade At A Premium On Robotics Profit News"
+},
+"$TER": {
+"p": [
+"Yahoo Finance",
+"Simply Wall St"
+],
+"n": 2,
+"t": "TER",
+"h": "Teradyne (TER) Stock May Trade At A Premium On Robotics Profit News"
+},
+"Redefining Robotics": {
+"p": [
+"36Kr"
+],
+"n": 1,
+"t": null,
+"h": "UISEE Files for Hong Kong IPO: Redefining Robotics Beyond Humanoid Designs"
+},
+"Startup CMES Robotics": {
+"p": [
+"Wowtale"
+],
+"n": 1,
+"t": null,
+"h": "Physical AI Robotics Startup CMES Robotics Raises USD 22.8M to Expand Dark Factory Business"
+},
+"Solactive Asia Robotics": {
+"p": [
+"Yahoo! Finance Canada"
+],
+"n": 1,
+"t": null,
+"h": "Solactive Asia Robotics & Artificial Intelligence Index NTR (DE000SLA60V4.SG)"
+},
+"$MS": {
+"p": [
+"TradingView"
+],
+"n": 1,
+"t": "MS",
+"h": "Agility Robotics resumes rally on factory deployment hopes, Morgan Stanley nod"
+},
+"Xtend AI Robotics": {
+"p": [
+"kalkine.ca",
+"StocksToTrade"
+],
+"n": 2,
+"t": "XTND",
+"h": "Xtend AI Robotics (NYSE:XTND) Penny Stock Jumps 11% Following $100.7 Million Backlog Milestone"
+},
+"Mind Robotics": {
+"p": [
+"Simply Wall St"
+],
+"n": 1,
+"t": null,
+"h": "Mech-Mind Robotics Technologies (SEHK:9615) - Stock Analysis"
+},
+"Priced As Robotics": {
+"p": [
+"Simply Wall St"
+],
+"n": 1,
+"t": null,
+"h": "Teradyne (TER) Stock May Be Fully Priced As Robotics Growth Gains Attention"
+},
+"Epicure Robotics": {
+"p": [
+"siliconindia"
+],
+"n": 1,
+"t": null,
+"h": "Epicure Robotics Raises $1 Million from Anicut Capital"
+},
+"Help Robotics": {
+"p": [
+"Howl.link"
+],
+"n": 1,
+"t": null,
+"h": "Omind Technologies Launches Mekaniks to Help Robotics Teams Fix Model Failures at the Source | EquityBulls"
+},
+"Expand Robotics": {
+"p": [
+"파이낸셜뉴스"
+],
+"n": 1,
+"t": null,
+"h": "South Korea’s ICH to Repay Convertible Bonds With 5 Billion Won Raise, Expand Robotics"
+},
+"$ISRG": {
+"p": [
+"AD HOC NEWS"
+],
+"n": 1,
+"t": "ISRG",
+"h": "Intuitive Surgical stock leads FDA robotic-surgery records"
+}
+},
+"2026-12-25": {
+"Agility Robotics": {
+"p": [
+"Yahoo Finance",
+"Startup Fortune",
+"Business Upturn"
+],
+"n": 4,
+"t": null,
+"h": "Santa Delivers Big Gains for Agility Robotics (AGLT) Investors"
+},
+"Richtech Robotics": {
+"p": [
+"Simply Wall St"
+],
+"n": 1,
+"t": null,
+"h": "Is Richtech Robotics (RR) Stock Price Too Rich For Its Sales?"
+},
+"Akerf Robotics": {
+"p": [
+"AI Funding Tracker"
+],
+"n": 1,
+"t": null,
+"h": "Akerf Robotics Funding: Seed Round Worth Tens of Millions of Yuan for Wall-Climbing Robots"
+},
+"Epicure Robotics": {
+"p": [
+"Indian Startup News"
+],
+"n": 1,
+"t": null,
+"h": "Bengaluru-based Epicure Robotics raises $1 million for robotic micro-cafés"
+},
+"X Robotics": {
+"p": [
+"www.marketscreener.com"
+],
+"n": 1,
+"t": null,
+"h": "Kazakhstan Stock Exchange : Trading in ETF US37954Y7159 (BOTZ KZ) of Global X Robotics & Artificial Intelligence ETF will be suspended on KASE from December 28"
+},
+"Stock As Robotics": {
+"p": [
+"Simply Wall St"
+],
+"n": 1,
+"t": null,
+"h": "How Investors Are Reacting To Teradyne Stock As Robotics Turns Profitable"
+},
+"$TER": {
+"p": [
+"Simply Wall St"
+],
+"n": 1,
+"t": "TER",
+"h": "How Investors Are Reacting To Teradyne Stock As Robotics Turns Profitable"
+},
+"Moke Robotics": {
+"p": [
+"AI Funding Tracker"
+],
+"n": 1,
+"t": null,
+"h": "Moke Robotics Funding: Angel-Plus Round of Hundreds of Millions of Yuan for Embodied AI"
+},
+"Swiss Robotics": {
+"p": [
+"Yahoo Finance"
+],
+"n": 1,
+"t": null,
+"h": "How Investors May Respond To DIC (TSE:4631) Swiss Robotics Investment"
+},
+"HAI Robotics": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": null,
+"h": "WINIT partners with HAI Robotics to modernize UK e-commerce warehouses"
+},
+"Xpeng Builds Robotics": {
+"p": [
+"TradingView"
+],
+"n": 1,
+"t": null,
+"h": "Xpeng Builds Robotics Team as It Ramps Up for Mass Production, With R&D Staff to Exceed 1,000 Next Year"
+},
+"Serve Robotics": {
+"p": [
+"TyN Magazine"
+],
+"n": 1,
+"t": null,
+"h": "T-Mobile US dishes up deal with Serve Robotics"
+},
+"$TMUS": {
+"p": [
+"TyN Magazine"
+],
+"n": 1,
+"t": "TMUS",
+"h": "T-Mobile US dishes up deal with Serve Robotics"
+},
+"$DASH": {
+"p": [
+"primetimer.com"
+],
+"n": 1,
+"t": "DASH",
+"h": "“This isn’t improvement it’s just replacement”: Netizens react to viral video of autonomous DoorDash delivery robots taking over the night street in Phoenix"
+},
+"Sherpa Mobile Robotics": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": null,
+"h": "Sherpa Mobile Robotics"
+},
+"Ambi Robotics": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": null,
+"h": "Ambi Robotics introduces AmbiVision for AI vision in distribution centers"
+},
+"$CHWY": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": "CHWY",
+"h": "MassRobotics and Chewy launch CHAMP Challenge seeking innovative warehouse automation"
+},
+"$FBIN": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": "FBIN",
+"h": "Knightscope robots to patrol Fortune 1000 hotel properties"
+}
+},
+"2026-12-26": {
+"Days Before Robotics": {
+"p": [
+"International Business Times"
+],
+"n": 1,
+"t": null,
+"h": "XPeng Co-President Sold HK$79 Million in Shares Days Before Robotics Funding Deadline"
+},
+"Serve Robotics": {
+"p": [
+"Simply Wall St"
+],
+"n": 1,
+"t": null,
+"h": "Serve Robotics (SERV) Stock Looks Fully Priced On Sales Today"
+},
+"Tech Robotics": {
+"p": [
+"TradingView"
+],
+"n": 1,
+"t": null,
+"h": "Tech Robotics S.A. Market Cap – GPW:TCR_C"
+},
+"Fox Robotics": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": null,
+"h": "VIDEO: Fox Robotics Trailer Truck Unloading Robot"
+},
+"ACE Robotics": {
+"p": [
+"Emergent"
+],
+"n": 1,
+"t": null,
+"h": "ACE Robotics Launches Three Dual-Brain Robots on Kairos 3.2"
+},
+"Pudu Robotics": {
+"p": [
+"AD HOC NEWS"
+],
+"n": 1,
+"t": null,
+"h": "Meituan stock: Pudu Robotics stake sale yields RMB 10.3 million"
+},
+"Fabric Robotics": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": null,
+"h": "Fabric Robotics"
+}
+},
+"2026-12-27": {
+"Buy Horizon Robotics": {
+"p": [
+"Finimize"
+],
+"n": 1,
+"t": null,
+"h": "BYD Subsidiary Agrees To Buy Horizon Robotics Shares"
+},
+"$BYD": {
+"p": [
+"Finimize",
+"Bamboo Works",
+"GlobalChinaEV",
+"AutoNext.co",
+"Gasgoo",
+"CnEVPost",
+"Asia Business Outlook",
+"China Labour Bulletin",
+"The Standard (HK)",
+"TipRanks",
+"Tech in Asia",
+"AD HOC NEWS"
+],
+"n": 17,
+"t": "BYD",
+"h": "BYD Subsidiary Agrees To Buy Horizon Robotics Shares"
+},
+"Horizon Robotics": {
+"p": [
+"Bamboo Works",
+"GlobalChinaEV",
+"AutoNext.co",
+"Dealroom",
+"CnEVPost",
+"China Labour Bulletin",
+"TipRanks",
+"The Standard (HK)",
+"Tech in Asia",
+"AD HOC NEWS"
+],
+"n": 15,
+"t": null,
+"h": "Horizon Robotics, BYD elevate smart vehicle collaboration"
+},
+"Xtend AI Robotics": {
+"p": [
+"Simply Wall St"
+],
+"n": 1,
+"t": "XTND",
+"h": "Xtend AI Robotics (NYSE:XTND) - Stock Analysis"
+},
+"Deepens Horizon Robotics": {
+"p": [
+"Gasgoo"
+],
+"n": 1,
+"t": null,
+"h": "BYD Deepens Horizon Robotics Partnership With Potential HK$780 Million Investment"
+},
+"Cmes Robotics": {
+"p": [
+"매일경제"
+],
+"n": 1,
+"t": null,
+"h": "[Top 5 Most Searched] BH, Hantec, Hyundai AutoEver, Cmes Robotics and LG Electronics Lead AI Stock Searches"
+},
+"Raise Horizon Robotics": {
+"p": [
+"Asia Business Outlook"
+],
+"n": 1,
+"t": null,
+"h": "BYD to Raise Horizon Robotics Stake With $50 Million Chip Investment"
+},
+"Now Robotics": {
+"p": [
+"아시아경제"
+],
+"n": 1,
+"t": null,
+"h": "Now Robotics Develops Humanoid Robot Powered by Domestic AI Chip, Targets 2027 Commercialization"
+},
+"DEEP Robotics": {
+"p": [
+"FinancialContent"
+],
+"n": 1,
+"t": null,
+"h": "DEEP Robotics Launches DeepNav for Map-Free Robot Navigation"
+},
+"Most Underappreciated Robotics": {
+"p": [
+"TIKR.com"
+],
+"n": 1,
+"t": null,
+"h": "Amazon Is “One of the Most Underappreciated Robotics Plays.” Goldman’s Cost Math Says Retail Margins Have Room to Run"
+},
+"$AMZN": {
+"p": [
+"TIKR.com"
+],
+"n": 1,
+"t": "AMZN",
+"h": "Amazon Is “One of the Most Underappreciated Robotics Plays.” Goldman’s Cost Math Says Retail Margins Have Room to Run"
+},
+"$GS": {
+"p": [
+"TIKR.com"
+],
+"n": 1,
+"t": "GS",
+"h": "Amazon Is “One of the Most Underappreciated Robotics Plays.” Goldman’s Cost Math Says Retail Margins Have Room to Run"
+},
+"Boston Dynamics": {
+"p": [
+"파이낸셜뉴스"
+],
+"n": 1,
+"t": null,
+"h": "Boston Dynamics to Hire Program Lead for Mass Production of Atlas 'Robot Hand'... 'Weekly Meetings With Korean Suppliers'"
+},
+"Doosan Robotics": {
+"p": [
+"머니투데이"
+],
+"n": 1,
+"t": null,
+"h": "Doosan Robotics to unveil 'Agentic Sanding' powered by NVIDIA Physical AI at CES"
+},
+"Unitree Robotics": {
+"p": [
+"MEXC"
+],
+"n": 1,
+"t": null,
+"h": "What Is Unitree Robotics? How to Buy and Short It on MEXC"
+},
+"Deepening Horizon Robotics": {
+"p": [
+"AD HOC NEWS"
+],
+"n": 1,
+"t": null,
+"h": "BYD Rolls Out City Navigation to 3 Million Drivers While Deepening Horizon Robotics Ties"
+},
+"Ambi Robotics": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": null,
+"h": "Ambi Robotics launches AI Skill Suite, powered by AmbiOS"
+},
+"Fetch Robotics": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": null,
+"h": "Fetch Robotics"
+}
 }
 },
 "shown": [
 {
-"date": "2026-12-21",
+"date": "2026-12-28",
 "names": [
-"AGILITY",
-"AGLT"
+"HORIZON",
+"BYD"
 ],
 "words": [
-"adding",
-"agility’s",
-"agltw",
-"ahead",
-"best",
-"billion",
-"committed",
-"customers",
-"deals",
-"deliveries",
-"demonstrate",
-"deployment",
-"digit",
-"explodes",
-"give",
-"grades",
-"happening",
-"high",
-"higher",
-"investors",
-"jumps",
-"lead",
-"looks",
-"marching",
-"market",
-"million",
-"multi-billion-dollar",
-"nasdaq",
-"next-generation",
-"opportunity",
-"opposable",
-"orders",
-"reaches",
-"rise",
-"rklb",
-"rocket",
-"shares",
-"soars",
-"space",
-"spacex",
-"spcx",
-"stock",
-"strides",
-"strongest",
-"takes",
-"targets",
-"tech",
-"thumbs",
-"touting",
-"upbeat",
-"update",
-"week",
-"what's"
-]
-},
-{
-"date": "2026-12-21",
-"names": [
-"AMAZON"
-],
-"words": [
-"acquires",
-"amzn",
-"automated",
-"automation",
+"accelerates",
+"agrees",
+"alliance",
+"approval",
 "backs",
-"beginning",
-"betting",
-"bezos-backed",
-"billion",
-"climbs",
-"delivery",
-"developers",
-"fauna",
-"filics",
-"firm",
-"founder",
-"gains",
-"home",
-"jeff",
-"last-mile",
-"quietly",
-"raises",
-"rivr",
-"root",
-"round",
-"sprout",
-"startup",
-"stock",
-"swiss",
-"take",
-"valuation",
-"warehouse"
+"boost",
+"britain",
+"buys",
+"byd's",
+"charging",
+"chinese",
+"chip",
+"chipmaker",
+"city",
+"collaboration",
+"committing",
+"consumer",
+"cooperation",
+"deal",
+"deepening",
+"deepens",
+"discounted",
+"drivers",
+"driving",
+"earlier",
+"elevate",
+"embodied",
+"enters",
+"extra",
+"five-year",
+"framework",
+"fronts",
+"increase",
+"investment",
+"level",
+"locks",
+"mapping",
+"million",
+"moves",
+"navigation",
+"network",
+"output",
+"overseas",
+"pact",
+"partnership",
+"placement",
+"potential",
+"proposes",
+"puts",
+"raise",
+"roadmap",
+"rolls",
+"sets",
+"share",
+"shares",
+"single",
+"site",
+"smart",
+"stake",
+"strategic",
+"subscription",
+"subsidiary",
+"supply",
+"tie-up",
+"ties",
+"unit",
+"unlisted",
+"vehicle",
+"volkswagen",
+"warrants",
+"widens",
+"wider",
+"without"
 ]
 },
 {
-"date": "2026-12-22",
+"date": "2026-12-28",
 "names": [
 "AGILITY"
 ],
 "words": [
-"advance",
 "aglt",
-"behind",
-"brewing",
-"days",
-"dcvc",
-"deliveries",
+"christmas",
+"customer",
+"delivers",
+"deployment",
+"earn",
+"explained",
 "extending",
-"eye-popping",
-"focus",
-"funds",
+"factory",
+"friday",
+"friday's",
+"gain",
+"gains",
 "going",
-"high",
-"hits",
-"humanoids",
-"investing",
-"just",
+"grows",
+"hopes",
+"investors",
+"january",
+"maker's",
+"midday",
 "million",
+"month",
+"monthly",
 "morgan",
+"movers",
+"nasdaq",
+"nearly",
 "orders",
-"picks",
-"plans",
-"puts",
+"pipeline",
+"rallies",
 "rally",
-"recap",
-"robotics’",
-"sell",
-"short",
-"squeeze",
+"resumes",
+"santa",
+"session",
+"shares",
+"soars",
 "stanley",
+"still",
 "stock",
-"two-day",
-"weekly",
-"what's",
-"what’s"
+"surges",
+"surging",
+"thin",
+"today",
+"trade",
+"tripled",
+"unlock",
+"what's"
 ]
+}
+],
+"list_shown": [
+{
+"date": "2026-12-24",
+"w": [
+"centers",
+"deliver",
+"largest",
+"logistics",
+"magazino",
+"order",
+"ready",
+"robot",
+"zalando"
+],
+"n": []
+},
+{
+"date": "2026-12-24",
+"w": [
+"agility",
+"aglt",
+"comes",
+"composite",
+"focus",
+"humanoid",
+"nasdaq",
+"robotics",
+"stock"
+],
+"n": []
+},
+{
+"date": "2026-12-24",
+"w": [
+"commerce",
+"hai",
+"modernize",
+"partners",
+"robotics",
+"warehouses",
+"winit"
+],
+"n": []
+},
+{
+"date": "2026-12-24",
+"w": [
+"780",
+"billion",
+"china",
+"climbs",
+"cny",
+"gains",
+"humanoid",
+"limit",
+"midday",
+"pare",
+"robot",
+"shares",
+"stocks",
+"surge",
+"turnover",
+"wave"
+],
+"n": [
+"780.7"
+]
+},
+{
+"date": "2026-12-24",
+"w": [
+"automated",
+"brings",
+"closer",
+"computing",
+"edge",
+"explains",
+"handling",
+"logistics",
+"material",
+"toyota"
+],
+"n": []
+},
+{
+"date": "2026-12-24",
+"w": [
+"161",
+"2026",
+"504",
+"agility",
+"anastasia",
+"awarded",
+"counsel",
+"general",
+"incentive",
+"lang",
+"plan",
+"robotics",
+"rsus",
+"under"
+],
+"n": [
+"161504"
+]
+},
+{
+"date": "2026-12-24",
+"w": [
+"beginning",
+"finding",
+"intuitive",
+"ion",
+"just",
+"lung",
+"robot",
+"tiny",
+"tumors"
+],
+"n": []
+},
+{
+"date": "2026-12-24",
+"w": [
+"brains",
+"canopy",
+"compute",
+"electricity",
+"politics",
+"revolution",
+"trains"
+],
+"n": []
+},
+{
+"date": "2026-12-24",
+"w": [
+"601",
+"684",
+"agility",
+"ceo",
+"johnson",
+"receives",
+"robotics",
+"rsus"
+],
+"n": [
+"601684"
+]
+},
+{
+"date": "2026-12-24",
+"w": [
+"analysis",
+"automation",
+"ease",
+"integration",
+"interact",
+"packaging",
+"says",
+"shifts",
+"warehouse"
+],
+"n": []
+},
+{
+"date": "2026-12-23",
+"w": [
+"autonomous",
+"how",
+"interview",
+"khaimah",
+"preparing",
+"ras",
+"transport"
+],
+"n": []
+},
+{
+"date": "2026-12-23",
+"w": [
+"buying",
+"call",
+"heavy",
+"nyse",
+"option",
+"robotics",
+"sees",
+"stock",
+"xtend",
+"xtnd"
+],
+"n": []
+},
+{
+"date": "2026-12-23",
+"w": [
+"bringing",
+"capture",
+"founder",
+"interview",
+"markerless",
+"motion",
+"nodal",
+"robot",
+"training",
+"workplace"
+],
+"n": []
+},
+{
+"date": "2026-12-23",
+"w": [
+"china",
+"controls",
+"could",
+"export",
+"orders",
+"robot",
+"shift",
+"taiwan"
+],
+"n": []
+},
+{
+"date": "2026-12-23",
+"w": [
+"billion",
+"extension",
+"quantum",
+"reaches",
+"series",
+"systems",
+"valuation"
+],
+"n": [
+"11"
+]
+},
+{
+"date": "2026-12-23",
+"w": [
+"after",
+"agility",
+"humanoid",
+"listing",
+"morgan",
+"robot",
+"robotics",
+"stanley",
+"surges"
+],
+"n": []
+},
+{
+"date": "2026-12-23",
+"w": [
+"battery",
+"could",
+"help",
+"laser",
+"manufacturers",
+"marking",
+"meet",
+"passport",
+"requirements"
+],
+"n": []
+},
+{
+"date": "2026-12-23",
+"w": [
+"amazon",
+"but",
+"every",
+"fauna",
+"home",
+"humanoid",
+"learning",
+"robotics",
+"sprout",
+"still",
+"wants"
+],
+"n": []
+},
+{
+"date": "2026-12-23",
+"w": [
+"2027",
+"camera",
+"ces",
+"learning",
+"perception",
+"robosense",
+"robot",
+"spatial",
+"unveil"
+],
+"n": []
+},
+{
+"date": "2026-12-23",
+"w": [
+"amazon",
+"automation",
+"backs",
+"filics",
+"round",
+"warehouse"
+],
+"n": [
+"15.8"
+]
+},
+{
+"date": "2026-12-28",
+"w": [
+"agentic",
+"ces",
+"doosan",
+"nvidia",
+"physical",
+"powered",
+"robotics",
+"sanding",
+"unveil"
+],
+"n": []
+},
+{
+"date": "2026-12-28",
+"w": [
+"certain",
+"china",
+"controls",
+"export",
+"imposes",
+"related",
+"robots",
+"technology"
+],
+"n": []
+},
+{
+"date": "2026-12-28",
+"w": [
+"approval",
+"billion",
+"credit",
+"humanoid",
+"jumps",
+"lines",
+"revenue",
+"rmb",
+"shareholder",
+"ubtech",
+"wins"
+],
+"n": [
+"2.2"
+]
+},
+{
+"date": "2026-12-28",
+"w": [
+"backs",
+"buys",
+"byd",
+"chipmaker",
+"horizon",
+"more",
+"robotics",
+"volkswagen"
+],
+"n": []
+},
+{
+"date": "2026-12-28",
+"w": [
+"agility",
+"earn",
+"has",
+"month",
+"orders",
+"robotics",
+"still",
+"stock",
+"tripled"
+],
+"n": []
 }
 ]
 }

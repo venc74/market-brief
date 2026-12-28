@@ -1,232 +1,236 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-28",
  "news": [
   {
-   "headline": "US and China agree to extend their trade truce for 6 months until July - AP News",
-   "source": "AP Business",
+   "headline": "Trump says China export controls bill will become law without his signature",
+   "source": "FT World",
    "why": "",
-   "source_text": "US and China agree to extend their trade truce for 6 months until July - AP News US and China agree to extend their trade truce for 6 months until July AP News US and China agree 6-month extension to trade truce Treasury secretary Scott Bessent says two nations agree to move Busan Agreement expiration to July US, China agree to extend trade truce for six months despite chip tensions - Reuters US, China agree to extend trade truce for six months despite chip tensions Reuters US, China trade truce lends Christmas lift to stocks - Reuters US, China trade truce lends Christmas lift to stocks Reuters U.S., China extend trade truce by six months as Trump weighs AI chip export bill The U.S. and China agreed to extend their trade truce through July 10, as President Donald Trump weighs legislation tightening AI chip export controls.",
-   "published": "2026-12-24T05:05Z",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbW11dGdaMVZWZWx5bmdBUHFwZnFuMTE0MEpvd3B2OVVPNVh4TTdYdGdaSnpKVlNTSVQzMzhpUzYzZGtYVEo3dmxjUUhaVTZQcDNxb1JKcldJeGk3TFBObkFzUVptdjQ5Qk8zZ0JlZTJWdzZsR3BPdGt4MHRiUHFGTzNDR1ZrTS1hdmJiaTBraw?oc=5",
+   "source_text": "Trump says China export controls bill will become law without his signature President reverses pledge to sign legislation on the grounds that it is ‘bad and dangerous’ for the US Trump says he won’t sign chips export control bill but it will become law without him - AP News Trump says he won’t sign chips export control bill but it will become law without him AP News Trump won’t sign China export controls bill but says it will become law President reverses pledge to sign legislation on the grounds that it is ‘bad and dangerous’ for the US Trump says he will let export-control bill become law without his signature If Trump neither signs the chip export bill nor vetoes it within 10 days of receiving the legislation, the bill automatically becomes law. Trump will not sign China AI chip bill but will let it become law - Reuters Trump will not sign China AI chip bill but will let it become law Reuters Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation - Reuters Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation Reuters Trump says he will sign a bill curbing China’s access to advanced US computing chips - AP News Trump says he will sign a bill curbing China’s access to advanced US computing chips AP News What has Trump said on bill passed by Congress to restrict China's access to AI chips? - Reuters What has Trump said on bill passed by Congress to restrict China's access to AI chips? Reuters Explainer: Here's what's in the China chip curbs bill Trump will sign - Reuters Explainer: Here's what's in the China chip curbs bill Trump will sign Reuters US, China extend trade truce but Trump says he'll let controls on computer chip exports become law - AP News US, China extend trade truce but Trump says he'll let controls on computer chip exports become law AP News Stocks hesitant as US bill to curb China's chip access casts shadow - Reuters Stocks hesitant as US bill to curb China's chip access casts sh",
+   "published": "2026-12-27T23:35Z",
+   "link": "https://www.ft.com/content/120bf049-ffde-40fb-bb4c-41c19b6a989d?syn-25a6b1a6=1",
    "also": [
     {
      "source": "Reuters Business",
-     "headline": "US, China agree to extend trade truce for six months despite chip tensions - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPSU9ady1hTzdBNUE3cnp3SXNCd1JhV3BhX2g2RUg5ZG81RXZVTC13V0xTOElyMUNzcUp3bzhxUG8zYWVxX2JtUHU4UnllY3dEVXFMcHRHVEVKaGJjRTFJYlFXM0dINjVUdG0weTRPdE9ZVkp0M2VxTzBRTHBZSXlQOFFKTWJ1STBRS3FnVlpoV1ZUYVk5VXZ5WDJyZEJKZw?oc=5"
+     "headline": "Trump will not sign China AI chip bill but will let it become law - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMlI1em1EMVhDMS1PYVhCSktsS0hUQUNaSHdIeUw5dTQyUTlHOF8tRlc3ZG1JRnFHNnBGallLSERvYnJNT1VHeWJNajBsUFhSaExGeXBYdGx0UnlIZE5fQVRRX0d1anBkbkVGdTZSbjhCejdIM2NUUjBlV3dhaDlPbGFydFRqUDd6cC1oWTl5RUQwSDd6eHNRZm9uVzNLM2VYOC1nTjlOV1lUaUpLMmh2RlJBa0tQUnZ2WXVEag?oc=5"
     },
     {
      "source": "Reuters Business",
-     "headline": "US, China trade truce lends Christmas lift to stocks - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSTV0bERUNHV5QVIxUUswY01oa2dLVGxHSlVUUHR5VXgzRGZLRTJhbERqM0tCSVJrWjVTY2ZnWXRJZW10UUlyVW1DY1M3M0ZwcmpfNWFZUGlvNU0yMVpTeDV1YmVtQWFCODYyd3pEN2dTdHFVVE13UzZHZi10QTlTaU9rYw?oc=5"
+     "headline": "Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGUzaHMzTlBpejdiQzZQU1VYUUZWdUpPTDdpR0U4ZmpvLUlxb3lxY2VYV2F5WmdmZDNDcGMtaURZUFpqVkFLOXgtRTBHaF9JQkh4ZWN0aHQ4eThKZ3VOZjA5NlM0cjhqb0NFNXAxbkVyT1IyWmZNTzZpU3FYMDFaSnM3OTktYU1pOEpoUWhJcWtlTExleGxhaWxSekZ3enlwZVBDcGNoWQ?oc=5"
+    },
+    {
+     "source": "Reuters Business",
+     "headline": "What has Trump said on bill passed by Congress to restrict China's access to AI chips? - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOb3BBVmdUQUFIX3NvSWJWbk5PeDhEd2R0Vm5YVHBsNVBhWGZfdjV0UEhqMVJzcW5xZkkxd1ktZ1lDLVlQXzRzOTZqUTFqVng4S3dPUTF5ZENiUXllbGQzOXYxYlIwcXQzYm4xVDJjNEZEUE5Sb0NuVGhHM0kzNy1kaG1kb3Q0VVdKTUxEdUZ3cTl2a2JVelRaOFhVNnNtZkNvSDBaVkhuY0lPMHViY05ZcmJnTktjNlZzeU5tWlpLWWYwaWRMYXJV?oc=5"
+    },
+    {
+     "source": "Reuters Business",
+     "headline": "Explainer: Here's what's in the China chip curbs bill Trump will sign - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObVliSW95NnN4dG02UXJsWlVkQ0lvOTR2X2dyYkpxX3dZQWRHb0taNXBDWjN2c2trRGgzQi02Y185RGltUS0ybUNuMW1CYXRpeWRnZnJKaU90QlB1UHNmcHV1UG9RSzY0ejBoZ3FIY2hzY2t3NHBZc1RrVl9iVVdFcHFwbmI3Qm1JUzdpaFE0WTFJdWlOcTJ0NXNmdlEteGNQSWdJeTRwZ3B2UDctdF83dmRrQQ?oc=5"
+    },
+    {
+     "source": "AP Business",
+     "headline": "Trump says he won’t sign chips export control bill but it will become law without him - AP News",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPa3RMaS1tNHR6NmJWeVp1WGo2SXlDZ2hLcGZCalhITFhoWDNKdlBRVjhkUzBxOGppLVEyQnJNc3VQYU4tM3FHZUdFc2ZEc3FzTUxzeGF2aWxzN2pMTzR0ZjhNWTJFVFpZQmtMTG5ZZXBqR1RGU0JXLVlBRHlRWnZyaG15QVJwaXZXazhYS0dNZzJaQWFSMUh3QQ?oc=5"
+    },
+    {
+     "source": "AP Business",
+     "headline": "Trump says he will sign a bill curbing China’s access to advanced US computing chips - AP News",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPek9vODFCTnNNb2FWZndmMFdiVGVpUm53R084UmxVenREaXNLZlQ3TDF4ODlIOVVhck5UNU95c2dRWUdNcmNNYTZLclU2aGxKSEtCVmhwczJoSDVjUENpekRwLXY3SWtRenRmbUcxSVpOWDRoSnFhQjJiYTFzVEFhdlY3ZnkzVzNnUVpXMUxKdWxOUnVyRUtTVnhQVHVIZw?oc=5"
+    },
+    {
+     "source": "AP Business",
+     "headline": "US, China extend trade truce but Trump says he'll let controls on computer chip exports become law - AP News",
+     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbW11dGdaMVZWZWx5bmdBUHFwZnFuMTE0MEpvd3B2OVVPNVh4TTdYdGdaSnpKVlNTSVQzMzhpUzYzZGtYVEo3dmxjUUhaVTZQcDNxb1JKcldJeGk3TFBObkFzUVptdjQ5Qk8zZ0JlZTJWdzZsR3BPdGt4MHRiUHFGTzNDR1ZrTS1hdmJiaTBraw?oc=5"
     },
     {
      "source": "Financial Times",
-     "headline": "US and China agree 6-month extension to trade truce",
-     "link": "https://www.ft.com/content/07d20f82-4e8e-45da-98a8-cd3a722f23c5?syn-25a6b1a6=1"
+     "headline": "Trump won’t sign China export controls bill but says it will become law",
+     "link": "https://www.ft.com/content/120bf049-ffde-40fb-bb4c-41c19b6a989d?syn-25a6b1a6=1"
     },
     {
      "source": "CNBC",
-     "headline": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
-     "link": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "САЩ и Китай се споразумяха да удължат търговското примирие с 6 месеца до юли"
-  },
-  {
-   "headline": "Indian shares subdued as US inflation data reinforces rate hike bets - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Indian shares subdued as US inflation data reinforces rate hike bets - Reuters Indian shares subdued as US inflation data reinforces rate hike bets Reuters",
-   "published": "2026-12-24T04:53Z",
-   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPelJoUmd5U2FEQkl0dm9UeFY3VmkybDdaWXYyc0xOcWd0bnJDcXB6OUJlWEdJMU1aQzg1Q1luOVVGZTk0ZEFqYkxmVUxDN0Z3bWdOVDVReDBXSHJpXzFnNzJnU1RWdEVLaFJFYTFDd2tBOTdJWG1JSF9IeEVXZU5UVnFqajgtcFhVNUtwbnM5N2xJbm5UOTM1UnZjclJucE5EaVp3Y2ZqX3RoNkR2THctOFM2SnZrV25vcjY1TWktU1dyUQ?oc=5",
-   "ours": [],
-   "headline_bg": "Индийските акции са потиснати, тъй като данните за инфлацията в САЩ засилват залозите за повишаване на лихвите"
-  },
-  {
-   "headline": "After Nvidia scandal, Trump must sign, veto or ignore AI chip export restrictions - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "After Nvidia scandal, Trump must sign, veto or ignore AI chip export restrictions - Reuters After Nvidia scandal, Trump must sign, veto or ignore AI chip export restrictions Reuters",
-   "published": "2026-12-23T17:51Z",
-   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOa2hCTXVSTTg0bzN2cXJPVnhOX2pxeUExWVVlMW5GNWowYlpiWWI3dklZcWFEVG9GRTZRY0xXTUpGcGk5dUNyaFE4QW1CZ1ZtWDY0Q25wTEtvZGJ6ZWVYTHNGN3JlTGNfd0NSZ3RvNjQ4eXh3eGtRcDY1SzZaZ2VSc1NvXzNVZTRubndMQUxZcFU3N1VKNVFlZXFzRVVjRFBwSUQzOTREVml4cG5RT01xX0RMSEtkNlhtMEZrbkcyT1VFbWtHQU9Hd2Z6QjY?oc=5",
-   "ours": [],
-   "headline_bg": "След скандала с Nvidia, Trump трябва да подпише, наложи вето или да игнорира ограниченията за износ на AI чипове"
-  },
-  {
-   "headline": "Trump leaves open whether he’ll sign AI chip export control bill",
-   "source": "CNBC",
-   "why": "",
-   "source_text": "Trump leaves open whether he’ll sign AI chip export control bill Trump said “we’ll see” when asked whether he would sign bipartisan legislation tightening U.S. export controls on advanced AI chips bound for China.",
-   "published": "2026-12-23T16:04Z",
-   "link": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html",
-   "ours": [],
-   "headline_bg": "Trump оставя отворен въпроса дали ще подпише законопроекта за контрол върху износа на AI чипове"
-  },
-  {
-   "headline": "ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia",
-   "source": "CNBC",
-   "why": "",
-   "source_text": "ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia ASML is pushing back against U.S. legislation that could restrict its ability to sell and service certain chipmaking machines in China.",
-   "published": "2026-12-23T17:10Z",
-   "link": "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html",
-   "ours": [],
-   "headline_bg": "ASML планира лобистка кампания срещу американския законопроект за AI чипове, насочен срещу Nvidia"
-  },
-  {
-   "headline": "Oil falls on Trump comments ruling out immediate Iran action - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Oil falls on Trump comments ruling out immediate Iran action - Reuters Oil falls on Trump comments ruling out immediate Iran action Reuters",
-   "published": "2026-12-24T04:03Z",
-   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNRGNNWTJFb0VDQUZrQTJmYjJoQ0RGMUJSbU5ZQzliQXowcnpnMlRlWVk5dXhNaVEzaUluWkw2OExTSFdsVm91Tm0zZmx5dy1Valpxb1JzLWNQWVVQNk42M3JQTW41cjdveUg1ajJNb3hTRmxqc1YxRG1sU2ZJYnFxQnJEdTVJdU53UlhDbnNmZ1hNbTJDRXY1ZnM3U3daOWkyYUFoUTNOazhycDhhX2V5ZmRna1oySTUtc09XMVlDWDE1cF9oNlVKbnBpaw?oc=5",
-   "ours": [],
-   "headline_bg": "Петролът пада след коментари на Trump, изключващи незабавни действия срещу Иран"
-  },
-  {
-   "headline": "US eyes $45bn windfall from EU ban on Russian LNG",
-   "source": "Financial Times",
-   "why": "",
-   "source_text": "US eyes $45bn windfall from EU ban on Russian LNG US ambassador to Belgium Bill White tells the FT that there is a ‘huge gap’ that America is going to fill",
-   "published": "2026-12-24T05:00Z",
-   "link": "https://www.ft.com/content/dc06fb37-a001-4710-bc43-ad726bc495ae?syn-25a6b1a6=1",
-   "ours": [],
-   "headline_bg": "САЩ очакват приход от 45 млрд. долара от забраната на ЕС върху руския LNG"
-  },
-  {
-   "headline": "Bank of Canada reached a clear consensus to raise interest rate to reduce inflation risk, deliberations show - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Bank of Canada reached a clear consensus to raise interest rate to reduce inflation risk, deliberations show - Reuters Bank of Canada reached a clear consensus to raise interest rate to reduce inflation risk, deliberations show Reuters",
-   "published": "2026-12-23T20:49Z",
-   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcnl2YkR5M0JHVzZZLUl5VjZPb1FPR3BnODJoREI4LXlyMmFpa2VTYnBSblNZZUVDUkhqUDljSkVkWnFJdzZybHc4ZTg0bTFFRUhGNmhTb0NBa09MX1RqR2hxNHBoZG9TelVmUWIyOGNnZ2psbUxUdkFtUTdNSTBVS2ctTzFKdnVGdVh1N0UyMDk2dHpUSFBVMEpFRGwtd2ZITFpLU2ZnN3dDVUYxT1BUazRqZEN2cjFwTFFPUm1wUUN3MlNR?oc=5",
-   "ours": [],
-   "headline_bg": "Bank of Canada постигна ясен консенсус за повишаване на лихвения процент с цел намаляване на инфлационния риск, показват разискванията"
-  },
-  {
-   "headline": "House Democrats hire new top lawyer to take on Trump's 'abuse of power' - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "published": "2026-12-24T02:53Z",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNOGMzUDJCVE1zWjRlRkE0RTlGRG5hNmlSeFVaNDRSSVdDeVMyTnFZTzJlYjI1NXpHc2NEd0FkTzdnZ205TzFOSE5DdG5LVFNYcFd0bHNxbUtfQVJ3ZWt3ZDU0cW1NZ3NDeXJYQWstY1E2el9wQlYwSjRPUkFIdUlpcERWN1ZUUTRhQXhqZklCSjdyVDY1VlpoZWtoNmRyRHpRWVR2WE9CZU1uU0NPb1VNTTBRS0pCdw?oc=5",
-   "also": [
-    {
-     "source": "AP Business",
-     "headline": "Democrats who campaigned on affordability lay out 2027 plans on wages, childcare and housing - AP News",
-     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNaWc2Z1J6OTFTQ24wVjdtaUlVdmlKR1JlYUdVOGtYMkVUMUM2WDhmQ3lCQ1dTU0hXUkRqMzFBWG5vUExqRkVYYU1HQUllXzV4TU55N3ZSTUR4NzBoSDJhY0VrSWgtckg2UVFPOWZ5dEFINVpEbkxNX1kwRzQtWmEta1BoYVRrU04xS1lWblB6ZUdQUVlLV3pDaWNUQTRJVXMzU2kzV1k4VWtKNVpsVmtfVA?oc=5"
-    },
-    {
-     "source": "CNBC",
-     "headline": "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrats gain power",
-     "link": "https://www.cnbc.com/2026/12/23/trump-crypto-world-liberty-financial-uae-spy-sheikh.html"
-    },
-    {
-     "source": "FT World",
-     "headline": "Democrats acquire the ‘Jesus-speak secret sauce’",
-     "link": "https://www.ft.com/content/23cfee43-bc69-4a78-bbef-f0524f6ad4a6?syn-25a6b1a6=1"
-    }
-   ],
-   "forced_theme": "Democrats–Trump",
-   "forced": "theme",
-   "ours": [],
-   "headline_bg": "Демократите в Камарата на представителите наемат нов главен юрист за справяне със „злоупотребата с власт“ на Trump"
-  },
-  {
-   "headline": "Clint Eastwood, tough-guy movie star and Oscar-winning director, dies at 96 - AP News",
-   "source": "AP Business",
-   "why": "",
-   "published": "2026-12-23T14:58Z",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVlRiSHVJWGhCV0RuU2FTSW8wcjZOSEJBRzRTR2l1MkFSNl84bGxiaFo1dV9FWmdpNnZMRjJsLURxS2pLREVtSHZmU1JYZkFzcFYzQ0liem9ZY3FSMlJIWUNGTFp5STNoSHRqV2VDeUNlWWNXLVpxeUlZNURVc0VONzBFOS16Zw?oc=5",
-   "also": [
-    {
-     "source": "CNBC",
-     "headline": "Clint Eastwood, famed tough guy actor and Oscar-winning director, dies at 96",
-     "link": "https://www.cnbc.com/2026/12/23/clint-eastwood-dies-at-96-hollywood-actor.html"
+     "headline": "Trump says he will let export-control bill become law without his signature",
+     "link": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
     },
     {
      "source": "Reuters World",
-     "headline": "Trump lauds Clint Eastwood's conservative politics after actor's death - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPaTBpWWQ3X01OQ2FqRE40V1ZBT2U2bTIzU19QS1dZMk1mVzYyRENscnFoRWVnaHp3cXRLX3hUNVhGd05TNWNjNHBadzUycExxMXplbHBRVXMyRGt6QjMwZmM0VVI4cldrclQyTzdrSjNEQTE2aE9xd05hdW9uWlB1cnkyazFCU0NXWVVqU1NISW1GZVpQUkRHQkN2blhOS005YW1VeHpVazZjYi14M0IxNk1DVQ?oc=5"
+     "headline": "Stocks hesitant as US bill to curb China's chip access casts shadow - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Trump казва, че законопроектът за контрол на износа към Китай ще влезе в сила без негов подпис"
+  },
+  {
+   "headline": "EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say - Reuters EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say Reuters",
+   "published": "2026-12-24T08:42Z",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ3BseWtsOFN5NzhOcW1UMzVnMXE4RmlUWHluSlhweWtDMGNpOUQxaGRnYkJNUHpid2JmSldSeUV1SDBkWFVDZ1JfNnBWOGFCMzJwS1k4UHJjY2YwR3BaN3EweU9FbnVhSXl5SW9YMGNoamdhV3BvNE9JWjF0WVdXaDhLR1cwbEJrcjNEVVFZWDFIeGMzYlFJTDhEUzhwak9odEtBYno4akY0TGtmQTA1NWZRUl9MUWlCbjZCalFraTJGd19hMnc?oc=5",
+   "ours": [],
+   "headline_bg": "ЕКСКЛУЗИВНО: Китай обмисля по-широки ограничения върху износа на редкоземни елементи в противопоставянето заради американския законопроект за чипове, според източници"
+  },
+  {
+   "headline": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+   "source": "CNBC",
+   "why": "",
+   "source_text": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates \"The Federal Reserve, not China, Russia, or anyone else, is our Country's biggest and most dangerous enemy\": Trump",
+   "published": "2026-12-28T02:29Z",
+   "link": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+   "ours": [],
+   "headline_bg": "Federal Reserve е „най-опасният враг“ на САЩ, казва Trump, призовавайки за по-ниски лихви"
+  },
+  {
+   "headline": "Wall St Week Ahead: Investors eye Fed minutes to close out volatile US stocks year - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "Wall St Week Ahead: Investors eye Fed minutes to close out volatile US stocks year - Reuters Wall St Week Ahead: Investors eye Fed minutes to close out volatile US stocks year Reuters Federal Reserve minutes dominate a holiday-shortened week, providing insight into inflation fight - AP News Federal Reserve minutes dominate a holiday-shortened week, providing insight into inflation fight AP News 2 big things we're watching in the stock market in the week ahead The Federal Reserve's December meeting minutes are the main event. Wall St Week Ahead Investors eye Fed minutes to close out volatile US stocks year - Reuters Wall St Week Ahead Investors eye Fed minutes to close out volatile US stocks year Reuters",
+   "published": "2026-12-24T10:03Z",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRWphYURCLU93bWx4YWhhN1Vib1JmSy1ZSmRBTExEdnFDcFA4U2VjSmJNNVd6bkNncWptbXBvN0lGUHIwWEl5ZF94U0JJYVJmTmdscFB3RTlrOWdrOXVWWDdvM3VmQkdCejFGTTRObHo4WENsMHVydEtmUFo0US1qY21OV0J6OVVad1JicUxBNk5sLWtmQ3dUOHZyRmh2QW1ORVg3X1MyeTZyMWhER05EYmNYTldrWDNYOFZpOUxWaTI?oc=5",
+   "also": [
+    {
+     "source": "Reuters Business",
+     "headline": "Wall St Week Ahead Investors eye Fed minutes to close out volatile US stocks year - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaEVOMlNKclRQcGxOSU1fTkhrQmRvc2FiQ2FiQ2c1TTNUUy1JcUR5QndOMHZhSFFjQ2JUNXFJMUhRQjdSVG50WjJySFVQcy1sUzZXRTU1NUJqQ0ZXazhSN0p1NXRTLV9VS2ZiLXBEMTdUbF90cTlXWEFfc0RXaXFBdGJIX2FqZ3BUcFc1emlKd0E1MEtVbnpaVTZpTEJqR1d1clZWaXBIUmZhNGJDS2N3QUJxMFg4SmNlWnBTSnpkOHY?oc=5"
     },
     {
      "source": "AP Business",
-     "headline": "Clint Eastwood fell in love with golf and Pebble Beach and they loved him back - AP News",
-     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOWGtkb3gtRW56a0thRUVTWHNWSVVnR01mWEo0anFuLTZwNmZQWmpJcF9IX1c5NWlJRlZXbGF5TjNpU1ktU2lZdVdGVDJGc3lzTXRaLXZfRDVGQUZxc3dWN1pxUTgyR0szVUFwWnRySW5aMWlSMzBfeTJoMTV3UFBqTlVUaUtpV3NBX0dOZzJOTmJPUkg4ZGRZ?oc=5"
-    }
-   ],
-   "forced_theme": "Clint–Eastwood",
-   "forced": "theme",
-   "ours": [],
-   "headline_bg": "Clint Eastwood, звезда в екшън филми и режисьор, носител на „Оскар“, почина на 96-годишна възраст"
-  },
-  {
-   "headline": "SpaceX says it slowed Starlink in Ukraine over unauthorized drone use - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "published": "2026-12-23T22:40Z",
-   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOeVZMOVJzaVlpNUZ5MTRlaFRLRHdBRjBNcjllcXVKTjZFdFdYaEpaSDJNS1VkbmVsTGJPR1NucHhwVlhvQmprR1A4aEpnRkNSSFA3RUhkTlItc3VER0hrNW1aY3pGZVhFR0lrWFRXc2JTaF9jLVFKNHItaS0zODdpeWp1OGNLa3poclRxMUJzajhkNUppWTNOUElEMno1MEwyS1FPTXBWeFU2ZmJCWVJ2eEhHTUM5NVdJeFhfS3hReTBjQQ?oc=5",
-   "also": [
-    {
-     "source": "Financial Times",
-     "headline": "The SpaceX moonshot | FT Film",
-     "link": "https://www.ft.com/video/8292ff92-5ed6-4f0d-8a86-1b91a4e5c805?syn-25a6b1a6=1"
+     "headline": "Federal Reserve minutes dominate a holiday-shortened week, providing insight into inflation fight - AP News",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWTltYVpidEhHVVVlSkFIZTdIRktDSkxBbUxnaFRfTWtabjVJTUxqX1hxMmNhcjM4QzJNQjVRMmpRVlBENEd0X0dVU1dfWTJMLWplMFF0bWVveUlHYk90NFlxNEJYemF4YXF1VHZuM1R2OVNreHdiVUpfSDNDT1FCX0VTenNMbndhX3pQRnFJQlFXMm9XNU94bUczQ0FpbnY5MEZTNUxoczM?oc=5"
     },
     {
      "source": "CNBC",
-     "headline": "SpaceX just took a big step toward reusable rockets with historic double catch. Here's what analysts are saying",
-     "link": "https://www.cnbc.com/2026/12/23/spacex-historic-double-catch-analyst-reaction.html"
-    },
-    {
-     "source": "AP Business",
-     "headline": "SpaceX says satellite speed restrictions in Ukraine are tied to drone warfare use - AP News",
-     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOZ29KbGtWV3R3SUR2Ym9qYWNmLXU2aDZtY3RXYlJ1cHhueDFvbDR5cS1IdGRJV2xHOG5sWlRaYVRnMS1Fb1lLT0lNSzhibk5wS0l2RkNLRlBlc3dJQU94UFEtWUNUbXpsY2FxZGo2Tk5PMVdnMUIzelFjend1WnNJZFl3Q3hoWXBVTWhvMm5vNW1uWnhNN3Z0X2VjeXlJR0hlQVdQYzNnOThBT1paYWhhaUxnSVpTTHpVVlZzU09ValpUbnc?oc=5"
+     "headline": "2 big things we're watching in the stock market in the week ahead",
+     "link": "https://www.cnbc.com/investingclub/2026/12/27/2-big-things-were-watching-in-the-stock-market-in-the-week-ahead.html"
     }
    ],
-   "forced_theme": "SpaceX–Ukraine",
-   "forced": "theme",
    "ours": [],
-   "headline_bg": "SpaceX заявява, че е забавила Starlink в Украйна заради неоторизирано използване за дронове"
+   "headline_bg": "Wall St Week Ahead: Инвеститорите следят протоколите на Fed, за да приключат волатилната година за американските акции"
   },
   {
-   "headline": "6 major revelations from Apple TV’s Justin Timberlake docuseries - AP News",
+   "headline": "Gold drops 1% as Fed rate-hike bets, firm dollar weigh - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "Gold drops 1% as Fed rate-hike bets, firm dollar weigh - Reuters Gold drops 1% as Fed rate-hike bets, firm dollar weigh Reuters",
+   "published": "2026-12-28T06:06Z",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOYkdWMmhTeWFpN0YyUVVyTVBZd1BZbUhSVGxRNUVaN0pHemVLQ1JjY1FpamZCTVVLd2FDZkxMYWpVeU43QVFGSlJJQXhZc0NVdHZiZGFUNi1Vck4yd3ZCVWFyQlVQRGJXa0pFQmt2YUI2X3ktQXFodnpydDZtcWhIMnZUV20wRzE0MF8zTHprMFFQMkJuY2hGQ2dodw?oc=5",
+   "ours": [],
+   "headline_bg": "Златото пада с 1%, натиснато от залозите за повишаване на лихвите от Fed и силния долар"
+  },
+  {
+   "headline": "Core inflation in Japan's capital hits 1-1/2 year high, cements case for more BOJ hikes - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "Core inflation in Japan's capital hits 1-1/2 year high, cements case for more BOJ hikes - Reuters Core inflation in Japan's capital hits 1-1/2 year high, cements case for more BOJ hikes Reuters",
+   "published": "2026-12-24T23:40Z",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQSEJJOVlfaHZPS0tDRkdlWGp1a3NITDVWRGtrUFVJUEhhNVRNUHlpclNvalF4WkdySzdrWDVScjg2M3V1RlVYSlAxSUNkeFZZSFJfOGpLanY5NTltd2FaRlJkOS1Mc29xTjc3WS02VlVPTmx3VVJkWDZqVW9hMnV2eVdCTlhLUVk0REpNSW03NUpTbHZRc2lSd2NxdGlRc01wSGh1dU5nUUlfNDFLNUlvWmF0SjJYRWhQZ3c?oc=5",
+   "ours": [],
+   "translation_note": "преводът е пропуснат — несъответствие (липсва: 1, 1, 2, 2 year)",
+   "translation_rejected": "Базовата инфлация в японската столица достига най-високото ниво за 1,5 години, затвърждавайки аргументите за повече повишения от BOJ"
+  },
+  {
+   "headline": "China's industrial profit growth slows to 3-month low in November as demand stays weak - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "China's industrial profit growth slows to 3-month low in November as demand stays weak - Reuters China's industrial profit growth slows to 3-month low in November as demand stays weak Reuters",
+   "published": "2026-12-27T01:39Z",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVTlMbGpKQWJxLTFxNkE4Tm93aWgwM0JVdTZ0bzBieHo1WUNvVlBTU25HWC1WWWhyNHFMTlQ1TjZRWEtGQjVOSVQxSVNEOTRlMjRPWnRZTmxRYzU3Q2pYblppTzFYa3RJU2E4N2w2TklvaWtNbl9PVUVCS2UyTm1taGhaSTVHdmNMSGVSZERJaF9EME5JQi1SUWFScUtrSlAwc2c?oc=5",
+   "ours": [],
+   "headline_bg": "Ръстът на промишлените печалби в Китай се забавя до 3-месечно дъно през ноември, тъй като търсенето остава слабо"
+  },
+  {
+   "headline": "Chilean court orders extension of shutdown at Anglo American's copper mine - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "Chilean court orders extension of shutdown at Anglo American's copper mine - Reuters Chilean court orders extension of shutdown at Anglo American's copper mine Reuters",
+   "published": "2026-12-26T22:52Z",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQUTI1SXNLX1cya2lMVWJBSHdPX08tMlRwakZnLXVIcXdsWGFyb243bkZ0Q1dfV3lLUUNFWXNadEdOZlZPaGVNWlVPRGFGY2RsTk5uczNtbFoxeWE5M1dMNWNxU19IM2tNcVFGOWlkcnN2dENZSFhLUFFOaEo0eURNZkJxMnd3ODF4QkxBWDVfcmpha1ZEeVVrWEN1WllwUldhSTE3Z1Bjb0UtbV8tQ0t6RktxdWtUeTJQQ28yVA?oc=5",
+   "ours": [],
+   "headline_bg": "Чилийски съд нарежда удължаване на спирането на медната мина на Anglo American"
+  },
+  {
+   "headline": "US warship spotted off Cuba as fears of military strike mount - Reuters",
+   "source": "Reuters World",
+   "why": "",
+   "published": "2026-12-27T08:43Z",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQlVwTUh2Q0dnOWkzeGJsZUxUV3lKam93UVFMUGpMT1RaMjJSb2xFbjF2NUotS0hiWU5lQ0JieUlGR1dJNXp2bTJ6LWV5SVBXRnBTblhDUXI5cWRjczlLVWpUemFwZ3M4c1dkVDZLNngzQlFaRWtMSDZQaUFYbE1IN1lCYUNBS1ZUTmZlN0d2Yk1qNnJIZjRHamtSMlc1SzdaNkY4d0ljeUcyQQ?oc=5",
+   "also": [
+    {
+     "source": "AP Business",
+     "headline": "Dominican Republic seizes 70,000 gallons of diesel from ship headed to Cuba - AP News",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdjVoTG85aWdQT3VDd25Za29MZ3FCZUtvT2RFQjRHbFRxM1hNYWU1R0RxVnRDVDFWcFF5MURISUtBeGZ1V2pEUjNKRVlUWWpGcVlJazdZWnNtQmFEd3UtaU9GY1ZDaVk1MkFNVWhfd2R1SVhNaXd2VnIycEpKZ3dta3kwUGF6alpnUzdaLTB3VUpGdWhLV29PRkFLUkE?oc=5"
+    },
+    {
+     "source": "Reuters Business",
+     "headline": "Trump says Rubio speaking to Cuba, describes country as in 'a very weakened state' - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQWm9falNjamF0OGFPdTBoeHFxVUN3SzA4b1Z1d2VoTWY1VDl5MWdzcEZJSXZBeGwwU1o2cV96Q2xYdFBMRXp6dVBWYjFvbDRpUEYwZTNsWWVZT09vTXgzaGY1ZVBtMXNLMzhFdm9IcThnc1FacWhER0ZDRGpIVmVmVzZVS1N6SUtEczI3aGVRSkZ0Yzg0U01BU0JsZVF6d1FQbmNwVDVpSDlJcDdxOUZST1NMbnFuaDI0MGZKbXpn?oc=5"
+    },
+    {
+     "source": "CNBC",
+     "headline": "Lawmakers recoil from potential war with Cuba, as Trump intensifies threats",
+     "link": "https://www.cnbc.com/2026/12/27/lawmakers-recoil-from-potential-war-with-cuba-as-trump-intensifies-threats.html"
+    }
+   ],
+   "forced_theme": "Cuba",
+   "forced": "theme",
+   "ours": [],
+   "headline_bg": "Американски военен кораб забелязан край Куба, докато страховете от военен удар нарастват"
+  },
+  {
+   "headline": "Marriott gets his points, UCF ends Minnesota’s 9-game bowl winning streak at Cactus Bowl - AP News",
    "source": "AP Business",
    "why": "",
-   "published": "2026-12-23T17:10Z",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQV2ZqaEZDRkdVLVhEZF9waktZdnVnR211ZG1uNWg2T2paQXR5bjRJZHFJWUd6cEpXYncwOHJEVzBabXprd2R4ZlpCTkZYQlE5X0dNeXVBT19ma0NOTVZUM05lU01lOUhXTzUwcFJXMXQ2Mll1UjRKb2RySVdfZFFEZ0FPMjhaV3BoandKQ1hvSzkxSTVXRXhobXVDU1ZTc25DRVFB?oc=5",
+   "published": "2026-12-27T05:18Z",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOSnJZYVFmVW5yNjIxNUZTZVhMWU54UldVMFl4NEJOcERJQ01jaXVHOFBqQXIwVGs4YXFTOUFGUUVVR0ZiMGxvZVJZTEVValhXYTZzVnplbTZSV1JHc244QnhieXhyZEpRLUFUOTVDOHJMeko3ZHpSRFMwS3l1MHNxU2pxQkRHVWw5aFlGRlQwbjBVQ2J1VWc?oc=5",
    "forced": "ours",
    "ours": [
-    "AAPL"
+    "MAR"
    ],
-   "headline_bg": "6 важни разкрития от документалната поредица на Apple TV за Justin Timberlake"
+   "headline_bg": "Marriott вкарва точките, UCF прекъсва серията от 9 победи на Minnesota в купи на Cactus Bowl"
+  },
+  {
+   "headline": "Buffett's children remain in control at Berkshire... for now",
+   "source": "CNBC",
+   "why": "",
+   "published": "2026-12-26T13:52Z",
+   "link": "https://www.cnbc.com/2026/12/26/buffetts-children-remain-in-control-at-berkshire-for-now.html",
+   "forced": "ours",
+   "ours": [
+    "BRK-B"
+   ],
+   "headline_bg": "Децата на Buffett остават на власт в Berkshire... засега"
   }
  ],
  "window": {
-  "since": "2026-12-23T06:30:00+00:00",
-  "hours": 24.08,
-  "day_queries": 0,
+  "since": "2026-12-24T06:30:00+00:00",
+  "hours": 96.08,
+  "day_queries": 8,
   "sources": {
    "Reuters Business": {
-    "count": 50,
-    "oldest": "2026-12-23T11:37Z"
+    "count": 193,
+    "oldest": "2026-12-24T08:00Z"
    },
    "CNBC": {
     "count": 27,
-    "oldest": "2026-12-23T12:00Z"
+    "oldest": "2026-12-24T13:15Z"
    },
    "Financial Times": {
     "count": 10,
-    "oldest": "2026-12-23T19:28Z"
+    "oldest": "2026-12-27T17:00Z"
    },
    "AP Business": {
-    "count": 51,
-    "oldest": "2026-12-23T07:32Z"
+    "count": 179,
+    "oldest": "2026-12-24T09:00Z"
    }
   },
   "fetched": {
    "Reuters Business": 50,
    "CNBC": 27,
    "Financial Times": 10,
-   "AP Business": 51
+   "AP Business": 50
   },
   "dead": [],
   "front": {
@@ -234,39 +238,40 @@
    "Reuters World": 50
   },
   "front_dead": [],
-  "quote_pages": 0,
+  "quote_pages": 105,
   "pool_front": true,
-  "pool_total": 178,
-  "pool_used": 100,
+  "pool_total": 447,
+  "pool_used": 400,
   "to_model": {
-   "Reuters Business": 29,
-   "AP Business": 32,
+   "FT World": 3,
+   "Reuters World": 3,
    "CNBC": 27,
-   "FT World": 2,
-   "Reuters World": 1,
+   "AP Business": 175,
+   "Reuters Business": 183,
    "Financial Times": 9
   },
   "themes_in_pool": 12,
   "priority": {
-   "names": 33,
-   "hits": 1,
-   "in_pool": 1,
-   "beyond_limit": 1,
+   "names": 35,
+   "hits": 2,
+   "in_pool": 2,
+   "beyond_limit": 0,
    "tickers": [
-    "AAPL"
+    "BRK-B",
+    "MAR"
    ]
   }
  },
  "themes": [
   {
-   "key": "Democrats–Trump",
+   "key": "Trump–China",
    "names": [
-    "DEMOCRATS",
-    "TRUMP"
+    "TRUMP",
+    "CHINA"
    ],
-   "headline": "House Democrats hire new top lawyer to take on Trump's 'abuse of power' - Reuters",
-   "source": "Reuters Business",
-   "published": "2026-12-24T05:00Z",
+   "headline": "Trump says China export controls bill will become law without his signature",
+   "source": "FT World",
+   "published": "2026-12-28T04:54Z",
    "publishers": [
     "AP",
     "CNBC",
@@ -274,45 +279,358 @@
     "Reuters"
    ],
    "n_publishers": 4,
-   "n_headlines": 5,
+   "n_headlines": 30,
    "front": true,
    "items": [
     {
-     "title": "House Democrats hire new top lawyer to take on Trump's 'abuse of power' - Reuters",
+     "title": "Trump calls Taiwan part of China in social media post - Reuters",
      "source": "Reuters Business",
-     "published": "2026-12-24T02:53Z"
+     "published": "2026-12-28T04:54Z"
     },
     {
-     "title": "Democrats who campaigned on affordability lay out 2027 plans on wages, childcare and housing - AP News",
-     "source": "AP Business",
-     "published": "2026-12-23T12:00Z"
-    },
-    {
-     "title": "UAE ‘Spy Sheikh’ gives up 49% Trump crypto stake weeks before Democrats gain power",
+     "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
      "source": "CNBC",
-     "published": "2026-12-23T16:40Z"
+     "published": "2026-12-28T02:29Z"
     },
     {
-     "title": "Democrats seek to halt Trump's overhaul of agencies that oversee national parks, wildlife and energy - AP News",
+     "title": "Trump says he won’t sign chips export control bill but it will become law without him - AP News",
      "source": "AP Business",
-     "published": "2026-12-23T20:56Z"
+     "published": "2026-12-27T23:19Z"
     },
     {
-     "title": "Democrats acquire the ‘Jesus-speak secret sauce’",
+     "title": "Trump won’t sign China export controls bill but says it will become law",
+     "source": "Financial Times",
+     "published": "2026-12-27T23:35Z"
+    },
+    {
+     "title": "Trump says Rubio speaking to Cuba, describes country as in 'a very weakened state' - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-25T00:04Z"
+    },
+    {
+     "title": "Trump says he will let export-control bill become law without his signature",
+     "source": "CNBC",
+     "published": "2026-12-27T22:58Z"
+    },
+    {
+     "title": "Lawmakers recoil from potential war with Cuba, as Trump intensifies threats",
+     "source": "CNBC",
+     "published": "2026-12-27T22:45Z"
+    },
+    {
+     "title": "Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-24T18:00Z"
+    },
+    {
+     "title": "US wildlife officials were left in the dark when Trump upended an endangered species law - AP News",
+     "source": "AP Business",
+     "published": "2026-12-24T23:09Z"
+    },
+    {
+     "title": "Trump says he likes John McEntee but questions potential 2028 GOP hopeful's position on Iran - AP News",
+     "source": "AP Business",
+     "published": "2026-12-25T02:57Z"
+    },
+    {
+     "title": "Trump says he will sign a bill curbing China’s access to advanced US computing chips - AP News",
+     "source": "AP Business",
+     "published": "2026-12-25T08:08Z"
+    },
+    {
+     "title": "Kid Rock, golf and a pardon: Trump's clemency skirts rules, even for repeat lawbreaker - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-24T18:44Z"
+    },
+    {
+     "title": "Iran, his watches and 'Home Alone 2.' What Trump told kids and service members on Christmas Eve - AP News",
+     "source": "AP Business",
+     "published": "2026-12-25T01:23Z"
+    },
+    {
+     "title": "Trump will not sign China AI chip bill but will let it become law - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-28T03:53Z"
+    },
+    {
+     "title": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
+     "source": "CNBC",
+     "published": "2026-12-25T00:22Z"
+    },
+    {
+     "title": "What has Trump said on bill passed by Congress to restrict China's access to AI chips? - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-25T05:04Z"
+    },
+    {
+     "title": "Trump questions suspected Russian sabotage behind Serbia blasts - AP News",
+     "source": "AP Business",
+     "published": "2026-12-25T17:06Z"
+    },
+    {
+     "title": "US Democrats, some Republicans warn against Trump attack on Cuba - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-28T03:37Z"
+    },
+    {
+     "title": "US, China extend trade truce but Trump says he'll let controls on computer chip exports become law - AP News",
+     "source": "AP Business",
+     "published": "2026-12-24T19:02Z"
+    },
+    {
+     "title": "Trump seeks to ban remittances from US to Somalia - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-28T01:21Z"
+    },
+    {
+     "title": "Trump targets Somali remittances in new national security move - AP News",
+     "source": "AP Business",
+     "published": "2026-12-27T22:53Z"
+    },
+    {
+     "title": "Explainer: Here's what's in the China chip curbs bill Trump will sign - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-24T08:00Z"
+    },
+    {
+     "title": "Judge throws out lawsuit challenging Donald Trump’s planned presidential library tower in Miami - AP News",
+     "source": "AP Business",
+     "published": "2026-12-24T18:32Z"
+    },
+    {
+     "title": "Trump signs memo seeking ways to prevent offshoring of white-collar jobs - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-24T18:42Z"
+    },
+    {
+     "title": "Hawaiʻi Businessman Pflueger Seeks Trump Pardon For Tax Fraud - AP News",
+     "source": "AP Business",
+     "published": "2026-12-24T16:45Z"
+    },
+    {
+     "title": "US judge blocks Trump policy that removed migrant detainees' location data - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-24T20:44Z"
+    },
+    {
+     "title": "India's Nasscom urges Trump's offshoring review to include broader benefits of global tech operations - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-24T17:44Z"
+    },
+    {
+     "title": "DC planning panel expects its meeting on Trump's projects reshaping the capital to go for hours - AP News",
+     "source": "AP Business",
+     "published": "2026-12-25T01:06Z"
+    },
+    {
+     "title": "Trump says China export controls bill will become law without his signature",
      "source": "FT World",
-     "published": "2026-12-24T05:00Z"
+     "published": "2026-12-27T23:35Z"
+    },
+    {
+     "title": "As Trump’s watchdogs step back, ambitious AGs step up",
+     "source": "FT World",
+     "published": "2026-12-27T05:00Z"
     }
    ]
   },
   {
-   "key": "Clint–Eastwood",
+   "key": "Cuba",
    "names": [
-    "CLINT",
-    "EASTWOOD"
+    "CUBA"
    ],
-   "headline": "Clint Eastwood, tough-guy movie star and Oscar-winning director, dies at 96 - AP News",
-   "source": "AP Business",
-   "published": "2026-12-24T02:05Z",
+   "headline": "US warship spotted off Cuba as fears of military strike mount - Reuters",
+   "source": "Reuters World",
+   "published": "2026-12-28T03:37Z",
+   "publishers": [
+    "AP",
+    "CNBC",
+    "FT",
+    "Reuters"
+   ],
+   "n_publishers": 4,
+   "n_headlines": 12,
+   "front": true,
+   "items": [
+    {
+     "title": "Dominican Republic seizes 70,000 gallons of diesel from ship headed to Cuba - AP News",
+     "source": "AP Business",
+     "published": "2026-12-27T16:29Z"
+    },
+    {
+     "title": "Trinidad and Tobago pulls diplomats from Cuba as fears of a US military intervention heighten - AP News",
+     "source": "AP Business",
+     "published": "2026-12-25T22:18Z"
+    },
+    {
+     "title": "Trump says Rubio speaking to Cuba, describes country as in 'a very weakened state' - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-25T00:04Z"
+    },
+    {
+     "title": "Lawmakers recoil from potential war with Cuba, as Trump intensifies threats",
+     "source": "CNBC",
+     "published": "2026-12-27T22:45Z"
+    },
+    {
+     "title": "US builds up military presence near Cuba as speculation of strike mounts",
+     "source": "Financial Times",
+     "published": "2026-12-27T22:38Z"
+    },
+    {
+     "title": "A group of Caribbean nations offers to mediate as tensions between the US and Cuba escalate - AP News",
+     "source": "AP Business",
+     "published": "2026-12-27T16:29Z"
+    },
+    {
+     "title": "Cuba on edge as rumors of potential US military action rattle island - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-24T12:02Z"
+    },
+    {
+     "title": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
+     "source": "CNBC",
+     "published": "2026-12-26T21:04Z"
+    },
+    {
+     "title": "US Democrats, some Republicans warn against Trump attack on Cuba - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-28T03:37Z"
+    },
+    {
+     "title": "What to know about rising tensions between the US and Cuba - AP News",
+     "source": "AP Business",
+     "published": "2026-12-27T22:59Z"
+    },
+    {
+     "title": "How I capture the human stories behind Cuba’s ongoing blackouts - AP News",
+     "source": "AP Business",
+     "published": "2026-12-25T11:00Z"
+    },
+    {
+     "title": "US warship spotted off Cuba as fears of military strike mount - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-27T08:43Z"
+    }
+   ]
+  },
+  {
+   "key": "China–U.S",
+   "names": [
+    "CHINA",
+    "US"
+   ],
+   "headline": "EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-28T01:09Z",
+   "publishers": [
+    "AP",
+    "FT",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 7,
+   "front": true,
+   "items": [
+    {
+     "title": "Stocks hesitant as US bill to curb China's chip access casts shadow - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-28T01:09Z"
+    },
+    {
+     "title": "Trump says he will sign a bill curbing China’s access to advanced US computing chips - AP News",
+     "source": "AP Business",
+     "published": "2026-12-25T08:08Z"
+    },
+    {
+     "title": "EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-24T08:42Z"
+    },
+    {
+     "title": "US, China extend trade truce but Trump says he'll let controls on computer chip exports become law - AP News",
+     "source": "AP Business",
+     "published": "2026-12-24T19:02Z"
+    },
+    {
+     "title": "Shares fall in Japan and China after US stocks finish a second straight winning week - AP News",
+     "source": "AP Business",
+     "published": "2026-12-25T08:47Z"
+    },
+    {
+     "title": "China completes US trade barrier probes, holds back findings - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-28T00:47Z"
+    },
+    {
+     "title": "EU refuses to surrender frontier AI race to US and China",
+     "source": "FT World",
+     "published": "2026-12-27T05:00Z"
+    }
+   ]
+  }
+ ],
+ "themes_more": [
+  {
+   "key": "Singapore–Megaspeed–Nvidia",
+   "names": [
+    "SINGAPORE",
+    "MEGASPEED",
+    "NVIDIA"
+   ],
+   "headline": "Singapore prosecutors charge Megaspeed in case linked to Nvidia chips - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-28T05:54Z",
+   "publishers": [
+    "CNBC",
+    "FT",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 6,
+   "front": true
+  },
+  {
+   "key": "Eisenkot",
+   "names": [
+    "EISENKOT"
+   ],
+   "headline": "Israeli PM Eisenkot speaks with top Democrats Jeffries, Schumer to reset ties - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-28T01:45Z",
+   "publishers": [
+    "AP",
+    "FT",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 5,
+   "front": true
+  },
+  {
+   "key": "Israeli",
+   "names": [
+    "ISRAELI"
+   ],
+   "headline": "Israeli shelling damages water pumping station in southern Syria - Reuters",
+   "source": "Reuters World",
+   "published": "2026-12-27T09:42Z",
+   "publishers": [
+    "AP",
+    "Reuters"
+   ],
+   "n_publishers": 2,
+   "n_headlines": 7,
+   "front": true
+  },
+  {
+   "key": "Sheikh",
+   "names": [
+    "SHEIKH"
+   ],
+   "headline": "Sheikh Hasina, Bangladesh's ousted PM, plans to return home despite death sentence - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-28T06:23Z",
    "publishers": [
     "AP",
     "CNBC",
@@ -320,109 +638,20 @@
    ],
    "n_publishers": 3,
    "n_headlines": 6,
-   "front": true,
-   "items": [
-    {
-     "title": "Clint Eastwood, tough-guy movie star and Oscar-winning director, dies at 96 - AP News",
-     "source": "AP Business",
-     "published": "2026-12-23T14:58Z"
-    },
-    {
-     "title": "Clint Eastwood, famed tough guy actor and Oscar-winning director, dies at 96",
-     "source": "CNBC",
-     "published": "2026-12-23T12:36Z"
-    },
-    {
-     "title": "Clint Eastwood fell in love with golf and Pebble Beach and they loved him back - AP News",
-     "source": "AP Business",
-     "published": "2026-12-23T15:29Z"
-    },
-    {
-     "title": "Arnold Schwarzenegger, Steven Spielberg, Viola Davis lead tributes to Clint Eastwood - AP News",
-     "source": "AP Business",
-     "published": "2026-12-23T15:29Z"
-    },
-    {
-     "title": "Clint Eastwood rode alone in American movies: An appreciation - AP News",
-     "source": "AP Business",
-     "published": "2026-12-24T02:05Z"
-    },
-    {
-     "title": "Trump lauds Clint Eastwood's conservative politics after actor's death - Reuters",
-     "source": "Reuters World",
-     "published": "2026-12-23T16:05Z"
-    }
-   ]
+   "front": false
   },
   {
-   "key": "SpaceX–Ukraine",
+   "key": "Korea–South",
    "names": [
-    "SPACEX",
-    "UKRAINE"
+    "KOREA",
+    "SOUTH"
    ],
-   "headline": "SpaceX says it slowed Starlink in Ukraine over unauthorized drone use - Reuters",
+   "headline": "South Korea to begin work on nuclear-powered submarine, seeks US fuel - Reuters",
    "source": "Reuters Business",
-   "published": "2026-12-24T05:01Z",
+   "published": "2026-12-28T03:51Z",
    "publishers": [
     "AP",
     "CNBC",
-    "FT",
-    "Reuters"
-   ],
-   "n_publishers": 4,
-   "n_headlines": 7,
-   "front": false,
-   "items": [
-    {
-     "title": "The SpaceX moonshot | FT Film",
-     "source": "Financial Times",
-     "published": "2026-12-24T05:01Z"
-    },
-    {
-     "title": "SpaceX confirms it slowed satellite communication system in Ukraine",
-     "source": "Financial Times",
-     "published": "2026-12-23T23:40Z"
-    },
-    {
-     "title": "SpaceX just took a big step toward reusable rockets with historic double catch. Here's what analysts are saying",
-     "source": "CNBC",
-     "published": "2026-12-23T23:31Z"
-    },
-    {
-     "title": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
-     "source": "CNBC",
-     "published": "2026-12-23T21:55Z"
-    },
-    {
-     "title": "US senator warns Meta, Google, OpenAI, SpaceX against whistleblower retaliation - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-23T18:02Z"
-    },
-    {
-     "title": "SpaceX says it slowed Starlink in Ukraine over unauthorized drone use - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-23T22:40Z"
-    },
-    {
-     "title": "SpaceX says satellite speed restrictions in Ukraine are tied to drone warfare use - AP News",
-     "source": "AP Business",
-     "published": "2026-12-24T00:08Z"
-    }
-   ]
-  }
- ],
- "themes_more": [
-  {
-   "key": "Nvidia",
-   "names": [
-    "NVIDIA"
-   ],
-   "headline": "After Nvidia scandal, Trump must sign, veto or ignore AI chip export restrictions - Reuters",
-   "source": "Reuters Business",
-   "published": "2026-12-24T01:04Z",
-   "publishers": [
-    "CNBC",
-    "FT",
     "Reuters"
    ],
    "n_publishers": 3,
@@ -430,28 +659,60 @@
    "front": false
   },
   {
-   "key": "Trump–UAE",
+   "key": "Hezbollah",
    "names": [
-    "TRUMP",
-    "UAE"
+    "HEZBOLLAH"
    ],
-   "headline": "UAE investors are pulling stake in Trump family-linked crypto firm - AP News",
-   "source": "AP Business",
-   "published": "2026-12-23T21:00Z",
+   "headline": "Hezbollah stages longest sit-in yet outside Beirut airport, cancelling flights - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-27T19:33Z",
    "publishers": [
     "AP",
     "CNBC",
-    "FT"
+    "Reuters"
    ],
    "n_publishers": 3,
-   "n_headlines": 3,
+   "n_headlines": 5,
+   "front": false
+  },
+  {
+   "key": "Serbia",
+   "names": [
+    "SERBIA"
+   ],
+   "headline": "Serbia's Saicic set to win presidential vote-pollster - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-28T00:53Z",
+   "publishers": [
+    "AP",
+    "Reuters"
+   ],
+   "n_publishers": 2,
+   "n_headlines": 7,
+   "front": false
+  },
+  {
+   "key": "Christmas–Eve",
+   "names": [
+    "CHRISTMAS",
+    "EVE"
+   ],
+   "headline": "Pope Leo, on Christmas Eve, appeals for unity in 'complicated' world - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-25T02:59Z",
+   "publishers": [
+    "AP",
+    "Reuters"
+   ],
+   "n_publishers": 2,
+   "n_headlines": 6,
    "front": false
   }
  ],
  "path": "ai",
  "attempts": [
   {
-   "pool": 100,
+   "pool": 400,
    "max_tokens": 3000,
    "result": "ok",
    "kept": 8
