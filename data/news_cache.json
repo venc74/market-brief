@@ -1,235 +1,171 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "news": [
   {
-   "headline": "Trump says China export controls bill will become law without his signature",
-   "source": "FT World",
+   "headline": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
+   "source": "CNBC",
    "why": "",
-   "source_text": "Trump says China export controls bill will become law without his signature President reverses pledge to sign legislation on the grounds that it is ‘bad and dangerous’ for the US Trump says he won’t sign chips export control bill but it will become law without him - AP News Trump says he won’t sign chips export control bill but it will become law without him AP News Trump won’t sign China export controls bill but says it will become law President reverses pledge to sign legislation on the grounds that it is ‘bad and dangerous’ for the US Trump says he will let export-control bill become law without his signature If Trump neither signs the chip export bill nor vetoes it within 10 days of receiving the legislation, the bill automatically becomes law. Trump will not sign China AI chip bill but will let it become law - Reuters Trump will not sign China AI chip bill but will let it become law Reuters Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation - Reuters Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation Reuters Trump says he will sign a bill curbing China’s access to advanced US computing chips - AP News Trump says he will sign a bill curbing China’s access to advanced US computing chips AP News What has Trump said on bill passed by Congress to restrict China's access to AI chips? - Reuters What has Trump said on bill passed by Congress to restrict China's access to AI chips? Reuters Explainer: Here's what's in the China chip curbs bill Trump will sign - Reuters Explainer: Here's what's in the China chip curbs bill Trump will sign Reuters US, China extend trade truce but Trump says he'll let controls on computer chip exports become law - AP News US, China extend trade truce but Trump says he'll let controls on computer chip exports become law AP News Stocks hesitant as US bill to curb China's chip access casts shadow - Reuters Stocks hesitant as US bill to curb China's chip access casts sh",
-   "published": "2026-12-27T23:35Z",
-   "link": "https://www.ft.com/content/120bf049-ffde-40fb-bb4c-41c19b6a989d?syn-25a6b1a6=1",
+   "source_text": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island Trump called the strike on Cuba a \"complete success,\" but suggested that further U.S. military action was still on the table. Cuban state media confirms US strikes on Havana port - Reuters Cuban state media confirms US strikes on Havana port Reuters US strikes Cuba as it happened: President leads anti-US rallies in Havana Donald Trump’s air strikes on the island nation’s drone and missile programme prompted swift international condemnation US strikes Cuba in a major escalation leading to a diplomatic rupture - AP News US strikes Cuba in a major escalation leading to a diplomatic rupture AP News US hits Cuban military plant that officials said in April made fuel-saving stoves, repaired fishing boats - Reuters US hits Cuban military plant that officials said in April made fuel-saving stoves, repaired fishing boats Reuters US gives Cuba a ‘short’ window to negotiate after strikes President declines to set out demands but threatens further military action if Havana resists talks",
+   "published": "2026-12-29T02:47Z",
+   "link": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
    "also": [
     {
      "source": "Reuters Business",
-     "headline": "Trump will not sign China AI chip bill but will let it become law - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMlI1em1EMVhDMS1PYVhCSktsS0hUQUNaSHdIeUw5dTQyUTlHOF8tRlc3ZG1JRnFHNnBGallLSERvYnJNT1VHeWJNajBsUFhSaExGeXBYdGx0UnlIZE5fQVRRX0d1anBkbkVGdTZSbjhCejdIM2NUUjBlV3dhaDlPbGFydFRqUDd6cC1oWTl5RUQwSDd6eHNRZm9uVzNLM2VYOC1nTjlOV1lUaUpLMmh2RlJBa0tQUnZ2WXVEag?oc=5"
-    },
-    {
-     "source": "Reuters Business",
-     "headline": "Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGUzaHMzTlBpejdiQzZQU1VYUUZWdUpPTDdpR0U4ZmpvLUlxb3lxY2VYV2F5WmdmZDNDcGMtaURZUFpqVkFLOXgtRTBHaF9JQkh4ZWN0aHQ4eThKZ3VOZjA5NlM0cjhqb0NFNXAxbkVyT1IyWmZNTzZpU3FYMDFaSnM3OTktYU1pOEpoUWhJcWtlTExleGxhaWxSekZ3enlwZVBDcGNoWQ?oc=5"
-    },
-    {
-     "source": "Reuters Business",
-     "headline": "What has Trump said on bill passed by Congress to restrict China's access to AI chips? - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOb3BBVmdUQUFIX3NvSWJWbk5PeDhEd2R0Vm5YVHBsNVBhWGZfdjV0UEhqMVJzcW5xZkkxd1ktZ1lDLVlQXzRzOTZqUTFqVng4S3dPUTF5ZENiUXllbGQzOXYxYlIwcXQzYm4xVDJjNEZEUE5Sb0NuVGhHM0kzNy1kaG1kb3Q0VVdKTUxEdUZ3cTl2a2JVelRaOFhVNnNtZkNvSDBaVkhuY0lPMHViY05ZcmJnTktjNlZzeU5tWlpLWWYwaWRMYXJV?oc=5"
-    },
-    {
-     "source": "Reuters Business",
-     "headline": "Explainer: Here's what's in the China chip curbs bill Trump will sign - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObVliSW95NnN4dG02UXJsWlVkQ0lvOTR2X2dyYkpxX3dZQWRHb0taNXBDWjN2c2trRGgzQi02Y185RGltUS0ybUNuMW1CYXRpeWRnZnJKaU90QlB1UHNmcHV1UG9RSzY0ejBoZ3FIY2hzY2t3NHBZc1RrVl9iVVdFcHFwbmI3Qm1JUzdpaFE0WTFJdWlOcTJ0NXNmdlEteGNQSWdJeTRwZ3B2UDctdF83dmRrQQ?oc=5"
+     "headline": "US hits Cuban military plant that officials said in April made fuel-saving stoves, repaired fishing boats - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQaURMUXZ6NHYtWVo2V0FLSGljYXh2cXR6MXNMaVVYY3NCLXctTTBUWjBEdEVvNVF0RFNEdE5JVUtqcDdMNGFSQXNFVXFPZjZkcjdnak5MOENlQlc0WXJBbVZSWXBaYTJtR2ZhQnlINnkzbF9wQndRMzhmUkpFWWdUMHVmWGdnWTM2YXpQdUVqd2c2Y015VEk0N2xiZkNqdUdlOUVZVzBhbmVpc3NYaXA0SUlxYTZRclEwai1wMEcxWQ?oc=5"
     },
     {
      "source": "AP Business",
-     "headline": "Trump says he won’t sign chips export control bill but it will become law without him - AP News",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPa3RMaS1tNHR6NmJWeVp1WGo2SXlDZ2hLcGZCalhITFhoWDNKdlBRVjhkUzBxOGppLVEyQnJNc3VQYU4tM3FHZUdFc2ZEc3FzTUxzeGF2aWxzN2pMTzR0ZjhNWTJFVFpZQmtMTG5ZZXBqR1RGU0JXLVlBRHlRWnZyaG15QVJwaXZXazhYS0dNZzJaQWFSMUh3QQ?oc=5"
-    },
-    {
-     "source": "AP Business",
-     "headline": "Trump says he will sign a bill curbing China’s access to advanced US computing chips - AP News",
-     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPek9vODFCTnNNb2FWZndmMFdiVGVpUm53R084UmxVenREaXNLZlQ3TDF4ODlIOVVhck5UNU95c2dRWUdNcmNNYTZLclU2aGxKSEtCVmhwczJoSDVjUENpekRwLXY3SWtRenRmbUcxSVpOWDRoSnFhQjJiYTFzVEFhdlY3ZnkzVzNnUVpXMUxKdWxOUnVyRUtTVnhQVHVIZw?oc=5"
-    },
-    {
-     "source": "AP Business",
-     "headline": "US, China extend trade truce but Trump says he'll let controls on computer chip exports become law - AP News",
-     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbW11dGdaMVZWZWx5bmdBUHFwZnFuMTE0MEpvd3B2OVVPNVh4TTdYdGdaSnpKVlNTSVQzMzhpUzYzZGtYVEo3dmxjUUhaVTZQcDNxb1JKcldJeGk3TFBObkFzUVptdjQ5Qk8zZ0JlZTJWdzZsR3BPdGt4MHRiUHFGTzNDR1ZrTS1hdmJiaTBraw?oc=5"
+     "headline": "US strikes Cuba in a major escalation leading to a diplomatic rupture - AP News",
+     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAzOGQtelF1elZCU3FxU2NoQUpDbGMweEszcGlpNmM4VTFtSGE0bkFZOU12M1dUcjQxbFVvS2VkcXpEb3p3SmdCWHhaRFY4ZGlJR1dsTk5YSENTd3dKZWNtZjB3VTFVQ1pVY3dMWVEtV3JfelhOb2YyTWxjRENnWlU?oc=5"
     },
     {
      "source": "Financial Times",
-     "headline": "Trump won’t sign China export controls bill but says it will become law",
-     "link": "https://www.ft.com/content/120bf049-ffde-40fb-bb4c-41c19b6a989d?syn-25a6b1a6=1"
-    },
-    {
-     "source": "CNBC",
-     "headline": "Trump says he will let export-control bill become law without his signature",
-     "link": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
+     "headline": "US gives Cuba a ‘short’ window to negotiate after strikes",
+     "link": "https://www.ft.com/content/3ad9198c-65d8-4c74-ae08-66cd4f5e2e10?syn-25a6b1a6=1"
     },
     {
      "source": "Reuters World",
-     "headline": "Stocks hesitant as US bill to curb China's chip access casts shadow - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82MzlvOHBXY25VaWdIY3lHWWdYUmpBRm84aXpVLVBCTEtidHdwdFBqZFNSU19WbGhyNG5yT3ZhVVVnUWpXR3dqWmc5cXJBQXNoOFdZTkkwS0VuX09iVFo0SnMzTGd0eW9SX1RiX3laXzVvX3Zya1NIc3M1MA?oc=5"
+     "headline": "Cuban state media confirms US strikes on Havana port - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNN1N2LWVzRTdBejBwSVFWOFlZZHZXMTlsb2o0bjZ2TmRSLUZmUTdVbG10TzRQQS02WTdnekNHMjNqM1laUGdORDhjNmViaGhBaTduTnhINXBDU0xVN21RbjE4bXd2cDN4Rl9ZSExuaTFSNlpHZlhseGpFTDNBdVhfOVlqVERMZHhVa0ZvdGJiRHV3VHJ4YnFzWkhhOUd1dXFTWkE?oc=5"
+    },
+    {
+     "source": "FT World",
+     "headline": "US strikes Cuba as it happened: President leads anti-US rallies in Havana",
+     "link": "https://www.ft.com/content/dd340af7-5b38-408c-b66c-db241ef2b1b5?syn-25a6b1a6=1"
     }
    ],
    "ours": [],
-   "headline_bg": "Trump казва, че законопроектът за контрол на износа към Китай ще влезе в сила без негов подпис"
+   "headline_bg": "Trump казва, че Куба е представлявала „пряка заплаха за нашата родина“, след като САЩ атакуват острова"
   },
   {
-   "headline": "EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say - Reuters",
+   "headline": "Trump set for showdown with Congress over Cuba strikes",
+   "source": "FT World",
+   "why": "",
+   "source_text": "Trump set for showdown with Congress over Cuba strikes Democrats promise motion to curtail military force, setting up clash over president’s powers Cuba strikes spur Democrats to seek limits on Trump's war powers - Reuters Cuba strikes spur Democrats to seek limits on Trump's war powers Reuters US lawmakers, experts question Trump's claim of \"deadly threat\" from Cuba - Reuters US lawmakers, experts question Trump's claim of \"deadly threat\" from Cuba Reuters",
+   "published": "2026-12-29T00:52Z",
+   "link": "https://www.ft.com/content/bc6be68d-48d0-4ad6-973d-47a06588ab17?syn-25a6b1a6=1",
+   "also": [
+    {
+     "source": "Reuters Business",
+     "headline": "Cuba strikes spur Democrats to seek limits on Trump's war powers - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNWVhvZzkyWkJwallFSUVBUFBfeTJsR2R1MUxOcWZweGhEZi1vNFo0c0NUeFNVVWpPeUNjMjZSQTcxSmJOckstRTZlQU1pZWhvaHNEUGhNZDNRTGVIRTlZSU55d2ljVkpkcEx4RTFBRmFMaTFKOVlVZi1pNGdNM25HTS1qbkFGRnhnRFllekpEenktaGtuNE5SenU2REtsVjBsQl8xZ29rUkE0M3hCWWNJ?oc=5"
+    },
+    {
+     "source": "Reuters Business",
+     "headline": "US lawmakers, experts question Trump's claim of \"deadly threat\" from Cuba - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNmo1a2RXU2x3aUo3UHhTYzB4ZVZUeFMxYUVZTDZ6X1NkRnl3TlBId2tkaXZxSVVGWUVWUVk4VHdFRkd5Z1VkQTA2U1BEcGJIYWZJVl9SaGVFYTQ0Y0ZKZ21GWGhkZWFPcnFhSURTeFYxYlZnOHlTb05GQ29xTDRPdHNlWTlncWpxcG51WE1SaHowTlN5WnI1eHJ2cjNBekJja190VlpGUXAza3BZS0NLNWJkdWc?oc=5"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Trump е готов за сблъсък с Конгреса заради ударите срещу Куба"
+  },
+  {
+   "headline": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
+   "source": "CNBC",
+   "why": "",
+   "source_text": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks Dozens of vessels were attacked in and around Hormuz from Dec. 14. Iran says direct talks hinge on Washington meeting its demands. Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says - Reuters Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says Reuters",
+   "published": "2026-12-29T05:17Z",
+   "link": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
+   "also": [
+    {
+     "source": "Reuters Business",
+     "headline": "Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTU45RTZ6ZDlZNnNxX0RiWWxDbUpBSktnT0RsX2hXRWdIcDRyY3hBdXFMR0stdTYzcFJPVHFTTzhaT295SU5teUVlTkJfcUhUX3VIaWNteUFxQWoyQmhzT0V3WFdTZ1gtSExYOVYzY2p1MVU2czJ6aGVSLXl3enNLc3VkdWtvQlE1S01jeGtHWk9LTUZyX0FaRWpwMVRJcDBMSWNIbkJDTTEyVkg5NldEbGd1cWUyb1hNX2FTWjZyYXJ2QXRyRVB5cEx6MVY?oc=5"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Trump казва, че САЩ имат „пълен контрол“ над Hormuz, докато Иран поставя под въпрос ангажимента на Вашингтон към преговорите"
+  },
+  {
+   "headline": "Oil prices rise as Hormuz tanker attacks revive supply concern - Reuters",
    "source": "Reuters Business",
    "why": "",
-   "source_text": "EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say - Reuters EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say Reuters",
-   "published": "2026-12-24T08:42Z",
-   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ3BseWtsOFN5NzhOcW1UMzVnMXE4RmlUWHluSlhweWtDMGNpOUQxaGRnYkJNUHpid2JmSldSeUV1SDBkWFVDZ1JfNnBWOGFCMzJwS1k4UHJjY2YwR3BaN3EweU9FbnVhSXl5SW9YMGNoamdhV3BvNE9JWjF0WVdXaDhLR1cwbEJrcjNEVVFZWDFIeGMzYlFJTDhEUzhwak9odEtBYno4akY0TGtmQTA1NWZRUl9MUWlCbjZCalFraTJGd19hMnc?oc=5",
+   "source_text": "Oil prices rise as Hormuz tanker attacks revive supply concern - Reuters Oil prices rise as Hormuz tanker attacks revive supply concern Reuters",
+   "published": "2026-12-29T05:32Z",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2lIcTZLdTJpUDFtQ2JUTlp0LThNbUVjZ094RHE1X2ZmSmJ1LS16ZFNoYkFRZjFIelpYaEpMYmlIVkxsZ2RVLUNuazFSc0FWRDdrYnpTMDBTQ2dSMWFrc3NHY0tSNjNwQ0RLZGdyLXZONkJsV3dHX1NQdU1LSU5Gd2w1SFQyWTdBREs0OVBGX0I0VjJZVFNZYkhyVmljYTZ5ZEE?oc=5",
    "ours": [],
-   "headline_bg": "ЕКСКЛУЗИВНО: Китай обмисля по-широки ограничения върху износа на редкоземни елементи в противопоставянето заради американския законопроект за чипове, според източници"
+   "headline_bg": "Цените на петрола растат, тъй като атаките срещу танкери в Hormuz съживяват опасенията за доставките"
+  },
+  {
+   "headline": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to test",
+   "source": "CNBC",
+   "why": "",
+   "source_text": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to test The export-controls legislation comes after a six-month extension of the trade truce between Washington and Beijing. Trump says he will let export control bill become law without his signature If Trump neither signs the chip export bill nor vetoes it within 10 days of receiving the legislation, the bill automatically becomes law. What to know about how new US chip export curbs would impact China and the world - AP News What to know about how new US chip export curbs would impact China and the world AP News",
+   "published": "2026-12-29T04:42Z",
+   "link": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
+   "also": [
+    {
+     "source": "AP Business",
+     "headline": "What to know about how new US chip export curbs would impact China and the world - AP News",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNcTQwa0FVWFBuR2tyZWNGYjlxSWNiaW8zTFJmbUprVkN3T3V0SFFZalhVNzBiMkt5c280U1BMdU1FZG1EUUNFLVNLYUR1ZWJVX21xc193MVBnTUN0UEhDZFE5WTRjT1FmUXEtVTlXekZWa3NYTU0tcjZsVzZhdWwwWTNiLWpKbVhfWUI3NmpoNHo4S0k?oc=5"
+    },
+    {
+     "source": "CNBC",
+     "headline": "Trump says he will let export control bill become law without his signature",
+     "link": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "По-строгите ограничения на САЩ върху чипове поставят на изпитание търговското примирие между Вашингтон и Пекин"
   },
   {
    "headline": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
    "source": "CNBC",
    "why": "",
    "source_text": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates \"The Federal Reserve, not China, Russia, or anyone else, is our Country's biggest and most dangerous enemy\": Trump",
-   "published": "2026-12-28T02:29Z",
+   "published": "2026-12-28T14:33Z",
    "link": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
    "ours": [],
    "headline_bg": "Federal Reserve е „най-опасният враг“ на САЩ, казва Trump, призовавайки за по-ниски лихви"
   },
   {
-   "headline": "Wall St Week Ahead: Investors eye Fed minutes to close out volatile US stocks year - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Wall St Week Ahead: Investors eye Fed minutes to close out volatile US stocks year - Reuters Wall St Week Ahead: Investors eye Fed minutes to close out volatile US stocks year Reuters Federal Reserve minutes dominate a holiday-shortened week, providing insight into inflation fight - AP News Federal Reserve minutes dominate a holiday-shortened week, providing insight into inflation fight AP News 2 big things we're watching in the stock market in the week ahead The Federal Reserve's December meeting minutes are the main event. Wall St Week Ahead Investors eye Fed minutes to close out volatile US stocks year - Reuters Wall St Week Ahead Investors eye Fed minutes to close out volatile US stocks year Reuters",
-   "published": "2026-12-24T10:03Z",
-   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRWphYURCLU93bWx4YWhhN1Vib1JmSy1ZSmRBTExEdnFDcFA4U2VjSmJNNVd6bkNncWptbXBvN0lGUHIwWEl5ZF94U0JJYVJmTmdscFB3RTlrOWdrOXVWWDdvM3VmQkdCejFGTTRObHo4WENsMHVydEtmUFo0US1qY21OV0J6OVVad1JicUxBNk5sLWtmQ3dUOHZyRmh2QW1ORVg3X1MyeTZyMWhER05EYmNYTldrWDNYOFZpOUxWaTI?oc=5",
-   "also": [
-    {
-     "source": "Reuters Business",
-     "headline": "Wall St Week Ahead Investors eye Fed minutes to close out volatile US stocks year - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaEVOMlNKclRQcGxOSU1fTkhrQmRvc2FiQ2FiQ2c1TTNUUy1JcUR5QndOMHZhSFFjQ2JUNXFJMUhRQjdSVG50WjJySFVQcy1sUzZXRTU1NUJqQ0ZXazhSN0p1NXRTLV9VS2ZiLXBEMTdUbF90cTlXWEFfc0RXaXFBdGJIX2FqZ3BUcFc1emlKd0E1MEtVbnpaVTZpTEJqR1d1clZWaXBIUmZhNGJDS2N3QUJxMFg4SmNlWnBTSnpkOHY?oc=5"
-    },
-    {
-     "source": "AP Business",
-     "headline": "Federal Reserve minutes dominate a holiday-shortened week, providing insight into inflation fight - AP News",
-     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWTltYVpidEhHVVVlSkFIZTdIRktDSkxBbUxnaFRfTWtabjVJTUxqX1hxMmNhcjM4QzJNQjVRMmpRVlBENEd0X0dVU1dfWTJMLWplMFF0bWVveUlHYk90NFlxNEJYemF4YXF1VHZuM1R2OVNreHdiVUpfSDNDT1FCX0VTenNMbndhX3pQRnFJQlFXMm9XNU94bUczQ0FpbnY5MEZTNUxoczM?oc=5"
-    },
-    {
-     "source": "CNBC",
-     "headline": "2 big things we're watching in the stock market in the week ahead",
-     "link": "https://www.cnbc.com/investingclub/2026/12/27/2-big-things-were-watching-in-the-stock-market-in-the-week-ahead.html"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Wall St Week Ahead: Инвеститорите следят протоколите на Fed, за да приключат волатилната година за американските акции"
-  },
-  {
-   "headline": "Gold drops 1% as Fed rate-hike bets, firm dollar weigh - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Gold drops 1% as Fed rate-hike bets, firm dollar weigh - Reuters Gold drops 1% as Fed rate-hike bets, firm dollar weigh Reuters",
-   "published": "2026-12-28T06:06Z",
-   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOYkdWMmhTeWFpN0YyUVVyTVBZd1BZbUhSVGxRNUVaN0pHemVLQ1JjY1FpamZCTVVLd2FDZkxMYWpVeU43QVFGSlJJQXhZc0NVdHZiZGFUNi1Vck4yd3ZCVWFyQlVQRGJXa0pFQmt2YUI2X3ktQXFodnpydDZtcWhIMnZUV20wRzE0MF8zTHprMFFQMkJuY2hGQ2dodw?oc=5",
-   "ours": [],
-   "headline_bg": "Златото пада с 1%, натиснато от залозите за повишаване на лихвите от Fed и силния долар"
-  },
-  {
-   "headline": "Core inflation in Japan's capital hits 1-1/2 year high, cements case for more BOJ hikes - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Core inflation in Japan's capital hits 1-1/2 year high, cements case for more BOJ hikes - Reuters Core inflation in Japan's capital hits 1-1/2 year high, cements case for more BOJ hikes Reuters",
-   "published": "2026-12-24T23:40Z",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQSEJJOVlfaHZPS0tDRkdlWGp1a3NITDVWRGtrUFVJUEhhNVRNUHlpclNvalF4WkdySzdrWDVScjg2M3V1RlVYSlAxSUNkeFZZSFJfOGpLanY5NTltd2FaRlJkOS1Mc29xTjc3WS02VlVPTmx3VVJkWDZqVW9hMnV2eVdCTlhLUVk0REpNSW03NUpTbHZRc2lSd2NxdGlRc01wSGh1dU5nUUlfNDFLNUlvWmF0SjJYRWhQZ3c?oc=5",
-   "ours": [],
-   "translation_note": "преводът е пропуснат — несъответствие (липсва: 1, 1, 2, 2 year)",
-   "translation_rejected": "Базовата инфлация в японската столица достига най-високото ниво за 1,5 години, затвърждавайки аргументите за повече повишения от BOJ"
-  },
-  {
-   "headline": "China's industrial profit growth slows to 3-month low in November as demand stays weak - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "China's industrial profit growth slows to 3-month low in November as demand stays weak - Reuters China's industrial profit growth slows to 3-month low in November as demand stays weak Reuters",
-   "published": "2026-12-27T01:39Z",
-   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVTlMbGpKQWJxLTFxNkE4Tm93aWgwM0JVdTZ0bzBieHo1WUNvVlBTU25HWC1WWWhyNHFMTlQ1TjZRWEtGQjVOSVQxSVNEOTRlMjRPWnRZTmxRYzU3Q2pYblppTzFYa3RJU2E4N2w2TklvaWtNbl9PVUVCS2UyTm1taGhaSTVHdmNMSGVSZERJaF9EME5JQi1SUWFScUtrSlAwc2c?oc=5",
-   "ours": [],
-   "headline_bg": "Ръстът на промишлените печалби в Китай се забавя до 3-месечно дъно през ноември, тъй като търсенето остава слабо"
-  },
-  {
-   "headline": "Chilean court orders extension of shutdown at Anglo American's copper mine - Reuters",
-   "source": "Reuters Business",
-   "why": "",
-   "source_text": "Chilean court orders extension of shutdown at Anglo American's copper mine - Reuters Chilean court orders extension of shutdown at Anglo American's copper mine Reuters",
-   "published": "2026-12-26T22:52Z",
-   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQUTI1SXNLX1cya2lMVWJBSHdPX08tMlRwakZnLXVIcXdsWGFyb243bkZ0Q1dfV3lLUUNFWXNadEdOZlZPaGVNWlVPRGFGY2RsTk5uczNtbFoxeWE5M1dMNWNxU19IM2tNcVFGOWlkcnN2dENZSFhLUFFOaEo0eURNZkJxMnd3ODF4QkxBWDVfcmpha1ZEeVVrWEN1WllwUldhSTE3Z1Bjb0UtbV8tQ0t6RktxdWtUeTJQQ28yVA?oc=5",
-   "ours": [],
-   "headline_bg": "Чилийски съд нарежда удължаване на спирането на медната мина на Anglo American"
-  },
-  {
-   "headline": "US warship spotted off Cuba as fears of military strike mount - Reuters",
-   "source": "Reuters World",
-   "why": "",
-   "published": "2026-12-27T08:43Z",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQlVwTUh2Q0dnOWkzeGJsZUxUV3lKam93UVFMUGpMT1RaMjJSb2xFbjF2NUotS0hiWU5lQ0JieUlGR1dJNXp2bTJ6LWV5SVBXRnBTblhDUXI5cWRjczlLVWpUemFwZ3M4c1dkVDZLNngzQlFaRWtMSDZQaUFYbE1IN1lCYUNBS1ZUTmZlN0d2Yk1qNnJIZjRHamtSMlc1SzdaNkY4d0ljeUcyQQ?oc=5",
-   "also": [
-    {
-     "source": "AP Business",
-     "headline": "Dominican Republic seizes 70,000 gallons of diesel from ship headed to Cuba - AP News",
-     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdjVoTG85aWdQT3VDd25Za29MZ3FCZUtvT2RFQjRHbFRxM1hNYWU1R0RxVnRDVDFWcFF5MURISUtBeGZ1V2pEUjNKRVlUWWpGcVlJazdZWnNtQmFEd3UtaU9GY1ZDaVk1MkFNVWhfd2R1SVhNaXd2VnIycEpKZ3dta3kwUGF6alpnUzdaLTB3VUpGdWhLV29PRkFLUkE?oc=5"
-    },
-    {
-     "source": "Reuters Business",
-     "headline": "Trump says Rubio speaking to Cuba, describes country as in 'a very weakened state' - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQWm9falNjamF0OGFPdTBoeHFxVUN3SzA4b1Z1d2VoTWY1VDl5MWdzcEZJSXZBeGwwU1o2cV96Q2xYdFBMRXp6dVBWYjFvbDRpUEYwZTNsWWVZT09vTXgzaGY1ZVBtMXNLMzhFdm9IcThnc1FacWhER0ZDRGpIVmVmVzZVS1N6SUtEczI3aGVRSkZ0Yzg0U01BU0JsZVF6d1FQbmNwVDVpSDlJcDdxOUZST1NMbnFuaDI0MGZKbXpn?oc=5"
-    },
-    {
-     "source": "CNBC",
-     "headline": "Lawmakers recoil from potential war with Cuba, as Trump intensifies threats",
-     "link": "https://www.cnbc.com/2026/12/27/lawmakers-recoil-from-potential-war-with-cuba-as-trump-intensifies-threats.html"
-    }
-   ],
-   "forced_theme": "Cuba",
-   "forced": "theme",
-   "ours": [],
-   "headline_bg": "Американски военен кораб забелязан край Куба, докато страховете от военен удар нарастват"
-  },
-  {
-   "headline": "Marriott gets his points, UCF ends Minnesota’s 9-game bowl winning streak at Cactus Bowl - AP News",
-   "source": "AP Business",
-   "why": "",
-   "published": "2026-12-27T05:18Z",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOSnJZYVFmVW5yNjIxNUZTZVhMWU54UldVMFl4NEJOcERJQ01jaXVHOFBqQXIwVGs4YXFTOUFGUUVVR0ZiMGxvZVJZTEVValhXYTZzVnplbTZSV1JHc244QnhieXhyZEpRLUFUOTVDOHJMeko3ZHpSRFMwS3l1MHNxU2pxQkRHVWw5aFlGRlQwbjBVQ2J1VWc?oc=5",
-   "forced": "ours",
-   "ours": [
-    "MAR"
-   ],
-   "headline_bg": "Marriott вкарва точките, UCF прекъсва серията от 9 победи на Minnesota в купи на Cactus Bowl"
-  },
-  {
-   "headline": "Buffett's children remain in control at Berkshire... for now",
+   "headline": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
    "source": "CNBC",
    "why": "",
-   "published": "2026-12-26T13:52Z",
-   "link": "https://www.cnbc.com/2026/12/26/buffetts-children-remain-in-control-at-berkshire-for-now.html",
-   "forced": "ours",
-   "ours": [
-    "BRK-B"
-   ],
-   "headline_bg": "Децата на Buffett остават на власт в Berkshire... засега"
+   "source_text": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1 President Donald Trump announced the Jan. 1 deadline in a Truth Social post in August amid a lack of progress in trade talks between the countries.",
+   "published": "2026-12-28T13:00Z",
+   "link": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+   "ours": [],
+   "headline_bg": "Trump може да повиши митата върху канадски превозни средства и авточасти до 50% на 1 януари"
+  },
+  {
+   "headline": "US judge closes Musk, Tesla fund created through SEC settlement - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "US judge closes Musk, Tesla fund created through SEC settlement - Reuters US judge closes Musk, Tesla fund created through SEC settlement Reuters",
+   "published": "2026-12-28T23:34Z",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxONWxnWXVwQTJMRUtvV2VleU9vaGtPSTRPMGNDNFdWRXROcHI5NHhUenQ4V0NLTWs0Ql8wX3dlUVpTNmd0TEphSkRYRW82TmFsZjloTnJyeEdQU1RBT2kzYXk1WE9ncnRZOVl3Z2ZuNFBKLVk0aXA3amtNbkhrRDZ4RzF5YVlhX25FWkJXS1lBSmppdWZ6UkMxWlJ0YWlkdWJHcE42UnV2X2FxTmItckNpQjhacTdjUQ?oc=5",
+   "ours": [],
+   "headline_bg": "Американски съдия закрива фонда на Musk и Tesla, създаден чрез споразумение със SEC"
   }
  ],
  "window": {
-  "since": "2026-12-24T06:30:00+00:00",
-  "hours": 96.08,
-  "day_queries": 8,
+  "since": "2026-12-28T06:30:00+00:00",
+  "hours": 24.07,
+  "day_queries": 0,
   "sources": {
    "Reuters Business": {
-    "count": 193,
-    "oldest": "2026-12-24T08:00Z"
+    "count": 50,
+    "oldest": "2026-12-28T11:44Z"
    },
    "CNBC": {
-    "count": 27,
-    "oldest": "2026-12-24T13:15Z"
+    "count": 23,
+    "oldest": "2026-12-28T11:00Z"
    },
    "Financial Times": {
-    "count": 10,
-    "oldest": "2026-12-27T17:00Z"
+    "count": 11,
+    "oldest": "2026-12-28T12:39Z"
    },
    "AP Business": {
-    "count": 179,
-    "oldest": "2026-12-24T09:00Z"
+    "count": 49,
+    "oldest": "2026-12-28T06:54Z"
    }
   },
   "fetched": {
    "Reuters Business": 50,
-   "CNBC": 27,
-   "Financial Times": 10,
+   "CNBC": 23,
+   "Financial Times": 11,
    "AP Business": 50
   },
   "dead": [],
@@ -238,481 +174,250 @@
    "Reuters World": 50
   },
   "front_dead": [],
-  "quote_pages": 105,
+  "quote_pages": 0,
   "pool_front": true,
-  "pool_total": 447,
-  "pool_used": 400,
+  "pool_total": 165,
+  "pool_used": 100,
   "to_model": {
-   "FT World": 3,
-   "Reuters World": 3,
-   "CNBC": 27,
-   "AP Business": 175,
-   "Reuters Business": 183,
+   "FT World": 4,
+   "CNBC": 23,
+   "Reuters Business": 31,
+   "Reuters World": 2,
+   "AP Business": 31,
    "Financial Times": 9
   },
   "themes_in_pool": 12,
   "priority": {
-   "names": 35,
-   "hits": 2,
-   "in_pool": 2,
+   "names": 38,
+   "hits": 0,
+   "in_pool": 0,
    "beyond_limit": 0,
-   "tickers": [
-    "BRK-B",
-    "MAR"
-   ]
+   "tickers": []
   }
  },
  "themes": [
   {
-   "key": "Trump–China",
+   "key": "Cuba–Trump",
    "names": [
-    "TRUMP",
-    "CHINA"
+    "CUBA",
+    "TRUMP"
    ],
-   "headline": "Trump says China export controls bill will become law without his signature",
+   "headline": "FirstFT: Trump set for showdown with US Congress over Cuba strikes",
    "source": "FT World",
-   "published": "2026-12-28T04:54Z",
+   "published": "2026-12-29T05:31Z",
    "publishers": [
-    "AP",
     "CNBC",
     "FT",
     "Reuters"
    ],
-   "n_publishers": 4,
-   "n_headlines": 30,
+   "n_publishers": 3,
+   "n_headlines": 11,
    "front": true,
    "items": [
     {
-     "title": "Trump calls Taiwan part of China in social media post - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-28T04:54Z"
-    },
-    {
-     "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+     "title": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
      "source": "CNBC",
-     "published": "2026-12-28T02:29Z"
+     "published": "2026-12-29T02:47Z"
     },
     {
-     "title": "Trump says he won’t sign chips export control bill but it will become law without him - AP News",
-     "source": "AP Business",
-     "published": "2026-12-27T23:19Z"
-    },
-    {
-     "title": "Trump won’t sign China export controls bill but says it will become law",
+     "title": "Trump set for showdown with Congress over Cuba strikes",
      "source": "Financial Times",
-     "published": "2026-12-27T23:35Z"
+     "published": "2026-12-29T00:52Z"
     },
     {
-     "title": "Trump says Rubio speaking to Cuba, describes country as in 'a very weakened state' - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-25T00:04Z"
-    },
-    {
-     "title": "Trump says he will let export-control bill become law without his signature",
-     "source": "CNBC",
-     "published": "2026-12-27T22:58Z"
-    },
-    {
-     "title": "Lawmakers recoil from potential war with Cuba, as Trump intensifies threats",
-     "source": "CNBC",
-     "published": "2026-12-27T22:45Z"
-    },
-    {
-     "title": "Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-24T18:00Z"
-    },
-    {
-     "title": "US wildlife officials were left in the dark when Trump upended an endangered species law - AP News",
-     "source": "AP Business",
-     "published": "2026-12-24T23:09Z"
-    },
-    {
-     "title": "Trump says he likes John McEntee but questions potential 2028 GOP hopeful's position on Iran - AP News",
-     "source": "AP Business",
-     "published": "2026-12-25T02:57Z"
-    },
-    {
-     "title": "Trump says he will sign a bill curbing China’s access to advanced US computing chips - AP News",
-     "source": "AP Business",
-     "published": "2026-12-25T08:08Z"
-    },
-    {
-     "title": "Kid Rock, golf and a pardon: Trump's clemency skirts rules, even for repeat lawbreaker - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-24T18:44Z"
-    },
-    {
-     "title": "Iran, his watches and 'Home Alone 2.' What Trump told kids and service members on Christmas Eve - AP News",
-     "source": "AP Business",
-     "published": "2026-12-25T01:23Z"
-    },
-    {
-     "title": "Trump will not sign China AI chip bill but will let it become law - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-28T03:53Z"
-    },
-    {
-     "title": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
-     "source": "CNBC",
-     "published": "2026-12-25T00:22Z"
-    },
-    {
-     "title": "What has Trump said on bill passed by Congress to restrict China's access to AI chips? - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-25T05:04Z"
-    },
-    {
-     "title": "Trump questions suspected Russian sabotage behind Serbia blasts - AP News",
-     "source": "AP Business",
-     "published": "2026-12-25T17:06Z"
-    },
-    {
-     "title": "US Democrats, some Republicans warn against Trump attack on Cuba - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-28T03:37Z"
-    },
-    {
-     "title": "US, China extend trade truce but Trump says he'll let controls on computer chip exports become law - AP News",
-     "source": "AP Business",
-     "published": "2026-12-24T19:02Z"
-    },
-    {
-     "title": "Trump seeks to ban remittances from US to Somalia - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-28T01:21Z"
-    },
-    {
-     "title": "Trump targets Somali remittances in new national security move - AP News",
-     "source": "AP Business",
-     "published": "2026-12-27T22:53Z"
-    },
-    {
-     "title": "Explainer: Here's what's in the China chip curbs bill Trump will sign - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-24T08:00Z"
-    },
-    {
-     "title": "Judge throws out lawsuit challenging Donald Trump’s planned presidential library tower in Miami - AP News",
-     "source": "AP Business",
-     "published": "2026-12-24T18:32Z"
-    },
-    {
-     "title": "Trump signs memo seeking ways to prevent offshoring of white-collar jobs - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-24T18:42Z"
-    },
-    {
-     "title": "Hawaiʻi Businessman Pflueger Seeks Trump Pardon For Tax Fraud - AP News",
-     "source": "AP Business",
-     "published": "2026-12-24T16:45Z"
-    },
-    {
-     "title": "US judge blocks Trump policy that removed migrant detainees' location data - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-24T20:44Z"
-    },
-    {
-     "title": "India's Nasscom urges Trump's offshoring review to include broader benefits of global tech operations - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-24T17:44Z"
-    },
-    {
-     "title": "DC planning panel expects its meeting on Trump's projects reshaping the capital to go for hours - AP News",
-     "source": "AP Business",
-     "published": "2026-12-25T01:06Z"
-    },
-    {
-     "title": "Trump says China export controls bill will become law without his signature",
-     "source": "FT World",
-     "published": "2026-12-27T23:35Z"
-    },
-    {
-     "title": "As Trump’s watchdogs step back, ambitious AGs step up",
-     "source": "FT World",
-     "published": "2026-12-27T05:00Z"
-    }
-   ]
-  },
-  {
-   "key": "Cuba",
-   "names": [
-    "CUBA"
-   ],
-   "headline": "US warship spotted off Cuba as fears of military strike mount - Reuters",
-   "source": "Reuters World",
-   "published": "2026-12-28T03:37Z",
-   "publishers": [
-    "AP",
-    "CNBC",
-    "FT",
-    "Reuters"
-   ],
-   "n_publishers": 4,
-   "n_headlines": 12,
-   "front": true,
-   "items": [
-    {
-     "title": "Dominican Republic seizes 70,000 gallons of diesel from ship headed to Cuba - AP News",
-     "source": "AP Business",
-     "published": "2026-12-27T16:29Z"
-    },
-    {
-     "title": "Trinidad and Tobago pulls diplomats from Cuba as fears of a US military intervention heighten - AP News",
-     "source": "AP Business",
-     "published": "2026-12-25T22:18Z"
-    },
-    {
-     "title": "Trump says Rubio speaking to Cuba, describes country as in 'a very weakened state' - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-25T00:04Z"
-    },
-    {
-     "title": "Lawmakers recoil from potential war with Cuba, as Trump intensifies threats",
-     "source": "CNBC",
-     "published": "2026-12-27T22:45Z"
-    },
-    {
-     "title": "US builds up military presence near Cuba as speculation of strike mounts",
+     "title": "How Trump’s Cuba campaign unfolded",
      "source": "Financial Times",
-     "published": "2026-12-27T22:38Z"
+     "published": "2026-12-28T21:35Z"
     },
     {
-     "title": "A group of Caribbean nations offers to mediate as tensions between the US and Cuba escalate - AP News",
-     "source": "AP Business",
-     "published": "2026-12-27T16:29Z"
-    },
-    {
-     "title": "Cuba on edge as rumors of potential US military action rattle island - Reuters",
+     "title": "Trump’s Cuba allegations revive Cold War-era accusations against civil rights groups - Reuters",
      "source": "Reuters Business",
-     "published": "2026-12-24T12:02Z"
+     "published": "2026-12-29T04:13Z"
     },
     {
-     "title": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
-     "source": "CNBC",
-     "published": "2026-12-26T21:04Z"
-    },
-    {
-     "title": "US Democrats, some Republicans warn against Trump attack on Cuba - Reuters",
+     "title": "US lawmakers, experts question Trump's claim of \"deadly threat\" from Cuba - Reuters",
      "source": "Reuters Business",
-     "published": "2026-12-28T03:37Z"
+     "published": "2026-12-29T03:01Z"
     },
     {
-     "title": "What to know about rising tensions between the US and Cuba - AP News",
-     "source": "AP Business",
-     "published": "2026-12-27T22:59Z"
+     "title": "Cuba strikes spur Democrats to seek limits on Trump's war powers - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-28T21:41Z"
     },
     {
-     "title": "How I capture the human stories behind Cuba’s ongoing blackouts - AP News",
-     "source": "AP Business",
-     "published": "2026-12-25T11:00Z"
+     "title": "Trump's Cuba strikes defy voters' midterm rebuke - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-29T04:07Z"
     },
     {
-     "title": "US warship spotted off Cuba as fears of military strike mount - Reuters",
+     "title": "How Trump has increased pressure on Cuba since ousting Maduro in Venezuela - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-28T17:59Z"
+    },
+    {
+     "title": "FirstFT: Trump set for showdown with US Congress over Cuba strikes",
+     "source": "FT World",
+     "published": "2026-12-29T05:31Z"
+    },
+    {
+     "title": "Trump says US struck military targets in Cuba, destroyed weapons - Reuters",
      "source": "Reuters World",
-     "published": "2026-12-27T08:43Z"
+     "published": "2026-12-28T09:14Z"
+    },
+    {
+     "title": "Trump calls Cuba 'direct threat' to US after ordering overnight strikes on Havana - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-29T04:33Z"
     }
    ]
   },
   {
-   "key": "China–U.S",
+   "key": "Cuban",
    "names": [
-    "CHINA",
-    "US"
+    "CUBAN"
    ],
-   "headline": "EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say - Reuters",
-   "source": "Reuters Business",
-   "published": "2026-12-28T01:09Z",
+   "headline": "Cuban state media confirms US strikes on Havana port - Reuters",
+   "source": "Reuters World",
+   "published": "2026-12-29T05:02Z",
    "publishers": [
     "AP",
     "FT",
     "Reuters"
    ],
    "n_publishers": 3,
-   "n_headlines": 7,
+   "n_headlines": 9,
    "front": true,
    "items": [
     {
-     "title": "Stocks hesitant as US bill to curb China's chip access casts shadow - Reuters",
-     "source": "Reuters Business",
-     "published": "2026-12-28T01:09Z"
+     "title": "The Cuban drones that the US claimed were a threat",
+     "source": "Financial Times",
+     "published": "2026-12-28T15:46Z"
     },
     {
-     "title": "Trump says he will sign a bill curbing China’s access to advanced US computing chips - AP News",
+     "title": "Trump’s Cuban fireworks are a gamble",
+     "source": "Financial Times",
+     "published": "2026-12-28T12:39Z"
+    },
+    {
+     "title": "A military menace or a ‘garage experiment’? Experts question US claims about Cuban drones - AP News",
      "source": "AP Business",
-     "published": "2026-12-25T08:08Z"
+     "published": "2026-12-28T22:15Z"
     },
     {
-     "title": "EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say - Reuters",
+     "title": "Cuban president Diaz-Canel says US government seeking to \"exterminate\" Cuba - Reuters",
      "source": "Reuters Business",
-     "published": "2026-12-24T08:42Z"
+     "published": "2026-12-28T21:00Z"
     },
     {
-     "title": "US, China extend trade truce but Trump says he'll let controls on computer chip exports become law - AP News",
-     "source": "AP Business",
-     "published": "2026-12-24T19:02Z"
-    },
-    {
-     "title": "Shares fall in Japan and China after US stocks finish a second straight winning week - AP News",
-     "source": "AP Business",
-     "published": "2026-12-25T08:47Z"
-    },
-    {
-     "title": "China completes US trade barrier probes, holds back findings - Reuters",
+     "title": "US hits Cuban military plant that officials said in April made fuel-saving stoves, repaired fishing boats - Reuters",
      "source": "Reuters Business",
-     "published": "2026-12-28T00:47Z"
+     "published": "2026-12-29T05:02Z"
     },
     {
-     "title": "EU refuses to surrender frontier AI race to US and China",
+     "title": "Cuban Americans mark US strikes on Cuba with a mix of celebration and concern - AP News",
+     "source": "AP Business",
+     "published": "2026-12-29T03:51Z"
+    },
+    {
+     "title": "A weakened Trump tests limits of Republican loyalty in launching Cuban conflict - AP News",
+     "source": "AP Business",
+     "published": "2026-12-28T23:09Z"
+    },
+    {
+     "title": "Cuban state media confirms US strikes on Havana port - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-28T10:25Z"
+    },
+    {
+     "title": "Cuban envoy to Spain condemns US strike, says Cuba will defend itself - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-28T10:08Z"
+    }
+   ]
+  },
+  {
+   "key": "Havana",
+   "names": [
+    "HAVANA"
+   ],
+   "headline": "Photos show Havana after US strikes on a naval shipyard and reactions in Miami and beyond - AP News",
+   "source": "AP Business",
+   "published": "2026-12-29T04:33Z",
+   "publishers": [
+    "AP",
+    "FT",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 8,
+   "front": true,
+   "items": [
+    {
+     "title": "Thousands of Cubans march in Havana to oppose US attack - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-29T04:17Z"
+    },
+    {
+     "title": "Awoken by the sounds of explosions, Cubans fear what will come next after US attack on Havana - AP News",
+     "source": "AP Business",
+     "published": "2026-12-28T21:09Z"
+    },
+    {
+     "title": "Cubans celebrate in Miami’s Little Havana following US announcement of strikes on island - AP News",
+     "source": "AP Business",
+     "published": "2026-12-28T13:44Z"
+    },
+    {
+     "title": "Photos show Havana after US strikes on a naval shipyard and reactions in Miami and beyond - AP News",
+     "source": "AP Business",
+     "published": "2026-12-28T20:39Z"
+    },
+    {
+     "title": "Miami's Little Havana erupts in celebration after US strikes on Cuba - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-28T12:51Z"
+    },
+    {
+     "title": "US strikes Cuba as it happened: President leads anti-US rallies in Havana",
      "source": "FT World",
-     "published": "2026-12-27T05:00Z"
+     "published": "2026-12-28T23:27Z"
+    },
+    {
+     "title": "Cuban state media confirms US strikes on Havana port - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-28T10:25Z"
+    },
+    {
+     "title": "Trump calls Cuba 'direct threat' to US after ordering overnight strikes on Havana - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-29T04:33Z"
     }
    ]
   }
  ],
  "themes_more": [
   {
-   "key": "Singapore–Megaspeed–Nvidia",
+   "key": "Putin",
    "names": [
-    "SINGAPORE",
-    "MEGASPEED",
-    "NVIDIA"
+    "PUTIN"
    ],
-   "headline": "Singapore prosecutors charge Megaspeed in case linked to Nvidia chips - Reuters",
-   "source": "Reuters Business",
-   "published": "2026-12-28T05:54Z",
-   "publishers": [
-    "CNBC",
-    "FT",
-    "Reuters"
-   ],
-   "n_publishers": 3,
-   "n_headlines": 6,
-   "front": true
-  },
-  {
-   "key": "Eisenkot",
-   "names": [
-    "EISENKOT"
-   ],
-   "headline": "Israeli PM Eisenkot speaks with top Democrats Jeffries, Schumer to reset ties - Reuters",
-   "source": "Reuters Business",
-   "published": "2026-12-28T01:45Z",
+   "headline": "Putin admits Russian missile crossed into Finland last week in an ‘unintentional’ incident - AP News",
+   "source": "AP Business",
+   "published": "2026-12-29T00:07Z",
    "publishers": [
     "AP",
     "FT",
     "Reuters"
    ],
    "n_publishers": 3,
-   "n_headlines": 5,
+   "n_headlines": 3,
    "front": true
-  },
-  {
-   "key": "Israeli",
-   "names": [
-    "ISRAELI"
-   ],
-   "headline": "Israeli shelling damages water pumping station in southern Syria - Reuters",
-   "source": "Reuters World",
-   "published": "2026-12-27T09:42Z",
-   "publishers": [
-    "AP",
-    "Reuters"
-   ],
-   "n_publishers": 2,
-   "n_headlines": 7,
-   "front": true
-  },
-  {
-   "key": "Sheikh",
-   "names": [
-    "SHEIKH"
-   ],
-   "headline": "Sheikh Hasina, Bangladesh's ousted PM, plans to return home despite death sentence - Reuters",
-   "source": "Reuters Business",
-   "published": "2026-12-28T06:23Z",
-   "publishers": [
-    "AP",
-    "CNBC",
-    "Reuters"
-   ],
-   "n_publishers": 3,
-   "n_headlines": 6,
-   "front": false
-  },
-  {
-   "key": "Korea–South",
-   "names": [
-    "KOREA",
-    "SOUTH"
-   ],
-   "headline": "South Korea to begin work on nuclear-powered submarine, seeks US fuel - Reuters",
-   "source": "Reuters Business",
-   "published": "2026-12-28T03:51Z",
-   "publishers": [
-    "AP",
-    "CNBC",
-    "Reuters"
-   ],
-   "n_publishers": 3,
-   "n_headlines": 5,
-   "front": false
-  },
-  {
-   "key": "Hezbollah",
-   "names": [
-    "HEZBOLLAH"
-   ],
-   "headline": "Hezbollah stages longest sit-in yet outside Beirut airport, cancelling flights - Reuters",
-   "source": "Reuters Business",
-   "published": "2026-12-27T19:33Z",
-   "publishers": [
-    "AP",
-    "CNBC",
-    "Reuters"
-   ],
-   "n_publishers": 3,
-   "n_headlines": 5,
-   "front": false
-  },
-  {
-   "key": "Serbia",
-   "names": [
-    "SERBIA"
-   ],
-   "headline": "Serbia's Saicic set to win presidential vote-pollster - Reuters",
-   "source": "Reuters Business",
-   "published": "2026-12-28T00:53Z",
-   "publishers": [
-    "AP",
-    "Reuters"
-   ],
-   "n_publishers": 2,
-   "n_headlines": 7,
-   "front": false
-  },
-  {
-   "key": "Christmas–Eve",
-   "names": [
-    "CHRISTMAS",
-    "EVE"
-   ],
-   "headline": "Pope Leo, on Christmas Eve, appeals for unity in 'complicated' world - Reuters",
-   "source": "Reuters Business",
-   "published": "2026-12-25T02:59Z",
-   "publishers": [
-    "AP",
-    "Reuters"
-   ],
-   "n_publishers": 2,
-   "n_headlines": 6,
-   "front": false
   }
  ],
  "path": "ai",
  "attempts": [
   {
-   "pool": 400,
+   "pool": 100,
    "max_tokens": 3000,
    "result": "ok",
    "kept": 8

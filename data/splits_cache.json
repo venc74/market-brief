@@ -1,5 +1,5 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "rows": [],
  "horizon": [
   {
@@ -23,46 +23,6 @@
    "company": "Oriental Rise Holdings Ltd.",
    "date": "2026-06-22",
    "ratio": "1:4",
-   "split_type": "reverse",
-   "date_human": "Jun 22, 2026"
-  },
-  {
-   "ticker": "LHSW",
-   "company": "Lianhe Sowell International Group Ltd.",
-   "date": "2026-06-22",
-   "ratio": "1:16",
-   "split_type": "reverse",
-   "date_human": "Jun 22, 2026"
-  },
-  {
-   "ticker": "LABT",
-   "company": "Lakewood-amedex Biotherapeutics Inc",
-   "date": "2026-06-22",
-   "ratio": "1:10",
-   "split_type": "reverse",
-   "date_human": "Jun 22, 2026"
-  },
-  {
-   "ticker": "FXHO",
-   "company": "Utime Ltd.",
-   "date": "2026-06-22",
-   "ratio": "1:10",
-   "split_type": "reverse",
-   "date_human": "Jun 22, 2026"
-  },
-  {
-   "ticker": "BOXL",
-   "company": "Boxlight Corp",
-   "date": "2026-06-22",
-   "ratio": "1:6",
-   "split_type": "reverse",
-   "date_human": "Jun 22, 2026"
-  },
-  {
-   "ticker": "BMGL",
-   "company": "Basel Medical Group Ltd.",
-   "date": "2026-06-22",
-   "ratio": "1:12",
    "split_type": "reverse",
    "date_human": "Jun 22, 2026"
   },
@@ -3899,18 +3859,18 @@
    "date_human": "Dec 28, 2026"
   },
   {
-   "ticker": "PULM",
-   "company": "Pulmatrix Inc",
-   "date": "2026-12-28",
-   "ratio": "1:8",
-   "split_type": "reverse",
-   "date_human": "Dec 28, 2026"
-  },
-  {
    "ticker": "NIVF",
    "company": "Newgen Global Ltd.",
    "date": "2026-12-28",
    "ratio": "1:200",
+   "split_type": "reverse",
+   "date_human": "Dec 28, 2026"
+  },
+  {
+   "ticker": "MTXL",
+   "company": "Eos Senolytix Inc",
+   "date": "2026-12-28",
+   "ratio": "1:8",
    "split_type": "reverse",
    "date_human": "Dec 28, 2026"
   },
@@ -4001,6 +3961,46 @@
    "ratio": "1:20",
    "split_type": "reverse",
    "date_human": "Dec 29, 2026"
+  },
+  {
+   "ticker": "VRAX",
+   "company": "Virax Biolabs Group Ltd.",
+   "date": "2026-12-30",
+   "ratio": "1:4",
+   "split_type": "reverse",
+   "date_human": "Dec 30, 2026"
+  },
+  {
+   "ticker": "SLBT",
+   "company": "Sl Science Holding Ltd.",
+   "date": "2026-12-30",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 30, 2026"
+  },
+  {
+   "ticker": "RENX",
+   "company": "Renx Enterprises Corp",
+   "date": "2026-12-30",
+   "ratio": "1:6",
+   "split_type": "reverse",
+   "date_human": "Dec 30, 2026"
+  },
+  {
+   "ticker": "ONCY",
+   "company": "Oncolytics Biotech Inc",
+   "date": "2026-12-30",
+   "ratio": "1:40",
+   "split_type": "reverse",
+   "date_human": "Dec 30, 2026"
+  },
+  {
+   "ticker": "LGHL",
+   "company": "Lion Group Holding Ltd.",
+   "date": "2026-12-30",
+   "ratio": "1:10",
+   "split_type": "reverse",
+   "date_human": "Dec 30, 2026"
   }
  ],
  "diag": {
@@ -4010,8 +4010,8 @@
   ],
   "source_rows": 500,
   "horizon_from": "2026-06-22",
-  "horizon_to": "2026-12-29",
-  "in_week": 20,
+  "horizon_to": "2026-12-30",
+  "in_week": 25,
   "dropped_price": [
    "YOUL",
    "VTGN",
@@ -4022,6 +4022,7 @@
    "SMX",
    "NIVF",
    "ENLV",
+   "ADBT",
    "SEGG",
    "MIRA",
    "KTTA",
@@ -4030,13 +4031,16 @@
    "FFAI",
    "DUO",
    "BOXL",
-   "AIDX"
+   "AIDX",
+   "VRAX",
+   "SLBT",
+   "RENX",
+   "ONCY",
+   "LGHL"
   ],
-  "dropped_cap": [
-   "PULM"
-  ],
+  "dropped_cap": [],
   "dropped_no_data": [
-   "ADBT"
+   "MTXL"
   ],
   "passed": 0,
   "state": "empty"

@@ -78,6 +78,16 @@
 "h": "UK biotech Compass Pathways wins FDA priority review for COMP360",
 "name": "COMPASS Pathways plc"
 }
+},
+"2026-12-28": {
+"INCY": {
+"p": [
+"Nasdaq"
+],
+"n": 1,
+"h": "Incyte (INCY) Secures Japan Approval For Niktimvo To Treat Chronic GVHD",
+"name": "Incyte Corporation"
+}
 }
 },
 "crl_seen": [
@@ -352,6 +362,118 @@
 "c": [
 "deal",
 "money"
+],
+"t": "ev"
+},
+{
+"date": "2026-12-29",
+"w": [
+"announces",
+"approval",
+"artery",
+"carotid",
+"cas",
+"cguard",
+"fda",
+"inspiremd",
+"original",
+"procedures",
+"stent",
+"stenting",
+"system"
+],
+"n": [],
+"k": [
+"INSPIREMD"
+],
+"c": [
+"regulator"
+]
+},
+{
+"date": "2026-12-29",
+"w": [
+"acquisition",
+"biosciences",
+"completes",
+"johnson",
+"ollin",
+"ophthalmology",
+"pipeline",
+"strengthening"
+],
+"n": [],
+"k": [
+"OLLIN"
+],
+"c": [
+"deal"
+]
+},
+{
+"date": "2026-12-29",
+"w": [
+"2bn",
+"abbvie",
+"acting",
+"agonists",
+"deal",
+"gip",
+"glp",
+"licenses",
+"long",
+"raynovent",
+"usd"
+],
+"n": [
+"2.2"
+],
+"k": [
+"RAYNOVENT"
+],
+"c": [
+"deal",
+"money"
+]
+},
+{
+"date": "2026-12-29",
+"w": [
+"advanced",
+"amivantamab",
+"approves",
+"fda",
+"hnscc",
+"hyaluronidase"
+],
+"n": [],
+"k": [
+"HNSCC"
+],
+"c": [
+"regulator"
+]
+},
+{
+"date": "2026-12-29",
+"w": [
+"approval",
+"chronic",
+"gvhd",
+"incy",
+"incyte",
+"japan",
+"niktimvo",
+"secures",
+"treat"
+],
+"n": [],
+"k": [
+"GVHD",
+"INCY"
+],
+"c": [
+"regulator"
 ],
 "t": "ev"
 }
