@@ -1,0 +1,2359 @@
+{
+ "date": "2026-12-29",
+ "time_ny": "09:05",
+ "time_berlin": "15:05",
+ "ok": true,
+ "diag": {
+  "tickers": 918,
+  "with_pm": 457,
+  "gappers": 0,
+  "zero_volume_share": 1.0,
+  "requested": 918
+ },
+ "gaps": [],
+ "levels": [],
+ "watch": [],
+ "notes": [],
+ "excluded_deals": [
+  "CART",
+  "CRBG",
+  "EQH"
+ ],
+ "universe_n": 915,
+ "coverage": {
+  "with_pm": 457,
+  "requested": 918,
+  "batches": 10,
+  "batches_failed": 0,
+  "partial": false,
+  "reason": null,
+  "universe": 915,
+  "extra": 3,
+  "note": "50% — под медианата (последните 20 карета: 43–81%, медиана 60%); всички 10 партиди изтеглени — 460 от 460 без нито една сделка в премаркета (Yahoo дава бар само при сделка)",
+  "universe_source": "cache"
+ },
+ "recheck": {
+  "asked": [
+   "REGN",
+   "EXPD",
+   "SN",
+   "USFD",
+   "NDAQ",
+   "TRGP",
+   "MSI",
+   "LYV",
+   "CR"
+  ],
+  "recovered": [],
+  "by_quote": [
+   {
+    "ticker": "REGN",
+    "price": 1039.1,
+    "time_ny": "08:59"
+   }
+  ],
+  "no_trades": [
+   "EXPD",
+   "SN",
+   "USFD",
+   "NDAQ",
+   "TRGP",
+   "MSI",
+   "LYV",
+   "CR"
+  ],
+  "unknown": [],
+  "why": {
+   "EXPD": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)",
+   "SN": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)",
+   "USFD": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)",
+   "NDAQ": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)",
+   "TRGP": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)",
+   "MSI": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)",
+   "LYV": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)",
+   "CR": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+  },
+  "text": "Ключовите имена без премаркет на първото теглене: 9. По котировката на Yahoo: REGN ($1039.10 в 08:59). Без сделки в премаркета (котировката — без премаркет цена): EXPD, SN, USFD, NDAQ, TRGP, MSI, LYV, CR."
+ },
+ "missing": {
+  "n": 460,
+  "requested": 918,
+  "by_reason": [
+   {
+    "reason": "няма премаркет бари днес до 09:05 Ню Йорк",
+    "n": 452,
+    "tickers": [
+     "AAON",
+     "ABNB",
+     "ACGL",
+     "ACI",
+     "ACM",
+     "ADSK",
+     "AEE",
+     "AEIS",
+     "AEP",
+     "AFG",
+     "AFL",
+     "AIG",
+     "AIT",
+     "AIZ",
+     "AJG",
+     "ALGN",
+     "ALL",
+     "ALLE",
+     "ALLY",
+     "ALSN",
+     "AM",
+     "AMG",
+     "AMP",
+     "AN",
+     "AOS",
+     "APD",
+     "APO",
+     "APPF",
+     "APTV",
+     "ARW",
+     "ASH",
+     "ATI",
+     "ATO",
+     "ATR",
+     "AVNT",
+     "AVTR",
+     "AVY",
+     "AWK",
+     "AZO",
+     "BALL",
+     "BC",
+     "BCO",
+     "BDC",
+     "BDX",
+     "BEN",
+     "BF-B",
+     "BHF",
+     "BIIB",
+     "BIO",
+     "BNY",
+     "BRKR",
+     "BRO",
+     "BURL",
+     "BX",
+     "BYD",
+     "CACI",
+     "CAH",
+     "CARR",
+     "CASY",
+     "CAVA",
+     "CB",
+     "CBRE",
+     "CBT",
+     "CCK",
+     "CDW",
+     "CFG",
+     "CFR",
+     "CG",
+     "CHD",
+     "CHDN",
+     "CHE",
+     "CHH",
+     "CHRD",
+     "CHRW",
+     "CHTR",
+     "CI",
+     "CINF",
+     "CL",
+     "CLH",
+     "CMC",
+     "CMI",
+     "CMS",
+     "CNM",
+     "CNO",
+     "CNP",
+     "CNX",
+     "COLM",
+     "COO",
+     "COR",
+     "CORT",
+     "CRH",
+     "CRL",
+     "CROX",
+     "CRUS",
+     "CSX",
+     "CTAS",
+     "CTSH",
+     "CVLT",
+     "CW",
+     "CXT",
+     "CYTK",
+     "D",
+     "DASH",
+     "DBX",
+     "DCI",
+     "DE",
+     "DGX",
+     "DHR",
+     "DLB",
+     "DOCS",
+     "DOCU",
+     "DOV",
+     "DPZ",
+     "DTE",
+     "DTM",
+     "DUK",
+     "DUOL",
+     "DVA",
+     "DXCM",
+     "EAT",
+     "ECHO",
+     "ECL",
+     "ED",
+     "EEFT",
+     "EFX",
+     "EG",
+     "EGP",
+     "EHC",
+     "EIX",
+     "EL",
+     "EMR",
+     "ENS",
+     "ENSG",
+     "ENTG",
+     "ERIE",
+     "ES",
+     "ESAB",
+     "ESNT",
+     "ETR",
+     "EVR",
+     "EVRG",
+     "EW",
+     "EWBC",
+     "EXC",
+     "EXEL",
+     "EXLS",
+     "EXPE",
+     "EXPO",
+     "FAST",
+     "FBIN",
+     "FCFS",
+     "FCN",
+     "FDXF",
+     "FERG",
+     "FFIN",
+     "FHI",
+     "FICO",
+     "FIS",
+     "FLR",
+     "FLS",
+     "FND",
+     "FOX",
+     "FOXA",
+     "FTV",
+     "G",
+     "GATX",
+     "GDDY",
+     "GEF",
+     "GEHC",
+     "GGG",
+     "GHC",
+     "GKOS",
+     "GL",
+     "GMED",
+     "GNTX",
+     "GPK",
+     "GWRE",
+     "GWW",
+     "GXO",
+     "H",
+     "HAE",
+     "HALO",
+     "HAS",
+     "HGV",
+     "HIG",
+     "HLI",
+     "HLNE",
+     "HLT",
+     "HOG",
+     "HOMB",
+     "HON",
+     "HONA",
+     "HQY",
+     "HRB",
+     "HSIC",
+     "HSY",
+     "HUBB",
+     "HWC",
+     "HWM",
+     "HXL",
+     "HZN",
+     "IBOC",
+     "ICE",
+     "IDA",
+     "IDCC",
+     "IESC",
+     "IEX",
+     "IFF",
+     "INCY",
+     "INGR",
+     "IPGP",
+     "IQV",
+     "ITT",
+     "ITW",
+     "IVZ",
+     "J",
+     "JAZZ",
+     "JBHT",
+     "JCI",
+     "JHX",
+     "JKHY",
+     "JLL",
+     "KEX",
+     "KNF",
+     "KNSL",
+     "KNX",
+     "KRYS",
+     "L",
+     "LAD",
+     "LEA",
+     "LECO",
+     "LFUS",
+     "LH",
+     "LHX",
+     "LII",
+     "LIVN",
+     "LNT",
+     "LNTH",
+     "LOPE",
+     "LOW",
+     "LPX",
+     "LSTR",
+     "MANH",
+     "MAS",
+     "MAT",
+     "MCK",
+     "MCO",
+     "MDLN",
+     "MDLZ",
+     "MEDP",
+     "MET",
+     "MGM",
+     "MIDD",
+     "MKC",
+     "MLI",
+     "MLM",
+     "MMM",
+     "MMS",
+     "MNST",
+     "MOG-A",
+     "MS",
+     "MSA",
+     "MSCI",
+     "MTB",
+     "MTD",
+     "MTDR",
+     "MTG",
+     "MTN",
+     "MTZ",
+     "MUR",
+     "MUSA",
+     "MZTI",
+     "NBIX",
+     "NDSN",
+     "NEU",
+     "NFG",
+     "NI",
+     "NJR",
+     "NOV",
+     "NOVT",
+     "NRG",
+     "NSC",
+     "NTNX",
+     "NTRS",
+     "NUE",
+     "NVR",
+     "NVST",
+     "NVT",
+     "NWS",
+     "NWSA",
+     "NXST",
+     "OC",
+     "ODFL",
+     "OGE",
+     "OGS",
+     "OKE",
+     "OLED",
+     "OLLI",
+     "ON",
+     "ONB",
+     "OSK",
+     "OTIS",
+     "OVV",
+     "OZK",
+     "PAG",
+     "PAYX",
+     "PCAR",
+     "PCG",
+     "PCTY",
+     "PEGA",
+     "PEN",
+     "PFG",
+     "PFGC",
+     "PGR",
+     "PH",
+     "PII",
+     "PKG",
+     "PM",
+     "PNC",
+     "PNFP",
+     "PNR",
+     "PNW",
+     "POST",
+     "PPC",
+     "PPL",
+     "PRI",
+     "PTC",
+     "PVH",
+     "PWR",
+     "Q",
+     "R",
+     "RBA",
+     "RBC",
+     "RF",
+     "RGA",
+     "RGEN",
+     "RGLD",
+     "RJF",
+     "RL",
+     "RLI",
+     "RMD",
+     "RNR",
+     "ROIV",
+     "ROK",
+     "ROP",
+     "RPM",
+     "RS",
+     "RSG",
+     "RVTY",
+     "RYAN",
+     "SAIA",
+     "SAIC",
+     "SANM",
+     "SARO",
+     "SCHW",
+     "SCI",
+     "SEIC",
+     "SF",
+     "SGI",
+     "SHC",
+     "SHW",
+     "SIGI",
+     "SJM",
+     "SLAB",
+     "SLGN",
+     "SLM",
+     "SMG",
+     "SNA",
+     "SO",
+     "SOLV",
+     "SON",
+     "SPGI",
+     "SR",
+     "SSD",
+     "SSNC",
+     "STE",
+     "STT",
+     "STZ",
+     "SWK",
+     "SWKS",
+     "SWX",
+     "SYF",
+     "SYNA",
+     "SYY",
+     "TDY",
+     "TEL",
+     "TEX",
+     "THC",
+     "THG",
+     "THO",
+     "TKO",
+     "TKR",
+     "TNL",
+     "TPR",
+     "TREX",
+     "TRMB",
+     "TROW",
+     "TRU",
+     "TRV",
+     "TTC",
+     "TTEK",
+     "TXCP",
+     "TXNM",
+     "TXRH",
+     "TXT",
+     "TYL",
+     "UBSI",
+     "UFPI",
+     "UGI",
+     "UHS",
+     "ULS",
+     "ULTA",
+     "UMBF",
+     "UNM",
+     "VC",
+     "VEEV",
+     "VFC",
+     "VIAV",
+     "VLO",
+     "VLTO",
+     "VLY",
+     "VNOM",
+     "VNT",
+     "VOYA",
+     "VRSK",
+     "VVV",
+     "WAB",
+     "WAL",
+     "WAT",
+     "WDAY",
+     "WEC",
+     "WFRD",
+     "WH",
+     "WING",
+     "WLK",
+     "WM",
+     "WMS",
+     "WRB",
+     "WSM",
+     "WSO",
+     "WST",
+     "WTFC",
+     "WTW",
+     "WWD",
+     "WY",
+     "WYNN",
+     "XEL",
+     "XPO",
+     "YETI",
+     "ZBH",
+     "ZBRA",
+     "ZION"
+    ]
+   },
+   {
+    "reason": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)",
+    "n": 8,
+    "tickers": [
+     "CR",
+     "EXPD",
+     "LYV",
+     "MSI",
+     "NDAQ",
+     "SN",
+     "TRGP",
+     "USFD"
+    ]
+   }
+  ],
+  "important": [
+   {
+    "ticker": "EXPD",
+    "reason": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+   },
+   {
+    "ticker": "SN",
+    "reason": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+   },
+   {
+    "ticker": "USFD",
+    "reason": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+   },
+   {
+    "ticker": "NDAQ",
+    "reason": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+   },
+   {
+    "ticker": "TRGP",
+    "reason": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+   },
+   {
+    "ticker": "MSI",
+    "reason": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+   },
+   {
+    "ticker": "LYV",
+    "reason": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+   },
+   {
+    "ticker": "CR",
+    "reason": "няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена)"
+   }
+  ],
+  "tickers": [
+   "AAON",
+   "ABNB",
+   "ACGL",
+   "ACI",
+   "ACM",
+   "ADSK",
+   "AEE",
+   "AEIS",
+   "AEP",
+   "AFG",
+   "AFL",
+   "AIG",
+   "AIT",
+   "AIZ",
+   "AJG",
+   "ALGN",
+   "ALL",
+   "ALLE",
+   "ALLY",
+   "ALSN",
+   "AM",
+   "AMG",
+   "AMP",
+   "AN",
+   "AOS",
+   "APD",
+   "APO",
+   "APPF",
+   "APTV",
+   "ARW",
+   "ASH",
+   "ATI",
+   "ATO",
+   "ATR",
+   "AVNT",
+   "AVTR",
+   "AVY",
+   "AWK",
+   "AZO",
+   "BALL",
+   "BC",
+   "BCO",
+   "BDC",
+   "BDX",
+   "BEN",
+   "BF-B",
+   "BHF",
+   "BIIB",
+   "BIO",
+   "BNY",
+   "BRKR",
+   "BRO",
+   "BURL",
+   "BX",
+   "BYD",
+   "CACI",
+   "CAH",
+   "CARR",
+   "CASY",
+   "CAVA",
+   "CB",
+   "CBRE",
+   "CBT",
+   "CCK",
+   "CDW",
+   "CFG",
+   "CFR",
+   "CG",
+   "CHD",
+   "CHDN",
+   "CHE",
+   "CHH",
+   "CHRD",
+   "CHRW",
+   "CHTR",
+   "CI",
+   "CINF",
+   "CL",
+   "CLH",
+   "CMC",
+   "CMI",
+   "CMS",
+   "CNM",
+   "CNO",
+   "CNP",
+   "CNX",
+   "COLM",
+   "COO",
+   "COR",
+   "CORT",
+   "CR",
+   "CRH",
+   "CRL",
+   "CROX",
+   "CRUS",
+   "CSX",
+   "CTAS",
+   "CTSH",
+   "CVLT",
+   "CW",
+   "CXT",
+   "CYTK",
+   "D",
+   "DASH",
+   "DBX",
+   "DCI",
+   "DE",
+   "DGX",
+   "DHR",
+   "DLB",
+   "DOCS",
+   "DOCU",
+   "DOV",
+   "DPZ",
+   "DTE",
+   "DTM",
+   "DUK",
+   "DUOL",
+   "DVA",
+   "DXCM",
+   "EAT",
+   "ECHO",
+   "ECL",
+   "ED",
+   "EEFT",
+   "EFX",
+   "EG",
+   "EGP",
+   "EHC",
+   "EIX",
+   "EL",
+   "EMR",
+   "ENS",
+   "ENSG",
+   "ENTG",
+   "ERIE",
+   "ES",
+   "ESAB",
+   "ESNT",
+   "ETR",
+   "EVR",
+   "EVRG",
+   "EW",
+   "EWBC",
+   "EXC",
+   "EXEL",
+   "EXLS",
+   "EXPD",
+   "EXPE",
+   "EXPO",
+   "FAST",
+   "FBIN",
+   "FCFS",
+   "FCN",
+   "FDXF",
+   "FERG",
+   "FFIN",
+   "FHI",
+   "FICO",
+   "FIS",
+   "FLR",
+   "FLS",
+   "FND",
+   "FOX",
+   "FOXA",
+   "FTV",
+   "G",
+   "GATX",
+   "GDDY",
+   "GEF",
+   "GEHC",
+   "GGG",
+   "GHC",
+   "GKOS",
+   "GL",
+   "GMED",
+   "GNTX",
+   "GPK",
+   "GWRE",
+   "GWW",
+   "GXO",
+   "H",
+   "HAE",
+   "HALO",
+   "HAS",
+   "HGV",
+   "HIG",
+   "HLI",
+   "HLNE",
+   "HLT",
+   "HOG",
+   "HOMB",
+   "HON",
+   "HONA",
+   "HQY",
+   "HRB",
+   "HSIC",
+   "HSY",
+   "HUBB",
+   "HWC",
+   "HWM",
+   "HXL",
+   "HZN",
+   "IBOC",
+   "ICE",
+   "IDA",
+   "IDCC",
+   "IESC",
+   "IEX",
+   "IFF",
+   "INCY",
+   "INGR",
+   "IPGP",
+   "IQV",
+   "ITT",
+   "ITW",
+   "IVZ",
+   "J",
+   "JAZZ",
+   "JBHT",
+   "JCI",
+   "JHX",
+   "JKHY",
+   "JLL",
+   "KEX",
+   "KNF",
+   "KNSL",
+   "KNX",
+   "KRYS",
+   "L",
+   "LAD",
+   "LEA",
+   "LECO",
+   "LFUS",
+   "LH",
+   "LHX",
+   "LII",
+   "LIVN",
+   "LNT",
+   "LNTH",
+   "LOPE",
+   "LOW",
+   "LPX",
+   "LSTR",
+   "LYV",
+   "MANH",
+   "MAS",
+   "MAT",
+   "MCK",
+   "MCO",
+   "MDLN",
+   "MDLZ",
+   "MEDP",
+   "MET",
+   "MGM",
+   "MIDD",
+   "MKC",
+   "MLI",
+   "MLM",
+   "MMM",
+   "MMS",
+   "MNST",
+   "MOG-A",
+   "MS",
+   "MSA",
+   "MSCI",
+   "MSI",
+   "MTB",
+   "MTD",
+   "MTDR",
+   "MTG",
+   "MTN",
+   "MTZ",
+   "MUR",
+   "MUSA",
+   "MZTI",
+   "NBIX",
+   "NDAQ",
+   "NDSN",
+   "NEU",
+   "NFG",
+   "NI",
+   "NJR",
+   "NOV",
+   "NOVT",
+   "NRG",
+   "NSC",
+   "NTNX",
+   "NTRS",
+   "NUE",
+   "NVR",
+   "NVST",
+   "NVT",
+   "NWS",
+   "NWSA",
+   "NXST",
+   "OC",
+   "ODFL",
+   "OGE",
+   "OGS",
+   "OKE",
+   "OLED",
+   "OLLI",
+   "ON",
+   "ONB",
+   "OSK",
+   "OTIS",
+   "OVV",
+   "OZK",
+   "PAG",
+   "PAYX",
+   "PCAR",
+   "PCG",
+   "PCTY",
+   "PEGA",
+   "PEN",
+   "PFG",
+   "PFGC",
+   "PGR",
+   "PH",
+   "PII",
+   "PKG",
+   "PM",
+   "PNC",
+   "PNFP",
+   "PNR",
+   "PNW",
+   "POST",
+   "PPC",
+   "PPL",
+   "PRI",
+   "PTC",
+   "PVH",
+   "PWR",
+   "Q",
+   "R",
+   "RBA",
+   "RBC",
+   "RF",
+   "RGA",
+   "RGEN",
+   "RGLD",
+   "RJF",
+   "RL",
+   "RLI",
+   "RMD",
+   "RNR",
+   "ROIV",
+   "ROK",
+   "ROP",
+   "RPM",
+   "RS",
+   "RSG",
+   "RVTY",
+   "RYAN",
+   "SAIA",
+   "SAIC",
+   "SANM",
+   "SARO",
+   "SCHW",
+   "SCI",
+   "SEIC",
+   "SF",
+   "SGI",
+   "SHC",
+   "SHW",
+   "SIGI",
+   "SJM",
+   "SLAB",
+   "SLGN",
+   "SLM",
+   "SMG",
+   "SN",
+   "SNA",
+   "SO",
+   "SOLV",
+   "SON",
+   "SPGI",
+   "SR",
+   "SSD",
+   "SSNC",
+   "STE",
+   "STT",
+   "STZ",
+   "SWK",
+   "SWKS",
+   "SWX",
+   "SYF",
+   "SYNA",
+   "SYY",
+   "TDY",
+   "TEL",
+   "TEX",
+   "THC",
+   "THG",
+   "THO",
+   "TKO",
+   "TKR",
+   "TNL",
+   "TPR",
+   "TREX",
+   "TRGP",
+   "TRMB",
+   "TROW",
+   "TRU",
+   "TRV",
+   "TTC",
+   "TTEK",
+   "TXCP",
+   "TXNM",
+   "TXRH",
+   "TXT",
+   "TYL",
+   "UBSI",
+   "UFPI",
+   "UGI",
+   "UHS",
+   "ULS",
+   "ULTA",
+   "UMBF",
+   "UNM",
+   "USFD",
+   "VC",
+   "VEEV",
+   "VFC",
+   "VIAV",
+   "VLO",
+   "VLTO",
+   "VLY",
+   "VNOM",
+   "VNT",
+   "VOYA",
+   "VRSK",
+   "VVV",
+   "WAB",
+   "WAL",
+   "WAT",
+   "WDAY",
+   "WEC",
+   "WFRD",
+   "WH",
+   "WING",
+   "WLK",
+   "WM",
+   "WMS",
+   "WRB",
+   "WSM",
+   "WSO",
+   "WST",
+   "WTFC",
+   "WTW",
+   "WWD",
+   "WY",
+   "WYNN",
+   "XEL",
+   "XPO",
+   "YETI",
+   "ZBH",
+   "ZBRA",
+   "ZION"
+  ],
+  "text": "Без премаркет цена: 460 от 918 (50%) — няма премаркет бари днес до 09:05 Ню Йорк (Yahoo дава бар само при сделка): 452; няма сделки в премаркета (5-мин. бари няма и котировката на Yahoo е без премаркет цена): 8. От картите, книгите и наблюдаваните: EXPD, SN, USFD, NDAQ, TRGP, MSI, LYV, CR."
+ },
+ "session": "2026-12-28",
+ "sector_bounce": [],
+ "gaps_all": [],
+ "ep_morning": [],
+ "news": {
+  "since": "2026-12-29T06:34Z",
+  "themes": [
+   {
+    "key": "Cuba–Trump",
+    "names": [
+     "CUBA",
+     "TRUMP"
+    ],
+    "headline": "FirstFT: Trump set for showdown with US Congress over Cuba strikes",
+    "source": "FT World",
+    "published": "2026-12-29T13:11Z",
+    "publishers": [
+     "AP",
+     "CNBC",
+     "FT",
+     "Reuters"
+    ],
+    "n_publishers": 4,
+    "n_headlines": 15,
+    "front": true,
+    "n_new": 4,
+    "new_theme": false,
+    "newest": {
+     "title": "Cuba posed ‘direct threat to our homeland’, says Trump after U.S. attacks island",
+     "source": "CNBC",
+     "published": "2026-12-29T13:11Z"
+    }
+   },
+   {
+    "key": "Cuban",
+    "names": [
+     "CUBAN"
+    ],
+    "headline": "Cuban state media confirms US strikes on Havana port - Reuters",
+    "source": "Reuters World",
+    "published": "2026-12-29T12:47Z",
+    "publishers": [
+     "AP",
+     "FT",
+     "Reuters"
+    ],
+    "n_publishers": 3,
+    "n_headlines": 11,
+    "front": true,
+    "n_new": 2,
+    "new_theme": false,
+    "newest": {
+     "title": "Trump and other officials give variety of reasons to justify Cuban airstrikes, from drones to Monroe Doctrine - AP News",
+     "source": "AP Business",
+     "published": "2026-12-29T12:47Z"
+    }
+   },
+   {
+    "key": "Havana",
+    "names": [
+     "HAVANA"
+    ],
+    "headline": "Photos show Havana after US strikes on a naval shipyard and reactions in Miami and beyond - AP News",
+    "source": "AP Business",
+    "published": "2026-12-29T04:33Z",
+    "publishers": [
+     "AP",
+     "FT",
+     "Reuters"
+    ],
+    "n_publishers": 3,
+    "n_headlines": 8,
+    "front": true,
+    "n_new": 0,
+    "new_theme": false,
+    "newest": null
+   }
+  ],
+  "ours": [
+   {
+    "title": "Amazon, Meta, Shopify: A look at some of Wall Street analysts' favorite stocks heading into 2027",
+    "source": "CNBC",
+    "published": "2026-12-29T11:42Z",
+    "tickers": [
+     "SHOP"
+    ]
+   }
+  ],
+  "n_new": 120,
+  "by_source": {
+   "CNBC": 12,
+   "Reuters Business": 50,
+   "Reuters World": 21,
+   "Financial Times": 3,
+   "AP Business": 30,
+   "FT World": 4
+  },
+  "items": [
+   [
+    "CNBC",
+    "2026-12-29T14:03Z",
+    "Starbucks to test new food items in 2027 as turnaround gains steam"
+   ],
+   [
+    "CNBC",
+    "2026-12-29T13:58Z",
+    "Blackstone’s new real estate co-chief explains how to make data centers a safe bet"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T13:54Z",
+    "Trump's remarks raise concerns in Taiwan over US policy shift - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-29T13:40Z",
+    "BTIG slashes Coinbase share price target 29%, citing security concerns and weak crypto prices"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T13:40Z",
+    "Deaths from Bangladesh unrest over Hasina rise to 17, ex-cricketer held - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T13:39Z",
+    "Sheikh Hasina's failed return threatens India's Bangladesh reset - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T13:38Z",
+    "Bangladesh's ex-PM Hasina wants to return voluntarily, India says - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T13:38Z",
+    "India's SpiceJet extends flight suspension until at least January 20, sources say - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T13:32Z",
+    "Explosions heard near Ethiopian military camp close to Sudanese border, witnesses say - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T13:28Z",
+    "UK retailer Poundstretcher on brink of administration - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T13:22Z",
+    "Italy to hold off on military aid to Ukraine until after 2027 elections - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T13:22Z",
+    "Tanker attacked off Iraq, another in Hormuz, UKMTO says - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-29T13:11Z",
+    "Cuba posed ‘direct threat to our homeland’, says Trump after U.S. attacks island"
+   ],
+   [
+    "CNBC",
+    "2026-12-29T13:09Z",
+    "Treasury yields rise, leaving 10-year yield above 5%, as investors look ahead to Fed minutes"
+   ],
+   [
+    "CNBC",
+    "2026-12-29T13:07Z",
+    "Stocks making the biggest moves premarket: IonQ, Coinbase, Broadcom & more"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T13:03Z",
+    "Nigeria's Tinubu says election body must remain independent ahead of Jan 16 vote - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T13:01Z",
+    "Gold steady as market waits on Fed minutes - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-29T13:00Z",
+    "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks"
+   ],
+   [
+    "Financial Times",
+    "2026-12-29T12:55Z",
+    "World leaders intensify condemnation of US strikes on Cuba"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T12:55Z",
+    "Lithuania detains 5 over suspected supplies to Russian military - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-29T12:53Z",
+    "China reportedly scoops up U.S. soybeans, nears 25-million-ton purchase target"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T12:52Z",
+    "European stocks steady, US futures weaken as AI fears linger - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T12:47Z",
+    "Trump and other officials give variety of reasons to justify Cuban airstrikes, from drones to Monroe Doctrine - AP News"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T12:45Z",
+    "Ukraine - AP News"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T12:35Z",
+    "Catch up on the AP’s coverage of the US airstrikes on Cuba - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T12:34Z",
+    "Poland warns of Russian attempts to divide NATO over airspace incursions - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T12:33Z",
+    "Dollar pauses after rally as investors take Cuba strike in stride - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T12:31Z",
+    "Israel - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T12:29Z",
+    "Serbia's incoming PM open to Russian help in blast probe, he tells Times of London - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T12:27Z",
+    "Rum maker Pernod Ricard is monitoring Cuba following US strikes - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T12:16Z",
+    "'Harry Potter' TV series brings record audience to HBO - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T12:11Z",
+    "College football | Latest News & Updates - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T12:10Z",
+    "Trump faces mounting questions over Cuba strikes as US weighs next steps - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T12:09Z",
+    "Three Dutch banks limit service due to cybersecurity threats - Reuters"
+   ],
+   [
+    "FT World",
+    "2026-12-29T12:07Z",
+    "UK parliament to snub Chinese premier during visit"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T12:04Z",
+    "Trump’s Cuba allegations revive Cold War-era accusations against civil rights groups - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-29T12:03Z",
+    "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T11:59Z",
+    "A New Year’s resolution for gardeners? Stop doing what isn’t necessary - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T11:56Z",
+    "Trump's Cuba strikes defy voters' midterm rebuke - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T11:55Z",
+    "Oil prices steady, though Hormuz tanker attacks revive some supply concerns - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T11:53Z",
+    "AI raced ahead in 2026 despite doomsday warnings and opposition to data centers - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T11:48Z",
+    "Ivory Coast sends 750 troops to Haiti for anti-gang force - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T11:47Z",
+    "An overloaded truck crashes in Nigeria, leaving at least 41 dead and 71 injured - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T11:45Z",
+    "US regulator expands Tesla door handle probe to 3.7 million vehicles - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T11:45Z",
+    "NBA Scores & Daily News | NBA Stats, Scores & News Today - AP News"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T11:45Z",
+    "Soccer - AP News"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T11:45Z",
+    "Miami airport flags Caribbean travel disruption following US attacks on Cuba - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-29T11:42Z",
+    "Amazon, Meta, Shopify: A look at some of Wall Street analysts' favorite stocks heading into 2027"
+   ],
+   [
+    "Financial Times",
+    "2026-12-29T11:41Z",
+    "Cuba — and Trump’s craving to appear strong"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T11:41Z",
+    "Habemus canem: Vatican confirms chow chow puppy is part of Pope Leo’s household - AP News"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T11:41Z",
+    "Critics around the globe rebuke US attack on Cuba as Trump seeks to reassert American dominance - AP News"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T11:34Z",
+    "Russia and Ukraine set to swap 700 POWs as Kyiv braces for a major missile strike - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T11:31Z",
+    "US stock futures slip as AI trade and Cuba jitters persist; yields jump - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T11:26Z",
+    "South Korea says 398,000 foreigners' personal information leaked in website hacks - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T11:26Z",
+    "Britain says it cannot support US strike on Cuba, citing lack of evidence - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T11:26Z",
+    "US lawmakers, experts question Trump's claim of \"deadly threat\" from Cuba - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T11:24Z",
+    "Former OpenAI, Anthropic researchers detail effort to lower safety standards, court documents show - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T11:21Z",
+    "AI trade faces tougher test as investors seek winners beyond tech in 2027 - Reuters"
+   ],
+   [
+    "CNBC",
+    "2026-12-29T11:19Z",
+    "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T11:12Z",
+    "South Korea chief justice seeks dismissal of historic impeachment case - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T11:11Z",
+    "Yemen's Houthis say Saudi airstrike kills 28 in Mocha - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T11:10Z",
+    "Airlines suspend flights to Cuba following US military strikes - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T11:09Z",
+    "Airplane crash in southeastern Nigeria kills 4 people and injures 1 - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T11:06Z",
+    "Inside the Trump circle’s scramble for the spoils of Venezuela - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T11:03Z",
+    "NBC's 'The Rockford Files' is back with David Boreanaz and a blessing from James Garner's daughter - AP News"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T11:01Z",
+    "NFL Scores, News & Stats | Latest Super Bowl News - AP News"
+   ],
+   [
+    "Financial Times",
+    "2026-12-29T11:00Z",
+    "US takes record share of private capital fundraising despite Trump turbulence"
+   ],
+   [
+    "FT World",
+    "2026-12-29T11:00Z",
+    "Brazil’s corporate defaults reach highest level in a decade"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T10:56Z",
+    "Weather, Hurricanes and Storms | Latest News & Updates - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T10:52Z",
+    "Slovakia says EU statement on Cuba not strong enough - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T10:51Z",
+    "German rescuers search for six people in rubble of collapsed building - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T10:50Z",
+    "Connecticut - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T10:47Z",
+    "As AI raises cyber risks for financial firms, what does it mean for consumers? - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T10:47Z",
+    "Energy stocks lift FTSE 100 as markets weigh US strikes - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T10:46Z",
+    "NHL Scores, News & Stats | Latest NHL News - AP News"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T10:43Z",
+    "Tehran sees 'misunderstandings' with Baghdad as Iraq moves to disarm Iran-allied groups - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T10:36Z",
+    "Guinea-Bissau prosecutors summon seven suspects in rapper's killing - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T10:32Z",
+    "Is the US attack on Cuba legal? - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T10:30Z",
+    "Gunmen kill at least 34 people in Mozambique church attack, Catholic charity says - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T10:30Z",
+    "10-year-old Palestinian girl killed by gunfire in Gaza, and other Mideast news - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T10:30Z",
+    "China condemns US strike on Cuba but hails steady ties with Washington - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T10:24Z",
+    "Gadi Eisenkot - AP News"
+   ],
+   [
+    "CNBC",
+    "2026-12-29T10:23Z",
+    "U.S. strikes on Cuba disrupted flights. What travel insurance may cover"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T10:18Z",
+    "Banks lead losses in Indian shares; elevated oil prices dent sentiment - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T10:12Z",
+    "AP News Search - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T10:11Z",
+    "European shares climb as Cuba does not retaliate to US strikes - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T10:08Z",
+    "Stalled shareholder meet casts uncertainty over key decisions at India's Tata Sons - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T10:06Z",
+    "2026 U.S. House Election Results - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T10:04Z",
+    "Rupee hits over one-month low, recovers to end little changed - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T10:02Z",
+    "Indonesian mining shares drop after new 60% government levy ruling - Reuters"
+   ],
+   [
+    "FT World",
+    "2026-12-29T09:57Z",
+    "FirstFT: A look at Cuban drones Trump claims threatened the US"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T09:48Z",
+    "Michigan - AP News"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T09:46Z",
+    "World shares advance despite losses in US technology stocks after strikes on Cuba - AP News"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T09:46Z",
+    "China - AP News"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T09:45Z",
+    "Mongolia enthrones an 11-year-old boy as its new spiritual leader, drawing China’s criticism - AP News"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T09:30Z",
+    "Trump’s proposed remittance ban threatens a lifeline for Somali families already facing hunger - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T09:25Z",
+    "Finland buys $85 million anti-drone radar system after airspace incursions - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T09:19Z",
+    "US hits Cuban military plant that officials said in April made fuel-saving stoves, repaired fishing boats - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T09:16Z",
+    "US removes CXMT from Pentagon's list of Chinese military companies, notice shows - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T09:03Z",
+    "China extends loan interest subsidy plans through 2027 to boost demand, investment - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T09:02Z",
+    "2026 in graphics and visual stories: Sticker edition - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T08:58Z",
+    "Drone attack kills Indian seafarer in Strait of Hormuz - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T08:55Z",
+    "China urges Mongolia to heed its views on Dalai Lama - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T08:48Z",
+    "Taiwan pushes back against Trump’s repeated suggestions the island is part of China - AP News"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T08:45Z",
+    "Australia does not support US strikes on Cuba, PM Albanese says - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T08:36Z",
+    "US attack on Cuba divides Washington's allies - Reuters"
+   ],
+   [
+    "FT World",
+    "2026-12-29T08:30Z",
+    "Indonesia levy on miners’ profits hits shares"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T08:28Z",
+    "EXCLUSIVE: China scoops up US soybeans, nears 25-million-ton purchase target - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T08:26Z",
+    "Nissan to recall more than 196,000 US vehicles over rearview camera glitch, NHTSA says - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T08:04Z",
+    "Standard Chartered restores online, mobile banking after month's second outage - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T08:03Z",
+    "Major Gulf bourses mixed as regional tensions mount - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T08:00Z",
+    "India's high FX hedging costs weigh on overseas borrowing, foreign inflows - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T07:29Z",
+    "South African rand little changed ahead of month-end data - Reuters"
+   ],
+   [
+    "Reuters World",
+    "2026-12-29T07:29Z",
+    "Maybank Singapore restricts web banking after cyberattack - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T07:26Z",
+    "Ant Group-founded AI firm Robbyant raises $840 million in funding round - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T07:25Z",
+    "Truck crash kills at least 41 in Nigeria - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T07:10Z",
+    "South Korean parliament approves expanded naval mission near Hormuz - Reuters"
+   ],
+   [
+    "Reuters Business",
+    "2026-12-29T07:03Z",
+    "North Korea stole virtual assets worth $6.9 billion in 2026, Seoul says - Reuters"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T06:49Z",
+    "- AP News"
+   ],
+   [
+    "AP Business",
+    "2026-12-29T06:37Z",
+    "Gun violence - AP News"
+   ]
+  ],
+  "dead": [],
+  "failed": [],
+  "themes_more": [
+   {
+    "key": "Putin",
+    "names": [
+     "PUTIN"
+    ],
+    "headline": "Putin admits Russian missile crossed into Finland last week in an ‘unintentional’ incident - AP News",
+    "source": "AP Business",
+    "published": "2026-12-29T00:07Z",
+    "publishers": [
+     "AP",
+     "FT",
+     "Reuters"
+    ],
+    "n_publishers": 3,
+    "n_headlines": 3,
+    "front": true
+   },
+   {
+    "key": "Hormuz",
+    "names": [
+     "HORMUZ"
+    ],
+    "headline": "Oil prices steady, though Hormuz tanker attacks revive some supply concerns - Reuters",
+    "source": "Reuters Business",
+    "published": "2026-12-29T13:22Z",
+    "publishers": [
+     "CNBC",
+     "Reuters"
+    ],
+    "n_publishers": 2,
+    "n_headlines": 6,
+    "front": true
+   },
+   {
+    "key": "Nigeria",
+    "names": [
+     "NIGERIA"
+    ],
+    "headline": "Truck crash kills at least 41 in Nigeria - Reuters",
+    "source": "Reuters Business",
+    "published": "2026-12-29T13:03Z",
+    "publishers": [
+     "AP",
+     "Reuters"
+    ],
+    "n_publishers": 2,
+    "n_headlines": 6,
+    "front": true
+   },
+   {
+    "key": "China–US",
+    "names": [
+     "CHINA",
+     "US"
+    ],
+    "headline": "EXCLUSIVE: China scoops up US soybeans, nears 25-million-ton purchase target - Reuters",
+    "source": "Reuters Business",
+    "published": "2026-12-29T12:53Z",
+    "publishers": [
+     "AP",
+     "CNBC",
+     "Reuters"
+    ],
+    "n_publishers": 3,
+    "n_headlines": 6,
+    "front": false
+   },
+   {
+    "key": "American–Cuba",
+    "names": [
+     "AMERICAN",
+     "CUBA"
+    ],
+    "headline": "American Air suspends Cuba flights through the New Year after US strikes - Reuters",
+    "source": "Reuters Business",
+    "published": "2026-12-29T11:41Z",
+    "publishers": [
+     "AP",
+     "CNBC",
+     "Reuters"
+    ],
+    "n_publishers": 3,
+    "n_headlines": 3,
+    "front": false
+   }
+  ]
+ },
+ "biotech_pm": {},
+ "robotics_move": {
+  "kind": "pm",
+  "day": "2026-12-29",
+  "n": 34,
+  "of": 61,
+  "n_foreign": 0,
+  "rule": "≥ 5 имена на ≥ 5% в една посока, и спрямо SPY; без имената под $1 (в САЩ) и под $100 млн капитализация",
+  "sign": null,
+  "text": null,
+  "cut": [
+   "FFR (капитализация $18 млн)",
+   "RR (под $1 ($0.69))"
+  ]
+ },
+ "group_moves": {
+  "kind": "pm",
+  "day": "2026-12-29",
+  "rule": "≥ 5 имена на ≥ 5% в една посока — и абсолютно, и спрямо SPY; SPY -0.01%",
+  "rows": [],
+  "n_moves": 316,
+  "basis": "с ≥ 3 премаркет бара; цена имат 488",
+  "closest": null
+ },
+ "held": [],
+ "cards": [],
+ "volume_note": null,
+ "econ_expected": [],
+ "econ_today": {
+  "released": [],
+  "upcoming": [],
+  "bls_error": null,
+  "rows_source": "Nasdaq",
+  "earlier": [],
+  "later": [],
+  "calendar_error": "ReadTimeout",
+  "calendar_source": "сутрешният бриф",
+  "fed_past": [],
+  "morning_missing": "не е питан (2 таймаута по-рано)"
+ },
+ "econ": [],
+ "market": {
+  "futures": [
+   {
+    "symbol": "ES=F",
+    "label": "ES (S&P 500)",
+    "price": 7480.25,
+    "prev_close": 7481.5,
+    "chg_pct": -0.02,
+    "last_ny": "08:57",
+    "source": "bars"
+   },
+   {
+    "symbol": "NQ=F",
+    "label": "NQ (Nasdaq-100)",
+    "price": 28136.25,
+    "prev_close": 28186.5,
+    "chg_pct": -0.18,
+    "last_ny": "08:55",
+    "source": "bars"
+   }
+  ],
+  "futures_missing": [],
+  "mega": [],
+  "mega_quiet": [
+   {
+    "ticker": "AAPL",
+    "tickers": [
+     "AAPL"
+    ],
+    "name": "APPLE INC",
+    "weight": 7.82,
+    "gap_pct": 0.14,
+    "pm_price": 344.25,
+    "prev_close": 343.77,
+    "pm_last_ny": "09:05"
+   },
+   {
+    "ticker": "MSFT",
+    "tickers": [
+     "MSFT"
+    ],
+    "name": "MICROSOFT CORP",
+    "weight": 5.39,
+    "gap_pct": 0.31,
+    "pm_price": 465.1,
+    "prev_close": 463.67,
+    "pm_last_ny": "09:00"
+   },
+   {
+    "ticker": "NVDA",
+    "tickers": [
+     "NVDA"
+    ],
+    "name": "NVIDIA CORP",
+    "weight": 5.35,
+    "gap_pct": 0.16,
+    "pm_price": 142.1,
+    "prev_close": 141.87,
+    "pm_last_ny": "09:05"
+   },
+   {
+    "ticker": "GOOGL",
+    "tickers": [
+     "GOOGL",
+     "GOOG"
+    ],
+    "name": "ALPHABET INC CL A",
+    "weight": 4.82,
+    "gap_pct": -0.04,
+    "pm_price": 289.99,
+    "prev_close": 290.11,
+    "pm_last_ny": "09:05"
+   },
+   {
+    "ticker": "AMZN",
+    "tickers": [
+     "AMZN"
+    ],
+    "name": "AMAZON.COM INC",
+    "weight": 4.22,
+    "gap_pct": -0.25,
+    "pm_price": 273.29,
+    "prev_close": 273.98,
+    "pm_last_ny": "09:00"
+   },
+   {
+    "ticker": "AVGO",
+    "tickers": [
+     "AVGO"
+    ],
+    "name": "BROADCOM INC",
+    "weight": 3.02,
+    "gap_pct": -0.48,
+    "pm_price": 402.34,
+    "prev_close": 404.29,
+    "pm_last_ny": "09:05"
+   },
+   {
+    "ticker": "META",
+    "tickers": [
+     "META"
+    ],
+    "name": "META PLATFORMS INC CLASS A",
+    "weight": 2.53,
+    "gap_pct": -0.34,
+    "pm_price": 726.63,
+    "prev_close": 729.09,
+    "pm_last_ny": "09:03"
+   }
+  ],
+  "mega_missing": [],
+  "weights": {
+   "as_of": "2026-12-28",
+   "source": "позициите на SPY от SSGA",
+   "companies": [
+    {
+     "ticker": "AAPL",
+     "tickers": [
+      "AAPL"
+     ],
+     "name": "APPLE INC",
+     "weight": 7.82
+    },
+    {
+     "ticker": "MSFT",
+     "tickers": [
+      "MSFT"
+     ],
+     "name": "MICROSOFT CORP",
+     "weight": 5.39
+    },
+    {
+     "ticker": "NVDA",
+     "tickers": [
+      "NVDA"
+     ],
+     "name": "NVIDIA CORP",
+     "weight": 5.35
+    },
+    {
+     "ticker": "GOOGL",
+     "tickers": [
+      "GOOGL",
+      "GOOG"
+     ],
+     "name": "ALPHABET INC CL A",
+     "weight": 4.82
+    },
+    {
+     "ticker": "AMZN",
+     "tickers": [
+      "AMZN"
+     ],
+     "name": "AMAZON.COM INC",
+     "weight": 4.22
+    },
+    {
+     "ticker": "AVGO",
+     "tickers": [
+      "AVGO"
+     ],
+     "name": "BROADCOM INC",
+     "weight": 3.02
+    },
+    {
+     "ticker": "META",
+     "tickers": [
+      "META"
+     ],
+     "name": "META PLATFORMS INC CLASS A",
+     "weight": 2.53
+    }
+   ],
+   "heavy": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "GOOGL",
+    "AMZN",
+    "AVGO",
+    "META",
+    "BRK-B",
+    "TSLA",
+    "LLY",
+    "MU",
+    "JPM",
+    "AMD",
+    "V",
+    "XOM",
+    "JNJ",
+    "WMT",
+    "MA",
+    "CSCO",
+    "ABBV",
+    "PLTR",
+    "COST",
+    "CVX",
+    "PANW",
+    "PG",
+    "GE",
+    "KO",
+    "MRK",
+    "HD",
+    "UNH",
+    "BAC",
+    "INTC",
+    "PM",
+    "RTX",
+    "TXN",
+    "TMO",
+    "CAT",
+    "IBM",
+    "CRWD",
+    "NFLX",
+    "AMGN",
+    "ANET",
+    "AMAT",
+    "WFC",
+    "GS",
+    "LIN",
+    "DIS",
+    "LRCX",
+    "ORCL",
+    "GEV",
+    "VZ",
+    "GILD",
+    "MCD",
+    "MS",
+    "APH",
+    "WELL",
+    "PEP",
+    "ABT",
+    "C",
+    "KLAC",
+    "NEE",
+    "QCOM",
+    "ADI",
+    "UNP",
+    "T",
+    "BLK",
+    "COP",
+    "AXP",
+    "DE",
+    "TJX",
+    "SCHW",
+    "PFE",
+    "ISRG",
+    "DHR",
+    "MRVL",
+    "SPGI",
+    "STX",
+    "ACN",
+    "WDC",
+    "PGR",
+    "APP",
+    "VRTX",
+    "ETN",
+    "MO",
+    "CRM",
+    "BA",
+    "MCK",
+    "LMT",
+    "PLD",
+    "CB",
+    "ADP",
+    "FTNT",
+    "UBER",
+    "LOW",
+    "SBUX",
+    "PH",
+    "BMY",
+    "CME",
+    "MDT",
+    "BKNG",
+    "NEM",
+    "SO",
+    "EQIX",
+    "DELL",
+    "SYK",
+    "COF",
+    "REGN",
+    "CVS",
+    "MRSH",
+    "VLO",
+    "ICE",
+    "PWR",
+    "DUK",
+    "SNDK",
+    "MPC",
+    "HWM",
+    "PSX",
+    "MMM",
+    "CMCSA",
+    "GD",
+    "BNY",
+    "MSI",
+    "AMT",
+    "WMB",
+    "CSX",
+    "EMR",
+    "CEG",
+    "WM",
+    "MRNA",
+    "UPS",
+    "BX",
+    "TT",
+    "MAR",
+    "JCI",
+    "GLW",
+    "ELV",
+    "USB",
+    "NOW",
+    "TMUS",
+    "MDLZ",
+    "ADBE",
+    "PNC",
+    "SNPS",
+    "HLT",
+    "TRV",
+    "CTAS",
+    "SHW",
+    "NOC",
+    "ABNB",
+    "ECL",
+    "EOG",
+    "GM",
+    "CDNS",
+    "CL",
+    "RCL",
+    "NSC",
+    "INTU",
+    "HON",
+    "FCX",
+    "AJG",
+    "TGT",
+    "ITW",
+    "HCA",
+    "ORLY",
+    "SPG",
+    "VRT",
+    "MCO",
+    "TDG",
+    "MPWR",
+    "URI",
+    "SLB",
+    "CI",
+    "AON",
+    "COR",
+    "AEP",
+    "FDX",
+    "NXPI",
+    "BSX",
+    "TRGP",
+    "DASH",
+    "KMI",
+    "HPE",
+    "APD",
+    "DDOG",
+    "ALL",
+    "CAH",
+    "KKR",
+    "LNG"
+   ]
+  },
+  "session": "2026-12-28",
+  "text": [
+   "Фючърси: ES (S&P 500) -0.02% (7 480.25 в 08:57), NQ (Nasdaq-100) -0.18% (28 136.25 в 08:55) — спрямо 16:00 Ню Йорк на 28.12.",
+   "С тегло > 2% в S&P 500 (по позициите на SPY от SSGA, към 28.12): няма гап ≥ ±3% (AAPL +0.1%, MSFT +0.3%, NVDA +0.2%, GOOGL (с GOOG) -0.0%, AMZN -0.2%, AVGO -0.5%, META -0.3%)."
+  ]
+ },
+ "market_gap": {
+  "gap": false,
+  "nq": -0.18,
+  "es": -0.02,
+  "time_ny": "08:57",
+  "text": "NQ -0.18%, ES -0.02% в 08:57 Ню Йорк (спрямо затварянето на предишната сесия; етикетът в книгите и дневника — по отварянето на SPY / QQQ)"
+ },
+ "market_moves": 0,
+ "quiet": {
+  "watch": [
+   {
+    "ticker": "ALM",
+    "gap_pct": 0.64,
+    "pm_price": 9.42
+   },
+   {
+    "ticker": "KLAR",
+    "gap_pct": -0.56,
+    "pm_price": 14.7
+   },
+   {
+    "ticker": "BLSH",
+    "gap_pct": -0.56,
+    "pm_price": 25.0
+   }
+  ],
+  "others": [
+   "AAPL",
+   "BRK-B",
+   "CBOE",
+   "CSCO",
+   "IBM",
+   "LSCC",
+   "MOH",
+   "REGN",
+   "WELL",
+   "WMG"
+  ],
+  "n": 13,
+  "text": "С премаркет цена, без събитие в карето: 13 — наблюдаваните (под ±3%): ALM +0.6% ($9.42), KLAR -0.6% ($14.70), BLSH -0.6% ($25.00); картите и книгите (без пресичане на нивото / стопа): AAPL, BRK-B, CBOE, CSCO, IBM, LSCC, MOH, REGN, WELL, WMG."
+ },
+ "seconds": 92.8,
+ "sofr_update": {
+  "from": "2026-12-24",
+  "to": "2026-12-28",
+  "value": 7.0,
+  "text": "SOFR − IORB обновена: +7.0 б.п. за 28.12 (SOFR 4.22%, NY Fed — 08:00 Ню Йорк)"
+ },
+ "ours_keep": [
+  "2049.TW",
+  "6324.T",
+  "6481.T",
+  "ALM",
+  "BLSH",
+  "CR",
+  "CSCO",
+  "IBM",
+  "KLAR",
+  "LYV",
+  "REGN",
+  "WELL"
+ ],
+ "recompute_note": null,
+ "foreign_refresh": {
+  "rows": [
+   {
+    "ticker": "6324.T",
+    "ok": true,
+    "from": "2026-12-28",
+    "to": "2026-12-29",
+    "today": true,
+    "chg_pct": 5.26,
+    "close_text": "7,100 JPY",
+    "place": "Токио, днес",
+    "text": "6324.T 7,100 JPY +5.3% (Токио, днес)"
+   },
+   {
+    "ticker": "2049.TW",
+    "ok": true,
+    "from": "2026-12-29",
+    "to": "2026-12-29",
+    "today": true,
+    "chg_pct": 3.51,
+    "close_text": "398.00 TWD",
+    "place": "Тайван, днес",
+    "text": "2049.TW 398.00 TWD +3.5% (Тайван, днес)"
+   },
+   {
+    "ticker": "6481.T",
+    "ok": true,
+    "from": "2026-12-28",
+    "to": "2026-12-29",
+    "today": true,
+    "chg_pct": 0.44,
+    "close_text": "5,522 JPY",
+    "place": "Токио, днес",
+    "text": "6481.T 5,522 JPY +0.4% (Токио, днес)"
+   }
+  ],
+  "text": "Чужди борси, обновени: 6324.T 7,100 JPY +5.3% (Токио, днес) · 2049.TW 398.00 TWD +3.5% (Тайван, днес) · 6481.T 5,522 JPY +0.4% (Токио, днес)."
+ },
+ "email": {
+  "sent": true,
+  "subject": "Преди отварянето · 29.12 — 1 чужди ≥ ±5%",
+  "at_utc": "14:05"
+ }
+}
