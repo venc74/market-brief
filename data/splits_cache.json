@@ -1,5 +1,5 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "rows": [],
  "horizon": [
   {
@@ -15,14 +15,6 @@
    "company": "Pomdoctor Ltd.",
    "date": "2026-06-22",
    "ratio": "1:18",
-   "split_type": "reverse",
-   "date_human": "Jun 22, 2026"
-  },
-  {
-   "ticker": "ORISF",
-   "company": "Oriental Rise Holdings Ltd.",
-   "date": "2026-06-22",
-   "ratio": "1:4",
    "split_type": "reverse",
    "date_human": "Jun 22, 2026"
   },
@@ -3891,6 +3883,14 @@
    "date_human": "Dec 28, 2026"
   },
   {
+   "ticker": "SES",
+   "company": "Ses Ai Corp",
+   "date": "2026-12-29",
+   "ratio": "1:20",
+   "split_type": "reverse",
+   "date_human": "Dec 29, 2026"
+  },
+  {
    "ticker": "SEGG",
    "company": "Sports Entertainment Gaming Global Corp",
    "date": "2026-12-29",
@@ -3923,14 +3923,6 @@
    "date_human": "Dec 29, 2026"
   },
   {
-   "ticker": "HOWL",
-   "company": "Werewolf Therapeutics Inc",
-   "date": "2026-12-29",
-   "ratio": "1:16",
-   "split_type": "reverse",
-   "date_human": "Dec 29, 2026"
-  },
-  {
    "ticker": "FFAI",
    "company": "Faraday Future Intelligent Electric Inc",
    "date": "2026-12-29",
@@ -3951,6 +3943,14 @@
    "company": "Boxlight Corp",
    "date": "2026-12-29",
    "ratio": "1:12",
+   "split_type": "reverse",
+   "date_human": "Dec 29, 2026"
+  },
+  {
+   "ticker": "AMBX",
+   "company": "Ambros Therapeutics Inc",
+   "date": "2026-12-29",
+   "ratio": "1:16",
    "split_type": "reverse",
    "date_human": "Dec 29, 2026"
   },
@@ -4011,7 +4011,7 @@
   "source_rows": 500,
   "horizon_from": "2026-06-22",
   "horizon_to": "2026-12-30",
-  "in_week": 25,
+  "in_week": 26,
   "dropped_price": [
    "YOUL",
    "VTGN",
@@ -4023,11 +4023,11 @@
    "NIVF",
    "ENLV",
    "ADBT",
+   "SES",
    "SEGG",
    "MIRA",
    "KTTA",
    "JEM",
-   "HOWL",
    "FFAI",
    "DUO",
    "BOXL",
@@ -4040,7 +4040,8 @@
   ],
   "dropped_cap": [],
   "dropped_no_data": [
-   "MTXL"
+   "MTXL",
+   "AMBX"
   ],
   "passed": 0,
   "state": "empty"

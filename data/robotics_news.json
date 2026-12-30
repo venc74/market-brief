@@ -1,163 +1,5 @@
 {
 "days": {
-"2026-12-15": {
-"Aktoria Robotics": {
-"p": [
-"FinSMEs",
-"The Tennessean",
-"Entrackr",
-"Dealroom",
-"Analytics India Magazine",
-"Pulse 2.0"
-],
-"n": 6,
-"t": null,
-"h": "Aktoria Robotics Raises $6M in Seed Funding"
-},
-"FF EAI Robotics": {
-"p": [
-"Morningstar",
-"TradingView",
-"StockTitan",
-"kalkine.ca",
-"Kalkine Media"
-],
-"n": 6,
-"t": "FFR",
-"h": "FF EAI Robotics (FFR) Announces Executive Purchase of its Common Stock, Reinforcing Confidence in its Growth Strategy"
-},
-"Automated Industrial Robotics": {
-"p": [
-"citybiz",
-"FinancialContent"
-],
-"n": 2,
-"t": null,
-"h": "Automated Industrial Robotics Acquires Elite Automated Solutions"
-},
-"Grip Robotics": {
-"p": [
-"Startupticker.ch"
-],
-"n": 1,
-"t": null,
-"h": "Grip Robotics raises $3 million pre-seed funding to automate waste sorting"
-},
-"Play Humanoid Robotics": {
-"p": [
-"Coinpaper"
-],
-"n": 1,
-"t": null,
-"h": "Beyond Tesla Optimus: Wall Street Has a New Pure-Play Humanoid Robotics Stock"
-},
-"Agility Robotics": {
-"p": [
-"Yahoo Finance"
-],
-"n": 1,
-"t": null,
-"h": "Agility Robotics to Showcase Next-Generation Humanoid Robot Digit 5 at CES 2027"
-},
-"Locus Robotics": {
-"p": [
-"The Robot Report"
-],
-"n": 1,
-"t": null,
-"h": "9 steps to update your warehouse in 2024, according to Locus Robotics"
-},
-"Robo Global Robotics": {
-"p": [
-"The Motley Fool",
-"Yahoo Finance Australia"
-],
-"n": 2,
-"t": null,
-"h": "How to Buy Robo Global Robotics & Automation Index ETF (ROBO)"
-},
-"Unitree Robotics": {
-"p": [
-"marketscreener.com",
-"BigGo Finance"
-],
-"n": 2,
-"t": null,
-"h": "Unitree Robotics Approves Up to 3.5 Billion Yuan in IPO Proceeds for Cash Management"
-},
-"Sold Robotics": {
-"p": [
-"매일경제"
-],
-"n": 1,
-"t": null,
-"h": "Top Stock Traders Bought Samsung Electronics and SK hynix Again in Afternoon Trading ... Sold Robotics and Biotech Stocks [Top Stock Traders Now]"
-},
-"Rainbow Robotics": {
-"p": [
-"매일경제"
-],
-"n": 1,
-"t": null,
-"h": "Top Stock Investors Now: Buy Samsung, SK hynix, Take Profits on Rainbow Robotics"
-},
-"Kraken Robotics": {
-"p": [
-"kalkine.ca"
-],
-"n": 1,
-"t": null,
-"h": "Kraken Robotics Shares Face Downside Pressure Amid Earnings Uncertainty and Acquisition Risks"
-},
-"Micropolis Robotics": {
-"p": [
-"StockTitan"
-],
-"n": 1,
-"t": null,
-"h": "Micropolis Robotics Signs Memorandum of Understanding with Emirates Nuclear Energy Company"
-},
-"Micropolis AI Robotics": {
-"p": [
-"StockTitan"
-],
-"n": 1,
-"t": null,
-"h": "Micropolis AI Robotics (MCRP) Stock Chart"
-},
-"Neura Robotics": {
-"p": [
-"AI Insider"
-],
-"n": 1,
-"t": null,
-"h": "Neura Robotics Partners With German Hospital Group to Develop Healthcare Robots"
-},
-"Ubtech Robotics": {
-"p": [
-"AD HOC NEWS"
-],
-"n": 1,
-"t": null,
-"h": "Ubtech Robotics Builds Out Humanoid Robot Pipeline With Telecom, Materials and Logistics Tie-Ups"
-},
-"$AAPL": {
-"p": [
-"Tech Edition"
-],
-"n": 1,
-"t": "AAPL",
-"h": "Apple supplier Lingyi reportedly lined up to build Meta’s humanoid robots"
-},
-"$META": {
-"p": [
-"Tech Edition"
-],
-"n": 1,
-"t": "META",
-"h": "Apple supplier Lingyi reportedly lined up to build Meta’s humanoid robots"
-}
-},
 "2026-12-16": {
 "Reflection Robotics": {
 "p": [
@@ -2125,6 +1967,155 @@
 "t": null,
 "h": "InVia Robotics deploys new fleet at Tobi"
 }
+},
+"2026-12-29": {
+"Agility Robotics": {
+"p": [
+"Yahoo Finance",
+"Crypto Briefing",
+"kalkine.com"
+],
+"n": 4,
+"t": "AGLT",
+"h": "Agility Robotics (AGLT) Loses Big Ahead of 2027. Here’s Why"
+},
+"More Military Robotics": {
+"p": [
+"Stocktwits"
+],
+"n": 1,
+"t": null,
+"h": "Ondas Eyes More Military Robotics Orders In 2027 After $15M Contract Win — CEO Eric Brock Sees ‘Significant Growth Opportunity’"
+},
+"Microcap Factory Automation": {
+"p": [
+"Nasdaq"
+],
+"n": 1,
+"t": null,
+"h": "3 Microcap Factory Automation Stocks for 2027 as Robot Demand Broadens"
+},
+"AgileX Robotics": {
+"p": [
+"eu.36kr.com"
+],
+"n": 1,
+"t": null,
+"h": "AgileX Robotics Suspends Planned IPO Right Before Listing – Full Refunds Issued for All Subscription Funds"
+},
+"IRONWAVE Robotics": {
+"p": [
+"GuruFocus"
+],
+"n": 1,
+"t": null,
+"h": "Ondas (ONDS) Lands $15M IRONWAVE Robotics Contract"
+},
+"Serve Robotics": {
+"p": [
+"TradingView"
+],
+"n": 1,
+"t": null,
+"h": "Key facts: Serve Robotics raises forecast to $12 million; Q3 revenue rises 313%"
+},
+"Advance Robotics": {
+"p": [
+"Ventureburn"
+],
+"n": 1,
+"t": null,
+"h": "Robbyant Raises $898 Million Series A To Advance Robotics With Robot AI Models"
+},
+"Kraken Robotics": {
+"p": [
+"Simply Wall St",
+"kalkine.ca"
+],
+"n": 2,
+"t": "TSXV:PNG",
+"h": "Kraken Robotics (TSXV:PNG) Stock Could Be 22% Undervalued On Cash Flow"
+},
+"IEL Robotics": {
+"p": [
+"아시아경제"
+],
+"n": 1,
+"t": null,
+"h": "IEL Robotics: \"AGIBOT to Unveil World's First AI Idol 'NORA'... Targeting K-Entertainment Market\""
+},
+"Horizon Robotics": {
+"p": [
+"AD HOC NEWS"
+],
+"n": 2,
+"t": null,
+"h": "BYD's Horizon Robotics Bet: Real Money, Optional Technology — and a Subsidy Tailwind"
+},
+"$BYD": {
+"p": [
+"AD HOC NEWS"
+],
+"n": 3,
+"t": "BYD",
+"h": "BYD's Horizon Robotics Bet: Real Money, Optional Technology — and a Subsidy Tailwind"
+},
+"Backs Horizon Robotics": {
+"p": [
+"AD HOC NEWS"
+],
+"n": 1,
+"t": null,
+"h": "BYD Backs Horizon Robotics With Up to HK$780 Million While Keeping Chip Sourcing Flexible"
+},
+"Epicure Robotics": {
+"p": [
+"Know Startup"
+],
+"n": 1,
+"t": null,
+"h": "Epicure Robotics Raises $1M Pre-Seed, Targets 1,000 Kiosks"
+},
+"FF EAI Robotics": {
+"p": [
+"Robotics & Automation News"
+],
+"n": 1,
+"t": null,
+"h": "FF EAI Robotics begins pilot production at California factory"
+},
+"Anyware Robotics": {
+"p": [
+"Robotics & Automation News"
+],
+"n": 1,
+"t": null,
+"h": "Anyware Robotics and Saddle Creek introduce multi-purpose warehouse robot fleet"
+},
+"Archon Robotics": {
+"p": [
+"Robotics & Automation News"
+],
+"n": 1,
+"t": null,
+"h": "Archon Robotics develops whole-body teleoperation and wearable robot training system"
+},
+"Foundry Robotics": {
+"p": [
+"Robotics & Automation News"
+],
+"n": 1,
+"t": null,
+"h": "Foundry Robotics secures $40 million in debt financing to expand autonomous manufacturing"
+},
+"Doosan Robotics": {
+"p": [
+"Robotics & Automation News"
+],
+"n": 1,
+"t": null,
+"h": "Doosan Robotics develops AI-powered autonomous sanding system"
+}
 }
 },
 "shown": [
@@ -2341,6 +2332,44 @@
 "starts",
 "ties",
 "unit"
+]
+},
+{
+"date": "2026-12-30",
+"names": [
+"ROBBYANT",
+"ANT"
+],
+"words": [
+"advance",
+"alibaba’s",
+"ant-backed",
+"ant-linked",
+"ant’s",
+"around",
+"baba",
+"billion",
+"brain",
+"brain'",
+"brains",
+"brain’",
+"build",
+"develop",
+"embodied",
+"foundation",
+"funding",
+"general-purpose",
+"group-backed",
+"group’s",
+"million",
+"models",
+"raises",
+"series",
+"shared",
+"slows",
+"tech",
+"unit",
+"yuan"
 ]
 }
 ],
@@ -2816,6 +2845,73 @@
 ],
 "n": [
 "840"
+]
+},
+{
+"date": "2026-12-30",
+"w": [
+"898m",
+"ant",
+"linked",
+"raises",
+"robbyant",
+"robot"
+],
+"n": [
+"898"
+]
+},
+{
+"date": "2026-12-30",
+"w": [
+"300m",
+"agility",
+"digit",
+"has",
+"optimus",
+"orders",
+"robotics",
+"sell",
+"tesla",
+"while",
+"yet"
+],
+"n": [
+"300"
+]
+},
+{
+"date": "2026-12-30",
+"w": [
+"890m",
+"brain",
+"build",
+"general",
+"purpose",
+"raises",
+"robbyant",
+"robot"
+],
+"n": [
+"890"
+]
+},
+{
+"date": "2026-12-30",
+"w": [
+"896m",
+"alibaba",
+"baba",
+"brains",
+"develop",
+"humanoid",
+"raises",
+"robbyant",
+"robotics",
+"unit"
+],
+"n": [
+"896"
 ]
 }
 ]

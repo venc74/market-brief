@@ -1,6 +1,6 @@
 {
  "version": 1,
- "saved": "2026-12-29",
+ "saved": "2026-12-30",
  "tickers": {
   "A": {
    "fetched": "2026-12-01",
@@ -2399,6 +2399,37 @@
     "isEarningsDateEstimate": false
    }
   },
+  "HUM": {
+   "fetched": "2026-12-30",
+   "next_report": "2027-02-10",
+   "info": {
+    "marketCap": 53504794624,
+    "sharesOutstanding": 120103250,
+    "currentPrice": 445.49,
+    "regularMarketPrice": 445.49,
+    "earningsQuarterlyGrowth": -0.169,
+    "revenueGrowth": 0.261,
+    "returnOnEquity": 0.06736,
+    "longName": "Humana Inc.",
+    "sector": "Healthcare",
+    "industry": "Healthcare Plans",
+    "longBusinessSummary": "Humana Inc. provides medical and specialty insurance products in the United States. It operates in two segments, Insurance and CenterWell. The Insurance segment offers individual Medicare Advantage products, including health insurance benefits, including wellness programs, chronic care management, and care coordination; individual Medicare stand-alone prescription drug products (PDP); group Medicare advantage and Medicare stand-alone PDP; Medicare supplements; specialty and ancillary insurance comprising dental, vision, life and disability; and administrative services to arrange health care services for active-duty and retired military personnel and dependents, as well as pharmacy benefit managers. Its CenterWell segment operates full-service, value-based senior focused primary care centers under the Conviva Senior Primary Care and CenterWell Senior Primary Care brands; a management services organization; CenterWell Home Health, a home health provider; and OneHome, which manages post-acute patient needs, as well as provides pharmacy and hospice solutions. The company was formerly known as Extendicare Inc. and changed its name to Humana Inc. in April 1974. Humana Inc. was founded in 1961 and is headquartered in Louisville, Kentucky.",
+    "trailingPE": 43.462437,
+    "forwardPE": 21.655645,
+    "trailingEps": 10.25,
+    "forwardEps": 20.57154,
+    "debtToEquity": 70.812,
+    "heldPercentInstitutions": 0.99671996,
+    "targetMeanPrice": 530.24,
+    "shortPercentOfFloat": 0.033299997,
+    "sharesShort": 3516518,
+    "shortRatio": 2.11,
+    "earningsTimestamp": 1802266200,
+    "earningsTimestampStart": 1802266200,
+    "earningsTimestampEnd": 1802266200,
+    "isEarningsDateEstimate": false
+   }
+  },
   "IEX": {
    "fetched": "2026-12-04",
    "next_report": "2027-02-03",
@@ -2914,6 +2945,36 @@
     "earningsTimestampStart": 1801143000,
     "earningsTimestampEnd": 1801143000,
     "isEarningsDateEstimate": true
+   }
+  },
+  "MOH": {
+   "fetched": "2026-12-30",
+   "next_report": "2027-02-03",
+   "info": {
+    "marketCap": 12134412288,
+    "sharesOutstanding": 52200000,
+    "currentPrice": 232.46,
+    "regularMarketPrice": 232.46,
+    "earningsQuarterlyGrowth": -0.519,
+    "revenueGrowth": -0.035,
+    "returnOnEquity": -0.0115,
+    "longName": "Molina Healthcare, Inc.",
+    "sector": "Healthcare",
+    "industry": "Healthcare Plans",
+    "longBusinessSummary": "Molina Healthcare, Inc. provides managed healthcare services to low-income families and individuals under the Medicaid and Medicare programs and through the state insurance marketplaces in the United States. It operates through Medicaid, Medicare, Marketplace, and Other segments. The company was founded in 1980 and is headquartered in Long Beach, California.",
+    "forwardPE": 24.06523,
+    "trailingEps": -0.68,
+    "forwardEps": 9.65958,
+    "debtToEquity": 95.066,
+    "heldPercentInstitutions": 1.04832,
+    "targetMeanPrice": 222.35294,
+    "shortPercentOfFloat": 0.0682,
+    "sharesShort": 3059169,
+    "shortRatio": 3.92,
+    "earningsTimestamp": 1801661400,
+    "earningsTimestampStart": 1801661400,
+    "earningsTimestampEnd": 1801661400,
+    "isEarningsDateEstimate": false
    }
   },
   "MORN": {
@@ -4753,6 +4814,37 @@
     "earningsTimestamp": 1793826000,
     "earningsTimestampStart": 1802293200,
     "earningsTimestampEnd": 1802293200,
+    "isEarningsDateEstimate": true
+   }
+  },
+  "WTW": {
+   "fetched": "2026-12-30",
+   "next_report": "2027-02-04",
+   "info": {
+    "marketCap": 32982519808,
+    "sharesOutstanding": 92216232,
+    "currentPrice": 357.665,
+    "regularMarketPrice": 357.665,
+    "earningsQuarterlyGrowth": -0.003,
+    "revenueGrowth": 0.075,
+    "returnOnEquity": 0.20179,
+    "longName": "Willis Towers Watson Public Limited Company",
+    "sector": "Financial Services",
+    "industry": "Insurance Brokers",
+    "longBusinessSummary": "Willis Towers Watson Public Limited Company operates as an advisory, broking, and solutions company worldwide. The company operates through two segments: Health, Wealth & Career and Risk & Broking. It offers strategy and design consulting, plan management service and support, broking and administration services for health, wellbeing, and other group benefit programs, including medical, dental, disability, life, voluntary benefits, and other coverages; actuarial support, plan design, and administrative services for pension and retirement savings plans; retirement consulting services and solutions; and integrated solutions that consists of investment discretionary management, pension administration, core actuarial, and communication and change management assistance services. The company also provides advice, data, software, and products to address clients' total rewards and talent issues; and risk advice, insurance brokerage, and consulting services in the areas of property and casualty, affinity, risk and analytics, aerospace, construction, global markets direct and facultative, financial, executive and professional risks, credit risk solutions, crisis management, surety, marine, and natural resources. In addition, it offers software and technology, risk and capital management, products and product pricing, financial and regulatory reporting, financial and capital modeling, M&A, outsourcing, and business management services. The company was formerly known as Willis Group Holdings Public Limited Company and changed its name to Willis Towers Watson Public Limited Company in January 2016. Willis Towers Watson Public Limited Company was founded in 1828 and is based in London, the United Kingdom.",
+    "trailingPE": 21.969595,
+    "forwardPE": 15.624653,
+    "trailingEps": 16.28,
+    "forwardEps": 22.89107,
+    "debtToEquity": 90.536,
+    "heldPercentInstitutions": 1.02796,
+    "targetMeanPrice": 387.78946,
+    "shortPercentOfFloat": 0.026400002,
+    "sharesShort": 2127187,
+    "shortRatio": 3.68,
+    "earningsTimestamp": 1793277000,
+    "earningsTimestampStart": 1801747800,
+    "earningsTimestampEnd": 1801747800,
     "isEarningsDateEstimate": true
    }
   },

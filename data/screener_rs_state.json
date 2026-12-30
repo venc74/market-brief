@@ -1,9 +1,10 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "enter": 0.97,
  "stay": 0.94,
  "tickers": [
   "A",
+  "ADP",
   "AHR",
   "AMGN",
   "ANET",
@@ -22,14 +23,17 @@
   "EXLS",
   "EXPO",
   "HAE",
+  "HUM",
   "IQV",
   "ITT",
   "LH",
   "MA",
+  "MOH",
   "MSI",
   "NDAQ",
   "NUE",
   "NWE",
+  "OKTA",
   "PAG",
   "PLTR",
   "REGN",
@@ -44,6 +48,7 @@
   "VRSN",
   "WAT",
   "WELL",
-  "WMG"
+  "WMG",
+  "WTW"
  ]
 }
