@@ -1,199 +1,5 @@
 {
 "days": {
-"2026-12-16": {
-"Reflection Robotics": {
-"p": [
-"A3 Association for Advancing Automation"
-],
-"n": 1,
-"t": null,
-"h": "Industry Insights: Robotics Raises: LatentWorlds, Mecka, Overland AI, Reflection Robotics, Slip Robotics"
-},
-"Slip Robotics": {
-"p": [
-"A3 Association for Advancing Automation",
-"Yahoo Finance"
-],
-"n": 2,
-"t": null,
-"h": "Industry Insights: Robotics Raises: LatentWorlds, Mecka, Overland AI, Reflection Robotics, Slip Robotics"
-},
-"Tampa Robotics": {
-"p": [
-"TBBW"
-],
-"n": 1,
-"t": null,
-"h": "Tampa Robotics Firm Lands $10.2M Defense Contract"
-},
-"Aktoria Robotics": {
-"p": [
-"Inc42",
-"YourStory.com",
-"Robotics & Automation News",
-"The Economic Times",
-"Indian Startup Times",
-"NewsBytes",
-"Bharat Fast"
-],
-"n": 7,
-"t": null,
-"h": "Aktoria Robotics Raises $6 Mn To Scale Robot Data Collection"
-},
-"Xtend AI Robotics": {
-"p": [
-"Webull",
-"TradingView",
-"Seeking Alpha"
-],
-"n": 3,
-"t": null,
-"h": "Is Xtend AI Robotics (XTND) Undervalued After Its 72% Jump?"
-},
-"Agility Robotics": {
-"p": [
-"Yahoo Finance",
-"TradingView",
-"StockTitan",
-"TIKR.com",
-"The Robot Report"
-],
-"n": 6,
-"t": null,
-"h": "Agility Robotics Highlights Growing Commercial Momentum and Advances in Physical AI"
-},
-"Smarter Automation": {
-"p": [
-"Yahoo Finance"
-],
-"n": 1,
-"t": null,
-"h": "3 Robotics Stocks for 2027 as Factories Invest in Smarter Automation"
-},
-"Micropolis AI Robotics": {
-"p": [
-"Simply Wall St"
-],
-"n": 1,
-"t": null,
-"h": "Micropolis AI Robotics (NYSEAM:MCRP) - Stock Analysis"
-},
-"Dusty Robotics": {
-"p": [
-"Yahoo Finance"
-],
-"n": 1,
-"t": null,
-"h": "Holman breaks into contech with investment in Dusty Robotics"
-},
-"AMC Robotics": {
-"p": [
-"Investing.com"
-],
-"n": 1,
-"t": null,
-"h": "AMC Robotics CEO buys $21,065 in company shares"
-},
-"Rainbow Robotics": {
-"p": [
-"조선일보",
-"Seoul Economic Daily",
-"news.sbs.co.kr",
-"아시아경제"
-],
-"n": 4,
-"t": null,
-"h": "Samsung Electronics and Rainbow Robotics Insiders Face Trial Over Acquisition Leak"
-},
-"Richtech Robotics": {
-"p": [
-"scanx.trade"
-],
-"n": 1,
-"t": null,
-"h": "Richtech Robotics shares rise 21.6% after $12 million buyback approval"
-},
-"$AVY": {
-"p": [
-"finance.biggo.com"
-],
-"n": 1,
-"t": "AVY",
-"h": "[Abico AVY FY2026 Q3 Earnings Call] First Three Quarters EPS of NT$0.63 Swing to Profit; Robotics Revenue Still Under 5%; 2027 Gross Margin to Rely on Automation, Not Orders"
-},
-"Profitable Robotics": {
-"p": [
-"Simply Wall St"
-],
-"n": 1,
-"t": null,
-"h": "What Teradyne Stock's Profitable Robotics Unit Means For Shareholders"
-},
-"$TER": {
-"p": [
-"Simply Wall St"
-],
-"n": 1,
-"t": "TER",
-"h": "What Teradyne Stock's Profitable Robotics Unit Means For Shareholders"
-},
-"Kraken Robotics": {
-"p": [
-"kalkine.ca"
-],
-"n": 2,
-"t": null,
-"h": "Kraken Robotics Stock Faces Selling Pressure as Defence Contract Execution and Technology Investment Risks Temper Growth Expectations"
-},
-"Leaking Rainbow Robotics": {
-"p": [
-"매일경제"
-],
-"n": 1,
-"t": null,
-"h": "Samsung President's Office Assistant Caught Leaking Rainbow Robotics Acquisition Secrets"
-},
-"Lion Robotics": {
-"p": [
-"아시아경제"
-],
-"n": 1,
-"t": null,
-"h": "Military 'Robot Dog' Contract Race Becomes Three-Way Contest... Lion Robotics Enters Even as Hanwha Drops Out"
-},
-"Guided Surgical Robotics": {
-"p": [
-"Pulse 2.0"
-],
-"n": 1,
-"t": null,
-"h": "Polarity Surgical Raises $10.5 Million Seed For MRI-Guided Surgical Robotics"
-},
-"FF EAI Robotics": {
-"p": [
-"Quantisnow"
-],
-"n": 1,
-"t": null,
-"h": "FFR: FF EAI Robotics Ecosystem Inc. filed SEC Form 8-K: Amendments..."
-},
-"Won Rainbow Robotics": {
-"p": [
-"파이낸셜뉴스"
-],
-"n": 1,
-"t": null,
-"h": "12 Indicted in 2.4 Billion Won Rainbow Robotics Insider Trading Case"
-},
-"Ubtech Robotics": {
-"p": [
-"AD HOC NEWS"
-],
-"n": 1,
-"t": null,
-"h": "Ubtech Robotics Advances Materials, Telecom and Logistics Workstreams While Flagging Export-Control"
-}
-},
 "2026-12-17": {
 "Agility Robotics": {
 "p": [
@@ -2116,6 +1922,167 @@
 "t": null,
 "h": "Doosan Robotics develops AI-powered autonomous sanding system"
 }
+},
+"2026-12-30": {
+"Pudu Robotics": {
+"p": [
+"Briefs Finance",
+"Ventureburn",
+"Rich Picks Daily",
+"Press Release Hub"
+],
+"n": 4,
+"t": null,
+"h": "Pudu Robotics Raises $150M, Valued at $2B+"
+},
+"Agility Robotics": {
+"p": [
+"International Business Times Australia"
+],
+"n": 1,
+"t": null,
+"h": "Agility Robotics Stock Sinks 10% as Humanoid Robot Rally Unravels Days Before Its Big CES Digit 5 Reveal"
+},
+"Expand Global Robotics": {
+"p": [
+"Ventureburn"
+],
+"n": 1,
+"t": null,
+"h": "Pudu Robotics Secures US$150 Million to Expand Global Robotics Operations"
+},
+"Micropolis Robotics": {
+"p": [
+"TradingView",
+"StreetInsider",
+"Business Upturn"
+],
+"n": 4,
+"t": null,
+"h": "Micropolis Robotics (MCRP) to Receive Orbital Shares Valued at $20.0M"
+},
+"Kraken Robotics": {
+"p": [
+"Seeking Alpha",
+"kalkine.ca"
+],
+"n": 2,
+"t": "TSXV:PNG",
+"h": "Kraken Robotics: 2027 Should Make Investors Forget About 2026 (TSXV:PNG:CA)"
+},
+"Micropolis AI Robotics": {
+"p": [
+"Quantisnow",
+"TipRanks"
+],
+"n": 2,
+"t": null,
+"h": "MCRP: SEC Form 6-K filed by Micropolis AI Robotics"
+},
+"Microcap Factory Automation": {
+"p": [
+"The Globe and Mail"
+],
+"n": 1,
+"t": null,
+"h": "3 Microcap Factory Automation Stocks for 2027 as Robot Demand Broadens"
+},
+"$MSFT": {
+"p": [
+"Stocktwits"
+],
+"n": 1,
+"t": "MSFT",
+"h": "Superhuman AI, 100K Humanoid Robots, AI Doctors — Microsoft AI Chief’s 2027 Forecast"
+},
+"NEVEX Robotics": {
+"p": [
+"Dealroom"
+],
+"n": 1,
+"t": null,
+"h": "NEVEX Robotics opens Abu Dhabi base in ADIO partnership"
+},
+"Xtend AI Robotics": {
+"p": [
+"kalkine.ca"
+],
+"n": 1,
+"t": "XTND",
+"h": "Inside the Merger, Third Quarter Results and Segment Revenue: Xtend AI Robotics (NYSE:XTND) Stock Actively Traded Today"
+},
+"Axis Robotics": {
+"p": [
+"CoinMarketCap"
+],
+"n": 1,
+"t": null,
+"h": "Axis Robotics price today, AXIS to USD live price, marketcap and chart"
+},
+"Could Serve Robotics": {
+"p": [
+"Kalkine"
+],
+"n": 1,
+"t": "SERV",
+"h": "Could Serve Robotics (NASDAQ:SERV) Turn the Tables on 30.97 Million Shorted Shares?"
+},
+"Yuandian Robotics": {
+"p": [
+"finance.biggo.com"
+],
+"n": 1,
+"t": null,
+"h": "China's JoyIn unit Yuandian Robotics hits 5,000 cumulative M1 units, consumer humanoid robots clear mass-production hurdle"
+},
+"Massage Robotics": {
+"p": [
+"Ventureburn"
+],
+"n": 1,
+"t": null,
+"h": "Storm Intelligence Raises $15M to Scale AI Massage Robotics Platform"
+},
+"Serve Robotics": {
+"p": [
+"kalkine.ca"
+],
+"n": 1,
+"t": "SERV",
+"h": "Top 3 Shorted Tech Names in Drones, Voice and Robots: Ondas (NASDAQ:ONDS), SoundHound AI (NASDAQ:SOUN), Serve Robotics (NASDAQ:SERV)?"
+},
+"Horizon Robotics": {
+"p": [
+"AD HOC NEWS"
+],
+"n": 2,
+"t": null,
+"h": "BYD Shares Gain as Beijing Auditors Probe Supplier Payment Terms and Horizon Robotics Deal Takes Sha"
+},
+"$BYD": {
+"p": [
+"AD HOC NEWS"
+],
+"n": 2,
+"t": "BYD",
+"h": "BYD Shares Gain as Beijing Auditors Probe Supplier Payment Terms and Horizon Robotics Deal Takes Sha"
+},
+"Inside Anyware Robotics": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": null,
+"h": "Why demos don’t ship: Inside Anyware Robotics’ deployment engine for physical AI"
+},
+"Simbe Robotics": {
+"p": [
+"The Robot Report"
+],
+"n": 1,
+"t": null,
+"h": "Simbe Robotics Raises $26M in Series A Funding"
+}
 }
 },
 "shown": [
@@ -2371,6 +2338,45 @@
 "unit",
 "yuan"
 ]
+},
+{
+"date": "2026-12-31",
+"names": [
+"MICROPOLIS"
+],
+"words": [
+"acquires",
+"announces",
+"autonomous",
+"deal",
+"develop",
+"ended",
+"exchange",
+"filed",
+"financial",
+"form",
+"gridworks",
+"interim",
+"june",
+"launches",
+"mcrp",
+"million",
+"months",
+"nuclear",
+"orbital",
+"partnership",
+"power",
+"receive",
+"results",
+"share",
+"shares",
+"sign",
+"stake",
+"systems",
+"technology",
+"through",
+"valued"
+]
 }
 ],
 "list_shown": [
@@ -2537,156 +2543,6 @@
 "warehouse"
 ],
 "n": []
-},
-{
-"date": "2026-12-23",
-"w": [
-"autonomous",
-"how",
-"interview",
-"khaimah",
-"preparing",
-"ras",
-"transport"
-],
-"n": []
-},
-{
-"date": "2026-12-23",
-"w": [
-"buying",
-"call",
-"heavy",
-"nyse",
-"option",
-"robotics",
-"sees",
-"stock",
-"xtend",
-"xtnd"
-],
-"n": []
-},
-{
-"date": "2026-12-23",
-"w": [
-"bringing",
-"capture",
-"founder",
-"interview",
-"markerless",
-"motion",
-"nodal",
-"robot",
-"training",
-"workplace"
-],
-"n": []
-},
-{
-"date": "2026-12-23",
-"w": [
-"china",
-"controls",
-"could",
-"export",
-"orders",
-"robot",
-"shift",
-"taiwan"
-],
-"n": []
-},
-{
-"date": "2026-12-23",
-"w": [
-"billion",
-"extension",
-"quantum",
-"reaches",
-"series",
-"systems",
-"valuation"
-],
-"n": [
-"11"
-]
-},
-{
-"date": "2026-12-23",
-"w": [
-"after",
-"agility",
-"humanoid",
-"listing",
-"morgan",
-"robot",
-"robotics",
-"stanley",
-"surges"
-],
-"n": []
-},
-{
-"date": "2026-12-23",
-"w": [
-"battery",
-"could",
-"help",
-"laser",
-"manufacturers",
-"marking",
-"meet",
-"passport",
-"requirements"
-],
-"n": []
-},
-{
-"date": "2026-12-23",
-"w": [
-"amazon",
-"but",
-"every",
-"fauna",
-"home",
-"humanoid",
-"learning",
-"robotics",
-"sprout",
-"still",
-"wants"
-],
-"n": []
-},
-{
-"date": "2026-12-23",
-"w": [
-"2027",
-"camera",
-"ces",
-"learning",
-"perception",
-"robosense",
-"robot",
-"spatial",
-"unveil"
-],
-"n": []
-},
-{
-"date": "2026-12-23",
-"w": [
-"amazon",
-"automation",
-"backs",
-"filics",
-"round",
-"warehouse"
-],
-"n": [
-"15.8"
-]
 },
 {
 "date": "2026-12-28",
@@ -2912,6 +2768,99 @@
 ],
 "n": [
 "896"
+]
+},
+{
+"date": "2026-12-31",
+"w": [
+"150",
+"expand",
+"global",
+"million",
+"operations",
+"pudu",
+"robotics",
+"secures"
+],
+"n": [
+"150"
+]
+},
+{
+"date": "2026-12-31",
+"w": [
+"150m",
+"humanoid",
+"joint",
+"module",
+"output",
+"raises",
+"robot",
+"scale",
+"tiger"
+],
+"n": [
+"150"
+]
+},
+{
+"date": "2026-12-31",
+"w": [
+"900",
+"about",
+"fund",
+"million",
+"models",
+"more",
+"raises",
+"robbyant",
+"robots"
+],
+"n": [
+"900"
+]
+},
+{
+"date": "2026-12-31",
+"w": [
+"900m",
+"ant",
+"china",
+"firm",
+"fridge",
+"funding",
+"group",
+"raises",
+"robot",
+"success",
+"tests",
+"unfamiliar"
+],
+"n": [
+"13",
+"900"
+]
+},
+{
+"date": "2026-12-31",
+"w": [
+"acquires",
+"exchange",
+"gridworks",
+"launches",
+"micropolis",
+"million",
+"orbital",
+"partnership",
+"power",
+"robotics",
+"share",
+"stake",
+"technology",
+"through"
+],
+"n": [
+"20"
 ]
 }
 ]

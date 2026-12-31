@@ -1,6 +1,6 @@
 {
  "version": 1,
- "saved": "2026-12-30",
+ "saved": "2026-12-31",
  "tickers": {
   "A": {
    "fetched": "2026-12-01",
@@ -1167,6 +1167,35 @@
     "earningsTimestamp": 1793304000,
     "earningsTimestampStart": 1801774800,
     "earningsTimestampEnd": 1801774800,
+    "isEarningsDateEstimate": true
+   }
+  },
+  "COKE": {
+   "fetched": "2026-12-31",
+   "next_report": "2027-02-17",
+   "info": {
+    "marketCap": 15429604352,
+    "sharesOutstanding": 56517334,
+    "currentPrice": 231.8,
+    "regularMarketPrice": 231.8,
+    "earningsQuarterlyGrowth": 0.236,
+    "revenueGrowth": 0.054,
+    "returnOnEquity": 0.90033996,
+    "longName": "Coca-Cola Consolidated, Inc.",
+    "sector": "Consumer Defensive",
+    "industry": "Beverages - Non-Alcoholic",
+    "longBusinessSummary": "Coca-Cola Consolidated, Inc., together with its subsidiaries, manufactures, markets, and distributes nonalcoholic beverages in the United States. It operates through Nonalcoholic Beverages and All Other segments. The company offers sparkling beverages; still beverages, including energy products; noncarbonated beverages, such as bottled water, ready to drink coffee and tea, enhanced water, juices, and sports drinks. It also sells its products to other Coca-Cola bottlers; and post-mix products that are dispensed through equipment, which mix the fountain syrups with carbonated or still water enabling fountain retailers to sell finished products to consumers in cups or glasses. In addition, the company manufactures and distributes various other beverage brands comprising Dr Pepper and Monster Energy. It sells and distributes its products directly to customers, including grocery stores, mass merchandise stores, club stores, convenience stores and drug stores, restaurants, schools, amusement parks, and recreational facilities, as well as vending machine outlets. The company was formerly known as Coca-Cola Bottling Co. Consolidated and changed its name to Coca-Cola Consolidated, Inc. in January 2019. Coca-Cola Consolidated, Inc. was founded in 1902 and is headquartered in Charlotte, North Carolina.",
+    "trailingPE": 27.206572,
+    "forwardPE": 5.9527483,
+    "trailingEps": 8.52,
+    "forwardEps": 38.94,
+    "heldPercentInstitutions": 0.74088997,
+    "shortPercentOfFloat": 0.056500003,
+    "sharesShort": 2296683,
+    "shortRatio": 4.44,
+    "earningsTimestamp": 1793826000,
+    "earningsTimestampStart": 1802898000,
+    "earningsTimestampEnd": 1802898000,
     "isEarningsDateEstimate": true
    }
   },
@@ -3558,6 +3587,37 @@
     "earningsTimestamp": 1793826000,
     "earningsTimestampStart": 1802206800,
     "earningsTimestampEnd": 1802206800,
+    "isEarningsDateEstimate": true
+   }
+  },
+  "QLYS": {
+   "fetched": "2026-12-31",
+   "next_report": "2027-02-02",
+   "info": {
+    "marketCap": 8960898048,
+    "sharesOutstanding": 34909416,
+    "currentPrice": 256.69,
+    "regularMarketPrice": 256.69,
+    "earningsQuarterlyGrowth": 0.136,
+    "revenueGrowth": 0.107,
+    "returnOnEquity": 0.36282003,
+    "longName": "Qualys, Inc.",
+    "sector": "Technology",
+    "industry": "Software - Infrastructure",
+    "longBusinessSummary": "Qualys, Inc. provides cloud-based platform delivering information technology (IT), security, and compliance solutions in the United States and internationally. The company provides Qualys Cloud Apps, which include cybersecurity asset management; enterprise TruRisk management; vulnerability management, detection, and response; total application security; patch management; custom assessment and remediation; multi-vector endpoint detection and response; policy audit; and file integrity monitoring. It offers TotalCloud, a cloud-native application protection platform, which include cloud workload protection, cloud detection and response, cloud security posture management, infrastructure as code, SaaS security posture management, cloud infrastructure and entitlement management, and Kubernetes and container security. In addition, the company markets and sells IT, security, and compliance solutions; offers Qualys' Enterprise TruRisk platform that enables customers to identify and manage IT and operational technology assets; collect and analyze IT security data; discover and prioritize vulnerabilities; quantify cyber risk exposure; recommend and implement remediation actions; and verify the implementation of such actions. Further, it offers asset tagging and management; reporting and dashboards; questionnaires and collaboration; remediation and workflow; big data correlation and analytics engine; and alerts and notifications. The company offers its solutions to enterprises, government entities, and small and medium-sized businesses in various industries, including education, financial services, government, healthcare, insurance, manufacturing, media, retail, technology, and utilities through its sales teams, as well as through security consulting organizations, managed service providers, resellers, cloud providers, and consulting firms. Qualys, Inc. was incorporated in 1999 and is headquartered in Foster City, California.",
+    "trailingPE": 42.781666,
+    "forwardPE": 29.407484,
+    "trailingEps": 6.0,
+    "forwardEps": 8.72873,
+    "debtToEquity": 7.922,
+    "heldPercentInstitutions": 1.07642,
+    "targetMeanPrice": 204.86278,
+    "shortPercentOfFloat": 0.1165,
+    "sharesShort": 2961755,
+    "shortRatio": 3.74,
+    "earningsTimestamp": 1794258000,
+    "earningsTimestampStart": 1801602000,
+    "earningsTimestampEnd": 1801602000,
     "isEarningsDateEstimate": true
    }
   },

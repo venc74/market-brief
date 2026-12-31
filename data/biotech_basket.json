@@ -2994,6 +2994,102 @@
 "exchange": "NasdaqCM",
 "name": "Clene Inc.",
 "fetched": "2026-12-24"
+},
+"BFRI": {
+"industry": "Drug Manufacturers - Specialty & Generic",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 13418673,
+"price": 0.7476,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Biofrontera Inc.",
+"fetched": "2026-12-31"
+},
+"CLRO": {
+"industry": "Communication Equipment",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 15289709,
+"price": 4.16,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "ClearOne, Inc.",
+"fetched": "2026-12-31"
+},
+"CUE": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 61358900,
+"price": 7.34,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "Cue Biopharma, Inc.",
+"fetched": "2026-12-31"
+},
+"IVBXF": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 18075156480,
+"price": 10.365,
+"currency": "USD",
+"exchange": "OTC Markets OTCPK",
+"name": "Innovent Biologics, Inc.",
+"fetched": "2026-12-31"
+},
+"MEDS": {
+"industry": "Medical Distribution",
+"keep": null,
+"ai": "AI",
+"service": null,
+"cap_usd": 3492042,
+"price": 0.3705,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "DataMEDS AI, Inc.",
+"fetched": "2026-12-31"
+},
+"PBH": {
+"industry": "Drug Manufacturers - Specialty & Generic",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 2191168000,
+"price": 46.23,
+"currency": "USD",
+"exchange": "NYSE",
+"name": "Prestige Consumer Healthcare Inc.",
+"fetched": "2026-12-31"
+},
+"SEER": {
+"industry": "Biotechnology",
+"keep": null,
+"ai": null,
+"service": null,
+"cap_usd": 102937048,
+"price": 1.71,
+"currency": "USD",
+"exchange": "NasdaqGS",
+"name": "Seer, Inc.",
+"fetched": "2026-12-31"
+},
+"SPRC": {
+"industry": "Biotechnology",
+"keep": "clinical-stage",
+"ai": null,
+"service": null,
+"cap_usd": 353565,
+"price": 0.2957,
+"currency": "USD",
+"exchange": "NasdaqCM",
+"name": "SciSparc Ltd.",
+"fetched": "2026-12-31"
 }
 },
 "news_names": {}

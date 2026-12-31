@@ -1,176 +1,243 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "news": [
   {
-   "headline": "Cuba posed ‘direct threat to our homeland’, says Trump after U.S. attacks island",
-   "source": "CNBC",
+   "headline": "Trump imposes 15% tariff on refined copper imports from January 1 - Reuters",
+   "source": "Reuters Business",
    "why": "",
-   "source_text": "Cuba posed ‘direct threat to our homeland’, says Trump after U.S. attacks island Trump called the strike on Cuba a \"complete success,\" but suggested that further U.S. military action was still on the table. Trump and other officials give variety of reasons to justify Cuban airstrikes, from drones to Monroe Doctrine - AP News Trump and other officials give variety of reasons to justify Cuban airstrikes, from drones to Monroe Doctrine AP News Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes \"We want to see a free Cuba, and I think it's going to happen. Hopefully, quickly. If it's not quickly, doesn't matter. It's going to happen,\" Trump said. EXCLUSIVE: Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say - Reuters EXCLUSIVE: Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say Reuters US and Cuban diplomats spar at United Nations over airstrikes - AP News US and Cuban diplomats spar at United Nations over airstrikes AP News Trump returns to ‘Donroe Doctrine’ to justify Cuba strikes - AP News Trump returns to ‘Donroe Doctrine’ to justify Cuba strikes AP News Catch up on the AP’s coverage of the US airstrikes on Cuba - AP News Catch up on the AP’s coverage of the US airstrikes on Cuba AP News",
-   "published": "2026-12-29T13:11Z",
-   "link": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
+   "source_text": "Trump imposes 15% tariff on refined copper imports from January 1 - Reuters Trump imposes 15% tariff on refined copper imports from January 1 Reuters Copper jumps after Trump imposes new tariff 15% levy on refined metal to take effect in January",
+   "published": "2026-12-31T06:00Z",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPS0wzbFFhYTlBOFFPcDlDb1FlWVZuYXR4WDBmQnFINEJzOVNreFJUODl5dGNDWng3S0lYUEt3cHBqc2h5MXZuZ3N5MTNNc1V6V1hFdGd4eURBRFB3RzBZaHdUdkprbTRWY0lSUnVMeGRnekhieDljNGZibVA3Z1NHeTRzQWdkb1ZsblRnX1NvOGxHS2g5aVRfc3hSaWUwTGhlX29NYUtiVzJiVGdhRVJpQjNpck1QSzFmNVE?oc=5",
    "also": [
     {
-     "source": "AP Business",
-     "headline": "Trump and other officials give variety of reasons to justify Cuban airstrikes, from drones to Monroe Doctrine - AP News",
-     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPNkdNYUV3SUViWEt2SjgzLTNfY29ScW00VGhlbUF5M2xKc1lCeUs5eDJJNDRKMHI2c091YU9LblpiQ1drZEh4UG1UUktUakI0V2dxcWxDa1NRbUxlRnZCT3ZTQm9ncFhCcEJXX055aTlWd0FwTkw5N2thMlFhOWxPVEFkM0hRODQxN0IyRWhFTjE1TFdPbEhZdlVEaw?oc=5"
+     "source": "Financial Times",
+     "headline": "Copper jumps after Trump imposes new tariff",
+     "link": "https://www.ft.com/content/3550cf7d-9542-4ab7-ad07-83766778366b"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Trump налага 15% мито върху вноса на рафинирана мед от 1 януари"
+  },
+  {
+   "headline": "Trump signs legislation to ban Chinese cars through at least 2042 - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "Trump signs legislation to ban Chinese cars through at least 2042 - Reuters Trump signs legislation to ban Chinese cars through at least 2042 Reuters Trump signs legislation to ban Chinese cars through at least 2042 Trump signed legislation Wednesday to ban Chinese cars through at least 2042 after U.S. lawmakers sounded the alarm on national security and job concerns.",
+   "published": "2026-12-31T05:19Z",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcGhweTVpTDFOaDlWeDkzLUdjODRUWmhEN0I2M2p0Z0NQMTVHa3M3ellEc05fUGtZR25ULTgtR1ZJX2szT2VkU0tNZktpdG5DWnRMOE1JSjlKVGRTOVpOWEtCWHZPSzAzUGlTVTBqbXIwSUFjTmtOQTNSS3lxdHc5TkRpZTU5YlA2Mzk5UHVtTWFGREQzM0FHQUc0Y2haX1N4ZVg5YW4xQQ?oc=5",
+   "also": [
+    {
+     "source": "CNBC",
+     "headline": "Trump signs legislation to ban Chinese cars through at least 2042",
+     "link": "https://www.cnbc.com/2026/12/31/trump-car-ban-china-2042-legislation.html"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Trump подписва закон за забрана на китайски автомобили поне до 2042 г."
+  },
+  {
+   "headline": "Oil prices up nearly 4% following report that US is weighing new Iran strikes - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "Oil prices up nearly 4% following report that US is weighing new Iran strikes - Reuters Oil prices up nearly 4% following report that US is weighing new Iran strikes Reuters Oil rises on fears of fresh Iran attack Trump reported to be seriously weighing return to major military strikes",
+   "published": "2026-12-31T04:35Z",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
+   "also": [
+    {
+     "source": "Financial Times",
+     "headline": "Oil rises on fears of fresh Iran attack",
+     "link": "https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Цените на петрола се покачват с близо 4% след доклад, че САЩ обмислят нови удари срещу Иран"
+  },
+  {
+   "headline": "China's factory slump persists in December as demand sags - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "China's factory slump persists in December as demand sags - Reuters China's factory slump persists in December as demand sags Reuters China's factory activity contracts for a third straight month The non-manufacturing PMI came in at 50, compared with 49.7 in November, snapping two straight months of contraction.",
+   "published": "2026-12-31T03:24Z",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQXpiUkVPdXBINDdHM2VMMEE5YzEyMVpUd1FGN2J0Q183OXBxS2ZrZE1pSmZ3akN1cFFGVHFTOVAySmkwMVVCb2tRcU9leGZLYmd6UmxOZnFZVEgteU5FODk4Ql9JSUNVaVB3dGd0VkhJR0tESHV2YmpmOXNDd29kME5mMG4wS2RaUGV2UVBSbHNqVXJhT0I4YWtVVmpHRFAyWk41dQ?oc=5",
+   "also": [
+    {
+     "source": "CNBC",
+     "headline": "China's factory activity contracts for a third straight month",
+     "link": "https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Спадът в китайските заводи продължава през декември, тъй като търсенето намалява"
+  },
+  {
+   "headline": "Gold heads for worst year since 2013 as rate hikes dim its shine - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "Gold heads for worst year since 2013 as rate hikes dim its shine - Reuters Gold heads for worst year since 2013 as rate hikes dim its shine Reuters",
+   "published": "2026-12-31T03:43Z",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNaEI0Tk9iTHJVeGZyYlF6UUVmMkMyTWV0cWxDM1BGOHNiajQ2ZDVCbkdCenBya3dJME54Wkx1T2VkQzQzSk43UEJGbEY5XzFaLXlNWEwxNHloOC0tNDFrTDRrY1pZMkF0T1FEb19tSk13S201TTh1T1VlcmdUYzloYnNqUGxwMGZvOWtzVmdzLVFmUy1SWlBuT3FWOWJxLUFhaEJDcFpFSHJFTzNsVnc?oc=5",
+   "ours": [],
+   "headline_bg": "Златото върви към най-лошата си година от 2013 г. насам, тъй като повишаването на лихвите помрачава блясъка му"
+  },
+  {
+   "headline": "Short-term Treasury yields inch lower as investors assess Fed minutes",
+   "source": "CNBC",
+   "why": "",
+   "source_text": "Short-term Treasury yields inch lower as investors assess Fed minutes Investors weighed the minutes from the Federal Reserve's December meeting.",
+   "published": "2026-12-30T21:17Z",
+   "link": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
+   "ours": [],
+   "translation_note": "преводът е пропуснат — несъответствие (липсва: TREASURY)",
+   "translation_rejected": "Краткосрочните доходности на държавни облигации леко намаляват, тъй като инвеститорите оценяват протоколите от заседанието на Fed"
+  },
+  {
+   "headline": "Judge rejects Google, Meta, TikTok bid to block California youth social media law - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "Judge rejects Google, Meta, TikTok bid to block California youth social media law - Reuters Judge rejects Google, Meta, TikTok bid to block California youth social media law Reuters Judge rejects Google, Meta, TikTok bid to block California youth social media law A federal judge rejected Google, Meta and TikTok’s bid to block a California law limiting social media addiction risks for children under 16.",
+   "published": "2026-12-31T03:18Z",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNDZ4SUZuNVJpdktKR3BHbEFOc3Y4dWFMeGJ4cFFKWVp3dWpVbGdGdlEyenpKSkZleTFMcDBCdWY3REtqNXByMjg4MF9CalAxejYxZUVaV1d2cXQzaVFSeDBFYzJZMy1rc2hhZmNtWDR3bFRkVDduMm11Tmx5TUR1UUpxTGw0SVFfbGJOMnoxb1o1X0FCUGUyZV9KMU8wTWVUbzY3Nm9yRkFveFo1NG5VOEV1LVRvd0VKR2c?oc=5",
+   "also": [
+    {
+     "source": "CNBC",
+     "headline": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
+     "link": "https://www.cnbc.com/2026/12/31/judge-rejects-google-meta-tiktok-bid-to-block-california-youth-social-media-law.html"
+    }
+   ],
+   "ours": [],
+   "headline_bg": "Съдия отхвърля искането на Google, Meta и TikTok да блокират калифорнийския закон за социалните медии за млади хора"
+  },
+  {
+   "headline": "Trump ends Rwanda and South Africa's beneficiary trade status from January 1 - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "source_text": "Trump ends Rwanda and South Africa's beneficiary trade status from January 1 - Reuters Trump ends Rwanda and South Africa's beneficiary trade status from January 1 Reuters",
+   "published": "2026-12-31T04:47Z",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVWtEcWx4Q0k5XzJDNWM1UWdoZW9FTHh2VDNBd2hzblVIb2lXRWpzQ0M5X3RNWi1nS2RqRzcwUGRMSExqVU1oYjhKLWhzQjBMemF0Qmd3d1VEajhUckJBTGNyYkZGMVhiZzJlVG1Bbm9JVWRGVHplanFKaG0zUWNseVdCUTM0dEphUHhpaklLRHZWeXlOdFZOWXFmTmM0aS1vZjNrMV9icHZUYVFyMTNjLTZ1bzN5QQ?oc=5",
+   "ours": [],
+   "headline_bg": "Trump прекратява статута на бенефициент в търговията на Руанда и Южна Африка от 1 януари"
+  },
+  {
+   "headline": "Trump aides meet on Iran next steps, possibly Cuba, sources say - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "published": "2026-12-30T22:23Z",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQODVLRnVrelk0YmV5SlM3b2ZVLUEyWUI4VDc2NGpDekduazdnbC1xV1J3UHdYLTRSdk5zd192TjlqVEgzN3ZPSTVjc25WRDFpQnZhTExyOFhCTGQ0ZjhvOFZaSWE3T19hV1RwR3RScmNVUXRSVTZfZTZfSHU3VHAzM3J0SXlYLUpJXzN4d3h2VW9iYktrWDBKa0pLYW5vVXpUOGszTWV3?oc=5",
+   "also": [
+    {
+     "source": "Financial Times",
+     "headline": "Communist Cuba isolated as Latin allies turn rightwing",
+     "link": "https://www.ft.com/content/b5eccd91-de6c-4454-9084-1755a6db3487?syn-25a6b1a6=1"
     },
     {
      "source": "AP Business",
-     "headline": "US and Cuban diplomats spar at United Nations over airstrikes - AP News",
-     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVUNTQ19BSTlhamJIMTZqVnQtZkR4eTNRUFNLSlpjcWFvS1FRS0JxSGJlQlRvRS1JaFk5eVc5TWRBeWxzNVBkZWNmV2MyUFB3dE9TS3YxLWFHZEhydHdNM1o4VzVnV3VlNjF0bDNjTVcxUkIyWXBtNl84VmhldjEtWFpmeW8ydDdRRHRpVmwzc0kzMzdqRUpqd1F3bmRDZnhM?oc=5"
-    },
-    {
-     "source": "AP Business",
-     "headline": "Trump returns to ‘Donroe Doctrine’ to justify Cuba strikes - AP News",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1yTUstaHc5b0FNU1QxQWpWU3RpSkFHNm1lYVp3NXhzcjRRLXZoc0NCaHV1cDNxR2NxaWFzVmNHNW01akh5emh3TENpRDZMb1JuWUtOLXhRVVU0b3dIMWQwaEo0LVV0RkpDQ2NN?oc=5"
-    },
-    {
-     "source": "AP Business",
-     "headline": "Catch up on the AP’s coverage of the US airstrikes on Cuba - AP News",
-     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbV9SdkxaZlBfeG5yZEdpRUgxVjNtMTBfa3BMZ0JsSDdLd2V3V2hYbzl3SkZpUUg4dkwtM1hYVmpmX0gwQUV4UFdkUkEwY2h4Y2hCSFNNRUV3V0tXOEIyd2lBSVVLZXRORC1BWGZsYkxOcXRSTmNKc2FfV0xUMVREVUlJRm1taE00RFBlNQ?oc=5"
+     "headline": "Cuba detains and harasses dissenters after US strike, fueling fear of a crackdown - AP News",
+     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPckk0MFZMODNDNlZwREZFMm5TSVhVVE5RNnR6UG9fRTE4VTJXN3ZUTDc2VlRRU3pGUHVrLWRFMWw3Qlp4Q0QzcXZQQTNPRHRkRkRkZkNZMWtnaEVBeEZOa1k0QXBIUS1EbUMySmYxYm9JT2ZiZW5QWTQyakFVTXQyNDdrZ0N5eDlOX2dtSzIyak5XQXlOa0k0RFhiZlEwUmNlUmExeUwxa3N5d1RLcjFxcmNFNURPS1VVYzQ5dQ?oc=5"
     },
     {
      "source": "CNBC",
-     "headline": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
-     "link": "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html"
+     "headline": "Trump's Cuba strikes raise stakes for Rubio in 2028",
+     "link": "https://www.cnbc.com/2026/12/30/trump-cuba-rubio-vance-2028-republican-megadonors.html"
+    }
+   ],
+   "forced_theme": "Cuba–Trump",
+   "forced": "theme",
+   "ours": [],
+   "headline_bg": "Според източници сътрудниците на Trump се срещат за следващите стъпки относно Иран, евентуално и Куба"
+  },
+  {
+   "headline": "EXCLUSIVE: China reliant on foreign chipmaking gear as US curbs loom, records show - Reuters",
+   "source": "Reuters Business",
+   "why": "",
+   "published": "2026-12-31T03:59Z",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYlAyczI1YzRJWUxseV9xdkt0VnlJX2I2cDhHNDlqc0hIZ0lzeTNEQU85ZjlNdGVpRWZZWTdaZWZfRFNtZ25iVkRuNThSZzlacFpheGJ2YkY5Wm1wNFFOLVlLZFlCWHlISmZMV05rdXA2Ni03SnV1X1QwcWJWbkhaT2psNUZvX3pPTHAyS1ptZk9xWDI4S2dvVEVBcVlibGNyakk0THpQUm1wcHdkWlh3NnZB?oc=5",
+   "also": [
+    {
+     "source": "CNBC",
+     "headline": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
+     "link": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html"
+    },
+    {
+     "source": "Financial Times",
+     "headline": "Law firm fired lawyer accused of targeting US diplomats for China",
+     "link": "https://www.ft.com/content/5b8c4e9c-73f3-4a28-a268-1627f53329ef?syn-25a6b1a6=1"
     },
     {
      "source": "Reuters World",
-     "headline": "EXCLUSIVE: Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say - Reuters",
-     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQVhLNlBlZ2ZfYnlxZEFMVV8wUXpGTl9wQmlYZUVfZzM4NW9CN0MxU0Frc1EzOEFzNXJrSWMybWJ6N1pGc0t3X2IxNHFWT1NWaEpCQ0Z0aHN4SlY0czVTSnJkQzA0ZXF1SFRHN3VsU3BkUXlGR3RwSkNiRGlyWGx2amdjeEhvQkJmU1BoTEk1UVdTVkdodzBDMzlCYXRpa19KNGtYWGhRY0doTnFBd09fSFo2ZUZUUGU0ZDU1bQ?oc=5"
+     "headline": "China joins global condemnation of US attack as Trump vows a 'free Cuba' - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNXk2VGtpWkRqOW9GbTItMDdfRXB5cmFsVVcxMWY3dGdLRHZBSHBVNVl5SDZ3RzhPX1pGcXBEWGk5RWJ4YXpKcnk5a1ZSMW9wT1VYNmp4SEpjWjJSdjdmX25Xd21TN3NxTHpPS3cwb19lM1k4VHl2NXQzdG5EbWVMU1JZd2szUFJKdWtTeE1vb1VNZTJvR3JfTkIxazgwbE85Q0xINnMzaEF0ZHN6OUJYVWlZMktYV0gxMWc?oc=5"
     }
    ],
+   "forced_theme": "China–US",
+   "forced": "theme",
    "ours": [],
-   "headline_bg": "Куба представлявала „пряка заплаха за нашата родина“, казва Trump след атаките на САЩ срещу острова"
+   "headline_bg": "ЕКСКЛУЗИВНО: Записи показват, че Китай разчита на чуждестранно оборудване за производство на чипове с наближаването на американските ограничения"
   },
   {
-   "headline": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
-   "source": "CNBC",
+   "headline": "He is Elon Musk’s favourite UK politician. Can Rupert Lowe have an influence?",
+   "source": "FT World",
    "why": "",
-   "source_text": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks Dozens of vessels were attacked in and around Hormuz from Dec. 14. Iran says direct talks hinge on Washington meeting its demands.",
-   "published": "2026-12-29T13:00Z",
-   "link": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
-   "ours": [],
-   "headline_bg": "Trump казва, че САЩ имат „пълен контрол“ над Hormuz, докато Иран поставя под въпрос ангажимента на Вашингтон към преговорите"
-  },
-  {
-   "headline": "China blames Taiwan for betraying its own interests over US chip bill - Reuters",
-   "source": "Reuters World",
-   "why": "",
-   "source_text": "China blames Taiwan for betraying its own interests over US chip bill - Reuters China blames Taiwan for betraying its own interests over US chip bill Reuters Taiwan pushes back against Trump’s repeated suggestions the island is part of China - AP News Taiwan pushes back against Trump’s repeated suggestions the island is part of China AP News",
-   "published": "2026-12-30T04:48Z",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR200ZXh0TmVaWmZxbW9nbE5FcXN1bEJyUUhIS2tETW5rY05jYk1WZkNjNjV1aXNyRGhZUmY3Vl9XbHc2T3N2T0Y3TTNENXUtMUNKU1BiZmt3X1hXUzVsbWVfbUN5d2dmeEdqemtib1RlSjF0Y0o0dE92emZVYUp4MEdCQjY5aWk4UGttUi1lTkl3eldrblN4V2VPcldOZE1rMHFNaXJWXzltcklXUzNSekM2TQ?oc=5",
-   "also": [
-    {
-     "source": "AP Business",
-     "headline": "Taiwan pushes back against Trump’s repeated suggestions the island is part of China - AP News",
-     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPQjIyd0hFV3FNLUtyUlVGMWwxbXpfdzh5a3RLeE1iOERJU1pWMmUtSS1XSjM3dVdmcmdqRGZSaU90R3NVTnFJc0F5Sm5JNDgtNl9tUmp6NGRqT3ZBOVFxbHQ4WG9TMnY1UV9senBnQkNudlJXLUJlc1FZVUtGdkhsekNxWEY3bm5EV014SUhmR0w1dE1tYUVLWkFRbzNVWnB4UnhkWXFtdEFWZw?oc=5"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "Китай обвинява Тайван, че предава собствените си интереси заради американския законопроект за чипове"
-  },
-  {
-   "headline": "China reportedly scoops up U.S. soybeans, nears 25-million-ton purchase target",
-   "source": "CNBC",
-   "why": "",
-   "source_text": "China reportedly scoops up U.S. soybeans, nears 25-million-ton purchase target China bought more than 700,000 metric tons of U.S. soybeans overnight, Reuters reported, bringing Beijing closer ​to fulfilling its annual ​commitment.",
-   "published": "2026-12-29T12:53Z",
-   "link": "https://www.cnbc.com/2026/12/29/china-reportedly-scoops-up-us-soybeans-nears-25-million-ton-purchase-target.html",
-   "ours": [],
-   "headline_bg": "Китай според източници изкупува американска соя и се доближава до целта за покупки от 25 млн тона"
-  },
-  {
-   "headline": "China's stock market is headed for its worst year since 2022. Here’s what to expect in 2027",
-   "source": "CNBC",
-   "why": "",
-   "source_text": "China's stock market is headed for its worst year since 2022. Here’s what to expect in 2027 Chinese stocks are headed for their worst year since 2022 despite the country's emergence as a powerhouse in AI which has lifted tech-heavy Asian indexes.",
-   "published": "2026-12-30T04:51Z",
-   "link": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
-   "ours": [],
-   "headline_bg": "Китайският фондов пазар върви към най-лошата си година от 2022 насам. Ето какво да очакваме през 2027 г."
-  },
-  {
-   "headline": "Stock futures slightly higher as Santa rally wavers, traders brace for Fed minutes: Live updates",
-   "source": "CNBC",
-   "why": "",
-   "source_text": "Stock futures slightly higher as Santa rally wavers, traders brace for Fed minutes: Live updates The Nasdaq Composite gave up its early Santa rally gains on Tuesday, while the Dow Jones Industrial Average and S&P 500 remain in the green for the period. Stock futures inch up as Santa rally wavers, traders brace for Fed minutes ",
-   "published": "2026-12-30T05:31Z",
-   "link": "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html",
+   "published": "2026-12-31T05:00Z",
+   "link": "https://www.ft.com/content/8389bfc6-4c1f-4014-8107-0a912465021f?syn-25a6b1a6=1",
    "also": [
     {
      "source": "CNBC",
-     "headline": "Stock futures inch up as Santa rally wavers, traders brace for Fed minutes"
+     "headline": "Elon Musk disputes a New York Times article that's pressuring SpaceX stock",
+     "link": "https://www.cnbc.com/investingclub/2026/12/30/elon-musk-disputes-a-new-york-times-article-thats-pressuring-spacex-stock.html"
+    },
+    {
+     "source": "Reuters Business",
+     "headline": "Musk says he cut off Anthropic at SpaceX, Tesla over 'tainted data' dispute - Reuters",
+     "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPOGU0OFkwd29QRjd0blh2REdMOC1sZGItYWcyeU02NlZ3OEdWaHZIbU9DOUE3ZzZSa3k1Tm9EdGMtUm9JLVdiTDhVaE1IazFWc001WnJ5enl5c3V4ZnhpX2FHQmlFanJyc1NwaXpabVVMV3dIcWplRmdZemdxWmlUTUtKaXNxanFhMDhSMEdfRjF5WjVMRXhaYTgyOEQ1ZmxucVg1UHNGWHNuNXhCWkx0NS04VHVzNzRSYWlEN2J4SWUwU3Bw?oc=5"
     }
    ],
+   "forced_theme": "Musk",
+   "forced": "theme",
    "ours": [],
-   "headline_bg": "Фючърсите на акции леко по-високо, тъй като коледното рали се колебае и търговците се подготвят за протоколите от заседанието на Fed: Актуализации на живо"
+   "headline_bg": "Той е любимият британски политик на Elon Musk. Може ли Rupert Lowe да има влияние?"
   },
   {
-   "headline": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
-   "source": "CNBC",
+   "headline": "From Gucci to Abercrombie, corporate bosses' remarks that backfired - Reuters",
+   "source": "Reuters Business",
    "why": "",
-   "source_text": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February Incoming House Energy and Commerce Chair Frank Pallone, D-N.J., announced Tuesday that leading frontier AI CEOs would testify before his committee in February. Leaders of top AI companies are set to testify before Congress in February as security fears grow - AP News Leaders of top AI companies are set to testify before Congress in February as security fears grow AP News",
-   "published": "2026-12-29T21:53Z",
-   "link": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
-   "also": [
-    {
-     "source": "AP Business",
-     "headline": "Leaders of top AI companies are set to testify before Congress in February as security fears grow - AP News",
-     "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPak94RURJMWtpakc2VlVJZS1aMWpXSjVxb0ZGWWVjaXEzWUtkN2RsUjkweC1sbVJpWC1VVXI3bzJ6OVZpeG02SWxyaTZpMFg2LU8ySFFNN0t2Tm9qRl9IdHdobDVGdHpYYmdaUzNmQVZNQWlMRmJrTk53ZVNFVEhELWxIQjlVbkt4VjMySXk1SEhDQkZkTjVqM3JOY1NjcXFkcS02UmxycUxnekpJbUpPbWt6TnlmTjhJN3FV?oc=5"
-    }
+   "published": "2026-12-30T17:16Z",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOSDBQWkRIUkdESTdCLUJlQTJTdS1QS3hBRnRKMnZZRTAxZy1UM0ZDZy1PdjJUVXhqNHozbDdjSHhxZzJqZWFUVU5NRGx2clhwaGpKMUNUVG5WNWduaDdBbjRyeGVkci12V1k2SWV2S1lZT2lYZlE3YWRua1hKSTFBeVZLQ3ZBYUFYbHBjVnMyTC1jVWZWZmd6V09KbDREcTVJWVZCcmhGXzRTbEZmX0VZT213R2hPS2haSWc?oc=5",
+   "forced": "ours",
+   "ours": [
+    "ANF"
    ],
-   "ours": [],
-   "headline_bg": "Демократите в Камарата на представителите призовават Musk, Amodei, Altman и Zuckerberg да свидетелстват през февруари"
-  },
-  {
-   "headline": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
-   "source": "CNBC",
-   "why": "",
-   "source_text": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA American Airlines operates more flights between the U.S. and Cuba than any U.S. airline. US eases some restrictions on flights over Cuba but flight disruptions persist - AP News US eases some restrictions on flights over Cuba but flight disruptions persist AP News",
-   "published": "2026-12-29T11:19Z",
-   "link": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
-   "also": [
-    {
-     "source": "AP Business",
-     "headline": "US eases some restrictions on flights over Cuba but flight disruptions persist - AP News",
-     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOaDljWWJRSnp6SlFkWjRsNHFpWXRzSWVtdUZkekpXeGQ5QldSR1dfdDUyYmpNRUc0TG81VUxJWl9YSzRhLVE0V3lHN2gxbUMyalQ1QUNYOFhTTXhGOG5NeWJwRXFkRXk0TGZXQjJuaGNiREJaV2dtR3lLX2tCUl9pMFU4ZE5vS1FwQS1BNnFUQXNNYzdUdkFVN3JkX2tRMlB1M1pqNQ?oc=5"
-    }
-   ],
-   "ours": [],
-   "headline_bg": "American Airlines спира полетите до Куба най-малко до 2 януари след забраната на FAA, последвала атаките"
+   "headline_bg": "От Gucci до Abercrombie — изказвания на корпоративни шефове, които се обърнаха срещу тях"
   }
  ],
  "window": {
-  "since": "2026-12-29T06:30:00+00:00",
-  "hours": 24.1,
+  "since": "2026-12-30T06:30:00+00:00",
+  "hours": 24.08,
   "day_queries": 0,
   "sources": {
+   "Reuters Business": {
+    "count": 50,
+    "oldest": "2026-12-30T12:00Z"
+   },
    "CNBC": {
-    "count": 34,
-    "oldest": "2026-12-29T11:19Z"
+    "count": 28,
+    "oldest": "2026-12-30T06:44Z"
    },
    "Financial Times": {
-    "count": 9,
-    "oldest": "2026-12-29T19:28Z"
+    "count": 10,
+    "oldest": "2026-12-30T18:43Z"
    },
    "AP Business": {
     "count": 50,
-    "oldest": "2026-12-29T08:48Z"
+    "oldest": "2026-12-30T07:38Z"
    }
   },
   "fetched": {
-   "Reuters Business": 0,
-   "CNBC": 27,
-   "Financial Times": 9,
+   "Reuters Business": 50,
+   "CNBC": 28,
+   "Financial Times": 10,
    "AP Business": 50
   },
-  "dead": [
-   {
-    "source": "Reuters Business",
-    "error": "HTTP 429"
-   }
-  ],
+  "dead": [],
   "front": {
    "FT World": 25,
    "Reuters World": 50
@@ -178,22 +245,25 @@
   "front_dead": [],
   "quote_pages": 0,
   "pool_front": true,
-  "pool_total": 162,
-  "pool_used": 96,
+  "pool_total": 181,
+  "pool_used": 100,
   "to_model": {
    "Reuters World": 3,
    "FT World": 2,
-   "AP Business": 50,
-   "CNBC": 34,
-   "Financial Times": 7
+   "AP Business": 29,
+   "CNBC": 28,
+   "Financial Times": 9,
+   "Reuters Business": 29
   },
   "themes_in_pool": 11,
   "priority": {
-   "names": 36,
-   "hits": 0,
-   "in_pool": 0,
+   "names": 37,
+   "hits": 1,
+   "in_pool": 1,
    "beyond_limit": 0,
-   "tickers": []
+   "tickers": [
+    "ANF"
+   ]
   }
  },
  "themes": [
@@ -203,9 +273,9 @@
     "CUBA",
     "TRUMP"
    ],
-   "headline": "EXCLUSIVE: Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say - Reuters",
-   "source": "Reuters World",
-   "published": "2026-12-30T05:31Z",
+   "headline": "Trump aides meet on Iran next steps, possibly Cuba, sources say - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-31T05:00Z",
    "publishers": [
     "AP",
     "CNBC",
@@ -213,130 +283,132 @@
     "Reuters"
    ],
    "n_publishers": 4,
-   "n_headlines": 10,
+   "n_headlines": 14,
    "front": true,
    "items": [
     {
-     "title": "Trump says US in ‘extremely good talks’ with Cuba",
+     "title": "US embassy says Americans in Cuba should consider departing the island - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-31T04:32Z"
+    },
+    {
+     "title": "Communist Cuba isolated as Latin allies turn rightwing",
      "source": "Financial Times",
-     "published": "2026-12-30T02:07Z"
+     "published": "2026-12-31T05:00Z"
     },
     {
-     "title": "Rubio and the political perils of Trump’s Cuba offensive",
-     "source": "Financial Times",
-     "published": "2026-12-30T05:00Z"
-    },
-    {
-     "title": "Trump says he wants 'a free Cuba.' It's not clear if the country has a leader who agrees with him - AP News",
+     "title": "Cuba detains and harasses dissenters after US strike, fueling fear of a crackdown - AP News",
      "source": "AP Business",
-     "published": "2026-12-29T23:53Z"
+     "published": "2026-12-30T20:05Z"
     },
     {
-     "title": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat: Reuters",
+     "title": "Trump's Cuba strikes raise stakes for Rubio in 2028",
      "source": "CNBC",
-     "published": "2026-12-29T22:58Z"
+     "published": "2026-12-30T13:48Z"
     },
     {
-     "title": "Cuba posed ‘direct threat to our homeland’, says Trump after U.S. attacks island",
+     "title": "How Trump is wielding Venezuela's oil to push for regime change in Cuba",
      "source": "CNBC",
-     "published": "2026-12-29T13:11Z"
+     "published": "2026-12-30T16:35Z"
     },
     {
-     "title": "Trump returns to ‘Donroe Doctrine’ to justify Cuba strikes - AP News",
+     "title": "Trump aides meet on Iran next steps, possibly Cuba, sources say - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-30T22:23Z"
+    },
+    {
+     "title": "Trump found a leader in Venezuela he could control. In Cuba, that’s unlikely - AP News",
      "source": "AP Business",
-     "published": "2026-12-29T11:57Z"
+     "published": "2026-12-30T17:18Z"
     },
     {
-     "title": "What Trump’s Cuba strike could mean for China’s Taiwan plans",
-     "source": "CNBC",
-     "published": null
+     "title": "Suspicious Polymarket bets hit big just before the US strike on Cuba - AP News",
+     "source": "AP Business",
+     "published": "2026-12-30T17:29Z"
     },
     {
-     "title": "FirstFT: US in ‘extremely good talks’ with Cuba, Trump says",
-     "source": "FT World",
-     "published": "2026-12-30T05:31Z"
+     "title": "Catch up on the AP’s coverage of the US airstrikes on Cuba - AP News",
+     "source": "AP Business",
+     "published": "2026-12-30T16:28Z"
     },
     {
-     "title": "North Korea's Kim calls US Cuba strike 'barbaric' despite 'good feelings' for Trump - Reuters",
+     "title": "The US says Cuba's weapons are a ‘deadly’ threat. Here is what Cuba has. - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-30T12:00Z"
+    },
+    {
+     "title": "At Miami’s Our Lady of Charity shrine, cheers for US strikes mix with fears for relatives in Cuba - AP News",
+     "source": "AP Business",
+     "published": "2026-12-30T14:44Z"
+    },
+    {
+     "title": "What comes next for Cuba, a judge says Trump may violate the Constitution with Truth Social deals - AP News",
+     "source": "AP Business",
+     "published": "2026-12-30T12:11Z"
+    },
+    {
+     "title": "China joins global condemnation of US attack as Trump vows a 'free Cuba' - Reuters",
      "source": "Reuters World",
-     "published": "2026-12-30T05:25Z"
+     "published": "2026-12-31T03:10Z"
     },
     {
-     "title": "EXCLUSIVE: Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say - Reuters",
+     "title": "UN experts condemn US military strikes on Cuba - Reuters",
      "source": "Reuters World",
-     "published": "2026-12-30T03:48Z"
+     "published": "2026-12-30T12:03Z"
     }
    ]
   },
   {
-   "key": "Cuban–Trump",
-   "names": [
-    "CUBAN",
-    "TRUMP"
-   ],
-   "headline": "Trump and other officials give variety of reasons to justify Cuban airstrikes, from drones to Monroe Doctrine - AP News",
-   "source": "AP Business",
-   "published": "2026-12-30T06:07Z",
-   "publishers": [
-    "AP",
-    "CNBC",
-    "FT",
-    "Reuters"
-   ],
-   "n_publishers": 4,
-   "n_headlines": 7,
-   "front": true,
-   "items": [
-    {
-     "title": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
-     "source": "CNBC",
-     "published": "2026-12-30T06:07Z"
-    },
-    {
-     "title": "Trump is ravaging the Cuban economy  — and making it more reliant on the US",
-     "source": "Financial Times",
-     "published": "2026-12-30T05:00Z"
-    },
-    {
-     "title": "US and Cuban diplomats spar at United Nations over airstrikes - AP News",
-     "source": "AP Business",
-     "published": "2026-12-30T04:03Z"
-    },
-    {
-     "title": "Trump and other officials give variety of reasons to justify Cuban airstrikes, from drones to Monroe Doctrine - AP News",
-     "source": "AP Business",
-     "published": "2026-12-29T18:28Z"
-    },
-    {
-     "title": "Trump says patience with 'Cuban dictatorship is not unlimited'",
-     "source": "CNBC",
-     "published": null
-    },
-    {
-     "title": "Mexico would consider refuge for Cuban officials, sources say - Reuters",
-     "source": "Reuters World",
-     "published": "2026-12-30T00:34Z"
-    },
-    {
-     "title": "Putin phones Cuban president to express solidarity over 'illegal' US strike - Reuters",
-     "source": "Reuters World",
-     "published": "2026-12-29T16:28Z"
-    }
-   ]
-  },
-  {
-   "key": "China–Taiwan–Trump",
+   "key": "China–US",
    "names": [
     "CHINA",
-    "TAIWAN",
-    "TRUMP"
+    "US"
    ],
-   "headline": "Taiwan pushes back against Trump’s repeated suggestions the island is part of China - AP News",
-   "source": "AP Business",
-   "published": "2026-12-30T04:48Z",
+   "headline": "EXCLUSIVE: China reliant on foreign chipmaking gear as US curbs loom, records show - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-31T05:39Z",
    "publishers": [
-    "AP",
     "CNBC",
+    "FT",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 4,
+   "front": true,
+   "items": [
+    {
+     "title": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
+     "source": "CNBC",
+     "published": "2026-12-31T05:39Z"
+    },
+    {
+     "title": "EXCLUSIVE: China reliant on foreign chipmaking gear as US curbs loom, records show - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-31T03:59Z"
+    },
+    {
+     "title": "Law firm fired lawyer accused of targeting US diplomats for China",
+     "source": "Financial Times",
+     "published": "2026-12-30T18:43Z"
+    },
+    {
+     "title": "China joins global condemnation of US attack as Trump vows a 'free Cuba' - Reuters",
+     "source": "Reuters World",
+     "published": "2026-12-31T03:10Z"
+    }
+   ]
+  },
+  {
+   "key": "Musk",
+   "names": [
+    "MUSK"
+   ],
+   "headline": "He is Elon Musk’s favourite UK politician. Can Rupert Lowe have an influence?",
+   "source": "FT World",
+   "published": "2026-12-31T05:00Z",
+   "publishers": [
+    "CNBC",
+    "FT",
     "Reuters"
    ],
    "n_publishers": 3,
@@ -344,33 +416,65 @@
    "front": true,
    "items": [
     {
-     "title": "Taiwan pushes back against Trump’s repeated suggestions the island is part of China - AP News",
-     "source": "AP Business",
-     "published": "2026-12-29T08:48Z"
-    },
-    {
-     "title": "What Trump’s Cuba strike could mean for China’s Taiwan plans",
+     "title": "Elon Musk disputes a New York Times article that's pressuring SpaceX stock",
      "source": "CNBC",
-     "published": null
+     "published": "2026-12-30T19:43Z"
     },
     {
-     "title": "China blames Taiwan for betraying its own interests over US chip bill - Reuters",
-     "source": "Reuters World",
-     "published": "2026-12-30T04:48Z"
+     "title": "Musk says he cut off Anthropic at SpaceX, Tesla over 'tainted data' dispute - Reuters",
+     "source": "Reuters Business",
+     "published": "2026-12-30T19:48Z"
+    },
+    {
+     "title": "He is Elon Musk’s favourite UK politician. Can Rupert Lowe have an influence?",
+     "source": "FT World",
+     "published": "2026-12-31T05:00Z"
     }
    ]
   }
  ],
  "themes_more": [
   {
-   "key": "China–Mongolia",
+   "key": "Fed",
    "names": [
-    "CHINA",
-    "MONGOLIA"
+    "FED"
    ],
-   "headline": "China warns Mongolia over 11-year-old’s elevation as Buddhist leader",
-   "source": "FT World",
-   "published": "2026-12-30T04:32Z",
+   "headline": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-30T22:04Z",
+   "publishers": [
+    "CNBC",
+    "Reuters"
+   ],
+   "n_publishers": 2,
+   "n_headlines": 6,
+   "front": true
+  },
+  {
+   "key": "Google",
+   "names": [
+    "GOOGLE"
+   ],
+   "headline": "EXCLUSIVE: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, person says - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-31T03:49Z",
+   "publishers": [
+    "AP",
+    "CNBC",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 5,
+   "front": false
+  },
+  {
+   "key": "Democrats",
+   "names": [
+    "DEMOCRATS"
+   ],
+   "headline": "Democrats’ promises to get tough on data centers face a big test in booming Texas - AP News",
+   "source": "AP Business",
+   "published": "2026-12-31T05:00Z",
    "publishers": [
     "AP",
     "FT",
@@ -378,13 +482,47 @@
    ],
    "n_publishers": 3,
    "n_headlines": 3,
-   "front": true
+   "front": false
+  },
+  {
+   "key": "Gucci",
+   "names": [
+    "GUCCI"
+   ],
+   "headline": "From Gucci to Abercrombie, corporate bosses' remarks that backfired - Reuters",
+   "source": "Reuters Business",
+   "published": "2026-12-30T21:17Z",
+   "publishers": [
+    "AP",
+    "CNBC",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 3,
+   "front": false
+  },
+  {
+   "key": "Meta",
+   "names": [
+    "META"
+   ],
+   "headline": "Meta AI chief apologizes for using a slur at a private event - AP News",
+   "source": "AP Business",
+   "published": "2026-12-31T00:40Z",
+   "publishers": [
+    "AP",
+    "CNBC",
+    "Reuters"
+   ],
+   "n_publishers": 3,
+   "n_headlines": 3,
+   "front": false
   }
  ],
  "path": "ai",
  "attempts": [
   {
-   "pool": 96,
+   "pool": 100,
    "max_tokens": 3000,
    "result": "ok",
    "kept": 8

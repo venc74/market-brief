@@ -1,6 +1,5 @@
 {
 "days": {
-"2026-12-16": {},
 "2026-12-17": {},
 "2026-12-18": {},
 "2026-12-21": {},
@@ -96,6 +95,24 @@
 "n": 1,
 "h": "JP Morgan 2027: Immix Eyes AL Amyloidosis BLA for NXC-201",
 "name": "Immix Biopharma, Inc."
+}
+},
+"2026-12-30": {
+"REGN": {
+"p": [
+"Simply Wall St"
+],
+"n": 1,
+"h": "Regeneron Pharmaceuticals (REGN) Could Be 49% Below Fair Value On Phase 3 PNH Data",
+"name": "Regeneron Pharmaceuticals, Inc."
+},
+"MRNA": {
+"p": [
+"BigGo Finance"
+],
+"n": 1,
+"h": "Biotech's Record Year: Feuerstein Says 2027 Hinges on Moderna's Next Readout, a Caretaker FDA and a Democratic Congress",
+"name": "Moderna, Inc."
 }
 }
 },
@@ -589,6 +606,123 @@
 "NXC-201"
 ],
 "c": [],
+"t": "ev"
+},
+{
+"date": "2026-12-31",
+"w": [
+"440m",
+"astrazeneca",
+"biotech",
+"deal",
+"israeli",
+"turns",
+"worth"
+],
+"n": [
+"440"
+],
+"k": [],
+"c": [
+"deal",
+"money"
+]
+},
+{
+"date": "2026-12-31",
+"w": [
+"below",
+"could",
+"data",
+"fair",
+"pharmaceuticals",
+"phase",
+"pnh",
+"regeneron",
+"regn",
+"value"
+],
+"n": [
+"49"
+],
+"k": [
+"REGENERON",
+"REGN"
+],
+"c": [
+"trial"
+],
+"t": "ev"
+},
+{
+"date": "2026-12-31",
+"w": [
+"announces",
+"auction",
+"dutch",
+"inc",
+"modified",
+"offer",
+"preliminary",
+"results",
+"seer",
+"tender"
+],
+"n": [],
+"k": [],
+"c": [
+"order"
+],
+"t": "ev"
+},
+{
+"date": "2026-12-31",
+"w": [
+"2027",
+"biotech",
+"caretaker",
+"congress",
+"democratic",
+"fda",
+"feuerstein",
+"hinges",
+"moderna",
+"next",
+"readout",
+"record",
+"says",
+"year"
+],
+"n": [],
+"k": [
+"MODERNA"
+],
+"c": [
+"regulator"
+],
+"t": "ev"
+},
+{
+"date": "2026-12-31",
+"w": [
+"approval",
+"avastin",
+"biopharma",
+"biosimilar",
+"biotech",
+"fda",
+"korean",
+"prestige",
+"seeks"
+],
+"n": [],
+"k": [
+"AVASTIN",
+"PRESTIGE"
+],
+"c": [
+"regulator"
+],
 "t": "ev"
 }
 ]
