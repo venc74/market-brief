@@ -244,6 +244,10 @@ src/setup_rules.py     — (19.11) earnings_gate — ЕДНО правило з�
 src/enrich.py          — earnings, short interest, маркери; src/earnings_move.py — отчет в ~20 сесии + очаквано движение от опциите
 src/ai_brief.py        — Claude API на batch-ове: macro brief, ticker narratives, наблюдаваните, проверки на прозата; src/news_aggregator.py — дословни заглавия
                          (от 23.11 подборът с три пътя — AI (лимит 3000), повторен опит с половината пул при отрязан отговор, резервен подбор от кода: теми + нашите тикъри; банерът казва пътя)
+                         (от 02.01.2027, news-0201 в) — дупката в началото на прозореца от снимката на карето в 15:05 (gap_fill, т. 38: Reuters Business 30.12 — 0 заглавия сутринта, +38), бележка
+                         в одита; компаниите от кошниците — „наши компании“, до NEWS_BASKET_FORCE_MAX реда, само събитие (basket_pick, т. 39: CNBC „Moderna wins U.S. appeal …“); насрочено
+                         събитие от календара (FOMC — решение / пресконференция / протоколи, CPI, NFP, PCE) — винаги заглавие, на което е подлог (scheduled_pick, т. 40: „Fed December meeting
+                         minutes show …“ 31.12 — споменаването „… assess Fed minutes“ не стига); без заглавие в пула — ред в одита)
                          (от 16.11 основното — изборът на модела; от 18.11 пулът преди тавана — първо заглавията за нашите тикъри и компании, priority_entries); от 16.11 изречение с име на поле пада (_FIELD_RE, brief["ai_field_drops"]); src/claim_check.py — твърдение
                          с институция / държава / мярка без опора във входа на модела пада („защо“ на новините и разказът)
 src/econ_calendar.py   — календарът на седмицата (16.11; Nasdaq: отчетите > 2% в S&P 500, от 18.11 и с капитализация ≥ $100 млрд, и нашите, Fed, данните с консенсуса; дните са с отместване +1) и очакванията към заглавията в 15:05
@@ -361,12 +365,21 @@ src/news_quality.py    — (24.12, fixes-2812) новините в „Робот
                          („deal worth over $250“, „$2.2 Bln“) — не се знае; поръчки / договори — не
                          от 02.01.2027 (news-0201 т. 32) — компанията от кошницата на реда (списъкът, историите — attach_moves): последният дневен ход с датата (day_move —
                          „Agility Robotics (AGLT) −7.3% (29.12)“, „+6.9% (29.12, в деня на новината)“ — заглавие преди затварянето, „няма сесия след новината“); факт, не причина, без цвят
+                         от 02.01.2027 (news-0201 т. 27) — една история и по две РАЗЛИЧНИ назовани компании (company_tickers.companies_of) или име + обща сума до NEWS_MERGE_NAMES_DAYS
+                         (Moderna / Arbutus — Business Standard, Quantisnow, Endpoints); съдът / патентът / обжалването при назована компания — събитие (_LEGAL), голямо при ≥ $100 млн;
+                         „after … ruling“ — факт, не мнение (opinion); ходът в деня на новината се брои, когато заглавието е преди затварянето (NEWS_QUALITY_SAME_DAY_MOVE)
+src/gap_cause.py       — (02.01.2027, news-0201 т. 43) заглавието до гапа — ЕДНО правило за карето в 15:05, имейла, EP и картите: 1) днешно заглавие от фийдовете, което назовава
+                         компанията и е новина; 2) по темата на групата (GROUP_WORDS по подиндустрията — и „Copper“; GROUP_THEMES по тикъра) у ≥ GAP_CAUSE_THEME_MIN_PUBLISHERS издателя,
+                         без друга назована компания — „по темата“, НЕ „причина“; 3) новина по тикъра от последните GAP_CAUSE_TICKER_HOURS ч (след уикенд — от затварянето на сесията);
+                         иначе „причина: не е намерена“; вечнозелените (GAP_CAUSE_EVERGREEN_RE — „What's The One Risk …“, „Should You Buy …“) — никога; отчет (8-K 2.02) — както досега;
+                         row["cause"] (preopen.ep_rows — новините в 15:05 се теглят ПРЕДИ гаповете; qm_ep.ep_cause — пулът на сутрешните новини); FCX 31.12 — „по темата: Copper miners rise …“
 src/company_tickers.py — (02.01.2027, news-0201 т. 35 / 36 / 7) тикърът до името във ВСЯКА новина за компания (Значими новини, Топ теми, Роботика — истории, списък, новите имена,
                          Биотехнологии, Крипто, наблюдаваните, карето, имейлът) — ЕДИН модул: имената от заглавието (познатите — кошниците / универсът / config.COMPANY_FACTS;
                          непознатите — по наставка, подлог, роля, притежателно, борсов символ), сверка по ЦЯЛОТО име (name_match — „Prestige Biopharma“ ≠ PBH), после картата на SEC
                          и търсачката на Yahoo (кеш data/company_tickers.json, таван COMPANY_TICKERS_BUDGET_SEC / _PREOPEN_SEC, провал → „не се провери“, брифът не спира);
                          „GOOGL“ / „9660.HK“ / „RICFY, OTC“ (само извънборсов запис) / „част от Ant Group, не се търгува“ / „без тикър“ (само с доказателство) / „тикър: не е намерен“;
                          до 3 на ред; „наши тикъри: …“ отпада (маркира се „наш“); стъпка company_tickers (в 15:05 — сутрешната, recompute KEEP; новите заглавия в карето — preopen.news_refresh)
+                         от т. 27 — в роботиката и биотеха и компаниите от заглавията на другите издатели на историята (COMPANY_TICKERS_FROM_ALSO; „Moderna (MRNA) · Arbutus (ABUS)“)
 src/magic_formula.py   — Magic Formula cross-check (MF✓); src/correlation_check.py — информационен флаг за корелация между Action кандидатите
 src/splits_calendar.py — предстоящи сплитове за текущата седмица (Nasdaq); src/net_utils.py — fetch_with_timeout около бавни Yahoo заявки
 run_tests.py, test_*.py — всички тестове (python run_tests.py [име ...]); без мрежа, без секрети, без запис в docs/ и data/ (иначе провал); същото пуска tests.yml при push
@@ -478,6 +491,9 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
 - news-0201 б) (02.01.2027, т. 37 / 2 / 30 / 3 / 1 / 23 / 22 / 21): `NEWS_OPINION_RE`, `NEWS_ANALYST_RE`, `NEWS_ANALYST_AFTER_RE`, `NEWS_BUYBACK_RE`, `NEWS_UPDATE_RE`,
   `BIOTECH_INTENT_RE`, `BIOTECH_REVIEW_NOT_APPROVAL_RE`, `BIOTECH_DEAL_OFF_LABEL`, `BIOTECH_NOT_DRUG_APPROVAL_RE`, `BIOTECH_PIVOTAL_RE` / `_LABEL`, `BIOTECH_REGIONS`,
   `BIOTECH_MAIN_REGIONS`, `BIOTECH_DEVICE_RE`; т. 21 — прагът $1 / $100 млн (`ROBOTICS_MOVE_MIN_*`) и за новините в роботиката (под него — само в одита)
+- news-0201 в) (02.01.2027, т. 27 / 38 / 39 / 40 / 43): `NEWS_MERGE_NAMES_DAYS = 2`, `NEWS_QUALITY_SAME_DAY_MOVE = 1`, `COMPANY_TICKERS_FROM_ALSO = 1`, `NEWS_GAP_FILL = 1`,
+  `NEWS_BASKET_FORCE_MAX = 2`, `NEWS_SCHEDULED_FORCE = 1`, `ENABLE_GAP_CAUSE = 1`, `GAP_CAUSE_THEME_MIN_PUBLISHERS = 2`, `GAP_CAUSE_TICKER_HOURS = 24`, `GAP_CAUSE_EVERGREEN_RE`,
+  `GAP_CAUSE_EVENT_RE`, `GROUP_WORDS["Copper"]` (всяка с 0 — както до 02.01)
 - news-0201 (02.01.2027, т. 35 / 7): `ENABLE_COMPANY_TICKERS = 1` (0 — „наши тикъри: …“ както до 02.01), `COMPANY_TICKERS_CACHE_NAME`, `COMPANY_TICKERS_BUDGET_SEC = 45`,
   `COMPANY_TICKERS_BUDGET_PREOPEN_SEC = 15`, `COMPANY_TICKERS_TIMEOUT_SEC = 8`, `COMPANY_TICKERS_WORKERS = 4`, `COMPANY_TICKERS_MAX_PER_ROW = 3`, `COMPANY_TICKERS_TTL_DAYS`,
   `COMPANY_TICKERS_SEARCH_URL`, `COMPANY_US_EXCHANGES` / `COMPANY_OTC_EXCHANGES` / `COMPANY_SECONDARY_EXCHANGES` (редът на борсите), `COMPANY_PARTIAL_STOP`, `COMPANY_PRIVATE_RE`,
