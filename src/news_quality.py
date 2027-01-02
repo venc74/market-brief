@@ -479,6 +479,57 @@ def lead_name(title: str, lower: set, topic_rx=None) -> set[str]:
     return set()
 
 
+def day_move(mv: dict | None, first_pub: str | None, ticker: str) -> dict | None:
+    """
+    02.01.2027 (news-0201, т. 32 / 27б): последният дневен ход на тикъра спрямо часа на ПЪРВОТО заглавие → {ticker, pct, date, when}: "after" — сесията е отворила след новината;
+    "same_day" — новината е излязла в деня на сесията, преди затварянето („в деня на новината“); "none" — новината е след затварянето на последната сесия („няма сесия след
+    новината“). САЩ — 09:30–16:00 Ню Йорк (13:00 в съкратен ден); чужда борса — по местния ден и часа на затваряне (ROBOTICS_FOREIGN_SESSIONS). Ходът е факт с дата, не причина.
+    Без цена / дата → None. Чиста функция.
+    """
+    if not mv or not isinstance(mv.get("pct"), (int, float)) or not mv.get("date") or not first_pub:
+        return None
+    try:
+        from zoneinfo import ZoneInfo
+        d = dt.date.fromisoformat(str(mv["date"])[:10])
+        pub = dt.datetime.fromisoformat(str(first_pub)[:16].replace("Z", "") + "+00:00")
+        suf = next((k for k in config.ROBOTICS_FOREIGN_SESSIONS if str(ticker).endswith(k)), None)
+        if suf:
+            tz, close = config.ROBOTICS_FOREIGN_SESSIONS[suf]
+            loc = pub.astimezone(ZoneInfo(tz))
+            when = "after" if loc.date() < d else "same_day" if loc.date() == d and loc.strftime("%H:%M") < close else "none"
+        else:
+            from src import sessions
+            ny = ZoneInfo("America/New_York")
+            o = dt.datetime.combine(d, dt.time(9, 30), ny)
+            cm = sessions.close_minute(d)
+            c = dt.datetime.combine(d, dt.time(cm // 60, cm % 60), ny)
+            when = "after" if pub < o else "same_day" if pub < c else "none"
+    except Exception:
+        return None
+    return {"ticker": ticker, "pct": mv["pct"], "date": str(mv["date"])[:10], "when": when}
+
+
+def attach_moves(row: dict, matchers: list, moves: dict | None, titles: list[str] | None = None) -> dict:
+    """т. 32: историята (robotics.stories) — ходът с дата на компаниите от кошницата в заглавията ѝ, спрямо най-ранното заглавие. Мутира и връща row. Чиста функция по входа."""
+    hs = [row.get("headline") or ""] + list(titles or [])
+    pubs = [x for x in [row.get("published")] + [o.get("published") for o in row.get("rows") or row.get("items") or [] if isinstance(o, dict)] if x]
+    first = min(pubs) if pubs else None
+    tks = sorted({t for h in hs for t in place_free(h, matchers or [])})
+    seen = {t: x for t in tks for x in [day_move((moves or {}).get(t), first, t)] if x}
+    if seen:
+        row["moves_seen"] = seen
+    return row
+
+
+def day_move_text(m: dict | None) -> str:
+    """т. 32: „−7.3% (29.12)“, „+6.9% (29.12, в деня на новината)“, „няма сесия след новината“. Без цвят. Чиста функция."""
+    if not m:
+        return ""
+    if m.get("when") == "none":
+        return "няма сесия след новината"
+    return (f"{m['pct']:+.1f}% ({_dm(m['date'])}" + (", в деня на новината" if m.get("when") == "same_day" else "") + ")").replace("-", "−")
+
+
 def _dm(s) -> str:
     return f"{str(s)[8:10]}.{str(s)[5:7]}" if len(str(s or "")) >= 10 else "?"
 
@@ -550,6 +601,7 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
         if size_fn and tks and all(size_fn(t) for t in tks):
             out.append({**base, "why": f"под прага за размер ({', '.join(f'{t}: {size_fn(t)}' for t in tks)})"})
             continue
+        seen_mv = {t: x for t in sorted({t for h2 in allh for t in hit_fn(h2, mm or [])}) for x in [day_move(moves.get(t), first, t)] if x}   # т. 32: кошницата — ходът с дата
         mv = None
         for t in tks:
             m = biotech.move_after(moves.get(t), first)
@@ -573,7 +625,7 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
         if config.NEWS_QUALITY_STRICT:                                                  # fixes-2812-б (т. 1): сама — само голямата новина; иначе две от трите
             big = next((b for x in allh for b in [big_kind(x, event_fn(x) if event_fn else None)] if b), None)
             if big:
-                keep.append({**r, "why_in": [big] + why, "big": big, "n_pub": len(pubs), **({"move": mv} if mv else {})})
+                keep.append({**r, "why_in": [big] + why, "big": big, "n_pub": len(pubs), **({"move": mv} if mv else {}), **({"moves_seen": seen_mv} if seen_mv else {})})
                 continue
             if len(why) < config.NEWS_QUALITY_NEED:
                 miss = ([] if len(pubs) >= config.NEWS_QUALITY_MIN_PUBLISHERS else ["един издател"]) \
@@ -582,14 +634,14 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
                 out.append({**base, "why": (f"само едно от трите ({why[0]})" + ("; движението само по себе си не стига" if mv else "") if why else "нито едно от трите")
                                            + f" — нужни са {config.NEWS_QUALITY_NEED}, а не е голяма новина; " + "; ".join(miss)})
                 continue
-            keep.append({**r, "why_in": why, "n_pub": len(pubs), **({"move": mv} if mv else {})})
+            keep.append({**r, "why_in": why, "n_pub": len(pubs), **({"move": mv} if mv else {}), **({"moves_seen": seen_mv} if seen_mv else {})})
             continue
         if not why:
             out.append({**base, "why": ("един издател; " if len(pubs) < config.NEWS_QUALITY_MIN_PUBLISHERS else "")
                         + ("без конкретно събитие" if not ev else "събитие без назована компания") + "; без движение ≥ "
                         + f"{config.NEWS_QUALITY_MOVE_PCT:g}% след новината"})
             continue
-        keep.append({**r, "why_in": why, "n_pub": len(pubs), **({"move": mv} if mv else {})})
+        keep.append({**r, "why_in": why, "n_pub": len(pubs), **({"move": mv} if mv else {}), **({"moves_seen": seen_mv} if seen_mv else {})})
     keep.sort(key=lambda x: x.get("published") or "", reverse=True)                     # най-новото …
     keep.sort(key=lambda x: (-abs((x.get("move") or {}).get("pct") or 0), -x["n_pub"]))  # … след движението и броя издатели (стабилно сортиране)
     cap = max_n or len(keep)

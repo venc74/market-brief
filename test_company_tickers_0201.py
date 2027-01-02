@@ -128,6 +128,17 @@ assert [x[1] for x in biotech.mentions("Arrowhead Pharma's plozasiran wins FDA a
 assert [x[1] for x in biotech.mentions("Xenon Pharma: X-TOLE2 data", m)] == ["XENE"]
 print("  ✓ „Prestige Biopharma“ ≠ Prestige Consumer Healthcare (PBH); „Arrowhead Pharma“ = ARWR, „Xenon Pharma“ = XENE")
 
+print("── 8. т. 32: ходът с дата — факт, не причина (ходовете — РЕАЛНИ; часовете на заглавията — СИНТЕТИЧНИ) ──")
+aglt = {"pct": (14.71 / 15.86 - 1) * 100, "date": "2026-12-29"}
+assert nq.day_move_text(nq.day_move(aglt, "2026-12-28T20:00Z", "AGLT")) == "−7.3% (29.12)"
+assert nq.day_move_text(nq.day_move({"pct": (251.0 / 234.82 - 1) * 100, "date": "2026-12-29"}, "2026-12-29T15:10Z", "MRNA")) == "+6.9% (29.12, в деня на новината)"
+assert nq.day_move_text(nq.day_move(aglt, "2026-12-29T22:00Z", "AGLT")) == "няма сесия след новината"
+assert nq.day_move({"pct": 2.0, "date": "2026-12-31"}, "2026-12-31T01:00Z", "9660.HK")["when"] == "same_day"      # 09:00 Хонконг — преди затварянето
+row = {"headline": "AGLT Stock Jumps on $300M Digit 5 Robot Orders", "companies": [{"name": "Agility Robotics", "ticker": "AGLT", "status": "listed"}],
+       "moves_seen": {"AGLT": nq.day_move(aglt, "2026-12-28T20:00Z", "AGLT")}}
+assert render.companies_text(row) == "Agility Robotics (AGLT) −7.3% (29.12)"
+print("  ✓ „Agility Robotics (AGLT) −7.3% (29.12)“; „+6.9% (29.12, в деня на новината)“; „няма сесия след новината“")
+
 print("── 9. страницата и имейлът: „наши тикъри: няма“ отпада; старият бриф — както до 02.01 ──")
 old = {"headline": "X", "source": "Reuters", "published": "2026-12-31T06:00Z", "ours": []}
 new = {**old, "companies": []}

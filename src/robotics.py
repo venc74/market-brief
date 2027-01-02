@@ -809,6 +809,8 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
             allrows = news_list(pool_list, first_h, b_match, max_n=10 ** 6)
             fresh_st = kept_st
             shown = split_repeats(kept_st + repeat_st, saved.get("shown") or [], today)[2]
+        for st in fresh_st:                                                             # 02.01.2027 (т. 32): и историите — ходът с дата на компаниите от кошницата
+            nq.attach_moves(st, b_match, mv, [o.get("title") or "" for o in st.get("rows") or []][:1])
         quality = nq.judge(allrows, today=today, on_topic=on_topic, matchers=b_match, moves=mv,
                            shown=list_shown, max_n=config.ROBOTICS_LIST_MAX, topic_rx=_RX, move_universe=matchers)
         quality["rejected"] = st_rej + quality["rejected"]
