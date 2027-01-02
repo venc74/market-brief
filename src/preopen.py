@@ -1408,7 +1408,9 @@ def news_refresh(brief: dict | None, now_utc, *, records: list | None = None, wa
             from src import company_tickers as ct
             out["company_tickers"] = ct.annotate_brief(now.tz_convert(NY).date().isoformat(), themes=list(out.get("themes") or []) + list(out.get("themes_more") or []),
                                                        news=out.get("ours") or [], names=(brief or {}).get("names") or {}, pool=new,
-                                                       budget_sec=config.COMPANY_TICKERS_BUDGET_PREOPEN_SEC, field_news="title")
+                                                       budget_sec=config.COMPANY_TICKERS_BUDGET_PREOPEN_SEC, field_news="title",
+                                                       ours_extra={t for r in (brief or {}).get("news") or [] if isinstance(r, dict) for t in r.get("ours") or []}
+                                                       | {w.get("ticker") for w in (brief or {}).get("watch") or [] if isinstance(w, dict) and w.get("ticker")})
         except Exception as e:
             out["company_tickers"] = {"error": f"{type(e).__name__}"}
             print(f"[preopen] тикърите до имената: {type(e).__name__}: {e}")

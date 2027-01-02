@@ -53,6 +53,19 @@ ours = [(x["tickers"], x["title"]) for x in nr2["ours"]]
 assert all(t == ["ANT"] for t, _ in ours) and len(ours) == 6 and ("ANT", "OpenAI and Anthropic disclosures triggered US encryption warning") in [(t[0], x) for t, x in ours], ours
 print(f"  ✓ ANT: {len(ours)} заглавия (FT „OpenAI and Anthropic disclosures triggered US encryption warning“); тема „Anthropic“ — нова, 6 заглавия")
 
+print("── 2б. тикърите в карето: „наш“ — както сутринта (СИНТЕТИЧНО: сутрешна новина с ANF и наблюдаван ANT) ──")
+from src import company_tickers as _ct
+_seen = {}
+_orig = _ct.annotate_brief
+_ct.annotate_brief = lambda *a, **k: (_seen.update(k), {"rows": 0})[1]
+try:
+    preopen.news_refresh({**b2, "news": [{"headline": "x", "ours": ["ANF"]}], "watch": [{"ticker": "ANT"}]}, pd.Timestamp("2026-12-04T06:35Z"), records=BOOKS,
+                         watched=NF["watched"], gather=gather)
+finally:
+    _ct.annotate_brief = _orig
+assert config.ENABLE_COMPANY_TICKERS and _seen.get("ours_extra") == {"ANF", "ANT"}, _seen.get("ours_extra")
+print("  ✓ ours_extra = сутрешните новини (ANF) + наблюдаваните (ANT)")
+
 print("── 3. страницата: редът „Топ теми“ — обновени в 15:05; в карето — новините и заглавията за нашите тикъри (СИНТЕТИЧНО: рамката от 19.10) ──")
 B = json.loads((ROOT / "tests" / "fixtures" / "brief_2026-10-19.json").read_text(encoding="utf-8"))
 br = copy.deepcopy(B)

@@ -170,6 +170,12 @@ try:
     assert [c[0] for c in nm("MCRP: SEC Form 6-K filed by Micropolis AI Robotics")] == ["Form 6-K", "Micropolis AI Robotics"]
 finally:
     config.COMPANY_PRODUCT_VERSION_RE, config.COMPANY_SEC_FORM_RE = _v, _f
+# карето в 15:05: „наш“ — както сутринта (ours_extra — сутрешните новини и наблюдаваните; заглавието — РЕАЛНО, темата „Gucci“ на 31.12)
+def _theme(**kw):
+    r = {"headline": "From Gucci to Abercrombie, corporate bosses' remarks that backfired"}
+    ct.annotate_brief("2026-12-31", themes=[r], names={"ANF": "Abercrombie & Fitch"}, search=search, **kw)
+    return {c.get("ticker"): c.get("ours") for c in r.get("companies") or []}
+assert _theme(ours_extra={"ANF"}).get("ANF") is True and not _theme().get("ANF"), (_theme(ours_extra={"ANF"}), _theme())
 print("  ✓ „Ant-founded Robbyant“ → Robbyant (част от Ant Group) веднъж; „US-based Virtus“ → Virtus (≠ VRTS); „Gemini 4“ — продукт; „Form 6-K“ — не е компания;"
       " с \"\" — както до 02.01")
 print("\nOK")

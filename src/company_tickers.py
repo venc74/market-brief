@@ -759,7 +759,7 @@ def memory_titles() -> list[str]:
 
 
 def annotate_brief(today: str, *, news=None, crypto=None, robotics=None, biotech=None, watch=None, themes=None, names=None, pool=None, search=None,
-                   budget_sec: float | None = None, field_news: str = "headline") -> dict:
+                   budget_sec: float | None = None, field_news: str = "headline", ours_extra=None) -> dict:
     """
     Сутрешният бриф: Значими новини, Топ теми / Още теми, Роботика (историите, списъкът, новите имена), Биотехнологии (събитията, новините — дейността Healthcare),
     Крипто, наблюдаваните (заглавията). Нашите имена — универсът и наблюдаваните (names), кошниците, големите фармацевти. Мутира редовете. → диагностиката.
@@ -776,4 +776,5 @@ def annotate_brief(today: str, *, news=None, crypto=None, robotics=None, biotech
               ("biotech", list(bio.get("events") or []) + list((bio.get("news") or {}).get("list") or []), "Healthcare", "headline"),
               ("crypto", (crypto or {}).get("items") or [], None, "headline"), ("watch", watch_items, None, "title")]
     ours_all = {t for r in news or [] if isinstance(r, dict) for t in r.get("ours") or []} | {w.get("ticker") for w in watch or [] if isinstance(w, dict) and w.get("ticker")}
+    ours_all |= set(ours_extra or ())                                                     # карето в 15:05 — „наш“ както сутринта (сутрешните новини и наблюдаваните)
     return annotate(groups, today, names=names, extra=extra, pool_titles=_pool_titles(pool) + memory_titles(), search=search, budget_sec=budget_sec, ours_all=ours_all)
