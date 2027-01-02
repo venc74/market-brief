@@ -85,19 +85,20 @@ def nums(title: str | None) -> set[str]:
     return out
 
 
-def merge_stories(rows: list[dict], name_of, company_of=None) -> list[dict]:
+def merge_stories(rows: list[dict], name_of, company_of=None, funding_of=None) -> list[dict]:
     """
     Една история — един ред: два реда с общо назовано дружество, общ вид събитие и (общо число, или ≥ 2 общи имена, или ≥ 2 общи думи извън имената, или движение
     на акцията и в двата) са една история (Slip Robotics „$60 Million“ ×2, Veraxa ×3, AbbVie – Raynovent ×4 — 18–22.12). Сравнява се ред с ред (не със сбора на групата —
     иначе групата расте по веригата); групата — по реда на първия; другите — в „+N издателя“. Чиста функция.
     company_of(заглавие) → множество от компании (тикър или името) — за правилото „две общи компании“ (т. 27а): „Agility Robotics (AGLT)“ е една компания, не две имена.
+    funding_of(заглавие) → (кой набира пари, рундът) — т. 28: същата компания + финансиране = една история, независимо от сумата („Robbyant $898M / $890M / $896M“, 30.12).
     """
     meta = []
     for r in rows:
         h = r.get("headline") or ""
         ns = set(name_of(h))
         meta.append((ns, cats(h), nums(h), words(h) - {x.lower() for x in ns} - _GENERIC, words(h), r.get("published"), money_nums(h),
-                     set(company_of(h)) if company_of else None))
+                     set(company_of(h)) if company_of else None, funding_of(h) if funding_of else None))
     parent = list(range(len(rows)))
 
     def root(k):
@@ -139,8 +140,10 @@ def _same(a, b) -> bool:
     02.01.2027 (т. 27а): и без общ вид — две общи отличителни имена или отличително име + обща сума („$1.3B“ = „$1.3 billion“), ако заглавията са до
     NEWS_MERGE_NAMES_DAYS дни едно от друго; съдебната история (т. 27в) — като решение на регулатор / изпитване: общо отличително име в двете.
     """
-    ns, c, nm, w, raw, pub, mon, co = (tuple(a) + (None,) * 4)[:8]
-    ons, oc, onm, ow, oraw, opub, omon, oco = (tuple(b) + (None,) * 4)[:8]
+    ns, c, nm, w, raw, pub, mon, co, fund = (tuple(a) + (None,) * 5)[:9]
+    ons, oc, onm, ow, oraw, opub, omon, oco, ofund = (tuple(b) + (None,) * 5)[:9]
+    if fund and ofund and same_funding(fund, ofund) and within_days(pub, opub, config.NEWS_STORY_SAME_CO_DAYS):   # т. 28 / 20: „Ant Group's robot-brain firm raises
+        return True                                                                     # 6 billion yuan“ и „Robbyant Raises $840M“ — една сделка (29.12)
     share_c = c & oc
     shared = (ns & ons) | (ns & {x.upper() for x in ow}) | (ons & {x.upper() for x in w})   # „Raynovent’s“ — име в едното, дума в другото („… with Raynovent, …“)
     if not shared:
@@ -157,6 +160,137 @@ def _same(a, b) -> bool:
         return False
     two = len(co & oco) >= 2 if co is not None and oco is not None else False           # две РАЗЛИЧНИ компании (общият модул), не две имена на една
     return not far and bool(two or (_key_names(shared) and (mon or set()) & (omon or set())))
+
+
+# 02.01.2027 (news-0201 т. 28 / 29 / 20): една история — по КОМПАНИЯТА, не по общите думи. Кой набира пари — компанията ПРЕД глагола на финансирането (инвеститорът —
+# „Nvidia invests in …“ — не); звено на майката („Ant Group's robot-brain firm“, „Ant Group-backed …“, „Ant Group Firm“) — „parent:<майката>“, не самата майка.
+_RAISE = re.compile(r"\b(?:raises?|raised|raising|secures?|secured|lands?|landed|closes?|closed|bags?|bagged|nets?|netted|completes?|completed|gets?|got|receives?|received)\b", re.I)
+_UNIT_AFTER = re.compile(r"^(?:['’]s)?(?:\s*\([^)]{1,12}\))?(?:\s+[\w’'-]+){0,3}?\s+(?:firm|unit|arm|startup|start-up|subsidiary|affiliate|spin-?off|division|venture|offshoot)\b"
+                         r"|^[- ](?:owned|founded|controlled)\b", re.I)
+_BACKED = re.compile(r"\b([A-Z][\w&’'.]*(?:\s+[A-Z][\w&’'.]*){0,2})-(?i:owned|founded|controlled)\b")      # „-backed / -linked“ — инвеститор, не майка
+_UNIT_NAME = re.compile(r"\s+(?:unit|arm|firm|startup|subsidiary|affiliate|division|venture)$", re.I)
+_UNIT_WORDS = {"firm", "unit", "arm", "startup", "subsidiary", "affiliate", "division", "venture", "owned", "founded"}
+_RAISE_WORDS = {"raises", "raised", "raise", "raising", "secures", "secured", "lands", "landed", "closes", "closed", "bags", "bagged", "nets", "netted", "completes", "completed"}
+_ROUND = re.compile(r"\b(series\s+[a-h]\d?|pre-?seed|seed|pre-?ipo|ipo|angel)\b", re.I)
+
+
+def _cos(title: str | None, matchers=None, lw=None, funding: bool = False) -> set[str]:
+    from src import company_tickers as ct
+    t = ct.norm_title(title)
+    cut = len(t) + 1
+    if funding:
+        m = _RAISE.search(t)
+        if not m or "funding" not in cats(t):
+            return set()
+        cut = m.start()
+    out = set()
+    try:
+        for c in ct.companies_of(t, known=matchers or [], lower_words=lw):
+            n = c.get("name") or ""
+            m = re.search(r"(?<![\w&-])" + re.escape(n), t, re.I) if n else None       # позицията в заглавието (companies_of не я връща)
+            key = " ".join(ct.tokens(n))
+            if not key or not m or m.start() >= cut:
+                continue
+            pos = m.start()
+            if c.get("parent"):
+                out.add("parent:" + " ".join(ct.tokens(c["parent"])))
+            u = _UNIT_NAME.search(n)
+            if u:                                                                       # „Alibaba-Backed Ant Unit“ (името по вид) — звено на Ant (Alibaba — инвеститор)
+                k2 = " ".join(ct.tokens(re.split(r"[- ](?:backed|linked|owned|founded|affiliated|controlled)\b", n[:u.start()], flags=re.I)[-1].strip(" -")))
+                if k2:
+                    out.add("parent:" + k2)
+            elif _UNIT_AFTER.search(t[pos + len(n):]):
+                out.add("parent:" + key)
+            else:
+                out.add(key)
+        for m in _BACKED.finditer(t):                                                  # „Ant Group-Founded AI Startup Raises …“ — companies_of не взима името пред тирето
+            k2 = " ".join(ct.tokens(m.group(1)))
+            if k2 and m.start() < cut and k2.lower() not in _GENERIC:
+                out.add("parent:" + k2)
+    except Exception as e:                                                             # провал → без компании (правилото за думите, както до 02.01)
+        print(f"[news_quality] компаниите в заглавието: {type(e).__name__}: {e}")
+        return set()
+    return out
+
+
+def story_cos(title: str | None, matchers=None, lw=None) -> set[str]:
+    """т. 29: компаниите в заглавието (общият модул company_tickers) — ключът е думите на името; дъщерно дружество — и „parent:<майката>“; майката като звено
+    („<майката>'s … firm“) — само „parent:<майката>“. Чиста функция."""
+    return _cos(title, matchers, lw)
+
+
+def funding_of(title: str | None, matchers=None, lw=None) -> tuple[set[str], str | None]:
+    """т. 28: (кой набира пари — компаниите пред глагола на финансирането, рундът „series a“ / „seed“ / „ipo“ или None). Без финансиране → (set(), None). Чиста функция."""
+    fs = _cos(title, matchers, lw, funding=True)
+    m = _ROUND.search(title or "") if fs else None
+    return fs, (re.sub(r"[\s-]+", " ", m.group(1).lower()) if m else None)
+
+
+def same_company(a: set, b: set) -> bool:
+    """Една компания: общо назовано дружество; две различни назовани — не (и две дъщерни на една майка); звено на майката ↔ дъщерно дружество на същата майка — да."""
+    da, db = {x for x in a or () if not x.startswith("parent:")}, {x for x in b or () if not x.startswith("parent:")}
+    if da & db:
+        return True
+    if da and db:
+        return False
+    return bool((set(a or ()) - da) & (set(b or ()) - db))
+
+
+def same_funding(f1, f2) -> bool:
+    """т. 28: същата компания набира пари и в двете, а рундът не е различен („Series A“ ≠ „Series B“ — нов рунд). Чиста функция."""
+    (a, ra), (b, rb) = f1, f2
+    return bool(a) and bool(b) and same_company(a, b) and not (ra and rb and ra != rb)
+
+
+def within_days(p1, p2, days) -> bool:
+    if not days:
+        return False
+    try:
+        d = abs((dt.datetime.fromisoformat(str(p1)[:16].replace("Z", "")) - dt.datetime.fromisoformat(str(p2)[:16].replace("Z", ""))).total_seconds())
+    except (TypeError, ValueError):
+        return False
+    return d <= days * 86400
+
+
+def _legacy_co(keys: set, w: set, unit_needed: bool = True) -> bool:
+    """Стар запис в паметта (само думите): всички думи на името на компания от новото заглавие — в думите на стария; майката като звено — и дума за звено."""
+    for k in keys:
+        if k.startswith("parent:"):
+            ws = words(k[7:])
+            if ws and ws <= w and (not unit_needed or w & _UNIT_WORDS):
+                return True
+        else:
+            ws = words(k)
+            if ws and ws <= w:
+                return True
+    return False
+
+
+def co_rel(cos: set | None, s: dict) -> bool | None:
+    """т. 29: компаниите на новото заглавие срещу запис от паметта → True (същата), False (различна — или компания само от едната страна), None (не се знае: без cos,
+    нито едната страна не назовава компания, или стар запис без думите на името). Чиста функция."""
+    if cos is None or not config.NEWS_STORY_SAME_CO_ONLY:
+        return None
+    if "co" in s:
+        sc = set(s["co"])
+        if not cos and not sc:
+            return None
+        return same_company(cos, sc) if cos and sc else False
+    if not cos:
+        return None
+    if not any(words(k[7:] if k.startswith("parent:") else k) for k in cos):
+        return None
+    return _legacy_co(cos, set(s.get("w") or []), unit_needed=False)
+
+
+def fund_rel(fund, s: dict) -> bool:
+    """т. 28 срещу запис от паметта: същата компания набира пари и в двата, рундът не е различен. Стар запис — по думите (глагол на финансирането + името)."""
+    if not fund or not fund[0]:
+        return False
+    if "co" in s:
+        return bool(s.get("fs")) and same_funding(fund, (set(s["fs"]), s.get("r")))
+    w = set(s.get("w") or [])
+    return bool(w & _RAISE_WORDS) and "funding" in cats(" ".join(sorted(w))) and _legacy_co(fund[0], w)
 
 
 def money_nums(title: str | None) -> set[str]:
@@ -453,10 +587,13 @@ def same_story(keys: set, w: set, c: set, entry: dict, lower: set | None = None)
     return bool(shared) and bool(set(c) & set(entry.get("c") or []) & _STORY_CATS)
 
 
-def repeat_of(title: str, shown: list[dict] | None, today: str, keys: set | None = None, key_types: set | None = None, lower: set | None = None) -> str | None:
+def repeat_of(title: str, shown: list[dict] | None, today: str, keys: set | None = None, key_types: set | None = None, lower: set | None = None,
+              cos: set | None = None, fund=None) -> str | None:
     """Стара история: ≥ ROBOTICS_LIST_SAME_STORY общи думи (от по-краткото заглавие) с ред, показан в брифа от предишен ден (до NEWS_QUALITY_REPEAT_DAYS) → датата.
     fixes-2812-v (т. 3): keys (story_keys на заглавието) — и една история по same_story, но само срещу записите от вида в key_types („ev“ — събитие, „news“ — новина;
-    старите записи без вид — новина). Чиста функция."""
+    старите записи без вид — новина). Чиста функция.
+    02.01.2027 (т. 29): cos — компаниите на заглавието: общите думи стигат само при същата компания (Physical Intelligence ≠ „Ant Group's robot-brain firm“ — 4 общи думи);
+    (т. 28) fund — funding_of(заглавие): същата компания набира пари до NEWS_STORY_SAME_CO_DAYS дни — стара история, независимо от сумата."""
     w = words(title)
     if not w:
         return None
@@ -467,9 +604,12 @@ def repeat_of(title: str, shown: list[dict] | None, today: str, keys: set | None
         if not d or d >= today or (d0 - dt.date.fromisoformat(d)).days > config.NEWS_QUALITY_REPEAT_DAYS:
             continue
         o = set(s.get("w") or [])
-        if o and len(w & o) / min(len(w), len(o)) >= config.ROBOTICS_LIST_SAME_STORY:
+        rel = co_rel(cos, s)                                                            # т. 29: False — различни компании, думите не стигат
+        if o and len(w & o) / min(len(w), len(o)) >= config.ROBOTICS_LIST_SAME_STORY and rel is not False:
             return d
-        if config.NEWS_QUALITY_STRICT and s.get("n") and (nums(title) & set(s["n"])) and ((w & o) - _GENERIC - _STORY_VERBS):   # fixes-2812-б: „Mujin Raises $168M …“
+        if config.NEWS_QUALITY_STRICT and s.get("n") and (nums(title) & set(s["n"])) and ((w & o) - _GENERIC - _STORY_VERBS) and rel is not False:   # fixes-2812-б: „Mujin Raises $168M …“
+            return d
+        if fund and (d0 - dt.date.fromisoformat(d)).days <= config.NEWS_STORY_SAME_CO_DAYS and fund_rel(fund, s):   # т. 28: Robbyant $840M (29.12) — $898M (30.12)
             return d
         if keys is not None and (s.get("t") or "news") in (key_types or set()) and "k" in s and same_story(keys, w, c, s, lower):
             return d
@@ -630,7 +770,8 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
         if opinion(h) or (extra_skip and re.search(extra_skip, h, re.I)):              # 02.01.2027 (т. 27г): „… after … ruling“ — факт
             out.append({**base, "why": "мнение или обща статия"})
             continue
-        rep = repeat_of(h, shown, today, keys=story_keys(h, lower, known, topic_rx), key_types={"ev"}, lower=lower)   # fixes-2812-v (т. 3): и събитие от предишен ден
+        rep = repeat_of(h, shown, today, keys=story_keys(h, lower, known, topic_rx), key_types={"ev"}, lower=lower,   # fixes-2812-v (т. 3): и събитие от предишен ден
+                        cos=story_cos(h, matchers, lw), fund=funding_of(h, matchers, lw) if config.NEWS_STORY_SAME_CO_DAYS else None)   # т. 29 / 28
         if rep:
             out.append({**base, "why": f"стара история — показана на {_dm(rep)}"})
             continue
@@ -643,7 +784,8 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
             continue
         survivors.append(r)
     co_of = lambda h: {c.get("ticker") or " ".join(ct.tokens(c.get("name"))) for c in ct.companies_of(h, known=matchers or [], lower_words=lw) if c.get("name")}
-    for r in merge_stories(survivors, lambda h: set(named(h, matchers, lower, known, topic_rx)) | lead_name(h, lower, topic_rx), co_of):   # 2. една история — един ред; 3. (а) / (б) / (в)
+    fund_of = (lambda h: funding_of(h, matchers, lw)) if config.NEWS_STORY_SAME_CO_DAYS else None   # т. 28: Robbyant ×3 на 30.12 — един ред
+    for r in merge_stories(survivors, lambda h: set(named(h, matchers, lower, known, topic_rx)) | lead_name(h, lower, topic_rx), co_of, fund_of):   # 2. една история — един ред; 3. (а) / (б) / (в)
         h = r.get("headline") or ""
         allh = [h] + [a.get("headline") or "" for a in r.get("also") or []]
         base = {k: r.get(k) for k in ("headline", "source", "published", "link")}
@@ -734,14 +876,30 @@ def pick_story(rows: list[dict], **kw) -> dict:
     return {"row": None, "why": "; ".join(uniq[:3]) or "няма заглавия", "old": None}
 
 
-def remember(shown: list | None, rows: list[dict], today: str, events: list[dict] | None = None, keys_fn=None) -> list[dict]:
+def remember(shown: list | None, rows: list[dict], today: str, events: list[dict] | None = None, keys_fn=None, co_fn=None) -> list[dict]:
     """Паметта за „стара история“: показаните днес редове + предишните до NEWS_QUALITY_REPEAT_DAYS дни (повторно пускане същия ден — заменя деня).
-    fixes-2812-v (т. 3): events — и заглавията на събитията (вид „ev“, до 10 на събитие); keys_fn(заглавие) → отличителните имена ("k") — с вида събитие ("c"). Чиста функция."""
+    fixes-2812-v (т. 3): events — и заглавията на събитията (вид „ev“, до 10 на събитие); keys_fn(заглавие) → отличителните имена ("k") — с вида събитие ("c"). Чиста функция.
+    02.01.2027 (т. 28 / 29): co_fn(заглавие) → (компаниите, (кой набира пари, рундът)) — "co", "fs", "r"."""
     d0 = dt.date.fromisoformat(today)
     old = [s for s in shown or [] if s.get("date") and s["date"] < today and (d0 - dt.date.fromisoformat(s["date"])).days <= config.NEWS_QUALITY_REPEAT_DAYS]
-    ent = lambda h, t=None: ({"date": today, "w": sorted(words(h)), "n": sorted(nums(h))} | ({"k": sorted(keys_fn(h)), "c": sorted(cats(h))} if keys_fn else {})
-                             | ({"t": t} if t else {}))
-    return old + [ent(r.get("headline")) for r in rows] + [ent(h, "ev") for e in events or [] for h in (e.get("all") or [e.get("headline")])[:10] if h]
+
+    def ent(h, t=None, e=None):
+        x = {"date": today, "w": sorted(words(h)), "n": sorted(nums(h))} | ({"k": sorted(keys_fn(h)), "c": sorted(cats(h))} if keys_fn else {}) | ({"t": t} if t else {})
+        if co_fn:
+            co, fund = co_fn(h)
+            x |= {"co": sorted(co)} | ({"fs": sorted(fund[0])} if fund and fund[0] else {}) | ({"r": fund[1]} if fund and fund[1] else {})
+        return x
+    return old + [ent(r.get("headline")) for r in rows] + [ent(h, "ev", e) for e in events or [] for h in (e.get("all") or [e.get("headline")])[:10] if h]
+
+
+def ct_lower(titles: list) -> set:
+    from src import company_tickers as ct
+    return ct.lower_words([t or "" for t in titles])
+
+
+def co_pair(matchers=None, lw=None):
+    """co_fn за remember: (компаниите, (кой набира пари, рундът))."""
+    return lambda h: (story_cos(h, matchers, lw), funding_of(h, matchers, lw))
 
 
 def seed_from_briefs(kind: str, today: str, data_dir=None) -> list[dict]:

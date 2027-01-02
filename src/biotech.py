@@ -1107,6 +1107,11 @@ def main_candidates(evs: list[dict]) -> list[dict]:
     return [e for e in evs or [] if not e.get("repeat") and not e.get("small")]
 
 
+def ct_lw(titles: list) -> set:
+    from src import company_tickers as ct
+    return ct.lower_words([t or "" for t in titles])
+
+
 def main_order(evs: list[dict], news: list[dict], cap: int | None = None, max_offerings: int | None = None) -> list[dict]:
     """Главната: до cap реда от събитията и новините заедно, по main_rank (равните — в досегашния ред: събитията, после новините); емисиите — най-много max_offerings.
     → [{"type": "event" | "news", "row": ...}]. Чиста функция."""
@@ -1406,7 +1411,8 @@ def build(today: str, since: dt.datetime, names: dict | None = None, *, now: dt.
         # не прави историята стара (Hansa — „Imlifidase’s FDA approval is on hold“ беше 9-а в одита на 21.12, не на главната)
         m_rows = main_order(main_candidates(ev["rows"][:config.BIOTECH_EVENTS_MAX]), vis)
         saved["list_shown"] = nq.remember(list_shown, [x["row"] for x in m_rows if x["type"] == "news"], today,
-                                          events=[x["row"] for x in m_rows if x["type"] == "event"], keys_fn=keys_of)
+                                          events=[x["row"] for x in m_rows if x["type"] == "event"], keys_fn=keys_of,
+                                          co_fn=nq.co_pair(matchers, ct_lw([r.get("title") for r in items])) if config.NEWS_STORY_SAME_CO_DAYS or config.NEWS_STORY_SAME_CO_ONLY else None)
         _save(NEWS_NAME, {"days": state, **({"crl_seen": saved["crl_seen"]} if "crl_seen" in saved else {}), "list_shown": saved["list_shown"]})
     keep, cut = members(basket, names)
     ok = bool(ok_days) or any(f not in errs for f in config.BIOTECH_FEEDS)

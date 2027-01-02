@@ -805,6 +805,20 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
         if fresh_st:
             drop_k = {re.sub(r"\W+", "", (o.get("title") or "").lower())[:90] for st in kept_st + old_st for o in st.get("rows") or []}   # една история — един ред; старата — цялата
             pool_list = [r for r in pool_list if re.sub(r"\W+", "", (r.get("title") or "").lower())[:90] not in drop_k]
+            if config.NEWS_STORY_SAME_CO_DAYS:                                          # 02.01.2027 (т. 20 / 28): „Ant Group's robot-brain firm raises 6 billion yuan“ — същата
+                st_f = [(st, f) for st in kept_st + old_st for o in (st.get("rows") or [])[:10]   # сделка като историята „Robbyant Raises $840 Million“ (29.12)
+                        for f in [nq.funding_of(o.get("title"), b_match)] if f[0]]
+                if st_f:
+                    keep_p = []
+                    for r in pool_list:
+                        f = nq.funding_of(r.get("title"), b_match)
+                        host = next((st for st, g in st_f if nq.same_funding(f, g)), None) if f[0] else None
+                        if host:
+                            st_rej.append({"headline": r.get("title"), "source": r.get("source"), "published": r.get("published"), "link": r.get("link"),
+                                           "why": f"същата история като „{host.get('headline')}“ — същата компания набира пари"})
+                        else:
+                            keep_p.append(r)
+                    pool_list = keep_p
             first_h = [s["headline"] for s in st_rej + repeat_st]
             allrows = news_list(pool_list, first_h, b_match, max_n=10 ** 6)
             fresh_st = kept_st
@@ -820,7 +834,8 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
         # 24.12.2026 (след fixes-2812-v, т. 1): „вече показано“ — само редовете, стигнали до главната (като render.robotics_ctx: историите първи, после списъкът,
         # общо до ROBOTICS_MAIN_ROWS); заглавието на историята — „стара история“ после (fixes-2812-v, т. 2)
         m_st, m_list = main_split([st for st in fresh_st if st.get("why_in")], vis)
-        list_shown = nq.remember(list_shown, m_list + m_st, today)
+        list_shown = nq.remember(list_shown, m_list + m_st, today,                      # 02.01.2027 (т. 28 / 29): и компаниите / кой набира пари
+                                 co_fn=nq.co_pair(b_match, nq.ct_lower([r.get("title") for r in pool_list])) if config.NEWS_STORY_SAME_CO_DAYS or config.NEWS_STORY_SAME_CO_ONLY else None)
     else:
         vis = news_list(pool_list, first_h, b_match)
     _save(NEWS_NAME, {"days": state, "shown": shown, **({"list_shown": list_shown} if list_shown is not None else {})})
