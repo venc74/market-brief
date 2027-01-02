@@ -119,6 +119,15 @@ one("Tiger Robot raises $150M to scale humanoid joint-module output", "robotics"
 assert asked == ["Tiger Robot"], asked                                              # второто — от кеша
 print("  ✓ таймаут → без тикър, „непроверено“ в диагностиката; таван 0 → същото; повторно име — от кеша, без заявка")
 
+print("── 7. т. 36: биотехът — частичното име „Prestige“ не е PBH ──")
+ents = biotech.sec_biotech(SEC)
+m = na.priority_matchers(ents)
+biotech._LISTED.clear(); biotech._LISTED.update({e["ticker"]: e["name"] for e in ents})
+assert biotech.mentions("Korean biotech Prestige Biopharma seeks FDA approval for Avastin biosimilar", m) == []
+assert [x[1] for x in biotech.mentions("Arrowhead Pharma's plozasiran wins FDA approval", m)] == ["ARWR"]
+assert [x[1] for x in biotech.mentions("Xenon Pharma: X-TOLE2 data", m)] == ["XENE"]
+print("  ✓ „Prestige Biopharma“ ≠ Prestige Consumer Healthcare (PBH); „Arrowhead Pharma“ = ARWR, „Xenon Pharma“ = XENE")
+
 print("── 9. страницата и имейлът: „наши тикъри: няма“ отпада; старият бриф — както до 02.01 ──")
 old = {"headline": "X", "source": "Reuters", "published": "2026-12-31T06:00Z", "ours": []}
 new = {**old, "companies": []}

@@ -610,12 +610,28 @@ def _foreign(title: str, a: int, b: int) -> bool:
     return own(before) or own(after)
 
 
+# 02.01.2027 (news-0201, т. 36): след частичното име — дума, която прави името на ДРУГА компания („Prestige Biopharma“ ≠ Prestige Consumer Healthcare, PBH)
+_CORP_NEXT = re.compile(r"(?:\s+(?:Bio(?:pharma|Pharma|tech|sciences|logics|therapeutics)?|Pharma(?:ceuticals?)?|Therapeutics|Medical|MedTech|Health(?:care)?|Oncology|Genetics|Genomics|"
+                        r"Sciences|Labs?|Vaccines|Diagnostics|Medicines|Biologics|Life\s+Sciences))+\b")
+_LISTED: dict = {}      # {тикър: името на записа} — от build (кошницата, универсът, SEC); сверката на цялото име (т. 36)
+
+
+def _other_company(title: str, m, t: str) -> bool:
+    """т. 36: частичното име с корпоративна дума след него е друго дружество, ако цялото име не съвпада с името на записа (company_tickers.name_match). Без името — не се знае."""
+    nm = _LISTED.get(t)
+    nx = _CORP_NEXT.match(title, m.end("part"))
+    if not nm or not nx:
+        return False
+    from src import company_tickers as ct
+    return not ct.name_match(m.group("part") + nx.group(0), nm, industry="Healthcare")
+
+
 def _hits(title: str, matchers: list) -> list[tuple[int, str, str]]:
     """Като news_aggregator.priority_hits, но с _foreign (главните букви в заглавията) и с мястото и думата на попадението → [(позиция, тикър, текст)]."""
     out = []
     for t, rx in matchers or []:
         for m in rx.finditer(title or ""):
-            if m.groupdict().get("part") and _foreign(title, m.start("part"), m.end("part")):
+            if m.groupdict().get("part") and (_foreign(title, m.start("part"), m.end("part")) or _other_company(title, m, t)):
                 continue
             if m.start() and title[m.start() - 1] in "-‐–/":                               # „Launch-Ready“ ≠ Ready Capital (23.12)
                 continue
@@ -1188,6 +1204,7 @@ def build(today: str, since: dt.datetime, names: dict | None = None, *, now: dt.
             seen_t.add(e["ticker"])
             uniq_e.append(e)
     matchers = na.priority_matchers(uniq_e)
+    _LISTED.clear(); _LISTED.update({e["ticker"]: e["name"] for e in uniq_e if e.get("name")})     # 02.01.2027 (т. 36): сверката на цялото име
     # профилите на тикърите от събитията извън кошницата (индустрия, размер) — преди решението
     big = big_matchers()
     subj = {r.get("title"): event_of(r.get("title") or "", matchers, big, basket_t)[1] for r in items}
