@@ -98,4 +98,12 @@ assert why[real("Modified Dutch Auction Tender Offer")].startswith("обратн
 assert why[real("Savara Provides U.K. Regulatory Update")].startswith("актуализация")
 print("  ✓ UBS (3 издателя) — вън; Seer — изкупуване; Savara — актуализация")
 
+print("── 6. т. 1: решаващо изпитване без номер на фаза → като фаза 3, „Решаващо изпитване“ (РЕАЛНО заглавие, Moderna 24.12) ──")
+h = real("Pivotal Study of mRNA-3927")
+assert OLD.get(h) == "Изпитване"
+c = biotech.classify(h)
+assert c["kind"] == "phase3" and c["label"] == "Решаващо изпитване" and c["text"] == "Решаващо изпитване — успех", c
+assert biotech.result_text("phase3", None, pivotal=True) == "резултат от решаващо изпитване"
+print("  ✓ Moderna mRNA-3927 — „Решаващо изпитване — успех“ (беше „Изпитване“)")
+
 print("\nOK")

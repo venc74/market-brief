@@ -507,10 +507,13 @@ def _dir(rx) -> str | None:
     return "провал" if fail and not ok else "успех" if ok and not fail else None
 
 
-def result_text(kind: str, d: str | None) -> str:
+def result_text(kind: str, d: str | None, pivotal: bool = False) -> str:
     """„Фаза 3 — успех“, „Фаза 3 — смесен резултат“, „резултат от фаза 3“; изпитване без номер — винаги „резултат от изпитване“ (т. 2). Чиста функция."""
     if kind == "trial":
         return "резултат от изпитване"
+    if pivotal:                                                                      # 02.01.2027 (т. 1): „Решаващо изпитване — успех“ (Moderna mRNA-3927, 24.12)
+        lab = config.BIOTECH_PIVOTAL_LABEL
+        return f"{lab} — {'смесен резултат' if d == 'смесен' else d}" if d else "резултат от решаващо изпитване"
     n = {"phase3": "фаза 3", "phase2": "фаза 2", "early": "ранна фаза"}[kind]
     return f"{LABELS[kind]} — {'смесен резултат' if d == 'смесен' else d}" if d else f"резултат от {n}"
 
@@ -571,6 +574,9 @@ def _classify(t: str) -> dict | None:
         r = phase("phase3", 3)
         if r:
             return r
+    if rx(config.BIOTECH_PIVOTAL_RE) and not rx(_PH2) and not rx(_PH1) and rx(_RESULT) and not rx(_NOT_RESULT):   # т. 1: решаващо изпитване без номер
+        d = _dir(rx)
+        return {"kind": "phase3", "label": config.BIOTECH_PIVOTAL_LABEL, "dir": d, "text": result_text("phase3", d, pivotal=True), "pivotal": True}
     if config.BIOTECH_ACCEPT_KIND and rx(_ACCEPT) and not rx(r"\bresubmi\w+|\bsubmit(?:s|ted)?\b|\bfil(?:es|ed|ing)\b|\bplans?\b"):
         return {"kind": "accepted", "label": LABELS["accepted"], "dir": None, "text": LABELS["accepted"]}
     if rx(_FILING) and not rx(config.BIOTECH_INTENT_RE):                             # т. 30: „Eyes … BLA“ — намерение, не заявление
@@ -1023,7 +1029,7 @@ def events(items: list[dict], matchers: list, profiles: dict | None, moves: dict
             continue
         clear = g["dirs"] - {None}
         d = "смесен" if "смесен" in clear else next(iter(clear)) if len(clear) == 1 else None      # т. 1; противоречиви заглавия → неясно
-        text = result_text(kind, d) if kind in RESULT_KINDS else (g["text"] if d == g["dir"] else g["label"])
+        text = result_text(kind, d, pivotal=g["label"] == config.BIOTECH_PIVOTAL_LABEL) if kind in RESULT_KINDS else (g["text"] if d == g["dir"] else g["label"])
         rep = its[0]
         ai = bool(_AI.search(" ".join(r.get("title") or "" for r in its))) or bool((prof.get(tk) or {}).get("ai"))
         rows.append({"kind": kind, "label": g["label"], "dir": d, "text": text, "ticker": tk, "name": g.get("name") or (prof.get(tk) or {}).get("name"), "partners": g["partners"],

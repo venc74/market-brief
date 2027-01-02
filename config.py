@@ -1168,6 +1168,9 @@ BIOTECH_INTENT_RE = os.getenv("BIOTECH_INTENT_RE", r"\b(?:eyes|eyeing|plans?|pla
                               r"\b(?:BLA|NDA|MAA|sNDA|sBLA|filing|submission|application|approval)\b")
 # т. 2: „wins priority review for full approval“ — преглед, не одобрение (Vera, 24.12); „withdraws from … pact“ — сделката пада (Ionis, 24.12); „Takeover Talk“ — слух (Viking, 24.12)
 BIOTECH_REVIEW_NOT_APPROVAL_RE = os.getenv("BIOTECH_REVIEW_NOT_APPROVAL_RE", r"\b(?:priority|speedy|expedited|accelerated|standard|FDA) review\b.{0,30}\bapproval\b")
+# т. 1: решаващо изпитване без номер на фаза („Pivotal Study of mRNA-3927“, Moderna 24.12) — като фаза 3, с етикета „Решаващо изпитване“
+BIOTECH_PIVOTAL_RE = os.getenv("BIOTECH_PIVOTAL_RE", r"\b(?:pivotal|registrational|registration-enabling)\b")
+BIOTECH_PIVOTAL_LABEL = "Решаващо изпитване"
 BIOTECH_DEAL_OFF_LABEL = "Прекратена сделка / партньорство"     # т. 2: „Ionis withdraws from Wainua pact“ — не е придобиване
 # т. 37: одобрение от борса (листване, премахнато предупреждение) — не е решение за лекарство („China's ST Nuotai Wins Shanghai Stock Exchange Approval to Remove Risk Warning“, 29.12)
 BIOTECH_NOT_DRUG_APPROVAL_RE = os.getenv("BIOTECH_NOT_DRUG_APPROVAL_RE", r"\b(?:stock exchange|exchange|listing|Nasdaq|NYSE|shareholders?|stockholders?|board)\b.{0,30}\bapproval\b|\bapproval\b.{0,20}\bto (?:list|remove)\b")
