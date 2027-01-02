@@ -740,7 +740,12 @@ def _robotics_email(brief: dict) -> str:
     top = str(((brief.get("robotics") or {}).get("move") or {}).get("text") or "").replace("Движение на предишната сесия: ", "")   # 22.12.2026 (Б3): вече е най-горе
     body = "".join(ln(_e(m)) for m in c["moves"] if m != top)
     body += "".join(ln(f'„{_e(s["headline"])}“ <span style="color:#6b7280">({_e(s.get("source") or "")} · {s["n_publishers"]} издателя'
-                       + (f' · {_e(companies_text(s))}' if companies_text(s) else "") + ')</span>') for s in c["main_stories"])   # fixes-2812-б: като главната; т. 35 — тикърите
+                       + (f' · {_e(companies_text(s))}' if companies_text(s) else "") + ')</span>') for s in c["main_stories"] if "also" not in s)   # fixes-2812-б: като главната; т. 35 — тикърите
+    for s in [s for s in c["main_stories"] if "also" in s]:                        # 02.01.2027 (news-0201 т. 6): историята — като новините по-долу, с превода и „+N издателя“
+        lk = s.get("link") or ""
+        head = f'<a href="{_e(lk)}" style="color:#111827">{_e(s["headline"])}</a>' if lk.startswith("https://") else _e(s["headline"])
+        plus = f' <span style="color:#6b7280;font-size:12px">· +{len(s["also"])} {"издател" if len(s["also"]) == 1 else "издателя"}</span>' if s["also"] else ""
+        body += f'<div style="margin:6px 0 2px">{head}{plus}</div>' + news_meta_email(s)
     if c["new"]:
         body += ln("Ново име в темата: " + "; ".join(_e(f"{x['name']} ({x['tick_txt']})") for x in c["new"]))
     if c["hits"]:

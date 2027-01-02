@@ -459,6 +459,22 @@ def stories(items: list[dict], min_publishers: int | None = None, max_n: int | N
     return out
 
 
+def story_also(st: dict) -> list[dict]:
+    """
+    02.01.2027 (news-0201 т. 6): другите издатели на историята — по едно заглавие от издател (най-ранното), без издателя на представителното заглавие; броят = n_publishers − 1
+    (издателят — top_themes.publisher, както при n_publishers). → [{source, headline, published}] — полето „also“, както на редовете от списъка. Чиста функция.
+    """
+    from src import top_themes as tt
+    pk = lambda s: tt.publisher(s).lower()
+    seen, out = {pk(st.get("source"))}, []
+    for r in sorted(st.get("rows") or st.get("items") or [], key=lambda r: (r.get("published") or "", r.get("title") or "")):
+        k = pk(r.get("source"))
+        if r.get("source") and k not in seen:
+            seen.add(k)
+            out.append({"source": r["source"], "headline": r.get("title"), "published": r.get("published")})
+    return out
+
+
 def main_split(stories: list[dict] | None, vis: list[dict] | None, n: int | None = None) -> tuple[list[dict], list[dict]]:
     """Главната (fixes-2812-б): до n (ROBOTICS_MAIN_ROWS) реда — историите първи, после списъкът. Едно място за render.robotics_ctx и паметта в build
     (24.12, „вече показано“ — само редовете от главната). → (историите, новините). Чиста функция."""
@@ -839,6 +855,9 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
     else:
         vis = news_list(pool_list, first_h, b_match)
     _save(NEWS_NAME, {"days": state, "shown": shown, **({"list_shown": list_shown} if list_shown is not None else {})})
+    if config.ROBOTICS_STORY_AS_NEWS:                                              # 02.01.2027 (news-0201 т. 6): историята — във вида на другите новини („+N издателя (…)“)
+        for st in fresh_st:
+            st["also"] = story_also(st)
     slim = lambda L: [{k: v for k, v in s.items() if k not in ("names", "words", "rows")} for s in L]
     mem = members(basket, names)
     win = [f"Google News {d:%d.%m}" for d in window]

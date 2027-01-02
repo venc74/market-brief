@@ -1283,8 +1283,9 @@ def run(recompute: dict | None = None) -> dict:
     def _robotics():
         from src import robotics
         out = robotics.build(today, news_since, _display_names(), list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT), move_fn=_day_moves)
-        out["news"]["translation"] = robotics.finish_list((out.get("news") or {}).get("list") or [],              # 22.12.2026 (В1): видимият списък — с превод
-                                                          news_aggregator.priority_matchers(news_priority))
+        rn = out.get("news") or {}                                                # 02.01.2027 (news-0201 т. 6): и историите — с превода, като другите новини
+        out["news"]["translation"] = robotics.finish_list(list(rn.get("list") or []) + (list(rn.get("stories") or []) if config.ROBOTICS_STORY_AS_NEWS else []),
+                                                          news_aggregator.priority_matchers(news_priority))           # 22.12.2026 (В1): видимият списък — с превод
         return out
     robotics_out = steps.step("robotics", _robotics, fallback=None, enabled=bool(config.ENABLE_ROBOTICS), label="Темата „Роботика“",
                               consequence="кошницата, новините и белегът „Роботика“ липсват днес")

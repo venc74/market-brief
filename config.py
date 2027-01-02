@@ -1374,6 +1374,9 @@ COMPANY_FACTS = {
     "Lilly": {"ticker": "LLY", "src": "Eli Lilly and Company"},
 }
 ROBOTICS_MAIN_ROWS = int(os.getenv("ROBOTICS_MAIN_ROWS", 5))              # fixes-2812-б (т. 1): на главната — до 5 реда (историите в новините първи); останалото — в одита
+# 02.01.2027 (news-0201 т. 6): историите в роботиката (robotics.stories — 28.12: BYD / Horizon, 13 изд.; Agility, 9 изд.) — във вида на другите новини: точка, заглавие,
+# превод, „издател · +N издателя (…)“, час; най-отгоре, в общия таван ROBOTICS_MAIN_ROWS. 0 — сбитият ред „„заглавие“ (издател, час · N издателя, M заглавия)“, без превод, както до 02.01
+ROBOTICS_STORY_AS_NEWS = int(os.getenv("ROBOTICS_STORY_AS_NEWS", 1))
 # думите за темата „Биотехнологии“ (заглавие без тях и без име от кошницата / събитие — не е по темата)
 BIOTECH_WORDS = ["biotech", "biopharma", "pharma", "pharmaceutical", "drug", "drugmaker", "medicine", "therapy", "therapies", "therapeutic", "therapeutics", "treatment",
                  "FDA", "EMA", "CHMP", "trial", "phase", "clinical", "gene", "genetic", "cell therapy", "CAR-T", "antibody", "antibodies", "vaccine", "oncology", "cancer",
