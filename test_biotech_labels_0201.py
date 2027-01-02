@@ -106,4 +106,14 @@ assert c["kind"] == "phase3" and c["label"] == "Решаващо изпитва�
 assert biotech.result_text("phase3", None, pivotal=True) == "резултат от решаващо изпитване"
 print("  ✓ Moderna mRNA-3927 — „Решаващо изпитване — успех“ (беше „Изпитване“)")
 
+print("── 7. т. 23: одобрение извън FDA — държавата в етикета; решенията извън САЩ / ЕС / Япония — по-ниско на главната (РЕАЛНИ заглавия) ──")
+assert OLD.get(real("Incyte (INCY) Secures Japan Approval")) == "Одобрение" and lab("Incyte (INCY) Secures Japan Approval") == "Одобрение (Япония)"
+assert lab("Dong-A ST wins approval") == "Одобрение (Корея)" and lab("Wins Saudi Approval for Anthrax") == "Одобрение (Саудитска Арабия)"
+assert lab("FDA approves Viatris") == "Одобрение"                                     # FDA — без държава
+ev_jp = {"kind": "approval", "headline": real("Incyte (INCY) Secures Japan Approval"), "ticker": "INCY", "publishers": ["Investing.com"]}
+nw_il = {"headline": real("Alpha Tau Receives Marketing Approval"), "big": "решение на регулатор", "n_pub": 1, "us": True}
+nw_sa = {"headline": real("Juventas CAR T-Cell Leukemia Therapy Garners Approval in Saudi Arabia"), "big": "решение на регулатор", "n_pub": 1, "us": False}
+assert biotech.main_rank(ev_jp, True) < biotech.main_rank(nw_il, False) and biotech.main_rank(ev_jp, True) < biotech.main_rank(nw_sa, False)
+print("  ✓ Incyte → „Одобрение (Япония)“, Dong-A → (Корея), Saudi → (Саудитска Арабия); Incyte — над Alpha Tau (Израел) и Juventas (Саудитска Арабия)")
+
 print("\nOK")

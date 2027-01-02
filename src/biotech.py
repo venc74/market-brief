@@ -518,6 +518,14 @@ def result_text(kind: str, d: str | None, pivotal: bool = False) -> str:
     return f"{LABELS[kind]} — {'смесен резултат' if d == 'смесен' else d}" if d else f"резултат от {n}"
 
 
+def region(title: str | None) -> str | None:
+    """т. 23: регулаторът / държавата в заглавието без FDA → „Япония“, „ЕС“, …; FDA или нищо → None. Чиста функция."""
+    t = title or ""
+    if re.search(r"\bFDA\b|\bU\.?S\.? approval\b", t):
+        return None
+    return next((lab for rx, lab in config.BIOTECH_REGIONS if re.search(rx, t)), None)
+
+
 def not_event(title: str | None) -> str | None:
     """т. 37 / 3: обратно изкупуване / „актуализация“ без решение / действие на анализатор без събитие след него — не е новина за темата → причината или None
     (новините в биотеха и роботиката). Чиста функция."""
@@ -556,6 +564,7 @@ def classify(title: str | None) -> dict | None:
 def _classify(t: str) -> dict | None:
     """classify без проверките на т. 37 (оценка / колонка / изкупуване / актуализация) — редът на събитията. t — нормализираното заглавие. Чиста функция."""
     rx = lambda p: re.search(p, t, re.I)
+    reg = region(t)
 
     def phase(kind, n):
         if not rx(_RESULT) or rx(_NOT_RESULT):
@@ -565,7 +574,8 @@ def _classify(t: str) -> dict | None:
     if rx(_CRL):
         return {"kind": "crl", "label": LABELS["crl"], "dir": "провал", "text": LABELS["crl"]}
     if rx(_APPROVE) and not rx(_NOT_APPROVE) and not rx(config.BIOTECH_REVIEW_NOT_APPROVAL_RE) and not rx(config.BIOTECH_NOT_DRUG_APPROVAL_RE):
-        return {"kind": "approval", "label": LABELS["approval"], "dir": "успех", "text": LABELS["approval"]}
+        lab = LABELS["approval"] + (f" ({reg})" if reg else "")                          # т. 23: „Одобрение (Япония)“
+        return {"kind": "approval", "label": lab, "dir": "успех", "text": lab, **({"region": reg} if reg else {})}
     if rx(_HOLD) and not rx(_NOT_HOLD):
         return {"kind": "hold", "label": LABELS["hold"], "dir": "провал", "text": LABELS["hold"]}
     if rx(_STOP) and not rx(_NOT_STOP):
@@ -580,7 +590,9 @@ def _classify(t: str) -> dict | None:
     if config.BIOTECH_ACCEPT_KIND and rx(_ACCEPT) and not rx(r"\bresubmi\w+|\bsubmit(?:s|ted)?\b|\bfil(?:es|ed|ing)\b|\bplans?\b"):
         return {"kind": "accepted", "label": LABELS["accepted"], "dir": None, "text": LABELS["accepted"]}
     if rx(_FILING) and not rx(config.BIOTECH_INTENT_RE):                             # т. 30: „Eyes … BLA“ — намерение, не заявление
-        return {"kind": "filing", "label": LABELS["filing"], "dir": None, "text": LABELS["filing"]}
+        fr = reg if reg and not rx(r"\bFDA\b|\b(?:NDA|BLA|sNDA|sBLA)\b") else None          # т. 23: „MAA“ в Обединеното кралство ≠ FDA (Savara)
+        lab = f"Заявление ({fr})" if fr else LABELS["filing"]
+        return {"kind": "filing", "label": lab, "dir": None, "text": lab, **({"region": fr} if fr else {})}
     if rx(_PH2):
         r = phase("phase2", 2)
         if r:
@@ -1065,7 +1077,8 @@ def main_rank(x: dict, event: bool) -> tuple:
     новина без голямо събитие), после издателите и ходът. x — събитие (biotech.events) или ред от новините (news_quality.judge, с "us"). Чиста функция.
     """
     h = x.get("headline") or ""
-    fda = bool(re.search(r"\bFDA\b", h)) or not _NON_US_REG.search(h)
+    reg = region(h)                                                                  # т. 23: решенията в САЩ / ЕС / Япония — по-горе от другите (Израел, Саудитска Арабия, Корея …)
+    fda = bool(re.search(r"\bFDA\b", h)) or (reg is None and not _NON_US_REG.search(h)) or reg in config.BIOTECH_MAIN_REGIONS
     if event:
         pubs, k = len(x.get("publishers") or []) or 1, x.get("kind")
         kind = 0 if k in ("approval", "crl") and fda else 1 if k == "phase3" else 2 if k == "deal" else 4 if k == "offering" else 3

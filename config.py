@@ -1171,6 +1171,14 @@ BIOTECH_REVIEW_NOT_APPROVAL_RE = os.getenv("BIOTECH_REVIEW_NOT_APPROVAL_RE", r"\
 # т. 1: решаващо изпитване без номер на фаза („Pivotal Study of mRNA-3927“, Moderna 24.12) — като фаза 3, с етикета „Решаващо изпитване“
 BIOTECH_PIVOTAL_RE = os.getenv("BIOTECH_PIVOTAL_RE", r"\b(?:pivotal|registrational|registration-enabling)\b")
 BIOTECH_PIVOTAL_LABEL = "Решаващо изпитване"
+# т. 23: одобрение / заявление извън FDA — държавата в етикета („Одобрение (Япония)“ — Incyte, 29.12); извън САЩ / ЕС / Япония — по-ниско в подредбата на главната
+BIOTECH_REGIONS = [
+    (r"\b(?:EC|European Commission|EMA|CHMP|EU|European)\b", "ЕС"), (r"\b(?:Japan(?:ese)?|PMDA|MHLW)\b", "Япония"), (r"\b(?:UK|U\.K\.|MHRA|Britain|British)\b", "Обединеното кралство"),
+    (r"\b(?:China|Chinese|NMPA)\b", "Китай"), (r"\b(?:Korea|Korean|MFDS)\b", "Корея"), (r"\b(?:Saudi(?: Arabia)?|SFDA)\b", "Саудитска Арабия"), (r"\b(?:Israel|Israeli)\b", "Израел"),
+    (r"\b(?:Canada|Canadian|Health Canada)\b", "Канада"), (r"\b(?:Australia|Australian|TGA)\b", "Австралия"), (r"\b(?:India|Indian|CDSCO)\b", "Индия"), (r"\b(?:Cuba|Cuban|Cecmed)\b", "Куба"),
+    (r"\b(?:Brazil|Brazilian|ANVISA)\b", "Бразилия"), (r"\b(?:Taiwan|Taiwanese|TFDA)\b", "Тайван"), (r"\b(?:Swiss|Switzerland|Swissmedic)\b", "Швейцария"),
+]
+BIOTECH_MAIN_REGIONS = ("ЕС", "Япония")       # решенията извън САЩ / ЕС / Япония — по-ниско в подредбата (main_rank)
 BIOTECH_DEAL_OFF_LABEL = "Прекратена сделка / партньорство"     # т. 2: „Ionis withdraws from Wainua pact“ — не е придобиване
 # т. 37: одобрение от борса (листване, премахнато предупреждение) — не е решение за лекарство („China's ST Nuotai Wins Shanghai Stock Exchange Approval to Remove Risk Warning“, 29.12)
 BIOTECH_NOT_DRUG_APPROVAL_RE = os.getenv("BIOTECH_NOT_DRUG_APPROVAL_RE", r"\b(?:stock exchange|exchange|listing|Nasdaq|NYSE|shareholders?|stockholders?|board)\b.{0,30}\bapproval\b|\bapproval\b.{0,20}\bto (?:list|remove)\b")
