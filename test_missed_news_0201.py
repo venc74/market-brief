@@ -79,4 +79,43 @@ q0 = nq.judge(rows, today="2026-12-30", on_topic=lambda h: True, matchers=m, mov
 config.NEWS_MERGE_NAMES_DAYS, config.NEWS_QUALITY_SAME_DAY_MOVE = old
 assert not any("в деня на новината" in w for x in q0["list"] for w in x.get("why_in") or [])
 print("  ✓ Motley Fool + Crypto Briefing (4 мин. разлика) — една история; 5 дни разлика — не; с 0 — не, и без хода в деня на новината")
+print("── 5. т. 38: сутрешната дупка на 31.12 — от карето в 15:05 на 30.12, без дубликати, преди темите (РЕАЛНИ: пулът на брифа и снимката на карето) ──")
+import datetime as dt
+from src import news_aggregator as na2, render, top_themes as tt
+D31 = FX["2026-12-31"]
+since, now = dt.datetime.fromisoformat(D31["since"]), dt.datetime.fromisoformat(D31["generated_utc"])
+assert D31["reach"]["Reuters Business"]["oldest"] == "2026-12-30T12:00Z"                      # фийдът стига до 12:00 при начало 06:30
+mk = lambda: ([{"source": x[0], "published": x[1], "title": x[2], "summary": ""} for x in D31["morning_pool"] if x[0] not in config.NEWS_FRONT_FEEDS],
+              [{"source": x[0], "published": x[1], "title": x[2], "summary": ""} for x in D31["morning_pool"] if x[0] in config.NEWS_FRONT_FEEDS])
+pre = pathlib.Path(_tmp.name) / "preopen"
+pre.mkdir(exist_ok=True)
+(pre / "2026-12-30.json").write_text(json.dumps(D31["box_2026-12-30"], ensure_ascii=False), encoding="utf-8")
+raw, front = mk()
+n0 = len(raw) + len(front)
+gf = na2.gap_fill(raw, front, since, now=now)
+assert gf["Reuters Business"]["n"] == 25 and gf["Reuters Business"]["reach"] == "2026-12-30T12:00Z" and gf["Reuters Business"]["box"] == "2026-12-30", gf
+assert "CNBC" not in gf                                                                           # CNBC стига до 06:44 — в допуска от 60 мин.
+filled = [r for r in raw + front if r.get("gap_fill")]
+fk = [r["title"].lower()[:90] for r in filled]
+orig = {x[2].lower()[:90] for x in D31["morning_pool"]}                                           # пулът сам има повтори между FT и FT World — отпреди
+assert len(fk) == len(set(fk)) == sum(v["n"] for v in gf.values()) and not set(fk) & orig and len(raw) + len(front) == n0 + len(fk)
+assert all(D31["since"][:16].replace("T", " ") <= r["published"].replace("T", " ") for r in filled)
+assert all(r["published"] < (gf[r["source"]]["reach"] or "9") for r in filled)
+assert all(r["source"] in config.NEWS_FRONT_FEEDS for r in front if r.get("gap_fill"))
+cyber = [r["title"] for r in filled if "cyber" in r["title"].lower()]
+assert len(cyber) >= 4, cyber                                                                     # „France facing wave of cyberattacks …“, „Chinese banks …“ — изгубени сутринта
+note = render.news_gap_note({"gap_fill": gf})
+assert note.startswith("Дупката в началото на прозореца — попълнена от карето в 15:05 (30.12)") and "Reuters Business +25 (фийдът стига до" in note, note
+th_old = [t["key"] for t in tt.themes(mk()[0] + mk()[1], max_n=config.THEME_MAX)]
+th_new = [t["key"] for t in tt.themes(raw + front, max_n=config.THEME_MAX)]
+print(f"  ✓ {', '.join(f'{k} +{v['n']}' for k, v in gf.items())}; кибер: {len(cyber)}; топ 3: {th_old} → {th_new}")
+old = config.NEWS_GAP_FILL
+config.NEWS_GAP_FILL = 0
+r2, f2 = mk()
+assert na2.gap_fill(r2, f2, since, now=now) == {} and len(r2) + len(f2) == n0
+config.NEWS_GAP_FILL = old
+(pre / "2026-12-30.json").unlink()
+r2, f2 = mk()
+assert na2.gap_fill(r2, f2, since, now=now) == {} and render.news_gap_note({}) is None          # без каре — без попълване, без бележка
+print("  ✓ NEWS_GAP_FILL = 0 и без каре — нищо не се добавя")
 print("\nOK")

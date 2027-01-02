@@ -380,6 +380,62 @@ def priority_entries_raw(prev_brief: dict | None, today: str, candidates: list |
     return list(out.values())
 
 
+def gap_fill(raw: list[dict], front: list[dict], since: dt.datetime, now: dt.datetime | None = None, data_dir=None) -> dict:
+    """
+    02.01.2027 (news-0201 т. 38): дупката в началото на прозореца. Reuters Business държи само последните си заглавия (31.12 — до 30.12 12:00 UTC при начало 06:30;
+    30.12 — 0 заглавия): източник от NEWS_RSS_FEEDS / NEWS_FRONT_FEEDS, чието най-старо заглавие в пула е по-късно от началото с над NEWS_REACH_TOLERANCE_MIN (или без
+    заглавия), се допълва от снимката на карето в 15:05 след предишния бриф (data/preopen/ДАТА.json → news.items: [източник, час, заглавие]) — само заглавията на същия
+    източник от началото на прозореца до най-старото му в пула, без дубликати (по заглавие, както пулът), без страниците с котировка. Мутира raw / front (FRONT — във front);
+    редът носи "gap_fill": датата на карето. → {източник: {"n", "box", "time", "reach"}} (за бележката в одита); без карета / NEWS_GAP_FILL = 0 → {}. Провал — тихо {}.
+    """
+    if not config.NEWS_GAP_FILL or not since:
+        return {}
+    try:
+        import pathlib
+        now = now or dt.datetime.now(dt.timezone.utc)
+        base = pathlib.Path(data_dir or config.DATA_DIR) / "preopen"
+        since_s = since.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+        snaps, d = [], since.astimezone(dt.timezone.utc).date()
+        while d < now.date():                                                     # карето в деня на предишния бриф (в понеделник — петъчното)
+            f = base / f"{d.isoformat()}.json"
+            if f.exists():
+                js = json.loads(f.read_text(encoding="utf-8"))
+                items = [x for x in ((js.get("news") or {}).get("items") or []) if isinstance(x, (list, tuple)) and len(x) >= 3]
+                if items:
+                    snaps.append((d.isoformat(), js.get("time_berlin"), items))
+            d += dt.timedelta(days=1)
+        if not snaps:
+            return {}
+        have = {(r.get("title") or "").lower()[:90] for r in list(raw) + list(front)}
+        oldest: dict = {}
+        for r in list(raw) + list(front):
+            p = r.get("published")
+            if p and (r.get("source") not in oldest or p < oldest[r.get("source")]):
+                oldest[r.get("source")] = p
+        tol = dt.timedelta(minutes=config.NEWS_REACH_TOLERANCE_MIN)
+        out: dict = {}
+        for src in list(config.NEWS_RSS_FEEDS) + list(config.NEWS_FRONT_FEEDS):
+            o = oldest.get(src)
+            if o and dt.datetime.fromisoformat(o.replace("Z", "+00:00")) - since <= tol:
+                continue                                                          # стига до началото
+            upto = o or now.strftime("%Y-%m-%dT%H:%MZ")
+            for day, hm, items in snaps:
+                for s_, pub, title in ((x[0], x[1], x[2]) for x in items):
+                    if s_ != src or not pub or not title or pub < since_s or pub >= upto or is_quote_page(title):
+                        continue
+                    k = title.lower()[:90]
+                    if k in have:
+                        continue
+                    have.add(k)
+                    (front if src in config.NEWS_FRONT_FEEDS else raw).append({"source": src, "title": title, "summary": "", "published": pub, "gap_fill": day})
+                    e = out.setdefault(src, {"n": 0, "box": day, "time": hm, "reach": o})
+                    e["n"] += 1
+        return out
+    except Exception as e:
+        print(f"[news] дупката не се попълни: {type(e).__name__}: {e}")
+        return {}
+
+
 def gather_raw(hours: float = 24, since: dt.datetime | None = None, keep=None) -> list[dict]:
     """
     FIX 2026-09-15: провалът се засича PER-SOURCE, не агрегатно.
@@ -992,6 +1048,12 @@ def significant_news(max_items: int = 8, since: dt.datetime | None = None, prior
 
     matchers = priority_matchers(priority)                               # 18.11.2026 (поправка): приоритетът преди тавана
     raw = gather_raw(hours=24, since=since, **({"keep": lambda t: bool(priority_hits(t, matchers))} if matchers else {}))
+    if raw and since:                                                           # 02.01.2027 (т. 38): сутрин — дупката от карето в 15:05, преди темите и подбора
+        gf = gap_fill(raw, LAST_FRONT, since)
+        if gf:
+            LAST_RAW.clear(); LAST_RAW.extend(raw)
+            LAST_WINDOW["gap_fill"] = gf
+            print("[news] дупката попълнена от карето в 15:05: " + " · ".join(f"{k} +{v['n']} ({v['box']})" for k, v in gf.items()))
     if not raw:
         print("[news] нула източници върнаха данни — пропускам секцията")
         LAST_STATUS.update(reason="нито един RSS източник не върна заглавия")

@@ -508,6 +508,21 @@ def news_window_note(nw: dict | None) -> str | None:
     return f"{head}, {start} UTC). Не стигат до началото му: " + " · ".join(short) + "."
 
 
+def news_gap_note(nw: dict | None) -> str | None:
+    """02.01.2027 (news-0201 т. 38): „Дупката в началото на прозореца — от карето в 15:05 (30.12): Reuters Business +27 (фийдът стига до 30.12 12:00 UTC) · …“ — одитът.
+    Без попълване (стар бриф) → None. Чиста функция."""
+    gf = (nw or {}).get("gap_fill") or {}
+    if not gf:
+        return None
+    parts = []
+    for src, v in gf.items():
+        reach = _utc_short(v.get("reach"))
+        parts.append(f"{src} +{v.get('n')} (" + (f"фийдът стига до {reach} UTC" if reach else "фийдът — без заглавия в прозореца") + ")")
+    boxes = sorted({f"{v.get('box', '')[8:10]}.{v.get('box', '')[5:7]}" for v in gf.values() if v.get("box")})
+    return (f"Дупката в началото на прозореца — попълнена от карето в 15:05 ({', '.join(boxes)}), без дубликатите: " + " · ".join(parts)
+            + " — тези заглавия са без връзка (снимката пази само заглавието и часа).")
+
+
 def news_sources_alert(nw: dict | None) -> str | None:
     """
     18.11.2026 (спешно, т. 1): празен или паднал източник на новините — видим червен ред, никога тихо. Всеки фийд от config.NEWS_RSS_FEEDS с 0 заглавия в прозореца
@@ -1739,6 +1754,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         qm_ep_crashed=config.QM_EP_CRASHED_RET63_PCT, insider_big_sell_pct=config.INSIDER_BIG_SELL_PCT, preopen_econ_since=config.PREOPEN_ECON_SINCE_NY, qm_ep_gap=config.QM_EP_GAP_PCT, qm_ep_neglect=config.QM_EP_NEGLECT_RET63_PCT, qm_ep_stop_adr=config.QM_EP_STOP_ADR,
         news=brief.get("news", []),
         news_window_note=news_window_note(brief.get("news_window")),     # 02.11.2026 (т. 4): прозорецът и обхватът на източниците
+        news_gap_note=news_gap_note(brief.get("news_window")),           # 02.01.2027 (т. 38): дупката — от карето в 15:05
         news_meta=news_meta,                                              # 20.11.2026 (пакет 20.11, т. 1): превод, час, наши тикъри
         companies_text=companies_text,                                    # 02.01.2027 (news-0201, т. 35): тикърите от заглавието
         nov=novelty_ctx(brief),                                           # 20.11.2026 (пакет 20.11, т. 2): „Нови днес“ във всеки скрийнър

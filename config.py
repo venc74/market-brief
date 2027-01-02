@@ -1191,6 +1191,9 @@ BIOTECH_NOT_DRUG_APPROVAL_RE = os.getenv("BIOTECH_NOT_DRUG_APPROVAL_RE", r"\b(?:
 NEWS_MERGE_NAMES_DAYS = int(os.getenv("NEWS_MERGE_NAMES_DAYS", "2"))
 # т. 27б: за преценката се брои и ходът в деня на новината, ако заглавието е преди затварянето („+6.9% (29.12, в деня на новината)“); 0 — само сесия след новината
 NEWS_QUALITY_SAME_DAY_MOVE = int(os.getenv("NEWS_QUALITY_SAME_DAY_MOVE", "1"))
+# т. 38: сутрин дупката в началото на прозореца (източник, който не стига до началото с над NEWS_REACH_TOLERANCE_MIN) — от снимката на карето в 15:05 (data/preopen/ДАТА.json),
+# преди темите и подбора; 0 — както до 02.01
+NEWS_GAP_FILL = int(os.getenv("NEWS_GAP_FILL", "1"))
 # т. 27: тикърите на реда — и компаниите от заглавията на другите издатели на същата история (до COMPANY_TICKERS_MAX_PER_ROW); 0 — само показаното заглавие
 COMPANY_TICKERS_FROM_ALSO = int(os.getenv("COMPANY_TICKERS_FROM_ALSO", "1"))
 
