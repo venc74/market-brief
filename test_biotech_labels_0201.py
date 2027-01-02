@@ -123,4 +123,12 @@ assert biotech.dx_otc(real("Lumexa Imaging Marks Record Year of De Novo Openings
 assert biotech.news_skip(real("CGuard® Carotid Stent")) and not biotech.news_skip(real("Salubris inks $825M"))
 print("  ✓ стент, филър, катетър 510(k) — вън; „De Novo Openings“ (клиники) — не е изделие")
 
+print("── 9. т. 21: под $1 / $100 млн — и новините в роботиката само в одита (РЕАЛНИ капитализации: FFR $18 млн, $0.65; AGLT $3.5 млрд; ходът — СИНТЕТИЧЕН) ──")
+caps = FX["rob_caps_2026-12-29"]
+assert robotics.size_cut(["FFR"], caps).get("FFR") and not robotics.size_cut(["AGLT"], caps)
+m = [("FFR", re.compile(r"\bFF EAI Robotics\b")), ("AGLT", re.compile(r"\bAgility Robotics\b"))]
+q = nq.judge([row(real("FF EAI Robotics Starts Pilot Production"), src="StockTitan")], today="2026-12-29", on_topic=lambda h: True, matchers=m,
+             moves={"FFR": {"pct": 48.3, "date": "2026-12-28"}}, size_fn=lambda t: robotics.size_cut([t], caps).get(t))
+assert not q["list"] and q["rejected"][0]["why"].startswith("под прага за размер"), q
+print("  ✓ FF EAI Robotics (FFR +48.3%) — под прага → в одита")
 print("\nOK")

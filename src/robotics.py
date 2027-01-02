@@ -811,8 +811,10 @@ def build(today: str, since: dt.datetime, names: dict | None = None, pool: list 
             shown = split_repeats(kept_st + repeat_st, saved.get("shown") or [], today)[2]
         for st in fresh_st:                                                             # 02.01.2027 (т. 32): и историите — ходът с дата на компаниите от кошницата
             nq.attach_moves(st, b_match, mv, [o.get("title") or "" for o in st.get("rows") or []][:1])
+        cut_caps = basket.get("caps") or {}                                            # 02.01.2027 (т. 21): под $1 (САЩ) / $100 млн — и за новините, само в одита (FFR, 29.12)
         quality = nq.judge(allrows, today=today, on_topic=on_topic, matchers=b_match, moves=mv,
-                           shown=list_shown, max_n=config.ROBOTICS_LIST_MAX, topic_rx=_RX, move_universe=matchers)
+                           shown=list_shown, max_n=config.ROBOTICS_LIST_MAX, topic_rx=_RX, move_universe=matchers,
+                           size_fn=lambda t: size_cut([t], cut_caps).get(t))
         quality["rejected"] = st_rej + quality["rejected"]
         vis = quality["list"]
         # 24.12.2026 (след fixes-2812-v, т. 1): „вече показано“ — само редовете, стигнали до главната (като render.robotics_ctx: историите първи, после списъкът,
