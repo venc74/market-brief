@@ -359,9 +359,9 @@ _SHOW_YEAR = re.compile(r"\b(?:IREX|CES|MODEX|ProMat|Automatica|Hannover Messe|A
 _AHEAD = re.compile(r"\b(?:ahead of|to present|will present|to report|expects?|plans? to)\b.{0,50}\b(?:readout|data|results?|top-?line|phase|approval|launch)\b", re.I)
 # 02.01.2027 (т. 27в): съд / патент / обжалване с назована компания — събитие („… Covid vaccine patent case“, „Federal Circuit Decision in Moderna Litigation“)
 _LEGAL = re.compile(r"\b(?:court|courts|ruling|ruled|rules? (?:in favou?r|against)|verdict|jury|appeals? court|appellate|Federal Circuit|Supreme Court|lawsuits?|litigation|"
-                    r"patent (?:case|cases|suit|lawsuit|dispute|infringement|fight|battle|ruling|win|loss|challenge)|infringement|injunction|PTAB|"
-                    r"settles? (?:a |the |its )?(?:lawsuit|case|suit|dispute|litigation|claims)|settlement (?:with|over|in|of)|wins? (?:an? |the )?(?:appeal|case|lawsuit)|"
-                    r"loses? (?:an? |the )?(?:appeal|case|lawsuit))\b", re.I)
+                    r"patent (?:case|cases|suit|lawsuit|dispute|infringement|fight|battle|ruling|win|loss|challenge|settlement)|infringement|injunction|PTAB|"
+                    r"settles? (?:a |the |its )?(?:lawsuit|case|suit|dispute|litigation|claims)|settlement (?:with|over|in|of)|"
+                    r"(?:wins?|won|loses?|lost|files?|filed) (?:an? |the |its )?(?:[\w.]+ ){0,2}(?:appeal|case|lawsuit)|appeals? (?:ruling|decision)|on appeal)\b", re.I)
 # решението (не искът): „avoids $1.3 billion … payout“, „off the hook“, „verdict“, „upholds“ — голямо при сума ≥ NEWS_QUALITY_BIG_USD
 _LEGAL_DECISION = re.compile(r"\b(?:ruling|ruled|rules?|verdict|decision|decides?|upholds?|upheld|overturns?|overturned|revers(?:es|ed)|invalidat\w+|affirm\w*|"
                              r"settles?|settled|settlement|wins?|won|loses?|lost|avoids?|avoided|off the hook|ordered to pay|awarded|damages)\b", re.I)

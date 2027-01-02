@@ -916,6 +916,71 @@ def code_pick(themes_: list[dict] | None, pool_all: list[dict] | None, matchers:
     return rows[:max_items]
 
 
+def basket_entries(names: dict | None = None, exclude: set | None = None, data_dir=None) -> list[dict]:
+    """
+    02.01.2027 (news-0201 т. 39): имената от двете кошници (роботиката и биотеха — data/robotics_basket.json / data/biotech_basket.json, от предишното пускане; изключените
+    от биотеха — не) → [{ticker, name, why: "кошница: Роботика | Биотехнологии"}], без тикърите в exclude (нашите). Провал на файл — без него, ред в лога.
+    """
+    import pathlib
+    from src import biotech, robotics
+    base = pathlib.Path(data_dir or config.DATA_DIR)
+    out: dict = {}
+    for name, fn, label in ((robotics.BASKET_NAME, lambda b: robotics.members(b, names), "Роботика"), (biotech.BASKET_NAME, lambda b: biotech.members(b, names)[0], "Биотехнологии")):
+        try:
+            f = base / name
+            if not f.exists():
+                continue
+            for m in fn(json.loads(f.read_text(encoding="utf-8"))) or []:
+                t = str(m.get("ticker") or m.get("yahoo") or "").upper()
+                if t and m.get("name") and t not in (exclude or set()) and t not in out:
+                    out[t] = {"ticker": t, "name": m["name"], "why": f"кошница: {label}"}
+        except Exception as e:
+            print(f"[news] кошницата {name}: {type(e).__name__}: {e}")
+    return list(out.values())
+
+
+def basket_pick(news: list[dict], pool_all: list[dict] | None, matchers: list | None, max_n: int | None = None) -> list[dict]:
+    """
+    т. 39: заглавията за компаниите от кошниците — „наши компании“ в подбора, но най-много max_n (NEWS_BASKET_FORCE_MAX) места, за да не изместят пазарните новини:
+    само събитие при назованата компания (голямата новина — първа; изпитване, одобрение, сделка, съд …), не мнение / коментар за цената / списък („Stocks making the biggest
+    moves …: Moderna, Alphabet …“) / резюме на подаване; никой от тикърите на заглавието не е вече в показаните (историята е там); по тикър — едно заглавие (голямата новина, после най-новото), „също“ — другите
+    издатели. row["forced"] = "basket". Чиста функция.
+    """
+    from src import biotech, news_quality as nq
+    max_n = config.NEWS_BASKET_FORCE_MAX if max_n is None else max_n
+    if not max_n or not matchers:
+        return []
+    key = lambda t: (t or "").lower()[:90]
+    shown = [x for r in news or [] for x in [r.get("headline")] + [a.get("headline") for a in r.get("also") or []] if x]
+    have, covered = {key(x) for x in shown}, {t for x in shown for t in priority_hits(x, matchers)}
+    by_t: dict = {}
+    for r in pool_all or []:
+        h = r.get("title") or ""
+        hits = priority_hits(h, matchers)
+        if not hits or set(hits) & covered or key(h) in have or nq.opinion(h) or nq.price_talk(h) or nq._SEC_SUMMARY.search(h) or re.search(config.NEWS_OPINION_RE, h, re.I):
+            continue
+        big = nq.big_kind(h, (biotech.classify(h) or {}).get("kind"))
+        if not (big or nq._EVENT.search(h) or nq._LEGAL.search(h) or biotech.classify(h)) or nq._AHEAD.search(h):
+            continue
+        by_t.setdefault(hits[0], []).append((bool(big), r.get("published") or "", r))
+    ranked = sorted(by_t.items(), key=lambda kv: (max(b for b, _, _ in kv[1]), len({nq.pub_key(r.get("source")) for _, _, r in kv[1]}), max(p for _, p, _ in kv[1])),
+                    reverse=True)                                                  # голямата новина, после издателите, после най-новото
+    out = []
+    for t, its in ranked[:max_n]:
+        its = sorted(its, key=lambda x: (x[0], x[1]), reverse=True)
+        head, rest = its[0][2], []
+        pubs = {head.get("source")}
+        for _, _, o in its[1:]:
+            if o.get("source") not in pubs:
+                rest.append(o); pubs.add(o.get("source"))
+        row = {"headline": head["title"], "source": head.get("source"), "why": "", "forced": "basket", "basket_ticker": t,
+               **({"published": head["published"]} if head.get("published") else {}), **({"link": head["link"]} if head.get("link") else {})}
+        if rest:
+            row["also"] = [{"source": o.get("source"), "headline": o["title"], **({"link": o["link"]} if o.get("link") else {})} for o in rest[:config.NEWS_CODE_PICK_ALSO]]
+        out.append(row)
+    return out
+
+
 def must_show(news: list[dict], themes_: list[dict] | None, pool_all: list[dict] | None, matchers: list | None, max_extra: int | None = None) -> tuple[list[dict], list[str]]:
     """
     04.12.2026 (пакет 30.11–04.12, А4): темите на деня и заглавията за нашите тикъри ВИНАГИ са сред показаните новини. На 02–03.12 темата „Buffett–Berkshire“ беше в „Топ теми“,
@@ -1004,6 +1069,14 @@ def select(pool: list[dict], raw: list[dict], matchers: list | None, max_items: 
             news = list(news) + forced
         except Exception as e:
             print(f"[news] задължителните редове пропуснати: {type(e).__name__}: {e}")
+    if config.NEWS_BASKET_FORCE_MAX:                                           # 02.01.2027 (т. 39): кошниците — „наши компании“, до 2 места, само събитие
+        try:
+            bm = priority_matchers(basket_entries(exclude={str(p.get("ticker") or "").upper() for p in priority or []}))
+            extra = basket_pick(news, list(raw) + list(LAST_FRONT), bm)
+            forced = list(forced) + extra
+            news = list(news) + extra
+        except Exception as e:
+            print(f"[news] кошниците в подбора пропуснати: {type(e).__name__}: {e}")
     finish_rows(news, matchers, list(raw) + list(LAST_FRONT))                  # 20.11.2026 (пакет 20.11, т. 1): нашите тикъри и преводът
     LAST_DIAG.clear()
     LAST_DIAG.update(returned=len(got) if path != "code" else None, kept=len(news), dropped=dropped, translation=dict(LAST_TRANSLATION),
@@ -1013,7 +1086,7 @@ def select(pool: list[dict], raw: list[dict], matchers: list | None, max_items: 
                      no_echo=sum(1 for n in got if isinstance(n, dict) and not (isinstance(n.get("h"), str) and n["h"].strip())),
                      path=path, attempts=attempts, error=err if path != "ai" else None,
                      picked_by={b: sum(1 for r in news if r.get("picked_by") == b) for b in ("theme", "ours", "front") if any(r.get("picked_by") == b for r in news)},
-                     forced={b: sum(1 for r in forced if r.get("forced") == b) for b in ("theme", "ours") if any(r.get("forced") == b for r in forced)},     # 04.12.2026 (А4)
+                     forced={b: sum(1 for r in forced if r.get("forced") == b) for b in ("theme", "ours", "basket") if any(r.get("forced") == b for r in forced)},     # 04.12.2026 (А4); т. 39 — кошниците
                      forced_left=forced_left)
     for d in dropped:
         print(f"[news] ⚠ {d['reason']}: {d}")

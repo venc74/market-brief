@@ -1194,6 +1194,9 @@ NEWS_QUALITY_SAME_DAY_MOVE = int(os.getenv("NEWS_QUALITY_SAME_DAY_MOVE", "1"))
 # т. 38: сутрин дупката в началото на прозореца (източник, който не стига до началото с над NEWS_REACH_TOLERANCE_MIN) — от снимката на карето в 15:05 (data/preopen/ДАТА.json),
 # преди темите и подбора; 0 — както до 02.01
 NEWS_GAP_FILL = int(os.getenv("NEWS_GAP_FILL", "1"))
+# т. 39: имената от кошниците на роботиката и биотеха — „наши компании“ в подбора за „Значими новини“: заглавие-събитие, което моделът е пропуснал, се добавя от кода —
+# най-много N реда (да не изместят пазарните новини; CNBC „Moderna wins U.S. appeal …“ — 30.12); 0 — както до 02.01
+NEWS_BASKET_FORCE_MAX = int(os.getenv("NEWS_BASKET_FORCE_MAX", "2"))
 # т. 27: тикърите на реда — и компаниите от заглавията на другите издатели на същата история (до COMPANY_TICKERS_MAX_PER_ROW); 0 — само показаното заглавие
 COMPANY_TICKERS_FROM_ALSO = int(os.getenv("COMPANY_TICKERS_FROM_ALSO", "1"))
 

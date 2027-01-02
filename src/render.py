@@ -577,7 +577,8 @@ def news_pool_note(nw: dict | None, diag: dict | None) -> str | None:
             out += f" — {len(main_drops)} паднаха при проверката на кода ({'; '.join(why)})"
     fo = diag.get("forced") or {}
     if fo:                                                                      # 04.12.2026 (пакет 30.11–04.12, А4): темите и нашите тикъри — винаги сред показаните
-        out += "; кодът добави " + ", ".join(f"{v} за {'темите на деня' if k == 'theme' else 'нашите тикъри'}" for k, v in fo.items()) + " (моделът ги пропусна)"
+        out += "; кодът добави " + ", ".join(f"{v} за {'темите на деня' if k == 'theme' else 'компаниите от кошниците (до ' + str(config.NEWS_BASKET_FORCE_MAX) + ')' if k == 'basket' else 'нашите тикъри'}"
+                                             for k, v in fo.items()) + " (моделът ги пропусна)"
     if diag.get("forced_left"):
         out += f"; без място (таванът {config.NEWS_FORCE_MAX}): {', '.join(diag['forced_left'])}"
     return out + "."
@@ -951,7 +952,7 @@ def news_meta(n: dict) -> dict | None:
     p = n.get("published") or ""
     fo = n.get("forced")                                                        # 04.12.2026 (пакет 30.11–04.12, А4): редът е добавен от кода — моделът го пропусна
     forced = (("добавено от кода — тема на деня" + (f" „{n['forced_theme']}“" if n.get("forced_theme") else "")) if fo == "theme"
-              else "добавено от кода — наш тикър" if fo == "ours" else None)
+              else "добавено от кода — наш тикър" if fo == "ours" else "добавено от кода — компания от кошниците" if fo == "basket" else None)   # 02.01.2027 (т. 39)
     return {"bg": n.get("headline_bg"), "note": n.get("translation_note"), "when": f"{p[8:10]}.{p[5:7]} {p[11:16]} UTC" if len(p) >= 16 else "",
             "ours": ", ".join(n.get("ours") or []) or "няма", "forced": forced, "cos": companies_text(n)}
 

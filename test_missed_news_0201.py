@@ -118,4 +118,34 @@ config.NEWS_GAP_FILL = old
 r2, f2 = mk()
 assert na2.gap_fill(r2, f2, since, now=now) == {} and render.news_gap_note({}) is None          # без каре — без попълване, без бележка
 print("  ✓ NEWS_GAP_FILL = 0 и без каре — нищо не се добавя")
+print("── 6. т. 39: кошниците — „наши компании“ в подбора, до 2 места, само събитие (РЕАЛНИ: пулът, показаните новини и кошниците от брифа на 30.12) ──")
+pool30 = [{"source": x[0], "published": x[1], "title": x[2]} for x in D30["morning_pool"]]
+mv_titles = [x["title"] for x in pool30 if "Moderna" in x["title"]]
+assert "Moderna wins U.S. appeal, avoids $1.3 billion payment in Arbutus patent settlement" in mv_titles and not any("Moderna" in n["headline"] for n in D30["news"])
+ours30 = {t for n in D30["news"] for t in n["ours"]}
+bm = na.priority_matchers([e for e in D30["bio_members"] + D30["rob_members"] if e["ticker"] not in ours30])
+picks = na.basket_pick(D30["news"], pool30, bm)
+assert [p["headline"] for p in picks] == ["Moderna wins U.S. appeal, avoids $1.3 billion payment in Arbutus patent settlement"], picks
+assert picks[0]["forced"] == "basket" and picks[0]["source"] == "CNBC"
+assert not any("biggest moves" in p["headline"] for p in picks)                                  # „Stocks making the biggest moves Tuesday: Moderna, …“ — списък
+from src import render as rnd
+assert rnd.news_meta({**picks[0], "ours": []})["forced"] == "добавено от кода — компания от кошниците"
+# таванът: СИНТЕТИЧНИ три събития за три имена от кошницата — само 2
+syn = [{"source": "CNBC", "published": "2026-12-29T1%d:00Z" % i, "title": t} for i, t in enumerate(
+    ["Arbutus wins FDA approval for imdusiran", "Moderna to acquire small biotech in $2 billion deal", "Vertex Pharmaceuticals reports positive Phase 3 results"])]
+bm3 = na.priority_matchers([{"ticker": "ABUS", "name": "Arbutus Biopharma"}, {"ticker": "MRNA", "name": "Moderna"}, {"ticker": "VRTX", "name": "Vertex Pharmaceuticals"}])
+assert len(na.basket_pick([], syn, bm3)) == 2 and na.basket_pick([], syn, bm3, max_n=0) == []
+# показан тикър не се добавя отново
+assert na.basket_pick([{"headline": "Moderna shares climb after court win", "source": "X"}], pool30, bm) == []
+old = config.NEWS_BASKET_FORCE_MAX
+config.NEWS_BASKET_FORCE_MAX = 0
+assert na.basket_pick(D30["news"], pool30, bm) == []
+config.NEWS_BASKET_FORCE_MAX = old
+# basket_entries — от файловете на кошниците (СИНТЕТИЧНИ минимални файлове; истинските се пишат от robotics / biotech)
+(pathlib.Path(_tmp.name) / "biotech_basket.json").write_text(json.dumps({"funds": {"XBI": {"rows": [{"ticker": "MRNA", "name": "Moderna"}, {"ticker": "ABUS", "name": "Arbutus Biopharma"}]}},
+                                                                         "profiles": {"MRNA": {"industry": "Biotechnology", "cap_usd": 9e9, "price": 250},
+                                                                                      "ABUS": {"industry": "Biotechnology", "cap_usd": 6e8, "price": 3.1}}}), encoding="utf-8")
+ents = na.basket_entries(exclude={"ABUS"})
+assert [e["ticker"] for e in ents] == ["MRNA"] and ents[0]["why"] == "кошница: Биотехнологии", ents
+print("  ✓ 30.12: CNBC „Moderna wins U.S. appeal …“ — добавено (моделът го пропусна); списъкът „biggest moves“ — не; таванът 2; 0 — нищо")
 print("\nOK")
