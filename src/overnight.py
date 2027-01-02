@@ -308,6 +308,17 @@ def build(today: str, prev_brief: dict | None, *, frames: dict | None, now_utc, 
 QS_FAIL: dict[str, str] = {}          # 19.12.2026 (пакет 19.12, Б8): тикър → защо quoteSummary не се изтегли (последното пускане)
 
 
+_SECRET_RE = re.compile(r"(?i)\b(crumb|cookie|a1|a3|b|gucs?)=[^&\s'\";]+")
+
+
+def no_secrets(text) -> str:
+    """
+    Пакет 2, т. 5 (02.01.2027): crumb / cookie — никъде (лог, страница, имейл). yfinance слага crumb-а в параметрите на адреса; грешката на requests съдържа адреса
+    („401 Client Error: Unauthorized for url: …&crumb=…“ — curl_cffi не: „HTTP Error 401: Unauthorized“). Стойността → „…“. Чиста функция.
+    """
+    return _SECRET_RE.sub(lambda m: m.group(1) + "=…", str(text))
+
+
 def _why(e: Exception) -> str:
     """
     Причината на паднала заявка: „HTTP 401“; fixes-2812 (т. 9, 24.12.2026) — и грешката от тялото на отговора („HTTP 401 (Unauthorized: Invalid Crumb)“), за да се види
@@ -323,7 +334,7 @@ def _why(e: Exception) -> str:
         j = resp.json() if resp is not None else None
         err = ((j or {}).get("finance") or {}).get("error") or ((j or {}).get("quoteSummary") or {}).get("error") or {}
         if isinstance(err, dict) and err:
-            return base + f" ({str(err.get('code') or '?')[:30]}: {str(err.get('description') or '')[:60]})"
+            return no_secrets(base + f" ({str(err.get('code') or '?')[:30]}: {str(err.get('description') or '')[:60]})")
     except Exception:
         pass
     return base
@@ -397,10 +408,10 @@ def fetch_quote_summary(ticker: str, modules: str = "earnings,calendarEvents", g
                 return as_formatted(res[0]) if getattr(config, "YAHOO_QS_YF_FORMAT", 0) and config.YAHOO_QS_FULL_PARAMS else res[0]
             # 23.12.2026 (пакет 23.12, Б): грешката от самия отговор (quoteSummary.error / finance.error — напр. „Unauthorized: Invalid Crumb“), не само „празен отговор“
             err = ((j or {}).get("quoteSummary") or {}).get("error") or ((j or {}).get("finance") or {}).get("error") or {}
-            QS_FAIL[ticker] = "празен отговор" + (f" ({err.get('code') or '?'}: {str(err.get('description') or '')[:60]})" if isinstance(err, dict) and err else "")
+            QS_FAIL[ticker] = no_secrets("празен отговор" + (f" ({err.get('code') or '?'}: {str(err.get('description') or '')[:60]})" if isinstance(err, dict) and err else ""))
         except Exception as e:
             QS_FAIL[ticker] = _why(e)
-            print(f"[overnight] quoteSummary {ticker} (опит {attempt}): {type(e).__name__}: {e}")
+            print(f"[overnight] quoteSummary {ticker} (опит {attempt}): {type(e).__name__}: {no_secrets(e)}")     # пакет 2, т. 5: без crumb / cookie
         if attempt == 1:
             if getattr(config, "YAHOO_QS_YF_FORMAT", 0) and config.YAHOO_QS_FULL_PARAMS:
                 continue                                                         # пакет 2, т. 5: без ръчно нулиране — yfinance сам сменя cookie стратегията при ≥ 400

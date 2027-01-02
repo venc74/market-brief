@@ -130,4 +130,33 @@ st = ef.refresh({"tickers": {}}, tk[:60], today, qs_fn=lambda t: asked.append(t)
 assert len(asked) == 60 and "stopped" not in st                                              # 0 — както до 02.01
 config.EARNINGS_FALLBACK_STOP_AFTER = 20
 print("  ✓ успех между отказите / „празен отговор“ / EARNINGS_FALLBACK_STOP_AFTER = 0 — не спира")
+
+print("── 6. crumb / cookie — никъде: нито в лога, нито в причината (СИНТЕТИЧНИ грешка и стойности) ──")
+import contextlib, io, requests
+SECRET = "Zq9SeCrEtCrumb7"                                                       # СИНТЕТИЧНО: не е истински crumb
+
+
+class _Resp:
+    status_code = 401
+
+    def json(self):
+        return {"finance": {"error": {"code": "Unauthorized", "description": f"Invalid Crumb crumb={SECRET}"}}}
+
+
+def leaky(url, params=None):
+    e = requests.exceptions.HTTPError(f"401 Client Error: Unauthorized for url: {url}?modules=price&formatted=false&crumb={SECRET}&cookie=A3={SECRET}")
+    e.response = _Resp()
+    raise e
+
+
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf):
+    assert overnight.fetch_quote_summary("AAPL", "price", get=leaky) == {}
+    st = ef.refresh({"tickers": {}}, ["AAPL"], today, qs_fn=lambda t: overnight.fetch_quote_summary(t, "price", get=leaky), budget_sec=60,
+                    why_fn=lambda t: overnight.QS_FAIL.get(t))
+log = buf.getvalue()
+assert SECRET not in log and SECRET not in json.dumps(st, ensure_ascii=False) and SECRET not in overnight.QS_FAIL["AAPL"] and SECRET not in ef.error_text(st), log
+assert "crumb=…" in log and overnight.QS_FAIL["AAPL"].startswith("HTTP 401 (Unauthorized: Invalid Crumb"), (log, overnight.QS_FAIL)
+assert overnight.no_secrets("HTTP Error 401: Unauthorized") == "HTTP Error 401: Unauthorized"                 # грешката на curl_cffi — без адрес, без промяна
+print("  ✓ лог:", log.strip().splitlines()[0][:150])
 print("OK")
