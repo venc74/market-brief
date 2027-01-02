@@ -179,6 +179,9 @@ src/top_themes.py      — топ темите на деня (19.11): загла
                          тогава и без първа страница (медта 31.12); под 10 пускания — само прагът, най-много 1 такава; „Криптография / квантови“ — отделно от „Кибератаки“
                          (THEME_CRYPTO_WORDS; груповото движение — общият списък); тема само по име на човек без друга дума у ≥ THEME_PERSON_TOP_MIN_PUBLISHERS издателя —
                          „Още теми“ (person_words), не се маха; бележките — само в одита (brief["top_themes_notes"], в 15:05 — news["themes_notes"])
+                         от 02.01.2027 вечерта (преди качването) — сравнява се ДЕЛЪТ от всички заглавия в пускането, не броят (THEME_USUAL_NORM = "share"; pool_total; историята —
+                         и "total"): в понеделник / след празник прозорецът е 72–104 ч, а пулът — ×2–2.5 (14.12: Кибератаки 15 при 6.5 като брой — „над“, като дял 4.0% при 3.8% — не);
+                         прагът на темата — върху суровия брой; запис без "total" — броят за всички
 src/causal_check.py    — причинна връзка в макро разказа („заради“, „поради“, „след като“, „в резултат“, „скочи от“, „изстреля“, „вдигна“) само с опора в ЕДНО подадено заглавие (18.11)
 src/data_rhythm.py     — предишният бриф (сравнението на режима); ритъмът на COT и 13F — махнат с модулите (17.11)
 src/crypto_news.py     — крипто секцията: Cointelegraph и CoinDesk през AI подбор (дословни заглавия), COIN/HOOD за разказа (CRYPTO_TICKERS; от 17.11 без CRCL/BLSH и без COT)
@@ -533,7 +536,7 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
 - news-0201 д) (02.01.2027, т. 33 / 44 / 19 / 12): `THEME_WORD_GROUPS_ON`, `THEME_WORD_GROUPS`, `THEME_WORD_SKIP_RE`, `THEME_WORD_MIN_ENTITIES = 2`, `THEME_COMPOUND_ON`,
   `THEME_COMPOUND_MIN_PUBLISHERS = 3`, `THEME_SUBJECTS`, `THEME_MEASURES`, `THEME_PLACE_MERGE`, `THEME_PLACE_MERGE_MIN_WORDS = 1`, `THEME_PLACE_FORMS`, `THEME_UNRELATED_FILTER`,
   `THEME_HOLIDAY_NAMES`, `THEME_RELIGION_RE`, `THEME_DISASTER_RE`, `THEME_SUPPLY_RE`, `THEME_HAZARD_KEEP_RE`; бележката — `THEME_CRYPTO_SPLIT = 1`, `THEME_CRYPTO_WORDS`,
-  `THEME_USUAL_ON = 1`, `THEME_USUAL_MULT = 2`, `THEME_USUAL_HISTORY = 10`, `THEME_USUAL_MAX_WORD_TOP = 1`, `THEME_PERSON_TOP_RULE = 1`, `THEME_PERSON_TOP_MIN_PUBLISHERS = 3`,
+  `THEME_USUAL_ON = 1`, `THEME_USUAL_MULT = 2`, `THEME_USUAL_HISTORY = 10`, `THEME_USUAL_MAX_WORD_TOP = 1`, `THEME_USUAL_NORM = share` ("" — суровият брой), `THEME_PERSON_TOP_RULE = 1`, `THEME_PERSON_TOP_MIN_PUBLISHERS = 3`,
   `THEME_PERSON_NAMES` (всяка с 0 — както до 02.01); т. 35 от реплея — `COMPANY_LEAD_QUALIFIER_RE`, `COMPANY_PRODUCT_VERSION_RE`, `COMPANY_SEC_FORM_RE` ("" — както до 02.01)
 - news-0201 е) (02.01.2027, т. 6): `ROBOTICS_STORY_AS_NEWS = 1` (историите в роботиката — във вида на другите новини; 0 — сбитият ред, както до 02.01)
 - fixes-2812-v (24.12): `BIOTECH_MAIN_WIDE_PUBLISHERS = 5` (на главната на биотеха — широко отразено първо; с хода ≥ `NEWS_QUALITY_MOVE_PCT`)

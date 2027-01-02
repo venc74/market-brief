@@ -612,6 +612,16 @@ def _title_of(it) -> str | None:
     return None
 
 
+def pool_total(items: list) -> int:
+    """Колко различни заглавия има в пула — същото броене като word_counts (без повторенията). Знаменателят на дела за „над обичайното“ (THEME_USUAL_NORM). Чиста функция."""
+    seen = set()
+    for it in items or []:
+        title = _title_of(it)
+        if title:
+            seen.add(_SUFFIX.sub("", title).lower()[:90])
+    return len(seen)
+
+
 def word_counts(items: list) -> dict:
     """
     Колко заглавия от пула съвпадат с всяка група думи (config.THEME_WORD_GROUPS) и с всеки „предмет + мярка“ — ключът е names[0] на темата („#CYBER“, „#МЕД: МИТА“).
@@ -643,7 +653,7 @@ def usual_history(kind: str, day: str, n: int | None = None) -> list[dict]:
     """
     Броенето (word_counts) в последните n пускания от същия вид преди day: "morning" — сутрешните брифове (data/<ден>.json, целият пул news_diag["raw"]); "preopen" — карето
     в 15:05 (сутрешният пул на деня + новите заглавия на карето, data/preopen/<ден>.json, с теми и без грешка). Бриф без пула (до 04.12 — само пулът към модела) — не се брои.
-    → [{"day", "counts"}], най-новото първо. Всеки файл — в свой try; провал — по-къса история (брифът не спира).
+    → [{"day", "counts", "total"}] (total — различните заглавия в пула, знаменателят на дела), най-новото първо. Всеки файл — в свой try; провал — по-къса история (брифът не спира).
     """
     import json
     n = n or config.THEME_USUAL_HISTORY
@@ -669,7 +679,7 @@ def usual_history(kind: str, day: str, n: int | None = None) -> list[dict]:
             if not raw:
                 continue
             items = list(raw) + (list(bn.get("items") or []) if kind == "preopen" else [])
-            out.append({"day": d, "counts": word_counts(items)})
+            out.append({"day": d, "counts": word_counts(items), "total": pool_total(items)})
         except Exception as e:
             print(f"[top_themes] историята на темите — {d}: {type(e).__name__}: {e}")
     return out
@@ -707,8 +717,8 @@ def person_words(t: dict) -> tuple[str | None, int]:
 
 def top_order(themes_: list[dict], items: list, history: list | None, n_top: int | None = None, kind: str = "morning") -> tuple[list[dict], list[dict], list[str]]:
     """
-    Кои теми са в топ 3 (бележката на Венци, 02.01): (1) тема по дума / „предмет + мярка“ — само „над обичайното“: заглавията ѝ в пула (word_counts) ≥ THEME_USUAL_MULT ×
-    медианата на същия ключ в history (последните THEME_USUAL_HISTORY пускания от същия вид); под THEME_USUAL_HISTORY пускания — само прагът и най-много
+    Кои теми са в топ 3 (бележката на Венци, 02.01): (1) тема по дума / „предмет + мярка“ — само „над обичайното“: делът ѝ в пула (word_counts / pool_total; при
+    THEME_USUAL_NORM = "" — суровият брой) ≥ THEME_USUAL_MULT × медианата на същия ключ в history (последните THEME_USUAL_HISTORY пускания от същия вид); под THEME_USUAL_HISTORY пускания — само прагът и най-много
     THEME_USUAL_MAX_WORD_TOP такива в топ 3; над обичайното стои като заглавие от първа страница; (2) тема само по име на човек (persons) без друга съществена дума у
     ≥ THEME_PERSON_TOP_MIN_PUBLISHERS издателя — не. Неподходящите остават в „Още теми“ (по стария ред), никоя не се маха. Отбелязва t["usual"] / t["person"].
     themes_ — целият списък на themes() (без отрязване: тема по дума без първа страница е ниско в стария ред). → (топ — до n_top, може и по-малко; останалите по
@@ -728,6 +738,11 @@ def top_order(themes_: list[dict], items: list, history: list | None, n_top: int
     pers = persons([_title_of(x) for x in items or []]) if use_person else set()
     mult = config.THEME_USUAL_MULT
     fmt = lambda v: f"{v:g}"
+    pct = lambda v: f"{100 * v:.1f}%"
+    # бележката на Венци (02.01, преди качването): понеделник / след празник — делът от всички заглавия в пускането, не суровият брой (THEME_USUAL_NORM = "share");
+    # без знаменател в някое пускане от историята (стар запис) — суровият брой за всички
+    total = pool_total(items) if use_usual else 0
+    share = (getattr(config, "THEME_USUAL_NORM", "") == "share" and total > 0 and all((h.get("total") or 0) > 0 for h in hist))
     ok, over = {}, {}
     for t in themes_:
         k = (t.get("names") or [""])[0]
@@ -735,11 +750,19 @@ def top_order(themes_: list[dict], items: list, history: list | None, n_top: int
         if use_usual and t.get("kind") in ("words", "compound"):
             n = now.get(k, t.get("n_headlines") or 0)
             if enough:
-                med = statistics.median([h.get("counts", {}).get(k, 0) for h in hist])
-                over[id(t)] = ok[id(t)] = n >= mult * med
-                t["usual"] = {"n": n, "median": med, "runs": len(hist), "over": over[id(t)]}
-                notes.append(f"{t['key']}: {n} заглавия, обичайно {fmt(med)} (медианата на последните {len(hist)} {what}) — "
-                             + (f"над {fmt(mult)}× → може в топ 3" if over[id(t)] else f"под {fmt(mult)}× → „Още теми“"))
+                med_n = statistics.median([h.get("counts", {}).get(k, 0) for h in hist])
+                if share:
+                    med = statistics.median([h.get("counts", {}).get(k, 0) / h["total"] for h in hist])
+                    over[id(t)] = ok[id(t)] = n / total >= mult * med - 1e-12
+                    t["usual"] = {"n": n, "total": total, "share": n / total, "median": med, "median_n": med_n, "runs": len(hist), "over": over[id(t)], "norm": "share"}
+                    notes.append(f"{t['key']}: {n} заглавия ({pct(n / total)} от {total}), обичайно {pct(med)} (медианата на дела в последните {len(hist)} {what}; "
+                                 f"като брой — {fmt(med_n)}) — " + (f"над {fmt(mult)}× → може в топ 3" if over[id(t)] else f"под {fmt(mult)}× → „Още теми“"))
+                else:
+                    med = med_n
+                    over[id(t)] = ok[id(t)] = n >= mult * med
+                    t["usual"] = {"n": n, "median": med, "median_n": med_n, "runs": len(hist), "over": over[id(t)], "norm": "count"}
+                    notes.append(f"{t['key']}: {n} заглавия, обичайно {fmt(med)} (медианата на последните {len(hist)} {what}) — "
+                                 + (f"над {fmt(mult)}× → може в топ 3" if over[id(t)] else f"под {fmt(mult)}× → „Още теми“"))
             else:
                 t["usual"] = {"n": n, "median": None, "runs": len(hist), "over": None}
         elif use_person and not t.get("kind"):
