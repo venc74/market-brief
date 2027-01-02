@@ -1335,12 +1335,22 @@ def run(recompute: dict | None = None) -> dict:
     if biotech_out:
         biotech_out = {**biotech_out, "move": steps.step("biotech_move", _biotech_move, fallback=None, label="Движението на кошницата „Биотехнологии“",
                                                          consequence="груповото движение в биотеха не е проверено днес")}
+    # 02.01.2027 (news-0201, т. 35 / 36 / 7): тикърът до името във всяка новина за компания — един модул (src/company_tickers.py), кеш в data/, таван на времето;
+    # провал → новините излизат без тикър, брифът не спира
+    def _company_tickers():
+        from src import company_tickers as ct
+        return ct.annotate_brief(today, news=news, crypto=crypto, robotics=robotics_out, biotech=biotech_out, watch=watch_rows,
+                                 themes=list(news_aggregator.LAST_THEMES) + list(news_aggregator.LAST_THEMES_MORE), names=_display_names(),
+                                 pool=list(news_aggregator.LAST_RAW) + list(news_aggregator.LAST_FRONT))
+    company_tickers = steps.step("company_tickers", _company_tickers, fallback=None, enabled=bool(config.ENABLE_COMPANY_TICKERS and config.ENABLE_NEWS),
+                                 label="Тикърите до имената в новините", consequence="новините са без тикър до името днес")
     # 24.12.2026 (gap-2412, т. 1): проверените бари от това пускане → data/bar_record/<ден>.json (първият проверен запис остава; пазят се BAR_RECORD_KEEP_SESSIONS сесии)
     bar_record_out = steps.step("bar_record", bar_record.save, fallback=None, enabled=bool(config.BAR_RECORD), label="Записът на проверените дневни бари",
                                 failed_if=lambda v: (v or {}).get("error"),
                                 consequence="дупка в историята на Yahoo за днешните сесии ще се попълва само от брифа и от Yahoo")
     brief = {
         "bar_record": bar_record_out,                                    # 24.12.2026 (gap-2412): {"days": {ден: {"added", "total"}}, "removed", "bytes"}
+        "company_tickers": company_tickers,                              # 02.01.2027 (news-0201, т. 35): редове, търсени / от кеша / непроверени, секунди
         "robotics": robotics_out,                                        # 19.12.2026 (Д)
         "biotech": biotech_out,                                          # 23.12.2026 (пакет 28.12, В)
         "group_moves": group_moves_out,                                  # 04.12.2026 (А1а): най-горе на страницата

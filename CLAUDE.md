@@ -354,6 +354,12 @@ src/news_quality.py    — (24.12, fixes-2812) новините в „Робот
                          от 24.12 (след fixes-2812-v, т. 3) — финансиране / инвестиция / сделка с обявена сума под NEWS_QUALITY_SMALL_USD ($20 млн; small_money) — в одита (новините,
                          историите, събитията „сделка“ / „емисия“ — белег small), освен за компания от кошницата или наш тикър с ход ≥ 5% след новината; сума без мащаб
                          („deal worth over $250“, „$2.2 Bln“) — не се знае; поръчки / договори — не
+src/company_tickers.py — (02.01.2027, news-0201 т. 35 / 36 / 7) тикърът до името във ВСЯКА новина за компания (Значими новини, Топ теми, Роботика — истории, списък, новите имена,
+                         Биотехнологии, Крипто, наблюдаваните, карето, имейлът) — ЕДИН модул: имената от заглавието (познатите — кошниците / универсът / config.COMPANY_FACTS;
+                         непознатите — по наставка, подлог, роля, притежателно, борсов символ), сверка по ЦЯЛОТО име (name_match — „Prestige Biopharma“ ≠ PBH), после картата на SEC
+                         и търсачката на Yahoo (кеш data/company_tickers.json, таван COMPANY_TICKERS_BUDGET_SEC / _PREOPEN_SEC, провал → „не се провери“, брифът не спира);
+                         „GOOGL“ / „9660.HK“ / „RICFY, OTC“ (само извънборсов запис) / „част от Ant Group, не се търгува“ / „без тикър“ (само с доказателство) / „тикър: не е намерен“;
+                         до 3 на ред; „наши тикъри: …“ отпада (маркира се „наш“); стъпка company_tickers (в 15:05 — сутрешната, recompute KEEP; новите заглавия в карето — preopen.news_refresh)
 src/magic_formula.py   — Magic Formula cross-check (MF✓); src/correlation_check.py — информационен флаг за корелация между Action кандидатите
 src/splits_calendar.py — предстоящи сплитове за текущата седмица (Nasdaq); src/net_utils.py — fetch_with_timeout около бавни Yahoo заявки
 run_tests.py, test_*.py — всички тестове (python run_tests.py [име ...]); без мрежа, без секрети, без запис в docs/ и data/ (иначе провал); същото пуска tests.yml при push
@@ -462,6 +468,10 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
 - dates-2912 (24.12): `ENABLE_RELEASE_DATES = 1` (0 — датите по календара, както до 24.12), `RELEASE_DATES_UA`, `RELEASE_DATES_TIMEOUT_SEC = 15`, `RELEASE_DATES_BEA_URL`,
   `RELEASE_DATES_CENSUS_URLS`, `RELEASE_DATES_FED_URL`, `RELEASE_DATES_MATCH_DAYS = 3` (с 10 — Building Permits от Nasdaq 25.11 срещу Census 18.11 би се преместил погрешно),
   `RELEASE_DATES_KEEP_BACK_DAYS / AHEAD_DAYS = 14 / 45`, `FEDERAL_OFFICE_CLOSURES`, `BLS_RELEASE_DATES` (да се допълва), `BLS_RELEASE_DATES_SOURCE`, `BLS_RELEASE_DATES_WARN_DAYS = 30`
+- news-0201 (02.01.2027, т. 35 / 7): `ENABLE_COMPANY_TICKERS = 1` (0 — „наши тикъри: …“ както до 02.01), `COMPANY_TICKERS_CACHE_NAME`, `COMPANY_TICKERS_BUDGET_SEC = 45`,
+  `COMPANY_TICKERS_BUDGET_PREOPEN_SEC = 15`, `COMPANY_TICKERS_TIMEOUT_SEC = 8`, `COMPANY_TICKERS_WORKERS = 4`, `COMPANY_TICKERS_MAX_PER_ROW = 3`, `COMPANY_TICKERS_TTL_DAYS`,
+  `COMPANY_TICKERS_SEARCH_URL`, `COMPANY_US_EXCHANGES` / `COMPANY_OTC_EXCHANGES` / `COMPANY_SECONDARY_EXCHANGES` (редът на борсите), `COMPANY_PARTIAL_STOP`, `COMPANY_PRIVATE_RE`,
+  `COMPANY_PRIVATE_NEAR_RE`, `COMPANY_NOT_NAMES`, `COMPANY_KNOWN_NAMES`, `COMPANY_FACTS` (дъщерни → майката, частните — само установено)
 - fixes-2812-v (24.12): `BIOTECH_MAIN_WIDE_PUBLISHERS = 5` (на главната на биотеха — широко отразено първо; с хода ≥ `NEWS_QUALITY_MOVE_PCT`)
 - След fixes-2812-v (24.12): `BIOTECH_DX_OTC_SKIP = 1`, `BIOTECH_REG_VERB_RE`, `BIOTECH_DX_RE`, `BIOTECH_OTC_RE` (т. 2 — тест / диагностика, без рецепта — вън от темата); `NEWS_QUALITY_SMALL_USD = 20e6` (т. 3 — финансиране / сделка под прага — в одита)
 - fixes-2812 (24.12): `BAR_UNIVERSE_FILL = 1`, `RECOMPUTE_UNIVERSE_STALE_SHARE = 0.05` (т. 1–2 — застоял универс от записа, преизчисляване само с recompute_base);

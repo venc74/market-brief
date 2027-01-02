@@ -1,7 +1,7 @@
 {% if mp.themes %}
 <section class="mp-box themes">
   <h2>Топ теми</h2>{{ mp_warn("themes") }}
-  {% macro theme_row(t) %}<div class="mp-row"><b>{{ t.label }}</b>{% if t.new %} <span class="mp-new">ново</span>{% endif %} — {{ t.headline }} <span style="color:var(--muted)">· {{ t.n }} изд.</span></div>{% endmacro %}
+  {% macro theme_row(t) %}<div class="mp-row"><b>{{ t.label }}</b>{% if t.new %} <span class="mp-new">ново</span>{% endif %} — {{ t.headline }}{% if t.cos %} · {{ t.cos }}{% endif %} <span style="color:var(--muted)">· {{ t.n }} изд.</span></div>{% endmacro %}
   {% for t in mp.themes.top %}{{ theme_row(t) }}{% endfor %}
   {% if mp.themes.more %}<div class="mp-sub">Още теми</div>{% for t in mp.themes.more %}{{ theme_row(t) }}{% endfor %}{% endif %}
   {% call mp_how() %}Заглавията от всички източници, групирани по общи имена; тема е група от поне {{ theme_min_pub }} издателя или {{ theme_min_n }} заглавия. „изд.“ — издателите, които пишат по нея.{% endcall %}

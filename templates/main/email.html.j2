@@ -33,7 +33,7 @@
     {% if mp.overnight.futures %}<div>{% for f in mp.overnight.futures %}{{ f.name }} <span style="{{ sig(f.chg) }}">{{ f.text[f.name|length + 1:] }}</span>{{ " · " if not loop.last else "" }}{% endfor %}</div>{% endif %}
   </td></tr>{% endif %}
   {% if mp.themes %}<tr><td style="padding:12px 28px;border-bottom:1px solid #e5e7eb;font-size:13px;color:#111827;line-height:1.5">{{ head("Топ теми") }}{{ warns("themes") }}
-    {% for t in mp.themes.top + mp.themes.more %}<div><b>{{ t.label }}</b> — {{ t.headline }} <span style="{{ mu }}">· {{ t.n }} изд.</span></div>{% endfor %}
+    {% for t in mp.themes.top + mp.themes.more %}<div><b>{{ t.label }}</b> — {{ t.headline }}{% if t.cos %} · {{ t.cos }}{% endif %} <span style="{{ mu }}">· {{ t.n }} изд.</span></div>{% endfor %}
   </td></tr>{% endif %}
   {{ robotics }}
   {{ news }}

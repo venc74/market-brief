@@ -1146,6 +1146,80 @@ NEWS_QUALITY_SMALL_USD = float(os.getenv("NEWS_QUALITY_SMALL_USD", 20e6))
 # самата статия не е достъпна без заобикаляне: therobotreport.com връща 403 на скрипт (Cloudflare — и фийдът, и /wp-json/), а връзката от Google News води към страницата
 # за съгласие (consent.google.com) — проверено 24.12. Затова: без втори издател такава статия не се брои за нова. Празно — без правилото.
 NEWS_REPRINT_SOURCES = os.getenv("NEWS_REPRINT_SOURCES", "The Robot Report")
+
+# ══ news-0201 (02.01.2027, т. 35 / 36 / 7 / 32): тикърът до името във всяка новина за компания — ЕДИН модул (src/company_tickers.py) ═══════════════════════
+# Борсова компания (на която и борса да е) → тикърът във вида на Yahoo; дъщерна → майката (само установено); не се търгува → „без тикър“ (само с доказателство);
+# неясно → „тикър: не е намерен“ — никога не се гадае. Сверката — по ЦЯЛОТО име (т. 36: „Prestige Biopharma“ ≠ Prestige Consumer Healthcare, PBH).
+ENABLE_COMPANY_TICKERS = int(os.getenv("ENABLE_COMPANY_TICKERS", 1))              # 0 — „наши тикъри: …“ под новините, както до 02.01
+COMPANY_TICKERS_CACHE_NAME = "company_tickers.json"                                # data/ — името → записът (status, тикър, борса, доказателство, датата)
+COMPANY_TICKERS_BUDGET_SEC = float(os.getenv("COMPANY_TICKERS_BUDGET_SEC", 45))    # таванът на търсенето в Yahoo за едно сутрешно пускане (кешът — без таван)
+COMPANY_TICKERS_BUDGET_PREOPEN_SEC = float(os.getenv("COMPANY_TICKERS_BUDGET_PREOPEN_SEC", 15))   # в 15:05 — новите заглавия след сутринта
+COMPANY_TICKERS_TIMEOUT_SEC = float(os.getenv("COMPANY_TICKERS_TIMEOUT_SEC", 8))   # една заявка
+COMPANY_TICKERS_WORKERS = int(os.getenv("COMPANY_TICKERS_WORKERS", 4))            # паралелни заявки
+COMPANY_TICKERS_MAX_PER_ROW = int(os.getenv("COMPANY_TICKERS_MAX_PER_ROW", 3))    # „повече компании в заглавието → всички, до 3“
+COMPANY_TICKERS_TTL_DAYS = {"listed": 60, "private": 30, "not_found": 7}           # кешът: непровереното (мрежа / таван) не се пази
+COMPANY_TICKERS_SEARCH_URL = os.getenv("COMPANY_TICKERS_SEARCH_URL",
+                                       "https://query2.finance.yahoo.com/v1/finance/search?q={q}&quotesCount=8&newsCount=0&listsCount=0")
+# кодовете на борсите в търсачката на Yahoo: основните американски; извънборсовите (OTC); вторичните записи (не са домашната борса на дружеството)
+COMPANY_US_EXCHANGES = ("NMS", "NGM", "NCM", "NYQ", "ASE", "PCX", "BTS")
+COMPANY_OTC_EXCHANGES = ("PNK", "OQX", "OQB", "OBB", "OEM", "OGM")
+COMPANY_SECONDARY_EXCHANGES = ("FRA", "MUN", "STU", "DUS", "HAM", "HAN", "BER", "VIE", "MEX", "SAO", "NEO", "CXE", "IOB", "BUE", "SGO", "EBS")   # GER (XETRA) — домашната за .DE
+# първата дума на наше име, която е и обща дума в заглавията („Core inflation“ ≠ Core & Main, 28.12)
+COMPANY_PARTIAL_STOP = frozenset({"CORE", "TARGET", "BLOCK", "GAP", "BALL", "MATCH", "SNAP", "SQUARE", "SUMMIT", "PROGRESSIVE", "UNIVERSAL", "GLOBE", "EQUITY", "PRIME"})
+# доказателство в заглавието за самата компания, че не се търгува (до името или при името като подлог); „оценка“ — само заедно с финансиране
+COMPANY_PRIVATE_RE = (r"(?i)\bseries [a-h]\b|\bseed (?:round|funding|financing)\b|\bpre-?IPO\b|\bIPO[- ]aspirant\b|\bprivately[- ]held\b|\bpost-money\b|"
+                      r"\b(?:plans?|planning|files?|filed|filing|eyes|eyeing|preps?|prepares?|preparing|mulls?|weighs?|considers?|seeks?|seeking|targets?|readies)\b[^.;]{0,40}\bIPO\b")
+COMPANY_PRIVATE_NEAR_RE = r"(?i)\b(?:start-?up|IPO[- ]aspirant|privately[- ]held|unicorn)\s+(?:[\w-]+\s+){0,2}$"    # думата точно преди името („startup Tiger Robot“)
+# не са компании (единична дума / първата дума на подлога): личности, институции, издатели, индекси, суровини, монети, общи думи от заглавията
+COMPANY_NOT_NAMES = frozenset({
+    "TRUMP", "XI", "PUTIN", "WARSH", "BESSENT", "POWELL", "LAGARDE", "HUANG", "JENSEN", "MUSK", "ELON", "LUTNICK", "VANCE", "RUBIO", "HEGSETH", "ZELENSKYY", "ZELENSKIY",
+    "TAKAICHI", "MERZ", "CARNEY", "DIMON", "KASHKARI", "WALLER", "GOOLSBEE", "MUSALEM", "GREER", "HAMMACK", "MODI", "NETANYAHU", "KHAMENEI", "MACRON", "STARMER",
+    "MILEI", "LULA", "ERDOGAN", "BUFFETT", "ALTMAN", "AMODEI", "ZUCKERBERG", "BEZOS", "NADELLA", "PICHAI", "FEUERSTEIN", "SAYLOR", "POPE", "KING", "QUEEN", "JUDGE",
+    "COURT", "CONGRESS", "SENATE", "HOUSE", "DEMOCRATS", "DEMOCRAT", "REPUBLICANS", "REPUBLICAN", "GOP", "WHITE", "PENTAGON", "TREASURY", "TREASURIES", "FED", "FEDERAL",
+    "SEC", "CFTC", "FTC", "FCC", "DOJ", "FBI", "FDA", "EMA", "CHMP", "MHRA", "NMPA", "CDC", "NIH", "HHS", "CMS", "FAA", "EPA", "IRS", "BOJ", "BOE", "ECB", "PBOC",
+    "RBA", "RBI", "SNB", "IMF", "OPEC", "OPEC+", "NATO", "WHO", "UN", "EU", "WTO", "G7", "G20", "IRGC", "HEZBOLLAH", "HAMAS", "HOUTHIS", "TALIBAN", "NYSE", "NASDAQ",
+    "CME", "S&P", "DOW", "NIKKEI", "KOSPI", "HANG", "STOXX", "FTSE", "DAX", "BITCOIN", "ETHEREUM", "SOLANA", "XRP", "ETF", "ETFS", "GOLD", "SILVER", "OIL", "BRENT",
+    "WTI", "COPPER", "REUTERS", "CNBC", "BLOOMBERG", "AP", "FT", "WSJ", "AXIOS", "FIRSTFT", "BREAKINGVIEWS", "EXCLUSIVE", "BREAKING", "UPDATE", "WATCH", "VIDEO",
+    "ANALYSIS", "OPINION", "LIVE", "PHOTOS", "TAKEAWAYS", "INVESTORS", "TRADERS", "STOCKS", "STOCK", "SHARES", "MARKETS", "MARKET", "WALL", "STREET", "WEEK",
+    "YEAR", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY", "JANUARY", "FEBRUARY", "MARCH", "APRIL", "JUNE", "JULY", "AUGUST",
+    "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER", "CHRISTMAS", "EASTER", "SANTA", "DRUGMAKERS", "BIOTECHS", "BANKS", "AUTOMAKERS", "CHIPMAKERS", "LAWMAKERS",
+    "REGULATORS", "OFFICIALS", "SOURCES", "ANALYSTS", "ECONOMISTS", "US", "U.S.", "U.S", "USA", "UK", "GOVERNMENT", "MINISTRY", "STATE", "POLICE", "ARMY", "MILITARY",
+    "NAVY", "GOVERNOR", "PRESIDENT", "MINISTER", "PM", "CEO", "CHIEF", "FOUNDER", "CHAIRMAN", "TOP", "HOW", "WHY", "WHAT", "THESE", "THIS", "MEET", "INSIDE", "AI",
+    "CRYPTO", "STABLECOIN", "STABLECOINS", "ROBOT", "ROBOTS", "HUMANOID", "HUMANOIDS", "PHASE", "FUTURES", "YIELDS", "RATES", "DOLLAR", "EURO", "YEN", "YUAN"})
+# установени факти: марка / дъщерна → майката; частна компания; тикър, който търсачката не намира по марката — всеки с източника
+# познати имена на компании — кандидат и когато не са подлог („… on Coinbase and Kalshi“); тикърът пак — през фактите / нашите имена / SEC / Yahoo с пълна сверка
+COMPANY_KNOWN_NAMES = ("Nvidia", "Anthropic", "OpenAI", "SpaceX", "Binance", "Samsung", "SK Hynix", "TSMC", "SoftBank", "Aramco", "Huawei", "Alibaba", "Baidu", "Tencent",
+                       "Xiaomi", "BYD", "Meituan", "ByteDance", "TikTok", "Coinbase", "Tether", "Kalshi", "Polymarket", "OKX", "BlackRock", "JPMorgan", "Goldman Sachs",
+                       "Citigroup", "Microsoft", "Google", "Alphabet", "Amazon", "Apple", "Meta", "Tesla", "Intel", "AMD", "Micron", "Broadcom", "Oracle", "Palantir",
+                       "CoreWeave", "Netflix", "Disney", "Boeing", "Walmart", "Qualcomm", "Nike", "UBS", "Deutsche Bank", "Barclays", "HSBC", "Nomura", "Sberbank",
+                       "Robinhood", "Strategy", "MicroStrategy", "Marex", "Kraken", "Gemini", "Bullish", "Galaxy Digital", "Figure AI", "Physical Intelligence", "Unitree",
+                       "ASML", "Naver", "Kakao", "Sony", "Toyota", "Honda", "Nissan", "Volkswagen", "Stellantis", "Mercedes-Benz", "BMW", "Siemens", "Nestle", "Novartis",
+                       "Roche", "Sanofi", "Novo Nordisk", "AstraZeneca", "GSK", "Pfizer", "Merck", "Bayer", "Eli Lilly", "Lilly", "Gilead", "Amgen", "AbbVie", "Moderna", "BioNTech")
+COMPANY_FACTS = {
+    "Google": {"ticker": "GOOGL", "src": "Alphabet Inc. (клас A); търсачката на Yahoo по „Google“ дава Alphabet (GOOG) — 02.01.2027"},
+    "YouTube": {"parent": "Alphabet", "parent_ticker": "GOOGL", "src": "дъщерна на Alphabet"},
+    "Waymo": {"parent": "Alphabet", "parent_ticker": "GOOGL", "src": "дъщерна на Alphabet"},
+    "DeepMind": {"parent": "Alphabet", "parent_ticker": "GOOGL", "src": "Google DeepMind — част от Alphabet"},
+    "Facebook": {"ticker": "META", "src": "Meta Platforms"},
+    "Instagram": {"parent": "Meta", "parent_ticker": "META", "src": "част от Meta Platforms"},
+    "WhatsApp": {"parent": "Meta", "parent_ticker": "META", "src": "част от Meta Platforms"},
+    "AWS": {"parent": "Amazon", "parent_ticker": "AMZN", "src": "Amazon Web Services — част от Amazon"},
+    "TikTok": {"parent": "ByteDance", "src": "TikTok — на ByteDance (частна; търсачката на Yahoo — без запис, 02.01.2027)"},
+    "ByteDance": {"private": True, "src": "частна; търсачката на Yahoo — без запис (02.01.2027)"},
+    "Ant Group": {"private": True, "src": "IPO-то спряно (11.2020); търсачката на Yahoo — без запис (02.01.2027)"},
+    "Robbyant": {"parent": "Ant Group", "src": "заглавията 29–31.12.2026: „Ant Group's robot-brain firm Robbyant“ (Wowtale, Business Upturn)"},
+    "Gucci": {"parent": "Kering", "parent_ticker": "KER.PA", "src": "марка на Kering (Euronext Paris)"},
+    "SpaceX": {"ticker": "SPCX", "src": "Space Exploration Technologies Corp. (Nasdaq) — търсачката на Yahoo 02.01.2027"},
+    "Samsung": {"ticker": "005930.KS", "src": "Samsung Electronics (Корейската борса); друга компания от групата се назовава с името си (Samsung Biologics, Samsung SDI)"},
+    "SK Hynix": {"ticker": "000660.KS", "src": "SK hynix Inc. (Корейската борса)"},
+    "TSMC": {"ticker": "TSM", "src": "Taiwan Semiconductor Manufacturing (NYSE; домашната — 2330.TW)"},
+    "Aramco": {"ticker": "2222.SR", "src": "Saudi Arabian Oil Company (Tadawul)"},
+    "Huawei": {"private": True, "src": "частна (собственост на служителите)"},
+    "Binance": {"private": True, "src": "частна криптоборса"},
+    "Tether": {"private": True, "src": "частен емитент на USDT"},
+    "OKX": {"private": True, "src": "частна криптоборса"},
+    "Lilly": {"ticker": "LLY", "src": "Eli Lilly and Company"},
+}
 ROBOTICS_MAIN_ROWS = int(os.getenv("ROBOTICS_MAIN_ROWS", 5))              # fixes-2812-б (т. 1): на главната — до 5 реда (историите в новините първи); останалото — в одита
 # думите за темата „Биотехнологии“ (заглавие без тях и без име от кошницата / събитие — не е по темата)
 BIOTECH_WORDS = ["biotech", "biopharma", "pharma", "pharmaceutical", "drug", "drugmaker", "medicine", "therapy", "therapies", "therapeutic", "therapeutics", "treatment",

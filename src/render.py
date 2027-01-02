@@ -627,6 +627,19 @@ def group_moves_ctx(brief: dict | None) -> dict | None:
     return {"rows": rows, "rules": rules, "all_none": all(r.get("none") for r in rows)} if rows else None
 
 
+def new_name_tick(x: dict) -> str:
+    """
+    02.01.2027 (news-0201, т. 7): скобата след „Ново име в темата“ — от общия модул (кошницата, SEC, Yahoo и чуждите борси): „1236.HK“; „без тикър“ — само за компания, която
+    не се търгува (установено); „тикър: не е намерен“ — неясно; непроверено днес — „тикър: не се провери“. Стар бриф (без "companies") — както до 02.01. Чиста функция.
+    """
+    cs = x.get("companies")
+    if not isinstance(cs, list):
+        return x.get("ticker") or "без тикър"
+    from src import company_tickers as _ct
+    t = _ct.tick(cs[0]) if cs else None
+    return t or x.get("ticker") or "тикър: не се провери"
+
+
 def robotics_ctx(brief: dict | None) -> dict | None:
     """
     19.12.2026 (пакет 19.12, Д5 / Д6): блокът „Тема: Роботика“ — разгърнат само когато има нещо (тема в новините, групово движение, ново име, тикър от кошницата в
@@ -660,7 +673,7 @@ def robotics_ctx(brief: dict | None) -> dict | None:
     nqv = _nq.view(news)                                                           # fixes-2812 (т. 4): качество, не бройка — движението до реда, отхвърлените в одита
     vis = [n for n in nqv["rows"] if str(n.get("headline") or "").lower() not in seen]                    # 22.12.2026 (В1): видимият списък, както при крипто
     moves = [m for m in (((brief.get("preopen") or {}).get("robotics_move")), r.get("move")) if m and m.get("text")]
-    new = [x for x in r.get("new_names") or [] if x.get("ticker") not in watched]
+    new = [{**x, "tick_txt": new_name_tick(x)} for x in r.get("new_names") or [] if x.get("ticker") not in watched]
     hits = [{"ticker": t, "name": src[t].get("name"), "where": " и ".join(w), "src": ", ".join(src[t].get("src") or [])} for t, w in where.items()]
     notes = [f"съставът на {f} не се изтегли ({d['error']})" + (f" — ползва се от {dm(d.get('as_of'))}" if d.get("as_of") else "") for f, d in funds.items() if d.get("error")]
     errs = news.get("errors") or {}
@@ -699,9 +712,10 @@ def _robotics_email(brief: dict) -> str:
     ln = lambda s: f'<div style="margin:3px 0">{s}</div>'
     top = str(((brief.get("robotics") or {}).get("move") or {}).get("text") or "").replace("Движение на предишната сесия: ", "")   # 22.12.2026 (Б3): вече е най-горе
     body = "".join(ln(_e(m)) for m in c["moves"] if m != top)
-    body += "".join(ln(f'„{_e(s["headline"])}“ <span style="color:#6b7280">({_e(s.get("source") or "")} · {s["n_publishers"]} издателя)</span>') for s in c["main_stories"])   # fixes-2812-б: като главната
+    body += "".join(ln(f'„{_e(s["headline"])}“ <span style="color:#6b7280">({_e(s.get("source") or "")} · {s["n_publishers"]} издателя'
+                       + (f' · {_e(companies_text(s))}' if companies_text(s) else "") + ')</span>') for s in c["main_stories"])   # fixes-2812-б: като главната; т. 35 — тикърите
     if c["new"]:
-        body += ln("Ново име в темата: " + "; ".join(_e(f"{x['name']} ({x.get('ticker') or 'без тикър'})") for x in c["new"]))
+        body += ln("Ново име в темата: " + "; ".join(_e(f"{x['name']} ({x['tick_txt']})") for x in c["new"]))
     if c["hits"]:
         body += ln("В скенерите: " + "; ".join(_e(f"{h['ticker']} · {h['name']} — {h['where']}") for h in c["hits"]))
     for n in c.get("main_list") or []:                                              # 22.12.2026 (В1): новините — по една на ред, с превода; fixes-2812-б: до 5, като главната
@@ -713,6 +727,16 @@ def _robotics_email(brief: dict) -> str:
     if c["notes"]:
         body += f'<div style="color:#b45309;font-size:11px">⚠ {_e("; ".join(c["notes"]))}</div>'
     return (f'<tr><td style="padding:12px 28px;border-bottom:1px solid #e5e7eb;font-size:13px;color:#111827"><div style="font-weight:bold;margin-bottom:4px">Тема: Роботика</div>{body}</td></tr>')
+
+
+def _subject_tick(e: dict) -> str | None:
+    """т. 35: събитие без тикър в САЩ — скобата на подлога от общия модул („950210.KS“, „без тикър“, „тикър: не е намерен“); None — няма запис за подлога. Чиста функция."""
+    if e.get("ticker") or not isinstance(e.get("companies"), list):
+        return None
+    from src import company_tickers as _ct
+    nm = _ct.tokens(e.get("name"))
+    c = next((c for c in e["companies"] if nm and (_ct.tokens(c.get("name")) == nm or _ct.name_match(e.get("name") or "", c.get("name") or ""))), None)
+    return _ct.tick(c) if c else None
 
 
 def biotech_ctx(brief: dict | None) -> dict | None:
@@ -751,6 +775,7 @@ def biotech_ctx(brief: dict | None) -> dict | None:
                     "pm_txt": f"премаркет {pct(p['pct'])} ({dm(p.get('date'))})" if isinstance(p.get("pct"), (int, float)) else "",
                     "partners_txt": ("с " + ", ".join(e["partners"][:2])) if e.get("partners") else "", "n_more": max(0, len(e.get("publishers") or []) - 1),
                     "no_us_txt": "без тикър в САЩ" if not e.get("ticker") else "",           # 28.12-б (т. 6): Zealand, Camurus — като при роботиката
+                    "subj_tick": _subject_tick(e),                                   # 02.01.2027 (т. 35): тикърът на подлога на която и борса да е (950210.KS, ZEAL.CO)
                     "repeat_txt": f"вече показано като новина на {dm(e['repeat'])} — само в одита" if e.get("repeat") else    # fixes-2812-v (т. 3)
                                   f"сума под ${config.NEWS_QUALITY_SMALL_USD / 1e6:.0f} млн ({e['small']}) без ход ≥ {config.NEWS_QUALITY_MOVE_PCT:g}% след новината — само в одита"
                                   if e.get("small") else ""})                      # 24.12.2026 (след fixes-2812-v, т. 3)
@@ -913,7 +938,30 @@ def news_meta(n: dict) -> dict | None:
     forced = (("добавено от кода — тема на деня" + (f" „{n['forced_theme']}“" if n.get("forced_theme") else "")) if fo == "theme"
               else "добавено от кода — наш тикър" if fo == "ours" else None)
     return {"bg": n.get("headline_bg"), "note": n.get("translation_note"), "when": f"{p[8:10]}.{p[5:7]} {p[11:16]} UTC" if len(p) >= 16 else "",
-            "ours": ", ".join(n.get("ours") or []) or "няма", "forced": forced}
+            "ours": ", ".join(n.get("ours") or []) or "няма", "forced": forced, "cos": companies_text(n)}
+
+
+def companies_text(n: dict | None, skip=None) -> str | None:
+    """
+    02.01.2027 (news-0201, т. 35): компаниите от заглавието с тикъра си („Google (GOOGL) · TikTok (част от ByteDance, не се търгува)“; нашият — „(REGN, наш)“). None — редът е
+    отпреди правилото (стар бриф: остава „наши тикъри: …“); "" — заглавието не назовава компания. skip — тикър / име, което вече е на реда (наблюдаваният, подлогът на
+    събитието в биотеха). Чиста функция.
+    """
+    if not isinstance(n, dict) or not isinstance(n.get("companies"), list):
+        return None
+    from src import company_tickers as _ct, news_quality as _nq
+    sk = {skip} if isinstance(skip, str) else set(skip or ())
+    sk_tok = [_ct.tokens(x) for x in sk if x]
+    mv = n.get("moves_seen") or {}                                                  # т. 32: компанията от кошницата — и последният дневен ход с датата
+    out = []
+    for c in n["companies"]:
+        if c.get("ticker") in sk or c.get("parent_ticker") in sk or any(t and _ct.tokens(c.get("name")) == t for t in sk_tok):
+            continue
+        lb = _ct.label(c)
+        if lb:
+            m = mv.get(c.get("ticker")) if c.get("status") == "listed" else None
+            out.append(lb + (f" {_nq.day_move_text(m)}" if m and m.get("when") != "none" else f" · {_nq.day_move_text(m)}" if m else ""))
+    return " · ".join(out)
 
 
 def news_meta_email(n: dict) -> str:
@@ -922,7 +970,8 @@ def news_meta_email(n: dict) -> str:
         return ""
     line = (f'<div style="color:#111827;font-size:12.5px">{_e(m["bg"])}</div>' if m["bg"] else
             f'<div style="color:#b45309;font-size:12px">{_e(m["note"] or "")}</div>' if m["note"] else "")
-    return line + (f'<div style="color:#6b7280;font-size:11.5px">{_e(n.get("source") or "")}' + (f' · {m["when"]}' if m["when"] else "") + f' · наши тикъри: {_e(m["ours"])}'
+    tick = (f' · наши тикъри: {_e(m["ours"])}' if m["cos"] is None else f' · {_e(m["cos"])}' if m["cos"] else "")     # 02.01.2027 (т. 35): тикърите от заглавието
+    return line + (f'<div style="color:#6b7280;font-size:11.5px">{_e(n.get("source") or "")}' + (f' · {m["when"]}' if m["when"] else "") + tick
                    + (f' · {_e(m["forced"])}' if m.get("forced") else "") + '</div>')
 
 
@@ -1691,6 +1740,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         news=brief.get("news", []),
         news_window_note=news_window_note(brief.get("news_window")),     # 02.11.2026 (т. 4): прозорецът и обхватът на източниците
         news_meta=news_meta,                                              # 20.11.2026 (пакет 20.11, т. 1): превод, час, наши тикъри
+        companies_text=companies_text,                                    # 02.01.2027 (news-0201, т. 35): тикърите от заглавието
         nov=novelty_ctx(brief),                                           # 20.11.2026 (пакет 20.11, т. 2): „Нови днес“ във всеки скрийнър
         news_sources_alert=news_sources_alert(brief.get("news_window")),      # 18.11.2026 (спешно, т. 1): празен / паднал източник — червен ред
         news_pool_note=news_pool_note(brief.get("news_window"), brief.get("news_diag")),

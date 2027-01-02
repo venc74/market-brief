@@ -1376,6 +1376,15 @@ def news_refresh(brief: dict | None, now_utc, *, records: list | None = None, wa
     except Exception as e:
         out["error"] = f"{type(e).__name__}"
         print(f"[preopen] новините след сутрешния бриф: {type(e).__name__}: {e}")
+    if config.ENABLE_COMPANY_TICKERS and not out.get("error"):
+        try:                                                                        # 02.01.2027 (news-0201, т. 35): тикърите и в карето — по-малък таван, кешът от утрото
+            from src import company_tickers as ct
+            out["company_tickers"] = ct.annotate_brief(now.tz_convert(NY).date().isoformat(), themes=list(out.get("themes") or []) + list(out.get("themes_more") or []),
+                                                       news=out.get("ours") or [], names=(brief or {}).get("names") or {}, pool=new,
+                                                       budget_sec=config.COMPANY_TICKERS_BUDGET_PREOPEN_SEC, field_news="title")
+        except Exception as e:
+            out["company_tickers"] = {"error": f"{type(e).__name__}"}
+            print(f"[preopen] тикърите до имената: {type(e).__name__}: {e}")
     return out
 
 

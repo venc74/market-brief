@@ -210,7 +210,8 @@ def themes(brief: dict) -> dict | None:
     def row(t: dict) -> dict:
         names = _tt.names_of(t)
         return {"label": t.get("key") or "", "headline": strip_tail(t.get("headline"), t.get("source")), "n": t.get("n_publishers"),
-                "new": bool(at and t.get("new_theme") and not any(names & w for w in was))}
+                "new": bool(at and t.get("new_theme") and not any(names & w for w in was)),
+                **({"cos": cos} if (cos := render.companies_text(t)) is not None else {})}     # 02.01.2027 (т. 35): тикърите от заглавието; стар бриф — без ключа
     return {"top": [row(t) for t in top], "more": [row(t) for t in more or []]}
 
 
