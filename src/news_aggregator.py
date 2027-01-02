@@ -981,6 +981,94 @@ def basket_pick(news: list[dict], pool_all: list[dict] | None, matchers: list | 
     return out
 
 
+# 02.01.2027 (news-0201 т. 40): насрочените събития от нашия календар — видът и как се познава заглавието за тях
+SCHEDULED: list = []          # main: scheduled_events(предишният бриф) — преди стъпката „news“
+_SCHED_KINDS = [("fed", "decision", None, r"\b(?:Fed|FOMC|Federal Reserve|Powell)\b.{0,80}\b(?:rates?|cuts?|hikes?|holds?|keeps?|leaves?|decision|statement|policy)\b"),
+                ("fed", "press", None, r"\bPowell\b|\b(?:Fed|FOMC)\b.{0,60}\b(?:press conference|news conference)\b"),
+                ("fed", "minutes", None, r"\b(?:Fed|FOMC|Federal Reserve)\b.{0,60}\bminutes\b|\bminutes\b.{0,60}\b(?:Fed|FOMC)\b"),
+                ("econ", "CPI", r"\bCPI\b|Consumer Price", r"\bCPI\b|\bconsumer prices?\b|\bconsumer price index\b|\binflation\b"),
+                ("econ", "NFP", r"Non-?Farm|Nonfarm|Employment Situation|Payrolls",
+                 r"\bpayrolls?\b|\bjobs report\b|\bnon-?farm\b|\bjob (?:growth|gains)\b|\bunemployment rate\b|\b(?:employers|economy) added\b"),
+                ("econ", "PCE", r"\bPCE\b|Personal (?:Income|Spending|Consumption)",
+                 r"\bPCE\b|\bpersonal (?:consumption|income|spending)\b|\bconsumer spending\b|\b(?:Fed['’]s )?(?:preferred|favou?red) inflation (?:gauge|measure)\b")]
+_SCHED_SUBJ = re.compile(r"^\s*(?:(?:U\.?S\.?|US|American)\s+)?(?:[\w’'-]+\s+){0,2}?(?:Fed|FOMC|Federal Reserve|Powell|CPI|Consumer prices?|Inflation|Payrolls?|Job growth|Jobs|Hiring|Employers|"
+                         r"PCE|Consumer spending|Personal (?:income|spending))\b", re.I)
+# чужда страна в заглавието — не е нашето събитие („UK inflation …“, „Japan’s consumer prices …“)
+_SCHED_FOREIGN = re.compile(r"\b(?:UK|U\.K\.|Britain|British|Japan|Japanese|euro ?zone|Europe|European|ECB|BoE|BOJ|China|Chinese|German[y]?|France|French|Canada|Canadian|"
+                            r"Australia|Australian|India|Indian|Brazil|Mexico|Turkey|Turkish|Russia|Korea|Swiss|Sweden)\b", re.I)
+
+
+def scheduled_events(prev_brief: dict | None, since: dt.datetime | None, now: dt.datetime | None = None) -> list[dict]:
+    """
+    т. 40: насрочените събития от календара на предишния бриф (FOMC — решение, пресконференция, протоколи; CPI, NFP, PCE), които са станали след началото на прозореца
+    (часът в Ню Йорк ≥ since) и до сега → [{"kind", "event", "date", "time_ny", "at_utc", "rx"}]; по вид — веднъж (CPI и Core CPI — едно). Провал → [] и ред в лога. Чиста функция.
+    """
+    try:
+        from zoneinfo import ZoneInfo
+        ny = ZoneInfo("America/New_York")
+        now = now or dt.datetime.now(dt.timezone.utc)
+        out, seen = [], set()
+        for d in ((prev_brief or {}).get("week_calendar") or {}).get("days") or []:
+            for grp, kind, name_rx, rx in _SCHED_KINDS:
+                for e in d.get(grp) or []:
+                    if not isinstance(e, dict) or (grp == "fed" and e.get("kind") != kind) or (grp == "econ" and not re.search(name_rx, e.get("event") or "", re.I)):
+                        continue
+                    hm = (e.get("time_ny") or "00:00")[:5]
+                    try:
+                        at = dt.datetime.combine(dt.date.fromisoformat(e.get("date") or d.get("date")), dt.time(int(hm[:2]), int(hm[3:5])), ny).astimezone(dt.timezone.utc)
+                    except (TypeError, ValueError):
+                        continue
+                    if (since and at < since) or at > now or kind in seen:
+                        continue
+                    seen.add(kind)
+                    out.append({"kind": kind, "event": e.get("event"), "date": e.get("date") or d.get("date"), "time_ny": hm, "at_utc": at.strftime("%Y-%m-%dT%H:%MZ"), "rx": rx})
+        return out
+    except Exception as e:
+        print(f"[news] насрочените събития пропуснати: {type(e).__name__}: {e}")
+        return []
+
+
+def scheduled_pick(news: list[dict], pool_all: list[dict] | None, events: list[dict] | None) -> tuple[list[dict], list[str]]:
+    """
+    т. 40: насрочено събитие (FOMC протоколи 30.12 — „Fed December meeting minutes show strong lean to more rate hikes …“, Reuters) винаги дава заглавие в „Значими новини“:
+    ако нито едно показано заглавие (и „също“) няма събитието за подлог („Fed …“, „US consumer prices …“; 31.12 — само „Short-term Treasury yields inch lower as investors assess Fed
+    minutes“) — кодът добавя заглавие от пула след часа на събитието: с подлога, после от основните фийдове, после най-ранното; без чужда страна („UK inflation …“); само
+    споменаване в пула и споменаване сред показаните — нищо; „също“ — другите издатели. row["forced"] = "calendar", row["forced_event"] — събитието. → (редове, събитията без
+    заглавие в пула — за бележката в одита). Чиста функция.
+    """
+    if not config.NEWS_SCHEDULED_FORCE or not events:
+        return [], []
+    key = lambda t: (t or "").lower()[:90]
+    shown = [x for r in news or [] for x in [r.get("headline")] + [a.get("headline") for a in r.get("also") or []] if x]
+    have = {key(x) for x in shown}
+    out, missing = [], []
+    about = lambda rx, h: bool(rx.search(h or "")) and not _SCHED_FOREIGN.search(h or "")
+    for ev in events:
+        rx = re.compile(ev["rx"], re.I)
+        subj = lambda h: about(rx, h) and bool(_SCHED_SUBJ.search(h))
+        if any(subj(x) for x in shown):                                         # събитието е подлог на показано заглавие
+            continue
+        cands = [r for r in pool_all or [] if r.get("title") and about(rx, r["title"]) and (r.get("published") or "") >= ev["at_utc"] and key(r["title"]) not in have]
+        if not any(subj(r["title"]) for r in cands) and any(about(rx, x) for x in shown):
+            continue                                                            # в пула няма по-добро от споменаването на показаните
+        if not cands:
+            missing.append(f"{ev['event']} ({ev['date'][8:10]}.{ev['date'][5:7]})")
+            continue
+        cands.sort(key=lambda r: (not subj(r["title"]), r.get("source") not in config.NEWS_RSS_FEEDS, r.get("published") or ""))
+        head, rest, pubs = cands[0], [], {cands[0].get("source")}
+        for o in cands[1:]:
+            if o.get("source") not in pubs:
+                rest.append(o); pubs.add(o.get("source"))
+        row = {"headline": head["title"], "source": head.get("source"), "why": "", "forced": "calendar", "forced_event": f"{ev['event']} ({ev['date'][8:10]}.{ev['date'][5:7]})",
+               **({"published": head["published"]} if head.get("published") else {}), **({"link": head["link"]} if head.get("link") else {})}
+        if rest:
+            row["also"] = [{"source": o.get("source"), "headline": o["title"], **({"link": o["link"]} if o.get("link") else {})} for o in rest[:config.NEWS_CODE_PICK_ALSO]]
+        out.append(row)
+        have |= {key(head["title"])} | {key(o["title"]) for o in rest[:config.NEWS_CODE_PICK_ALSO]}
+        shown += [head["title"]]
+    return out, missing
+
+
 def must_show(news: list[dict], themes_: list[dict] | None, pool_all: list[dict] | None, matchers: list | None, max_extra: int | None = None) -> tuple[list[dict], list[str]]:
     """
     04.12.2026 (пакет 30.11–04.12, А4): темите на деня и заглавията за нашите тикъри ВИНАГИ са сред показаните новини. На 02–03.12 темата „Buffett–Berkshire“ беше в „Топ теми“,
@@ -1069,6 +1157,14 @@ def select(pool: list[dict], raw: list[dict], matchers: list | None, max_items: 
             news = list(news) + forced
         except Exception as e:
             print(f"[news] задължителните редове пропуснати: {type(e).__name__}: {e}")
+    sched_missing = []
+    if config.NEWS_SCHEDULED_FORCE and SCHEDULED:                              # 02.01.2027 (т. 40): насроченото събитие — винаги заглавие
+        try:
+            extra, sched_missing = scheduled_pick(news, list(raw) + list(LAST_FRONT), SCHEDULED)
+            forced = list(forced) + extra
+            news = list(news) + extra
+        except Exception as e:
+            print(f"[news] насрочените събития пропуснати: {type(e).__name__}: {e}")
     if config.NEWS_BASKET_FORCE_MAX:                                           # 02.01.2027 (т. 39): кошниците — „наши компании“, до 2 места, само събитие
         try:
             bm = priority_matchers(basket_entries(exclude={str(p.get("ticker") or "").upper() for p in priority or []}))
@@ -1086,7 +1182,8 @@ def select(pool: list[dict], raw: list[dict], matchers: list | None, max_items: 
                      no_echo=sum(1 for n in got if isinstance(n, dict) and not (isinstance(n.get("h"), str) and n["h"].strip())),
                      path=path, attempts=attempts, error=err if path != "ai" else None,
                      picked_by={b: sum(1 for r in news if r.get("picked_by") == b) for b in ("theme", "ours", "front") if any(r.get("picked_by") == b for r in news)},
-                     forced={b: sum(1 for r in forced if r.get("forced") == b) for b in ("theme", "ours", "basket") if any(r.get("forced") == b for r in forced)},     # 04.12.2026 (А4); т. 39 — кошниците
+                     forced={b: sum(1 for r in forced if r.get("forced") == b) for b in ("theme", "ours", "calendar", "basket") if any(r.get("forced") == b for r in forced)},     # 04.12.2026 (А4); т. 39 / 40
+                     scheduled=[{k: e.get(k) for k in ("kind", "event", "date", "time_ny")} for e in SCHEDULED], scheduled_missing=sched_missing,
                      forced_left=forced_left)
     for d in dropped:
         print(f"[news] ⚠ {d['reason']}: {d}")

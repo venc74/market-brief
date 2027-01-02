@@ -148,4 +148,36 @@ config.NEWS_BASKET_FORCE_MAX = old
 ents = na.basket_entries(exclude={"ABUS"})
 assert [e["ticker"] for e in ents] == ["MRNA"] and ents[0]["why"] == "кошница: Биотехнологии", ents
 print("  ✓ 30.12: CNBC „Moderna wins U.S. appeal …“ — добавено (моделът го пропусна); списъкът „biggest moves“ — не; таванът 2; 0 — нищо")
+print("── 7. т. 40: насроченото събитие — винаги заглавие (РЕАЛНИ: 31.12 — протоколите на Fed от 30.12; 24.12 — базовият PCE, преместен на 23.12) ──")
+ev31 = na.scheduled_events({"week_calendar": {"days": D31["prev_calendar"]}}, dt.datetime.fromisoformat(D31["since"]), now=dt.datetime.fromisoformat(D31["generated_utc"]))
+assert [e["kind"] for e in ev31] == ["minutes"] and ev31[0]["at_utc"] == "2026-12-30T19:00Z", ev31
+pool31 = [{"source": x[0], "published": x[1], "title": x[2]} for x in D31["morning_pool"]]
+assert any("assess Fed minutes" in n["headline"] for n in D31["news"])                       # само споменаване — не е събитието
+rows, miss = na.scheduled_pick(D31["news"], pool31, ev31)
+assert [r["headline"] for r in rows] == ["Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern - Reuters"] and not miss, rows
+assert rows[0]["forced"] == "calendar" and rows[0]["forced_event"] == "FOMC — протоколи от заседанието 08–09.12 (30.12)"
+assert rnd.news_meta({**rows[0], "ours": []})["forced"] == "добавено от кода — насрочено събитие: FOMC — протоколи от заседанието 08–09.12 (30.12)"
+assert {a["source"] for a in rows[0].get("also") or []} <= {"CNBC", "Reuters World"} and "Reuters Business" not in {a["source"] for a in rows[0].get("also") or []}
+# показано заглавие с подлога — нищо
+assert na.scheduled_pick(D31["news"] + [{"headline": rows[0]["headline"], "source": "Reuters Business"}], pool31, ev31) == ([], [])
+# преди 30.12 19:00 UTC (14:00 Ню Йорк) събитието не е станало
+assert na.scheduled_events({"week_calendar": {"days": D31["prev_calendar"]}}, dt.datetime.fromisoformat(D31["since"]), now=dt.datetime(2026, 12, 30, 18, 0, tzinfo=dt.timezone.utc)) == []
+D24 = FX["2026-12-24"]
+ev24 = na.scheduled_events({"week_calendar": {"days": D24["prev_calendar"]}}, dt.datetime.fromisoformat(D24["since"]), now=dt.datetime.fromisoformat(D24["generated_utc"]))
+assert [e["kind"] for e in ev24] == ["PCE"], ev24
+pool24 = [{"source": x[0], "published": x[1], "title": x[2]} for x in D24["pool_sched"]]
+rows24, _ = na.scheduled_pick(D24["news"], pool24, ev24)
+assert [r["headline"][:46] for r in rows24] == ["Fed's favored inflation measure shows prices c"], rows24
+assert not any("Bank of Canada" in a["headline"] for r in rows24 for a in r.get("also") or [])
+assert not na._SCHED_FOREIGN.search(rows24[0]["headline"]) and na._SCHED_FOREIGN.search("Bank of Canada reached a clear consensus to raise interest rate to reduce inflation")
+# СИНТЕТИЧНО: без заглавие в пула → бележката в одита
+assert na.scheduled_pick(D31["news"], [], ev31) == ([], [])                                   # в пула нищо по-добро от споменаването на показаните
+rows0, miss0 = na.scheduled_pick([], [], ev31)
+assert rows0 == [] and miss0 == ["FOMC — протоколи от заседанието 08–09.12 (30.12)"]
+assert "насрочено събитие без заглавие в пула: FOMC — протоколи от заседанието 08–09.12 (30.12)" in rnd.news_pool_note({"to_model": {"Reuters Business": 50}}, {"scheduled_missing": miss0})
+old = config.NEWS_SCHEDULED_FORCE
+config.NEWS_SCHEDULED_FORCE = 0
+assert na.scheduled_pick(D31["news"], pool31, ev31) == ([], [])
+config.NEWS_SCHEDULED_FORCE = old
+print("  ✓ 31.12: „Fed December meeting minutes show strong lean …“ (Reuters) — добавено; „assess Fed minutes“ не е събитието; 24.12: PCE; без пул — ред в одита; 0 — нищо")
 print("\nOK")

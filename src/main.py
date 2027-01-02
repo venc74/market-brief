@@ -707,6 +707,7 @@ def run(recompute: dict | None = None) -> dict:
     news_priority = news_aggregator.priority_entries(prev_for_regime, today, candidates,
                                                      watch_monitor.load_watch_list() if config.ENABLE_WATCH_MONITOR else [],
                                                      [r.get("ticker") for r in backtest.book_records(None, statuses=("pending", "open", "trailing"))] if config.ENABLE_BACKTEST else [])
+    news_aggregator.SCHEDULED[:] = news_aggregator.scheduled_events(prev_for_regime, news_since)      # 02.01.2027 (т. 40): насрочените събития — винаги заглавие
     news = steps.step("news", lambda: news_aggregator.significant_news(since=news_since, priority=news_priority), fallback=[], enabled=config.ENABLE_NEWS, label="Значимите новини",
                       consequence="секцията „Значими новини“ е празна днес; това НЕ значи, че няма новини")
     # 22.10.2026 (етап 4): крипто секцията — Cointelegraph и от 29.10 CoinDesk (AI подбор, дословни заглавия), COIN / HOOD / CRCL / BLSH. 29.10.2026 (разходката, т. 5): ПРЕДИ
