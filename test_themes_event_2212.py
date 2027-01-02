@@ -12,6 +12,8 @@ ROOT = pathlib.Path(__file__).parent
 sys.path.insert(0, str(ROOT))
 import config
 from src import top_themes as tt
+for _k in ("THEME_WORD_GROUPS_ON", "THEME_COMPOUND_ON", "THEME_PLACE_MERGE", "THEME_UNRELATED_FILTER"):   # 02.01.2027 (news-0201 д): темите по думи, едното място, т. 12 —
+    setattr(config, _k, 0)                                                                                 # изключени; тук — правилата от 17.12 / 22.12 (новите — test_themes_0201)
 
 N = config.THEME_MAX + config.THEME_MORE_MAX
 P14 = json.loads((ROOT / "tests" / "fixtures" / "themes_pool_2026-12-14.json").read_text(encoding="utf-8"))["raw"]

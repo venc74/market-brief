@@ -32,7 +32,8 @@ assert [(r["group"], r["n"], r["of"]) for r in b["rows"]] == [("Киберсиг
 t = b["rows"][0]["text"]
 assert t.startswith("Движение на деня: Киберсигурност — 8 от 15 имена, +7.0% до +9.2% в премаркета (PANW +9.2%, NET +8.8%, CRWD +8.4%, ZS +8.3%"), t
 hs = [h["title"] for h in b["rows"][0]["headlines"]]
-assert "Anthropic, others support US post-quantum encryption guidance - Reuters" in hs and "NSA urges faster encryption upgrades as AI discovery raises security risks" in hs, hs
+assert "Anthropic, others support US post-quantum encryption guidance - Reuters" in hs and "Telehealth platform LifeStance Health discloses data breach - Reuters" in hs, hs
+# 02.01.2027 (news-0201 т. 33): „data breach“ — от изричните форми на темата; до 02.01 четвъртото беше „NSA urges faster encryption upgrades …“ (по-старо — вън от четирите)
 assert b["rule"] == "≥ 5 имена на ≥ 5% в една посока — и абсолютно, и спрямо SPY; SPY -0.69%"
 print(f"  ✓ «{t}»")
 for h in b["rows"][0]["headlines"]:

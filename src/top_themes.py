@@ -11,6 +11,7 @@
 """
 from __future__ import annotations
 
+import functools
 import itertools
 import re
 
@@ -211,6 +212,7 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
     [{key, names, headline, source, published, publishers, n_publishers, n_headlines, front, items}]. SOFT_DROPPED — паднали по т. 3. Чиста функция (освен SOFT_DROPPED).
     """
     SOFT_DROPPED.clear()
+    UNRELATED_DROPPED.clear()
     front_sources = set(front_sources or config.NEWS_FRONT_FEEDS)
     rows = []
     for it in items or []:
@@ -299,6 +301,10 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
             if config.THEME_SOFT_FILTER and soft_theme([uniq[i]["title"] for i in idx], matchers):
                 SOFT_DROPPED.setdefault("–".join(disp.get(k, k) for k in key), len(idx))
                 continue
+            why = unrelated_theme(key, [uniq[i]["title"] for i in idx], matchers)    # 02.01.2027 (news-0201 т. 12): празник, религия, бедствие без връзка с пазара
+            if why:
+                UNRELATED_DROPPED.setdefault("–".join(disp.get(k, k) for k in key), (len(idx), why))
+                continue
             qual.append((key, idx, pubs))
     qual.sort(key=lambda x: (-len(x[2]), -len(x[1]), -len(x[0])))
     chosen: list[dict] = []
@@ -356,7 +362,212 @@ def themes(items: list, front_sources: set | None = None, max_n: int | None = No
         m["published"] = max(m.get("published") or "", t.get("published") or "")
     out = merged
     out.sort(key=lambda t: (not t["front"], -t["n_publishers"], -t["n_headlines"]))
+    try:                                                                          # 02.01.2027 (news-0201 т. 19): едно място в различна форма — една тема
+        out = place_merge(out, disp)
+    except Exception as e:
+        print(f"[top_themes] сливането по място: {type(e).__name__}: {e}")
+    try:                                                                          # 02.01.2027 (news-0201 т. 33 / 44): темите по думите на събитието и „предмет + мярка“
+        pos = {(r["title"], r["source"]): i for i, r in enumerate(uniq)}
+        taken = {pos[(x["title"], x["source"])] for t in out for x in t["items"] if (x["title"], x["source"]) in pos}
+        out += word_themes(uniq, taken, front_sources)
+        out.sort(key=lambda t: (not t["front"], -t["n_publishers"], -t["n_headlines"]))
+    except Exception as e:
+        print(f"[top_themes] темите по думи: {type(e).__name__}: {e}")
     return out[:max_n or config.THEME_MAX]
+
+
+# ── 02.01.2027 (news-0201 д), т. 33 / 44 / 19 / 12) ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+UNRELATED_DROPPED: dict = {}                                                    # т. 12: последното пускане — {ключ: (заглавия, причина)}
+
+
+@functools.lru_cache(maxsize=128)
+def _rx(pattern: str, flags: int = re.I):
+    return re.compile(pattern, flags)
+
+
+def forms_rx(forms) -> re.Pattern:
+    """Изричните форми (думи и изрази) — като цели думи, без корен: „hack“ ≠ „hackathon“, „cyber“ ≠ „Cybercab“. Чиста функция."""
+    fs = tuple(sorted({f.lower() for f in forms or () if f}, key=len, reverse=True))
+    return _rx(r"(?<![\w-])(?:" + "|".join(re.escape(f) for f in fs) + r")(?![\w-])" if fs else r"(?!x)x")
+
+
+def _word_text(title: str | None) -> str:
+    t = _SUFFIX.sub("", title or "")
+    return _rx(config.THEME_WORD_SKIP_RE, 0).sub(" ", t) if getattr(config, "THEME_WORD_SKIP_RE", None) else t
+
+
+def place_canon() -> dict:
+    """т. 19: {форма: държавата} — държавата, прилагателното / народността, столицата (config.THEME_PLACE_FORMS). Чиста функция."""
+    out = {}
+    for c, fs in (getattr(config, "THEME_PLACE_FORMS", None) or {}).items():
+        out[c] = c
+        for f in fs:
+            out[f] = c
+    return out
+
+
+def unrelated_theme(key, titles: list, matchers: list | None = None) -> str | None:
+    """
+    т. 12: празник, религиозно обръщение или бедствие без връзка с пазара — не е тема. Празник — всички имена на темата са празник (THEME_HOLIDAY_NAMES: „Christmas–Eve“);
+    религия / бедствие — поне половината заглавия (THEME_RELIGION_RE / THEME_DISASTER_RE) и нито едно с пазарна дума, дума за производство / енергия / доставки /
+    транспорт на стоки (THEME_SUPPLY_RE), голямо природно бедствие (THEME_HAZARD_KEEP_RE), смърт на шеф / държавен глава или наш тикър. → причината или None. Чиста функция.
+    """
+    if not getattr(config, "THEME_UNRELATED_FILTER", 0):
+        return None
+    names = {_norm(k) for k in key or ()}
+    if names and names <= {_norm(x) for x in config.THEME_HOLIDAY_NAMES}:
+        return "празник"
+    ts = [_SUFFIX.sub("", t or "") for t in titles if t]
+    if not ts:
+        return None
+    keep = lambda t: (_MARKET.search(t) or _KEEP_DEATH.search(t) or _rx(config.THEME_SUPPLY_RE).search(t) or _rx(config.THEME_HAZARD_KEEP_RE).search(t))
+    if any(keep(t) for t in ts):
+        return None
+    if matchers:
+        from src import news_aggregator as na
+        if any(na.priority_hits(t, matchers) for t in ts):
+            return None
+    if sum(1 for t in ts if _rx(config.THEME_RELIGION_RE).search(t)) * 2 >= len(ts):
+        return "религия"
+    if sum(1 for t in ts if _rx(config.THEME_DISASTER_RE).search(t)) * 2 >= len(ts):
+        return "бедствие без връзка с пазара"
+    return None
+
+
+def _core(t: dict, names: set) -> set:
+    """Думите на темата — смислените думи (_stems), които са в ≥ 2 от заглавията ѝ."""
+    cnt: dict = {}
+    for x in t.get("items") or []:
+        for w in _stems(x["title"], names):
+            cnt[w] = cnt.get(w, 0) + 1
+    return {w for w, n in cnt.items() if n >= 2}
+
+
+def _recount(t: dict, front_sources: set) -> None:
+    t["publishers"] = sorted({publisher(x["source"]) for x in t["items"]})
+    t["n_publishers"], t["n_headlines"] = len(t["publishers"]), len(t["items"])
+    t["front"] = any(x["source"] in front_sources for x in t["items"]) or bool(t.get("front"))
+    t["published"] = max((x.get("published") or "" for x in t["items"]), default="") or t.get("published")
+
+
+def place_merge(out: list[dict], disp: dict | None = None, front_sources: set | None = None) -> list[dict]:
+    """
+    т. 19: темите с едни и същи места (държавата в различна форма — „Cuba“ / „Cuban“ / „Havana“) и съвместими други имена (едните ⊆ другите) се сливат в по-горната, когато
+    заглавията им имат ≥ THEME_PLACE_MERGE_MIN_WORDS общи думи (дума в ≥ 2 заглавия и на двете): 30.12 — „Cuba–Trump“ + „Cuban–Trump“. Различни събития за една държава
+    (без общи думи) — не. Слятата тема показва държавата („Cuba–Trump“). out — по реда на темите. Чиста функция.
+    """
+    if not getattr(config, "THEME_PLACE_MERGE", 0):
+        return out
+    canon, forms = place_canon(), set(getattr(config, "THEME_PLACE_FORMS", None) or {})
+    front_sources = set(front_sources or config.NEWS_FRONT_FEEDS)
+    res: list[dict] = []
+    for t in out:
+        cn = {canon.get(_norm(n), _norm(n)) for n in t["names"]}
+        pl = cn & forms
+        host = None
+        for h in res if pl else ():
+            ch = {canon.get(_norm(n), _norm(n)) for n in h["names"]}
+            if ch & forms != pl or {_norm(n) for n in h["names"]} == {_norm(n) for n in t["names"]}:
+                continue
+            ra, rb = ch - pl, cn - pl
+            if not (ra <= rb or rb <= ra):
+                continue
+            allnames = {_norm(n) for n in h["names"] + t["names"]} | pl | {f for c in pl for f in config.THEME_PLACE_FORMS[c]}
+            if len(_core(h, allnames) & _core(t, allnames)) >= config.THEME_PLACE_MERGE_MIN_WORDS:
+                host = h
+                break
+        if not host:
+            res.append(t)
+            continue
+        seen = {(x["title"], x["source"]) for x in host["items"]}
+        host["items"] = host["items"] + [x for x in t["items"] if (x["title"], x["source"]) not in seen]
+        nm = []
+        for n in host["names"] + t["names"]:                                      # държавата вместо формата ѝ; без повторения
+            c = canon.get(_norm(n), _norm(n))
+            if c not in nm:
+                nm.append(c)
+        host["names"] = nm[:4]
+        host["key"] = "–".join((disp or {}).get(n) or (n.title() if n in forms else n) for n in host["names"])
+        host["merged_places"] = list(dict.fromkeys((host.get("merged_places") or []) + [t["key"]]))
+        host["front"] = host["front"] or t["front"]
+        _recount(host, front_sources)
+    return res
+
+
+def _entities(titles: list) -> set:
+    """т. 33: различните държави (едно място за всичките му форми) и компании в заглавията — условието „≥ 2 различни“ на темата по думи. Чиста функция."""
+    canon = place_canon()
+    place_like = _PLACES | set(config.THEME_NATIONALITIES) | set(canon)
+    out = set()
+    for t in titles:
+        tx = _SUFFIX.sub("", t or "")
+        for m in _TOKEN.finditer(tx):
+            n = _norm(m.group(0))
+            if n in place_like:
+                out.add("place:" + canon.get(n, n))
+        try:
+            from src import company_tickers as ct
+            for c in ct.companies_of(tx):
+                k = " ".join(ct.tokens(c.get("name") or ""))
+                if k and k.upper() not in place_like:
+                    out.add("co:" + k)
+        except Exception:
+            pass
+    return out
+
+
+def word_themes(uniq: list[dict], taken: set | None = None, front_sources: set | None = None) -> list[dict]:
+    """
+    т. 33 / 44: темите без общо собствено име. (1) По затворен списък думи (config.THEME_WORD_GROUPS — кибератаки, корабоплаване, банков стрес): ≥ THEME_MIN_PUBLISHERS издателя
+    ИЛИ ≥ THEME_MIN_HEADLINES заглавия от ≥ 2 издателя, и ≥ THEME_WORD_MIN_ENTITIES различни държави / компании. (2) „Предмет + мярка“ (THEME_SUBJECTS × THEME_MEASURES — и двете
+    в заглавието): ≥ THEME_COMPOUND_MIN_PUBLISHERS издателя, и за една държава („Мед: мита“). Заглавие — в една тема: taken (индексите в темите по име) — не; между групите —
+    първо по-голямата. → темите във вида на themes() + "kind" ("words" / "compound"). Чиста функция.
+    """
+    taken = set(taken or ())
+    front_sources = set(front_sources or config.NEWS_FRONT_FEEDS)
+    texts = [_word_text(r["title"]) for r in uniq]
+    groups = []
+    if getattr(config, "THEME_WORD_GROUPS_ON", 0):
+        for gid, g in (config.THEME_WORD_GROUPS or {}).items():
+            rx = forms_rx(tuple(g.get("words") or ()))
+            groups.append(("words", gid, g, {i for i, t in enumerate(texts) if i not in taken and rx.search(t)}))
+    if getattr(config, "THEME_COMPOUND_ON", 0):
+        for sl, sf in (config.THEME_SUBJECTS or {}).items():
+            srx = forms_rx(tuple(sf))
+            for ml, mf in (config.THEME_MEASURES or {}).items():
+                mrx = forms_rx(tuple(mf))
+                groups.append(("compound", f"{sl}: {ml}", {"label": f"{sl}: {ml}"},
+                               {i for i, t in enumerate(texts) if i not in taken and srx.search(t) and mrx.search(t)}))
+    order = {s: k for k, s in enumerate(config.NEWS_SOURCE_PRIORITY)}
+    out, used = [], set()
+    for kind, gid, g, idx in sorted(groups, key=lambda x: (-len(x[3]), x[1])):
+        idx = idx - used
+        if not idx:
+            continue
+        pubs = {publisher(uniq[i]["source"]) for i in idx}
+        if kind == "words":
+            ok = ((len(pubs) >= config.THEME_MIN_PUBLISHERS or (len(idx) >= config.THEME_MIN_HEADLINES and len(pubs) >= 2))
+                  and len(_entities([uniq[i]["title"] for i in idx])) >= config.THEME_WORD_MIN_ENTITIES)
+        else:
+            ok = len(pubs) >= config.THEME_COMPOUND_MIN_PUBLISHERS
+        if not ok:
+            continue
+        used |= idx
+        label = g["label"]
+        if g.get("attack") and g.get("label_alt") and sum(1 for i in idx if forms_rx(tuple(g["attack"])).search(texts[i])) * 2 < len(idx):
+            label = g["label_alt"]
+        its = [uniq[i] for i in sorted(idx)]
+        words = {id(r): _story_words(r["title"], set()) for r in its}
+        sp = lambda r: len({publisher(x["source"]) for x in its if x is r or (words[id(r)] and len(words[id(r)] & words[id(x)]) / max(1, min(len(words[id(r)]), len(words[id(x)]))) >= 0.5)})
+        rep = sorted(its, key=lambda r: (-sp(r), not re.match(r"\s*EXCLUSIVE\b", r["title"], re.I), r["source"] not in front_sources, order.get(r["source"], 99),
+                                         "".join(chr(0x10FFFF - ord(ch)) for ch in (r.get("published") or ""))))[0]
+        # names — групата („#CYBER“), не етикетът: „Киберсигурност“ сутрин → „Кибератаки“ в 15:05 е същата тема (names_of — „ново“ в 15:05)
+        t = {"key": label, "names": [f"#{gid}".upper()], "headline": rep["title"], "source": rep["source"], "published": None, "kind": kind, "group": gid,
+             "items": [{"title": r["title"], "source": r["source"], "published": r.get("published")} for r in its]}
+        _recount(t, front_sources)
+        out.append(t)
+    return out
+
 
 
 _STORY_STOP = {"says", "said", "sources", "source", "reuters", "news", "exclusive", "with", "from", "that", "this", "will", "after", "over", "into", "amid", "about",

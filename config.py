@@ -1058,7 +1058,10 @@ THEME_POOL_PER_THEME = int(os.getenv("THEME_POOL_PER_THEME", 4))      # колк
 # NET, ZS, CHKP, S, TENB, RPD, VRNS са извън универса — теглят се отделно). „words“ — думите на темата в заглавията (малки букви не стават ключ в Топ темите).
 GROUP_THEMES = {
     "Киберсигурност": {"tickers": ["PANW", "CRWD", "FTNT", "ZS", "NET", "OKTA", "FFIV", "CHKP", "S", "TENB", "RPD", "VRNS", "QLYS", "GEN", "AKAM"],
-                       "words": ["cyber", "cybersecurity", "cyberattack", "encryption", "post-quantum", "quantum-safe", "cryptography", "cryptographic"]},     # цели думи („Cybercab“ — не)
+                       "words": ["cyber", "cybersecurity", "cyberattack", "encryption", "post-quantum", "quantum-safe", "cryptography", "cryptographic",     # цели думи („Cybercab“ — не)
+                                 # 02.01.2027 (news-0201 т. 33): изричните форми — и за темата „Кибератаки“ (един общ списък); НЕ по корен („hackathon“, „breach of contract“ — не)
+                                 "cyberattacks", "cyber attack", "cyber attacks", "cyber-attack", "cyber-attacks", "cyber security", "cyber breach", "hack", "hacks", "hacker",
+                                 "hackers", "hacked", "hacking", "ransomware", "data breach", "data breaches"]},
 }
 # прагове по данни (измерване 04.12, 23 сесии 03.11–04.12): премаркетът 09:05 — 7 от 23 сесии; предишната сесия — 7 от 23; 03.12 — и двата хващат само киберсигурността
 # 22.12.2026 (пакет 22.12, Д1): речникът на групите по GICS — заглавията „по темата“ под реда (не „причина“); на 22.12 (KLAC / LRCX / AMAT −6–7% в премаркета)
@@ -1237,6 +1240,65 @@ NEWS_SCHEDULED_FORCE = int(os.getenv("NEWS_SCHEDULED_FORCE", "1"))
 NEWS_BASKET_FORCE_MAX = int(os.getenv("NEWS_BASKET_FORCE_MAX", "2"))
 # т. 27: тикърите на реда — и компаниите от заглавията на другите издатели на същата история (до COMPANY_TICKERS_MAX_PER_ROW); 0 — само показаното заглавие
 COMPANY_TICKERS_FROM_ALSO = int(os.getenv("COMPANY_TICKERS_FROM_ALSO", "1"))
+
+# ══ news-0201 д) (02.01.2027, т. 33 / 44 / 19 / 12): Топ темите — по думите на събитието, „предмет + мярка“, едно място, празници и бедствия ═══════════════════
+# т. 33: тема и без общо собствено име — по затворен списък думи (изрични форми, без корен): вълната кибератаки срещу банки 30.12 (11 заглавия, Reuters / CNBC / AP, всяко за
+# друга държава). Условие: ≥ THEME_MIN_PUBLISHERS издателя ИЛИ ≥ THEME_MIN_HEADLINES заглавия от ≥ 2 издателя, И ≥ THEME_WORD_MIN_ENTITIES различни държави / компании.
+# Заглавие — в една тема: вече в тема по име — не се дублира. Кибератаките — общият списък GROUP_THEMES["Киберсигурност"]["words"]; етикетът „Кибератаки“, когато поне
+# половината заглавия са за атака / пробив (attack), иначе „Киберсигурност“. 0 — както до 02.01
+THEME_WORD_GROUPS_ON = int(os.getenv("THEME_WORD_GROUPS_ON", "1"))
+THEME_WORD_GROUPS = {
+    "cyber": {"label": "Кибератаки", "label_alt": "Киберсигурност", "words": GROUP_THEMES["Киберсигурност"]["words"],
+              "attack": ["cyberattack", "cyberattacks", "cyber attack", "cyber attacks", "cyber-attack", "cyber-attacks", "cyber breach", "cyber incident", "hack", "hacks",
+                         "hacker", "hackers", "hacked", "hacking", "ransomware", "data breach", "data breaches", "intrusion"]},
+    "shipping": {"label": "Корабоплаване", "words": ["tanker", "tankers", "vessel", "vessels", "cargo ship", "cargo ships", "container ship", "container ships", "freighter",
+                                                     "freighters", "shipping lane", "shipping lanes", "strait", "port", "ports"]},
+    "bank": {"label": "Банков стрес", "words": ["bank run", "bank runs", "run on the bank", "bank failure", "bank failures", "bank collapse", "bank collapses", "depositors",
+                                                 "deposit flight", "deposit outflows", "deposit withdrawals", "bank rescue", "bank bailout"]},
+}
+THEME_WORD_SKIP_RE = r"\b(?:(?i:Cyber Monday|life hacks?|growth hacking|port of call)|Port (?:Moresby|Louis|Elizabeth|Harcourt|Talbot|Arthur|Vila|Blair))\b"   # не са думите на групата
+THEME_WORD_MIN_ENTITIES = int(os.getenv("THEME_WORD_MIN_ENTITIES", "2"))
+# т. 44 (заменя групата „мита“ от т. 33): съставен ключ „предмет + мярка“ — и двете в заглавието; ≥ THEME_COMPOUND_MIN_PUBLISHERS издателя; и за едно събитие на една държава
+# (митото за рафинираната мед 31.12 — 7 заглавия, Reuters / CNBC / FT). Само предметът или само мярката — не („Oil“ всеки ден). Името — „Мед: мита“. 0 — както до 02.01
+THEME_COMPOUND_ON = int(os.getenv("THEME_COMPOUND_ON", "1"))
+THEME_COMPOUND_MIN_PUBLISHERS = int(os.getenv("THEME_COMPOUND_MIN_PUBLISHERS", "3"))
+THEME_SUBJECTS = {"Мед": ["copper"], "Стомана": ["steel"], "Алуминий": ["aluminum", "aluminium"], "Петрол": ["oil", "crude"], "Литий": ["lithium"],
+                  "Чипове": ["chip", "chips", "semiconductor", "semiconductors", "chipmaker", "chipmakers"],
+                  "Автомобили": ["car", "cars", "auto", "autos", "auto parts", "vehicle", "vehicles", "automaker", "automakers"]}
+THEME_MEASURES = {"мита": ["tariff", "tariffs"], "забрана": ["ban", "bans", "banned"], "квоти": ["quota", "quotas"], "санкции": ["sanction", "sanctions", "sanctioned"],
+                  "контрол на износа": ["export control", "export controls", "export-control", "export curbs", "export restrictions"]}
+# т. 19: държава + прилагателно / народност + столица = едно място: темите с едни и същи места (в различна форма) и съвместими други имена се сливат, когато заглавията им имат
+# ≥ THEME_PLACE_MERGE_MIN_WORDS общи думи (дума в ≥ 2 заглавия и на двете теми): „Cuba–Trump“ + „Cuban–Trump“ + „Havana“ (29–30.12), „Serbia“ + „Serbian“ (14.12);
+# различни събития за една държава — без общи думи — не („American–Cuba“: полетите). US — отделно правило (само в двойка с друго място). 0 — както до 02.01
+THEME_PLACE_MERGE = int(os.getenv("THEME_PLACE_MERGE", "1"))
+THEME_PLACE_MERGE_MIN_WORDS = int(os.getenv("THEME_PLACE_MERGE_MIN_WORDS", "1"))
+THEME_PLACE_FORMS = {
+    "CUBA": ["CUBAN", "CUBANS", "HAVANA"], "CHINA": ["CHINESE", "BEIJING"], "RUSSIA": ["RUSSIAN", "RUSSIANS", "MOSCOW"], "UKRAINE": ["UKRAINIAN", "UKRAINIANS", "KYIV", "KIEV"],
+    "IRAN": ["IRANIAN", "IRANIANS", "TEHRAN"], "ISRAEL": ["ISRAELI", "ISRAELIS"], "JAPAN": ["JAPANESE", "TOKYO"], "INDIA": ["INDIAN", "INDIANS", "DELHI"],
+    "GERMANY": ["GERMAN", "GERMANS", "BERLIN"], "FRANCE": ["FRENCH", "PARIS"], "BRITAIN": ["BRITISH", "BRITONS", "UK"], "ITALY": ["ITALIAN", "ITALIANS", "ROME"],
+    "SPAIN": ["SPANISH", "MADRID"], "TAIWAN": ["TAIWANESE", "TAIPEI"], "TURKEY": ["TURKISH", "ANKARA"], "VENEZUELA": ["VENEZUELAN", "VENEZUELANS", "CARACAS"],
+    "MEXICO": ["MEXICAN", "MEXICANS"], "CANADA": ["CANADIAN", "CANADIANS", "OTTAWA"], "BRAZIL": ["BRAZILIAN", "BRAZILIANS", "BRASILIA"],
+    "ARGENTINA": ["ARGENTINE", "ARGENTINIAN", "ARGENTINES"], "SYRIA": ["SYRIAN", "SYRIANS", "DAMASCUS"], "LEBANON": ["LEBANESE", "BEIRUT"], "EGYPT": ["EGYPTIAN", "CAIRO"],
+    "SAUDI": ["RIYADH"], "QATAR": ["QATARI", "DOHA"], "UAE": ["EMIRATI", "EMIRATIS", "ABU DHABI"], "PAKISTAN": ["PAKISTANI", "ISLAMABAD"], "AFGHANISTAN": ["AFGHAN", "KABUL"],
+    "IRAQ": ["IRAQI", "BAGHDAD"], "SERBIA": ["SERBIAN", "BELGRADE"], "POLAND": ["POLISH", "WARSAW"], "GREECE": ["GREEK", "ATHENS"], "NIGERIA": ["NIGERIAN", "ABUJA"],
+    "PHILIPPINES": ["PHILIPPINE", "FILIPINO", "MANILA"], "VIETNAM": ["VIETNAMESE", "HANOI"], "INDONESIA": ["INDONESIAN", "JAKARTA"], "THAILAND": ["THAI", "BANGKOK"],
+    "MALAYSIA": ["MALAYSIAN"], "SWITZERLAND": ["SWISS"], "NETHERLANDS": ["DUTCH"], "BELGIUM": ["BELGIAN"], "DENMARK": ["DANISH", "COPENHAGEN"], "SWEDEN": ["SWEDISH", "STOCKHOLM"],
+    "NORWAY": ["NORWEGIAN", "OSLO"], "MONGOLIA": ["MONGOLIAN", "ULAANBAATAR"], "BANGLADESH": ["BANGLADESHI", "DHAKA"], "COLOMBIA": ["COLOMBIAN", "BOGOTA"],
+    "CHILE": ["CHILEAN"], "PERU": ["PERUVIAN"], "GREENLAND": ["NUUK"]}                # без US (WASHINGTON, AMERICAN) и без Korea (Сеул / Пхенян — две държави)
+# т. 12: празник и религиозно обръщение не са тема („Christmas–Eve“ 28.12 — папата, Дядо Коледа, Газа, времето; „China–Mongolia“ 30.12 — будисткият водач); катастрофи и бедствия
+# без връзка с пазара — вън („Nigeria — Truck crash kills at least 41“, 29.12). ОСТАВАТ: дума за производство, енергия, доставки, транспорт на стоки (THEME_SUPPLY_RE), голямо
+# природно бедствие (земетресение, ураган, тайфун, цунами), пазарна дума (THEME_MARKET_RE) или наш тикър. Празник — всички имена на темата са празник (THEME_HOLIDAY_NAMES);
+# религия / бедствие — поне половината заглавия. 0 — както до 02.01
+THEME_UNRELATED_FILTER = int(os.getenv("THEME_UNRELATED_FILTER", "1"))
+THEME_HOLIDAY_NAMES = {"CHRISTMAS", "EVE", "XMAS", "EASTER", "THANKSGIVING", "HANUKKAH", "DIWALI", "RAMADAN", "EID", "SANTA", "BOXING", "HALLOWEEN", "PASSOVER", "YEAR",
+                       "NEW YEAR", "LUNAR"}
+THEME_RELIGION_RE = (r"\b(?:Pope|papal|Vatican|Buddhis\w*|Dalai Lama|Panchen Lama|spiritual leader|reincarnat\w*|enthron\w*|sermon|homily|pilgrim\w*|prayers?|(?-i:Mass)|"
+                     r"archbishop|Urbi et Orbi|Christmas|Easter|Hanukkah|Ramadan|Eid|Diwali|Santa)\b")      # обръщение / церемония — не мястото (стрелбата в джамия — не)
+THEME_DISASTER_RE = (r"\b(?:crash(?:es|ed)?|derail\w*|blaze|wildfires?|fire (?:breaks out|broke out|at|in|engulfs)|flood(?:s|ing|ed)?|landslides?|mudslides?|stampede|drown\w*|"
+                     r"(?:building|bridge|mine|stadium|dam) collapse\w*|avalanche|blizzard|heatwave|capsiz\w*|sinks|sank|shipwreck|plunges)\b")   # катастрофа / бедствие — не война и престъпление
+THEME_SUPPLY_RE = (r"\b(?:factory|factories|plant|plants|production|output|refiner(?:y|ies)|oil|gas|LNG|fuel|pipelines?|power|grid|electricity|energy|mines?|mining|ports?|strait|"
+                   r"shipping|tankers?|cargo|freight|supply|supplies|chips?|semiconductors?|airlines?|airport|flights?)\b")
+THEME_HAZARD_KEEP_RE = r"\b(?:earthquakes?|quakes?|tsunami|hurricanes?|typhoons?|cyclones?|volcan\w*)\b"
 
 # ══ news-0201 (02.01.2027, т. 35 / 36 / 7 / 32): тикърът до името във всяка новина за компания — ЕДИН модул (src/company_tickers.py) ═══════════════════════
 # Борсова компания (на която и борса да е) → тикърът във вида на Yahoo; дъщерна → майката (само установено); не се търгува → „без тикър“ (само с доказателство);

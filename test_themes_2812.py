@@ -32,7 +32,7 @@ def names(day, **cfg):
 
 print("── 0. изключено (THEME_SOFT_FILTER = 0, THEME_US_PLACE = 0) → темите както в живия бриф ──")
 for d in FX:
-    got = names(d, THEME_SOFT_FILTER=0, THEME_US_PLACE=0)
+    got = names(d, THEME_SOFT_FILTER=0, THEME_US_PLACE=0, THEME_WORD_GROUPS_ON=0, THEME_COMPOUND_ON=0, THEME_PLACE_MERGE=0, THEME_UNRELATED_FILTER=0)   # + 02.01.2027 (д)
     assert got[:config.THEME_MAX] == FX[d]["top_themes"], (d, got[:3], FX[d]["top_themes"])
     assert [t["names"] for t in FX[d]["top_themes_more"]] == got[config.THEME_MAX:], (d, got[config.THEME_MAX:])
 print("  ✓ 23.12 и 24.12 — същите теми и „Още теми“ като на живо")
@@ -51,7 +51,7 @@ print(f"  ✓ {us['headline'][:60]}… — {us['n_publishers']} издателя
 print("── 2. 23.12: Clint Eastwood вън и от „Още теми“; останалите — без промяна (РЕАЛНО) ──")
 got = names("2026-12-23")
 live = FX["2026-12-23"]["top_themes"] + [t["names"] for t in FX["2026-12-23"]["top_themes_more"]]
-assert [k for k in live if k not in got] == [["CLINT", "EASTWOOD"]] and [k for k in got if k not in live] == [], (live, got)
+assert [k for k in live if k not in got] == [["CLINT", "EASTWOOD"]] and [k for k in got if k not in live] == [["#ЧИПОВЕ: КОНТРОЛ НА ИЗНОСА"]], (live, got)   # 02.01.2027 (д, т. 44)
 print("  ✓ отпада само Clint–Eastwood")
 
 print("── 3. „добавено от кода — тема на деня“ — без заглавието на Clint Eastwood (РЕАЛНО) ──")
