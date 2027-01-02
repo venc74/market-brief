@@ -1147,6 +1147,31 @@ NEWS_QUALITY_SMALL_USD = float(os.getenv("NEWS_QUALITY_SMALL_USD", 20e6))
 # за съгласие (consent.google.com) — проверено 24.12. Затова: без втори издател такава статия не се брои за нова. Празно — без правилото.
 NEWS_REPRINT_SOURCES = os.getenv("NEWS_REPRINT_SOURCES", "The Robot Report")
 
+# ══ news-0201 б) (02.01.2027, т. 37 / 2 / 30 / 1 / 3 / 22 / 23 / 21): етикет само за ДЕЙСТВИЕ на назованата компания; оценка, прогноза, колонка, класация → без етикет и вън ══
+# т. 37 / 3: оценка, прогноза, колонка, класация, описание на компания — не е новина и не е събитие (без етикет и вън, в биотеха и в роботиката; колкото и издатели да има):
+# REGN „Could Be 49% Below Fair Value On Phase 3 PNH Data“, Feuerstein „2027 Hinges on Moderna's Next Readout“, „UBS names 13 … biotech stocks as top picks for 2027“,
+# TradingView „DRUG: R&D expansion and a U.S. clinical hold define a well-funded, loss-making biotech“ (т. 30)
+NEWS_OPINION_RE = os.getenv("NEWS_OPINION_RE", r"\bfair value\b|\b(?:could|may|might) be\b.{0,30}\b(?:below|above|under|over)\b|\bhinges? on\b|\brecord year\b|\bwhat to expect\b|"
+                            r"\bthings to watch\b|\b(?:says|predicts|forecasts|bets)\b.{0,40}\b20\d\d\b|\bdefines?\s+(?:a|an|the)\b|\bloss-making\b|\bwell-funded\b|"
+                            r"\btop picks?\b|\bnames? \d+\b.{0,50}\bstocks?\b|\bpicks? for 20\d\d\b|\bstocks? to (?:buy|watch|own)\b|\b\d+ (?:\w+ ){0,2}stocks\b|"
+                            r"\bbest (?:\w+ )?stocks\b")
+# т. 3: действие на анализатор (повишава / понижава оценката, целева цена) — вън, освен когато след него е събитието („Deutsche Bank upgrades after depression trial win“ —
+# изпитването е факт, т. 27г; XENE, 17.12)
+NEWS_ANALYST_RE = os.getenv("NEWS_ANALYST_RE", r"\b(?:upgrades?|upgraded|downgrades?|downgraded|initiates? coverage|price target|reiterates? (?:buy|sell|hold|overweight|outperform))\b")
+NEWS_ANALYST_AFTER_RE = r"\b(?:after|following|on)\s+(.{8,})$"      # клаузата със събитието след действието на анализатора
+# т. 37: не е събитие — обратно изкупуване (Seer „Preliminary Results of Modified Dutch Auction Tender Offer“, 31.12) и „актуализация“ без решение (Savara „Provides U.K.
+# Regulatory Update on the … MAA“, 31.12 — „Заявление до FDA“ беше грешно); актуализация с решение (CRL, одобрение, спряно изпитване) — остава
+NEWS_BUYBACK_RE = os.getenv("NEWS_BUYBACK_RE", r"\bdutch auction\b|\bbuy-?backs?\b|\bshare repurchases?\b|\brepurchase (?:program|plan)\b|\bself-tender\b")
+NEWS_UPDATE_RE = os.getenv("NEWS_UPDATE_RE", r"\bprovides?\b.{0,40}\bupdates?\b|\b(?:regulatory|business|corporate|pipeline) updates?\b")
+# т. 30: намерение — не заявление („Immix Eyes AL Amyloidosis BLA“, „plans to file“, „aims to submit“)
+BIOTECH_INTENT_RE = os.getenv("BIOTECH_INTENT_RE", r"\b(?:eyes|eyeing|plans?|planning|aims?|intends?|expects? to|targets?|prepares?|preparing|to (?:file|submit|seek))\b.{0,40}"
+                              r"\b(?:BLA|NDA|MAA|sNDA|sBLA|filing|submission|application|approval)\b")
+# т. 2: „wins priority review for full approval“ — преглед, не одобрение (Vera, 24.12); „withdraws from … pact“ — сделката пада (Ionis, 24.12); „Takeover Talk“ — слух (Viking, 24.12)
+BIOTECH_REVIEW_NOT_APPROVAL_RE = os.getenv("BIOTECH_REVIEW_NOT_APPROVAL_RE", r"\b(?:priority|speedy|expedited|accelerated|standard|FDA) review\b.{0,30}\bapproval\b")
+BIOTECH_DEAL_OFF_LABEL = "Прекратена сделка / партньорство"     # т. 2: „Ionis withdraws from Wainua pact“ — не е придобиване
+# т. 37: одобрение от борса (листване, премахнато предупреждение) — не е решение за лекарство („China's ST Nuotai Wins Shanghai Stock Exchange Approval to Remove Risk Warning“, 29.12)
+BIOTECH_NOT_DRUG_APPROVAL_RE = os.getenv("BIOTECH_NOT_DRUG_APPROVAL_RE", r"\b(?:stock exchange|exchange|listing|Nasdaq|NYSE|shareholders?|stockholders?|board)\b.{0,30}\bapproval\b|\bapproval\b.{0,20}\bto (?:list|remove)\b")
+
 # ══ news-0201 (02.01.2027, т. 35 / 36 / 7 / 32): тикърът до името във всяка новина за компания — ЕДИН модул (src/company_tickers.py) ═══════════════════════
 # Борсова компания (на която и борса да е) → тикърът във вида на Yahoo; дъщерна → майката (само установено); не се търгува → „без тикър“ (само с доказателство);
 # неясно → „тикър: не е намерен“ — никога не се гадае. Сверката — по ЦЯЛОТО име (т. 36: „Prestige Biopharma“ ≠ Prestige Consumer Healthcare, PBH).

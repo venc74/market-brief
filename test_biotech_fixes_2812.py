@@ -60,12 +60,13 @@ print("── 3. приета ≠ подадена (РЕАЛНИ заглави�
 for t, k in [("Compass’ closely watched psychedelic medicine to get speedy FDA review", "accepted"),
              ("Compass CEO Says Firm Is ‘Launch-Ready’ After FDA Accepts Application For Depression Treatment – Retail Sees FDA Decision By February", "accepted"),
              ("FDA Accepts Clene’s New Drug Application for CNM-Au8 in ALS and Grants Priority Review", "accepted"),
-             ("Disc Medicine (IRON) Resubmits FDA Application For Bitopertin In Rare Blood Disorders", "filing"),
-             ("Celltrion plans January FDA filing for obesity candidate CT-G32", "filing")]:
+             ("Disc Medicine (IRON) Resubmits FDA Application For Bitopertin In Rare Blood Disorders", "filing")]:
     c = bt.classify(t)
     assert c and c["kind"] == k, (t, c)
+# 02.01.2027 (news-0201 т. 30 / 37): планът за подаване е намерение, не заявление — без етикет (до 02.01 — „Заявление до FDA“, както „Immix Eyes … BLA“)
+assert bt.classify("Celltrion plans January FDA filing for obesity candidate CT-G32") is None
 assert bt.LABELS["accepted"] == "FDA прие заявлението за преглед" and bt.LABELS["filing"] == "Заявление до FDA"
-print("  ✓ „FDA прие заявлението за преглед“ — Compass ×2, Clene; „Заявление до FDA“ — Disc Medicine (повторно подаване), Celltrion (план)")
+print("  ✓ „FDA прие заявлението за преглед“ — Compass ×2, Clene; „Заявление до FDA“ — Disc Medicine (повторно подаване); Celltrion (план) — без етикет (т. 30)")
 
 print("── 4. едно правило за движението — сесия, отворила след ПЪРВОТО заглавие; на реда — часът му (часовете — РЕАЛНИ от брифа на 24.12; движенията — СИНТЕТИЧНИ) ──")
 mv = {"pct": 3.0, "date": "2026-12-23"}

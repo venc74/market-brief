@@ -543,9 +543,10 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
     skip_fn(заглавие) → причина или None — вън от темата преди правилото (24.12: биотехът — тест / диагностика, без рецепта, Haleon / Kenvue).
     → {"list": [...] (до max_n, с "why_in", "n_pub", "move"), "rejected": [{headline, source, published, link, why}], "n": брой проверени}. Чиста функция.
     """
-    from src import biotech, news_aggregator as na, top_themes as tt
+    from src import biotech, company_tickers as ct, news_aggregator as na, top_themes as tt
     moves = moves or {}
     heads = [r.get("headline") or "" for r in rows] + [a.get("headline") or "" for r in rows for a in r.get("also") or []]
+    lw = ct.lower_words(heads)
     lower = {w.upper() for h in heads for w in re.findall(r"\b[a-z][a-z'’-]+\b", h)}
     known = tt._known()
     keep, out = [], []
@@ -565,6 +566,13 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
             continue
         if _RSU.search(h):
             out.append({**base, "why": "раздаване на акции на мениджъри (RSU / опции)"})
+            continue
+        if re.search(config.NEWS_OPINION_RE, h, re.I):                                  # 02.01.2027 (т. 37 / 3): оценка, прогноза, колонка, класация — колкото и издатели да има
+            out.append({**base, "why": "оценка, прогноза, класация или колонка — не е новина за компанията"})
+            continue
+        ne = biotech.not_event(h)
+        if ne:                                                                          # т. 37: изкупуване, „актуализация“ без решение (Seer, Savara — 31.12)
+            out.append({**base, "why": ne})
             continue
         if config.NEWS_QUALITY_STRICT and stake_deal(h):                                # fixes-2812-б (т. 1): DCVC, „Reports 5.19% … Stake“
             out.append({**base, "why": "сделка с дялове на фонд / акционер — не е събитие за дружеството"})
@@ -624,6 +632,8 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
             continue
         if config.NEWS_QUALITY_STRICT:                                                  # fixes-2812-б (т. 1): сама — само голямата новина; иначе две от трите
             big = next((b for x in allh for b in [big_kind(x, event_fn(x) if event_fn else None)] if b), None)
+            if big and big.startswith(tuple(_MONEY_CTX)) and not any(ct.companies_of(x, known=[], known_names={}, lower_words=lw) for x in allh):
+                big = None                  # 02.01.2027 (т. 30): сумата без назована компания (общият модул) — държава / отрасъл не е компания („China nets … $162B“, „Drugmakers agree …“)
             if big:
                 keep.append({**r, "why_in": [big] + why, "big": big, "n_pub": len(pubs), **({"move": mv} if mv else {}), **({"moves_seen": seen_mv} if seen_mv else {})})
                 continue

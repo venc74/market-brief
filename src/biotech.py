@@ -466,11 +466,11 @@ _NOT_HOLD = r"\bfor efficacy\b|\bearly success\b|\boverwhelming efficacy\b"     
 _STOP = (r"\bdiscontinu(?:es|ed|ing)\b.{0,40}\b(?:trial|study|program|development|candidate|drug)\b|"
          r"\b(?:axes|scraps|abandons?|cuts|drops|shelves|culls|ditches)\b.{0,50}\b(?:program|programme|drug|asset|bispecifics?|candidate|ADC|therapy|trial|study|bet)\b")
 _NOT_STOP = r"\b(?:cuts?|drops?)\b.{0,40}\b(?:risk|rates?|deaths?|progression|weight|levels?|LDL|cholesterol|seizures?|symptoms?|sleepiness|pain|relapses?|prices?|costs?|jobs|staff|workforce)\b"
-_DEAL_OFF = r"\b(?:ends?|terminat\w+|walks? away|calls? off|scraps?|abandons?|returns? (?:the )?rights|exits?)\b"   # сделката пада
+_DEAL_OFF = r"\b(?:ends?|terminat\w+|walks? away|calls? off|scraps?|abandons?|returns? (?:the )?rights|exits?|withdraws? from|withdrawal from|pulls? out of)\b"   # сделката пада (т. 2: Ionis „withdraws from Wainua pact“)
 # слух / мнение за сделка — не е сделка („The market no longer believes AbbVie will acquire it“, „Analysts Weigh … Deal“)
 _NOT_DEAL = (r"\b(?:drug|product|marketing|manufacturing|import|provisional|business) licen[cs]e\b|\blicen[cs]e application\b|"     # разрешително, не сделка
              r"\bbuys? \$[\d.,]+\s*\w*\s+(?:of|worth)\b|\b(?:stake|shares) in\b|\bbuys? (?:shares|a stake|stake)\b")              # дял, не придобиване („buys $10m of ProKidney“)
-_DEAL_MAYBE = r"\b(?:hopes?|believes?|speculat\w*|rumou?r\w*|reportedly|could|may|might|in talks|talks|consider\w*|explor\w*|weigh\w*|interest(?:ed)? in|would|eyes|eyeing|no longer)\b"
+_DEAL_MAYBE = r"\b(?:hopes?|believes?|speculat\w*|rumou?r\w*|reportedly|could|may|might|in talks|talks?|consider\w*|explor\w*|weigh\w*|interest(?:ed)? in|would|eyes|eyeing|no longer)\b"   # т. 2: „Takeover Talk“
 _LAUNCH = r"\b(?:launch(?:es|ed)?|rolls? out|commercially available|now available)\b.{0,40}\b(?:in the US|in the U\.S\.|drug|therapy|treatment|medicine)\b"
 _DEAL = (r"\b(?:acquir(?:e|es|ed|ing)|acquisition|to buy|buys|buyout|picks? up|snaps? up|snags?|nabs?|takeover|merger|merge|tender offer|licens(?:e|es|ed|ing)|in-licens\w*|option to acquire|collaboration|pact|"
          r"rights (?:deal|to)|upfront)\b|\$[\d.,]+\s*(?:[MB]|bn|million|billion)\b.{0,30}\bdeal\b|\bdeal\b.{0,30}\$[\d.,]+")
@@ -515,6 +515,19 @@ def result_text(kind: str, d: str | None) -> str:
     return f"{LABELS[kind]} — {'смесен резултат' if d == 'смесен' else d}" if d else f"резултат от {n}"
 
 
+def not_event(title: str | None) -> str | None:
+    """т. 37 / 3: обратно изкупуване / „актуализация“ без решение / действие на анализатор без събитие след него — не е новина за темата → причината или None
+    (новините в биотеха и роботиката). Чиста функция."""
+    t = title or ""
+    if re.search(config.NEWS_ANALYST_RE, t, re.I) and not classify(t):
+        return "действие на анализатор (оценка, целева цена) — не е новина за компанията"
+    if re.search(config.NEWS_BUYBACK_RE, t, re.I):
+        return "обратно изкупуване на акции — не е събитие"
+    if re.search(config.NEWS_UPDATE_RE, t, re.I) and not classify(t) and _classify(re.sub(r"\s+", " ", t).strip()):
+        return "актуализация за заявление / сделка — не е самото действие"
+    return None
+
+
 def classify(title: str | None) -> dict | None:
     """
     Заглавието → {"kind", "label", "dir": "успех" | "провал" | None, "text"} или None (не е събитие). Ред на проверката: обзор / мнение / въпрос → None; отказ → одобрение
@@ -524,6 +537,21 @@ def classify(title: str | None) -> dict | None:
     t = re.sub(r"\s+", " ", title or "").strip()
     if not t or re.search(_SKIP, t, re.I):
         return None
+    if re.search(config.NEWS_OPINION_RE, t, re.I) or re.search(config.NEWS_BUYBACK_RE, t, re.I):
+        return None                                                                  # 02.01.2027 (т. 37 / 3 / 30): оценка, прогноза, колонка, класация, изкупуване — без етикет
+    an = re.search(config.NEWS_ANALYST_RE, t, re.I)
+    if an:                                                                           # т. 3: действието на анализатора — вън; събитието до него — остава (факт, т. 27г):
+        m = re.search(config.NEWS_ANALYST_AFTER_RE, t[an.end():], re.I)              # „… upgrades after depression trial win“ (XENE), „Wins Saudi Approval … as
+        before = re.sub(r"\s+(?:as|while|and)\s+[^,;:]*$", "", t[:an.start()]).strip(" ,;:-–")   # H.C. Wainwright Reiterates Buy“
+        return next((r for part in ([before] if len(before) >= 8 else []) + ([m.group(1)] if m else []) for r in [_classify(part)] if r), None)
+    r = _classify(t)
+    if r and r["kind"] in ("filing", "accepted", "deal", "launch") and re.search(config.NEWS_UPDATE_RE, t, re.I):
+        return None                                                                  # т. 37: „актуализация“ за заявление / сделка — не е самото действие (Savara, 31.12)
+    return r
+
+
+def _classify(t: str) -> dict | None:
+    """classify без проверките на т. 37 (оценка / колонка / изкупуване / актуализация) — редът на събитията. t — нормализираното заглавие. Чиста функция."""
     rx = lambda p: re.search(p, t, re.I)
 
     def phase(kind, n):
@@ -533,7 +561,7 @@ def classify(title: str | None) -> dict | None:
         return {"kind": kind, "label": LABELS[kind], "dir": d, "text": result_text(kind, d)}
     if rx(_CRL):
         return {"kind": "crl", "label": LABELS["crl"], "dir": "провал", "text": LABELS["crl"]}
-    if rx(_APPROVE) and not rx(_NOT_APPROVE):
+    if rx(_APPROVE) and not rx(_NOT_APPROVE) and not rx(config.BIOTECH_REVIEW_NOT_APPROVAL_RE) and not rx(config.BIOTECH_NOT_DRUG_APPROVAL_RE):
         return {"kind": "approval", "label": LABELS["approval"], "dir": "успех", "text": LABELS["approval"]}
     if rx(_HOLD) and not rx(_NOT_HOLD):
         return {"kind": "hold", "label": LABELS["hold"], "dir": "провал", "text": LABELS["hold"]}
@@ -545,7 +573,7 @@ def classify(title: str | None) -> dict | None:
             return r
     if config.BIOTECH_ACCEPT_KIND and rx(_ACCEPT) and not rx(r"\bresubmi\w+|\bsubmit(?:s|ted)?\b|\bfil(?:es|ed|ing)\b|\bplans?\b"):
         return {"kind": "accepted", "label": LABELS["accepted"], "dir": None, "text": LABELS["accepted"]}
-    if rx(_FILING):
+    if rx(_FILING) and not rx(config.BIOTECH_INTENT_RE):                             # т. 30: „Eyes … BLA“ — намерение, не заявление
         return {"kind": "filing", "label": LABELS["filing"], "dir": None, "text": LABELS["filing"]}
     if rx(_PH2):
         r = phase("phase2", 2)
@@ -561,7 +589,9 @@ def classify(title: str | None) -> dict | None:
         return {"kind": "launch", "label": LABELS["launch"], "dir": None, "text": LABELS["launch"]}
     if rx(_DEAL) and not rx(_DEAL_MAYBE) and not rx(_NOT_DEAL):
         off = rx(_DEAL_OFF)
-        return {"kind": "deal", "label": LABELS["deal"], "dir": "прекратено" if off else None, "text": LABELS["deal"] + (" — прекратено" if off else "")}
+        if off:                                                                      # 02.01.2027 (т. 2): краят на партньорство не е придобиване (Ionis / Wainua)
+            return {"kind": "deal", "label": config.BIOTECH_DEAL_OFF_LABEL, "dir": "прекратено", "text": config.BIOTECH_DEAL_OFF_LABEL}
+        return {"kind": "deal", "label": LABELS["deal"], "dir": None, "text": LABELS["deal"]}
     if rx(_OFFER):
         return {"kind": "offering", "label": LABELS["offering"], "dir": None, "text": LABELS["offering"] + " (разводняване)"}
     if rx(_PH1) and rx(_RESULT) and not rx(_NOT_RESULT):
@@ -751,6 +781,8 @@ def name_at(part: str, kind: str) -> str | None:
             w = w[:-1]
         n = re.sub(r"['’]s?$", "", " ".join(w)).strip(" ,.:")
         if len(n) < 3 or any(n.upper() == b.upper() or n.upper().startswith(b.upper() + " ") for b in config.BIOTECH_BIG_PHARMA):
+            return None
+        if n.upper() in tt._PLACES and n.upper() != "ZEALAND":                        # 02.01.2027 (т. 30): държава не е дружество („China nets over half of …“)
             return None
         return n
     before = [clean(x.group(0)) for x in _NAME_RX.finditer(t[:pos])]
