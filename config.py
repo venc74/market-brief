@@ -1190,13 +1190,26 @@ BIOTECH_NOT_DRUG_APPROVAL_RE = os.getenv("BIOTECH_NOT_DRUG_APPROVAL_RE", r"\b(?:
 # ══ news-0201 в) (02.01.2027, т. 27 / 38 / 39 / 40 / 43): изпуснатите новини
 # т. 27а: една история и без общ вид събитие — две общи отличителни имена или име + обща сума, до N дни между заглавията (Moderna – Arbutus, 29–30.12); 0 — както до 02.01
 NEWS_MERGE_NAMES_DAYS = int(os.getenv("NEWS_MERGE_NAMES_DAYS", "2"))
-# 02.01.2027 (news-0201 г), т. 28 / 29 / 20): стари и повторени истории — по КОМПАНИЯТА. т. 28 — същата компания набира пари (компанията пред глагола „raises / secures /
+# 02.01.2027 (news-0201 г), т. 28 / 29 / 20 / 4): стари и повторени истории — по КОМПАНИЯТА. т. 28 — същата компания набира пари (компанията пред глагола „raises / secures /
 # lands …“; звеното на майката — „Ant Group's robot-brain firm“ — с дъщерното ѝ дружество от COMPANY_FACTS) до N дни = една история, независимо от сумата (Robbyant
 # $840M / $898M / $890M / $896M / $900M — 29–31.12), освен различен рунд („Series A“ ≠ „Series B“); и в деня, и спрямо паметта; 0 — както до 02.01
 NEWS_STORY_SAME_CO_DAYS = int(os.getenv("NEWS_STORY_SAME_CO_DAYS", "7"))
 # т. 29: общите думи (≥ ROBOTICS_LIST_SAME_STORY) правят стара история само при същата компания („Physical Intelligence Raises $1.5 Billion for Robot AI“ ≠ „Ant Group's
 # robot-brain firm raises 6 billion yuan …“ — 4 общи думи, 30.12); компания само от едната страна — не; без компании и от двете — думите, както досега; 0 — както до 02.01
 NEWS_STORY_SAME_CO_ONLY = int(os.getenv("NEWS_STORY_SAME_CO_ONLY", "1"))
+# т. 4: събитие в биотеха, показано на главната в предишен бриф (същото дружество + същият вид; лекарствата — поне едно общо) — само в одита (Viatris 24.12 → 28.12); 0 — без
+NEWS_EVENT_REPEAT = int(os.getenv("NEWS_EVENT_REPEAT", "1"))
+# т. 4: одобрение от FDA — датата на решението от openFDA drugsfda (публичното API, без ключ): последното решение (ORIG или разширение на показанието) преди предишния бриф
+# − NEWS_FDA_OLD_GRACE_DAYS и данни на openFDA след първата статия → стара история (в одита); без запис / без отговор / стари данни — остава, „датата не е сверена — …“
+ENABLE_NEWS_FDA_DATES = int(os.getenv("ENABLE_NEWS_FDA_DATES", "1"))
+NEWS_FDA_URL = "https://api.fda.gov/drug/drugsfda.json"
+NEWS_FDA_UA = os.getenv("NEWS_FDA_UA", "market-brief/1.0")
+NEWS_FDA_LIMIT = 5                                                                  # записи на отговор; повече — име с много записи, не е сверено
+NEWS_FDA_TIMEOUT_SEC = float(os.getenv("NEWS_FDA_TIMEOUT_SEC", "8"))
+NEWS_FDA_NAMES_PER_ROW = 3
+NEWS_FDA_MAX_NAMES = int(os.getenv("NEWS_FDA_MAX_NAMES", "12"))                     # заявки в едно пускане
+NEWS_FDA_BUDGET_SEC = float(os.getenv("NEWS_FDA_BUDGET_SEC", "20"))
+NEWS_FDA_OLD_GRACE_DAYS = int(os.getenv("NEWS_FDA_OLD_GRACE_DAYS", "1"))             # решение от деня преди предишния бриф — още ново (късно вечерно одобрение)
 # т. 27б: за преценката се брои и ходът в деня на новината, ако заглавието е преди затварянето („+6.9% (29.12, в деня на новината)“); 0 — само сесия след новината
 NEWS_QUALITY_SAME_DAY_MOVE = int(os.getenv("NEWS_QUALITY_SAME_DAY_MOVE", "1"))
 # т. 38: сутрин дупката в началото на прозореца (източник, който не стига до началото с над NEWS_REACH_TOLERANCE_MIN) — от снимката на карето в 15:05 (data/preopen/ДАТА.json),

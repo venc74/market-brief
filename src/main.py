@@ -1315,7 +1315,9 @@ def run(recompute: dict | None = None) -> dict:
         rl = (robotics_out or {}).get("news") or {}
         shown = ([n.get("headline") for n in news or [] if isinstance(n, dict)] + [n.get("headline") for n in rl.get("list") or []]
                  + [s.get("headline") for s in rl.get("stories") or []])
-        out = biotech.build(today, news_since, _display_names(), move_fn=_day_moves, shown=shown)
+        from src import fda_dates                                                      # 02.01.2027 (т. 4): датата на решението на FDA — openFDA drugsfda
+        out = biotech.build(today, news_since, _display_names(), move_fn=_day_moves, shown=shown,
+                            fda_fetch=fda_dates.fetch if config.ENABLE_NEWS_FDA_DATES else None)
         rows = list(out.get("events") or []) + list((out.get("news") or {}).get("list") or [])
         out["news"]["translation"] = robotics.finish_list(rows, news_aggregator.priority_matchers(news_priority))       # събитията и списъкът — с превода
         return out

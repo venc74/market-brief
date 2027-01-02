@@ -879,7 +879,7 @@ def pick_story(rows: list[dict], **kw) -> dict:
 def remember(shown: list | None, rows: list[dict], today: str, events: list[dict] | None = None, keys_fn=None, co_fn=None) -> list[dict]:
     """Паметта за „стара история“: показаните днес редове + предишните до NEWS_QUALITY_REPEAT_DAYS дни (повторно пускане същия ден — заменя деня).
     fixes-2812-v (т. 3): events — и заглавията на събитията (вид „ev“, до 10 на събитие); keys_fn(заглавие) → отличителните имена ("k") — с вида събитие ("c"). Чиста функция.
-    02.01.2027 (т. 28 / 29): co_fn(заглавие) → (компаниите, (кой набира пари, рундът)) — "co", "fs", "r"."""
+    02.01.2027 (т. 28 / 29): co_fn(заглавие) → (компаниите, (кой набира пари, рундът)) — "co", "fs", "r"; събитието — и дружеството ("ek") и видът ("kind") — т. 4."""
     d0 = dt.date.fromisoformat(today)
     old = [s for s in shown or [] if s.get("date") and s["date"] < today and (d0 - dt.date.fromisoformat(s["date"])).days <= config.NEWS_QUALITY_REPEAT_DAYS]
 
@@ -888,8 +888,50 @@ def remember(shown: list | None, rows: list[dict], today: str, events: list[dict
         if co_fn:
             co, fund = co_fn(h)
             x |= {"co": sorted(co)} | ({"fs": sorted(fund[0])} if fund and fund[0] else {}) | ({"r": fund[1]} if fund and fund[1] else {})
+        if e is not None and config.NEWS_EVENT_REPEAT:
+            x |= {"ek": event_key(e), "kind": e.get("kind"), "dk": sorted(event_drugs(e, keys_fn or story_keys))}
         return x
     return old + [ent(r.get("headline")) for r in rows] + [ent(h, "ev", e) for e in events or [] for h in (e.get("all") or [e.get("headline")])[:10] if h]
+
+
+def event_drugs(e: dict, keys_of) -> set[str]:
+    """Лекарствата / продуктите на събитието: отличителните имена от всичките му заглавия без името и тикъра на дружеството."""
+    own = {x.upper() for x in words(e.get("name") or "")} | ({e["ticker"].upper()} if e.get("ticker") else set())
+    return {k for h in (e.get("all") or [e.get("headline")])[:10] if h for k in keys_of(h)} - own
+
+
+def event_key(e: dict) -> str | None:
+    """Дружеството на събитие в биотеха: тикърът или „name:<името>“ (без тикър в САЩ, голям фармацевт без тикър)."""
+    from src import biotech
+    return e.get("ticker") or (("name:" + biotech.name_key(e["name"])) if e.get("name") else None)
+
+
+def event_repeat(e: dict, shown: list | None, today: str, keys_of) -> str | None:
+    """
+    02.01.2027 (news-0201 т. 4 / 28): събитие, показано на главната в предишен бриф (до NEWS_QUALITY_REPEAT_DAYS дни) → датата. Същото дружество и същият вид събитие
+    (Viatris — одобрение на 24.12 и „US FDA approves Viatris' non-opioid pain treatment“ на 28.12); ако и двете назовават лекарство / продукт — поне едно общо (две
+    различни одобрения на едно дружество — не). Стар запис без дружество — по същата история (отличително име + вид, same_story). Чиста функция.
+    """
+    if not config.NEWS_EVENT_REPEAT or not shown:
+        return None
+    hs = [h for h in (e.get("all") or [e.get("headline")])[:10] if h]
+    ek, kind = event_key(e), e.get("kind")
+    own = {x.upper() for x in words(e.get("name") or "")} | ({e["ticker"].upper()} if e.get("ticker") else set())
+    dk = event_drugs(e, keys_of)
+    d0 = dt.date.fromisoformat(today)
+    for s in sorted(shown, key=lambda x: x.get("date") or "", reverse=True):
+        d = s.get("date") or ""
+        if (s.get("t") or "news") != "ev" or not d or d >= today or (d0 - dt.date.fromisoformat(d)).days > config.NEWS_QUALITY_REPEAT_DAYS:
+            continue
+        if "ek" in s:
+            if s["ek"] == ek and s.get("kind") == kind:
+                sk = set(s["dk"] if "dk" in s else s.get("k") or []) - own           # лекарствата на цялото старо събитие (всичките му заглавия)
+                if not (dk and sk) or dk & sk:
+                    return d
+            continue
+        if any(same_story(keys_of(h), words(h), cats(h), s) for h in hs):
+            return d
+    return None
 
 
 def ct_lower(titles: list) -> set:
@@ -900,6 +942,20 @@ def ct_lower(titles: list) -> set:
 def co_pair(matchers=None, lw=None):
     """co_fn за remember: (компаниите, (кой набира пари, рундът))."""
     return lambda h: (story_cos(h, matchers, lw), funding_of(h, matchers, lw))
+
+
+def _seed_events(b: dict, d: str) -> list[dict]:
+    """Събитията на биотеха от брифа, стигнали до главната (main_order — правилото на render) → записи „ev“ с дружеството и вида. Провал → []."""
+    try:
+        from src import biotech
+        bio = b.get("biotech") or {}
+        m = biotech.main_order(biotech.main_candidates((bio.get("events") or [])[:config.BIOTECH_EVENTS_MAX]), (bio.get("news") or {}).get("list") or [])
+        return [{"date": d, "w": sorted(words(h)), "n": sorted(nums(h)), "k": sorted(story_keys(h)), "c": sorted(cats(h)), "t": "ev",
+                 "ek": event_key(x["row"]), "kind": x["row"].get("kind"), "dk": sorted(event_drugs(x["row"], story_keys))}
+                for x in m if x["type"] == "event" for h in (x["row"].get("all") or [x["row"].get("headline")])[:10] if h]
+    except Exception as e:
+        print(f"[news_quality] паметта — събитията от брифа {d}: {type(e).__name__}: {e}")
+        return []
 
 
 def seed_from_briefs(kind: str, today: str, data_dir=None) -> list[dict]:
@@ -918,6 +974,8 @@ def seed_from_briefs(kind: str, today: str, data_dir=None) -> list[dict]:
             b = json.loads(f.read_text(encoding="utf-8"))
             for r in ((b.get(kind) or {}).get("news") or {}).get("list") or []:
                 out.append({"date": d, "w": sorted(words(r.get("headline"))), "n": sorted(nums(r.get("headline")))})
+            if kind == "biotech" and config.NEWS_EVENT_REPEAT:                         # 02.01.2027 (т. 4): и събитията, стигнали до главната (Viatris — 24.12)
+                out += _seed_events(b, d)
     except Exception as e:
         print(f"[news_quality] паметта от брифовете ({kind}): {type(e).__name__}: {e}")
     return out

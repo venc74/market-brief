@@ -1,6 +1,6 @@
 """
-02.01.2027 (news-0201 г): стари и повторени истории — т. 28 (същата компания набира пари — една история, независимо от сумата), т. 29 (общите думи — само при същата
-компания), т. 20 (звеното на майката = дъщерното ѝ дружество).
+02.01.2027 (news-0201 г): стари и повторени истории — т. 4 (събитие, показано на главната в предишен бриф; датата на решението на FDA от openFDA), т. 28 (същата компания
+набира пари — една история, независимо от сумата), т. 29 (общите думи — само при същата компания), т. 20 (звеното на майката = дъщерното ѝ дружество).
 РЕАЛНО: tests/fixtures/old_stories_news0201_2026-12-31.json.gz — отговорите на openFDA drugsfda (свалени на 02.01.2027, данните — към 29.12.2026), брифовете 24.12 и
 28–31.12.2026 (биотехът, заглавията за Robbyant / Ant Group / Physical Intelligence от роботиката) и съставът на KOID / BOTZ / ROBO от test_robotics.
 СИНТЕТИЧНО — означено на място: различен рунд, инвеститор вместо компанията, която набира пари, друго лекарство на същото дружество, openFDA с по-стари данни / без отговор.
@@ -13,9 +13,16 @@ import config
 _tmp = tempfile.TemporaryDirectory(prefix="mb_old_stories_")
 config.DATA_DIR = pathlib.Path(_tmp.name) / "data"; config.DOCS_DIR = pathlib.Path(_tmp.name) / "docs"
 config.DATA_DIR.mkdir(); config.DOCS_DIR.mkdir()
-from src import news_quality as nq, robotics as rb
+from src import biotech, fda_dates, news_quality as nq, render, robotics as rb
 FX = ROOT / "tests" / "fixtures"
 D = json.loads(gzip.decompress((FX / "old_stories_news0201_2026-12-31.json.gz").read_bytes()))
+OF = D["openfda"]
+
+
+def rec_fetch(name):
+    if name in OF:
+        return OF[name]
+    return {"error": {"code": "NOT_FOUND"}}
 
 
 # 1. т. 29 — Physical Intelligence ≠ „Ant Group's robot-brain firm …“ (РЕАЛНО: 29.12 на главната, 30.12 — отхвърлена като „показана на 29.12“)
@@ -85,4 +92,61 @@ assert {x["headline"] for x in same} == {"Alibaba-Backed Ant Unit Raises RMB 6 B
 assert [x["headline"] for x in nw["list"]] == ["Physical Intelligence Raises $1.5 Billion for Robot AI: Reports"], [x["headline"] for x in nw["list"]]
 print(f"  ✓ т. 20: историята „{sts[0]['headline'][:50]} …“ — и звеното на Ant в другите заглавия („Alibaba-Backed Ant Unit …“) е същата сделка (в одита); Physical Intelligence — в списъка")
 
+# 4. т. 4 — събитие, показано на главната в предишен бриф (РЕАЛНО: Viatris — 24.12 и 28.12 на главната)
+b24 = D["brief_2026-12-24"]
+(config.DATA_DIR / "2026-12-24.json").write_text(json.dumps(b24, ensure_ascii=False), encoding="utf-8")
+seed = nq.seed_from_briefs("biotech", "2026-12-28")
+assert any(s.get("t") == "ev" and s.get("ek") == "VTRS" and s.get("kind") == "approval" for s in seed), [s for s in seed if s.get("t") == "ev"][:3]
+ev28 = {e["ticker"]: e for e in D["ev_2026-12-28"]}
+assert nq.event_repeat(ev28["VTRS"], seed, "2026-12-28", nq.story_keys) == "2026-12-24", "Viatris — втори ден"
+assert nq.event_repeat(ev28["GILD"], seed, "2026-12-28", nq.story_keys) is None, "Zenddmya — не е показано"
+other = {**ev28["VTRS"], "headline": "FDA approves Viatris' Tyrvaya for dry eye", "all": ["FDA approves Viatris' Tyrvaya for dry eye"]}    # СИНТЕТИЧНО: друго лекарство
+assert nq.event_repeat(other, seed, "2026-12-28", nq.story_keys) is None, "друго лекарство на същото дружество — ново"
+e = {**ev28["VTRS"], "repeat_ev": "2026-12-24"}
+assert biotech.main_candidates([e, ev28["GILD"]]) == [ev28["GILD"]]
+ctx = render.biotech_ctx({"biotech": {"events": [e], "news": {"list": []}}, "names": {}})
+assert "вече показано на 24.12 — само в одита" in json.dumps(ctx, ensure_ascii=False), ctx
+config.NEWS_EVENT_REPEAT = 0
+assert nq.event_repeat(ev28["VTRS"], seed, "2026-12-28", nq.story_keys) is None
+config.NEWS_EVENT_REPEAT = 1
+print("  ✓ т. 4: „US FDA approves Viatris' non-opioid pain treatment“ (28.12) — вече показано на 24.12, само в одита; Zenddmya — остава")
+
+# 5. т. 4 — датата на решението на FDA (РЕАЛНО: openFDA към 29.12 — amivantamab: 05.11 и 22.12; Zenddmya / Carvykti / Casgevy / Kladglo — няма запис)
+since29 = dt.datetime.fromisoformat(D["since_2026-12-29"])
+amiv = copy.deepcopy(D["news_2026-12-29"])
+keep, rej = biotech.fda_check([], amiv, "2026-12-29", since29, nq.story_keys, rec_fetch)
+assert not keep and rej and "22.12" in rej[0]["why"] and "към 29.12" in rej[0]["why"] and rej[0]["why"].startswith("стара история"), rej
+FCACHE = config.DATA_DIR / fda_dates.CACHE_NAME
+assert FCACHE.exists() and "AMIVANTAMAB" in FCACHE.read_text(encoding="utf-8"), "кешът за деня (повторно пускане — без нова заявка)"
+evs = copy.deepcopy(D["ev_2026-12-28"])
+biotech.fda_check(evs, [], "2026-12-28", dt.datetime.fromisoformat(D["since_2026-12-28"]), nq.story_keys, rec_fetch)
+z = next(x for x in evs if x["ticker"] == "GILD"); v = next(x for x in evs if x["ticker"] == "VTRS")
+assert z.get("fda_note") == "датата не е сверена — няма запис в openFDA" and not z.get("fda_old"), z.get("fda_note")
+assert v.get("fda_note") == "датата не е сверена — в заглавието няма име на лекарство", v.get("fda_note")
+# СИНТЕТИЧНО: openFDA с данни отпреди новината — не се сверява; без отговор — „не отговори“, брифът продължава
+FCACHE.unlink(missing_ok=True)
+stale = copy.deepcopy(OF["AMIVANTAMAB"]); stale["meta"]["last_updated"] = "2026-12-20"
+k2, r2 = biotech.fda_check([], copy.deepcopy(D["news_2026-12-29"]), "2026-12-29", since29, nq.story_keys, lambda n: stale if n == "AMIVANTAMAB" else rec_fetch(n))
+assert not r2 and k2[0]["fda_note"].startswith("датата не е сверена — данните на openFDA са към 20.12"), k2[0].get("fda_note")
+
+def boom(n):
+    raise TimeoutError("timed out")
+FCACHE.unlink()
+k3, r3 = biotech.fda_check([], copy.deepcopy(D["news_2026-12-29"]), "2026-12-29", since29, nq.story_keys, boom)
+assert not r3 and k3[0]["fda_note"].startswith("датата не е сверена — openFDA не отговори"), k3[0].get("fda_note")
+# СИНТЕТИЧНО: прясно решение (бриф на 23.12 — решението от 22.12 е в деня преди предишния бриф) — остава без бележка
+FCACHE.unlink(missing_ok=True)
+k4, r4 = biotech.fda_check([], copy.deepcopy(D["news_2026-12-29"]), "2026-12-23", dt.datetime(2026, 12, 22, 6, 30, tzinfo=dt.timezone.utc), nq.story_keys, rec_fetch)
+assert not r4 and not k4[0].get("fda_note") and k4[0].get("fda_checked") == "2026-12-22", k4[0]
+# таванът на заявките
+calls = []
+chk = fda_dates.Checker("2026-12-29", fetch_fn=lambda n: calls.append(n) or rec_fetch(n))
+config.NEWS_FDA_MAX_NAMES = 1
+vv = chk.verdict(["FDA approves Zenddmya for certain myeloma patients", "FDA Approves Casgevy"], None, since29, nq.story_keys)
+config.NEWS_FDA_MAX_NAMES = 12
+assert len(calls) == 1 and vv["note"].startswith("датата не е сверена"), (calls, vv)
+# на страницата: бележката до реда (одит и главна)
+page = render.biotech_ctx({"biotech": {"events": [z], "news": {"list": []}}, "names": {}})
+assert "датата не е сверена — няма запис в openFDA" in json.dumps(page, ensure_ascii=False), page
+print("  ✓ т. 4: „FDA Approves Amivantamab-Hyaluronidase for Advanced HNSCC“ (29.12) — стара история (решение 22.12, openFDA към 29.12); Zenddmya — „датата не е сверена — няма запис“")
 print("OK")

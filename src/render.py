@@ -804,6 +804,8 @@ def biotech_ctx(brief: dict | None) -> dict | None:
                     "no_us_txt": "без тикър в САЩ" if not e.get("ticker") else "",           # 28.12-б (т. 6): Zealand, Camurus — като при роботиката
                     "subj_tick": _subject_tick(e),                                   # 02.01.2027 (т. 35): тикърът на подлога на която и борса да е (950210.KS, ZEAL.CO)
                     "repeat_txt": f"вече показано като новина на {dm(e['repeat'])} — само в одита" if e.get("repeat") else    # fixes-2812-v (т. 3)
+                                  f"вече показано на {dm(e['repeat_ev'])} — само в одита" if e.get("repeat_ev") else           # 02.01.2027 (т. 4): Viatris 24.12 → 28.12
+                                  f"{e['fda_old'].get('why')} — само в одита" if (e.get("fda_old") or {}).get("why") else       # 02.01.2027 (т. 4): openFDA
                                   f"сума под ${config.NEWS_QUALITY_SMALL_USD / 1e6:.0f} млн ({e['small']}) без ход ≥ {config.NEWS_QUALITY_MOVE_PCT:g}% след новината — само в одита"
                                   if e.get("small") else ""})                      # 24.12.2026 (след fixes-2812-v, т. 3)
         if e.get("ticker"):

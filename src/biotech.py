@@ -1103,13 +1103,56 @@ def main_rank(x: dict, event: bool) -> tuple:
 
 def main_candidates(evs: list[dict]) -> list[dict]:
     """Събитията, които могат да стигнат до главната: без показаните като новина в предишен бриф (repeat, fixes-2812-v т. 3) и без сделка / емисия под
-    NEWS_QUALITY_SMALL_USD (small, 24.12 т. 3). Едно място за render.biotech_ctx и паметта в build (24.12, „вече показано“ — само редовете от главната). Чиста функция."""
-    return [e for e in evs or [] if not e.get("repeat") and not e.get("small")]
+    NEWS_QUALITY_SMALL_USD (small, 24.12 т. 3). Едно място за render.biotech_ctx и паметта в build (24.12, „вече показано“ — само редовете от главната). Чиста функция.
+    02.01.2027 (т. 4): и без показаните като събитие на главната в предишен бриф (repeat_ev) и без одобрение от FDA със сверена стара дата (fda_old)."""
+    return [e for e in evs or [] if not e.get("repeat") and not e.get("small") and not e.get("repeat_ev") and not e.get("fda_old")]
 
 
 def ct_lw(titles: list) -> set:
     from src import company_tickers as ct
     return ct.lower_words([t or "" for t in titles])
+
+
+def fda_check(evs: list[dict], news: list[dict], today: str, since, keys_of, fetch_fn, cache_name: str | None = None) -> tuple[list[dict], list[dict]]:
+    """
+    02.01.2027 (news-0201 т. 4): одобренията от FDA в събитията и в новините — датата на решението от openFDA (src/fda_dates.py). Сверена стара дата → събитието — fda_old
+    (само в одита), новината — в отхвърлените с причината; несверена → fda_note на реда („датата не е сверена — …“); прясна — fda_checked. Извън САЩ (region) — не се пита.
+    Кешът — data/fda_dates.json за деня. → (новините, които остават, отхвърлените). Провал на стъпката — всичко остава, както до 02.01.
+    """
+    from src import fda_dates
+    name = cache_name or fda_dates.CACHE_NAME
+    try:
+        chk = fda_dates.Checker(today, fetch_fn=fetch_fn, cache=_load(name))
+        for e in evs or []:
+            if e.get("kind") != "approval":
+                continue
+            own = {x.upper() for x in re.findall(r"[\w’'-]+", (e.get("name") or "") + " " + " ".join(e.get("partners") or []))} | ({e["ticker"]} if e.get("ticker") else set())
+            v = chk.verdict((e.get("all") or [e.get("headline")])[:5], e.get("first_published") or e.get("published"), since, keys_of, exclude=own)
+            if v:
+                e.update({"fda_old": v} if v.get("old") else {"fda_note": v["note"]} if v.get("note") else {"fda_checked": v.get("checked")})
+        keep, rej = [], []
+        for r in news or []:
+            hs = [r.get("headline") or ""] + [a.get("headline") or "" for a in r.get("also") or [] if a.get("headline")]
+            c = classify(hs[0]) or {}
+            if c.get("kind") != "approval" or region(hs[0]):
+                keep.append(r)
+                continue
+            first = min([x for x in [r.get("published")] + [a.get("published") for a in r.get("also") or []] if x] or [""]) or None
+            v = chk.verdict(hs[:5], first, since, keys_of)
+            if v and v.get("old"):
+                rej.append({k: r.get(k) for k in ("headline", "source", "published", "link")} | {"why": v["why"]})
+                continue
+            if v and v.get("note"):
+                r["fda_note"] = v["note"]
+            elif v and v.get("checked"):
+                r["fda_checked"] = v["checked"]
+            keep.append(r)
+        cache = {k: v for k, v in chk.cache.items() if v.get("checked") == today}
+        _save(name, cache)
+        return keep, rej
+    except Exception as e:
+        print(f"[biotech] датите на FDA (openFDA): {type(e).__name__}: {e}")
+        return list(news or []), []
 
 
 def main_order(evs: list[dict], news: list[dict], cap: int | None = None, max_offerings: int | None = None) -> list[dict]:
@@ -1234,11 +1277,12 @@ def title_ids(title: str, matchers: list, big: list, basket_t: set | None = None
 
 
 def build(today: str, since: dt.datetime, names: dict | None = None, *, now: dt.datetime | None = None, collect_fn=None, fund_fn=None, qs_fn=None, move_fn=None,
-          sec: dict | None = None, shown: list | None = None, crl_fn=None) -> dict:
+          sec: dict | None = None, shown: list | None = None, crl_fn=None, fda_fetch=None) -> dict:
     """
     Блокът на деня (без груповото движение — то е отделна стъпка: move). since — началото на прозореца (като на „Значими новини“); names — {тикър: име} (универсът);
     move_fn(тикъри) → {тикър: {"pct", "date"}} — движението до името; sec — картата на SEC (иначе от data/sec_tickers.json); shown — заглавията, показани другаде
     („Значими новини“, „Роботика“, наблюдаваните) — не се повтарят. Пише data/biotech_basket.json и data/biotech_news.json (броят по тикър и ден за новите имена).
+    fda_fetch(име) → отговорът на openFDA drugsfda (т. 4, 02.01.2027; main подава fda_dates.fetch); None — без проверката на датите на FDA.
     """
     from src import news_aggregator as na, robotics
     day, now = dt.date.fromisoformat(today), now or dt.datetime.now(dt.timezone.utc)
@@ -1402,6 +1446,14 @@ def build(today: str, since: dt.datetime, names: dict | None = None, *, now: dt.
                 if d:
                     e["repeat"] = d
                     break
+        for e in ev["rows"]:                                                           # 02.01.2027 (т. 4 / 28): събитие, показано на главната в предишен бриф (Viatris 24.12 → 28.12)
+            d = nq.event_repeat(e, list_shown, today, keys_of)
+            if d:
+                e["repeat_ev"] = d
+        if fda_fetch and config.ENABLE_NEWS_FDA_DATES:                                  # 02.01.2027 (т. 4): датата на решението на FDA — openFDA drugsfda
+            vis, fda_rej = fda_check(ev["rows"], vis, today, since, keys_of, fda_fetch)
+            quality["list"] = vis
+            quality["rejected"] = fda_rej + quality["rejected"]
     else:
         vis = robotics.news_list(pool, [], k_match, max_n=config.BIOTECH_LIST_MAX)
     for r in vis:                                                                       # fixes-2812-v (т. 1): за реда на главната — дружество с тикър в САЩ
