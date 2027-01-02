@@ -400,8 +400,16 @@ def gap_rows(p: dict) -> list[dict]:
     out = []
     for g in p.get("gaps") or []:
         h = g.get("headline") or {}
-        notes = [x for x in ("пазарен ход — без собствена новина" if g.get("market_move") else "без ясен катализатор" if g.get("no_catalyst") else None, g.get("earnings_text"),
-                             f"„{strip_tail(h.get('title'), h.get('source'))}“" if h.get("title") and not g.get("no_catalyst") else None, ep_caution(g)) if x]
+        if "cause" in g:                                                             # 02.01.2027 (т. 43): причината по реда на gap_cause; по темата — „по темата“, не „причина“
+            from src import gap_cause
+            c = g.get("cause")
+            own = c and c.get("kind") != "theme"
+            notes = [x for x in ("пазарен ход — без собствена новина" if g.get("market_move") else None, g.get("earnings_text"),
+                                 gap_cause.note(c, checked=not g.get("headlines_error")) if (c or not g.get("filings_8k")) and not (g.get("market_move") and not own) else None,
+                                 ep_caution(g)) if x]
+        else:
+            notes = [x for x in ("пазарен ход — без собствена новина" if g.get("market_move") else "без ясен катализатор" if g.get("no_catalyst") else None, g.get("earnings_text"),
+                                 f"„{strip_tail(h.get('title'), h.get('source'))}“" if h.get("title") and not g.get("no_catalyst") else None, ep_caution(g)) if x]
         out.append({"ticker": g["ticker"], "company": g.get("company"), "gap": pct(g["gap_pct"]), "text": f"премаркет ${g['pm_price']:.2f} (затваряне ${g['prev_close']:.2f})",
                     "notes": notes, "red": preopen.red_8k(g.get("filings_8k"))})
     return out

@@ -955,10 +955,22 @@ def run(universe: list[str], today: dt.date | None = None, *, fetch_5m_fn=None, 
             src = catalyst_sources(r["ticker"], diag.get("session"), since, filings_fn=filings_fn, headlines_fn=headlines_fn)     # 04.11.2026 (С1): „не се провери“ ≠ „няма“
             r["filings_8k"], r["filings_error"], r["headlines_error"] = src["filings_8k"], src["filings_error"], src["headlines_error"]
             r["headlines"] = [filing_headline(f) for f in r["filings_8k"]] + rank_headlines(src["headlines_raw"], r["ticker"], r.get("company"))
+            if config.ENABLE_GAP_CAUSE:                                                            # 02.01.2027 (news-0201 т. 43): вечнозелените — никога
+                from src import gap_cause
+                r["headlines"] = [h for h in r["headlines"] if h.get("source") == "SEC" or not gap_cause.evergreen(h.get("title"))]
             if has_202(r["filings_8k"]):                                                           # 17.11.2026 (пакет 1, т. 6): отчет — изненадата в EPS, заглавия само за отчета
                 r["headlines"] = earnings_headlines(r["headlines"])
                 r["eps"] = eps_surprise(r["ticker"], diag.get("session"))                         # 23.11.2026 (т. 3): и към AI като факт от кода
                 r["earnings_text"] = earnings_line(r["eps"])
+            elif config.ENABLE_GAP_CAUSE:                                                          # т. 43: причината по реда на gap_cause — фийдовете, темата, по тикъра
+                r["cause"] = ep_cause(r, src["headlines_raw"], diag.get("session"),            # „сега“ — часът на брифа за деня (реплей / тест — 06:30 UTC на деня)
+                                      now_utc=None if today == dt.date.today() else dt.datetime.combine(today, dt.time(6, 30), dt.timezone.utc))
+                sec = [h for h in r["headlines"] if h.get("source") == "SEC"]
+                c = r["cause"]
+                head = [{"title": c["title"], "published": c.get("published"), "source": c.get("source")}] if c and c["kind"] != "theme" else []
+                rest = [h for h in r["headlines"] if h.get("source") != "SEC" and (not head or h.get("title") != head[0]["title"]) and gap_cause.is_news(h.get("title"))
+                        and gap_cause.names_company(h.get("title") or "", r["ticker"], r.get("company"))] if head else []
+                r["headlines"] = sec + head + rest                                                 # без причина — само 8-K; другите новини за компанията — след нея
             r["sources_note"] = sources_note(r)
         cls, notes = classify_catalysts(shown, ai_call)
         out["notes"] += notes
@@ -1002,6 +1014,21 @@ def run(universe: list[str], today: dt.date | None = None, *, fetch_5m_fn=None, 
         out["ok"] = False
         print(f"[qm_ep] наблюдението пропадна: {type(e).__name__}: {e}")
     return out
+
+
+def ep_cause(r: dict, headlines_raw: list | None, session: str | None, now_utc: dt.datetime | None = None) -> dict | None:
+    """
+    02.01.2027 (news-0201 т. 43): причината за сутрешния гап — gap_cause.pick върху пула на сутрешните новини (news_aggregator.LAST_RAW + LAST_FRONT — стъпката „news“ е преди
+    EP), темата на групата (screener.LAST_UNIVERSE_INDUSTRY) и заглавията по тикъра. Провал → None.
+    """
+    try:
+        from src import gap_cause, news_aggregator as na, screener
+        name = r.get("company") if r.get("company") != r.get("ticker") else screener.LAST_UNIVERSE_NAME.get(r.get("ticker"))
+        return gap_cause.pick(r["ticker"], name, pool=list(na.LAST_RAW) + list(na.LAST_FRONT), ticker_headlines=headlines_raw,
+                              industry=screener.LAST_UNIVERSE_INDUSTRY.get(r["ticker"]), session=session, now_utc=now_utc)
+    except Exception as e:
+        print(f"[qm_ep] причината {r.get('ticker')}: {type(e).__name__}: {e}")
+        return None
 
 
 def catalyst_sources(sym: str, session: str | None, since: dt.datetime, *, filings_fn=None, headlines_fn=None, now_utc: dt.datetime | None = None) -> dict:

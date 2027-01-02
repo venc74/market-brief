@@ -163,7 +163,10 @@ out = ep.run(["SYNA", "VICR", "NKE", "AAPL"], D("2026-10-02"), fetch_5m_fn=lambd
 assert out["ok"] is True and out["session"] == "2026-10-01" and [r["ticker"] for r in out["rows"]] == ["SYNA"] and out["not_neglected"] == []
 r = out["rows"][0]
 assert (r["company"], r["catalyst"], r["surprise"], r["ah_volume_available"], r["max_stop"], r["neglect"]) == ("Synaptics Inc", "m_and_a", "yes", False, 116.56, True)
-assert len(r["headlines"]) == 3 and out["log"]["entries"] == 1 and out["log"]["added_today"] == 1 and out["log"]["resolved"] == 0 and len(ai_calls) == 1
+# 02.01.2027 (news-0201 т. 43): само причината и другите новини за компанията — „Synaptics (SYNA) Soars 14.1%: Is Further Upside …?“ (мнение) и „A $5.7 Billion Reason Why
+# Synaptics Stock Is Up Today“ (обяснение на хода) не са; до 02.01 — първите 3 заглавия
+assert [h["title"] for h in r["headlines"]] == ["Synaptics (SYNA) Soars 14% as ON Semi Sweetens Deal With All-Cash Offer"] and r["cause"]["kind"] == "ticker"
+assert out["log"]["entries"] == 1 and out["log"]["added_today"] == 1 and out["log"]["resolved"] == 0 and len(ai_calls) == 1
 print(f"  ✓ SYNA: after-hours +{r['gap_pct']:.1f}% (затваряне $106.15 → $122.04), ръст за 3 месеца {r['ret63_pct']:.0f}%, ADR {r['adr']:.1f}%, максимален стоп ${r['max_stop']}, катализатор: {r['catalyst_label']}; обем не е наличен; дневникът има 1 запис")
 out_b = ep.run(["SYNA"], D("2026-10-05"), fetch_5m_fn=lambda u: (FR_0210, {"batches": 1, "batches_failed": 0}), fetch_daily_fn=lambda ts: {t: daily(t) for t in ts}, headlines_fn=lambda t, s: [], ai_call=ai, log_path=LOG2)
 assert out_b["rows"] == [] and out_b["log"]["resolved"] == 1 and out_b["log"]["held_at_open"] == 1 and out_b["log"]["resolved_today"] == 1

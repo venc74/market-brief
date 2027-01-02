@@ -440,9 +440,11 @@ def filing_line(f: dict) -> str:
     return qm_ep.filing_headline(f)["title"]
 
 
-def ep_rows(gaps: list[dict], *, daily_fn=None, filings_fn=None, headlines_fn=None, name_lookup=None, now_utc=None, eps_fn=None) -> list[dict]:
+def ep_rows(gaps: list[dict], *, daily_fn=None, filings_fn=None, headlines_fn=None, name_lookup=None, now_utc=None, eps_fn=None, pool=None, industry: dict | None = None) -> list[dict]:
     """
     (а) Гаповете → пренебрегването (qm_ep.enrich_gappers — както сутрин), 8-K след затварянето (точките) и първото заглавие за компанията, ДОСЛОВНО (без AI). Graceful по тикър.
+    02.01.2027 (news-0201 т. 43): заглавието — по реда на src/gap_cause.py (фийдовете — pool; темата на групата — industry; новина по тикъра до 24 ч); row["cause"] — изборът
+    (None → „причина: не е намерена“); по темата — row["headline"] = None (не е собствена новина); отчет (8-K т. 2.02) — както до 02.01, без вечнозелените.
     """
     from src import qm_ep
     gaps = gaps[:config.PREOPEN_MAX_ROWS]
@@ -473,10 +475,20 @@ def ep_rows(gaps: list[dict], *, daily_fn=None, filings_fn=None, headlines_fn=No
         row["filings_error"] = src["filings_error"]
         try:
             hl = qm_ep.rank_headlines(src["headlines_raw"], t, row["company"])
+            if config.ENABLE_GAP_CAUSE:                                                            # 02.01.2027 (т. 43): вечнозелените — никога
+                from src import gap_cause
+                hl = [h for h in hl if not gap_cause.evergreen(h.get("title"))]
             if qm_ep.has_202(row["filings_8k"]):                                                   # 17.11.2026 (пакет 1, т. 6): 8-K т. 2.02 — „отчет“ + изненадата в EPS; заглавие само за отчета
                 hl = qm_ep.earnings_headlines(hl)
                 row["earnings_text"] = qm_ep.earnings_line((eps_fn or qm_ep.eps_surprise)(t, e["session"]))
-            row["headline"] = {k: hl[0].get(k) for k in ("title", "source", "published", "link")} if hl else None
+                row["headline"] = {k: hl[0].get(k) for k in ("title", "source", "published", "link")} if hl else None
+            elif config.ENABLE_GAP_CAUSE:
+                cname = row["company"] if row["company"] != t else _universe_name(t)                 # името — и от универса (VICR 01.12: „VICR“ → „Vicor Announces …“ не се познаваше)
+                c = gap_cause.pick(t, cname, pool=pool, ticker_headlines=src["headlines_raw"], industry=(industry or {}).get(t), session=e["session"], now_utc=now_utc)
+                row["cause"] = c
+                row["headline"] = {k: c.get(k) for k in ("title", "source", "published", "link")} if c and c["kind"] != "theme" else None
+            else:
+                row["headline"] = {k: hl[0].get(k) for k in ("title", "source", "published", "link")} if hl else None
         except Exception as ex:
             print(f"[preopen] заглавия {t}: {type(ex).__name__}: {ex}")
             row["headline"], src["headlines_error"] = None, f"заглавията не се подредиха ({type(ex).__name__})"
@@ -484,6 +496,15 @@ def ep_rows(gaps: list[dict], *, daily_fn=None, filings_fn=None, headlines_fn=No
         row["no_catalyst"] = no_catalyst(row)                                        # 04.12.2026 (А11)
         out.append(row)
     return out
+
+
+def _universe_name(t: str) -> str | None:
+    """Името от универса (screener.LAST_UNIVERSE_NAME — data/universe.json); няма → None."""
+    try:
+        from src import screener
+        return screener.LAST_UNIVERSE_NAME.get(t)
+    except Exception:
+        return None
 
 
 def no_catalyst(row: dict) -> dict | None:
@@ -1492,7 +1513,20 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
         from src import sessions as _ss
         res["session"] = next(iter(pts.values()))["session"] if pts else _ss.prev_session(now.date()).isoformat()     # 27.11.2026 (т. 3): и без премаркет — датата за сравнението
         res["ok"] = bool(pts)
-        res["gaps"] = ep_rows(gaps, daily_fn=daily_fn, filings_fn=filings_fn, headlines_fn=headlines_fn, name_lookup=name_lookup, now_utc=now.tz_convert("UTC").to_pydatetime(), eps_fn=eps_fn)
+        if news_fn is not None:                                                        # 04.12.2026 (А1в): новините след сутрешния бриф (main подава news_refresh, тестовете — готови)
+            try:                                                                       # 02.01.2027 (т. 43): преди гаповете — причината на гапа е и в тях
+                res["news"] = news_fn(brief, now.tz_convert("UTC"))
+            except Exception as e:
+                res["news"] = {"error": type(e).__name__}
+                print(f"[preopen] новините след сутрешния бриф: {type(e).__name__}: {e}")
+        if industry is None:
+            try:
+                from src import screener as _sc
+                industry = dict(_sc.LAST_UNIVERSE_INDUSTRY)
+            except Exception:
+                industry = {}
+        res["gaps"] = ep_rows(gaps, daily_fn=daily_fn, filings_fn=filings_fn, headlines_fn=headlines_fn, name_lookup=name_lookup, now_utc=now.tz_convert("UTC").to_pydatetime(), eps_fn=eps_fn,
+                              pool=morning_pool(brief) + list((res.get("news") or {}).get("items") or []), industry=industry)
         res["sector_bounce"] = qm_ep_sector_bounce(gaps)                               # 06.11.2026 (т. 10)
         res["gaps_all"] = gaps_all(gaps, res["gaps"])                                 # 12.11.2026 (т. 2): всички гапове ≥ прага — за дневника на EP (qm_ep.preopen_gaps)
         try:                                                                           # 10.11.2026 (т. 2, SANM): сутрешните EP кандидати извън гаповете — с ред, не изпадат тихо
@@ -1500,12 +1534,6 @@ def run(now_utc=None, *, frames5: dict | None = None, fetch5=None, brief: dict |
         except Exception as e:
             res["ep_morning"], res["ep_morning_error"] = [], f"{type(e).__name__}"
             print(f"[preopen] сутрешните EP кандидати: {type(e).__name__}: {e}")
-        if news_fn is not None:                                                        # 04.12.2026 (А1в): новините след сутрешния бриф (main подава news_refresh, тестовете — готови)
-            try:
-                res["news"] = news_fn(brief, now.tz_convert("UTC"))
-            except Exception as e:
-                res["news"] = {"error": type(e).__name__}
-                print(f"[preopen] новините след сутрешния бриф: {type(e).__name__}: {e}")
         try:                                                                           # 04.12.2026 (пакет 30.11–04.12, А1а): груповото движение в премаркета — от цените, без AI
             snap = dict(LAST_FETCH)
             frames_add = (fetch_add(added) if fetch_add else {t: frames5[t] for t in added if t in (frames5 or {})}) if added else {}

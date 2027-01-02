@@ -158,7 +158,9 @@ assert "Епизодични пивоти (EP) · гапове след нови
 head_row = txt_of(re.search(r"<thead>.*?</thead>", esec, re.S).group(0))
 assert head_row == "Тикър AH гап Новина Ръст 3 м. Стоп лимит (1×ADR)", head_row
 body_row = txt_of(re.search(r"<tbody>.*?</tbody>", esec, re.S).group(0))
-for frag in ("SYNA", "Synaptics", f"+{r['gap_pct']:.1f}%", f"${r['prev_close']:.2f} → ${r['ah_price']:.2f}", HL[0]["title"], "Придобиване (оферта)", "изненада", SUMMARY, "⚠ обем в AH: няма данни за обема",
+for frag in ("SYNA", "Synaptics", f"+{r['gap_pct']:.1f}%", f"${r['prev_close']:.2f} → ${r['ah_price']:.2f}",
+             HL[1]["title"],        # 02.01.2027 (news-0201 т. 43): причината — сделката; до 02.01 — HL[0] („… Soars 14.1%: Is Further Upside Left in the Stock?“ — мнение)
+             "Придобиване (оферта)", "изненада", SUMMARY, "⚠ обем в AH: няма данни за обема",
              f"{r['ret63_pct']:+.0f}%", f"${r['max_stop']:.2f} (−{r['max_stop_pct']:.1f}%)",
              f"After-hours цена ${r['ah_price']:.2f}" if False else f"after-hours цена ${r['ah_price']:.2f}", f"Стоп за оразмеряване (макс. 1×ADR) ${r['max_stop']:.2f} (−{r['max_stop_pct']:.1f}% от after-hours цената)", "въведи баланса в настройките"):   # 11.12.2026 (А3)
     assert frag in body_row, (frag, body_row)
@@ -178,8 +180,10 @@ assert "няма after-hours гапове ≥ 10% при „пренебрегн
 ep_fail = {"ok": False, "rows": [], "notes": ["RuntimeError: Yahoo"], "diag": {}, "log": {}, "not_neglected": []}
 t3 = txt_of(section(page_raw(brief_with(ep_out=ep_fail)), "qm-ep"))
 assert "Наблюдението не се изпълни — празният списък НЕ значи, че няма гапове" in t3 and "няма after-hours гапове" not in t3
-nohl = copy.deepcopy(EP); nohl["rows"][0]["headlines"] = []
+nohl = copy.deepcopy(EP); nohl["rows"][0]["headlines"] = []; nohl["rows"][0].pop("cause", None)                  # стар бриф (без "cause")
 assert "не е намерено заглавие" in txt_of(section(page_raw(brief_with(ep_out=nohl)), "qm-ep"))
+nohl["rows"][0]["cause"] = None                                                                                     # 02.01.2027 (т. 43): проверено, причина няма
+assert "причина: не е намерена" in txt_of(section(page_raw(brief_with(ep_out=nohl)), "qm-ep"))
 print("  ✓ без 'пренебрегнати' гапове: 'няма …' + другите гапове с причина; провал → 'празният списък НЕ значи …'; без заглавие → 'не е намерено заглавие'")
 assert 'id="qm-ep"' not in page_raw(brief_with(ep_out={})) and 'id="qm"' in page_raw(brief_with(ep_out={}))
 print("  ✓ при ENABLE_QM_EP=0 (празен qm_ep) секцията EP липсва, Breakout остава")

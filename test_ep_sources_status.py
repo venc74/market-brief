@@ -59,14 +59,24 @@ mail = preopen.email_html(res)
 assert mail.count("⚠ 8-K и заглавията не се провериха") == 2
 print("  ✓ карето и имейлът: „8-K: не се провери“ при LSCC и AEIS (реално и двете имат 8-K 2.02), без „без 8-K и без заглавие“")
 
-print("── 3. проверено и празно → „без 8-K и без заглавие“, както досега ──")
+print("── 3. проверено и празно → „причина: не е намерена“ и „без 8-K досега“ (02.01.2027, т. 43; до 02.01 — „без 8-K и без заглавие“) ──")
 with q():
     res2 = preopen.run(NOW, frames5=frames, brief={}, records=[], watched=[], daily_fn=boom, filings_fn=lambda t, s, now_utc=None: [], headlines_fn=lambda t, s: [])
 b = copy.deepcopy(B19); b["preopen"] = res2
 with q():
     page2 = render.render_dashboard(b, publish=False)
-assert page2.count("без 8-K и без заглавие за компанията досега") == 2 and "не се провери" not in page2[page2.index('<section class="preopen"'):page2.index("</section>", page2.index('<section class="preopen"'))]
-print("  ✓ двата източника отговориха празно → старият ред")
+box2 = page2[page2.index('<section class="preopen"'):page2.index("</section>", page2.index('<section class="preopen"'))]
+assert box2.count("причина: не е намерена") == 2 and box2.count("без 8-K досега") == 2 and "не се провери" not in box2 and "без 8-K и без заглавие" not in box2, box2
+old = config.ENABLE_GAP_CAUSE
+config.ENABLE_GAP_CAUSE = 0
+with q():
+    res3 = preopen.run(NOW, frames5=frames, brief={}, records=[], watched=[], daily_fn=boom, filings_fn=lambda t, s, now_utc=None: [], headlines_fn=lambda t, s: [])
+b["preopen"] = res3
+with q():
+    page3 = render.render_dashboard(b, publish=False)
+config.ENABLE_GAP_CAUSE = old
+assert page3.count("без 8-K и без заглавие за компанията досега") == 2
+print("  ✓ двата източника отговориха празно → „причина: не е намерена“; ENABLE_GAP_CAUSE = 0 → старият ред")
 
 print("── 4. сутрешният EP: бележката към модела ──")
 row = {"ticker": "LSCC", "headlines": [], "filings_8k": [], "filings_error": "EDGAR: TimeoutError"}

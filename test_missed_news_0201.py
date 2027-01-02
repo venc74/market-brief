@@ -180,4 +180,50 @@ config.NEWS_SCHEDULED_FORCE = 0
 assert na.scheduled_pick(D31["news"], pool31, ev31) == ([], [])
 config.NEWS_SCHEDULED_FORCE = old
 print("  ✓ 31.12: „Fed December meeting minutes show strong lean …“ (Reuters) — добавено; „assess Fed minutes“ не е събитието; 24.12: PCE; без пул — ред в одита; 0 — нищо")
+print("── 8. т. 43: причината за гапа (РЕАЛНИ: карето в 15:05 на 31.12 — FCX +11.2%, заглавията от снимката и сутрешния пул, подиндустрията от универса) ──")
+from src import gap_cause as gcz, main_page as mpz, preopen as pz
+BX = D31["box_1505"]
+g0 = BX["gap_fcx"]
+assert g0["headline"]["title"] == "What's The One Risk Freeport-McMoRan Investors Should Know?" and gcz.evergreen(g0["headline"]["title"])
+pool31b = list(D31["morning_pool"]) + list(BX["items"])
+now31 = dt.datetime(2026, 12, 31, 14, 5, tzinfo=dt.timezone.utc)
+c = gcz.pick("FCX", "Freeport-McMoRan", pool=pool31b, ticker_headlines=[g0["headline"]], industry=BX["industry"]["FCX"], session=g0["session"], now_utc=now31)
+assert c["kind"] == "theme" and c["title"] == "Copper miners rise as Trump announces tariffs on refined copper imports - Reuters" and c["n_publishers"] == 3, c
+assert gcz.note(c) == "по темата: „Copper miners rise as Trump announces tariffs on refined copper imports“ (Reuters · +2 издателя — FT, CNBC)", gcz.note(c)
+assert "причина" not in gcz.note(c)
+# CNBC „Stocks making the biggest moves premarket: Freeport-McMoRan, …“ назовава компанията, но е списък — не е причина
+assert any("biggest moves premarket: Freeport" in x[2] for x in BX["items"]) and gcz.not_news("Stocks making the biggest moves premarket: Freeport-McMoRan, ConocoPhillips, United Airlines & more")
+# през preopen.ep_rows → главната / имейлът (main_page.gap_rows — и за имейла в 15:05)
+rows = pz.ep_rows([{k: g0[k] for k in ("ticker", "session", "prev_close", "pm_price", "pm_bars", "pm_volume", "pm_last_ny", "gap_pct")}], daily_fn=lambda ts: {},
+                  filings_fn=lambda t, s, now_utc=None: [], headlines_fn=lambda t, s: [g0["headline"]], name_lookup=lambda t: "Freeport-McMoRan", now_utc=now31,
+                  pool=pool31b, industry=BX["industry"])
+assert rows[0]["headline"] is None and rows[0]["cause"]["kind"] == "theme"
+notes = mpz.gap_rows({"gaps": rows})[0]["notes"]
+assert any(n.startswith("по темата: „Copper miners rise") for n in notes) and not any("One Risk" in n for n in notes), notes
+# без групата (подиндустрия, която не е в GROUP_WORDS) → „причина: не е намерена“ (вечнозеленото — никога)
+c0 = gcz.pick("FCX", "Freeport-McMoRan", pool=pool31b, ticker_headlines=[g0["headline"]], industry="Gold", session=g0["session"], now_utc=now31)
+assert c0 is None and gcz.note(c0) == "причина: не е намерена" and gcz.note(None, checked=False) == "причина: заглавията не се провериха"
+rows0 = pz.ep_rows([{k: g0[k] for k in ("ticker", "session", "prev_close", "pm_price", "pm_bars", "pm_volume", "pm_last_ny", "gap_pct")}], daily_fn=lambda ts: {},
+                   filings_fn=lambda t, s, now_utc=None: [], headlines_fn=lambda t, s: [g0["headline"]], name_lookup=lambda t: "Freeport-McMoRan", now_utc=now31, pool=[], industry={})
+assert "причина: не е намерена" in mpz.gap_rows({"gaps": rows0})[0]["notes"]
+# СИНТЕТИЧНО: темата у 1 издател — не стига; чужда назована компания — не е за групата; собствено заглавие-събитие от фийдовете — първо
+one = [["Financial Times", "2026-12-31T09:49Z", "Copper surges after Trump imposes new tariff"], ["Financial Times", "2026-12-31T10:49Z", "Copper miners gain on tariff"]]
+assert gcz.pick("FCX", "Freeport-McMoRan", pool=one, industry="Copper", session=g0["session"], now_utc=now31) is None
+tesla = [["Reuters Business", "2026-12-31T09:00Z", "Tesla scraps AI4.5 chip over memory bandwidth issues"], ["CNBC", "2026-12-31T09:10Z", "Tesla scraps chip plan, report says"]]
+assert gcz.pick("LSCC", "Lattice Semiconductor", pool=tesla, industry="Semiconductors", session=g0["session"], now_utc=now31) is None
+own = one + [["Reuters Business", "2026-12-31T11:00Z", "Freeport-McMoRan raises copper price for US customers after tariff"]]
+co = gcz.pick("FCX", "Freeport-McMoRan", pool=own, industry="Copper", session=g0["session"], now_utc=now31)
+assert co["kind"] == "own" and co["title"].startswith("Freeport-McMoRan raises copper price")
+# по тикъра: новина от последните 24 ч (СИНТЕТИЧНО: 25 ч назад — не, освен ако е след затварянето на сесията)
+old_h = [{"title": "Freeport-McMoRan announces $2 billion buyback", "published": "2026-12-30 12:00"}]
+assert gcz.pick("FCX", "Freeport-McMoRan", ticker_headlines=old_h, session=g0["session"], now_utc=now31) is None
+new_h = [{"title": "Freeport-McMoRan announces $2 billion buyback", "published": "2026-12-30 22:00"}]
+assert gcz.pick("FCX", "Freeport-McMoRan", ticker_headlines=new_h, session=g0["session"], now_utc=now31)["kind"] == "ticker"
+old = config.ENABLE_GAP_CAUSE
+config.ENABLE_GAP_CAUSE = 0
+rows_off = pz.ep_rows([{k: g0[k] for k in ("ticker", "session", "prev_close", "pm_price", "pm_bars", "pm_volume", "pm_last_ny", "gap_pct")}], daily_fn=lambda ts: {},
+                      filings_fn=lambda t, s, now_utc=None: [], headlines_fn=lambda t, s: [g0["headline"]], name_lookup=lambda t: "Freeport-McMoRan", now_utc=now31, pool=pool31b, industry=BX["industry"])
+config.ENABLE_GAP_CAUSE = old
+assert rows_off[0]["headline"]["title"] == g0["headline"]["title"] and "cause" not in rows_off[0]
+print("  ✓ FCX 31.12: вместо „What's The One Risk …“ — по темата: „Copper miners rise …“ (Reuters +FT, CNBC); без темата — „причина: не е намерена“; 0 — както до 02.01")
 print("\nOK")

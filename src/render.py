@@ -60,6 +60,15 @@ def _neglect_label(ret63_pct, neglect):
 
 
 env.globals["neglect_label"] = _neglect_label
+
+
+def _gap_cause_note(c):
+    """02.01.2027 (т. 43): редът до гапа — gap_cause.note (вносът е тук, без цикъл при зареждането)."""
+    from src import gap_cause
+    return gap_cause.note(c)
+
+
+env.globals["gap_cause_note"] = _gap_cause_note
 env.filters["cname"] = names.display_name            # 08.10: име на компания за показване — без правни окончания, рязане по граница на дума с «…»
 _NAME_LOGGED: set = set()
 _NAME_MAP: dict = {}                     # 22.12.2026 (Е6): общата карта на имената за текущото рендиране (unified_names; задава се в render_dashboard / render_email)
@@ -1080,6 +1089,8 @@ def novelty_tile(screener: str, c: dict, name_map: dict | None = None) -> dict:
     else:
         t.update(level=f"after-hours {_f(c.get('ah_price'))}", stop=_f(c.get("max_stop")), target=None,
                  dist=(f"гап {c['gap_pct']:+.1f}%" if isinstance(c.get("gap_pct"), (int, float)) else None), why=c.get("catalyst_label") or "")
+        if "cause" in c and not c.get("filings_8k"):                              # 02.01.2027 (т. 43): причината — по реда на gap_cause; по темата — „по темата“, не „причина“
+            t["why"] = " · ".join(x for x in (t.get("why"), _gap_cause_note(c.get("cause"))) if x)
     return t
 
 

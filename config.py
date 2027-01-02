@@ -1068,6 +1068,7 @@ GROUP_WORDS = {
                                             "export control"],
     "Semiconductors": ["chip", "chipmaker", "chipmaking", "semiconductor", "export control", "foundry", "HBM", "memory chip"],
     "Technology Hardware, Storage & Peripherals": ["memory", "DRAM", "NAND", "HBM", "data storage", "hard drive", "hard-disk drive", "flash storage"],
+    "Copper": ["copper", "refined copper", "copper miners"],                  # 02.01.2027 (news-0201 т. 43): FCX 31.12 — митото за рафинираната мед
 }
 # 22.12.2026 (пакет 22.12, Е5): дни с надут обем — етикет до обема на пробива (като при съкратената сесия), без промяна на правилата. Тримесечният падеж
 # (третият петък на март / юни / септември / декември; при празник — сесията преди него; вечерта — и ребалансирането на S&P 500 / Nasdaq-100) и Russell.
@@ -1194,6 +1195,20 @@ NEWS_QUALITY_SAME_DAY_MOVE = int(os.getenv("NEWS_QUALITY_SAME_DAY_MOVE", "1"))
 # т. 38: сутрин дупката в началото на прозореца (източник, който не стига до началото с над NEWS_REACH_TOLERANCE_MIN) — от снимката на карето в 15:05 (data/preopen/ДАТА.json),
 # преди темите и подбора; 0 — както до 02.01
 NEWS_GAP_FILL = int(os.getenv("NEWS_GAP_FILL", "1"))
+# т. 43: заглавието до гапа (каре в 15:05, имейл, EP, картите) — src/gap_cause.py: 1) днешно заглавие от фийдовете, което назовава компанията и е събитие; 2) днешно
+# заглавие по темата на групата ѝ (GROUP_WORDS / GROUP_THEMES) у ≥ GAP_CAUSE_THEME_MIN_PUBLISHERS издателя — „по темата“, не „причина“; 3) новина по тикъра — събитие от
+# последните GAP_CAUSE_TICKER_HOURS часа; иначе „причина: не е намерена“. Вечнозелените — никога. 0 — първото заглавие за компанията, както до 02.01
+ENABLE_GAP_CAUSE = int(os.getenv("ENABLE_GAP_CAUSE", "1"))
+GAP_CAUSE_THEME_MIN_PUBLISHERS = int(os.getenv("GAP_CAUSE_THEME_MIN_PUBLISHERS", "2"))
+GAP_CAUSE_TICKER_HOURS = float(os.getenv("GAP_CAUSE_TICKER_HOURS", "24"))
+GAP_CAUSE_EVERGREEN_RE = (r"\bwhat['’]?s the (?:one )?(?:biggest )?risk\b|\binvestors? should know\b|\bshould (?:you|investors) (?:buy|sell|worry|consider|own|hold|be)\b|"
+                          r"\bshould you\b.{0,40}\?|\bis (?:it )?(?:time|too late) to (?:buy|sell)\b|\bbuy,? sell,? or hold\b|\b(?:is|are) .{1,60}\ba (?:buy|sell|good (?:stock|investment))\b|"
+                          r"\bworth (?:buying|a look)\b|\bbefore you (?:buy|invest)\b|\bthings? (?:to|you should) know\b|\bcould (?:make you|turn) .{0,30}\b(?:rich|millionaire)\b|"
+                          r"\bbuy (?:now|the dip)\b|\b(?:stock|shares) (?:is|are) (?:cheap|undervalued|overvalued)\b|\bvaluation check\b")
+GAP_CAUSE_EVENT_RE = (r"\b(?:tariffs?|duties|duty on|levy|quota|embargo|strikes?|walkout|outage|explosion|fire at|shutdown|shuts?|halts?|suspend\w*|bankrupt\w*|chapter 11|"
+                      r"delist\w*|resign\w*|steps? down|ousted|appoint\w*|names? (?:new )?(?:CEO|CFO|chief)|spin-?off|split|added to (?:the )?S&P|joins? (?:the )?S&P|"
+                      r"probe|investigation|subpoena|charged|charges|indict\w*|short[- ]seller|settle\w*|lawsuit|sues?|sued|price (?:hike|increase|cut)|raises? prices|"
+                      r"stake|activist|buyout|bid|offer for|tender offer|dividend|special dividend|buyback)\b")
 # т. 40: насрочено събитие от нашия календар (FOMC — решение, пресконференция, протоколи; CPI, NFP, PCE) след началото на прозореца — винаги заглавие в „Значими новини“
 # (ако моделът го е пропуснал — от кода, „добавено от кода — насрочено събитие“); без заглавие в пула — ред в одита; 0 — както до 02.01
 NEWS_SCHEDULED_FORCE = int(os.getenv("NEWS_SCHEDULED_FORCE", "1"))
