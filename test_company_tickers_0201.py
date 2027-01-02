@@ -160,5 +160,16 @@ try:
     assert [c[0] for c in nm("China's Ant-founded Robbyant raises $840M for robot AI models")] == ["Ant-founded Robbyant", "Robbyant"]   # както до 02.01
 finally:
     config.COMPANY_LEAD_QUALIFIER_RE = _q
-print("  ✓ „Ant-founded Robbyant“ → Robbyant (част от Ant Group) веднъж; „US-based Virtus“ → Virtus (≠ VRTS); с \"\" — както до 02.01")
+# РЕАЛНИ: AP News в карето на 30.12 (Кибератаки); Quantisnow в Роботика 31.12 (отхвърлените)
+assert [c[0] for c in nm("Hacker stole Gemini 4 AI code in Christmas intrusion, Google says - AP News")] == ["Google"]       # „Gemini 4“ — моделът, не борсата
+assert [c[0] for c in nm("MCRP: SEC Form 6-K filed by Micropolis AI Robotics")] == ["Micropolis AI Robotics"]
+_v, _f = config.COMPANY_PRODUCT_VERSION_RE, config.COMPANY_SEC_FORM_RE
+config.COMPANY_PRODUCT_VERSION_RE = config.COMPANY_SEC_FORM_RE = ""
+try:
+    assert [c[0] for c in nm("Hacker stole Gemini 4 AI code in Christmas intrusion, Google says - AP News")] == ["Gemini", "Google"]     # както до 02.01
+    assert [c[0] for c in nm("MCRP: SEC Form 6-K filed by Micropolis AI Robotics")] == ["Form 6-K", "Micropolis AI Robotics"]
+finally:
+    config.COMPANY_PRODUCT_VERSION_RE, config.COMPANY_SEC_FORM_RE = _v, _f
+print("  ✓ „Ant-founded Robbyant“ → Robbyant (част от Ant Group) веднъж; „US-based Virtus“ → Virtus (≠ VRTS); „Gemini 4“ — продукт; „Form 6-K“ — не е компания;"
+      " с \"\" — както до 02.01")
 print("\nOK")

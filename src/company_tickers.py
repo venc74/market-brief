@@ -207,6 +207,9 @@ def _clean_span(span: str) -> str | None:
         ws = ws[:-1]
     if not ws or _not_company(ws):
         return None
+    fq = getattr(config, "COMPANY_SEC_FORM_RE", "")
+    if fq and re.fullmatch(fq, " ".join(ws).strip(" ,.:;")):                                # „Form 6-K“ — формулярът на SEC, не компания
+        return None
     if all(w.lower().strip(".,") in _GENERIC_ONLY | _LEGAL for w in ws):            # „BioPharma Co.“, „Pharma Co.“ — без име
         return None
     return re.sub(r"['’]s?$", "", " ".join(ws)).strip(" ,.:;-")
@@ -262,7 +265,10 @@ def extract(title: str | None, lower_words: set[str] | None = None) -> list[dict
         for p in _split_and(m.group(1)):
             if "(" not in p and len(p.split()) <= 3:                                       # „Juventas CAR T-Cell Leukemia Therapy Garners …“ — не се знае къде свършва името
                 add(_clean_span(p), m.start(1) + max(0, m.group(1).find(p)), "subject")
+    vq = getattr(config, "COMPANY_PRODUCT_VERSION_RE", "")
     for m in _KNOWN_RX.finditer(t) if _KNOWN_RX else ():
+        if vq and re.match(vq, t[m.end():]):                                              # „Gemini 4 AI code“ — продукт с версия, не компанията
+            continue
         nm = m.group(0)
         if _own_tail(t, m.end()):                                                          # „Samsung Bioepis’ SB27“ — името е „Samsung Bioepis“
             nm += re.match(r"\s+[A-Z][\w.&-]*", t[m.end():]).group(0)

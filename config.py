@@ -1350,6 +1350,11 @@ COMPANY_PRIVATE_NEAR_RE = r"(?i)\b(?:start-?up|IPO[- ]aspirant|privately[- ]held
 # Ant Group) · Ant-founded Robbyant (тикър: не е намерен)“ — една компания два пъти); 7 от 5 877 заглавия (04–31.12), сверката по цялото име остава („Virtus“ ≠ Virtus
 # Investment Partners); "" — както до 02.01
 COMPANY_LEAD_QUALIFIER_RE = os.getenv("COMPANY_LEAD_QUALIFIER_RE", r"(?i)[\w.&'’]+-(?:backed|founded|owned|led|linked|based|funded|controlled|affiliated|listed)")
+# известно име, последвано от номер на версия, е продукт, не компания („Hacker stole Gemini 4 AI code …, Google says“ — реплеят на 30.12, 15:05: „Gemini (GMNI)“ —
+# търсачката на Yahoo върна Gemini Group Global Corp., а не моделът на Google); 1 от 6 043 заглавия (04–31.12), без фалшиви; "" — както до 02.01
+COMPANY_PRODUCT_VERSION_RE = os.getenv("COMPANY_PRODUCT_VERSION_RE", r"\s+\d{1,2}(?:\.\d{1,2})?(?![\w%$.,'’-])")
+# формулярът на SEC не е компания („MCRP: SEC Form 6-K filed by Micropolis AI Robotics“ — реплеят на 31.12: „Form 6-K (тикър: не е намерен)“); 1 от 6 043; "" — както до 02.01
+COMPANY_SEC_FORM_RE = os.getenv("COMPANY_SEC_FORM_RE", r"(?i)(?:form\s+)?(?:\d{1,2}-[a-z]{1,2}(?:/a)?|[sf]-\d{1,2}(?:/a)?|def\s*14a|sc\s*13[dg](?:/a)?|424b\d|13f(?:-hr)?)")
 # не са компании (единична дума / първата дума на подлога): личности, институции, издатели, индекси, суровини, монети, общи думи от заглавията
 COMPANY_NOT_NAMES = frozenset({
     "TRUMP", "XI", "PUTIN", "WARSH", "BESSENT", "POWELL", "LAGARDE", "HUANG", "JENSEN", "MUSK", "ELON", "LUTNICK", "VANCE", "RUBIO", "HEGSETH", "ZELENSKYY", "ZELENSKIY",
