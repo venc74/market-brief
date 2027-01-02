@@ -343,7 +343,35 @@ def qs_params(ticker: str, modules: str) -> dict:
         lang, region = YfConfig.locale.lang, YfConfig.locale.region
     except Exception:
         lang, region = "en-US", "US"
+    if getattr(config, "YAHOO_QS_YF_FORMAT", 0):                                # пакет 2, т. 5 (02.01.2027): точно като Quote._fetch на yfinance — и formatted=false
+        return {"modules": modules, "corsDomain": "finance.yahoo.com", "formatted": "false", "symbol": ticker, "lang": lang, "region": region}
     return {"modules": modules, "corsDomain": "finance.yahoo.com", "symbol": ticker, "lang": lang, "region": region}
+
+
+_QS_DATE_KEY = re.compile(r"(?i)date|time")
+
+
+def as_formatted(x, key: str | None = None):
+    """
+    Пакет 2, т. 5 (02.01.2027): отговор с formatted=false → видът на formatted=true, който парсерите ни четат: числото → {"raw": число, "fmt": …}; fmt — UTC датата за
+    полетата с дата / час (както fmt на Yahoo: 152 от 152 в реалните двойки от 02.01), иначе None (никой парсер не чете fmt на число). Числата, които Yahoo и при
+    formatted=true дава голи (config.YAHOO_QS_PLAIN_KEYS), и вече обвитите ({"raw", "fmt", "longFmt"} — ръководството в assetProfile) — без промяна. Чиста функция.
+    """
+    if x is None or isinstance(x, (bool, str)):
+        return x
+    if isinstance(x, (int, float)):
+        if key in (getattr(config, "YAHOO_QS_PLAIN_KEYS", None) or ()):
+            return x
+        if _QS_DATE_KEY.search(key or "") and x > 1e8:
+            return {"raw": x, "fmt": dt.datetime.fromtimestamp(x, dt.timezone.utc).date().isoformat()}
+        return {"raw": x, "fmt": None}
+    if isinstance(x, list):
+        return [as_formatted(v, key) for v in x]
+    if isinstance(x, dict):
+        if "raw" in x and set(x) <= {"raw", "fmt", "longFmt"}:
+            return x
+        return {k: as_formatted(v, k) for k, v in x.items()}
+    return x
 
 
 def fetch_quote_summary(ticker: str, modules: str = "earnings,calendarEvents", get=None, fresh_crumb=None) -> dict:
@@ -351,6 +379,8 @@ def fetch_quote_summary(ticker: str, modules: str = "earnings,calendarEvents", g
     Yahoo quoteSummary за тикъра (през сесията на yfinance — с crumb). Провал → {} и причината в QS_FAIL.
     19.12.2026 (пакет 19.12, Б8): втори опит с нов cookie / crumb. До 19.12 — един опит и тих {}: от 18.11 приходите дойдоха за 2 от 12 отчета (DOCU, MU), а очакванията сутринта преди
     отчета не се записаха НИТО веднъж (0 от 10). get(url, params) / fresh_crumb() — за тестовете.
+    Пакет 2, т. 5 (02.01.2027): с YAHOO_QS_YF_FORMAT — заявката точно като Quote._fetch на yfinance (formatted=false), отговорът — през as_formatted, вторият опит — без
+    ръчното нулиране на cookie / crumb.
     """
     QS_FAIL.pop(ticker, None)
     for attempt in (1, 2):
@@ -364,7 +394,7 @@ def fetch_quote_summary(ticker: str, modules: str = "earnings,calendarEvents", g
             res = ((j or {}).get("quoteSummary") or {}).get("result") or []
             if res and res[0]:
                 QS_FAIL.pop(ticker, None)
-                return res[0]
+                return as_formatted(res[0]) if getattr(config, "YAHOO_QS_YF_FORMAT", 0) and config.YAHOO_QS_FULL_PARAMS else res[0]
             # 23.12.2026 (пакет 23.12, Б): грешката от самия отговор (quoteSummary.error / finance.error — напр. „Unauthorized: Invalid Crumb“), не само „празен отговор“
             err = ((j or {}).get("quoteSummary") or {}).get("error") or ((j or {}).get("finance") or {}).get("error") or {}
             QS_FAIL[ticker] = "празен отговор" + (f" ({err.get('code') or '?'}: {str(err.get('description') or '')[:60]})" if isinstance(err, dict) and err else "")
@@ -372,6 +402,8 @@ def fetch_quote_summary(ticker: str, modules: str = "earnings,calendarEvents", g
             QS_FAIL[ticker] = _why(e)
             print(f"[overnight] quoteSummary {ticker} (опит {attempt}): {type(e).__name__}: {e}")
         if attempt == 1:
+            if getattr(config, "YAHOO_QS_YF_FORMAT", 0) and config.YAHOO_QS_FULL_PARAMS:
+                continue                                                         # пакет 2, т. 5: без ръчно нулиране — yfinance сам сменя cookie стратегията при ≥ 400
             if fresh_crumb is None:
                 from src.screener import _yf_fresh_crumb as fresh_crumb
             fresh_crumb()

@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 import requests
 import config
 from src import overnight
+config.YAHOO_QS_YF_FORMAT = 0                                                    # пакет 2, т. 5 (02.01.2027): тук — заявката от 24.12 (без formatted=false); новата — test_yahoo_qs_yf_0201.py
 
 Q401 = json.loads((ROOT / "tests" / "fixtures" / "yahoo_qs_401_2026-12-23.json").read_text(encoding="utf-8"))
 assert Q401["status"] == 401 and Q401["body"]["finance"]["error"] == {"code": "Unauthorized", "description": "Invalid Crumb"}

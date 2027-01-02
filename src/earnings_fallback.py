@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import sys
 import pathlib
 import time
@@ -116,7 +117,12 @@ def refresh(cache: dict, tickers: list[str], today: str, qs_fn=None, budget_sec:
     budget = config.EARNINGS_FALLBACK_BUDGET_SEC if budget_sec is None else budget_sec
     t0, done, failed, skipped = time.monotonic(), 0, {}, 0
     todo = [t for t in tickers if needs_refresh(cache["tickers"].get(t), today)]
+    stop_after = int(getattr(config, "EARNINGS_FALLBACK_STOP_AFTER", 0) or 0)
+    run_why, run_n, stopped = None, 0, 0                                        # пакет 2, т. 5 (02.01.2027): поредните отказа с една и съща причина
     for t in todo:
+        if stop_after and run_n >= stop_after:
+            stopped += 1
+            continue
         if time.monotonic() - t0 > budget:
             skipped += 1
             continue
@@ -130,7 +136,12 @@ def refresh(cache: dict, tickers: list[str], today: str, qs_fn=None, budget_sec:
             failed[t] = ((why_fn(t) if why_fn else None) or "празен отговор") if not qs else "без дата и без капитализация в отговора"
             if len(failed) == 1:
                 print(f"[earnings] Yahoo quoteSummary {t}: {failed[t]}")
+            refused = re.match(r"HTTP (401|403|429)\b", failed[t])
+            run_why, run_n = (failed[t], run_n + 1) if refused and failed[t] == run_why else ((failed[t], 1) if refused else (None, 0))
+            if stop_after and run_n >= stop_after:
+                print(f"[earnings] Yahoo: {run_n} поредни отказа ({run_why}) — спира, останалите не се питат (не се заобикаля)")
             continue
+        run_why, run_n = None, 0
         old = cache["tickers"].get(t) or {}
         if old.get("next") and old["next"] < today and e.get("next") != old["next"]:       # отчетът мина: Yahoo вече сочи следващия — помним кога беше (за „Нощта“)
             e.update(reported=old["next"], reported_when=old.get("next_when"))
@@ -140,7 +151,10 @@ def refresh(cache: dict, tickers: list[str], today: str, qs_fn=None, budget_sec:
         done += 1
     import collections
     reasons = dict(collections.Counter(failed.values()).most_common(3))
-    return {"fetched": done, "failed": failed, "cached": len(tickers) - len(todo), "skipped": skipped, "asked": len(todo), "reasons": reasons}
+    out = {"fetched": done, "failed": failed, "cached": len(tickers) - len(todo), "skipped": skipped, "asked": len(todo), "reasons": reasons}
+    if stopped:
+        out.update(stopped=stopped, stop_why=run_why, stop_after=run_n)
+    return out
 
 
 def error_text(stats: dict | None, error: str | None = None) -> str:
@@ -151,7 +165,8 @@ def error_text(stats: dict | None, error: str | None = None) -> str:
     r = st.get("reasons") or {}
     n = len(st.get("failed") or {})
     top = next(iter(r.items()), None)
-    return "нито един тикър не се изтегли" + (f" ({top[0]} — {top[1]} от {n})" if top else "")
+    tail = (f"; след {st['stop_after']} поредни отказа — спряно, останалите {st['stopped']} не са питани" if st.get("stopped") else "")   # пакет 2, т. 5
+    return "нито един тикър не се изтегли" + (f" ({top[0]} — {top[1]} от {n}{tail})" if top else tail)
 
 
 def remember_big(cache: dict, rows: list[dict] | None, today: str) -> int:

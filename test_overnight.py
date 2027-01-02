@@ -141,7 +141,11 @@ def flaky(url, params=None):
         raise _401("HTTP Error 401: Invalid Crumb")
     return {"quoteSummary": {"result": [{"calendarEvents": {"earnings": {}}}]}}
 fresh = []
+config.YAHOO_QS_YF_FORMAT = 0                                                    # пакет 2, т. 5 (02.01.2027): тук — старият вид (ръчно нулиране на crumb); новият — по-долу
 assert ov.fetch_quote_summary("MU", get=flaky, fresh_crumb=lambda: fresh.append(1)) == {"calendarEvents": {"earnings": {}}} and fresh == [1] and "MU" not in ov.QS_FAIL
+config.YAHOO_QS_YF_FORMAT = 1                                                    # като yfinance: вторият опит — без ръчно нулиране (yfinance сам сменя cookie стратегията)
+calls.clear(); fresh.clear()
+assert ov.fetch_quote_summary("MU", get=flaky, fresh_crumb=lambda: fresh.append(1)) == {"calendarEvents": {"earnings": {}}} and fresh == [] and len(calls) == 2
 def dead(url, params=None):
     raise _401("HTTP Error 401: Invalid Crumb")
 assert ov.fetch_quote_summary("MU", get=dead, fresh_crumb=lambda: None) == {} and ov.QS_FAIL["MU"] == "HTTP 401"

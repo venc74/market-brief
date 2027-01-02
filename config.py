@@ -486,6 +486,17 @@ ECON_FRED_SERIES = {"Initial Jobless Claims": ("ICSA", "week", "k"), "Housing St
 # fixes-2812 (т. 9, 24.12.2026): quoteSummary с параметрите на yfinance (corsDomain, symbol, lang, region; без formatted=false) — до 24.12 само modules: в Actions
 # нашата заявка падаше почти винаги (24.12: HTTP 401 — 255 от 255), а .info на yfinance към същия адрес минаваше; 0 — както до 24.12
 YAHOO_QS_FULL_PARAMS = int(os.getenv("YAHOO_QS_FULL_PARAMS", 1))
+# пакет 2, т. 5 (02.01.2027): отчетите от Yahoo — HTTP 401 „Invalid Crumb“ за всички (24.12 — 255 от 255, 28.12 — 257, 29.12 — 254, 30.12 — 217 + 37 над бюджета;
+# 31.12 — 255 от 255 минаха). В СЪЩИТЕ пускания yfinance (Quote._fetch — същият адрес, същата сесия, по-рано в пускането) взе календара на ВСЯКА карта (23–31.12: 10–16 от
+# 10–16, с флага „прогноза“) и сектора / индустрията / ръста на новите фундаменти (28.12 TLN; 30.12 HUM, MOH, WTW). Разликата в заявката — само formatted=false и нашето
+# ръчно нулиране на cookie / crumb между опитите. 1 — заявката точно като yfinance (formatted=false), отговорът — обратно във вида {"raw", "fmt"}, който парсерите четат
+# (overnight.as_formatted; проверено на реални двойки от 02.01 — 12 тикъра × 4 модула, еднакво), без ръчното нулиране (yfinance сам сменя cookie стратегията при ≥ 400).
+# 0 — както до 02.01. Ако и така Yahoo отказва — не се заобикаля: причината остава в реда „не се изтегли (…)“
+YAHOO_QS_YF_FORMAT = int(os.getenv("YAHOO_QS_YF_FORMAT", 1))
+# числата, които Yahoo и при formatted=true дава голи (не {"raw", "fmt"}) — от реалните двойки на 02.01 (price, calendarEvents, earnings, assetProfile)
+YAHOO_QS_PLAIN_KEYS = {"maxAge", "fiscalYear", "age", "yearBorn", "date", "fullTimeEmployees", "compensationAsOfEpochDate", "currentQuarterEstimateYear",
+                       "regularMarketTime", "exchangeDataDelayedBy", "auditRisk", "boardRisk", "compensationRisk", "shareHolderRightsRisk", "overallRisk",
+                       "governanceEpochDate", "postMarketTime", "preMarketTime"}
 # fixes-2812 (т. 8, 24.12.2026): тримесечна серия без обновяване в деня — непроменена оценка, когато серия от същото издание на BEA е обновена днес и стойността = „предишно“
 # (23.12: БВП Q3 2026 — третата оценка 4.3% = втората от 25.11; FRED остави A191RL1Q225SBEA с дата 25.11, а GDPCTPI — 23.12); 0 — както до 24.12 („още не е налично“)
 ECON_FRED_UNREVISED = int(os.getenv("ECON_FRED_UNREVISED", 1))
@@ -528,6 +539,9 @@ NASDAQ_TIMEOUT_SEC = float(os.getenv("NASDAQ_TIMEOUT_SEC", 20))
 ENABLE_EARNINGS_FALLBACK = int(os.getenv("ENABLE_EARNINGS_FALLBACK", 1))
 EARNINGS_FALLBACK_MIN_WEIGHT_PCT = float(os.getenv("EARNINGS_FALLBACK_MIN_WEIGHT_PCT", 0.1))
 EARNINGS_FALLBACK_BUDGET_SEC = float(os.getenv("EARNINGS_FALLBACK_BUDGET_SEC", 120))
+# пакет 2, т. 5 (02.01.2027): след EARNINGS_FALLBACK_STOP_AFTER поредни отказа с ЕДНА и съща причина HTTP 401 / 403 / 429 — спира (Yahoo отказва; не се заобикаля):
+# 30.12 — 217 отказа за 120 с, после бюджетът. Останалите — „не са питани“ в реда. 0 — без спиране, както до 02.01
+EARNINGS_FALLBACK_STOP_AFTER = int(os.getenv("EARNINGS_FALLBACK_STOP_AFTER", 20))
 EARNINGS_CACHE_NAME = "earnings_cache.json"           # в config.DATA_DIR
 EARNINGS_CACHE_FRESH_DAYS = int(os.getenv("EARNINGS_CACHE_FRESH_DAYS", 7))
 EARNINGS_CACHE_NEAR_DAYS = int(os.getenv("EARNINGS_CACHE_NEAR_DAYS", 10))

@@ -121,6 +121,7 @@ Claude API, рендерира dashboard (GitHub Pages) + имейл.
   Затворени федерални служби, обявени извън календара на Fed — `FEDERAL_OFFICE_CLOSURES` (с източника).
 - Профилите на биотеха и капитализациите на роботиката (24.12): в Actions Yahoo quoteSummary връща 401 → `tools/seed_profiles.py` локално, после commit на двата файла в data/
   (когато съставът на фондовете се смени и новите имена са без профил). Пускане: `.venv/bin/python tools/seed_profiles.py`; после `git diff --stat data` — само двата файла.
+  От 02.01.2027 (пакет 2, т. 5) заявката е като тази на yfinance — ако на живо мине и в Actions, инструментът остава само за резерва.
 - Тайната `FRED_API_KEY` (термометърът; от 22.12 — разрешено от Венци — и числата в карето в 15:05, официалният API на FRED; подадена на двете задачи — в `options_record.yml` и на двете стъпки, „Recompute“ и „Pre-open update“, от 23.12): ключът — никъде (лог, страница, имейл);
   fredgraph.csv от компютъра не отговаря — локалните проверки са през H.15 / DBnomics.
 - Страницата: GitHub Pages сервира `/docs` от `main`; `data/*.json` не е публичен → `render.py` огледалва в `docs/data/`. Червени "Pages build and deployment" от застъпени deploy-и
@@ -269,6 +270,10 @@ src/econ_calendar.py   — календарът на седмицата (16.11; 
 src/earnings_fallback.py — (22.12, А2) отчетите от Yahoo quoteSummary, когато Nasdaq не отговаря (дата, час, EPS, капитализация, „прогнозна дата (Yahoo)“): позициите на SPY ≥ 0.1%,
                          известните големи, нашите, EARNINGS_FALLBACK_EXTRA; кеш data/earnings_cache.json; Nasdaq — спира след NASDAQ_MAX_TIMEOUTS поредни таймаута в пускането (А5)
                          от 23.12 (Б) — истинската причина на провала (HTTP код / грешката в отговора): „нито един тикър не се изтегли (HTTP 401 — 216 от 216)“
+                         от 02.01.2027 (пакет 2, т. 5) — заявката ТОЧНО като Quote._fetch на yfinance (overnight.qs_params — и formatted=false; YAHOO_QS_YF_FORMAT): в същите
+                         пускания (24–30.12) yfinance взе календара на всяка карта, а нашата заявка — HTTP 401 „Invalid Crumb“ за всички; отговорът — обратно в {"raw", "fmt"}
+                         (overnight.as_formatted — и за биотеха, роботиката, „Нощта“), без ръчното нулиране на cookie / crumb; след EARNINGS_FALLBACK_STOP_AFTER поредни отказа
+                         (HTTP 401 / 403 / 429, една причина) — спира: „… — 20 от 20; след 20 поредни отказа — спряно, останалите 234 не са питани“ (не се заобикаля)
 src/econ_yesterday.py  — (17.12, Б9) ред „Данни вчера“ в макрото: числата от карето в 15:05 на предишната сесия и решението на Fed (FRED DFEDTARL / DFEDTARU)
                          от 28.12 (Г2) — закъснението на FRED е първата причина: „без число: GDP (FRED още не е обновил серията за GDP (последно 25.11); Nasdaq: …)“
                          от 24.12 (dates-2912) — по официалната дата: очакваните — и преместените в деня от другите дни на календара (молбите 24.12 → 23.12); излязлото в друг ден не се брои
@@ -517,6 +522,8 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
   `BIOTECH_EARLY_MOVE_PCT = 20`, `BIOTECH_EARLY_PUBLISHERS = 3`, `BIOTECH_NAME_MIN / DAYS / PUBLISHERS / MIN_DAYS / KEEP_DAYS = 4 / 14 / 3 / 2 / 45`,
   `BIOTECH_MOVE_DAY_MIN_NAMES / PCT / SHARE = 5 / 5 / 0.30` (11 пъти за 249 сесии; правилото на роботиката с 20% — 34); 28.12-б: `BIOTECH_MAIN_ROWS = 8`,
   `BIOTECH_MAIN_OFFERINGS = 2`, `ENABLE_BIOTECH_CRL`, `BIOTECH_CRL_URL` (openFDA transparency/crl), `BIOTECH_CRL_DAYS = 30`, `BIOTECH_BIG_FDA_SKIP` (Haleon, Kenvue)
+- Пакет 2 (02.01.2027, т. 5): `YAHOO_QS_YF_FORMAT = 1` (0 — заявката от 24.12), `YAHOO_QS_PLAIN_KEYS` (числата, които Yahoo и при formatted=true дава голи — от реалните двойки),
+  `EARNINGS_FALLBACK_STOP_AFTER = 20` (0 — без спиране)
 - dates-2912 (24.12): `ENABLE_RELEASE_DATES = 1` (0 — датите по календара, както до 24.12), `RELEASE_DATES_UA`, `RELEASE_DATES_TIMEOUT_SEC = 15`, `RELEASE_DATES_BEA_URL`,
   `RELEASE_DATES_CENSUS_URLS`, `RELEASE_DATES_FED_URL`, `RELEASE_DATES_MATCH_DAYS = 3` (с 10 — Building Permits от Nasdaq 25.11 срещу Census 18.11 би се преместил погрешно),
   `RELEASE_DATES_KEEP_BACK_DAYS / AHEAD_DAYS = 14 / 45`, `FEDERAL_OFFICE_CLOSURES`, `BLS_RELEASE_DATES` (да се допълва), `BLS_RELEASE_DATES_SOURCE`, `BLS_RELEASE_DATES_WARN_DAYS = 30`
