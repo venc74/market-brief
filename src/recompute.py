@@ -35,7 +35,7 @@ STATE_FILES = ("backtest_tracker.json", "regime_override_state.json", "screener_
 KEEP_STEPS = {"model": None, "news": "news", "crypto": "crypto", "money_tile": "money_tile", "econ_yesterday": "econ_yesterday", "week_calendar": "week_calendar", "bls_key": "bls_key", "overnight": "overnight",
               "watch": "watch", "ins_watch": "insider_buying_watch_status", "splits_report": "splits_report",
               "robotics": "robotics", "biotech": "biotech", "company_tickers": "company_tickers"}   # 02.01.2027 (т. 35): тикърите — сутрешните
-KEEP_KEYS = ("generated_utc", "news", "news_diag", "news_window", "news_terms_fixed", "crypto", "money_tile", "top_themes", "top_themes_more", "week_calendar", "econ_yesterday", "bls_key", "overnight",
+KEEP_KEYS = ("generated_utc", "news", "news_diag", "news_window", "news_terms_fixed", "crypto", "money_tile", "top_themes", "top_themes_more", "top_themes_notes", "week_calendar", "econ_yesterday", "bls_key", "overnight",
              "splits", "splits_report", "model_info", "ai_truncations", "ai_field_drops", "ai_field_subs", "ai_mixed_drops", "ai_spelling_fixes", "ai_usage", "watch_status",
              "insider_buying_watch_status", "watch_earnings")
 KEEP_SOURCES = tuple(KEEP_STEPS) + ("news_sources", "fred_key", "ai", "translation", "email")      # банерите на запазените стъпки — сутрешните

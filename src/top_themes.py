@@ -600,3 +600,170 @@ def pool_items(themes_: list[dict], per_theme: int | None = None) -> list[dict]:
                 picked.append(r)
         out += [{**r, "theme": t.get("key")} for r in picked[:per_theme]]
     return out
+
+
+# ── 02.01.2027 (news-0201 д), бележката на Венци): „над обичайното“ за темите по дума, темите само по име на човек ─────────────────────────────────────────────────
+ALL_THEMES = 100                                                                # themes(max_n=…) преди top_order: тема по дума без първа страница е ниско в стария ред
+def _title_of(it) -> str | None:
+    if isinstance(it, dict):
+        return it.get("title") or it.get("headline")
+    if isinstance(it, (list, tuple)) and len(it) >= 3:
+        return it[2]
+    return None
+
+
+def word_counts(items: list) -> dict:
+    """
+    Колко заглавия от пула съвпадат с всяка група думи (config.THEME_WORD_GROUPS) и с всеки „предмет + мярка“ — ключът е names[0] на темата („#CYBER“, „#МЕД: МИТА“).
+    Без изключване на заглавията в темите по име — едно и също броене днес и в историята. Заглавията — без повторенията (както themes()). Чиста функция.
+    """
+    seen, texts = set(), []
+    for it in items or []:
+        title = _title_of(it)
+        k = _SUFFIX.sub("", title or "").lower()[:90]
+        if title and k not in seen:
+            seen.add(k)
+            texts.append(_word_text(title))
+    out = {}
+    for gid, g in (config.THEME_WORD_GROUPS or {}).items():
+        rx = forms_rx(tuple(g.get("words") or ()))
+        n = sum(1 for t in texts if rx.search(t))
+        if n:
+            out[f"#{gid}".upper()] = n
+    subj = {sl: {i for i, t in enumerate(texts) if forms_rx(tuple(sf)).search(t)} for sl, sf in (config.THEME_SUBJECTS or {}).items()}
+    meas = {ml: {i for i, t in enumerate(texts) if forms_rx(tuple(mf)).search(t)} for ml, mf in (config.THEME_MEASURES or {}).items()}
+    for sl, a in subj.items():
+        for ml, b in meas.items():
+            if a & b:
+                out[f"#{sl}: {ml}".upper()] = len(a & b)
+    return out
+
+
+def usual_history(kind: str, day: str, n: int | None = None) -> list[dict]:
+    """
+    Броенето (word_counts) в последните n пускания от същия вид преди day: "morning" — сутрешните брифове (data/<ден>.json, целият пул news_diag["raw"]); "preopen" — карето
+    в 15:05 (сутрешният пул на деня + новите заглавия на карето, data/preopen/<ден>.json, с теми и без грешка). Бриф без пула (до 04.12 — само пулът към модела) — не се брои.
+    → [{"day", "counts"}], най-новото първо. Всеки файл — в свой try; провал — по-къса история (брифът не спира).
+    """
+    import json
+    n = n or config.THEME_USUAL_HISTORY
+    base = pathlib.Path(config.DATA_DIR)
+    try:
+        days = sorted((p.stem for p in base.glob("20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].json") if p.stem < (day or "9")), reverse=True)
+    except Exception as e:
+        print(f"[top_themes] историята на темите: {type(e).__name__}: {e}")
+        return []
+    out = []
+    for d in days:
+        if len(out) >= n:
+            break
+        try:
+            if kind == "preopen":
+                pp = base / "preopen" / f"{d}.json"
+                if not pp.exists():
+                    continue
+                bn = (json.loads(pp.read_text(encoding="utf-8")).get("news") or {})
+                if bn.get("error") or not bn.get("themes"):
+                    continue
+            raw = ((json.loads((base / f"{d}.json").read_text(encoding="utf-8")).get("news_diag") or {}).get("raw")) or []
+            if not raw:
+                continue
+            items = list(raw) + (list(bn.get("items") or []) if kind == "preopen" else [])
+            out.append({"day": d, "counts": word_counts(items)})
+        except Exception as e:
+            print(f"[top_themes] историята на темите — {d}: {type(e).__name__}: {e}")
+    return out
+
+
+def persons(titles: list) -> set:
+    """Хората в пула: имената след титла (titled_names) и config.THEME_PERSON_NAMES. Чиста функция."""
+    return {_norm(x) for x in getattr(config, "THEME_PERSON_NAMES", ()) or ()} | titled_names([t for t in titles if t])
+
+
+def person_words(t: dict) -> tuple[str | None, int]:
+    """
+    Темата само по име на човек: най-честата ДРУГА съществена дума в заглавията ѝ и у колко издателя е — без имената на темата, първото име пред тях („Elon Musk“ → не
+    „elon“) и служебните; народността / столицата = държавата („Ukrainian“ = „Ukraine“), множественото = единственото. → (думата, издателите). Чиста функция.
+    """
+    names = {_norm(x) for x in t.get("names") or []}
+    canon = {k.lower(): v.lower() for k, v in place_canon().items()}
+    by: dict = {}
+    for x in t.get("items") or []:
+        title = _SUFFIX.sub("", x.get("title") or "")
+        first = {m.group(1).lower() for m in re.finditer(r"\b([A-Z][a-z]+)\s+([A-Z][A-Za-z'’-]+)", title) if _norm(re.sub(r"['’]s$", "", m.group(2))) in names}
+        ws = set()
+        for w in _story_words(title, names):
+            w = re.sub(r"['’]s$", "", w).strip("'’-")
+            w = canon.get(w, w)
+            if len(w) > 4 and w.endswith("s") and not w.endswith("ss"):
+                w = canon.get(w[:-1], w[:-1])
+            if len(w) >= 4 and _norm(w) not in names and w not in first:
+                ws.add(w)
+        for w in ws:
+            by.setdefault(w, set()).add(publisher(x.get("source")))
+    best = max(by.items(), key=lambda kv: (len(kv[1]), kv[0]), default=(None, set()))
+    return best[0], len(best[1])
+
+
+def top_order(themes_: list[dict], items: list, history: list | None, n_top: int | None = None, kind: str = "morning") -> tuple[list[dict], list[dict], list[str]]:
+    """
+    Кои теми са в топ 3 (бележката на Венци, 02.01): (1) тема по дума / „предмет + мярка“ — само „над обичайното“: заглавията ѝ в пула (word_counts) ≥ THEME_USUAL_MULT ×
+    медианата на същия ключ в history (последните THEME_USUAL_HISTORY пускания от същия вид); под THEME_USUAL_HISTORY пускания — само прагът и най-много
+    THEME_USUAL_MAX_WORD_TOP такива в топ 3; над обичайното стои като заглавие от първа страница; (2) тема само по име на човек (persons) без друга съществена дума у
+    ≥ THEME_PERSON_TOP_MIN_PUBLISHERS издателя — не. Неподходящите остават в „Още теми“ (по стария ред), никоя не се маха. Отбелязва t["usual"] / t["person"].
+    themes_ — целият списък на themes() (без отрязване: тема по дума без първа страница е ниско в стария ред). → (топ — до n_top, може и по-малко; останалите по
+    стария ред; бележките за одита). Чиста функция.
+    """
+    n_top = n_top or config.THEME_MAX
+    notes: list[str] = []
+    themes_ = list(themes_ or [])
+    use_usual, use_person = bool(getattr(config, "THEME_USUAL_ON", 0)), bool(getattr(config, "THEME_PERSON_TOP_RULE", 0))
+    if not themes_ or not (use_usual or use_person):
+        return themes_[:n_top], themes_[n_top:], notes
+    import statistics
+    hist = list(history or [])[:config.THEME_USUAL_HISTORY]
+    enough = len(hist) >= config.THEME_USUAL_HISTORY
+    what = "сутрешни брифа" if kind == "morning" else "карета в 15:05"
+    now = word_counts(items) if use_usual else {}
+    pers = persons([_title_of(x) for x in items or []]) if use_person else set()
+    mult = config.THEME_USUAL_MULT
+    fmt = lambda v: f"{v:g}"
+    ok, over = {}, {}
+    for t in themes_:
+        k = (t.get("names") or [""])[0]
+        ok[id(t)], over[id(t)] = True, False
+        if use_usual and t.get("kind") in ("words", "compound"):
+            n = now.get(k, t.get("n_headlines") or 0)
+            if enough:
+                med = statistics.median([h.get("counts", {}).get(k, 0) for h in hist])
+                over[id(t)] = ok[id(t)] = n >= mult * med
+                t["usual"] = {"n": n, "median": med, "runs": len(hist), "over": over[id(t)]}
+                notes.append(f"{t['key']}: {n} заглавия, обичайно {fmt(med)} (медианата на последните {len(hist)} {what}) — "
+                             + (f"над {fmt(mult)}× → може в топ 3" if over[id(t)] else f"под {fmt(mult)}× → „Още теми“"))
+            else:
+                t["usual"] = {"n": n, "median": None, "runs": len(hist), "over": None}
+        elif use_person and not t.get("kind"):
+            names = {_norm(x) for x in t.get("names") or []}
+            if names and names <= pers:
+                w, np_ = person_words(t)
+                ok[id(t)] = np_ >= config.THEME_PERSON_TOP_MIN_PUBLISHERS
+                t["person"] = {"word": w, "publishers": np_, "ok": ok[id(t)]}
+                if not ok[id(t)]:
+                    notes.append(f"{t['key']}: тема само по име на човек — най-честата друга дума („{w or '—'}“) е у {np_} издателя (под "
+                                 f"{config.THEME_PERSON_TOP_MIN_PUBLISHERS}) → „Още теми“")
+    cand = sorted((t for t in themes_ if ok[id(t)]), key=lambda t: (not (t.get("front") or over[id(t)]), -(t.get("n_publishers") or 0), -(t.get("n_headlines") or 0)))
+    top, n_thr = [], 0
+    for t in cand:
+        if len(top) >= n_top:
+            break
+        if use_usual and not enough and t.get("kind") in ("words", "compound"):
+            if n_thr >= config.THEME_USUAL_MAX_WORD_TOP:
+                notes.append(f"{t['key']}: втора тема по дума при малко история → „Още теми“")
+                continue
+            n_thr += 1
+        top.append(t)
+    if use_usual and not enough and any(t.get("kind") in ("words", "compound") for t in themes_):
+        notes.insert(0, f"Темите по дума: историята е {len(hist)} {what} (под {config.THEME_USUAL_HISTORY}) — само прагът, в топ 3 най-много "
+                        f"{config.THEME_USUAL_MAX_WORD_TOP}: " + ", ".join(f"{t['key']} ({t['usual']['n']} заглавия)" for t in themes_ if t.get("usual")))
+    ids = {id(t) for t in top}
+    return top, [t for t in themes_ if id(t) not in ids], notes

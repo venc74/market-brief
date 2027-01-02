@@ -951,6 +951,15 @@ def _thermo_dates(brief: dict) -> dict | None:
         return t
 
 
+def themes_notes_now(brief: dict | None) -> list | None:
+    """02.01.2027 (news-0201 д): бележките за топ 3 („над обичайното“, темите само по име на човек) — от същото място като темите (карето в 15:05, иначе сутрешните). Чиста функция."""
+    p = (brief or {}).get("preopen") or {}
+    pn = p.get("news") or {}
+    if pn.get("themes") and not pn.get("error"):
+        return pn.get("themes_notes")
+    return (brief or {}).get("top_themes_notes")
+
+
 def themes_more_now(brief: dict | None) -> list | None:
     """17.12.2026 (пакет 17.12, Б1): „Още теми“ — от същото място като темите (карето в 15:05, иначе сутрешните). Стар бриф → None. Чиста функция."""
     p = (brief or {}).get("preopen") or {}
@@ -1706,7 +1715,7 @@ def render_dashboard(brief: dict, *, closed_notice: str | None = None, publish: 
         biotech=biotech_ctx(brief),                                            # 23.12.2026 (пакет 28.12, В6)
         group_moves=group_moves_ctx(brief),                                   # 04.12.2026 (А1а): „Движение на деня“ — най-горе
         overnight=overnight_ctx(brief.get("overnight")),                    # 18.11.2026 (спешно, т. 2): „Нощта“ — в началото
-        top_themes=themes_ctx(themes_now(brief)[0]), top_themes_at=themes_now(brief)[1], top_themes_more=themes_more_now(brief),     # 17.12.2026 (Б1): „Още теми“
+        top_themes=themes_ctx(themes_now(brief)[0]), top_themes_at=themes_now(brief)[1], top_themes_more=themes_more_now(brief), top_themes_notes=themes_notes_now(brief),     # 17.12.2026 (Б1): „Още теми“
             # 04.12.2026 (А1в): в 15:05 — обновени                       # 19.11.2026 (пакет 19.11, т. 2): „Топ теми“ — под „Нощта“
         theme_min_pub=config.THEME_MIN_PUBLISHERS, theme_min_n=config.THEME_MIN_HEADLINES,
         offering_warnings=brief.get("offering_warnings") or {},             # 16.11.2026 (т. 13): емисии на акции по тикър

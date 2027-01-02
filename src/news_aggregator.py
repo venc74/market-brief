@@ -220,6 +220,7 @@ LAST_RAW: list = []
 LAST_FRONT: list = []          # 19.11.2026 (т. 2): заглавията от първата страница (config.NEWS_FRONT_FEEDS)
 LAST_THEMES: list = []         # 19.11.2026 (т. 2): топ темите на деня (top_themes.themes)
 LAST_THEMES_MORE: list = []    # 17.12.2026 (пакет 17.12, Б1): темите след първите THEME_MAX — редът „Още теми“
+LAST_THEME_NOTES: list = []    # 02.01.2027 (news-0201 д): „над обичайното“ и темите само по име на човек — бележките за одита (top_themes.top_order)
 
 # ══════════════════════════════════════════════════════════════════════════
 # 18.11.2026 (поправка към спешния пакет): приоритет в пула преди тавана. Пулът е config.NEWS_MAX_TO_FILTER на 24 ч (18.11: 100 от 139) и се режеше по реда на фийдовете
@@ -1209,6 +1210,7 @@ def significant_news(max_items: int = 8, since: dt.datetime | None = None, prior
                 LAST_WINDOW.clear(); LAST_WINDOW.update(cached.get("window") or {})
                 LAST_THEMES.clear(); LAST_THEMES.extend(cached.get("themes") or [])           # 19.11.2026 (т. 2)
                 LAST_THEMES_MORE.clear(); LAST_THEMES_MORE.extend(cached.get("themes_more") or [])    # 17.12.2026 (Б1)
+                LAST_THEME_NOTES.clear(); LAST_THEME_NOTES.extend(cached.get("themes_notes") or [])   # 02.01.2027 (news-0201 д)
                 if cached.get("path"):                                                          # 23.11.2026 (т. 1): пътят на подбора
                     LAST_DIAG.clear(); LAST_DIAG.update(path=cached["path"], attempts=cached.get("attempts") or [])
                     LAST_STATUS["path"] = cached["path"]
@@ -1233,11 +1235,17 @@ def significant_news(max_items: int = 8, since: dt.datetime | None = None, prior
     days = max(1, round((dt.datetime.now(dt.timezone.utc) - since).total_seconds() / 86400)) if since else 1     # 02.11.2026: на 24 ч от прозореца
     ordered, n_hit = prioritize(raw, matchers)
     # 19.11.2026 (пакет 19.11, т. 2): топ темите — техните заглавия влизат ПЪРВИ и задължително (независимо от тикърите), после приоритетът, после останалите
-    LAST_THEMES.clear(); LAST_THEMES_MORE.clear()
+    LAST_THEMES.clear(); LAST_THEMES_MORE.clear(); LAST_THEME_NOTES.clear()
     try:
         from src import top_themes
-        all_th = top_themes.themes(list(raw) + list(LAST_FRONT), max_n=config.THEME_MAX + config.THEME_MORE_MAX, matchers=matchers)     # 17.12.2026 (Б1): и „Още теми“; fixes-2812 (т. 3): нашите тикъри
-        LAST_THEMES.extend(all_th[:config.THEME_MAX]); LAST_THEMES_MORE.extend(top_themes.more_summary(all_th[config.THEME_MAX:]))
+        all_th = top_themes.themes(list(raw) + list(LAST_FRONT), max_n=top_themes.ALL_THEMES, matchers=matchers)     # 17.12.2026 (Б1): и „Още теми“; fixes-2812 (т. 3): нашите тикъри
+        top_th, more_th = all_th[:config.THEME_MAX], all_th[config.THEME_MAX:]
+        try:                                                                     # 02.01.2027 (news-0201 д): топ 3 — „над обичайното“, темите само по име на човек
+            top_th, more_th, notes = top_themes.top_order(all_th, list(raw) + list(LAST_FRONT), top_themes.usual_history("morning", today), kind="morning")
+            LAST_THEME_NOTES.extend(notes)
+        except Exception as e:
+            print(f"[news] топ 3 — „над обичайното“: {type(e).__name__}: {e} — подредбата както в д)")
+        LAST_THEMES.extend(top_th); LAST_THEMES_MORE.extend(top_themes.more_summary(more_th[:config.THEME_MORE_MAX]))
         first = top_themes.pool_items(LAST_THEMES)
         keys = {it["title"].lower()[:90] for it in first}
         full = {r["title"].lower()[:90]: r for r in list(raw) + list(LAST_FRONT)}
@@ -1264,7 +1272,7 @@ def significant_news(max_items: int = 8, since: dt.datetime | None = None, prior
     try:
         config.DATA_DIR.mkdir(exist_ok=True)
         _CACHE.write_text(json.dumps({"date": today, "news": news, "window": dict(LAST_WINDOW), "themes": list(LAST_THEMES), "themes_more": list(LAST_THEMES_MORE),
-                                     "path": LAST_DIAG.get("path"), "attempts": LAST_DIAG.get("attempts")},
+                                     "themes_notes": list(LAST_THEME_NOTES), "path": LAST_DIAG.get("path"), "attempts": LAST_DIAG.get("attempts")},
                                      ensure_ascii=False, indent=1, default=str))
     except Exception as ex:
         print(f"[news] cache write: {ex}")

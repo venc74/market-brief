@@ -1247,8 +1247,13 @@ COMPANY_TICKERS_FROM_ALSO = int(os.getenv("COMPANY_TICKERS_FROM_ALSO", "1"))
 # Заглавие — в една тема: вече в тема по име — не се дублира. Кибератаките — общият списък GROUP_THEMES["Киберсигурност"]["words"]; етикетът „Кибератаки“, когато поне
 # половината заглавия са за атака / пробив (attack), иначе „Киберсигурност“. 0 — както до 02.01
 THEME_WORD_GROUPS_ON = int(os.getenv("THEME_WORD_GROUPS_ON", "1"))
+# бележката на Венци (02.01): криптографията — отделна тема „Криптография / квантови“ (в 16 от 26 теми „Кибератаки“ имаше 1–2 заглавия за криптиране / пост-квантови);
+# груповото движение на „Киберсигурност“ (GROUP_THEMES) пази общия списък. 0 — думите за криптиране остават в „Кибератаки“, без отделна тема (както в д)
+THEME_CRYPTO_SPLIT = int(os.getenv("THEME_CRYPTO_SPLIT", "1"))
+THEME_CRYPTO_WORDS = ["encryption", "post-quantum", "quantum-safe", "quantum-resistant", "cryptography", "cryptographic"]    # без „quantum“ само (квантовите компютри — друго)
 THEME_WORD_GROUPS = {
-    "cyber": {"label": "Кибератаки", "label_alt": "Киберсигурност", "words": GROUP_THEMES["Киберсигурност"]["words"],
+    "cyber": {"label": "Кибератаки", "label_alt": "Киберсигурност",
+              "words": [w for w in GROUP_THEMES["Киберсигурност"]["words"] if not (THEME_CRYPTO_SPLIT and w in THEME_CRYPTO_WORDS)],
               "attack": ["cyberattack", "cyberattacks", "cyber attack", "cyber attacks", "cyber-attack", "cyber-attacks", "cyber breach", "cyber incident", "hack", "hacks",
                          "hacker", "hackers", "hacked", "hacking", "ransomware", "data breach", "data breaches", "intrusion"]},
     "shipping": {"label": "Корабоплаване", "words": ["tanker", "tankers", "vessel", "vessels", "cargo ship", "cargo ships", "container ship", "container ships", "freighter",
@@ -1256,6 +1261,8 @@ THEME_WORD_GROUPS = {
     "bank": {"label": "Банков стрес", "words": ["bank run", "bank runs", "run on the bank", "bank failure", "bank failures", "bank collapse", "bank collapses", "depositors",
                                                  "deposit flight", "deposit outflows", "deposit withdrawals", "bank rescue", "bank bailout"]},
 }
+if THEME_CRYPTO_SPLIT:
+    THEME_WORD_GROUPS["crypto"] = {"label": "Криптография / квантови", "words": list(THEME_CRYPTO_WORDS)}
 THEME_WORD_SKIP_RE = r"\b(?:(?i:Cyber Monday|life hacks?|growth hacking|port of call)|Port (?:Moresby|Louis|Elizabeth|Harcourt|Talbot|Arthur|Vila|Blair))\b"   # не са думите на групата
 THEME_WORD_MIN_ENTITIES = int(os.getenv("THEME_WORD_MIN_ENTITIES", "2"))
 # т. 44 (заменя групата „мита“ от т. 33): съставен ключ „предмет + мярка“ — и двете в заглавието; ≥ THEME_COMPOUND_MIN_PUBLISHERS издателя; и за едно събитие на една държава
@@ -1299,6 +1306,22 @@ THEME_DISASTER_RE = (r"\b(?:crash(?:es|ed)?|derail\w*|blaze|wildfires?|fire (?:b
 THEME_SUPPLY_RE = (r"\b(?:factory|factories|plant|plants|production|output|refiner(?:y|ies)|oil|gas|LNG|fuel|pipelines?|power|grid|electricity|energy|mines?|mining|ports?|strait|"
                    r"shipping|tankers?|cargo|freight|supply|supplies|chips?|semiconductors?|airlines?|airport|flights?)\b")
 THEME_HAZARD_KEEP_RE = r"\b(?:earthquakes?|quakes?|tsunami|hurricanes?|typhoons?|cyclones?|volcan\w*)\b"
+# бележката на Венци (02.01) към т. 33 / 44 — „над обичайното“: тема по дума или „предмет + мярка“ влиза в топ 3 само когато заглавията ѝ в пула са ≥ THEME_USUAL_MULT × медианата
+# на СЪЩИЯ ключ в последните THEME_USUAL_HISTORY пускания от същия вид (сутрин със сутрин, 15:05 с 15:05) И минава сегашния праг; иначе — „Още теми“. Такава тема стои в
+# подредбата като заглавие от първа страница (медта 31.12 — без FT World / Reuters World). Под THEME_USUAL_HISTORY пускания — само прагът и най-много
+# THEME_USUAL_MAX_WORD_TOP теми по дума в топ 3, с бележка в одита. Кибератаките бяха тема в 26 от 36 пускания и изместваха Fed, Nvidia, Iran–Trump. 0 — както в д)
+THEME_USUAL_ON = int(os.getenv("THEME_USUAL_ON", "1"))
+THEME_USUAL_MULT = float(os.getenv("THEME_USUAL_MULT", "2"))
+THEME_USUAL_HISTORY = int(os.getenv("THEME_USUAL_HISTORY", "10"))
+THEME_USUAL_MAX_WORD_TOP = int(os.getenv("THEME_USUAL_MAX_WORD_TOP", "1"))
+# бележката на Венци (02.01), т. 3 — тема само по име на човек (правилото за самотните имена от 22.12 остава изключено): ако заглавията ѝ не споделят друга съществена дума
+# (без името, първото име до него и служебните; народността = държавата) у ≥ THEME_PERSON_TOP_MIN_PUBLISHERS издателя — „Още теми“, НЕ се маха. Човек — име след титла
+# в пула (THEME_PERSON_TITLES) или от THEME_PERSON_NAMES (имената на хора, които са били тема в брифовете 04–31.12, и държавните глави). 0 — както в д)
+THEME_PERSON_TOP_RULE = int(os.getenv("THEME_PERSON_TOP_RULE", "1"))
+THEME_PERSON_TOP_MIN_PUBLISHERS = int(os.getenv("THEME_PERSON_TOP_MIN_PUBLISHERS", "3"))
+THEME_PERSON_NAMES = ("Trump", "Putin", "Xi", "Jinping", "Vance", "Musk", "Netanyahu", "Eisenkot", "Zelensky", "Zelenskiy", "Zelenskyy", "Modi", "Erdogan", "Macron",
+                      "Starmer", "Merz", "Carney", "Takaichi", "Lula", "Milei", "Sheinbaum", "Burnham", "Lutnick", "Bessent", "Powell", "Warsh", "Rubio", "Hegseth",
+                      "Huang", "Altman", "Bezos", "Zuckerberg", "Fico", "Orban", "Lagarde", "Maradona", "Hasina", "Durant", "Ocasio-Cortez")
 
 # ══ news-0201 (02.01.2027, т. 35 / 36 / 7 / 32): тикърът до името във всяка новина за компания — ЕДИН модул (src/company_tickers.py) ═══════════════════════
 # Борсова компания (на която и борса да е) → тикърът във вида на Yahoo; дъщерна → майката (само установено); не се търгува → „без тикър“ (само с доказателство);

@@ -1409,6 +1409,7 @@ def run(recompute: dict | None = None) -> dict:
         "overnight": overnight_block if config.ENABLE_OVERNIGHT else None,          # 18.11.2026 (спешно, т. 2): „Нощта“
         "top_themes": [{**t, "items": (t.get("items") or [])[:8]} for t in news_aggregator.LAST_THEMES] if config.ENABLE_NEWS else None,
         "top_themes_more": list(news_aggregator.LAST_THEMES_MORE) if config.ENABLE_NEWS else None,        # 17.12.2026 (пакет 17.12, Б1): „Още теми“     # 19.11.2026 (пакет 19.11, т. 2)
+        "top_themes_notes": list(news_aggregator.LAST_THEME_NOTES) if config.ENABLE_NEWS else None,       # 02.01.2027 (news-0201 д): „над обичайното“ — бележките за одита
         "novelty": novelty_out,                                          # 20.11.2026 (пакет 20.11, т. 2): „Нови днес“ във всеки скрийнър
         "books_earnings_skips": [x for x in backtest.LAST_EARNINGS_SKIPS if x.get("date") == today],     # 19.11.2026 (пакет 19.11, т. 5): без нов вход заради отчет
         "offering_warnings": {t: h["text"] for t, h in (offering_found or {}).items()},   # 16.11.2026 (т. 13): емисии на акции — по тикър (книгите и наблюдаваните на страницата)
