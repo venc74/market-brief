@@ -63,7 +63,10 @@ _CATS = {"funding": r"\b(?:raises?|raised|funding|financing|series [a-f]|seed|ro
          "regulator": r"\b(?:approv\w*|clearance|clears?|cleared|FDA|CRL|rejects?|rejected|bans?|banned|recalls?|recalled|sanction\w*|export controls?)\b",
          "trial": r"\b(?:trials?|phase|topline|endpoints?|study|data)\b",
          "money": r"\$\s?[\d.,]+\s*(?:[MBK]|mn|bn|million|billion)?\b|\b(?:USD|EUR|RMB|KRW|£|€)\s?[\d.,]+",
-         "move": r"\b(?:soars?|surges?|jumps?|plunges?|plummets?|tumbles?|crash\w*|falls?|fell|drops?|rall(?:y|ies)|slumps?|sinks?|record high)\b"}
+         "move": r"\b(?:soars?|surges?|jumps?|plunges?|plummets?|tumbles?|crash\w*|falls?|fell|drops?|rall(?:y|ies)|slumps?|sinks?|record high)\b",
+         # 02.01.2027 (news-0201 т. 27в): съд / патент / обжалване — вид събитие (Moderna – Arbutus / Genevant, Federal Circuit, 29.12)
+         "legal": r"\b(?:courts?|ruling|ruled|verdict|jury|appeals?|appellate|Federal Circuit|Supreme Court|lawsuits?|litigation|patents?|infring\w*|injunction|"
+                  r"settle(?:s|d|ment)|judg(?:e)?ment|PTAB)\b"}
 _CATS = {k: re.compile(v, re.I) for k, v in _CATS.items()}
 
 
@@ -82,17 +85,19 @@ def nums(title: str | None) -> set[str]:
     return out
 
 
-def merge_stories(rows: list[dict], name_of) -> list[dict]:
+def merge_stories(rows: list[dict], name_of, company_of=None) -> list[dict]:
     """
     Една история — един ред: два реда с общо назовано дружество, общ вид събитие и (общо число, или ≥ 2 общи имена, или ≥ 2 общи думи извън имената, или движение
     на акцията и в двата) са една история (Slip Robotics „$60 Million“ ×2, Veraxa ×3, AbbVie – Raynovent ×4 — 18–22.12). Сравнява се ред с ред (не със сбора на групата —
     иначе групата расте по веригата); групата — по реда на първия; другите — в „+N издателя“. Чиста функция.
+    company_of(заглавие) → множество от компании (тикър или името) — за правилото „две общи компании“ (т. 27а): „Agility Robotics (AGLT)“ е една компания, не две имена.
     """
     meta = []
     for r in rows:
         h = r.get("headline") or ""
         ns = set(name_of(h))
-        meta.append((ns, cats(h), nums(h), words(h) - {x.lower() for x in ns} - _GENERIC, words(h)))
+        meta.append((ns, cats(h), nums(h), words(h) - {x.lower() for x in ns} - _GENERIC, words(h), r.get("published"), money_nums(h),
+                     set(company_of(h)) if company_of else None))
     parent = list(range(len(rows)))
 
     def root(k):
@@ -129,15 +134,35 @@ _GENERIC = {"robotics", "robot", "robots", "biotech", "pharma", "phase", "trial"
 
 
 def _same(a, b) -> bool:
-    """Една история: общо име, общ вид събитие и (общо число, ≥ 2 общи имена, ≥ 2 общи думи или движение на акцията и в двата). Чиста функция."""
-    ns, c, nm, w, raw = (tuple(a) + (None,))[:5]
-    ons, oc, onm, ow, oraw = (tuple(b) + (None,))[:5]
+    """
+    Една история: общо име, общ вид събитие и (общо число, ≥ 2 общи имена, ≥ 2 общи думи или движение на акцията и в двата). Чиста функция.
+    02.01.2027 (т. 27а): и без общ вид — две общи отличителни имена или отличително име + обща сума („$1.3B“ = „$1.3 billion“), ако заглавията са до
+    NEWS_MERGE_NAMES_DAYS дни едно от друго; съдебната история (т. 27в) — като решение на регулатор / изпитване: общо отличително име в двете.
+    """
+    ns, c, nm, w, raw, pub, mon, co = (tuple(a) + (None,) * 4)[:8]
+    ons, oc, onm, ow, oraw, opub, omon, oco = (tuple(b) + (None,) * 4)[:8]
     share_c = c & oc
     shared = (ns & ons) | (ns & {x.upper() for x in ow}) | (ons & {x.upper() for x in w})   # „Raynovent’s“ — име в едното, дума в другото („… with Raynovent, …“)
-    if not shared or not share_c:
+    if not shared:
         return False
-    return bool((nm & onm) or len(shared) >= 2 or len(w & ow) >= 2 or "move" in share_c
-                or (share_c & {"regulator", "trial"} and {k for k in _key_names(shared) if k.lower() in (raw or set()) and k.lower() in (oraw or set())}))
+    key = {k for k in _key_names(shared) if k.lower() in (raw or set()) and k.lower() in (oraw or set())} if raw is not None else set()
+    if share_c and ((nm & onm) or len(shared) >= 2 or len(w & ow) >= 2 or "move" in share_c or (share_c & {"regulator", "trial", "legal"} and key)):
+        return True
+    if not config.NEWS_MERGE_NAMES_DAYS or not pub or not opub:
+        return False
+    try:
+        far = abs((dt.datetime.fromisoformat(str(pub)[:16].replace("Z", "")) - dt.datetime.fromisoformat(str(opub)[:16].replace("Z", ""))).total_seconds()) \
+            > config.NEWS_MERGE_NAMES_DAYS * 86400
+    except ValueError:
+        return False
+    two = len(co & oco) >= 2 if co is not None and oco is not None else False           # две РАЗЛИЧНИ компании (общият модул), не две имена на една
+    return not far and bool(two or (_key_names(shared) and (mon or set()) & (omon or set())))
+
+
+def money_nums(title: str | None) -> set[str]:
+    """Числата на обявените суми („$1.3B“, „$1.3 billion“, „USD 60 Million“) — без знака и мащаба, както nums; броят акции, процентите, годините — не. Чиста функция."""
+    t = title or ""
+    return {x for rx in (_AMT_PRE, _AMT_POST) for m in rx.finditer(t) for x in nums(m.group(0))}
     # fixes-2812-v (т. 3): „FDA Approves Apiject NDA …“ и „Apiject wins FDA approval …“ — отличителното име като дума и в двете (не съвпадение по SEC: „Launch“ → LPAA)
 
 
@@ -307,6 +332,8 @@ def big_kind(title: str | None, ek: str | None = None) -> str | None:
     if _BIG_MA.search(t) and not re.search(r"\bstake\b", t, re.I) and not pend:
         return "придобиване"
     amt = money_usd(t)
+    if amt and amt[0] >= config.NEWS_QUALITY_BIG_USD and _LEGAL.search(t) and _LEGAL_DECISION.search(t) and not _PEND_MONEY.search(t) and not _GENERIC_SUBJ.match(t):
+        return f"съдебно решение ≥ ${config.NEWS_QUALITY_BIG_USD / 1e6:.0f} млн ({amt[1]})"   # 02.01.2027 (т. 27в): искът („sues for $1B“) — не, решението — да
     if amt and amt[0] >= config.NEWS_QUALITY_BIG_USD and not _PEND_MONEY.search(t) and not _CAPEX.search(t) and not _GENERIC_SUBJ.match(t):
         kind = next((k for k, rx in _MONEY_CTX.items() if rx.search(t)), None)
         if kind:
@@ -330,6 +357,26 @@ _SEC_SUMMARY = re.compile(r"\bSEC Filing\b|\bfiled SEC Form\b|\bForm (?:POS AM|8
 _SHOW_YEAR = re.compile(r"\b(?:IREX|CES|MODEX|ProMat|Automatica|Hannover Messe|ASH|ASCO|ESMO|AACR|JPM|BIO|IROS|ICRA)\s?(20\d\d)\b")
 # „Names X To Board Ahead Of Bel-Sar Phase 3 Readout“ — бъдещо събитие, не събитие
 _AHEAD = re.compile(r"\b(?:ahead of|to present|will present|to report|expects?|plans? to)\b.{0,50}\b(?:readout|data|results?|top-?line|phase|approval|launch)\b", re.I)
+# 02.01.2027 (т. 27в): съд / патент / обжалване с назована компания — събитие („… Covid vaccine patent case“, „Federal Circuit Decision in Moderna Litigation“)
+_LEGAL = re.compile(r"\b(?:court|courts|ruling|ruled|rules? (?:in favou?r|against)|verdict|jury|appeals? court|appellate|Federal Circuit|Supreme Court|lawsuits?|litigation|"
+                    r"patent (?:case|cases|suit|lawsuit|dispute|infringement|fight|battle|ruling|win|loss|challenge)|infringement|injunction|PTAB|"
+                    r"settles? (?:a |the |its )?(?:lawsuit|case|suit|dispute|litigation|claims)|settlement (?:with|over|in|of)|wins? (?:an? |the )?(?:appeal|case|lawsuit)|"
+                    r"loses? (?:an? |the )?(?:appeal|case|lawsuit))\b", re.I)
+# решението (не искът): „avoids $1.3 billion … payout“, „off the hook“, „verdict“, „upholds“ — голямо при сума ≥ NEWS_QUALITY_BIG_USD
+_LEGAL_DECISION = re.compile(r"\b(?:ruling|ruled|rules?|verdict|decision|decides?|upholds?|upheld|overturns?|overturned|revers(?:es|ed)|invalidat\w+|affirm\w*|"
+                             r"settles?|settled|settlement|wins?|won|loses?|lost|avoids?|avoided|off the hook|ordered to pay|awarded|damages)\b", re.I)
+# т. 27г: „… after … ruling / decision / approval“ — фактът е в заглавието; „could / might“ за последицата не прави заглавието мнение
+_FACT_AFTER = re.compile(r"\b(?:after|following)\b[^,;:?]{0,60}\b(?:ruling|decision|verdict|approval|judg(?:e)?ment)\b", re.I)
+
+
+def opinion(title: str | None) -> bool:
+    """_OPINION, но „could / might / would“ в средата на заглавие с „after … ruling / decision / approval“ не е мнение („Moderna could be off the hook for up to $1.3B
+    after Covid-19 vaccine ruling“ — Endpoints, 29.12); въпрос и „Could …“ в началото — мнение. Чиста функция."""
+    t = title or ""
+    hits = list(_OPINION.finditer(t))
+    if hits and _FACT_AFTER.search(t):
+        hits = [m for m in hits if not (m.start() > 0 and m.group(0).lower() in ("could", "might", "would"))]
+    return bool(hits)
 
 
 def pub_key(source: str | None) -> str:
@@ -580,7 +627,7 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
         if config.NEWS_QUALITY_STRICT and price_talk(h):                                # fixes-2812-б (т. 1): „Cools Off“, „Rebounds“, „Soars 24% on upbeat update“
             out.append({**base, "why": "коментар за цената на акцията"})
             continue
-        if _OPINION.search(h) or (extra_skip and re.search(extra_skip, h, re.I)):
+        if opinion(h) or (extra_skip and re.search(extra_skip, h, re.I)):              # 02.01.2027 (т. 27г): „… after … ruling“ — факт
             out.append({**base, "why": "мнение или обща статия"})
             continue
         rep = repeat_of(h, shown, today, keys=story_keys(h, lower, known, topic_rx), key_types={"ev"}, lower=lower)   # fixes-2812-v (т. 3): и събитие от предишен ден
@@ -595,13 +642,14 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
             out.append({**base, "why": f"стара история ({old_y[0]})"})
             continue
         survivors.append(r)
-    for r in merge_stories(survivors, lambda h: set(named(h, matchers, lower, known, topic_rx)) | lead_name(h, lower, topic_rx)):   # 2. една история — един ред; 3. (а) / (б) / (в)
+    co_of = lambda h: {c.get("ticker") or " ".join(ct.tokens(c.get("name"))) for c in ct.companies_of(h, known=matchers or [], lower_words=lw) if c.get("name")}
+    for r in merge_stories(survivors, lambda h: set(named(h, matchers, lower, known, topic_rx)) | lead_name(h, lower, topic_rx), co_of):   # 2. една история — един ред; 3. (а) / (б) / (в)
         h = r.get("headline") or ""
         allh = [h] + [a.get("headline") or "" for a in r.get("also") or []]
         base = {k: r.get(k) for k in ("headline", "source", "published", "link")}
         pubs = publishers(r)
         names = named(h, matchers, lower, known, topic_rx)
-        ev = (event_fn(h) if event_fn else None) or (bool(_EVENT.search(h)) and not _AHEAD.search(h) or None)
+        ev = (event_fn(h) if event_fn else None) or (bool(_EVENT.search(h) or _LEGAL.search(h)) and not _AHEAD.search(h) or None)   # т. 27в: и съдът
         first = min([x for x in [r.get("published")] + [a.get("published") for a in r.get("also") or []] if x] or [""]) or None
         hit_fn = place_free if config.NEWS_QUALITY_STRICT else (lambda x, m: na.priority_hits(x, m or []))   # fixes-2812-б: „China’s …“ ≠ China Leadshine
         tks = sorted({t for x in allh for t in hit_fn(x, mm or [])}                       # движението — по името от кошницата, а от универса — само име с главна буква
@@ -613,6 +661,8 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
         mv = None
         for t in tks:
             m = biotech.move_after(moves.get(t), first)
+            if not m and config.NEWS_QUALITY_SAME_DAY_MOVE and (day_move(moves.get(t), first, t) or {}).get("when") == "same_day":
+                m = {**moves[t], "same_day": True}                                       # 02.01.2027 (т. 27б): заглавие преди затварянето — ходът в деня на новината се брои
             if m and abs(m["pct"]) >= config.NEWS_QUALITY_MOVE_PCT and (not mv or abs(m["pct"]) > abs(mv["pct"])):
                 mv = {**m, "ticker": t}
         sm = None if mv else small_money(allh)                                          # 24.12.2026 (след fixes-2812-v, т. 3): mv — само от кошницата / нашите тикъри
@@ -625,14 +675,14 @@ def judge(rows: list[dict], *, today: str, on_topic, matchers: list | None = Non
             continue
         why = ([f"{len(pubs)} издателя"] if len(pubs) >= config.NEWS_QUALITY_MIN_PUBLISHERS else []) \
             + (["събитие при назована компания"] if ev and names else []) \
-            + ([f"{mv['ticker']} {mv['pct']:+.1f}% ({_dm(mv['date'])})"] if mv else [])
+            + ([f"{mv['ticker']} {mv['pct']:+.1f}% ({_dm(mv['date'])}" + (", в деня на новината" if mv.get("same_day") else "") + ")"] if mv else [])
         if reprint and len(pubs) < 2 and {pub_key(x) for x in pubs} <= reprint:         # fixes-2812-б (т. 2): The Robot Report — стари статии с нова дата
             out.append({**base, "why": f"{pubs[0] if pubs else r.get('source')} връща и стари статии с нова дата, а датата на самата статия не се проверява (сайтът отказва "
                                        "на скрипт) — без втори издател не се брои за нова"})
             continue
         if config.NEWS_QUALITY_STRICT:                                                  # fixes-2812-б (т. 1): сама — само голямата новина; иначе две от трите
             big = next((b for x in allh for b in [big_kind(x, event_fn(x) if event_fn else None)] if b), None)
-            if big and big.startswith(tuple(_MONEY_CTX)) and not any(ct.companies_of(x, known=[], known_names={}, lower_words=lw) for x in allh):
+            if big and big.startswith(tuple(_MONEY_CTX) + ("съдебно решение",)) and not any(ct.companies_of(x, known=[], known_names={}, lower_words=lw) for x in allh):
                 big = None                  # 02.01.2027 (т. 30): сумата без назована компания (общият модул) — държава / отрасъл не е компания („China nets … $162B“, „Drugmakers agree …“)
             if big:
                 keep.append({**r, "why_in": [big] + why, "big": big, "n_pub": len(pubs), **({"move": mv} if mv else {}), **({"moves_seen": seen_mv} if seen_mv else {})})

@@ -1186,6 +1186,14 @@ BIOTECH_DEAL_OFF_LABEL = "Прекратена сделка / партньорс
 # т. 37: одобрение от борса (листване, премахнато предупреждение) — не е решение за лекарство („China's ST Nuotai Wins Shanghai Stock Exchange Approval to Remove Risk Warning“, 29.12)
 BIOTECH_NOT_DRUG_APPROVAL_RE = os.getenv("BIOTECH_NOT_DRUG_APPROVAL_RE", r"\b(?:stock exchange|exchange|listing|Nasdaq|NYSE|shareholders?|stockholders?|board)\b.{0,30}\bapproval\b|\bapproval\b.{0,20}\bto (?:list|remove)\b")
 
+# ══ news-0201 в) (02.01.2027, т. 27 / 38 / 39 / 40 / 43): изпуснатите новини
+# т. 27а: една история и без общ вид събитие — две общи отличителни имена или име + обща сума, до N дни между заглавията (Moderna – Arbutus, 29–30.12); 0 — както до 02.01
+NEWS_MERGE_NAMES_DAYS = int(os.getenv("NEWS_MERGE_NAMES_DAYS", "2"))
+# т. 27б: за преценката се брои и ходът в деня на новината, ако заглавието е преди затварянето („+6.9% (29.12, в деня на новината)“); 0 — само сесия след новината
+NEWS_QUALITY_SAME_DAY_MOVE = int(os.getenv("NEWS_QUALITY_SAME_DAY_MOVE", "1"))
+# т. 27: тикърите на реда — и компаниите от заглавията на другите издатели на същата история (до COMPANY_TICKERS_MAX_PER_ROW); 0 — само показаното заглавие
+COMPANY_TICKERS_FROM_ALSO = int(os.getenv("COMPANY_TICKERS_FROM_ALSO", "1"))
+
 # ══ news-0201 (02.01.2027, т. 35 / 36 / 7 / 32): тикърът до името във всяка новина за компания — ЕДИН модул (src/company_tickers.py) ═══════════════════════
 # Борсова компания (на която и борса да е) → тикърът във вида на Yahoo; дъщерна → майката (само установено); не се търгува → „без тикър“ (само с доказателство);
 # неясно → „тикър: не е намерен“ — никога не се гадае. Сверката — по ЦЯЛОТО име (т. 36: „Prestige Biopharma“ ≠ Prestige Consumer Healthcare, PBH).

@@ -696,6 +696,17 @@ def annotate(groups: list[tuple], today: str, *, names: dict | None = None, extr
                 cs = name_only(r.get("name") or "", known=km, ours=ours, sec=sec)
             else:
                 cs = companies_of(r.get(fld) or "", known=km, known_names=kn, ours=ours, lower_words=lw, sec=sec)
+                if config.COMPANY_TICKERS_FROM_ALSO and sec_name in ("robotics", "biotech") and len(cs) < config.COMPANY_TICKERS_MAX_PER_ROW:
+                    # 02.01.2027 (т. 27): историята е редът — и компаниите от заглавията на другите издатели на същата история (сливането в news_quality: „Arbutus …
+                    # in Moderna Litigation“ до „Moderna avoids $1.3 billion …“), след своите; майката на вече показана дъщерна — не отново. Само в двете теми:
+                    # в „Значими новини“ „also“ не е непременно същата история (темата „Musk“ — NYT, SpaceX, Anthropic от други заглавия)
+                    key = lambda c: c.get("ticker") or " ".join(tokens(c.get("name")))
+                    have = {key(c) for c in cs} | {" ".join(tokens(c.get("parent"))) for c in cs if c.get("parent")} | {c.get("parent_ticker") for c in cs if c.get("parent_ticker")}
+                    for a in r.get("also") or []:
+                        for c in companies_of((a.get("headline") or a.get("title") or "") if isinstance(a, dict) else "", known=km, known_names=kn, ours=ours,
+                                              lower_words=lw, sec=sec):
+                            if key(c) not in have and len(cs) < config.COMPANY_TICKERS_MAX_PER_ROW:
+                                have.add(key(c)); cs.append(c)
             plan.append((r, cs, sector, ours))
             for c in cs:
                 if c.get("status") == "search":
