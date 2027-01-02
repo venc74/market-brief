@@ -146,4 +146,19 @@ assert "наши тикъри: няма" in render.news_meta_email(old) and "н�
 g = {**old, "ours": ["ANF"], "companies": [{"name": "Abercrombie", "ticker": "ANF", "status": "listed", "ours": True}]}
 assert "Abercrombie (ANF, наш)" in render.news_meta_email(g) and render.news_meta(new)["cos"] == "" and render.news_meta(old)["cos"] is None
 print("  ✓ нов ред — тикърите от заглавието (или нищо); стар ред — „наши тикъри: …“")
+
+print("── 10. определението пред името не е име (РЕАЛНИ заглавия: 29.12 Роботика и пулът; 11.12; 22.12 карето) ──")
+nm = lambda t: [(c["name"], c.get("status"), c.get("parent")) for c in ct.companies_of(t, sec=SEC)]
+assert nm("China's Ant-founded Robbyant raises $840M for robot AI models") == [("Robbyant", "part", "Ant Group")]     # реплеят на 29.12 — две имена за една компания
+assert nm("Ant-linked Robbyant Raises $898M for Robot AI") == [("Robbyant", "part", "Ant Group")]
+assert [c[0] for c in nm("US-based Virtus secures $475 million financing for Congo copper, cobalt mines - Reuters")] == ["Virtus"]
+assert [c[0] for c in nm("GIC-backed Bandhan Financial Services eyes 2027 IPO after shelving stake sale plans, sources say - Reuters")] == ["Bandhan Financial"]
+assert not ct.name_match("Virtus", "Virtus Investment Partners, Inc.")                                              # сверката по цялото име остава
+_q = config.COMPANY_LEAD_QUALIFIER_RE
+config.COMPANY_LEAD_QUALIFIER_RE = ""
+try:
+    assert [c[0] for c in nm("China's Ant-founded Robbyant raises $840M for robot AI models")] == ["Ant-founded Robbyant", "Robbyant"]   # както до 02.01
+finally:
+    config.COMPANY_LEAD_QUALIFIER_RE = _q
+print("  ✓ „Ant-founded Robbyant“ → Robbyant (част от Ant Group) веднъж; „US-based Virtus“ → Virtus (≠ VRTS); с \"\" — както до 02.01")
 print("\nOK")

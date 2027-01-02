@@ -1346,6 +1346,10 @@ COMPANY_PARTIAL_STOP = frozenset({"CORE", "TARGET", "BLOCK", "GAP", "BALL", "MAT
 COMPANY_PRIVATE_RE = (r"(?i)\bseries [a-h]\b|\bseed (?:round|funding|financing)\b|\bpre-?IPO\b|\bIPO[- ]aspirant\b|\bprivately[- ]held\b|\bpost-money\b|"
                       r"\b(?:plans?|planning|files?|filed|filing|eyes|eyeing|preps?|prepares?|preparing|mulls?|weighs?|considers?|seeks?|seeking|targets?|readies)\b[^.;]{0,40}\bIPO\b")
 COMPANY_PRIVATE_NEAR_RE = r"(?i)\b(?:start-?up|IPO[- ]aspirant|privately[- ]held|unicorn)\s+(?:[\w-]+\s+){0,2}$"    # думата точно преди името („startup Tiger Robot“)
+# определението пред името („Ant-founded Robbyant“, „Nvidia-backed Nscale“, „US-based Virtus“) не е част от него — маха се (02.01.2027, реплеят на 29.12: „Robbyant (част от
+# Ant Group) · Ant-founded Robbyant (тикър: не е намерен)“ — една компания два пъти); 7 от 5 877 заглавия (04–31.12), сверката по цялото име остава („Virtus“ ≠ Virtus
+# Investment Partners); "" — както до 02.01
+COMPANY_LEAD_QUALIFIER_RE = os.getenv("COMPANY_LEAD_QUALIFIER_RE", r"(?i)[\w.&'’]+-(?:backed|founded|owned|led|linked|based|funded|controlled|affiliated|listed)")
 # не са компании (единична дума / първата дума на подлога): личности, институции, издатели, индекси, суровини, монети, общи думи от заглавията
 COMPANY_NOT_NAMES = frozenset({
     "TRUMP", "XI", "PUTIN", "WARSH", "BESSENT", "POWELL", "LAGARDE", "HUANG", "JENSEN", "MUSK", "ELON", "LUTNICK", "VANCE", "RUBIO", "HEGSETH", "ZELENSKYY", "ZELENSKIY",

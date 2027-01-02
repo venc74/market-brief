@@ -200,7 +200,8 @@ def _not_company(words: list[str]) -> bool:
 
 def _clean_span(span: str) -> str | None:
     ws = span.split()
-    while ws and (ws[0].lower().strip(".,:;") in _LEAD_STOP or ws[0].upper() in config.COMPANY_NOT_NAMES or re.fullmatch(r"[\d.,]+[%MBKmbk]?|\d+(?:st|nd|rd|th)", ws[0])):
+    q = getattr(config, "COMPANY_LEAD_QUALIFIER_RE", "")
+    while ws and ((q and len(ws) > 1 and re.fullmatch(q, ws[0])) or ws[0].lower().strip(".,:;") in _LEAD_STOP or ws[0].upper() in config.COMPANY_NOT_NAMES or re.fullmatch(r"[\d.,]+[%MBKmbk]?|\d+(?:st|nd|rd|th)", ws[0])):
         ws = ws[1:]                                                                       # „$300M Digit 5 …“, „224M Ratel Robotics“ — сумата не е част от името
     while ws and ws[-1].lower() in ("and", "&", "of"):
         ws = ws[:-1]
