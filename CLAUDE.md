@@ -170,6 +170,15 @@ src/market_gap.py      — (23.11) ден на пазарен гап: от 27.11
                          — „пазарен ход“; етикет в книгите (пресмята се наново всеки run), статистика с и без; дневникът на EP — без тези дни
 src/top_themes.py      — топ темите на деня (19.11): заглавията от всички източници + първата страница (FT World, Reuters World — NEWS_FRONT_FEEDS), групирани по общи имена;
                          тема = ≥ 3 издателя или ≥ 6 заглавия (държава / общо съществително само — не); заглавията ѝ — първи в пула; редът „Топ теми“; разказът — само факти от тях
+                         от 02.01.2027 (news-0201 д), т. 33 / 44 / 19 / 12) — тема и без общо собствено име: по затворен списък думи (THEME_WORD_GROUPS — кибератаки, корабоплаване,
+                         банков стрес; ≥ 3 издателя или ≥ 6 заглавия от ≥ 2, и ≥ 2 различни държави / компании) и „предмет + мярка“ (THEME_SUBJECTS × THEME_MEASURES — „Мед: мита“;
+                         само „tariff“ — не); държава / прилагателно / столица — едно място (THEME_PLACE_FORMS: Cuba–Trump ← Cuban, Havana); празник, религия, бедствие без
+                         производство / доставки — не са тема (UNRELATED_DROPPED)
+                         от 02.01.2027 (бележката на Венци) — топ 3 (top_order → топ, останалите, бележките): тема по дума — само „над обичайното“ (word_counts ≥ THEME_USUAL_MULT ×
+                         медианата за последните THEME_USUAL_HISTORY пускания от същия вид — usual_history: сутрин — data/ДАТА.json с news_diag.raw, 15:05 — карето) и прагът;
+                         тогава и без първа страница (медта 31.12); под 10 пускания — само прагът, най-много 1 такава; „Криптография / квантови“ — отделно от „Кибератаки“
+                         (THEME_CRYPTO_WORDS; груповото движение — общият списък); тема само по име на човек без друга дума у ≥ THEME_PERSON_TOP_MIN_PUBLISHERS издателя —
+                         „Още теми“ (person_words), не се маха; бележките — само в одита (brief["top_themes_notes"], в 15:05 — news["themes_notes"])
 src/causal_check.py    — причинна връзка в макро разказа („заради“, „поради“, „след като“, „в резултат“, „скочи от“, „изстреля“, „вдигна“) само с опора в ЕДНО подадено заглавие (18.11)
 src/data_rhythm.py     — предишният бриф (сравнението на режима); ритъмът на COT и 13F — махнат с модулите (17.11)
 src/crypto_news.py     — крипто секцията: Cointelegraph и CoinDesk през AI подбор (дословни заглавия), COIN/HOOD за разказа (CRYPTO_TICKERS; от 17.11 без CRCL/BLSH и без COT)
@@ -396,6 +405,8 @@ src/company_tickers.py — (02.01.2027, news-0201 т. 35 / 36 / 7) тикъръ�
                          „GOOGL“ / „9660.HK“ / „RICFY, OTC“ (само извънборсов запис) / „част от Ant Group, не се търгува“ / „без тикър“ (само с доказателство) / „тикър: не е намерен“;
                          до 3 на ред; „наши тикъри: …“ отпада (маркира се „наш“); стъпка company_tickers (в 15:05 — сутрешната, recompute KEEP; новите заглавия в карето — preopen.news_refresh)
                          от т. 27 — в роботиката и биотеха и компаниите от заглавията на другите издатели на историята (COMPANY_TICKERS_FROM_ALSO; „Moderna (MRNA) · Arbutus (ABUS)“)
+                         от реплея 28–31.12 — определението пред името не е име (COMPANY_LEAD_QUALIFIER_RE: „Ant-founded Robbyant“ → Robbyant), известно име + номер на версия — продукт
+                         (COMPANY_PRODUCT_VERSION_RE: „Gemini 4 AI code“ ≠ GMNI), формулярът на SEC — не е компания (COMPANY_SEC_FORM_RE: „Form 6-K“); в 15:05 „наш“ — както сутринта (ours_extra)
 src/magic_formula.py   — Magic Formula cross-check (MF✓); src/correlation_check.py — информационен флаг за корелация между Action кандидатите
 src/splits_calendar.py — предстоящи сплитове за текущата седмица (Nasdaq); src/net_utils.py — fetch_with_timeout около бавни Yahoo заявки
 run_tests.py, test_*.py — всички тестове (python run_tests.py [име ...]); без мрежа, без секрети, без запис в docs/ и data/ (иначе провал); същото пуска tests.yml при push
@@ -417,7 +428,8 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
 6. Термометър — име, число, цвят; обяснението свито; без Put/Call и суровините. 7. Значими новини, Роботика (от 28.12 — веднага след новините), Биотехнологии (28.12), Крипто (най-горе — плочката BTC · цената на парите, 22.12; от 28.12 — три карти), Макро бриф — както в одитната. 8. Календар — днешният ден на жълт фон, часовете по
 Берлин, „не се изтегли“ на реда на деня. 9. Сплитове, Наблюдавани (новите заглавия — „след 15:05“ под тикъра; само за наблюдаваните и днешните карти — тикър само от книгите е в одитната, Г5), Секторна карта. 10. CANSLIM, Kullamägi, EP, GLB — карта само за нов тикър или за
 стар, който днес пробива; „На радара“ и „Тренд без ръст“ — свити, 4 колони. Книгите, Track Record v2 и Buy-stop — само в одитната.
-От 02.01.2027 (news-0201): историите в роботиката — ред като другите новини, най-отгоре в тавана от 5 (т. 6).
+От 02.01.2027 (news-0201): до всяка компания в новините — тикърът („Google (GOOGL)“, „част от Ant Group, не се търгува“, „без тикър“; т. 35); историите в роботиката —
+ред като другите новини, най-отгоре в тавана от 5 (т. 6); Топ теми — тема по дума само „над обичайното“, тема само по име на човек без обща дума — в „Още теми“ (бележката — в одита).
 
 ## Одитната страница — карта на секциите (docs/audit.html; templates/dashboard.html.j2; към 17.11.2026)
 
@@ -518,6 +530,11 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
   `COMPANY_TICKERS_BUDGET_PREOPEN_SEC = 15`, `COMPANY_TICKERS_TIMEOUT_SEC = 8`, `COMPANY_TICKERS_WORKERS = 4`, `COMPANY_TICKERS_MAX_PER_ROW = 3`, `COMPANY_TICKERS_TTL_DAYS`,
   `COMPANY_TICKERS_SEARCH_URL`, `COMPANY_US_EXCHANGES` / `COMPANY_OTC_EXCHANGES` / `COMPANY_SECONDARY_EXCHANGES` (редът на борсите), `COMPANY_PARTIAL_STOP`, `COMPANY_PRIVATE_RE`,
   `COMPANY_PRIVATE_NEAR_RE`, `COMPANY_NOT_NAMES`, `COMPANY_KNOWN_NAMES`, `COMPANY_FACTS` (дъщерни → майката, частните — само установено)
+- news-0201 д) (02.01.2027, т. 33 / 44 / 19 / 12): `THEME_WORD_GROUPS_ON`, `THEME_WORD_GROUPS`, `THEME_WORD_SKIP_RE`, `THEME_WORD_MIN_ENTITIES = 2`, `THEME_COMPOUND_ON`,
+  `THEME_COMPOUND_MIN_PUBLISHERS = 3`, `THEME_SUBJECTS`, `THEME_MEASURES`, `THEME_PLACE_MERGE`, `THEME_PLACE_MERGE_MIN_WORDS = 1`, `THEME_PLACE_FORMS`, `THEME_UNRELATED_FILTER`,
+  `THEME_HOLIDAY_NAMES`, `THEME_RELIGION_RE`, `THEME_DISASTER_RE`, `THEME_SUPPLY_RE`, `THEME_HAZARD_KEEP_RE`; бележката — `THEME_CRYPTO_SPLIT = 1`, `THEME_CRYPTO_WORDS`,
+  `THEME_USUAL_ON = 1`, `THEME_USUAL_MULT = 2`, `THEME_USUAL_HISTORY = 10`, `THEME_USUAL_MAX_WORD_TOP = 1`, `THEME_PERSON_TOP_RULE = 1`, `THEME_PERSON_TOP_MIN_PUBLISHERS = 3`,
+  `THEME_PERSON_NAMES` (всяка с 0 — както до 02.01); т. 35 от реплея — `COMPANY_LEAD_QUALIFIER_RE`, `COMPANY_PRODUCT_VERSION_RE`, `COMPANY_SEC_FORM_RE` ("" — както до 02.01)
 - news-0201 е) (02.01.2027, т. 6): `ROBOTICS_STORY_AS_NEWS = 1` (историите в роботиката — във вида на другите новини; 0 — сбитият ред, както до 02.01)
 - fixes-2812-v (24.12): `BIOTECH_MAIN_WIDE_PUBLISHERS = 5` (на главната на биотеха — широко отразено първо; с хода ≥ `NEWS_QUALITY_MOVE_PCT`)
 - След fixes-2812-v (24.12): `BIOTECH_DX_OTC_SKIP = 1`, `BIOTECH_REG_VERB_RE`, `BIOTECH_DX_RE`, `BIOTECH_OTC_RE` (т. 2 — тест / диагностика, без рецепта — вън от темата); `NEWS_QUALITY_SMALL_USD = 20e6` (т. 3 — финансиране / сделка под прага — в одита)
