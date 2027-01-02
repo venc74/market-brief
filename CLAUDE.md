@@ -368,6 +368,20 @@ src/news_quality.py    — (24.12, fixes-2812) новините в „Робот
                          от 02.01.2027 (news-0201 т. 27) — една история и по две РАЗЛИЧНИ назовани компании (company_tickers.companies_of) или име + обща сума до NEWS_MERGE_NAMES_DAYS
                          (Moderna / Arbutus — Business Standard, Quantisnow, Endpoints); съдът / патентът / обжалването при назована компания — събитие (_LEGAL), голямо при ≥ $100 млн;
                          „after … ruling“ — факт, не мнение (opinion); ходът в деня на новината се брои, когато заглавието е преди затварянето (NEWS_QUALITY_SAME_DAY_MOVE)
+                         от 02.01.2027 (news-0201 г), т. 28 / 29 / 20) — старата история по КОМПАНИЯТА: същата компания набира пари (компанията пред „raises / secures …“, funding_of;
+                         звеното на майката — „Ant Group's robot-brain firm“, „Alibaba-Backed Ant Unit“ — с дъщерното ѝ от COMPANY_FACTS) до NEWS_STORY_SAME_CO_DAYS = една история,
+                         независимо от сумата (Robbyant $840M → $898M / $890M / $896M / $900M), различен рунд — нова; и в деня (merge_stories), и спрямо паметта (fund_rel);
+                         общите думи — само при същата компания (co_rel: Physical Intelligence ≠ „Ant Group's robot-brain firm …“, 30.12); паметта пази "co" / "fs" / "r";
+                         в роботиката редът от пула за сделката на историята — в одита („същата история като …“)
+                         от 02.01.2027 (news-0201 т. 4) — събитие в биотеха, показано на главната в предишен бриф (дружеството + видът; лекарствата — поне едно общо; event_repeat,
+                         "ek" / "kind" / "dk", без файл — събитията от главната на брифовете) → „вече показано на ДД.ММ — само в одита“ (Viatris 24.12 → 28.12); история, която НЕ
+                         е стигала до главната, не е стара само заради възрастта — освен одобрение от FDA със сверена стара дата (src/fda_dates.py)
+src/fda_dates.py       — (02.01.2027, news-0201 т. 4) датата на решението на FDA от openFDA drugsfda (публичното API, без ключ, UA без имейл): името от заглавието („FDA approves X“,
+                         „X wins FDA approval“, отличителните имена), последното решение — ORIG или разширение на показанието (SUPPL EFFICACY); решение преди предишния бриф
+                         (− NEWS_FDA_OLD_GRACE_DAYS) при данни на openFDA след първата статия → „стара история — последното решение на FDA за X е от ДД.ММ (openFDA, данните —
+                         към ДД.ММ)“, в одита; без име / без запис / без отговор / стари данни → остава с „датата не е сверена — …“ (openFDA закъснява — Kladglo; продуктите
+                         на CBER — Casgevy, Carvykti, Zenddmya — ги няма); biotech.fda_check — събитията и новините; кеш data/fda_dates.json за деня, таван NEWS_FDA_MAX_NAMES
+                         заявки / NEWS_FDA_BUDGET_SEC; провал — всичко остава
 src/gap_cause.py       — (02.01.2027, news-0201 т. 43) заглавието до гапа — ЕДНО правило за карето в 15:05, имейла, EP и картите: 1) днешно заглавие от фийдовете, което назовава
                          компанията и е новина; 2) по темата на групата (GROUP_WORDS по подиндустрията — и „Copper“; GROUP_THEMES по тикъра) у ≥ GAP_CAUSE_THEME_MIN_PUBLISHERS издателя,
                          без друга назована компания — „по темата“, НЕ „причина“; 3) новина по тикъра от последните GAP_CAUSE_TICKER_HOURS ч (след уикенд — от затварянето на сесията);
@@ -494,6 +508,9 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
 - news-0201 в) (02.01.2027, т. 27 / 38 / 39 / 40 / 43): `NEWS_MERGE_NAMES_DAYS = 2`, `NEWS_QUALITY_SAME_DAY_MOVE = 1`, `COMPANY_TICKERS_FROM_ALSO = 1`, `NEWS_GAP_FILL = 1`,
   `NEWS_BASKET_FORCE_MAX = 2`, `NEWS_SCHEDULED_FORCE = 1`, `ENABLE_GAP_CAUSE = 1`, `GAP_CAUSE_THEME_MIN_PUBLISHERS = 2`, `GAP_CAUSE_TICKER_HOURS = 24`, `GAP_CAUSE_EVERGREEN_RE`,
   `GAP_CAUSE_EVENT_RE`, `GROUP_WORDS["Copper"]` (всяка с 0 — както до 02.01)
+- news-0201 г) (02.01.2027, т. 28 / 29 / 20 / 4): `NEWS_STORY_SAME_CO_DAYS = 7`, `NEWS_STORY_SAME_CO_ONLY = 1`, `NEWS_EVENT_REPEAT = 1`, `ENABLE_NEWS_FDA_DATES = 1`,
+  `NEWS_FDA_URL` (api.fda.gov/drug/drugsfda.json), `NEWS_FDA_UA`, `NEWS_FDA_LIMIT = 5`, `NEWS_FDA_TIMEOUT_SEC = 8`, `NEWS_FDA_NAMES_PER_ROW = 3`, `NEWS_FDA_MAX_NAMES = 12`,
+  `NEWS_FDA_BUDGET_SEC = 20`, `NEWS_FDA_OLD_GRACE_DAYS = 1` (всяка с 0 — както до 02.01)
 - news-0201 (02.01.2027, т. 35 / 7): `ENABLE_COMPANY_TICKERS = 1` (0 — „наши тикъри: …“ както до 02.01), `COMPANY_TICKERS_CACHE_NAME`, `COMPANY_TICKERS_BUDGET_SEC = 45`,
   `COMPANY_TICKERS_BUDGET_PREOPEN_SEC = 15`, `COMPANY_TICKERS_TIMEOUT_SEC = 8`, `COMPANY_TICKERS_WORKERS = 4`, `COMPANY_TICKERS_MAX_PER_ROW = 3`, `COMPANY_TICKERS_TTL_DAYS`,
   `COMPANY_TICKERS_SEARCH_URL`, `COMPANY_US_EXCHANGES` / `COMPANY_OTC_EXCHANGES` / `COMPANY_SECONDARY_EXCHANGES` (редът на борсите), `COMPANY_PARTIAL_STOP`, `COMPANY_PRIVATE_RE`,
