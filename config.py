@@ -1171,6 +1171,9 @@ BIOTECH_REVIEW_NOT_APPROVAL_RE = os.getenv("BIOTECH_REVIEW_NOT_APPROVAL_RE", r"\
 # т. 1: решаващо изпитване без номер на фаза („Pivotal Study of mRNA-3927“, Moderna 24.12) — като фаза 3, с етикета „Решаващо изпитване“
 BIOTECH_PIVOTAL_RE = os.getenv("BIOTECH_PIVOTAL_RE", r"\b(?:pivotal|registrational|registration-enabling)\b")
 BIOTECH_PIVOTAL_LABEL = "Решаващо изпитване"
+# т. 22: медицинско изделие — вън от темата, и извън кошницата (InspireMD CGuard — стент, 29.12)
+BIOTECH_DEVICE_RE = os.getenv("BIOTECH_DEVICE_RE", r"\b(?:stents?|medical devices?|devices?|implants?|implantable|510\s*\(k\)|PMA|De Novo (?:classification|request|authori[sz]ation|clearance|pathway)|catheters?|pacemakers?|defibrillators?|"
+                              r"surgical (?:system|robot)s?|dermal fillers?|hyaluronic acid gel)\b")
 # т. 23: одобрение / заявление извън FDA — държавата в етикета („Одобрение (Япония)“ — Incyte, 29.12); извън САЩ / ЕС / Япония — по-ниско в подредбата на главната
 BIOTECH_REGIONS = [
     (r"\b(?:EC|European Commission|EMA|CHMP|EU|European)\b", "ЕС"), (r"\b(?:Japan(?:ese)?|PMDA|MHLW)\b", "Япония"), (r"\b(?:UK|U\.K\.|MHRA|Britain|British)\b", "Обединеното кралство"),

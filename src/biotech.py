@@ -539,6 +539,11 @@ def not_event(title: str | None) -> str | None:
     return None
 
 
+def device(title: str | None) -> str | None:
+    """т. 22: медицинско изделие (стент, имплант, 510(k), PMA …) — вън от темата → причината или None. Чиста функция."""
+    return "медицинско изделие — вън от темата" if re.search(config.BIOTECH_DEVICE_RE, title or "", re.I) else None
+
+
 def classify(title: str | None) -> dict | None:
     """
     Заглавието → {"kind", "label", "dir": "успех" | "провал" | None, "text"} или None (не е събитие). Ред на проверката: обзор / мнение / въпрос → None; отказ → одобрение
@@ -923,6 +928,8 @@ def dx_otc(title: str | None) -> str | None:
     approval“); „passes key test“ (изпитване) и „patients who test positive“ — не. BIOTECH_DX_OTC_SKIP = 0 → None. Чиста функция.
     """
     t = title or ""
+    if device(t):                                                                   # 02.01.2027 (т. 22): изделие — вън, с каквото и да е събитие
+        return device(t)
     if not config.BIOTECH_DX_OTC_SKIP or not re.search(config.BIOTECH_REG_VERB_RE, t, re.I):
         return None
     if re.search(config.BIOTECH_OTC_RE, t, re.I):

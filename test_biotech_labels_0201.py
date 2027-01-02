@@ -116,4 +116,11 @@ nw_sa = {"headline": real("Juventas CAR T-Cell Leukemia Therapy Garners Approval
 assert biotech.main_rank(ev_jp, True) < biotech.main_rank(nw_il, False) and biotech.main_rank(ev_jp, True) < biotech.main_rank(nw_sa, False)
 print("  ✓ Incyte → „Одобрение (Япония)“, Dong-A → (Корея), Saudi → (Саудитска Арабия); Incyte — над Alpha Tau (Израел) и Juventas (Саудитска Арабия)")
 
+print("── 8. т. 22: медицински изделия — вън, и извън кошницата (РЕАЛНИ заглавия) ──")
+for part in ("CGuard® Carotid Stent", "Evolysse® Sculpt Injectable Hyaluronic Acid Gel", "510(k) Submission for VectorMist"):
+    assert (biotech.dx_otc(real(part)) or "").startswith("медицинско изделие"), part
+assert biotech.dx_otc(real("Lumexa Imaging Marks Record Year of De Novo Openings")) is None          # „De Novo“ — само пътят на FDA
+assert biotech.news_skip(real("CGuard® Carotid Stent")) and not biotech.news_skip(real("Salubris inks $825M"))
+print("  ✓ стент, филър, катетър 510(k) — вън; „De Novo Openings“ (клиники) — не е изделие")
+
 print("\nOK")
