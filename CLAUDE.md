@@ -335,6 +335,11 @@ src/biotech.py         — (28.12, В) темата „Биотехнологи�
                          издателя или ход ≥ 5% след новината) първо, после тикър в САЩ (us_listed), видът (FDA → фаза 3 → придобиване → друго → емисия), издателите; до 5 реда;
                          новина, която е историята на събитие днес → в одита „същата история като събитието днес“ (след сливането; same_story); паметта пази и заглавията на
                          събитията (вид „ev“): новина за събитие от предишен бриф — „стара история“, събитие, показано като новина в предишен бриф — само в одита („вече показано като новина на ДД.ММ“)
+                         от 02.01.2027 (news-0201 б), т. 37 / 2 / 30 / 3 / 1 / 23 / 22) — етикет само за ДЕЙСТВИЕ на назованата компания: оценка, прогноза, колонка, класация,
+                         описание на компания (NEWS_OPINION_RE), действие на анализатор без събитие до него (NEWS_ANALYST_RE), обратно изкупуване, актуализация за заявление / сделка
+                         — без етикет и вън (и от новините — news_quality.judge); намерение ≠ заявление (Immix „Eyes … BLA“, Celltrion „plans … filing“); приоритетен преглед ≠
+                         одобрение (Vera); „withdraws from … pact“ — „Прекратена сделка / партньорство“; одобрение от борса ≠ решение за лекарство; „pivotal“ без номер →
+                         „Решаващо изпитване“ (като фаза 3); извън FDA — „Одобрение (Япония)“ (region), извън САЩ / ЕС / Япония — по-ниско в main_rank; медицинските изделия — вън (device)
 src/news_quality.py    — (24.12, fixes-2812) новините в „Роботика“ и „Биотехнологии“ — качество, не бройка, само от правила: по темата; сама минава само голямата новина
                          (решение на регулатор, фаза 2 / 3, придобиване, поръчка / договор / финансиране ≥ $100 млн, забрана / изтегляне — big_kind), иначе 2 от трите (издатели /
                          събитие при назована компания / ход ≥ 5% след новината); вън — мнения, коментари за цената (price_talk), дялове на фондове (stake_deal), RSU, стари истории;
@@ -470,6 +475,9 @@ tests/fixtures/        — РЕАЛНИ входове (OHLC, брифове, tr
 - dates-2912 (24.12): `ENABLE_RELEASE_DATES = 1` (0 — датите по календара, както до 24.12), `RELEASE_DATES_UA`, `RELEASE_DATES_TIMEOUT_SEC = 15`, `RELEASE_DATES_BEA_URL`,
   `RELEASE_DATES_CENSUS_URLS`, `RELEASE_DATES_FED_URL`, `RELEASE_DATES_MATCH_DAYS = 3` (с 10 — Building Permits от Nasdaq 25.11 срещу Census 18.11 би се преместил погрешно),
   `RELEASE_DATES_KEEP_BACK_DAYS / AHEAD_DAYS = 14 / 45`, `FEDERAL_OFFICE_CLOSURES`, `BLS_RELEASE_DATES` (да се допълва), `BLS_RELEASE_DATES_SOURCE`, `BLS_RELEASE_DATES_WARN_DAYS = 30`
+- news-0201 б) (02.01.2027, т. 37 / 2 / 30 / 3 / 1 / 23 / 22 / 21): `NEWS_OPINION_RE`, `NEWS_ANALYST_RE`, `NEWS_ANALYST_AFTER_RE`, `NEWS_BUYBACK_RE`, `NEWS_UPDATE_RE`,
+  `BIOTECH_INTENT_RE`, `BIOTECH_REVIEW_NOT_APPROVAL_RE`, `BIOTECH_DEAL_OFF_LABEL`, `BIOTECH_NOT_DRUG_APPROVAL_RE`, `BIOTECH_PIVOTAL_RE` / `_LABEL`, `BIOTECH_REGIONS`,
+  `BIOTECH_MAIN_REGIONS`, `BIOTECH_DEVICE_RE`; т. 21 — прагът $1 / $100 млн (`ROBOTICS_MOVE_MIN_*`) и за новините в роботиката (под него — само в одита)
 - news-0201 (02.01.2027, т. 35 / 7): `ENABLE_COMPANY_TICKERS = 1` (0 — „наши тикъри: …“ както до 02.01), `COMPANY_TICKERS_CACHE_NAME`, `COMPANY_TICKERS_BUDGET_SEC = 45`,
   `COMPANY_TICKERS_BUDGET_PREOPEN_SEC = 15`, `COMPANY_TICKERS_TIMEOUT_SEC = 8`, `COMPANY_TICKERS_WORKERS = 4`, `COMPANY_TICKERS_MAX_PER_ROW = 3`, `COMPANY_TICKERS_TTL_DAYS`,
   `COMPANY_TICKERS_SEARCH_URL`, `COMPANY_US_EXCHANGES` / `COMPANY_OTC_EXCHANGES` / `COMPANY_SECONDARY_EXCHANGES` (редът на борсите), `COMPANY_PARTIAL_STOP`, `COMPANY_PRIVATE_RE`,
